@@ -2,8 +2,8 @@
  * Parsers and a yearly-earnings estimate for the free-text fee/cashback cells in CRYPTO_CARDS.md.
  *
  * The cells are prose ("Up to 20% (1% base)", "$0-$25/mo", "1% (min $0.4)"). Every parser returns null
- * instead of guessing; the estimate shows a range and never covers caps, tiers, staking requirements,
- * one-off issuance fees or token price moves.
+ * instead of guessing. Estimates use only explicitly stated caps and paired tier terms;
+ * they exclude one-off issuance fees and token price moves.
  */
 
 interface Range {
@@ -93,6 +93,7 @@ interface EarningsCard {
   cashBack: string;
   annualFee: string;
   fxFee: string;
+  bestFor?: string;
 }
 
 export function estimateEarnings(card: EarningsCard, input: EarningsInput): EarningsEstimate {
@@ -104,18 +105,48 @@ export function estimateEarnings(card: EarningsCard, input: EarningsInput): Earn
   const fx = parseFxFee(card.fxFee);
   if (!fx) return { kind: 'uncomputable', reason: 'FX fee is TBD or not a plain rate' };
 
+  const terms = `${card.cashBack} ${card.bestFor ?? ''}`;
+  // The table's Basic/Plus wording pairs each rate with its actual plan fee.
+  const plans = /Basic\s+(\d+(?:\.\d+)?)%\s+free,\s*Plus\s+(\d+(?:\.\d+)?)%\s+at\s+\$(\d+(?:\.\d+)?)\/mo/i.exec(terms);
+  const cap = /(?:cashback\s+)?capped\s+at\s+\$(\d+(?:\.\d+)?)\s*\/\s*(mo|yr)/i.exec(terms);
+  const hasConditions = /\b(?:cap(?:ped|s)?|tier|stak(?:e|ing|ers)|M-Score)\b/i.test(terms);
+  if ((hasConditions && !plans && !cap) || (/\btier\b/i.test(terms) && !plans) ||
+      /\b(?:stak(?:e|ing|ers)|M-Score)\b/i.test(terms) || /\*/.test(card.cashBack)) {
+    return { kind: 'uncomputable', reason: 'Cashback caps or tier requirements are incomplete' };
+  }
+  if (/\b(?:on|per|first)\s+\$\d/i.test(card.cashBack)) {
+    return { kind: 'uncomputable', reason: 'Cashback spend conditions are incomplete' };
+  }
+  if (!plans && (rate.min === null || rate.min !== rate.max || fee.min !== fee.max)) {
+    return { kind: 'uncomputable', reason: 'Cashback or fee tier terms are incomplete' };
+  }
+  if (plans && (Number(plans[1]) !== rate.min || Number(plans[2]) !== rate.max ||
+      fee.min !== 0 || Math.abs(fee.max - Number(plans[3]) * 12) > 0.001)) {
+    return { kind: 'uncomputable', reason: 'Cashback and fee tiers do not match' };
+  }
+  // A cap must be a USD reward cap with an explicit period. Other cap wording is ambiguous.
+  if (/\bcap(?:ped|s)?\b/i.test(terms) && (!cap || (terms.match(/\bcap(?:ped|s)?\b/gi) || []).length !== 1)) {
+    return { kind: 'uncomputable', reason: 'Cashback cap is incomplete' };
+  }
   const yearly = Math.max(0, input.monthlySpend) * 12;
   const foreign = yearly * Math.min(100, Math.max(0, input.foreignSharePct)) / 100;
-  const best = (yearly * rate.max) / 100 - (foreign * fx.min) / 100 - fee.min;
-  const conservative = (yearly * (rate.min ?? 0)) / 100 - (foreign * fx.max) / 100 - fee.max;
+  const reward = (pct: number) => {
+    const gross = yearly * pct / 100;
+    return cap ? Math.min(gross, Number(cap[1]) * (cap[2].toLowerCase() === 'mo' ? 12 : 1)) : gross;
+  };
+  const tierValues = plans
+    ? [reward(Number(plans[1])), reward(Number(plans[2])) - Number(plans[3]) * 12]
+    : [reward(rate.max) - fee.min];
+  const best = Math.max(...tierValues) - foreign * fx.min / 100;
+  const conservative = Math.min(...tierValues) - foreign * fx.max / 100;
   return {
     kind: 'range',
     best: Math.round(best),
     conservative: Math.round(conservative),
-    minRateUnstated: rate.min === null,
+    minRateUnstated: false,
     oneOffExcluded: fee.oneOffExcluded,
   };
 }
 
 export const EARNINGS_CAVEAT =
-  'Headline rates before caps, tiers, staking requirements, one-off issuance fees and token price moves. Not advice.';
+  'Estimates use stated USD reward caps and paired plan fees when computable; eligibility, one-off fees and token price moves are excluded. Monthly spend is assumed constant. Not advice.';

@@ -61,12 +61,33 @@ describe('parseFxFee', () => {
 });
 
 describe('estimateEarnings', () => {
-  const card = { status: 'active', cashBack: '2-3%', annualFee: '$0-$100/yr', fxFee: '0-1%' };
+  const card = { status: 'active', cashBack: '2%', annualFee: '$0', fxFee: '0-1%' };
   it('computes range', () => {
-    // 1000/mo => 12000/yr; best 3% = 360 - 0 - 0; conservative 2% = 240 - 12000*0.5*1% = 60 - 100 -> 240-60-100 = 80
+    // $240 rewards, with $0 to $60 FX fees.
     expect(estimateEarnings(card, { monthlySpend: 1000, foreignSharePct: 50 })).toMatchObject({
-      kind: 'range', best: 360, conservative: 80,
+      kind: 'range', best: 240, conservative: 180,
     });
+  });
+  it('applies a monthly reward cap at and above the threshold', () => {
+    const capped = { ...card, bestFor: 'Credit mode: 2% cashback capped at $250/mo (issuer page).' };
+    expect(estimateEarnings(capped, { monthlySpend: 12500, foreignSharePct: 0 })).toMatchObject({ best: 3000, conservative: 3000 });
+    expect(estimateEarnings(capped, { monthlySpend: 20000, foreignSharePct: 0 })).toMatchObject({ best: 3000, conservative: 3000 });
+    expect(estimateEarnings(capped, { monthlySpend: 1000, foreignSharePct: 0 })).toMatchObject({ best: 240, conservative: 240 });
+  });
+  it('pairs stated tier fees with their rates and orders net outcomes', () => {
+    const tiered = { ...card, cashBack: '1-2%', annualFee: '$0-$29.99/mo', bestFor: 'Basic 1% free, Plus 2% at $29.99/mo; Prestige 4% at $999/yr is waitlisted' };
+    expect(estimateEarnings(tiered, { monthlySpend: 1000, foreignSharePct: 0 })).toMatchObject({ best: 120, conservative: -120 });
+    expect(estimateEarnings(tiered, { monthlySpend: 10000, foreignSharePct: 0 })).toMatchObject({ best: 2040, conservative: 1200 });
+  });
+  it.each([
+    { cashBack: 'Up to 5%' },
+    { cashBack: '0-4.5%', bestFor: 'CRO stakers' },
+    { cashBack: '2%', bestFor: 'cashback capped at an undisclosed amount' },
+    { cashBack: '4% / 6% / 10% USDT by M-Score tier (caps 100 / 300 / 800 USDT per month)' },
+    { cashBack: '2-3%', annualFee: '$0-$100/yr' },
+    { cashBack: '1-2%', annualFee: '$0-$25/mo', bestFor: 'Basic 1% free, Plus 2% at $29.99/mo' },
+  ])('does not guess missing or inconsistent terms: %o', changes => {
+    expect(estimateEarnings({ ...card, ...changes }, { monthlySpend: 1000, foreignSharePct: 0 }).kind).toBe('uncomputable');
   });
   it('inactive gets none', () => {
     expect(estimateEarnings({ ...card, status: 'inactive' }, { monthlySpend: 1000, foreignSharePct: 0 }).kind).toBe('none');
