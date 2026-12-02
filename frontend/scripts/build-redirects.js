@@ -34,6 +34,17 @@ for (const f of files) {
   list.forEach((e, i) => entries.push({ ...e, file: f, i }));
 }
 
+// Canonical comparison pages are generated from the current card scores.
+const compareDir = path.join(out, 'compare');
+if (fs.existsSync(compareDir)) {
+  for (const slug of fs.readdirSync(compareDir)) {
+    const parts = slug.split('-vs-');
+    if (parts.length === 2 && fs.existsSync(pagePath(`/compare/${slug}/`))) {
+      entries.push({ from: `/compare/${parts[1]}-vs-${parts[0]}/`, to: `/compare/${slug}/`, file: 'comparisons', i: slug });
+    }
+  }
+}
+
 const seen = new Set();
 const rules = [];
 for (const e of entries) {

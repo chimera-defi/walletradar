@@ -45,6 +45,10 @@ const redirectsDir = path.join(__dirname, '..', 'redirects');
 const entries = fs.existsSync(redirectsDir)
   ? fs.readdirSync(redirectsDir).filter((f) => f.endsWith('.json')).flatMap((f) => JSON.parse(fs.readFileSync(path.join(redirectsDir, f), 'utf8')))
   : [];
+for (const loc of locs) {
+  const match = new URL(loc).pathname.match(/^\/compare\/([^/]+)-vs-([^/]+)\/$/);
+  if (match) entries.push({ from: `/compare/${match[2]}-vs-${match[1]}/`, to: `/compare/${match[1]}-vs-${match[2]}/` });
+}
 for (const e of entries) {
   const stub = path.join(out, e.from.replace(/^\/+|\/+$/g, ''), 'index.html');
   if (!fs.existsSync(stub)) { siteProblems.push(`redirect stub missing for ${e.from}`); continue; }
