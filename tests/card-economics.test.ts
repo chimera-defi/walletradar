@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import fs from 'fs';
 import path from 'path';
 import {
@@ -73,6 +73,7 @@ describe('estimateEarnings', () => {
     expect(estimateEarnings(capped, { monthlySpend: 12500, foreignSharePct: 0 })).toMatchObject({ best: 3000, conservative: 3000 });
     expect(estimateEarnings(capped, { monthlySpend: 20000, foreignSharePct: 0 })).toMatchObject({ best: 3000, conservative: 3000 });
     expect(estimateEarnings(capped, { monthlySpend: 1000, foreignSharePct: 0 })).toMatchObject({ best: 240, conservative: 240 });
+    expect(estimateEarnings({ ...card, bestFor: 'rewards capped at $100/yr' }, { monthlySpend: 1000, foreignSharePct: 0 })).toMatchObject({ best: 100, conservative: 100 });
   });
   it('pairs stated tier fees with their rates and orders net outcomes', () => {
     const tiered = { ...card, cashBack: '1-2%', annualFee: '$0-$29.99/mo', bestFor: 'Basic 1% free, Plus 2% at $29.99/mo; Prestige 4% at $999/yr is waitlisted' };
@@ -80,14 +81,27 @@ describe('estimateEarnings', () => {
     expect(estimateEarnings(tiered, { monthlySpend: 10000, foreignSharePct: 0 })).toMatchObject({ best: 2040, conservative: 1200 });
   });
   it.each([
-    { cashBack: 'Up to 5%' },
     { cashBack: '0-4.5%', bestFor: 'CRO stakers' },
     { cashBack: '2%', bestFor: 'cashback capped at an undisclosed amount' },
     { cashBack: '4% / 6% / 10% USDT by M-Score tier (caps 100 / 300 / 800 USDT per month)' },
-    { cashBack: '2-3%', annualFee: '$0-$100/yr' },
     { cashBack: '1-2%', annualFee: '$0-$25/mo', bestFor: 'Basic 1% free, Plus 2% at $29.99/mo' },
   ])('does not guess missing or inconsistent terms: %o', changes => {
     expect(estimateEarnings({ ...card, ...changes }, { monthlySpend: 1000, foreignSharePct: 0 }).kind).toBe('uncomputable');
+  });
+  it.each([
+    [{ cashBack: '2-3%', annualFee: '$0-$100/yr' }, 360, 140],
+    [{ cashBack: 'Up to 5%' }, 600, 0],
+  ])('estimates unconditional ranges: %o', (changes, best, conservative) => {
+    expect(estimateEarnings({ ...card, ...changes }, { monthlySpend: 1000, foreignSharePct: 0 }))
+      .toMatchObject({ kind: 'range', best, conservative });
+  });
+  it('does not interpret an ATM withdrawal cap as a reward cap', () => {
+    expect(estimateEarnings({ ...card, bestFor: 'Free ATM withdrawals capped at $200/mo' },
+      { monthlySpend: 20000, foreignSharePct: 0 }).kind).toBe('uncomputable');
+  });
+  it.each(['staking required', 'stakeholders', 'tier', 'tiers', 'tiered', 'limit applies',
+    'max $100', 'on $500', 'per $500', 'first $500'])('refuses unsupported Best For condition: %s', bestFor => {
+    expect(estimateEarnings({ ...card, bestFor }, { monthlySpend: 1000, foreignSharePct: 0 }).kind).toBe('uncomputable');
   });
   it('inactive gets none', () => {
     expect(estimateEarnings({ ...card, status: 'inactive' }, { monthlySpend: 1000, foreignSharePct: 0 }).kind).toBe('none');
@@ -98,6 +112,15 @@ describe('estimateEarnings', () => {
 });
 
 describe('real CRYPTO_CARDS.md cells', () => {
+  it('keeps 25 of main\'s 26 estimates at the default inputs (crypto-com-visa states CRO staker tiers, so it is not computable)', async () => {
+    const cwd = vi.spyOn(process, 'cwd').mockReturnValue(path.resolve(__dirname, '../frontend'));
+    const { parseCryptoCards } = await import('../frontend/src/lib/wallet-data');
+    cwd.mockRestore();
+    const count = parseCryptoCards().filter(card =>
+      estimateEarnings(card, { monthlySpend: 1000, foreignSharePct: 20 }).kind === 'range'
+    ).length;
+    expect(count).toBeGreaterThanOrEqual(25);
+  });
   it('never throw', () => {
     const lines = fs.readFileSync(path.join(__dirname, '..', 'data', 'tables', 'CRYPTO_CARDS.md'), 'utf8').split('\n');
     let n = 0;

@@ -83,8 +83,6 @@ export type EarningsEstimate =
       /** Net per year in USD: best case (top rate, lowest fees) and conservative (lowest stated rate or 0, highest fees) */
       best: number;
       conservative: number;
-      /** True when no minimum cashback rate is stated, so the conservative case assumes 0% rewards */
-      minRateUnstated: boolean;
       oneOffExcluded: boolean;
     };
 
@@ -108,17 +106,14 @@ export function estimateEarnings(card: EarningsCard, input: EarningsInput): Earn
   const terms = `${card.cashBack} ${card.bestFor ?? ''}`;
   // The table's Basic/Plus wording pairs each rate with its actual plan fee.
   const plans = /Basic\s+(\d+(?:\.\d+)?)%\s+free,\s*Plus\s+(\d+(?:\.\d+)?)%\s+at\s+\$(\d+(?:\.\d+)?)\/mo/i.exec(terms);
-  const cap = /(?:cashback\s+)?capped\s+at\s+\$(\d+(?:\.\d+)?)\s*\/\s*(mo|yr)/i.exec(terms);
-  const hasConditions = /\b(?:cap(?:ped|s)?|tier|stak(?:e|ing|ers)|M-Score)\b/i.test(terms);
-  if ((hasConditions && !plans && !cap) || (/\btier\b/i.test(terms) && !plans) ||
-      /\b(?:stak(?:e|ing|ers)|M-Score)\b/i.test(terms) || /\*/.test(card.cashBack)) {
+  const cap = /(?:cashback|rewards?)\s+capped\s+at\s+\$(\d+(?:\.\d+)?)\s*\/\s*(mo|yr)/i.exec(terms);
+  const hasConditions = /\b(?:cap(?:ped|s)?|tiers?|tiered|stak\w*|M-Score|limit\w*)\b|\bmax\s+\$|\b(?:on|per|first)\s+\$\d/i.test(terms);
+  if ((hasConditions && !plans && !cap) || (/\b(?:tiers?|tiered)\b/i.test(terms) && !plans) ||
+      /\b(?:stak\w*|M-Score|limit\w*)\b|\bmax\s+\$/i.test(terms) || /\*/.test(card.cashBack)) {
     return { kind: 'uncomputable', reason: 'Cashback caps or tier requirements are incomplete' };
   }
-  if (/\b(?:on|per|first)\s+\$\d/i.test(card.cashBack)) {
+  if (/\b(?:on|per|first)\s+\$\d/i.test(terms)) {
     return { kind: 'uncomputable', reason: 'Cashback spend conditions are incomplete' };
-  }
-  if (!plans && (rate.min === null || rate.min !== rate.max || fee.min !== fee.max)) {
-    return { kind: 'uncomputable', reason: 'Cashback or fee tier terms are incomplete' };
   }
   if (plans && (Number(plans[1]) !== rate.min || Number(plans[2]) !== rate.max ||
       fee.min !== 0 || Math.abs(fee.max - Number(plans[3]) * 12) > 0.001)) {
@@ -136,14 +131,13 @@ export function estimateEarnings(card: EarningsCard, input: EarningsInput): Earn
   };
   const tierValues = plans
     ? [reward(Number(plans[1])), reward(Number(plans[2])) - Number(plans[3]) * 12]
-    : [reward(rate.max) - fee.min];
+    : [reward(rate.max) - fee.min, reward(rate.min ?? 0) - fee.max];
   const best = Math.max(...tierValues) - foreign * fx.min / 100;
   const conservative = Math.min(...tierValues) - foreign * fx.max / 100;
   return {
     kind: 'range',
     best: Math.round(best),
     conservative: Math.round(conservative),
-    minRateUnstated: false,
     oneOffExcluded: fee.oneOffExcluded,
   };
 }

@@ -603,7 +603,7 @@ function formatEstimate(e: EarningsEstimate): string {
   if (e.kind === 'uncomputable') return `Not computable: ${e.reason}`;
   const usd = (n: number) => `${n < 0 ? '-' : ''}$${Math.abs(n).toLocaleString('en-US')}`;
   const range = e.best === e.conservative ? usd(e.best) : `${usd(e.conservative)} to ${usd(e.best)}`;
-  return range + (e.minRateUnstated ? ' (min assumes 0% rewards)' : '') + (e.oneOffExcluded ? ' + excl. one-off fees' : '');
+  return range + (e.oneOffExcluded ? ' + excl. one-off fees' : '');
 }
 
 // ─── Ramp comparison ──────────────────────────────────────────────────────────
