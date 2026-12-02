@@ -40,11 +40,30 @@ for (const l of locs) {
   if (fs.readFileSync(f, 'utf8').includes('data-redirect-stub')) siteProblems.push(`<loc> is a redirect stub: ${l}`);
 }
 
+// Every canonical comparison image must point to an exported image file.
+for (const loc of locs.filter((l) => /^\/compare\/[^/]+\/$/.test(new URL(l).pathname))) {
+  const html = fs.readFileSync(pageFor(loc), 'utf8');
+  const images = [...html.matchAll(/<meta\s+property="og:image"\s+content="([^"]+)"/gi)];
+  if (!images.length) { siteProblems.push(`${loc}: missing og:image`); continue; }
+  for (const [, value] of images) {
+    try {
+      const image = new URL(value, loc);
+      if (image.origin !== new URL(loc).origin || !/\.(png|jpe?g|webp|gif|avif)$/i.test(image.pathname) || !fs.existsSync(path.join(out, decodeURIComponent(image.pathname)))) {
+        siteProblems.push(`${loc}: og:image does not resolve to an exported image file: ${value}`);
+      }
+    } catch { siteProblems.push(`${loc}: invalid og:image: ${value}`); }
+  }
+}
+
 // Redirects: every entry has a stub that points at an existing page; amplify-redirects.json parses.
 const redirectsDir = path.join(__dirname, '..', 'redirects');
 const entries = fs.existsSync(redirectsDir)
   ? fs.readdirSync(redirectsDir).filter((f) => f.endsWith('.json')).flatMap((f) => JSON.parse(fs.readFileSync(path.join(redirectsDir, f), 'utf8')))
   : [];
+for (const loc of locs) {
+  const match = new URL(loc).pathname.match(/^\/compare\/([^/]+)-vs-([^/]+)\/$/);
+  if (match) entries.push({ from: `/compare/${match[2]}-vs-${match[1]}/`, to: `/compare/${match[1]}-vs-${match[2]}/` });
+}
 for (const e of entries) {
   const stub = path.join(out, e.from.replace(/^\/+|\/+$/g, ''), 'index.html');
   if (!fs.existsSync(stub)) { siteProblems.push(`redirect stub missing for ${e.from}`); continue; }
