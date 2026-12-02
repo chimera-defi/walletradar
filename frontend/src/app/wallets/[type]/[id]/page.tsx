@@ -12,6 +12,7 @@ import { generateWalletKeywords, optimizeMetaDescription, generateBreadcrumbSche
 import { aboutBrandLabel, brand, withBrand } from '@/lib/brand';
 import { FreshnessBadge } from '@/components/FreshnessBadge';
 import { STALE_AFTER_DAYS } from '@/lib/card-freshness';
+import { getCardPairs } from '@/lib/card-comparisons';
 import type { CryptoCard, HardwareWallet, Ramp, SoftwareWallet, WalletData } from '@/types/wallets';
 
 const typeLabels: Record<WalletType, string> = {
@@ -467,6 +468,7 @@ export default async function WalletDetailPage({ params: paramsPromise }: { para
                 Date of the last check against the issuer&apos;s own page. Cards not rechecked for {STALE_AFTER_DAYS} days are marked stale.
               </p>
               <FreshnessBadge lastVerified={(wallet as CryptoCard).lastVerified} />
+              {getCardPairs().filter(pair => pair.a.id === wallet.id || pair.b.id === wallet.id).map(pair => <p key={pair.slug} className="mt-3"><Link className="text-primary hover:underline" href={`/compare/${pair.slug}/`}>Compare {pair.a.name} vs {pair.b.name}</Link></p>)}
             </div>
           )}
 

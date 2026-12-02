@@ -39,7 +39,8 @@ const compareDir = path.join(out, 'compare');
 if (fs.existsSync(compareDir)) {
   for (const slug of fs.readdirSync(compareDir)) {
     const parts = slug.split('-vs-');
-    if (parts.length === 2 && fs.existsSync(pagePath(`/compare/${slug}/`))) {
+    const index = pagePath(`/compare/${slug}/`);
+    if (parts.length === 2 && fs.existsSync(index) && !fs.readFileSync(index, 'utf8').includes('data-redirect-stub')) {
       entries.push({ from: `/compare/${parts[1]}-vs-${parts[0]}/`, to: `/compare/${slug}/`, file: 'comparisons', i: slug });
     }
   }

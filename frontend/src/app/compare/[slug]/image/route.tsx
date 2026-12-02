@@ -8,7 +8,7 @@ export function generateStaticParams() {
   return getCardPairs().map(({ slug }) => ({ slug }));
 }
 
-export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
+export async function GET(_request: Request, { params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const pair = getCardPairs().find(p => p.slug === slug);
   if (!pair) throw new Error(`Unknown comparison: ${slug}`);

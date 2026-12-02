@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getCardPairs } from '@/lib/card-comparisons';
 import { brand } from '@/lib/brand';
+import { FreshnessBadge } from '@/components/FreshnessBadge';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -17,8 +18,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title = `${pair.a.name} vs ${pair.b.name}: Crypto Card Comparison`;
   const description = `Compare ${pair.a.name} and ${pair.b.name} on scores, fees, rewards and availability.`;
   const url = `${brand.baseUrl}/compare/${pair.slug}/`;
-  const image = `${url}opengraph-image`;
-  return { title, description, alternates: { canonical: url }, openGraph: { title, description, url, images: [image] }, twitter: { card: 'summary_large_image', title, description, images: [image] } };
+  const image = `${url}image.png`;
+  return { title, description, alternates: { canonical: url }, openGraph: { type: 'website', siteName: brand.displayName, title, description, url, images: [{ url: image, width: 1200, height: 630 }] }, twitter: { card: 'summary_large_image', title, description, images: [image] } };
 }
 
 export default async function ComparePage({ params }: Props) {
@@ -40,6 +41,7 @@ export default async function ComparePage({ params }: Props) {
       <thead><tr><th className="border-b border-border p-3">Feature</th>{[a, b].map(card => <th className="border-b border-border p-3" key={card.id}><Link className="underline" href={`/wallets/cards/${card.id}/`}>{card.name}</Link></th>)}</tr></thead>
       <tbody>{fields.map(([label, left, right]) => <tr key={label}><th className="border-b border-border p-3">{label}</th><td className="border-b border-border p-3">{left}</td><td className="border-b border-border p-3">{right}</td></tr>)}</tbody>
     </table></div>
+    <div className="mt-6"><h2 className="font-semibold">Last verified</h2>{[a, b].map(card => <p key={card.id} className="mt-2">{card.name}: <FreshnessBadge lastVerified={card.lastVerified} /></p>)}</div>
     <p className="mt-6">Sources: {[a, b].map((card, i) => <span key={card.id}>{i > 0 && ' · '}{card.providerUrl ? <a className="underline" href={card.providerUrl}>{card.name}</a> : card.name}</span>)}</p>
   </main>;
 }
