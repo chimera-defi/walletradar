@@ -111,6 +111,14 @@ describe('estimateEarnings', () => {
   });
 });
 
+describe('minimum rate disclosure', () => {
+  it('flags an unstated minimum rate', () => {
+    const e = estimateEarnings({ status: 'active', cashBack: 'Up to 5%', annualFee: '$0', fxFee: '0-1%' }, { monthlySpend: 1000, foreignSharePct: 0 });
+    expect(e.kind).toBe('range');
+    if (e.kind === 'range') expect(e.minRateUnstated).toBe(true);
+  });
+});
+
 describe('real CRYPTO_CARDS.md cells', () => {
   it('keeps 25 of main\'s 26 estimates at the default inputs (crypto-com-visa states CRO staker tiers, so it is not computable)', async () => {
     const cwd = vi.spyOn(process, 'cwd').mockReturnValue(path.resolve(__dirname, '../frontend'));

@@ -83,6 +83,8 @@ export type EarningsEstimate =
       /** Net per year in USD: best case (top rate, lowest fees) and conservative (lowest stated rate or 0, highest fees) */
       best: number;
       conservative: number;
+      /** True when no minimum cashback rate is stated, so the conservative case assumes 0% rewards */
+      minRateUnstated: boolean;
       oneOffExcluded: boolean;
     };
 
@@ -138,6 +140,7 @@ export function estimateEarnings(card: EarningsCard, input: EarningsInput): Earn
     kind: 'range',
     best: Math.round(best),
     conservative: Math.round(conservative),
+    minRateUnstated: !plans && rate.min === null,
     oneOffExcluded: fee.oneOffExcluded,
   };
 }
