@@ -13,6 +13,7 @@ import { aboutBrandLabel, brand, withBrand } from '@/lib/brand';
 import { FreshnessBadge } from '@/components/FreshnessBadge';
 import { AffiliateDisclosure } from '@/components/AffiliateDisclosure';
 import { ProductLink } from '@/components/ProductLink';
+import { SponsorSlot } from '@/components/SponsorSlot';
 import { resolveOutbound } from '@/lib/outbound';
 import { STALE_AFTER_DAYS } from '@/lib/card-freshness';
 import { getCardPairs } from '@/lib/card-comparisons';
@@ -606,6 +607,7 @@ export default async function WalletDetailPage({ params: paramsPromise }: { para
               <AffiliateDisclosure show={resolveOutbound(wallet.providerUrl).sponsored} />
             </div>
           )}
+          <SponsorSlot place="detail" />
         </aside>
       </section>
     </div>

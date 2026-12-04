@@ -11,6 +11,7 @@ import {
   type FilterState,
   type SortState,
 } from '@/components/WalletFilters';
+import { SponsorSlot } from '@/components/SponsorSlot';
 import { WalletTable } from '@/components/WalletTable';
 import type { CryptoCard, HardwareWallet, Ramp, SoftwareWallet, WalletData } from '@/types/wallets';
 import {
@@ -906,6 +907,8 @@ export function ExploreContent({
       />
 
       </div>{/* end tabpanel */}
+
+      <SponsorSlot place="explore" />
 
       {showBackToTop && (
         <button

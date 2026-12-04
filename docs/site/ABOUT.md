@@ -29,7 +29,7 @@ Our research draws from:
 Crypto product research is crowded with sponsored lists, opaque rankings, and copied marketing claims. Wallet Radar aims to be a disclosure-first alternative:
 
 - **Independent scoring** - No provider can pay for rank, inclusion, or methodology changes
-- **Clear disclosures** - A link that can earn us a commission is marked "affiliate" next to the link
+- **Clear disclosures** - A link that can earn us a commission is marked "affiliate" next to the link, and a paid placement is labelled "Sponsor"
 - **No pay-to-rank** - Commercial considerations must stay separate from research conclusions
 - **Source-available code** - View and audit our methodology on GitHub. Licensed under the [Business Source License 1.1](https://github.com/chimera-defi/walletradar/blob/main/LICENSE); not open source.
 - **Community-driven** - Contribute corrections and improvements via public GitHub Issues

@@ -37,7 +37,7 @@ try {
     const when = row[date] || '';
     const day = /^\d{13}$/.test(when) ? new Date(Number(when)).toISOString().slice(0, 10)
       : when.match(/^\d{4}-\d{2}-\d{2}(?=$|[T ])/)?.[0];
-    if (!day || !/^(?:[a-z0-9-]+\.)+[a-z][a-z0-9-]*$/i.test(host) || !['table', 'compare', 'detail'].includes(place)) continue;
+    if (!day || !/^(?:[a-z0-9-]+\.)+[a-z][a-z0-9-]*$/i.test(host) || !/^(?:table|compare|detail|sponsor-(?:detail|explore|article))$/.test(place)) continue;
     const key = `${day},${host.toLowerCase()},${place}`;
     counts.set(key, (counts.get(key) || 0) + 1);
   }

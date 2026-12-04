@@ -1,4 +1,4 @@
-# Affiliate links
+# Affiliate links and sponsor slots
 
 `frontend/src/lib/outbound-links.json` lists the vendors whose product links can carry a tracking link. `link: null` means the plain official link is used.
 
@@ -12,8 +12,11 @@
 - Scoring, sorting and inclusion never read this file; `tests/outbound.test.ts` checks it.
 - No redirect pages and no third-party ad scripts. The domain had a malware false positive (#57), and the CSP blocks them.
 
+## Sponsor slots
+`frontend/src/lib/sponsors.json` has three slots: `detail` (end of a product page's sidebar), `explore` (below the results) and `article` (end of an article). `null` shows nothing. To sell one, set it to `{ "name": "...", "text": "...", "url": "https://..." }` and set it back to `null` when the booking ends. It is one text link labelled "Sponsor": no script, image or iframe. A sponsor gets no say in scores, ranks or text.
+
 ## Click counts
-A click on a product link requests `/click.txt?h=<host>&p=<place>` from this site. It sets no cookie and sends no identifier. Counts come from the Amplify access log (Amplify console, Monitoring, Access logs, download CSV):
+A click on a product or sponsor link requests `/click.txt?h=<host>&p=<place>` from this site. It sets no cookie and sends no identifier. Counts come from the Amplify access log (Amplify console, Monitoring, Access logs, download CSV):
 
 `bun scripts/count_clicks.js <access-log.csv>`
 

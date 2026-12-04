@@ -33,10 +33,20 @@ test('every configured link is HTTPS', () => {
   }
 });
 
+test('every sold sponsor slot has a name, text and HTTPS url', () => {
+  const slots: Record<string, { name: string; text: string; url: string } | null> = JSON.parse(
+    readFileSync(new URL('../frontend/src/lib/sponsors.json', import.meta.url), 'utf8'),
+  );
+  expect(Object.keys(slots)).toEqual(['detail', 'explore', 'article']);
+  for (const slot of Object.values(slots)) {
+    if (slot) expect([!!slot.name, !!slot.text, new URL(slot.url).protocol]).toEqual([true, true, 'https:']);
+  }
+});
+
 test('scoring and sorting are independent of outbound links', () => {
   const lib = new URL('../frontend/src/lib/', import.meta.url);
   const filters = readdirSync(lib).filter(name => /^wallet-filtering.*\.ts$/.test(name));
   const files = ['scoring.js', 'score-utils.ts', 'wallet-data.ts', ...filters].map(name => new URL(name, lib));
   files.push(new URL('../scripts/sync_table_scores.js', import.meta.url));
-  for (const file of files) expect(readFileSync(file, 'utf8'), file.pathname).not.toMatch(/outbound/i);
+  for (const file of files) expect(readFileSync(file, 'utf8'), file.pathname).not.toMatch(/outbound|sponsors/i);
 });

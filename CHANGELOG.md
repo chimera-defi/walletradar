@@ -5,6 +5,7 @@ Status changes, recommendation changes, data corrections and docs changes. Newes
 ## 2026-12-04
 
 - **Affiliate links, switched off.** `frontend/src/lib/outbound-links.json` lists the vendors with a public affiliate or referral program. Every link is still the plain official one. When a tracking link is added, the product link is labelled "affiliate", gets `rel="sponsored noopener"`, and a disclosure line appears. Scores and ranks never read the file. Product clicks are counted from the site's own access log, without cookies or identifiers. How it works: `docs/AFFILIATE_LINKS.md`. About updated.
+- **Sponsor slots, empty.** Product pages, Explore and articles each have one slot for a text link labelled "Sponsor". An unsold slot shows nothing. No ad scripts.
 
 ## 2026-11-21
 

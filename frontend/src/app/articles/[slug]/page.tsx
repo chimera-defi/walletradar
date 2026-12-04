@@ -7,6 +7,7 @@ import { getArticleBySlug, getArticleSlugs, getRelatedArticles } from '@/lib/art
 import { calculateReadingTime, formatReadingTime, optimizeMetaDescription, extractFAQsFromMarkdown, extractHowToSteps, generateFAQSchema, generateHowToSchema, generateBreadcrumbSchema, getOgImagePath } from '@/lib/seo';
 import { EnhancedMarkdownRenderer } from '@/components/EnhancedMarkdownRenderer';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
+import { SponsorSlot } from '@/components/SponsorSlot';
 import { SocialShare } from '@/components/SocialShare';
 import { brand, withBrand } from '@/lib/brand';
 
@@ -245,6 +246,7 @@ export default async function ArticlePage({ params: paramsPromise }: PageProps) 
                 Back to Articles
               </Link>
             </footer>
+            <div className="mt-8"><SponsorSlot place="article" /></div>
           </article>
 
           {/* Sidebar */}
