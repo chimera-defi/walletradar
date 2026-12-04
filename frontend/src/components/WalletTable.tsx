@@ -3,6 +3,8 @@
 import { ExternalLink, Shield, Zap, AlertTriangle } from 'lucide-react';
 import { Github } from './BrandIcons';
 import { FreshnessBadge } from '@/components/FreshnessBadge';
+import { AffiliateDisclosure } from '@/components/AffiliateDisclosure';
+import { ProductLink } from '@/components/ProductLink';
 import { AttributeChips, cardAttributeViews, walletAttributeViews } from '@/components/AttributeBadges';
 import Link from 'next/link';
 import { Tooltip, HeaderTooltip } from '@/components/Tooltip';
@@ -295,15 +297,14 @@ function HardwareWalletItem({
               </a>
             )}
             {wallet.url && (
-              <a
+              <ProductLink
                 href={wallet.url}
-                target="_blank"
-                rel="noopener noreferrer"
+                place="table"
                 className="text-muted-foreground hover:text-foreground"
  aria-label="Official website (opens in new tab)"
               >
                 <ExternalLink className="h-4 w-4" />
-              </a>
+              </ProductLink>
             )}
           </div>
         </td>
@@ -368,15 +369,14 @@ function HardwareWalletItem({
           </a>
         )}
         {wallet.url && (
-          <a
+          <ProductLink
             href={wallet.url}
-            target="_blank"
-            rel="noopener noreferrer"
+            place="table"
             className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 text-sm"
           >
             <ExternalLink className="h-4 w-4" />
             Website
-          </a>
+          </ProductLink>
         )}
       </div>
     </WalletItemCard>
@@ -416,15 +416,14 @@ function CryptoCardItem({
               {card.name}
             </Link>
             {card.providerUrl && (
-              <a
+              <ProductLink
                 href={card.providerUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                place="table"
                 className="text-muted-foreground hover:text-foreground"
  aria-label="Official website (opens in new tab)"
               >
                 <ExternalLink className="h-3 w-3" />
-              </a>
+              </ProductLink>
             )}
           </div>
           <div className="text-sm text-muted-foreground">{card.bestFor}</div>
@@ -489,15 +488,14 @@ function CryptoCardItem({
             {card.name}
           </Link>
           {card.providerUrl && (
-            <a
+            <ProductLink
               href={card.providerUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+              place="table"
               className="text-muted-foreground hover:text-foreground"
  aria-label="Official website (opens in new tab)"
             >
               <ExternalLink className="h-3 w-3" />
-            </a>
+            </ProductLink>
           )}
         </div>
       }
@@ -538,15 +536,14 @@ function CryptoCardItem({
           </span>
         </Tooltip>
         {card.providerUrl && (
-          <a
+          <ProductLink
             href={card.providerUrl}
-            target="_blank"
-            rel="noopener noreferrer"
+            place="table"
             className="text-primary hover:underline inline-flex items-center gap-1"
           >
             Apply
             <ExternalLink className="h-3 w-3" />
-          </a>
+          </ProductLink>
         )}
       </div>
     </WalletItemCard>
@@ -639,16 +636,15 @@ function RampItem({
         </td>
         <td className="py-3 px-4">
           {ramp.url && (
-            <a
+            <ProductLink
               href={ramp.url}
-              target="_blank"
-              rel="noopener noreferrer"
+              place="table"
               className="text-muted-foreground hover:text-foreground"
               title={`Visit ${ramp.name} website`}
  aria-label="Official website (opens in new tab)"
             >
               <ExternalLink className="h-4 w-4" />
-            </a>
+            </ProductLink>
           )}
         </td>
       </tr>
@@ -717,15 +713,14 @@ function RampItem({
 
       <div className="flex items-center justify-between text-sm mb-3">
         {ramp.url && (
-          <a
+          <ProductLink
             href={ramp.url}
-            target="_blank"
-            rel="noopener noreferrer"
+            place="table"
             className="text-primary hover:underline inline-flex items-center gap-1"
           >
             Visit Website
             <ExternalLink className="h-3 w-3" />
-          </a>
+          </ProductLink>
         )}
       </div>
     </WalletItemCard>
@@ -766,6 +761,7 @@ export function WalletTable<T extends WalletData>({
   if (viewMode === 'table') {
     return (
       <>
+        {type !== 'software' && <AffiliateDisclosure />}
         <p className="mb-2 text-xs text-muted-foreground sm:hidden">
           Swipe horizontally to view all columns.
         </p>
@@ -963,6 +959,7 @@ export function WalletTable<T extends WalletData>({
   // Grid view
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      {type !== 'software' && <AffiliateDisclosure />}
       {wallets.map(wallet => {
         const isSelected = selectedIds.includes(wallet.id);
         if (type === 'software') {
