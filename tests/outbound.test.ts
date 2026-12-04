@@ -1,9 +1,13 @@
-import { readFileSync, readdirSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
 import { expect, test, vi } from 'vitest';
 import { hasAffiliateLinks, resolveOutbound } from '../frontend/src/lib/outbound';
 
 vi.mock('../frontend/src/lib/outbound-links.json', () => ({ default: {
   'keyst.one': { vendor: 'Keystone', link: null },
+  'trezor.io/card': { vendor: 'Trezor', link: null },
   'trezor.io': { vendor: 'Trezor', link: 'https://tracking.example/trezor' },
   'ledger.com': { vendor: 'Ledger', link: 'http://tracking.example/ledger' },
 } }));
@@ -33,10 +37,28 @@ test('every configured link is HTTPS', () => {
   }
 });
 
-test('scoring and sorting are independent of outbound links', () => {
-  const lib = new URL('../frontend/src/lib/', import.meta.url);
-  const filters = readdirSync(lib).filter(name => /^wallet-filtering.*\.ts$/.test(name));
-  const files = ['scoring.js', 'score-utils.ts', 'wallet-data.ts', ...filters].map(name => new URL(name, lib));
-  files.push(new URL('../scripts/sync_table_scores.js', import.meta.url));
-  for (const file of files) expect(readFileSync(file, 'utf8'), file.pathname).not.toMatch(/outbound/i);
+test('a host/path entry wins over the host entry', () => {
+  expect(resolveOutbound('https://trezor.io/card/').sponsored).toBe(false);
+  expect(resolveOutbound('https://trezor.io/card/more').sponsored).toBe(true);
+});
+
+test('only the link components read affiliate data, so no score or rank can', () => {
+  const root = new URL('../', import.meta.url).pathname;
+  const files = ['frontend/src', 'scripts', 'frontend/scripts'].flatMap(dir =>
+    (readdirSync(root + dir, { recursive: true }) as string[]).map(name => `${dir}/${name}`));
+  const readers = files.filter(f => /\.(?:[jt]sx?|[cm]js)$/.test(f) && /\/outbound(?:-links\.json)?['"]/.test(readFileSync(root + f, 'utf8')));
+  expect(readers.sort()).toEqual([
+    'frontend/src/components/AffiliateDisclosure.tsx', 'frontend/src/components/ProductLink.tsx', 'frontend/src/lib/outbound.ts',
+  ]);
+});
+
+test('click counts read the Amplify access-log format', () => {
+  const log = join(mkdtempSync(join(tmpdir(), 'clicks-')), 'log.csv');
+  writeFileSync(log, 'date,time,c-ip,cs-method,cs-uri-stem,cs-uri-query,sc-status\n'
+    + '2026-12-05,10:00:00,192.0.2.1,GET,/click.txt,h=trezor.io&p=table,200\n'
+    + '2026-12-05,10:01:00,192.0.2.1,GET,/click.txt,h=trezor.io&p=table,304\n'
+    + '2026-12-05,10:02:00,192.0.2.1,GET,/explore/,-,200\n');
+  const script = new URL('../scripts/count_clicks.js', import.meta.url).pathname;
+  expect(execFileSync(process.execPath, [script, log], { encoding: 'utf8' })).toBe('day,host,place,clicks\n2026-12-05,trezor.io,table,2\n');
+  rmSync(dirname(log), { recursive: true });
 });

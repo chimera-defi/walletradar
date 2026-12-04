@@ -39,7 +39,7 @@ export function EducationalDisclaimerBanner() {
         <div className="flex-1 text-sm">
           <p className="font-semibold">Educational Research &amp; Data Only</p>
           <p className="text-muted-foreground">
-            No login pages, no wallet connections, no tracking. All data is public and verifiable.{' '}
+            No login pages, no wallet connections, no seed phrases. All data is public and verifiable.{' '}
             <Link href="/docs/about" className="underline text-foreground hover:text-primary">
               Why we&apos;re not phishing
             </Link>

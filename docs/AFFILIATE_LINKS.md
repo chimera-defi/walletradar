@@ -4,8 +4,10 @@
 
 ## Turn one on
 1. Join the vendor's program and copy the tracking link it issues.
-2. Paste it as that vendor's `link` (full `https://` URL) and open a PR. The "affiliate" label, `rel="sponsored noopener"` and the disclosure line appear by themselves.
+2. Paste it as that vendor's `link` (full `https://` URL) and open a PR. The "paid link" label, `rel="sponsored noopener"` and the disclosure line appear by themselves.
 3. Add a [CHANGELOG.md](../CHANGELOG.md) line.
+
+One entry covers every product link on that host. To cover or exclude a single page, add a `host/path` entry, such as `gate.com/card`.
 
 ## Rules
 - Only "visit site" links on product rows and product pages. Source links, articles and structured data stay plain.

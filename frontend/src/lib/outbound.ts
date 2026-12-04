@@ -18,8 +18,12 @@ function isHttpsLink(link: string | null): link is string {
 export const hasAffiliateLinks = Object.values(links).some(({ link }) => isHttpsLink(link));
 
 export function resolveOutbound(url: string) {
-  const host = parseWebUrl(url)?.hostname.replace(/^www\./, '') ?? '';
-  const link = Object.hasOwn(links, host) ? links[host].link : null;
+  const parsed = parseWebUrl(url);
+  const host = parsed?.hostname.replace(/^www\./, '') ?? '';
+  // A "host/path" entry covers one product page and wins over the whole-host entry.
+  const page = host + (parsed?.pathname.replace(/\/$/, '') ?? '');
+  const key = [page, host].find(k => Object.hasOwn(links, k));
+  const link = key ? links[key].link : null;
   return isHttpsLink(link)
     ? { href: link, host, sponsored: true, rel: 'sponsored noopener' }
     : { href: url, host, sponsored: false, rel: 'noopener noreferrer' };

@@ -4,11 +4,11 @@ Status changes, recommendation changes, data corrections and docs changes. Newes
 
 ## 2026-12-04
 
-- **Affiliate links, switched off.** `frontend/src/lib/outbound-links.json` lists the vendors with a public affiliate or referral program. Every link is still the plain official one. When a tracking link is added, the product link is labelled "affiliate", gets `rel="sponsored noopener"`, and a disclosure line appears. Scores and ranks never read the file. Product clicks are counted from the site's own access log, without cookies or identifiers. How it works: `docs/AFFILIATE_LINKS.md`. About updated.
+- **Affiliate links, switched off.** `frontend/src/lib/outbound-links.json` lists the vendors whose links could earn a commission. Every link is still the plain official one. When a tracking link is added, the product link is labelled "paid link", gets `rel="sponsored noopener"`, and a disclosure line appears. Scores and ranks never read the file. Product clicks are counted from the site's own access log, without cookies or identifiers. How it works: `docs/AFFILIATE_LINKS.md`. About and the home page no longer say "no tracking": the site uses Google Analytics.
 
 ## 2026-11-21
 
-- **Licence.** Wallet Radar is now licensed under the Business Source License 1.1 (`LICENSE`): source available, not open source. No Additional Use Grant; each version changes to Apache License 2.0 on 2030-11-21 or four years after it is first publicly distributed under BUSL-1.1, whichever comes first. README, frontend README and About updated. CONTRIBUTING has ground rules, the pre-PR checks and the licence of contributions.
+- **Licence.** Wallet Radar is now licensed under the Business Source License 1.1 (`LICENSE`): source available, not open source. No Additional Use Grant; each version changes to Apache License 2.0 on 2030-11-21 or four years after it is first publicly distributed under BUSL-1.1, whichever comes first. README, frontend README and About and the home page no longer say "no tracking": the site uses Google Analytics. CONTRIBUTING has ground rules, the pre-PR checks and the licence of contributions.
 
 ## 2026-11-20
 

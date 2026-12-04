@@ -24,7 +24,7 @@ try {
   const column = (...names) => names.map(name => headers.indexOf(name)).find(index => index >= 0) ?? -1;
   const date = column('date', 'request_date', 'timestamp', 'request_timestamp', 'event_timestamp');
   const path = column('path', 'uri', 'uri_stem', 'cs_uri_stem', 'request_path', 'request_uri');
-  const query = column('query_string');
+  const query = column('query_string', 'cs_uri_query');
   const missing = [[date, 'date'], [path, 'path'], [query, 'query_string']].filter(([index]) => index < 0);
   if (missing.length) throw new Error(`Missing required CSV columns: ${missing.map(([, name]) => name).join(', ')}`);
 
