@@ -37,18 +37,29 @@ test('every configured link is HTTPS', () => {
   }
 });
 
+test('every sold sponsor slot has a name, text and HTTPS url', () => {
+  const slots: Record<string, { name: string; text: string; url: string } | null> = JSON.parse(
+    readFileSync(new URL('../frontend/src/lib/sponsors.json', import.meta.url), 'utf8'),
+  );
+  expect(Object.keys(slots)).toEqual(['detail', 'explore', 'article']);
+  for (const slot of Object.values(slots)) {
+    if (slot) expect([!!slot.name, !!slot.text, new URL(slot.url).protocol]).toEqual([true, true, 'https:']);
+  }
+});
+
 test('a host/path entry wins over the host entry', () => {
   expect(resolveOutbound('https://trezor.io/card/').sponsored).toBe(false);
   expect(resolveOutbound('https://trezor.io/card/more').sponsored).toBe(true);
 });
 
-test('only the link components read affiliate data, so no score or rank can', () => {
+test('only the link components read affiliate or sponsor data, so no score or rank can', () => {
   const root = new URL('../', import.meta.url).pathname;
   const files = ['frontend/src', 'scripts', 'frontend/scripts'].flatMap(dir =>
     (readdirSync(root + dir, { recursive: true }) as string[]).map(name => `${dir}/${name}`));
-  const readers = files.filter(f => /\.(?:[jt]sx?|[cm]js)$/.test(f) && /\/outbound(?:-links\.json)?['"]/.test(readFileSync(root + f, 'utf8')));
+  const readers = files.filter(f => /\.(?:[jt]sx?|[cm]js)$/.test(f) && /\/(?:outbound(?:-links\.json)?|sponsors\.json)['"]/.test(readFileSync(root + f, 'utf8')));
   expect(readers.sort()).toEqual([
-    'frontend/src/components/AffiliateDisclosure.tsx', 'frontend/src/components/ProductLink.tsx', 'frontend/src/lib/outbound.ts',
+    'frontend/src/components/AffiliateDisclosure.tsx', 'frontend/src/components/ProductLink.tsx',
+    'frontend/src/components/SponsorSlot.tsx', 'frontend/src/lib/outbound.ts',
   ]);
 });
 

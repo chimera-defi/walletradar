@@ -5,7 +5,7 @@ Maintainer docs. Datasets live in `data/tables/` (the five tables and their `*_D
 | Doc | What it is |
 |---|---|
 | [ADDING_A_CATEGORY.md](./ADDING_A_CATEGORY.md) | Checklist for adding a whole new comparison category |
-| [AFFILIATE_LINKS.md](./AFFILIATE_LINKS.md) | How affiliate links are added, labelled and counted |
+| [AFFILIATE_LINKS.md](./AFFILIATE_LINKS.md) | How affiliate links and sponsor slots are added, labelled and counted |
 | [AMPLIFY_DIAGNOSIS.md](./AMPLIFY_DIAGNOSIS.md) | Amplify deploy stall diagnosis and the operator repoint steps (live until confirmed) |
 | [CARD_RESWEEP_RUNBOOK.md](./CARD_RESWEEP_RUNBOOK.md) | Weekly crypto card re-sweep procedure |
 | [MERCHANT_FEED.md](./MERCHANT_FEED.md) | Merchant Center feed: pricing sources and exclusions |
