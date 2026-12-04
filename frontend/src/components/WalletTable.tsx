@@ -5,7 +5,6 @@ import { Github } from './BrandIcons';
 import { FreshnessBadge } from '@/components/FreshnessBadge';
 import { AffiliateDisclosure } from '@/components/AffiliateDisclosure';
 import { ProductLink } from '@/components/ProductLink';
-import { hasAffiliateLinks } from '@/lib/outbound';
 import { AttributeChips, cardAttributeViews, walletAttributeViews } from '@/components/AttributeBadges';
 import Link from 'next/link';
 import { Tooltip, HeaderTooltip } from '@/components/Tooltip';
@@ -762,7 +761,7 @@ export function WalletTable<T extends WalletData>({
   if (viewMode === 'table') {
     return (
       <>
-        <AffiliateDisclosure show={hasAffiliateLinks && type !== 'software'} />
+        {type !== 'software' && <AffiliateDisclosure />}
         <p className="mb-2 text-xs text-muted-foreground sm:hidden">
           Swipe horizontally to view all columns.
         </p>
@@ -960,7 +959,7 @@ export function WalletTable<T extends WalletData>({
   // Grid view
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-      <AffiliateDisclosure show={hasAffiliateLinks && type !== 'software'} />
+      {type !== 'software' && <AffiliateDisclosure />}
       {wallets.map(wallet => {
         const isSelected = selectedIds.includes(wallet.id);
         if (type === 'software') {

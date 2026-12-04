@@ -14,7 +14,6 @@ import { FreshnessBadge } from '@/components/FreshnessBadge';
 import { AffiliateDisclosure } from '@/components/AffiliateDisclosure';
 import { ProductLink } from '@/components/ProductLink';
 import { SponsorSlot } from '@/components/SponsorSlot';
-import { resolveOutbound } from '@/lib/outbound';
 import { STALE_AFTER_DAYS } from '@/lib/card-freshness';
 import { getCardPairs } from '@/lib/card-comparisons';
 import type { CryptoCard, HardwareWallet, Ramp, SoftwareWallet, WalletData } from '@/types/wallets';
@@ -589,7 +588,7 @@ export default async function WalletDetailPage({ params: paramsPromise }: { para
                 Visit {wallet.name}
                 <ExternalLink className="h-4 w-4" />
               </ProductLink>
-              <AffiliateDisclosure show={resolveOutbound(wallet.url).sponsored} />
+              <AffiliateDisclosure href={wallet.url} />
             </div>
           )}
 
@@ -604,7 +603,7 @@ export default async function WalletDetailPage({ params: paramsPromise }: { para
                 Visit {wallet.name}
                 <ExternalLink className="h-4 w-4" />
               </ProductLink>
-              <AffiliateDisclosure show={resolveOutbound(wallet.providerUrl).sponsored} />
+              <AffiliateDisclosure href={wallet.providerUrl} />
             </div>
           )}
           <SponsorSlot place="detail" />

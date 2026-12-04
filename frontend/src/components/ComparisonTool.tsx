@@ -12,7 +12,6 @@ import { estimateEarnings, EARNINGS_CAVEAT, type EarningsEstimate } from '@/lib/
 import { FreshnessBadge } from '@/components/FreshnessBadge';
 import { AffiliateDisclosure } from '@/components/AffiliateDisclosure';
 import { ProductLink } from '@/components/ProductLink';
-import { hasAffiliateLinks } from '@/lib/outbound';
 import type { CryptoCard, HardwareWallet, Ramp, ScoreBreakdownEntry, SoftwareWallet, SupportedChains, WalletData } from '@/types/wallets';
 
 function ChainSupportDisplay({ chains }: { chains: SupportedChains }) {
@@ -916,7 +915,7 @@ export function ComparisonTool({
       </div>
 
       {/* Comparison table */}
-      <AffiliateDisclosure show={hasAffiliateLinks && type !== 'software'} />
+      {type !== 'software' && <AffiliateDisclosure />}
       <p className="text-xs text-muted-foreground sm:hidden">
         Swipe horizontally to compare all columns.
       </p>

@@ -29,7 +29,7 @@ Our research draws from:
 Crypto product research is crowded with sponsored lists, opaque rankings, and copied marketing claims. Wallet Radar aims to be a disclosure-first alternative:
 
 - **Independent scoring** - No provider can pay for rank, inclusion, or methodology changes
-- **Clear disclosures** - A link that can earn us a commission is marked "affiliate" next to the link, and a paid placement is labelled "Sponsor"
+- **Clear disclosures** - A link that can earn us a commission is marked "paid link" next to the link, and a paid placement is labelled "Sponsor"
 - **No pay-to-rank** - Commercial considerations must stay separate from research conclusions
 - **Source-available code** - View and audit our methodology on GitHub. Licensed under the [Business Source License 1.1](https://github.com/chimera-defi/walletradar/blob/main/LICENSE); not open source.
 - **Community-driven** - Contribute corrections and improvements via public GitHub Issues
@@ -64,14 +64,15 @@ Wallet Radar is **educational research only**. We explicitly do NOT:
 - Have login pages, wallet connections, or credential collection
 - Ask for passwords, seed phrases, or private keys
 - Sell rankings or inclusion in our comparisons
-- Collect personal data or track users
+
+**What we count:** Google Analytics counts visits and outbound clicks, and sets cookies. Separately, clicks on product links are counted from our own server log, with no added identifier.
 
 **Always verify important information directly with official sources** before making security-critical decisions with your cryptocurrency.
 
 ## Common Questions
 
 **Q: Are you affiliated with any wallet providers?**
-A: No provider can pay for ranking or inclusion. Some "visit site" links may be affiliate links: if you buy or sign up through one, Wallet Radar may earn a commission at no extra cost to you. Each one is marked "affiliate". The scoring code cannot read which links pay.
+A: No provider can pay for ranking or inclusion. Some "visit site" links may be affiliate links: if you buy or sign up through one, Wallet Radar may earn a commission at no extra cost to you. Each one is marked "paid link". Scores never use which links pay; an automated test checks it.
 
 **Q: Why was I warned about phishing?**
 A: This is a false positive. Chrome's Safe Browsing uses heuristics that sometimes incorrectly flag new educational sites about wallets and cryptocurrencies. This is NOT a security issue with our site. We do NOT phish for passwords, collect wallets, or have login pages. We are working to improve our domain reputation through backlinks, age, and transparency. See our [security information](/.well-known/security.txt) for verification.

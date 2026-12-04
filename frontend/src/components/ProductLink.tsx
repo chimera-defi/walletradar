@@ -17,7 +17,7 @@ export function ProductLink({ href, place, children, 'aria-label': label, onClic
       href={link.href}
       target="_blank"
       rel={link.rel}
-      aria-label={link.sponsored && label !== undefined ? `${label} (affiliate)` : label}
+      aria-label={link.sponsored && label !== undefined ? `${label} (paid link)` : label}
       onClick={event => {
         onClick?.(event);
         if (link.host && !event.defaultPrevented) void countClick(link.host, place);
@@ -27,7 +27,7 @@ export function ProductLink({ href, place, children, 'aria-label': label, onClic
         if (link.host && event.button === 1 && !event.defaultPrevented) void countClick(link.host, place);
       }}
     >
-      {children}{link.sponsored && <span className="ms-1 text-xs text-muted-foreground">affiliate</span>}
+      {children}{link.sponsored && <span className="ms-1 text-xs text-muted-foreground">paid link</span>}
     </a>
   );
 }

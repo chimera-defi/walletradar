@@ -11,7 +11,7 @@ export function SponsorSlot({ place }: { place: keyof typeof sponsors }) {
   if (!sponsor) return null;
   const count = () => void countClick(new URL(sponsor.url).hostname.replace(/^www\./, ''), `sponsor-${place}`);
   return (
-    <aside aria-label="Sponsor" className="rounded-xl border border-border p-4 text-sm">
+    <section aria-label="Sponsor" className="rounded-xl border border-border p-4 text-sm">
       <p className="mb-1 text-xs text-muted-foreground">Sponsor</p>
       <a
         href={sponsor.url}
@@ -24,6 +24,6 @@ export function SponsorSlot({ place }: { place: keyof typeof sponsors }) {
         {sponsor.name}
       </a>
       <p className="mt-1 text-muted-foreground">{sponsor.text}</p>
-    </aside>
+    </section>
   );
 }

@@ -450,7 +450,7 @@ export default function HomePage() {
             <span className="hidden md:inline text-border">/</span>
             <span className="flex items-center gap-2">
               <Eye className="h-4 w-4 text-muted-foreground/70" />
-              No tracking
+              No wallet connection
             </span>
             <span className="hidden md:inline text-border">/</span>
             <span className="flex items-center gap-2">
