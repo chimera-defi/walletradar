@@ -10,6 +10,9 @@ import { ScoreBreakdownBar, getScoreBreakdownShortLabel } from '@/components/Sco
 import { CHAIN_ICONS } from '@/lib/chain-icons';
 import { estimateEarnings, EARNINGS_CAVEAT, type EarningsEstimate } from '@/lib/card-economics';
 import { FreshnessBadge } from '@/components/FreshnessBadge';
+import { AffiliateDisclosure } from '@/components/AffiliateDisclosure';
+import { ProductLink } from '@/components/ProductLink';
+import { hasAffiliateLinks } from '@/lib/outbound';
 import type { CryptoCard, HardwareWallet, Ramp, ScoreBreakdownEntry, SoftwareWallet, SupportedChains, WalletData } from '@/types/wallets';
 
 function ChainSupportDisplay({ chains }: { chains: SupportedChains }) {
@@ -493,9 +496,9 @@ function HardwareWalletComparison({
                 label="Website"
                 values={items.map(w =>
                   w.url ? (
-                    <a key={w.id} href={w.url} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline inline-flex items-center gap-1">
+                    <ProductLink key={w.id} href={w.url} place="compare" className="text-primary hover:underline inline-flex items-center gap-1">
                       <ExternalLink className="h-4 w-4" />Visit
-                    </a>
+                    </ProductLink>
                   ) : '-'
                 )}
               />
@@ -583,9 +586,9 @@ function CryptoCardComparison({
                 label="Apply"
                 values={items.map(c =>
                   c.providerUrl ? (
-                    <a key={c.id} href={c.providerUrl} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline inline-flex items-center gap-1">
+                    <ProductLink key={c.id} href={c.providerUrl} place="compare" className="text-primary hover:underline inline-flex items-center gap-1">
                       <ExternalLink className="h-4 w-4" />Apply
-                    </a>
+                    </ProductLink>
                   ) : '-'
                 )}
               />
@@ -622,9 +625,9 @@ function RampComparison({
       breakdownPrefix="ramps"
       renderItemName={(item) =>
         item.url ? (
-          <a href={item.url} target="_blank" rel="noopener noreferrer" className="font-bold text-foreground hover:text-primary hover:underline">
+          <ProductLink href={item.url} place="compare" className="font-bold text-foreground hover:text-primary hover:underline">
             {item.name}
-          </a>
+          </ProductLink>
         ) : (
           <span className="font-bold">{item.name}</span>
         )
@@ -667,9 +670,9 @@ function RampComparison({
                 label="Website"
                 values={items.map(r =>
                   r.url ? (
-                    <a key={r.id} href={r.url} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline inline-flex items-center gap-1">
+                    <ProductLink key={r.id} href={r.url} place="compare" className="text-primary hover:underline inline-flex items-center gap-1">
                       <ExternalLink className="h-4 w-4" />Visit
-                    </a>
+                    </ProductLink>
                   ) : '-'
                 )}
               />
@@ -913,6 +916,7 @@ export function ComparisonTool({
       </div>
 
       {/* Comparison table */}
+      <AffiliateDisclosure show={hasAffiliateLinks && type !== 'software'} />
       <p className="text-xs text-muted-foreground sm:hidden">
         Swipe horizontally to compare all columns.
       </p>

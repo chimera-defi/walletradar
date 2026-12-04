@@ -11,6 +11,9 @@ import { getAllWalletData, getWalletById, getWalletsByType, isWalletType, type W
 import { generateWalletKeywords, optimizeMetaDescription, generateBreadcrumbSchema, generateWalletProductSchema } from '@/lib/seo';
 import { aboutBrandLabel, brand, withBrand } from '@/lib/brand';
 import { FreshnessBadge } from '@/components/FreshnessBadge';
+import { AffiliateDisclosure } from '@/components/AffiliateDisclosure';
+import { ProductLink } from '@/components/ProductLink';
+import { resolveOutbound } from '@/lib/outbound';
 import { STALE_AFTER_DAYS } from '@/lib/card-freshness';
 import { getCardPairs } from '@/lib/card-comparisons';
 import type { CryptoCard, HardwareWallet, Ramp, SoftwareWallet, WalletData } from '@/types/wallets';
@@ -577,30 +580,30 @@ export default async function WalletDetailPage({ params: paramsPromise }: { para
           {'url' in wallet && wallet.url && (
             <div className="rounded-xl border border-border p-4 sm:p-6">
               <h2 className="text-lg font-semibold mb-3">Official Website</h2>
-              <a
+              <ProductLink
                 href={wallet.url}
-                target="_blank"
-                rel="noopener noreferrer"
+                place="detail"
                 className="inline-flex items-center gap-2 text-primary hover:underline"
               >
                 Visit {wallet.name}
                 <ExternalLink className="h-4 w-4" />
-              </a>
+              </ProductLink>
+              <AffiliateDisclosure show={resolveOutbound(wallet.url).sponsored} />
             </div>
           )}
 
           {'providerUrl' in wallet && wallet.providerUrl && (
             <div className="rounded-xl border border-border p-4 sm:p-6">
               <h2 className="text-lg font-semibold mb-3">Apply or Learn More</h2>
-              <a
+              <ProductLink
                 href={wallet.providerUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                place="detail"
                 className="inline-flex items-center gap-2 text-primary hover:underline"
               >
                 Visit {wallet.name}
                 <ExternalLink className="h-4 w-4" />
-              </a>
+              </ProductLink>
+              <AffiliateDisclosure show={resolveOutbound(wallet.providerUrl).sponsored} />
             </div>
           )}
         </aside>

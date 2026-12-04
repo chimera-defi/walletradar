@@ -29,7 +29,7 @@ Our research draws from:
 Crypto product research is crowded with sponsored lists, opaque rankings, and copied marketing claims. Wallet Radar aims to be a disclosure-first alternative:
 
 - **Independent scoring** - No provider can pay for rank, inclusion, or methodology changes
-- **Clear disclosures** - If a link ever has a commercial relationship, it should be labeled plainly
+- **Clear disclosures** - A link that can earn us a commission is marked "affiliate" next to the link
 - **No pay-to-rank** - Commercial considerations must stay separate from research conclusions
 - **Source-available code** - View and audit our methodology on GitHub. Licensed under the [Business Source License 1.1](https://github.com/chimera-defi/walletradar/blob/main/LICENSE); not open source.
 - **Community-driven** - Contribute corrections and improvements via public GitHub Issues
@@ -71,7 +71,7 @@ Wallet Radar is **educational research only**. We explicitly do NOT:
 ## Common Questions
 
 **Q: Are you affiliated with any wallet providers?**
-A: No provider can pay for ranking or inclusion. If we ever use commercial links, they will be disclosed clearly and kept separate from scoring and editorial decisions.
+A: No provider can pay for ranking or inclusion. Some "visit site" links may be affiliate links: if you buy or sign up through one, Wallet Radar may earn a commission at no extra cost to you. Each one is marked "affiliate". The scoring code cannot read which links pay.
 
 **Q: Why was I warned about phishing?**
 A: This is a false positive. Chrome's Safe Browsing uses heuristics that sometimes incorrectly flag new educational sites about wallets and cryptocurrencies. This is NOT a security issue with our site. We do NOT phish for passwords, collect wallets, or have login pages. We are working to improve our domain reputation through backlinks, age, and transparency. See our [security information](/.well-known/security.txt) for verification.

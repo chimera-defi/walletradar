@@ -4,6 +4,8 @@ Tools that refresh and check the comparison tables. Run them from the repo root.
 
 ## Scripts
 
+Run `bun scripts/count_clicks.js <access-log.csv>` to count product clicks by day, host and placement from Amplify access logs.
+
 ### `sync_table_scores.js` (Comparison Tables)
 
 Markdown-table parsing is shared with the smoke test and `generate-og-images.js` via `frontend/src/lib/table-parse.js` (CommonJS, node builtins only).
