@@ -4,6 +4,7 @@ import { useState, useMemo } from 'react';
 import { ChevronDown, Search, HelpCircle } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { aboutBrandLabel, appendUtm, brand, brandFaqAnswer, brandFaqQuestion } from '@/lib/brand';
+import { generateFAQSchema, serializeJsonLd } from '@/lib/seo';
 
 interface FAQItem {
   question: string;
@@ -156,6 +157,11 @@ export function FAQ() {
 
   return (
     <section className="container mx-auto max-w-7xl px-4 md:px-6 pb-12 md:pb-16">
+      <script
+        id="faq-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(generateFAQSchema(faqData)) }}
+      />
       <div className="flex items-center gap-3 mb-6">
         <HelpCircle className="h-6 w-6 text-sky-700 dark:text-sky-400" />
         <h2 className="text-2xl font-bold text-foreground">Frequently Asked Questions</h2>

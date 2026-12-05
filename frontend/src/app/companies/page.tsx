@@ -5,7 +5,7 @@ import { getHardwareWalletCompanies } from '@/lib/wallet-data';
 import { brand, withBrand } from '@/lib/brand';
 
 export const metadata: Metadata = {
-  title: withBrand('Hardware Wallet Companies'),
+  title: 'Hardware Wallet Companies',
   description: 'Aggregated scores and statistics for hardware wallet manufacturers. Compare companies based on average wallet security scores.',
   openGraph: {
     title: withBrand('Hardware Wallet Companies'),

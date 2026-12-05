@@ -7,6 +7,7 @@ import { Footer } from '@/components/Footer';
 import { ThemeProvider } from '@/components/ThemeProvider';
 import { GoogleAnalytics } from '@/components/GoogleAnalytics';
 import { brand } from '@/lib/brand';
+import { serializeJsonLd } from '@/lib/seo';
 
 // Google Analytics Measurement ID - hardcoded for static export reliability
 const GA_MEASUREMENT_ID = 'G-L6ZV569CMN';
@@ -97,9 +98,6 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
-  alternates: {
-    canonical: `${brand.baseUrl}/`,
-  },
 };
 
 export default function RootLayout({
@@ -157,15 +155,15 @@ export default function RootLayout({
         <meta name="apple-mobile-web-app-title" content={brand.shortName} />
       </head>
       <body className="font-sans bg-background min-h-screen">
-        <Script
+        <script
           id="organization-schema"
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(organizationSchema) }}
         />
-        <Script
+        <script
           id="website-schema"
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(websiteSchema) }}
         />
         <Script
           strategy="lazyOnload"

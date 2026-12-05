@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import Script from 'next/script';
 import Link from 'next/link';
 import { ArrowLeft, ExternalLink, ShieldCheck, Star, Wallet, Cpu, CreditCard, ArrowLeftRight } from 'lucide-react';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
@@ -8,7 +7,7 @@ import { SocialShare } from '@/components/SocialShare';
 import { ScoreBreakdownBar } from '@/components/ScoreBreakdownBar';
 import { AttributeList, cardAttributeViews, walletAttributeViews } from '@/components/AttributeBadges';
 import { getAllWalletData, getWalletById, getWalletsByType, isWalletType, type WalletType } from '@/lib/wallet-data';
-import { generateWalletKeywords, optimizeMetaDescription, generateBreadcrumbSchema, generateWalletProductSchema } from '@/lib/seo';
+import { generateWalletKeywords, optimizeMetaDescription, generateBreadcrumbSchema, generateWalletProductSchema, serializeJsonLd } from '@/lib/seo';
 import { aboutBrandLabel, brand, withBrand } from '@/lib/brand';
 import { FreshnessBadge } from '@/components/FreshnessBadge';
 import { AffiliateDisclosure } from '@/components/AffiliateDisclosure';
@@ -80,7 +79,7 @@ function getWalletDescription(type: WalletType, wallet: WalletData): string {
 }
 
 function getWalletMetaTitle(type: WalletType, wallet: WalletData): string {
-  return `${wallet.name} | ${typeLabels[type]} | ${brand.displayName}`;
+  return `${wallet.name} | ${typeLabels[type]}`;
 }
 
 function getWalletHighlights(type: WalletType, wallet: WalletData): string[] {
@@ -215,7 +214,7 @@ export async function generateMetadata({ params: paramsPromise }: { params: Prom
   const params = await paramsPromise;
   if (!isWalletType(params.type)) {
     return {
-      title: withBrand('Wallet Not Found'),
+      title: 'Wallet Not Found',
       description: 'The wallet profile you requested could not be found.',
       robots: { index: false, follow: false },
     };
@@ -224,7 +223,7 @@ export async function generateMetadata({ params: paramsPromise }: { params: Prom
   const wallet = getWalletById(params.type, params.id);
   if (!wallet) {
     return {
-      title: withBrand('Wallet Not Found'),
+      title: 'Wallet Not Found',
       description: 'The wallet profile you requested could not be found.',
       robots: { index: false, follow: false },
     };
@@ -240,7 +239,7 @@ export async function generateMetadata({ params: paramsPromise }: { params: Prom
     description,
     keywords: generateWalletKeywords(wallet.name, params.type),
     openGraph: {
-      title,
+      title: withBrand(title),
       description,
       url: pageUrl,
       type: 'article',
@@ -255,7 +254,7 @@ export async function generateMetadata({ params: paramsPromise }: { params: Prom
     },
     twitter: {
       card: 'summary_large_image',
-      title,
+      title: withBrand(title),
       description,
       creator: brand.twitterHandle,
       site: brand.twitterHandle,
@@ -308,18 +307,18 @@ export default async function WalletDetailPage({ params: paramsPromise }: { para
 
   return (
     <div className="container mx-auto px-4 py-8">
-      <Script
+      <script
         id="breadcrumb-schema"
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(breadcrumbSchema),
+          __html: serializeJsonLd(breadcrumbSchema),
         }}
       />
-      <Script
+      <script
         id="wallet-structured-data"
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(getStructuredData(params.type, wallet, pageUrl)),
+          __html: serializeJsonLd(getStructuredData(params.type, wallet, pageUrl)),
         }}
       />
 

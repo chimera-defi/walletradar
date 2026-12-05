@@ -1,15 +1,40 @@
-# Wallet Radar - LLM Discovery
+# Wallet Radar
 
-Site: https://walletradar.org
-Docs: https://walletradar.org/docs
-Software wallets: https://walletradar.org/docs/software-wallets
-Hardware wallets: https://walletradar.org/docs/hardware-wallets
-Crypto cards: https://walletradar.org/docs/crypto-cards
-Ramps: https://walletradar.org/docs/ramps
-Merchant Center feed (hardware wallets): https://walletradar.org/merchant-center.xml
-Pricing/exclusions: https://github.com/chimera-defi/walletradar/blob/main/docs/MERCHANT_FEED.md
+> Wallet Radar independently compares crypto wallets, cards, fiat ramps, and QR payment providers for developers and crypto users. The site publishes source-linked comparisons and a reproducible scoring method. Canonical data lives in this repository, linked below.
 
-Notes:
-- Merchant feed includes hardware wallets with verified USD pricing only.
-- Software wallets, ramps, and most cards are excluded from the feed.
-- Canonical data lives in this repository: https://github.com/chimera-defi/walletradar
+## Comparison tables
+
+- [Software Wallet Comparison](https://walletradar.org/docs/software-wallets/): Security, platform coverage, and developer tooling for software wallets.
+- [Hardware Wallet Comparison](https://walletradar.org/docs/hardware-wallets/): Cold-storage devices compared by security features, maintenance, and usability.
+- [Crypto Credit Card Comparison](https://walletradar.org/docs/crypto-cards/): Fees, rewards, custody, and country availability.
+- [Crypto On/Off-Ramp Comparison](https://walletradar.org/docs/ramps/): Fiat on- and off-ramp fees, coverage, and developer integration.
+- [QR Payment Crypto Providers](https://walletradar.org/docs/qr-payments/): Merchant QR payment providers compared by fees, coverage, and integration options.
+
+## Articles
+
+- [Best Crypto Card in 2026](https://walletradar.org/articles/best-crypto-card/): Wallet Radar picks for crypto cards: EtherFi Cash (92), Ethena Pay (84), Plasma One (77), and MetaMask Card (77) lead the self-custody options.
+- [Best Crypto On-Ramp in 2026](https://walletradar.org/articles/best-crypto-onramp/): Wallet Radar picks for on-ramps by table score: CoinGate (90), BitPay (89), Stripe (88), Ramp (86), Guardarian (86), Coinbase Pay (84).
+- [Best Ethereum Wallet in 2026: Guide](https://walletradar.org/articles/best-ethereum-wallet/): Wallet Radar picks for Ethereum: Rabby (86), Trust (82), Rainbow (69), and MetaMask (80) for compatibility.
+- [Best Wallet for Ethereum Developers in 2026: Top 5 Picks](https://walletradar.org/articles/best-wallet-for-ethereum-developers/): Expert guide to the best crypto wallets for Ethereum development. Compare Rabby, Rainbow, Safe, MetaMask, and Trust Wallet for smart contract development, DeFi testing, and dApp integration.
+- [Coinbase Wallet vs MetaMask: Which Should You Use?](https://walletradar.org/articles/coinbase-wallet-vs-metamask/): Compare Coinbase Wallet (67) vs MetaMask (80) for compatibility, account abstraction, and ecosystem support.
+- [ColdCard Mk4 vs Trezor Safe 7: Bitcoin Air-Gap vs Multi-Chain](https://walletradar.org/articles/coldcard-vs-trezor-safe-7/): Compare ColdCard Mk4 (88) and Trezor Safe 7 (78) for security, transparency, and use case fit. For new ColdCard purchases, choose the Mk5 (86). Includes the July 2026 seed-generation advisory.
+- [Hardware vs Software Wallets: Which Should You Use?](https://walletradar.org/articles/hardware-vs-software-wallets/): Understand tradeoffs between hardware and software wallets, with Wallet Radar recommendations for each use case.
+- [How Wallet Radar Works: Data, Scores and How to Read Them](https://walletradar.org/articles/how-wallet-radar-works/): Where Wallet Radar data comes from, how the 0-100 scores are computed (with one wallet recomputed by the script), and how to read the tables, filters and compare view.
+- [MetaMask vs Rainbow: Which Wallet is Better for Everyday Ethereum Use?](https://walletradar.org/articles/metamask-vs-rainbow/): Compare MetaMask (80) vs Rainbow (69) with Wallet Radar scores, stability, and UX focus.
+- [Most Secure Hardware Wallet in 2026: Top 3 Ultra-Secure Picks](https://walletradar.org/articles/most-secure-hardware-wallet/): Expert analysis of the most secure hardware wallets for long-term crypto storage. Compare Trezor Safe 7, ColdCard Mk5, and Keystone 3 Pro for maximum security with air-gap, secure elements, and open source firmware.
+- [Rabby Wallet vs MetaMask: Which is Better for Developers in 2026?](https://walletradar.org/articles/rabby-vs-metamask/): Comparison of Rabby Wallet (86/100) and MetaMask (80/100) for Ethereum developers. Compare transaction simulation, security, release frequency, and developer experience.
+- [Trezor vs Ledger: Which Hardware Wallet is Safer in 2026?](https://walletradar.org/articles/trezor-vs-ledger/): Compare Trezor Safe 7 (78) vs Ledger models (59-67). Security model, transparency, and recovery risks based on Wallet Radar scores.
+- [Trust Wallet vs Rabby: Multi-Chain vs Developer-First](https://walletradar.org/articles/trust-wallet-vs-rabby/): Compare Trust Wallet (82) and Rabby (86) using Wallet Radar scores for stability, chains, and developer tooling.
+- [Wallet Setup Guide: Hardware and Software](https://walletradar.org/articles/wallet-setup-guide/): Step-by-step hardware and software wallet setup checklists with safety best practices.
+
+## Method
+
+- [About Wallet Radar](https://walletradar.org/docs/about/): Editorial purpose, independence, and scope.
+- [Data Sources & External Links](https://walletradar.org/docs/data-sources/): Where comparison data comes from and how to verify it.
+- [Glossary](https://walletradar.org/glossary/): Definitions of wallet, security, and crypto terms used across the site.
+- [Contributing Guide](https://walletradar.org/docs/contributing/): Scoring methodology and how to update comparison data.
+
+## Optional
+
+- [Merchant Center feed](https://walletradar.org/merchant-center.xml): Hardware wallets with verified USD pricing.
+- [Wallet Radar GitHub repository](https://github.com/chimera-defi/walletradar): Canonical comparison data, source code, and contribution history.
