@@ -2,7 +2,7 @@
 title: "Rabby Wallet vs MetaMask: Which is Better for Developers in 2026?"
 description: "Comparison of Rabby Wallet (86/100) and MetaMask (80/100) for Ethereum developers. Compare transaction simulation, security, release frequency, and developer experience."
 category: comparison
-lastUpdated: "2026-10-15"
+lastUpdated: "2026-12-05"
 author: "Wallet Radar"
 wallets: ["Rabby", "MetaMask"]
 tags: ["comparison", "ethereum", "developer-tools", "web3"]
@@ -22,7 +22,7 @@ tags: ["comparison", "ethereum", "developer-tools", "web3"]
 
 | Feature | Rabby Wallet (86) | MetaMask (80) | Winner |
 |---------|-------------------|---------------|--------|
-| **Transaction Simulation** | ✅ Full preview | ❌ None | 🏆 Rabby |
+| **Transaction Simulation** | ✅ Full preview | ⚠️ Limited | 🏆 Rabby |
 | **Scam Detection** | ✅ Yes | ⚠️ Limited | 🏆 Rabby |
 | **Release Frequency** | ~4/month (stable) | ~5/month (high churn) | 🏆 Rabby |
 | **Hardware Wallet Support** | ✅ Ledger, Trezor | ✅ Ledger, Trezor | ⚖️ Tie |
@@ -30,10 +30,10 @@ tags: ["comparison", "ethereum", "developer-tools", "web3"]
 | **Mobile + Desktop** | ✅ Both platforms | ✅ Both platforms | ⚖️ Tie |
 | **Browser Extension** | ✅ Chrome, Firefox, Brave, Edge | ✅ Chrome, Firefox, Brave, Edge | ⚖️ Tie |
 | **Ecosystem Compatibility** | ⚠️ Growing | ✅ Largest (90%+ dApps) | 🏆 MetaMask |
-| **Open Source** | ⚠️ Partial | ⚠️ Partial | ⚖️ Tie |
+| **Open Source** | ✅ MIT | ⚠️ Source-available | 🏆 Rabby |
 | **Development Stability** | ✅ Fewer breaking changes | ❌ Frequent breaking changes | 🏆 Rabby |
 
-**Overall Winner:** 🏆 **Rabby** (7 wins vs MetaMask's 1 win, 3 ties)
+**Overall Winner:** 🏆 **Rabby** (6 wins vs MetaMask's 1 win, 3 ties)
 
 ---
 
@@ -233,7 +233,7 @@ Yes, Rabby supports both Ledger and Trezor hardware wallets. Connect via USB or 
 
 ### Why does MetaMask score lower (80 vs 86)?
 
-MetaMask scores lower due to: (1) High release churn (~5 releases/month) causing frequent breaking changes, (2) No transaction simulation, (3) Weaker scam detection. However, it remains necessary for compatibility testing due to market dominance.
+MetaMask scores lower due to: (1) High release churn (~5 releases/month) causing frequent breaking changes, (2) Limited transaction simulation, (3) Weaker scam detection. However, it remains necessary for compatibility testing due to market dominance.
 
 ### Which wallet do most developers use?
 
@@ -290,9 +290,9 @@ Additional Coverage: Rainbow or Trust
 ---
 
 **Related Comparisons:**
-- [Software Wallet Comparison](/docs/software-wallets) - Full comparison of 20+ software wallets
+- [Software Wallet Comparison](/docs/software-wallets) - Full comparison of 33 software wallets
 - [Best Wallet for Ethereum Developers](/articles/best-wallet-for-ethereum-developers) - Top picks by use case
 - [Trust Wallet vs Rabby](/articles/trust-wallet-vs-rabby) - Multi-chain vs developer-first
 
-**Data Sources:** GitHub REST API (Dec 2025), [WalletBeat](https://walletbeat.fyi) (Dec 2025), Wallet Radar scoring methodology
-**Last Updated:** January 19, 2026
+**Data Sources:** GitHub REST API, [WalletBeat](https://walletbeat.fyi), Wallet Radar scoring methodology
+**Table data last rechecked:** October 17, 2026
