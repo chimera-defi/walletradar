@@ -378,8 +378,10 @@ export function extractFAQsFromMarkdown(content: string): Array<{ question: stri
   const faqSectionMatch = visible.split(/^ {0,3}##[ \t]+(?:FAQ|Frequently Asked Questions)(?:[ \t]+#+)?[ \t]*$/im);
   if (faqSectionMatch.length < 2) return [];
 
-  // A new top-level heading or horizontal rule ends the FAQ, including before "Related" links.
-  const faqSection = faqSectionMatch[1].split(/^ {0,3}(?:#{1,2}[ \t]|(?:-{3,}|\*{3,}|_{3,})[ \t]*$)/m)[0];
+  // H3 headings can introduce questions. Other headings, rules, and update footers end the FAQ.
+  const faqSection = faqSectionMatch[1].split(
+    /^ {0,3}(?:(?:#{1,2}|#{4,6})(?:[ \t]|$)|\*\*Last Updated:?\*\*|(?:(?:-[ \t]*){3,}|(?:\*[ \t]*){3,}|(?:_[ \t]*){3,})$)/im,
+  )[0];
   const questionRegex = /^ {0,3}(?:###[ \t]+(.+?)(?:[ \t]+#+)?|\*\*(.+\?)\*\*)[ \t]*$/gm;
   const matches = Array.from(faqSection.matchAll(questionRegex));
 
@@ -529,7 +531,6 @@ export function generateWalletProductSchema(
         price: '0',
         priceCurrency: 'USD',
       },
-      featureList: wallet.features || [],
     };
   }
 

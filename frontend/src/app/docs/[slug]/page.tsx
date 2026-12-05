@@ -17,6 +17,14 @@ interface PageProps {
   }>;
 }
 
+const comparisonItemTypes: Partial<Record<string, string>> = {
+  'software-wallets': 'SoftwareApplication',
+  'hardware-wallets': 'Product',
+  'crypto-cards': 'FinancialProduct',
+  ramps: 'Service',
+  'qr-payments': 'Service',
+};
+
 // Generate static params for all documents
 export async function generateStaticParams() {
   const slugs = getDocumentSlugs();
@@ -183,33 +191,24 @@ export default async function DocumentPage({ params: paramsPromise }: PageProps)
     },
   } : null;
 
-  // ItemList schema for comparison pages
-  const itemListSchema = document.category === 'comparison' ? {
+  // Use only primary-table data rows for both the items and their count.
+  const itemType = comparisonItemTypes[document.slug];
+  const comparisonRows = itemType ? parseMarkdownTable(document.content).slice(1) : [];
+  const itemListSchema = itemType ? {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
     name: `${document.title} - ${document.slug.includes('ramp') ? 'Ramp Provider' : 'Wallet'} Comparison`,
     description: enhancedDescription,
-    numberOfItems: Math.max(0, parseMarkdownTable(document.content).length - 1),
-    itemListElement: (() => {
-      // Match provider names in markdown table format: | [**Name**](url) | or | **Name** |
-      const walletMatches = document.content.match(/\|\s+\[?\*\*([^*]+)\*\*\]?[^|]*\s+\|/g) || [];
-      return walletMatches.slice(0, 10).map((match, index) => {
-        const walletName = match.replace(/\|\s+\[?\*\*|\*\*\]?[^|]*\s+\|/g, '').trim();
-        // Determine item type based on document type
-        const isRamp = document.slug.includes('ramp');
-        const isHardware = walletName.toLowerCase().includes('trezor') || walletName.toLowerCase().includes('ledger');
-        const itemType = isRamp ? 'Product' : (isHardware ? 'Product' : 'SoftwareApplication');
-        return {
-          '@type': 'ListItem',
-          position: index + 1,
-          item: {
-            '@type': itemType,
-            name: walletName,
-            description: `Featured in ${document.title}`,
-          },
-        };
-      });
-    })(),
+    numberOfItems: comparisonRows.length,
+    itemListElement: comparisonRows.map(([nameCell], index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      item: {
+        '@type': itemType,
+        name: markdownToPlainText(nameCell?.match(/\*\*([^*]+)\*\*/)?.[1] ?? nameCell ?? ''),
+        description: `Featured in ${document.title}`,
+      },
+    })),
   } : null;
 
   return (

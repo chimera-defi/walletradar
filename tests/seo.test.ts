@@ -89,6 +89,20 @@ Yes, Rabby is free to use.
     expect(faqs[1].question).toBe('Is it free?');
   });
 
+  it.each([
+    '---',
+    '* * *',
+    '## Scoring Methodology',
+    '#### Scoring Methodology',
+    '**Last Updated:** October 17, 2026 | [Scoring Methodology](./details.md)',
+    '**Last Updated**: October 17, 2026',
+  ])('stops the answer before %s', (boundary) => {
+    const content = `## FAQ\n\n### Is it free?\n\nYes.\n\n${boundary}\n\nFooter text.`;
+    expect(extractFAQsFromMarkdown(content)).toEqual([
+      { question: 'Is it free?', answer: 'Yes.' },
+    ]);
+  });
+
   it('uses the visible answer to bold questions under an FAQ heading', () => {
     const content = `## FAQ
 
@@ -151,6 +165,12 @@ describe('schema generators', () => {
   it('describes a QR payment provider as a QR payment service', () => {
     const schema = generateWalletProductSchema({ name: 'Example Pay', score: 80 }, 'qr-payments', 'https://walletradar.org/wallets/qr-payments/example-pay/');
     expect(schema).toMatchObject({ '@type': 'Service', serviceType: 'Crypto QR payment provider' });
+  });
+
+  it('omits software-only features from the card schema', () => {
+    const schema = generateWalletProductSchema({ name: 'Example Card', score: 80, features: ['Cashback'] }, 'cards', 'https://walletradar.org/wallets/cards/example-card/');
+    expect(schema['@type']).toBe('FinancialProduct');
+    expect(schema).not.toHaveProperty('featureList');
   });
 
   it('escapes HTML script delimiters without changing the parsed data', () => {
