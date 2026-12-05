@@ -1,8 +1,8 @@
 ---
 title: "Best Crypto Card in 2026"
-description: "Wallet Radar picks for crypto cards: EtherFi Cash (92), Ethena Pay (84), Plasma One (77), and MetaMask Card (77) lead the self-custody options."
+description: "Wallet Radar picks for crypto cards: EtherFi Cash (92), Ethena Pay (84), Plasma One (77), and MetaMask Card (77) lead the self-custody options. Business cards: Meow (68), Reap (64), Slash (63)."
 category: comparison
-lastUpdated: "2026-10-15"
+lastUpdated: "2026-12-05"
 author: "Wallet Radar"
 tags: ["comparison", "crypto-cards", "spending"]
 ---
@@ -15,6 +15,7 @@ tags: ["comparison", "crypto-cards", "spending"]
 - **Best non-US self-custody spend card:** **Ethena Pay (84)**, AVAX cashback, collateral can be liquidated  
 - **Best self-custody alternative:** **Plasma One (77)**
 - **Self-custody, US signups paused:** **MetaMask Card (77)**
+- **For a business:** **Meow Card (68)**, global; **Slash Platinum (63)** in the US
 
 Source: `data/tables/CRYPTO_CARDS.md`
 
@@ -50,7 +51,28 @@ Check the status column before applying.
 
 ---
 
+## Business Crypto Cards
+
+Three cards in the table are issued to companies, not people. All three are custodial (📋 CeFi) and charge no annual fee on the base plan.
+
+| Card | Score | Region | Cash back | FX fee | Rewards |
+|------|-------|--------|-----------|--------|---------|
+| **Meow Card** | **68** | Global | Up to 1.5% | TBD | USD cash |
+| **Reap** | 64 | Hong Kong, Mexico | 0% | 2% | Stablecoins |
+| **Slash Platinum** | 63 | US | 1.5-2% | 1% (min $0.40) | USD cash |
+
+- **Meow:** no credit check, unlimited virtual and physical cards.
+- **Reap:** Hong Kong and Mexico only; Reap also runs a business off-ramp (72 in the [ramp table](/docs/ramps/)).
+- **Slash Platinum:** free or $25 a month; issued by Column N.A.
+
+Source: [crypto card table](/docs/crypto-cards/), Biz column.
+
+---
+
 ## FAQ
+
+**Is there a crypto card for businesses?**  
+Yes. Meow Card (68), Reap (64) and Slash Platinum (63) are business cards; see the section above.
 
 **Which card is best for the US?**  
 See `data/tables/CRYPTO_CARDS.md` for US-available options.
