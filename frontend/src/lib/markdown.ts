@@ -20,26 +20,26 @@ export interface MarkdownDocument {
 // Define the markdown files we want to process and their metadata
 const DOCUMENT_CONFIG: Record<string, Omit<MarkdownDocument, 'slug' | 'content'>> = {
   'data/tables/SOFTWARE_WALLETS.md': {
-    title: 'Software Wallet Comparison',
-    description: 'Developer-focused comparison of software wallets with scoring, security audits, and recommendations',
+    title: 'Software Wallet Comparison: MetaMask, Rabby, Phantom, Trust',
+    description: 'Self-custody crypto wallets scored side by side for developers: MetaMask, Rabby, Phantom, Trust Wallet and more, by audits, chains, devices and scam protection.',
     category: 'comparison',
     order: 1,
   },
   'data/tables/HARDWARE_WALLETS.md': {
-    title: 'Hardware Wallet Comparison',
-    description: 'Cold storage comparison of hardware wallets with security features and GitHub metrics',
+    title: 'Hardware Wallet Comparison: Trezor vs Ledger vs Tangem',
+    description: 'Hardware (cold) wallets compared: Trezor, Ledger, Tangem, OneKey, Keystone and more, by open-source firmware, secure element, air-gap and price.',
     category: 'comparison',
     order: 2,
   },
   'data/tables/CRYPTO_CARDS.md': {
-    title: 'Crypto Credit Card Comparison',
-    description: 'Comparison of crypto credit cards.',
+    title: 'Crypto Card Comparison: Debit, Credit and Business Cards',
+    description: 'Crypto debit and credit cards compared by cashback, annual fee, FX fee, custody and region, with a column for cards that offer business accounts.',
     category: 'comparison',
     order: 3,
   },
   'data/tables/RAMPS.md': {
-    title: 'Crypto On/Off-Ramp Comparison',
-    description: 'Comparison of crypto on-ramp and off-ramp providers with fees, coverage, and developer experience.',
+    title: 'Crypto On/Off-Ramp Comparison: Buy Crypto and Cash Out',
+    description: 'Providers to buy crypto, or sell it and cash out to your bank, compared by fees, country coverage and developer API.',
     category: 'comparison',
     order: 4,
   },
@@ -50,8 +50,8 @@ const DOCUMENT_CONFIG: Record<string, Omit<MarkdownDocument, 'slug' | 'content'>
     order: 5,
   },
   'data/tables/PERP_DEXES.md': {
-    title: 'Perp DEX Comparison',
-    description: 'Perpetual futures DEXes compared by chain, trading fees, max leverage, collateral and access rules, with links to each venue.',
+    title: 'Perp DEX Comparison: Hyperliquid, Lighter, Aster, dYdX',
+    description: 'Perpetual futures DEXes compared by taker and maker fees, open interest, max leverage, chain and US access: Hyperliquid, Lighter, Aster, dYdX and more.',
     category: 'comparison',
     order: 5.5,
   },
