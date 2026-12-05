@@ -30,7 +30,7 @@ tags: ["comparison", "ethereum", "developer-tools", "web3"]
 | **Mobile + Desktop** | ✅ Both platforms | ✅ Both platforms | ⚖️ Tie |
 | **Browser Extension** | ✅ Chrome, Firefox, Brave, Edge | ✅ Chrome, Firefox, Brave, Edge | ⚖️ Tie |
 | **Ecosystem Compatibility** | ⚠️ Growing | ✅ Largest (90%+ dApps) | 🏆 MetaMask |
-| **Open Source** | ✅ MIT | ⚠️ Source-available | 🏆 Rabby |
+| **Open Source** | ⚠️ Extension MIT; mobile and core unlicensed | ⚠️ Source-available | 🏆 Rabby (extension) |
 | **Development Stability** | ✅ Fewer breaking changes | ❌ Frequent breaking changes | 🏆 Rabby |
 
 **Overall Winner:** 🏆 **Rabby** (6 wins vs MetaMask's 1 win, 3 ties)

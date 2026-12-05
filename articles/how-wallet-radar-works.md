@@ -114,9 +114,9 @@ Open Explore. Four tabs sit at the top: Software, Hardware, Cards and Ramps, eac
 
 ### The score badge
 
-The number in the circle is the score out of 100. The colour of the circle, the small dot on its corner and the bar under it all show the Rec band, not the score range. Green is Recommended, yellow is Situational, red is Avoid, and ⚪ means Not for dev. The bar length is the score. Hover the badge in a table for the score, the Rec, the methodology version and the category breakdown.
+The number in the circle is the score out of 100. The colour of the circle, the small dot on its corner and the bar under it all show the Rec band, not the score range. Green is Recommended, yellow is Situational, and red is Avoid. The tables mark Not for dev with ⚪, but the badge shows it in red too, so hover it to tell the two apart. The bar length is the score. Hover the badge in a table for the score, the Rec, the methodology version and the category breakdown.
 
-Because the colour is a rank band, a high score does not guarantee a green badge. Safe scores 77 and is marked ⚪ Not for dev because its Core cell is ❌. The same score can also be green in one table and yellow in another.
+Because the colour is a rank band, a high score does not guarantee a green badge. Safe scores 77 and is marked ⚪ Not for dev in the table (a red badge) because its Core cell is ❌. The same score can also be green in one table and yellow in another.
 
 ### Columns and marks
 
