@@ -23,6 +23,7 @@ const comparisonItemTypes: Partial<Record<string, string>> = {
   'crypto-cards': 'FinancialProduct',
   ramps: 'Service',
   'qr-payments': 'Service',
+  'perp-dexes': 'Service',
 };
 
 // Generate static params for all documents

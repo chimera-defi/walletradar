@@ -609,7 +609,7 @@ function SearchableTable({ tableContent, title, productLinks }: { tableContent: 
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <input
             type="search"
-            placeholder={`Search ${title || 'wallets'}... (name, score, features)`}
+            placeholder={`Search ${title || 'wallets'}... (${title === 'perp DEXes' ? 'name, chain, token' : 'name, score, features'})`}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="w-full pl-10 pr-10 py-2 text-sm border border-border rounded-md bg-background text-foreground placeholder:text-muted-foreground focus:outline-hidden focus:ring-2 focus:ring-primary focus:border-transparent"
@@ -787,7 +787,7 @@ function MarkdownContent({ content, className, enableTableSearch = false, produc
           return {
             contentWithoutMainTable: contentWithoutTable,
             mainTable: table.trim(),
-            tableTitle: title.includes('Hardware') ? 'hardware wallets' : 'wallets'
+            tableTitle: title.includes('Hardware') ? 'hardware wallets' : title.includes('Perp') ? 'perp DEXes' : 'wallets'
           };
         }
       }

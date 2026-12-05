@@ -76,6 +76,9 @@ Wallet Radar is licensed under the [Business Source License 1.1](https://github.
 - **QR payment comparison:** [QR_PAYMENTS.md](./data/tables/QR_PAYMENTS.md) | [Details](./data/tables/QR_PAYMENTS_DETAILS.md)
 - No sync script covers this table, so its Score column is maintained by hand (method: Scoring Methodology in the details file).
 
+### Perp DEXes
+- **Perp DEX comparison:** [PERP_DEXES.md](./data/tables/PERP_DEXES.md). Unscored; rows are ordered by open interest from [PerpDexList](https://perpdexlist.com/exchanges). Fees, leverage and access come from each venue's docs; `?` means not stated there.
+
 ---
 
 ## Score Sync Workflow

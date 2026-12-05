@@ -49,6 +49,12 @@ const DOCUMENT_CONFIG: Record<string, Omit<MarkdownDocument, 'slug' | 'content'>
     category: 'comparison',
     order: 5,
   },
+  'data/tables/PERP_DEXES.md': {
+    title: 'Perp DEX Comparison',
+    description: 'Perpetual futures DEXes compared by chain, trading fees, max leverage, collateral and access rules, with links to each venue.',
+    category: 'comparison',
+    order: 5.5,
+  },
   'README.md': {
     title: 'Overview',
     description: 'Wallet research documentation hub - quick recommendations and data sources',
