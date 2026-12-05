@@ -8,6 +8,7 @@ const RENDERED_DOC_SLUGS = new Set([
   'ramps',
   'qr-payments',
   'perp-dexes',
+  'lending',
   'readme',
   'contributing',
   'about',

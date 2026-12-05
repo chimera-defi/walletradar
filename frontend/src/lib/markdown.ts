@@ -55,6 +55,12 @@ const DOCUMENT_CONFIG: Record<string, Omit<MarkdownDocument, 'slug' | 'content'>
     category: 'comparison',
     order: 5.5,
   },
+  'data/tables/LENDING.md': {
+    title: 'Crypto Loans Compared: Borrow Against Bitcoin, DeFi and CeFi',
+    description: 'Crypto lenders compared by collateral, what you borrow, rate type, LTV, who holds the collateral and US access: Aave, Morpho, Coinbase, Ledn, Strike and more.',
+    category: 'comparison',
+    order: 5.6,
+  },
   'README.md': {
     title: 'Overview',
     description: 'Wallet research documentation hub - quick recommendations and data sources',
