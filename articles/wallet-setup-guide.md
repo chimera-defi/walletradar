@@ -1,13 +1,22 @@
 ---
-title: "Wallet Setup Guide: Hardware and Software"
-description: "Step-by-step hardware and software wallet setup checklists with safety best practices."
+title: "How to Set Up a Crypto Wallet: Hardware and Software"
+description: "How to set up a crypto wallet step by step: install from the official source, write the seed phrase down offline, lock the app, and send a small test first."
 category: guide
-lastUpdated: "2026-10-17"
+lastUpdated: "2026-12-05"
 author: "Wallet Radar"
 tags: ["guide", "hardware-wallets", "software-wallets", "setup"]
 ---
 
-# Wallet Setup Guide: Hardware and Software
+# How to Set Up a Crypto Wallet
+
+## Quick Answer
+
+1. Get the wallet from its official site or app store listing, or buy a hardware wallet from the maker.
+2. Create a new wallet and write the seed phrase on paper, offline.
+3. Lock it with a PIN or biometrics.
+4. Send a small amount in, then out, before you move more.
+
+A hardware wallet keeps the keys on the device and suits savings. A software wallet is an app or browser extension and suits daily use. Many people use both. To pick one, see the [software wallet comparison](/docs/software-wallets/) and the [hardware wallet comparison](/docs/hardware-wallets/).
 
 ## Hardware Wallet Setup
 
@@ -87,3 +96,6 @@ It is safe for daily use if you follow good security practices.
 
 **Should I use multiple wallets?**  
 Yes, separate daily funds from long-term storage.
+
+**Can I set up a crypto wallet on Coinbase, Binance or Revolut?**  
+An exchange or app account holds the crypto for you, and you get no seed phrase. To hold your own keys, set up a self-custody wallet as above and withdraw to its address. Send a small test withdrawal first.
