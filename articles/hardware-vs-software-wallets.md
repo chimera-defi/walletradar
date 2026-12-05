@@ -14,7 +14,7 @@ tags: ["comparison", "hardware-wallets", "software-wallets", "security"]
 **Use a hardware wallet** for long-term storage and large balances.  
 **Use a software wallet** for daily transactions, DeFi, and testing.
 
-A hardware wallet is a **cold wallet**: its keys stay on a device that is offline except when you sign. A software wallet is a **hot wallet**: its keys live on an internet-connected phone or computer.
+A hardware wallet is a **cold wallet**: its keys never leave the device. It signs inside the device, and the connected computer only broadcasts the signed transaction. A software wallet is a **hot wallet**: its keys live on an internet-connected phone or computer.
 
 ---
 
@@ -81,7 +81,7 @@ Use if you:
 ## FAQ
 
 **Is a cold wallet the same as a hardware wallet?**  
-Mostly. "Cold" means the keys stay offline; a hardware wallet is the common way to do that. A paper backup or an air-gapped device that signs by QR code is also cold. See the [hardware wallet table](/docs/hardware-wallets/) (Air-Gap column).
+Mostly. "Cold" means the keys stay offline; a hardware wallet is the common way to do that. A paper wallet whose keys were generated and kept offline is also cold, and so is an air-gapped device that signs by QR code. See the [hardware wallet table](/docs/hardware-wallets/) (Air-Gap column).
 
 **Is a hot wallet safe?**  
 For small, everyday amounts, yes, if you keep the device updated and the recovery phrase offline. Keep large balances in a cold wallet.
