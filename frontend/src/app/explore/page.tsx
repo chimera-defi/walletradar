@@ -12,7 +12,7 @@ import { ExploreContent } from './ExploreContent';
 import { SocialShare } from '@/components/SocialShare';
 import { brand, withBrand } from '@/lib/brand';
 
-const pageTitle = withBrand('Explore & Compare Crypto Products');
+const pageTitle = 'Explore & Compare Crypto Products';
 const pageDescription = 'Filter, sort, and compare wallets, hardware devices, crypto cards, and ramps side-by-side. Advanced filtering for developer, security, fee, and coverage tradeoffs.';
 const pageUrl = `${brand.baseUrl}/explore/`;
 const ogImageUrl = `${brand.baseUrl}/og-image.svg?${brand.ogImageVersion}`;
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     'wallet comparison',
   ],
   openGraph: {
-    title: pageTitle,
+    title: withBrand(pageTitle),
     description: pageDescription,
     url: pageUrl,
     type: 'website',
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: pageTitle,
+    title: withBrand(pageTitle),
     description: pageDescription,
     creator: brand.twitterHandle,
     site: brand.twitterHandle,

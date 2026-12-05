@@ -1,5 +1,11 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeft, FileQuestion } from 'lucide-react';
+
+export const metadata: Metadata = {
+  robots: { index: false },
+  alternates: { canonical: null },
+};
 
 export default function NotFound() {
   return (

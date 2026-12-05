@@ -281,7 +281,7 @@ function generateSlug(name: string): string {
 }
 
 // Parse only the primary comparison table from markdown into rows (header + data rows).
-function parseMarkdownTable(content: string): string[][] {
+export function parseMarkdownTable(content: string): string[][] {
   const lines = content.split('\n');
   const headerIndex = lines.findIndex((line, index) => (
     line.startsWith('|') &&

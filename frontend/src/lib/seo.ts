@@ -2,6 +2,11 @@
  * SEO utility functions
  */
 
+/** Prevent JSON-LD content from closing its enclosing HTML script element. */
+export function serializeJsonLd(schema: object): string {
+  return JSON.stringify(schema).replace(/</g, '\\u003c');
+}
+
 /**
  * Get page-specific OG image based on slug.
  * Falls back to the default og-image.svg if no specific image exists.
@@ -297,12 +302,16 @@ export function generateBreadcrumbSchema(
   return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
-    itemListElement: breadcrumbs.map((crumb, index) => ({
-      '@type': 'ListItem',
-      position: index + 1,
-      name: crumb.label,
-      item: `${baseUrl}${crumb.href}`,
-    })),
+    itemListElement: breadcrumbs.map((crumb, index) => {
+      const url = new URL(crumb.href, baseUrl);
+      if (!url.pathname.endsWith('/')) url.pathname += '/';
+      return {
+        '@type': 'ListItem',
+        position: index + 1,
+        name: crumb.label,
+        item: url.href,
+      };
+    }),
   };
 }
 
@@ -339,60 +348,8 @@ export function generateFAQSchema(faqs: Array<{ question: string; answer: string
 }
 
 /**
- * Extract HowTo steps from markdown content.
- * Looks for headings like "### Step 1: Title" or "### Step 1".
- */
-export function extractHowToSteps(content: string): Array<{ name: string; text: string }> {
-  const lines = content.split('\n');
-  const steps: Array<{ name: string; text: string }> = [];
-
-  for (let i = 0; i < lines.length; i += 1) {
-    const line = lines[i].trim();
-    const match = line.match(/^###\s+Step\s+\d+\s*:?(\s+.*)?$/i);
-    if (match) {
-      const name = match[1]?.trim() || line.replace(/^###\s+/, '');
-      let text = '';
-      for (let j = i + 1; j < lines.length; j += 1) {
-        const next = lines[j].trim();
-        if (next.startsWith('### ')) break;
-        if (next.length > 0) {
-          text = next;
-          break;
-        }
-      }
-      steps.push({ name, text });
-    }
-  }
-
-  return steps;
-}
-
-/**
- * Generate HowTo schema for step-based guides.
- */
-export function generateHowToSchema(
-  title: string,
-  description: string,
-  steps: Array<{ name: string; text: string }>
-) {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'HowTo',
-    name: title,
-    description,
-    step: steps.map((step, index) => ({
-      '@type': 'HowToStep',
-      position: index + 1,
-      name: step.name,
-      text: step.text || step.name,
-    })),
-  };
-}
-
-/**
  * Extract FAQ questions and answers from markdown content.
- * Parses "## Frequently Asked Questions" sections with H3 questions and paragraph answers.
- * Critical for converting markdown FAQs into FAQPage schema for AEO.
+ * Supports "## FAQ" and "## Frequently Asked Questions" sections with H3 or bold-line questions.
  *
  * @param content - Markdown content containing FAQ section
  * @returns Array of FAQ items with question and answer
@@ -413,35 +370,23 @@ export function generateHowToSchema(
 export function extractFAQsFromMarkdown(content: string): Array<{ question: string; answer: string }> {
   const faqs: Array<{ question: string; answer: string }> = [];
 
-  // Find the FAQ section
-  const faqSectionMatch = content.split(/## Frequently Asked Questions/i);
+  // Find the FAQ section outside comments and code examples.
+  const visible = content
+    .replace(/\r\n/g, '\n')
+    .replace(/<!--[\s\S]*?(?:-->|$)/g, '')
+    .replace(/^ {0,3}(`{3,}|~{3,})[^\n]*\n[\s\S]*?(?:^ {0,3}\1[`~]*[ \t]*$|(?![\s\S]))/gm, '');
+  const faqSectionMatch = visible.split(/^ {0,3}##[ \t]+(?:FAQ|Frequently Asked Questions)(?:[ \t]+#+)?[ \t]*$/im);
   if (faqSectionMatch.length < 2) return [];
 
-  const faqSection = faqSectionMatch[1];
-
-  // Match ### Question followed by answer paragraph(s)
-  // Stops at next ### or ## heading
-  const questionRegex = /###\s+(.+?)\n\n([\s\S]+?)(?=\n###|\n##|$)/g;
+  // A new top-level heading or horizontal rule ends the FAQ, including before "Related" links.
+  const faqSection = faqSectionMatch[1].split(/^ {0,3}(?:#{1,2}[ \t]|(?:-{3,}|\*{3,}|_{3,})[ \t]*$)/m)[0];
+  const questionRegex = /^ {0,3}(?:###[ \t]+(.+?)(?:[ \t]+#+)?|\*\*(.+\?)\*\*)[ \t]*$/gm;
   const matches = Array.from(faqSection.matchAll(questionRegex));
 
-  for (const match of matches) {
-    const question = match[1].trim();
-    let answer = match[2].trim();
-
-    // Clean up answer text for schema
-    // Remove markdown bold/italic
-    answer = answer.replace(/\*\*([^*]+)\*\*/g, '$1');
-    answer = answer.replace(/\*([^*]+)\*/g, '$1');
-    // Remove markdown links but keep text
-    answer = answer.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
-    // Normalize whitespace
-    answer = answer.replace(/\n+/g, ' ').replace(/\s+/g, ' ').trim();
-    // Limit length to 1000 chars for schema (LLMs prefer concise answers)
-    if (answer.length > 1000) {
-      answer = answer.substring(0, 997) + '...';
-    }
-
-    faqs.push({ question, answer });
+  for (const [i, match] of matches.entries()) {
+    const question = markdownToPlainText(match[1] ?? match[2]);
+    const answer = markdownToPlainText(faqSection.slice(match.index + match[0].length, matches[i + 1]?.index));
+    if (question && answer) faqs.push({ question, answer });
   }
 
   return faqs;
@@ -472,7 +417,7 @@ interface WalletSchemaData {
  * Includes rich metadata for better LLM comprehension and citation accuracy.
  *
  * @param wallet - Wallet data object
- * @param type - Type of wallet (software, hardware, cards, ramps)
+ * @param type - Product category
  * @param pageUrl - Full URL of the wallet profile page
  * @returns Product or SoftwareApplication schema object
  *
@@ -497,14 +442,6 @@ export function generateWalletProductSchema(
     name: wallet.name,
     url: pageUrl,
     description: wallet.description || `${wallet.name} - Developer-focused crypto wallet with score ${wallet.score}/100`,
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: wallet.score.toString(),
-      bestRating: '100',
-      worstRating: '0',
-      ratingCount: '1',
-      reviewCount: '1',
-    },
   };
 
   if (type === 'software') {
@@ -596,16 +533,16 @@ export function generateWalletProductSchema(
     };
   }
 
-  // Ramps
+  // QR payments and ramps are distinct services.
   return {
     ...baseSchema,
     '@type': 'Service',
-    serviceType: 'Crypto On/Off Ramp',
+    serviceType: type === 'qr-payments' ? 'Crypto QR payment provider' : 'Crypto On/Off Ramp',
     provider: wallet.company ? {
       '@type': 'Organization',
       name: wallet.company,
     } : undefined,
-    areaServed: 'Global',
+    ...(type === 'ramps' ? { areaServed: 'Global' } : {}),
     availableChannel: {
       '@type': 'ServiceChannel',
       serviceUrl: wallet.url,

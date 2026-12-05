@@ -12,6 +12,8 @@ import {
   extractFAQsFromMarkdown,
   generateBreadcrumbSchema,
   generateFAQSchema,
+  generateWalletProductSchema,
+  serializeJsonLd,
 } from '../frontend/src/lib/seo';
 
 describe('getOgImagePath', () => {
@@ -86,6 +88,32 @@ Yes, Rabby is free to use.
     expect(faqs[0].answer).toContain('transaction simulation');
     expect(faqs[1].question).toBe('Is it free?');
   });
+
+  it('uses the visible answer to bold questions under an FAQ heading', () => {
+    const content = `## FAQ
+
+**Does it support custom networks?**${'  '}
+Yes, see [the guide](/docs/ramps/) and the \`Networks\` menu.
+
+**Is this question unanswered?**
+
+<!-- **Hidden question?**
+A hidden answer. -->
+
+\`\`\`md
+### Example question?
+Not an FAQ entry.
+\`\`\`
+
+---
+
+**Related question?**
+Outside the FAQ.
+`;
+    expect(extractFAQsFromMarkdown(content)).toEqual([
+      { question: 'Does it support custom networks?', answer: 'Yes, see the guide and the Networks menu.' },
+    ]);
+  });
 });
 
 describe('schema generators', () => {
@@ -94,14 +122,17 @@ describe('schema generators', () => {
       [
         { label: 'Home', href: '/' },
         { label: 'Software Wallets', href: '/docs/software-wallets' },
+        { label: 'Wallet tab', href: '/explore?tab=software' },
       ],
-      'https://walletradar.org'
+      'https://walletradar.org/'
     );
     expect(schema['@type']).toBe('BreadcrumbList');
-    expect(schema.itemListElement).toHaveLength(2);
+    expect(schema.itemListElement).toHaveLength(3);
     expect(schema.itemListElement[0].position).toBe(1);
     expect(schema.itemListElement[0].item).toBe('https://walletradar.org/');
     expect(schema.itemListElement[1].position).toBe(2);
+    expect(schema.itemListElement[1].item).toBe('https://walletradar.org/docs/software-wallets/');
+    expect(schema.itemListElement[2].item).toBe('https://walletradar.org/explore/?tab=software');
   });
 
   it('generateFAQSchema builds a FAQPage with Question/acceptedAnswer pairs', () => {
@@ -110,5 +141,22 @@ describe('schema generators', () => {
     expect(schema.mainEntity[0]['@type']).toBe('Question');
     expect(schema.mainEntity[0].name).toBe('Is Rabby safe?');
     expect(schema.mainEntity[0].acceptedAnswer.text).toBe('Yes, it has passed audits.');
+  });
+
+  it('does not present an editorial score as an aggregate user rating', () => {
+    const schema = generateWalletProductSchema({ name: 'Example Wallet', score: 80 }, 'software', 'https://walletradar.org/wallets/software/example-wallet/');
+    expect(schema).not.toHaveProperty('aggregateRating');
+  });
+
+  it('describes a QR payment provider as a QR payment service', () => {
+    const schema = generateWalletProductSchema({ name: 'Example Pay', score: 80 }, 'qr-payments', 'https://walletradar.org/wallets/qr-payments/example-pay/');
+    expect(schema).toMatchObject({ '@type': 'Service', serviceType: 'Crypto QR payment provider' });
+  });
+
+  it('escapes HTML script delimiters without changing the parsed data', () => {
+    const schema = { name: '</script><tag>' };
+    const json = serializeJsonLd(schema);
+    expect(json).not.toContain('<');
+    expect(JSON.parse(json)).toEqual(schema);
   });
 });

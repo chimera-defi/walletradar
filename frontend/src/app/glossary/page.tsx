@@ -1,13 +1,12 @@
 import type { Metadata } from 'next';
-import Script from 'next/script';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { getGlossaryDocument } from '@/lib/markdown';
 import { EnhancedMarkdownRenderer } from '@/components/EnhancedMarkdownRenderer';
-import { optimizeMetaDescription, generateBreadcrumbSchema } from '@/lib/seo';
-import { brand, withBrand } from '@/lib/brand';
+import { optimizeMetaDescription, generateBreadcrumbSchema, serializeJsonLd } from '@/lib/seo';
+import { brand } from '@/lib/brand';
 
 export const metadata: Metadata = {
-  title: withBrand('Glossary'),
+  title: 'Glossary',
   description: `Definitions of key wallet and crypto terms used across ${brand.displayName}.`,
   alternates: { canonical: `${brand.baseUrl}/glossary/` },
 };
@@ -54,15 +53,15 @@ export default function GlossaryPage() {
 
   return (
     <>
-      <Script
+      <script
         id="breadcrumb-schema"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchema) }}
       />
-      <Script
+      <script
         id="definedterm-schema"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(definedTermSchema) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(definedTermSchema) }}
       />
 
       <div className="container mx-auto px-4 py-8">

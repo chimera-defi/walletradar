@@ -1,5 +1,5 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
-import Script from 'next/script';
 import { ArrowRight, Shield, Cpu, BookOpen, CheckCircle, GitCompare, ArrowLeftRight, FileText, Lock, Eye, UserX, Database, CreditCard, Sparkles, Smartphone, HardDrive, ArrowUpDown } from 'lucide-react';
 import { Github } from '@/components/BrandIcons';
 import { getAllDocuments } from '@/lib/markdown';
@@ -9,10 +9,15 @@ import { ArticleCard } from '@/components/ArticleCard';
 import { EducationalDisclaimerBanner } from '@/components/EducationalDisclaimerBanner';
 import { FAQ } from '@/components/FAQ';
 import { ScoreBreakdownBar, getScoreBreakdownShortLabel } from '@/components/ScoreBreakdownBar';
-import { aboutBrandLabel, brand, brandFaqAnswer, brandFaqQuestion, withBrand } from '@/lib/brand';
+import { aboutBrandLabel, brand, withBrand } from '@/lib/brand';
+import { serializeJsonLd } from '@/lib/seo';
 import type { WalletData } from '@/types/wallets';
 
 const baseUrl = brand.baseUrl;
+
+export const metadata: Metadata = {
+  alternates: { canonical: `${baseUrl}/` },
+};
 
 function strongestSignals(wallet: WalletData): string[] {
   return [...wallet.scoreBreakdown]
@@ -220,70 +225,6 @@ export default function HomePage() {
     },
   ];
 
-  // FAQPage structured data
-  const faqSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: [
-      {
-        '@type': 'Question',
-        name: 'What is a crypto wallet?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'A crypto wallet is software or hardware that stores your private keys and lets you send, receive, and manage cryptocurrencies. It doesn\'t actually store your coins—those live on the blockchain. Instead, it holds the keys that prove you own them.',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: 'How do I connect my wallet to a dApp?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'To connect your wallet to a decentralized application (dApp): 1) Visit the dApp website, 2) Click "Connect Wallet" button, 3) Select your wallet from the list, 4) Approve the connection in your wallet popup, 5) Review and confirm any permissions. Always verify you\'re on the correct website before connecting.',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: 'What is a seed phrase and why is it important?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'A seed phrase (recovery phrase) is a 12-24 word sequence that can restore your wallet if you lose access. It\'s the master key to all your funds. NEVER share it with anyone, store it offline in multiple secure locations, and never enter it on any website.',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: brandFaqQuestion('What is Wallet Radar?'),
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: brandFaqAnswer('Wallet Radar is a developer-first platform for comparing crypto access products like wallets, cards, and ramps. We generate reproducible scores from visible comparison-table columns, publish the methodology, and pair the rankings with security, activity, and integration research.'),
-        },
-      },
-      {
-        '@type': 'Question',
-        name: brandFaqQuestion('Why does Wallet Radar say "Educational Research & Data Only"?'),
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: brandFaqAnswer('Wallet Radar is a research site, not a broker or wallet provider. We do not run login pages, wallet connections, or transaction signing, and the published data comes from public sources that you can verify independently.'),
-        },
-      },
-      {
-        '@type': 'Question',
-        name: 'What is the best MetaMask alternative for developers?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: `${topSoftware.name} is our current top developer pick with a score of ${topSoftware.score}. It leads because its visible score inputs are strongest for developer safety and cross-platform readiness.`,
-        },
-      },
-      {
-        '@type': 'Question',
-        name: 'What is the best hardware wallet?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: `${topHardware.name} is our current top hardware pick with a score of ${topHardware.score}. It leads this table based on its visible security, maintenance, and usability inputs.`,
-        },
-      },
-    ],
-  };
-
   // ItemList schema for Top Picks
   const topPicksSchema = {
     '@context': 'https://schema.org',
@@ -317,20 +258,15 @@ export default function HomePage() {
 
   return (
     <>
-      <Script
-        id="faq-schema"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
-      <Script
+      <script
         id="top-picks-schema"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(topPicksSchema) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(topPicksSchema) }}
       />
-      <Script
+      <script
         id="speakable-schema"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(speakableSchema) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(speakableSchema) }}
       />
 
       <EducationalDisclaimerBanner />
