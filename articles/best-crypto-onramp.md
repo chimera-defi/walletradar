@@ -50,7 +50,7 @@ For a personal cash-out, the consumer ramps with the highest scores are **Guarda
 1. Open the provider's sell flow and pick your currency and bank or card.
 2. Verify your identity (KYC). Expect it on every regulated ramp.
 3. Send the crypto from your wallet to the address the provider gives you.
-4. The provider sells it and pays out. Before you confirm, compare the final amount paid to your bank: processing fee, network fee and spread all come out of it.
+4. The provider sells it and pays out. Before you confirm, compare the final bank payout for the same crypto amount across providers. Count any network fee you pay from your own wallet on top.
 
 ---
 
