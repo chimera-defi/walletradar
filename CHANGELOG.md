@@ -4,6 +4,7 @@ Status changes, recommendation changes, data corrections and docs changes. Newes
 
 ## 2026-12-05
 
+- **An affiliate slot for every product row.** `outbound-links.json` now has an entry, link off, for each product in the comparison tables (89 added, 140 total; discontinued rows and GitHub-hosted projects included, GitHub ones keyed by repo path). The product link in the first column of the comparison tables on `/docs/<category>` pages now uses the same link component as Explore, so a tracking link added later reaches those rows too; links without one keep their UTM tag and GA outbound event. A test fails if a table row has no entry.
 - **Data refresh.** Rechecked card, ramp, QR and wallet data. Marked 1inch Card discontinued, updated issuer-backed terms and card freshness, and regenerated scores. Hardware prices were unchanged.
 - **New article: Trezor Safe 5 vs OneKey Pro 2.** Compares the two devices by score, table price, connectivity and verifiable firmware. It is linked from Trezor vs Ledger and Most Secure Hardware Wallet.
 - **Link and article cleanup.** Updated links to `metamask.com` and `7702beat.eth.sh`. Aligned article feature labels, recommendations, comparison counts and score references with the tables.
