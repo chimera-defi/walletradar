@@ -80,7 +80,7 @@ Wallet Radar is licensed under the [Business Source License 1.1](https://github.
 - **Perp DEX comparison:** [PERP_DEXES.md](./data/tables/PERP_DEXES.md). Unscored; rows are ordered by open interest from [PerpDexList](https://perpdexlist.com/exchanges). Fees, leverage and access come from each venue's docs; `?` means not stated there.
 
 ### Lending
-- **Lending comparison:** [LENDING.md](./data/tables/LENDING.md). Unscored. DeFi rows are the largest lending protocols by amount borrowed in DefiLlama's lending category, used only to pick venues (DefiLlama's terms bar republishing its data, so no DefiLlama figures go on the page). Centralised rows come from Google search suggestions. Every cell comes from the lender's own site, docs, terms or on-chain settings; `?` means not stated there. LTV figures name their market.
+- **Lending comparison:** [LENDING.md](./data/tables/LENDING.md). Unscored. DeFi rows are the largest lending protocols by amount borrowed in DefiLlama's lending category, used only to pick venues (DefiLlama's terms bar republishing its data, so no DefiLlama figures go on the page). Centralised rows come from Google search suggestions. Every cell comes from the lender's own site, docs, terms, address registry or on-chain settings (Coinbase's from its help text as shown in search results, as the page notes); `?` means not stated there. LTV figures name their market.
 
 ---
 
