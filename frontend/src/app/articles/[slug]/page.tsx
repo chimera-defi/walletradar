@@ -1,15 +1,14 @@
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
-import Script from 'next/script';
 import { ArrowLeft, Clock, User, Calendar, Tag } from 'lucide-react';
 import Link from 'next/link';
 import { getArticleBySlug, getArticleSlugs, getRelatedArticles } from '@/lib/articles';
-import { calculateReadingTime, formatReadingTime, optimizeMetaDescription, extractFAQsFromMarkdown, extractHowToSteps, generateFAQSchema, generateHowToSchema, generateBreadcrumbSchema, getOgImagePath } from '@/lib/seo';
+import { calculateReadingTime, formatReadingTime, optimizeMetaDescription, extractFAQsFromMarkdown, generateFAQSchema, generateBreadcrumbSchema, getOgImagePath, serializeJsonLd } from '@/lib/seo';
 import { EnhancedMarkdownRenderer } from '@/components/EnhancedMarkdownRenderer';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { SponsorSlot } from '@/components/SponsorSlot';
 import { SocialShare } from '@/components/SocialShare';
-import { brand, withBrand } from '@/lib/brand';
+import { brand } from '@/lib/brand';
 
 interface PageProps {
   params: Promise<{
@@ -30,7 +29,7 @@ export async function generateMetadata({ params: paramsPromise }: PageProps): Pr
 
   if (!article) {
     return {
-      title: withBrand('Article Not Found'),
+      title: 'Article Not Found',
       description: 'The article you requested could not be found.',
       robots: { index: false, follow: false },
     };
@@ -42,7 +41,7 @@ export async function generateMetadata({ params: paramsPromise }: PageProps): Pr
   const ogImagePath = getOgImagePath(article.slug);
 
   return {
-    title: withBrand(article.title),
+    title: article.title,
     description: enhancedDescription,
     keywords: [...(article.wallets || []), ...(article.tags || []), 'crypto wallet', 'ethereum', 'web3'].join(', '),
     openGraph: {
@@ -103,11 +102,6 @@ export default async function ArticlePage({ params: paramsPromise }: PageProps) 
   const faqs = extractFAQsFromMarkdown(article.content);
   const faqSchema = faqs.length > 0 ? generateFAQSchema(faqs) : null;
 
-  const howToSteps = article.category === 'guide' ? extractHowToSteps(article.content) : [];
-  const howToSchema = howToSteps.length > 0
-    ? generateHowToSchema(article.title, enhancedDescription, howToSteps)
-    : null;
-
   // Article structured data
   const articleSchema = {
     '@context': 'https://schema.org',
@@ -137,28 +131,21 @@ export default async function ArticlePage({ params: paramsPromise }: PageProps) 
 
   return (
     <>
-      <Script
+      <script
         id="breadcrumb-schema"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchema) }}
       />
-      <Script
+      <script
         id="article-schema"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(articleSchema) }}
       />
       {faqSchema && (
-        <Script
+        <script
           id="faq-schema"
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-        />
-      )}
-      {howToSchema && (
-        <Script
-          id="howto-schema"
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }}
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqSchema) }}
         />
       )}
 

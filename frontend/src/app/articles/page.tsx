@@ -5,7 +5,7 @@ import { ArticleCard } from '@/components/ArticleCard';
 import { brand, withBrand } from '@/lib/brand';
 
 export const metadata: Metadata = {
-  title: withBrand('Articles'),
+  title: 'Articles',
   description: 'Expert guides and comparisons for crypto wallets. Learn about wallet security, compare features, and find the best wallet for your needs.',
   openGraph: {
     title: withBrand('Wallet Comparison Articles'),

@@ -1,21 +1,29 @@
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
-import Script from 'next/script';
 import { ArrowLeft, Clock, BookOpen, ExternalLink, Rss } from 'lucide-react';
 import Link from 'next/link';
 import { getAllDocuments, getDocumentBySlug, getDocumentSlugs, extractTableOfContents, getDetailsDocument } from '@/lib/markdown';
-import { calculateReadingTime, formatReadingTime, optimizeMetaDescription, generateKeywords, getOgImagePath, markdownToPlainText, extractFAQsFromMarkdown, generateFAQSchema, generateBreadcrumbSchema } from '@/lib/seo';
+import { calculateReadingTime, formatReadingTime, optimizeMetaDescription, generateKeywords, getOgImagePath, markdownToPlainText, extractFAQsFromMarkdown, generateFAQSchema, generateBreadcrumbSchema, serializeJsonLd } from '@/lib/seo';
 import { EnhancedMarkdownRenderer } from '@/components/EnhancedMarkdownRenderer';
 import { TableOfContents } from '@/components/TableOfContents';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { SocialShare } from '@/components/SocialShare';
 import { brand } from '@/lib/brand';
+import { parseMarkdownTable } from '@/lib/wallet-data';
 
 interface PageProps {
   params: Promise<{
     slug: string;
   }>;
 }
+
+const comparisonItemTypes: Partial<Record<string, string>> = {
+  'software-wallets': 'SoftwareApplication',
+  'hardware-wallets': 'Product',
+  'crypto-cards': 'FinancialProduct',
+  ramps: 'Service',
+  'qr-payments': 'Service',
+};
 
 // Generate static params for all documents
 export async function generateStaticParams() {
@@ -183,117 +191,58 @@ export default async function DocumentPage({ params: paramsPromise }: PageProps)
     },
   } : null;
 
-  // HowTo schema for guide pages
-  const extractHowToSteps = (content: string): Array<{ name: string; text: string }> => {
-    const steps: Array<{ name: string; text: string }> = [];
-    const headingSteps = content.match(/^#{2,3}\s+(.+)$/gm);
-    if (headingSteps && headingSteps.length > 0) {
-      headingSteps.slice(0, 5).forEach((heading) => {
-        const title = heading.replace(/^#+\s+/, '').trim();
-        if (title.toLowerCase().includes('step') || 
-            title.toLowerCase().includes('how') ||
-            title.toLowerCase().includes('guide') ||
-            steps.length < 3) {
-          steps.push({
-            name: title,
-            text: `Follow the instructions in the "${title}" section of this guide.`,
-          });
-        }
-      });
-    }
-    if (steps.length === 0) {
-      steps.push(
-        { name: 'Review Wallet Options', text: 'Browse our comprehensive wallet comparisons to understand available options, features, and security considerations.' },
-        { name: 'Evaluate Your Needs', text: 'Consider your use case: daily development, long-term storage, specific chain support, or security requirements.' },
-        { name: 'Compare Features', text: 'Review scoring methodology, security audits, GitHub activity, and developer experience metrics for each wallet.' },
-        { name: 'Make Your Selection', text: 'Choose a wallet that best matches your needs based on our detailed comparison and recommendations.' }
-      );
-    }
-    return steps.slice(0, 6);
-  };
-
-  const howToSchema = document.category === 'guide' ? {
-    '@context': 'https://schema.org',
-    '@type': 'HowTo',
-    name: document.title,
-    description: enhancedDescription,
-    text: markdownToPlainText(document.content),
-    step: extractHowToSteps(document.content).map((step, index) => ({
-      '@type': 'HowToStep',
-      position: index + 1,
-      name: step.name,
-      text: step.text,
-    })),
-  } : null;
-
-  // ItemList schema for comparison pages
-  const itemListSchema = document.category === 'comparison' ? {
+  // Use only primary-table data rows for both the items and their count.
+  const itemType = comparisonItemTypes[document.slug];
+  const comparisonRows = itemType ? parseMarkdownTable(document.content).slice(1) : [];
+  const itemListSchema = itemType ? {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
     name: `${document.title} - ${document.slug.includes('ramp') ? 'Ramp Provider' : 'Wallet'} Comparison`,
     description: enhancedDescription,
-    numberOfItems: document.content.match(/\|\s+\*\*[^|]+\*\*\s+\|/g)?.length || 0,
-    itemListElement: (() => {
-      // Match provider names in markdown table format: | [**Name**](url) | or | **Name** |
-      const walletMatches = document.content.match(/\|\s+\[?\*\*([^*]+)\*\*\]?[^|]*\s+\|/g) || [];
-      return walletMatches.slice(0, 10).map((match, index) => {
-        const walletName = match.replace(/\|\s+\[?\*\*|\*\*\]?[^|]*\s+\|/g, '').trim();
-        // Determine item type based on document type
-        const isRamp = document.slug.includes('ramp');
-        const isHardware = walletName.toLowerCase().includes('trezor') || walletName.toLowerCase().includes('ledger');
-        const itemType = isRamp ? 'Product' : (isHardware ? 'Product' : 'SoftwareApplication');
-        return {
-          '@type': 'ListItem',
-          position: index + 1,
-          item: {
-            '@type': itemType,
-            name: walletName,
-            description: `Featured in ${document.title}`,
-          },
-        };
-      });
-    })(),
+    numberOfItems: comparisonRows.length,
+    itemListElement: comparisonRows.map(([nameCell], index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      item: {
+        '@type': itemType,
+        name: markdownToPlainText(nameCell?.match(/\*\*([^*]+)\*\*/)?.[1] ?? nameCell ?? ''),
+        description: `Featured in ${document.title}`,
+      },
+    })),
   } : null;
 
   return (
     <>
-      <Script
+      <script
         id="breadcrumb-schema"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchema) }}
       />
       {articleSchema && (
-        <Script
+        <script
           id="article-schema"
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
-        />
-      )}
-      {howToSchema && (
-        <Script
-          id="howto-schema"
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }}
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(articleSchema) }}
         />
       )}
       {itemListSchema && (
-        <Script
+        <script
           id="itemlist-schema"
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListSchema) }}
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(itemListSchema) }}
         />
       )}
       {faqSchema && (
-        <Script
+        <script
           id="faq-schema"
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqSchema) }}
         />
       )}
-      <Script
+      <script
         id="speakable-schema"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(speakableSchema) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(speakableSchema) }}
       />
       <div className="container mx-auto px-4 py-8">
       {/* Breadcrumb Navigation */}
