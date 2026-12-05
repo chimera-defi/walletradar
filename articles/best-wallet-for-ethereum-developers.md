@@ -72,7 +72,7 @@ tags: ["ethereum", "developer-tools", "web3", "smart-contracts"]
 - Shared testing environments
 
 **Limitations:**
-- ❌ No mobile app (web only)
+- ⚠️ No browser extension; it runs as a web app. Mobile support is unconfirmed: our table lists a mobile device but its note says web app only, and we are re-checking it.
 - Slower UX (requires multiple signatures)
 - Higher gas costs (multi-sig overhead)
 
@@ -178,7 +178,7 @@ tags: ["ethereum", "developer-tools", "web3", "smart-contracts"]
 | **Trust** | 82 | ⚠️ Supported networks | ❌ | ✅ | 100+ (all chains) | Multi-chain mobile |
 | **Rainbow** | 69 | ⚠️ Basic | ❌ | ✅ | Ethereum + L2s | Ethereum-only mobile |
 | **MetaMask** | 80 | ⚠️ Limited | ❌ | ✅ | 100+ | Compatibility testing |
-| **Safe** | 77 | ✅ Full | ✅ | ⚠️ Web-first | EVM | Team/DAO treasuries |
+| **Safe** | 77 | ✅ Full | ✅ | ⚠️ Unconfirmed | EVM | Team/DAO treasuries |
 
 ---
 
