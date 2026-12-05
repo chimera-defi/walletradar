@@ -977,7 +977,7 @@ Solflare Card is the first self-custody crypto debit card on Solana, enabling in
 
 **Rewards Structure:**
 - Up to 1.5% cashback in eligible regions, capped at $50 per calendar month ([Solflare](https://solflare.com/crypto-card), read 2026-12-05).
-- The earlier raffle rewards ended in February 2026.
+- Earlier (historical): no traditional cashback. Raffle rewards ran until Feb 14, 2026; each transaction earned raffle points or tickets, prizes included cars (ending with a Porsche 911 GT3), and a live leaderboard tracked entries.
 
 **Fees:**
 - Annual Fee: $0

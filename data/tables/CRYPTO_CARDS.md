@@ -157,7 +157,7 @@
 - **Kontigo**: ❌ Card program shut down by Rain in January 2026; company experienced $340K USDC hack affecting 1,005 users
 - **Tuyo**: Available in 41 countries (US, Spain, EU, LATAM) but NOT Australia; correct URL is tuyo.com/card
 - **Fuse Wallet Card**: "available in over 18 countries" (excluded US states: NY, AK); virtual prepaid Visa issued by Lead Bank, program manager Bridge Ventures (fusewallet.com)
-- **Solflare Card**: UK/EEA only (not global); no cashback, raffle rewards until Feb 2026
+- **Solflare Card**: UK/EEA only (not global); up to 1.5% cashback capped at $50/mo (read 2026-12-05). Earlier: no cashback, raffle rewards until Feb 2026
 - **Bybit Card**: Bybit card page lists 2-10% cashback, free issuance, $100 ATM withdrawals free then 2% fee; product is not available to EEA customers and supports USD fiat + BTC/ETH/XRP/TON/USDT/USDC/MNT/BNB.
 - **Swissborg Card**: Card page (swissborg.com/card) returns 404 in headless Chromium
 - **Uphold Card**: Card pages `/card` and `/debit-card` time out in headless Chromium; product status uncertain
