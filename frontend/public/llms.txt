@@ -28,7 +28,7 @@
 - [Trezor Safe 5 vs OneKey Pro 2: Which to Buy?](https://walletradar.org/articles/trezor-safe-5-vs-onekey-pro-2/): Trezor Safe 5 (78) or OneKey Pro 2 (55, partial data)? Which to buy, with scores, price, connectivity and what is still unverified.
 - [Trezor vs Ledger: Which Hardware Wallet is Safer in 2026?](https://walletradar.org/articles/trezor-vs-ledger/): Compare Trezor Safe 7 (78) vs Ledger models (59-67). Security model, transparency, and recovery risks based on Wallet Radar scores.
 - [Trust Wallet vs Rabby: Multi-Chain vs Developer-First](https://walletradar.org/articles/trust-wallet-vs-rabby/): Compare Trust Wallet (82) and Rabby (86) using Wallet Radar scores for stability, chains, and developer tooling.
-- [How to Set Up a Crypto Wallet: Hardware and Software](https://walletradar.org/articles/wallet-setup-guide/): How to set up a crypto wallet step by step: install from the official source, back up its recovery method offline, lock the app, and send a small test first.
+- [How to Set Up a Crypto Wallet: Hardware and Software](https://walletradar.org/articles/wallet-setup-guide/): How to set up a crypto wallet step by step: install from the official source, secure its recovery method, lock the app, and send a small test first.
 
 ## Method
 

@@ -1,6 +1,6 @@
 ---
 title: "How to Set Up a Crypto Wallet: Hardware and Software"
-description: "How to set up a crypto wallet step by step: install from the official source, back up its recovery method offline, lock the app, and send a small test first."
+description: "How to set up a crypto wallet step by step: install from the official source, secure its recovery method, lock the app, and send a small test first."
 category: guide
 lastUpdated: "2026-12-05"
 author: "Wallet Radar"
