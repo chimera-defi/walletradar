@@ -2,7 +2,7 @@
 title: "Trezor vs Ledger: Which Hardware Wallet is Safer in 2026?"
 description: "Compare Trezor Safe 7 (78) vs Ledger models (59-67). Security model, transparency, and recovery risks based on Wallet Radar scores."
 category: comparison
-lastUpdated: "2026-10-15"
+lastUpdated: "2026-12-05"
 author: "Wallet Radar"
 wallets: ["Trezor", "Ledger"]
 tags: ["comparison", "hardware-wallets", "security"]
@@ -12,7 +12,7 @@ tags: ["comparison", "hardware-wallets", "security"]
 
 ## Quick Answer
 
-**Trezor Safe 7 (78/100)** is the safer choice for most users. **Ledger models score 59–67** (Nano S+ 67, Gen5 64, Flex 62, Nano X 61, Stax 59) due to the Ledger Recover controversy and closed-source firmware concerns. If you must use Ledger, use a passphrase and keep firmware updated.
+**Trezor Safe 7 (78/100)** is the safer choice for most users. **Ledger models score 59–67** (Nano S+ 67, Gen5 64, Flex 62, Nano X 61, Stax 59). Partial firmware openness affects the score. Ledger Recover is a separate trust concern, not a scoring penalty. If you must use Ledger, use a passphrase and keep firmware updated.
 
 ---
 
@@ -21,11 +21,11 @@ tags: ["comparison", "hardware-wallets", "security"]
 | Wallet | Score | Notes |
 |--------|-------|------|
 | **Trezor Safe 7** | **78** | Open-source firmware, Tropic01 + Optiga secure elements |
-| **Ledger Nano S+** | 67 | Ledger Recover capability penalized |
+| **Ledger Nano S+** | 67 | Optional Ledger Recover |
 | **Ledger Nano X** | 61 | Same Recover risk |
 | **Ledger Stax** | 59 | Same Recover risk |
 
-Source: `data/tables/HARDWARE_WALLETS_DETAILS.md`
+Source: `data/tables/HARDWARE_WALLETS.md`
 
 ---
 
@@ -34,7 +34,7 @@ Source: `data/tables/HARDWARE_WALLETS_DETAILS.md`
 | Feature | Trezor Safe 7 | Ledger (Stax/Nano X/S+) |
 |---------|---------------|-------------------------|
 | Open-source firmware | ✅ Full | ⚠️ Partial |
-| Recover capability | ❌ None | ⚠️ Optional (penalty) |
+| Recover capability | ❌ None | ⚠️ Optional (not scored) |
 | Secure element | ✅ Tropic01 + Optiga | ✅ ST33 (EAL5+/EAL6+) |
 | Air-gap | ❌ | ❌ |
 | Transparency | ✅ High | ⚠️ Limited |
@@ -62,7 +62,7 @@ Source: `data/tables/HARDWARE_WALLETS_DETAILS.md`
 **Trezor (Safe 7)**
 - ✅ Open-source firmware
 - ✅ Strong security track record
-- ✅ Highest overall score
+- ✅ Highest score in this comparison
 - ⚠️ Smaller ecosystem than Ledger
 
 **Ledger (Nano X/S+/Stax)**
