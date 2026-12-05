@@ -20,6 +20,7 @@ export function getOgImagePath(slug: string): string {
     'qr-payments': '/og-image.svg',
     'perp-dexes': '/og-image.svg',
     'lending': '/og-image.svg',
+    'launchpads': '/og-image.svg',
     'rabby-vs-metamask': '/og/articles/rabby-vs-metamask.svg',
     'best-wallet-for-ethereum-developers': '/og/articles/best-wallet-for-ethereum-developers.svg',
     'most-secure-hardware-wallet': '/og/articles/most-secure-hardware-wallet.svg',
@@ -213,6 +214,11 @@ export function generateKeywords(
   // Lending detection
   if (titleLower.includes('loan') || titleLower.includes('lending')) {
     contentKeywords.push('crypto loans', 'crypto lending', 'borrow against bitcoin', 'bitcoin backed loan', 'DeFi lending', 'crypto loan LTV');
+  }
+
+  // Launchpad detection
+  if (titleLower.includes('launchpad')) {
+    contentKeywords.push('token launchpad', 'how to launch a token', 'pump.fun alternatives', 'bonding curve', 'Raydium LaunchLab', 'meme coin launchpad');
   }
   
   // Combine and dedupe

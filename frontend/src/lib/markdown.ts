@@ -61,6 +61,12 @@ const DOCUMENT_CONFIG: Record<string, Omit<MarkdownDocument, 'slug' | 'content'>
     category: 'comparison',
     order: 5.6,
   },
+  'data/tables/LAUNCHPADS.md': {
+    title: 'Token Launchpad Comparison: pump.fun, Raydium LaunchLab, Pons',
+    description: 'Token launchpads compared by chain, launch model, cost to create, trading fee, creator share and graduation: pump.fun, Raydium LaunchLab, Pons and more.',
+    category: 'comparison',
+    order: 5.7,
+  },
   'README.md': {
     title: 'Overview',
     description: 'Wallet research documentation hub - quick recommendations and data sources',

@@ -106,7 +106,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
 
     // Higher priority for comparison tables, lower for other docs
-    const isComparisonTable = ['software-wallets', 'hardware-wallets', 'crypto-cards', 'ramps', 'qr-payments', 'perp-dexes', 'lending'].includes(doc.slug);
+    const isComparisonTable = ['software-wallets', 'hardware-wallets', 'crypto-cards', 'ramps', 'qr-payments', 'perp-dexes', 'lending', 'launchpads'].includes(doc.slug);
 
     const changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'] =
       doc.category === 'comparison' ? 'weekly' : 'monthly';
