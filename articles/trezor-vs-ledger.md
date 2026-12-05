@@ -14,7 +14,7 @@ tags: ["comparison", "hardware-wallets", "security"]
 
 **Trezor Safe 7 (78/100)** is the safer choice for most users. **Ledger models score 59–67** (Nano S+ 67, Gen5 64, Flex 62, Nano X 61, Stax 59). Partial firmware openness affects the score. Ledger Recover is a separate trust concern, not a scoring penalty. If you must use Ledger, use a passphrase and keep firmware updated.
 
-Want a cheaper Trezor? The Trezor Safe 5 has the same 78 score at a lower list price (~$129 vs ~$249). See [Trezor Safe 5 vs OneKey Pro 2](/articles/trezor-safe-5-vs-onekey-pro-2/).
+Want a cheaper Trezor? The Trezor Safe 5 has the same 78 score at a lower table price (~$129 vs ~$249). See [Trezor Safe 5 vs OneKey Pro 2](/articles/trezor-safe-5-vs-onekey-pro-2/).
 
 ---
 
