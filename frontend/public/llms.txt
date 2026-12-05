@@ -9,6 +9,7 @@
 - [Crypto Credit Card Comparison](https://walletradar.org/docs/crypto-cards/): Fees, rewards, custody, and country availability.
 - [Crypto On/Off-Ramp Comparison](https://walletradar.org/docs/ramps/): Fiat on- and off-ramp fees, coverage, and developer integration.
 - [QR Payment Crypto Providers](https://walletradar.org/docs/qr-payments/): Merchant QR payment providers compared by fees, coverage, and integration options.
+- [Perp DEX Comparison](https://walletradar.org/docs/perp-dexes/): 20 perpetual futures DEXes compared by chain, trading fees, max leverage, collateral, US access and open interest.
 
 ## Articles
 

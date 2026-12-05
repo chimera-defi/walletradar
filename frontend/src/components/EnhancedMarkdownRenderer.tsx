@@ -562,8 +562,8 @@ function SearchableTable({ tableContent, title, productLinks }: { tableContent: 
       const aVal = a.cells[sortColumn] || '';
       const bVal = b.cells[sortColumn] || '';
 
-      const aNum = parseFloat(aVal.replace(/[^0-9.-]/g, ''));
-      const bNum = parseFloat(bVal.replace(/[^0-9.-]/g, ''));
+      const aNum = cellNumber(aVal);
+      const bNum = cellNumber(bVal);
 
       if (!isNaN(aNum) && !isNaN(bNum)) {
         return sortDirection === 'asc' ? aNum - bNum : bNum - aNum;
@@ -609,7 +609,7 @@ function SearchableTable({ tableContent, title, productLinks }: { tableContent: 
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <input
             type="search"
-            placeholder={`Search ${title || 'wallets'}... (name, score, features)`}
+            placeholder={`Search ${title || 'wallets'}... (${title === 'perp DEXes' ? 'name, chain, token' : 'name, score, features'})`}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="w-full pl-10 pr-10 py-2 text-sm border border-border rounded-md bg-background text-foreground placeholder:text-muted-foreground focus:outline-hidden focus:ring-2 focus:ring-primary focus:border-transparent"
@@ -787,7 +787,7 @@ function MarkdownContent({ content, className, enableTableSearch = false, produc
           return {
             contentWithoutMainTable: contentWithoutTable,
             mainTable: table.trim(),
-            tableTitle: title.includes('Hardware') ? 'hardware wallets' : 'wallets'
+            tableTitle: title.includes('Hardware') ? 'hardware wallets' : title.includes('Perp') ? 'perp DEXes' : 'wallets'
           };
         }
       }
@@ -830,6 +830,13 @@ function MarkdownContent({ content, className, enableTableSearch = false, produc
       </ReactMarkdown>
     </div>
   );
+}
+
+// Sort value of a table cell: "~$651M" and "~$5.40B" compare by magnitude; "−0.0001%" is negative.
+function cellNumber(cell: string): number {
+  const money = cell.match(/\$\s*([\d.,]+)\s*([KMB])\b/i);
+  if (money) return parseFloat(money[1].replace(/,/g, '')) * { K: 1e3, M: 1e6, B: 1e9 }[money[2].toUpperCase() as 'K' | 'M' | 'B'];
+  return parseFloat(cell.replace(/\u2212/g, '-').replace(/[^0-9.-]/g, ''));
 }
 
 const AnchorMapContext = createContext<Map<string, string> | undefined>(undefined);

@@ -18,6 +18,7 @@ export function getOgImagePath(slug: string): string {
     'crypto-cards': '/og-image.svg',
     'ramps': '/og-image.svg',
     'qr-payments': '/og-image.svg',
+    'perp-dexes': '/og-image.svg',
     'rabby-vs-metamask': '/og/articles/rabby-vs-metamask.svg',
     'best-wallet-for-ethereum-developers': '/og/articles/best-wallet-for-ethereum-developers.svg',
     'most-secure-hardware-wallet': '/og/articles/most-secure-hardware-wallet.svg',
@@ -201,6 +202,11 @@ export function generateKeywords(
   // QR Payment detection
   if (titleLower.includes('qr') || contentLower.includes('qr payment') || contentLower.includes('qr code')) {
     contentKeywords.push('QR payment', 'crypto QR code', 'merchant crypto', 'crypto POS', 'Bitcoin QR', 'accept crypto');
+  }
+
+  // Perp DEX detection
+  if (titleLower.includes('perp') || contentLower.includes('perpetual futures')) {
+    contentKeywords.push('perp DEX', 'perpetual DEX', 'decentralized perpetual exchange', 'perp DEX fees', 'Hyperliquid alternatives', 'on-chain perpetual futures');
   }
   
   // Combine and dedupe

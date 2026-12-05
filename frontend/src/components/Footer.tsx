@@ -51,6 +51,11 @@ export function Footer() {
                   QR Payments
                 </Link>
               </li>
+              <li>
+                <Link href="/docs/perp-dexes" className="text-muted-foreground hover:text-foreground">
+                  Perp DEXes
+                </Link>
+              </li>
             </ul>
           </div>
 

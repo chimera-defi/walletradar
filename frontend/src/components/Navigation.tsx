@@ -20,6 +20,7 @@ const navItems = [
   { href: '/docs/crypto-cards', label: 'Cards' },
   { href: '/docs/ramps', label: 'Ramps' },
   { href: '/docs/qr-payments', label: 'QR Payments' },
+  { href: '/docs/perp-dexes', label: 'Perp DEXes' },
   { href: '/articles', label: 'Articles' },
   { href: '/docs', label: 'Docs' },
 ];

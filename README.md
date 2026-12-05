@@ -4,7 +4,7 @@
 
 # Wallet Radar
 
-**Independent research on wallets, cards and ramps, for developers**
+**Independent research on wallets, cards, ramps and perp DEXes, for developers**
 
 [![Commit Message Check](https://github.com/chimera-defi/walletradar/actions/workflows/commit-message-check.yml/badge.svg)](https://github.com/chimera-defi/walletradar/actions/workflows/commit-message-check.yml)
 [![PR Attribution Check](https://github.com/chimera-defi/walletradar/actions/workflows/pr-attribution-check.yml/badge.svg)](https://github.com/chimera-defi/walletradar/actions/workflows/pr-attribution-check.yml)
@@ -39,6 +39,7 @@ What you get:
 | Crypto cards | 63 | Crypto-backed credit and debit cards |
 | On/off-ramps | 22 | Fiat-to-crypto providers |
 | QR payments | 8 | QR payment providers, counted apart from the 162 |
+| Perp DEXes | 20 | Perpetual futures DEXes, unscored, counted apart from the 162 (added 2026-12-05) |
 
 Counts are table rows as of 2026-11-19, including discontinued and partial-data rows. QR payment providers are in [QR_PAYMENTS.md](./data/tables/QR_PAYMENTS.md).
 
@@ -146,6 +147,7 @@ Commit refreshed data through a PR after review. Full script docs: [scripts/READ
 - [CRYPTO_CARDS.md](./data/tables/CRYPTO_CARDS.md): crypto cards (63 rows)
 - [RAMPS.md](./data/tables/RAMPS.md): on/off-ramps (22 rows)
 - [QR_PAYMENTS.md](./data/tables/QR_PAYMENTS.md): QR payment providers
+- [PERP_DEXES.md](./data/tables/PERP_DEXES.md): perp DEXes (20 rows, unscored)
 - [ABOUT.md](./docs/site/ABOUT.md), [GLOSSARY.md](./docs/site/GLOSSARY.md), [DATA_SOURCES.md](./docs/site/DATA_SOURCES.md)
 - [CONTRIBUTING.md](./CONTRIBUTING.md): how to contribute and how scores work
 - [CHANGELOG.md](./CHANGELOG.md): change history
