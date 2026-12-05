@@ -1,6 +1,6 @@
 ---
 title: "How to Set Up a Crypto Wallet: Hardware and Software"
-description: "How to set up a crypto wallet step by step: install from the official source, write the seed phrase down offline, lock the app, and send a small test first."
+description: "How to set up a crypto wallet step by step: install from the official source, back up its recovery method offline, lock the app, and send a small test first."
 category: guide
 lastUpdated: "2026-12-05"
 author: "Wallet Radar"
@@ -12,7 +12,7 @@ tags: ["guide", "hardware-wallets", "software-wallets", "setup"]
 ## Quick Answer
 
 1. Get the wallet from its official site or app store listing, or buy a hardware wallet from the maker.
-2. Create a new wallet and write the seed phrase on paper, offline.
+2. Create a new wallet and back up its recovery method. For a seed phrase, write it on paper, offline. Some wallets use a passkey or social login instead; set that up before you deposit.
 3. Lock it with a PIN or biometrics.
 4. Send a small amount in, then out, before you move more.
 
@@ -98,4 +98,4 @@ It is safe for daily use if you follow good security practices.
 Yes, separate daily funds from long-term storage.
 
 **Can I set up a crypto wallet on Coinbase, Binance or Revolut?**  
-An exchange or app account holds the crypto for you, and you get no seed phrase. To hold your own keys, set up a self-custody wallet as above and withdraw to its address. Send a small test withdrawal first.
+A balance on the Coinbase or Binance exchange, or crypto in a Revolut account, is held for you, and you get no seed phrase. Coinbase Wallet and Binance Wallet are separate self-custody wallets. To hold your own keys, set up a self-custody wallet as above and withdraw to its address. Send a small test withdrawal first.
