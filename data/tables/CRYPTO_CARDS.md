@@ -31,7 +31,7 @@
 | [**Tuyo**](https://tuyo.com/card) (@itstuyo) | 67 | Prepaid | 🔐 Self | ❌ | 🌍 Global | 0% | $0 | 1% FX + 1% abroad (up to 2% combined) | TUYO | ✅ | USDC on Base | 🟢 |
 | [**Wirex Card**](https://wirex.one) | 67 | Debit | 📋 CeFi | ⚠️ | 🌍 Global | Up to 8% | TBD | 0% | USD cash | ⚠️ | Multi-crypto; relaunched as Wirex One (USD cashback); legacy Wirex app discontinued for EEA 2026-09-30 (status.wirexapp.com); Cardano Card ends 2026-10-31 (secondary) | 🟢 |
 | [**COCA**](https://coca.xyz) | 66 | Debit | 📋 CeFi | ❌ | 🇬🇧🇪🇺 UK, EEA, Asia, South America, Middle East, Africa | Up to 8% | $0 | TBD | TBD | ⚠️ | Page claims non-custodial Visa card; issuer, funding path, fees and FX not stated, so custody labelled CeFi | 🟢 |
-| [**Gnosis Pay**](https://gnosispay.com) | 66 | Debit | 🔐 Self | ⚠️ | 🌍 Global* | TBD | €0 | 0% | GNO/SAFE | ⚠️ | Direct-to-consumer services, including the web app, are winding down; cards continue via partner apps | 🟢 |
+| [**Gnosis Pay**](https://gnosispay.com) | 66 | Debit | 🔐 Self | ⚠️ | 🌍 Global* | TBD | €0 | 0% | GNO/SAFE | ⚠️ | Direct-to-consumer services, including the web app, are winding down; cards continue via partner apps (Gnosis Pay blog, read 2026-12-05). Press reported the card and web app ending 2026-12-20 and cashback ending 2026-09-30 (secondary) | 🟢 |
 | [**ThorWallet**](https://thorwallet.org) (@THORWalletORG) | 66 | Debit | 🔐 Self | ❌ | 175+ countries (excl. CN, IN) | 0.5% | $0-$124 one-off | 1.5% | Multi | ✅ | Cross-chain DeFi | 🟢 |
 | [**Coinbase Card**](https://www.coinbase.com/card) | 64 | Debit | 🏦 Exch | ❌ | 🇺🇸 US | TBD | $0 | 0% | BTC, ETH | ✅ | Coinbase users | 🟡 |
 | [**Reap**](https://reap.global) | 64 | Business | 📋 CeFi | ✅ | HK/MX | 0% | $0 | 2% | Stables | ✅ | Business | 🟡 |
