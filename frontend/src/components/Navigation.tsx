@@ -21,6 +21,7 @@ const navItems = [
   { href: '/docs/ramps', label: 'Ramps' },
   { href: '/docs/qr-payments', label: 'QR Payments' },
   { href: '/docs/perp-dexes', label: 'Perp DEXes' },
+  { href: '/docs/lending', label: 'Lending' },
   { href: '/articles', label: 'Articles' },
   { href: '/docs', label: 'Docs' },
 ];
@@ -51,14 +52,14 @@ export function Navigation({ searchData = [] }: NavigationProps) {
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center space-x-1">
+          <div className="hidden xl:flex items-center space-x-1">
             {navItems.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 aria-current={isActive(pathname, item.href) ? 'page' : undefined}
                 className={cn(
-                  'px-3 py-2 text-sm font-medium rounded-lg transition-colors hover:bg-muted/50',
+                  'px-2.5 py-2 text-sm whitespace-nowrap font-medium rounded-lg transition-colors hover:bg-muted/50',
                   isActive(pathname, item.href)
                     ? 'text-sky-700 dark:text-sky-400 bg-sky-500/10'
                     : 'text-muted-foreground hover:text-foreground'
@@ -99,7 +100,7 @@ export function Navigation({ searchData = [] }: NavigationProps) {
 
             {/* Mobile Menu Button */}
             <button
-              className="lg:hidden p-2"
+              className="xl:hidden p-2"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label="Toggle menu"
               aria-expanded={mobileMenuOpen}
@@ -116,7 +117,7 @@ export function Navigation({ searchData = [] }: NavigationProps) {
 
         {/* Mobile Navigation */}
         {mobileMenuOpen && (
-          <div id="mobile-menu" className="lg:hidden py-4 border-t border-border">
+          <div id="mobile-menu" className="xl:hidden py-4 border-t border-border">
             <div className="flex flex-col space-y-1">
               {navItems.map((item) => (
                 <Link

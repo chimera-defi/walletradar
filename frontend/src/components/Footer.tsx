@@ -56,6 +56,11 @@ export function Footer() {
                   Perp DEXes
                 </Link>
               </li>
+              <li>
+                <Link href="/docs/lending" className="text-muted-foreground hover:text-foreground">
+                  Lending
+                </Link>
+              </li>
             </ul>
           </div>
 
