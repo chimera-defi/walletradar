@@ -9,6 +9,7 @@ const RENDERED_DOC_SLUGS = new Set([
   'qr-payments',
   'perp-dexes',
   'lending',
+  'launchpads',
   'readme',
   'contributing',
   'about',

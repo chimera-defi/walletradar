@@ -61,6 +61,11 @@ export function Footer() {
                   Lending
                 </Link>
               </li>
+              <li>
+                <Link href="/docs/launchpads" className="text-muted-foreground hover:text-foreground">
+                  Launchpads
+                </Link>
+              </li>
             </ul>
           </div>
 
