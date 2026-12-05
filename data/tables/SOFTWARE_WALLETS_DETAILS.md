@@ -19,7 +19,7 @@
 | 5 | **Brave** | 75 | Brave users | 🟢 |
 <!-- GENERATED_SOFTWARE_SNAPSHOT_END -->
 
-**Data Sources:** GitHub REST API (stars, issues, last commit; refreshed weekly), [WalletBeat](https://walletbeat.fyi) (Dec 2025)
+**Data Sources:** GitHub REST API (stars, issues, last commit; refreshed weekly), [WalletBeat](https://walletbeat.fyi)
 
 **Related:** See [Hardware Wallet Comparison](./HARDWARE_WALLETS.md) for cold storage recommendations.
 
@@ -75,7 +75,7 @@ Scores below are the generated scores from [SOFTWARE_WALLETS.md](./SOFTWARE_WALL
 ### Avoid (inactive or abandoned)
 
 - **Block**: abandoned; source-available, non-commercial licence.
-- **Frame**: inactive since Feb 2025.
+- **Frame**: deprecated per [Frame](https://frame.sh/) and the [floating/frame repository](https://github.com/floating/frame) is archived and read-only (both read 2026-12-05).
 - **Argent** (now Ready): inactive repo, Starknet-only desktop.
 - **imToken**: inactive (see Last Commit in the GitHub Metrics table).
 
@@ -122,7 +122,7 @@ Scores below are the generated scores from [SOFTWARE_WALLETS.md](./SOFTWARE_WALL
 - **Stability:** ⭐⭐ = High churn (>6 rel/mo) | ⭐⭐⭐ = Medium | ⭐⭐⭐⭐ = Stable (<3 rel/mo)
 - **Private:** Closed-source repos have no public metrics
 
-**Data Sources:** GitHub REST API (refreshed weekly), [WalletBeat](https://walletbeat.fyi) (Dec 2025)
+**Data Sources:** GitHub REST API (refreshed weekly), [WalletBeat](https://walletbeat.fyi)
 
 ---
 
@@ -533,7 +533,7 @@ EIP-7702 allows EOAs (Externally Owned Accounts) to temporarily delegate to smar
 
 | Wallet | Status | Default | Source |
 |--------|--------|---------|--------|
-| **MetaMask** | ✅ Live | EOA | [MetaMask Smart Accounts](https://metamask.io/news/metamask-feature-update-smart-accounts) |
+| **MetaMask** | ✅ Live | EOA | [MetaMask Smart Accounts](https://metamask.com/news/metamask-feature-update-smart-accounts) |
 | **Trust Wallet** | ✅ Live | EOA | [BeInCrypto Report](https://beincrypto.com/trust-wallet-ethereum-eip7702-support/) |
 | **Ambire** | ✅ Live | 7702 | [Ambire Blog](https://blog.ambire.com/eip-7702-wallet/) |
 | **OKX** | ✅ Live | EOA | [OKX Help Center](https://web3.okx.com/help/okx-wallet-to-support-eip-7702) |
@@ -554,14 +554,14 @@ EIP-7702 allows EOAs (Externally Owned Accounts) to temporarily delegate to smar
 - [MetaMask Delegation Framework](https://github.com/MetaMask/delegation-framework) — Reference implementation
 - [Viem EIP-7702 Support](https://viem.sh/docs/eip7702) — TypeScript library support
 
-**Note:** EIP-7702 was activated in Ethereum's Pectra upgrade. Check [7702 Beat](https://swiss-knife.xyz/7702beat) for current chain and wallet adoption status.
+**Note:** EIP-7702 was activated in Ethereum's Pectra upgrade. Check [7702 Beat](https://7702beat.eth.sh/) for current chain and wallet adoption status.
 
 ### Wallets to Watch for Future 7702 Support
 
 | Wallet | Status | Evidence |
 |--------|--------|----------|
 | **Uniswap** | 🔬 Contract deployed | [Calibur](https://github.com/Uniswap/calibur) v1.0.0 on mainnet, audited by OpenZeppelin & Cantina |
-| **Bitget** | 📡 On 7702 Beat | Listed on [swiss-knife.xyz/7702beat](https://swiss-knife.xyz/7702beat), no official announcement |
+| **Bitget** | 📡 On 7702 Beat | Listed on [7702beat.eth.sh](https://7702beat.eth.sh/), no official announcement |
 | **Coinbase** | ⏳ Expected | Has EIP-4337; 7702 likely coming |
 
 *Wallets are only added to the "Supported" table when verified by [awesome-eip-7702](https://github.com/fireblocks-labs/awesome-eip-7702) or official announcement.*
@@ -737,7 +737,7 @@ What data each wallet collects affects user privacy and regulatory compliance:
 
 | Wallet | Default RPC | IP Logged | Tx History | Analytics | Privacy Policy |
 |--------|-------------|-----------|------------|-----------|----------------|
-| **MetaMask** | Infura (Consensys) | ⚠️ Yes | ⚠️ Yes | ⚠️ Yes | [Link](https://metamask.io/privacy-notice) |
+| **MetaMask** | Infura (Consensys) | ⚠️ Yes | ⚠️ Yes | ⚠️ Yes | [Link](https://metamask.com/privacy-notice) |
 | **Rabby** | Custom RPCs | ✅ No | ✅ No | ⚠️ Minimal | [Link](https://rabby.io/docs/privacy) |
 | **Coinbase** | Coinbase | ⚠️ Yes | ⚠️ Yes | ⚠️ Yes | [Link](https://www.coinbase.com/legal/privacy) |
 | **Trust** | Trust RPCs | ⚠️ Yes | ⚠️ Yes | ⚠️ Yes | [Link](https://trustwallet.com/privacy-policy) |
@@ -872,7 +872,7 @@ Each wallet has quirks. Test your dApp with at least 3 wallets before production
 - Chain counts from wallet APIs and registries
 - Custom RPC data from WalletBeat
 
-**WalletBeat Data (December 2025):**
+**Historical WalletBeat data:**
 - License information (per-variant: browser, mobile, core)
 - Device/platform support (mobile, browser, desktop)
 - Testnet support (via custom chains capability)
@@ -924,6 +924,15 @@ Several previously recommended wallets have **stopped active development**. See 
 
 ---
 
+## Re-check 2026-12-05
+
+Research recorded 10 checks across 10 software-wallet rows. Two checks were blocked: Rainbow (empty JS blog and HTTP 404 on its learning site) and PillarX (empty JS app and HTTP 403 on Pillar's site).
+
+- **Phantom** deprecated Sui and Monad. Both were removed from its chain footnote. [Phantom updates](https://docs.phantom.com/updates), read 2026-12-05.
+- **Frame** says the wallet is deprecated, and its repository is archived and read-only. The row stays inactive. [Frame](https://frame.sh/) and [floating/frame](https://github.com/floating/frame), read 2026-12-05.
+- **Gem Wallet** reports support for 100+ blockchains. The cell now reads Multi-chain and retains the partial-data label. [Gem Wallet](https://gemwallet.com/), read 2026-12-05.
+- **Lead not applied:** The [Mt Pelerin](https://www.mtpelerin.com/) site check returned HTTP 404. No Bridge Wallet change was verified.
+
 ## Recheck log (2026-10-17)
 
 Primary sources fetched in this pass. Anything not listed here keeps its 2026-10-15 value.
@@ -957,4 +966,4 @@ Pass 3 (2026-10-17, UNVERIFIED sweep):
 
 ---
 
-*Last updated: October 17, 2026 (Trust and Ledger Live security columns, Rabby and MetaMask audit dates, Phantom funding, GitHub metrics and external links re-checked; see the Recheck log). Earlier: October 15, 2026 (GitHub metrics, licences, activity and Rel/Mo re-checked against the GitHub API; Daimo archived Feb 18, 2026; Status moved to status-im/status-app, legacy repo archived Jul 22, 2026). Earlier note, December 16, 2025. Full wallet validation: Wigwam and Taho resumed active development; GitHub metrics refreshed for all 25 wallets. Kohaku (ethereum/kohaku-extension) added as an Ethereum-maintained Ambire-derived experimental wallet marked with ∆. Data from [WalletBeat](https://walletbeat.fyi), [awesome-eip-7702](https://github.com/fireblocks-labs/awesome-eip-7702), [7702 Beat](https://swiss-knife.xyz/7702beat), and GitHub API.*
+*Last updated: October 17, 2026 (Trust and Ledger Live security columns, Rabby and MetaMask audit dates, Phantom funding, GitHub metrics and external links re-checked; see the Recheck log). Earlier: October 15, 2026 (GitHub metrics, licences, activity and Rel/Mo re-checked against the GitHub API; Daimo archived Feb 18, 2026; Status moved to status-im/status-app, legacy repo archived Jul 22, 2026). Earlier note, December 16, 2025. Full wallet validation: Wigwam and Taho resumed active development; GitHub metrics refreshed for all 25 wallets. Kohaku (ethereum/kohaku-extension) added as an Ethereum-maintained Ambire-derived experimental wallet marked with ∆. Data from [WalletBeat](https://walletbeat.fyi), [awesome-eip-7702](https://github.com/fireblocks-labs/awesome-eip-7702), [7702 Beat](https://7702beat.eth.sh/), and GitHub API.*

@@ -11,21 +11,21 @@
 | [**Ramp**](https://rampnetwork.com/) | 86 | Both | ✅ | ✅ | ~150+ Countries | Low/Medium | ~€2.49 | Good (SDK) | ✅ | 2017 | 🟡 VC | EU / Speed | 🟢 |
 | [**Changelly**](https://changelly.com/) | 85 | Both | ✅ | ✅ | Global | Medium | ~$5.00 ‡ | Good (API) | ✅ | 2015 | 🟢 Revenue | Exchange | 🟢 |
 | [**Coinbase Pay**](https://docs.cdp.coinbase.com/onramp/introduction/welcome) | 84 | Both | ✅ | ✅ | ~90+ Countries | Medium | Not published | Excellent (SDK) | ✅ | 2012 | 🟢 Coinbase | Coinbase users | 🟢 |
-| [**Coinify**](https://www.coinify.com/) | 84 | Both | ✅ | ✅ | ~170+ Countries | Medium | ~€5.00 ‡ | Good (API) | ✅ | 2014 | 🟢 Revenue | EU | 🟢 |
 | [**Sardine**](https://www.sardine.ai/) | 84 | Both | ✅ | ✅ | US + Select Global | Variable (Risk based) | Custom | Advanced (API/SDK) | ✅ | 2020 | 🟡 VC | US / Fraud | 🟢 |
 | [**Alchemy Pay**](https://ramp.alchemypay.org/#/index) | 82 | Both | ✅ | ✅ | ~170+ Countries | Variable | Custom | Advanced (Plugin/API) | ✅ | 2018 | 🟡 VC | Global pay rails | 🟢 |
 | [**Mercuryo**](https://mercuryo.io/) | 82 | Both | ✅ | ✅ | Global | Medium | Custom | Good | ✅ | 2018 | 🟡 VC | B2B | 🟢 |
+| [**Transak**](https://transak.com/) | 82 | Both | ✅ | ✅ | ~64 Countries ‡ | Medium (Spread + Fee) | From €1 (SEPA on-ramp; varies by method) | Excellent (React SDK) | ✅ | 2020 | 🟡 VC | Developers | 🟢 |
 | [**Banxa**](https://banxa.com/) | 81 | Both | ✅ | ✅ | Global | Variable | Custom | Good | ✅ | 2014 | 🟢 OSL Group | Local Pay | 🟡 |
 | [**Simplex**](https://www.simplex.com/) | 81 | Both | ✅ | ✅ | ~190+ Countries | Medium/High | ~$10.00 ‡ | Good (Widget) | ✅ | 2014 | 🟢 Nuvei | High limits | 🟡 |
-| [**Transak**](https://transak.com/) | 81 | Both | ✅ | ✅ | ~64 Countries ‡ | Medium (Spread + Fee) | ~$5.00 ‡ | Excellent (React SDK) | ✅ | 2020 | 🟡 VC | Developers | 🟡 |
 | [**CoinSwitch**](https://coinswitch.co/) | 79 | Both | ✅ | ✅ | ~100+ Countries ‡ | Medium | ~₹100 ‡ | Good (API) | ✅ | 2017 | 🟡 VC | India / APAC | 🟡 |
 | [**MoonPay**](https://www.moonpay.com/) | 79 | Both | ✅ | ✅ | ~160+ Countries | High (Spread + Fee) | ~$3.99 | Great (Widget) | ✅ | 2019 | 🟡 VC | Coverage | 🟡 |
-| [**onesafe**](https://onesafe.io/) | 79 | Both | ✅ | ✅ | Select Global | Variable | Custom | Good (API) | ✅ | 2022 | 🔴 Unknown | Enterprise | 🟡 |
-| [**Utorg**](https://utorg.com/) | 78 | Both | ✅ | ✅ | ~130+ Countries | Medium | ~$5.00 ‡ | Good (Widget) | ✅ | 2020 | 🔴 Unknown | Multi-chain | 🔴 |
+| [**onesafe**](https://onesafe.io/) | 79 | Both | ✅ | ✅ | Select Global | 0.15% (fiat deposits/withdrawals) | Custom | Good (API) | ✅ | 2022 | 🔴 Unknown | Enterprise | 🟡 |
+| [**Coinify**](https://www.coinify.com/) | 78 | Both | ✅ | ✅ | ~170+ Countries | Medium | ~€5.00 ‡ | Good (API) | ⚠️ | 2014 | 🟢 Revenue | EU | 🔴 |
+| [**Utorg**](https://utorg.com/) | 78 | Both | ✅ | ✅ | ~130+ Countries | Medium | ~$5.00 ‡ | Good (Widget) | ✅ | 2020 | 🔴 Unknown | Multi-chain | 🟡 |
 | [**Modern Treasury**](https://www.moderntreasury.com/) | 73 | Both | ✅ | ✅ | US + Select | Usage Based | Custom | Excellent (API) | ✅ | 2018 | 🟡 VC | Enterprise | 🔴 |
-| [**Reap**](https://reap.global/) | 72 | Off-Ramp | ❌ | ✅ | Global | Variable | Custom | Good (API) | ✅ | 2018 | 🟡 VC | Business off-ramp | 🔴 |
+| [**Reap**](https://reap.global/) | 72 | Off-Ramp | ⚠️ MX only (SPEI → USDC) | ✅ | Global | Variable | Custom | Good (API) | ✅ | 2018 | 🟡 VC | Business off-ramp | 🔴 |
 | [**Robinhood Connect**](https://robinhood.com/us/en/on-ramp/) | 66 | On-Ramp | ✅ | ❌ | US (ex-NY) | Low | 0.0-1.5% ‡ | Good (Widget) | ✅ | 2013 | 🟢 PublicCo | US dapps | 🔴 |
-| [**Coinmama**](https://www.coinmama.com/) | 62 | On-Ramp | ✅ | ❌ | ~190+ Countries | High | ~$30.00 ‡ | Basic (Widget) | ✅ | 2013 | 🟢 Revenue | Simple on-ramp | 🔴 |
+| [**Coinmama**](https://www.coinmama.com/) | 62 | On-Ramp | ✅ | ⚠️ Europe (SEPA banks only) | ~190+ Countries | High | ~$30.00 ‡ | Basic (Widget) | ✅ | 2013 | 🟢 Revenue | Simple on-ramp | 🔴 |
 
 > **‡ UNVERIFIED:** the cell was not confirmed from a primary source on 2026-10-15 (see [RAMPS_DETAILS.md](./RAMPS_DETAILS.md#verification-status-by-provider-2026-10-15)). It still feeds the generated score.
 
@@ -65,9 +65,9 @@
 **Ramp Details:**
 | Column | Values |
 |--------|--------|
-| **Type** | Both (On-Ramp + Off-Ramp), On-Ramp Only, Off-Ramp Only |
-| **On-Ramp** | ✅ Supported | ❌ Not supported |
-| **Off-Ramp** | ✅ Supported | ❌ Not supported |
+| **Type** | Both (On-Ramp + Off-Ramp), On-Ramp Only, Off-Ramp Only (labels reflect fully supported directions) |
+| **On-Ramp** | ✅ Supported | ⚠️ Partial | ❌ Not supported |
+| **Off-Ramp** | ✅ Supported | ⚠️ Partial | ❌ Not supported |
 | **Status** | ✅ Active | ⚠️ Verify | 🔄 Launching soon |
 | **Coverage** | Number of countries supported (~160+ = most coverage; verify on official sites) |
 | **Fee Model** | Processing fee structure (Low/Medium/High, Variable, Usage Based) |
@@ -102,7 +102,7 @@
 
 ---
 
-> ⚠️ **Data Accuracy Note:** Fees, coverage, and availability change frequently. Always verify on official provider websites before integration. Values marked with "~" are approximate estimates based on available documentation as of December 2025. Specific numbers (country counts, fees) should be verified directly with providers before integration.
+> ⚠️ **Data Accuracy Note:** Fees, coverage, and availability change frequently. Always verify on official provider websites before integration. Values marked with "~" are approximate estimates based on available documentation. Specific numbers (country counts, fees) should be verified directly with providers before integration.
 
 ---
 
@@ -114,7 +114,7 @@
 
 > **TL;DR:** Use **Coinbase Pay** (84) when your users already live inside Coinbase, **CoinGate** (90) or **BitPay** (89) for low-friction two-way coverage, **Ramp** (86) for EU/L2-heavy consumer flows, **Stripe** (88) for enterprise trust, and **Sardine** (84) when US fraud controls matter more than the widest coverage.
 
-**Last Updated:** October 17, 2026 | [Scoring Methodology](./RAMPS_DETAILS.md#scoring-methodology) | [Integration Guides](./RAMPS_DETAILS.md#integration-guides)
+**Last Updated:** December 5, 2026 | [Scoring Methodology](./RAMPS_DETAILS.md#scoring-methodology) | [Integration Guides](./RAMPS_DETAILS.md#integration-guides)
 
 **Related:** See [Software Wallet Comparison](./SOFTWARE_WALLETS.md), [Hardware Wallet Comparison](./HARDWARE_WALLETS.md), and [Crypto Credit Card Comparison](./CRYPTO_CARDS.md) for wallet recommendations.
 
@@ -130,7 +130,7 @@ It depends on your user base. **CoinGate** (90) tops the table and **Stripe** (8
 
 ### What is the difference between on-ramp and off-ramp?
 
-**On-ramp** means fiat to crypto. **Off-ramp** means crypto back to fiat. Most products in the top half of this table support both directions, but a few are still one-sided, like **Coinmama** on the buy side and **Reap** on the sell side.
+**On-ramp** means fiat to crypto. **Off-ramp** means crypto back to fiat. Most products in the top half of this table support both directions. **Coinmama** offers selling only via European SEPA banks, and **Reap** offers on-ramp only in Mexico via SPEI to USDC.
 
 ### Which crypto ramp has the lowest fees?
 

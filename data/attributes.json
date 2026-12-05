@@ -80,7 +80,7 @@
         "source_url": "https://github.com/walletbeat/walletbeat/blob/82e3036aba53d8dd13a55f42089ba09c44afa8c5/data/software-wallets/metamask.ts",
         "retrieved": "2026-10-10",
         "source_kind": "walletbeat",
-        "evidence_url": "https://metamask.io/security/metamask-security-program"
+        "evidence_url": "https://metamask.com/security/metamask-security-program"
       },
       "chain_verification": {
         "value": "none",
@@ -292,7 +292,7 @@
     "MetaMask Card": {
       "card_network": {
         "value": "Mastercard",
-        "source_url": "https://metamask.io/card",
+        "source_url": "https://metamask.com/card",
         "retrieved": "2026-10-10",
         "source_kind": "issuer_page"
       }

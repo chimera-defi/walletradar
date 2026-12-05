@@ -5,7 +5,7 @@
 > **Source of truth note:** Current `Score` values are generated from the visible columns in [CRYPTO_CARDS.md](./CRYPTO_CARDS.md) via `scripts/sync_table_scores.js` (`2026-04-visible-columns-v3`). If a long-form section below mentions older rankings or manual bonuses, trust the main comparison table.
 
 <!-- GENERATED_CARDS_SNAPSHOT_START -->
-> **Current generated snapshot:** EtherFi Cash (92, Self-custody DeFi, 🟢), Ethena Pay (84, Non-US AVAX-cashback spend card (47 listed jurisdictions; EU coming soon), 🟢), Bleap (83, MPC self-custodial wallet, Mastercard (custody labelled CeFi: issuing bank and card funding path not stated), 🟢), and Plasma One (81, USDT spend card, 🟢). Regenerated from [CRYPTO_CARDS.md](./CRYPTO_CARDS.md) by `scripts/sync_table_scores.js` using methodology `2026-04-visible-columns-v3`.
+> **Current generated snapshot:** EtherFi Cash (92, Self-custody DeFi, 🟢), Ethena Pay (84, Non-US AVAX-cashback spend card (47 listed jurisdictions; EU coming soon), 🟢), Bleap (83, MPC self-custodial wallet, Mastercard (custody labelled CeFi: issuing bank and card funding path not stated), 🟢), and Gemini Card (79, Credit building, 🟢). Regenerated from [CRYPTO_CARDS.md](./CRYPTO_CARDS.md) by `scripts/sync_table_scores.js` using methodology `2026-04-visible-columns-v3`.
 
 ### Current Top Rows (generated)
 | Rank | Card | Score | Best For | Rec |
@@ -13,8 +13,8 @@
 | 1 | **EtherFi Cash** | 92 | Self-custody DeFi | 🟢 |
 | 2 | **Ethena Pay** | 84 | Non-US AVAX-cashback spend card (47 listed jurisdictions; EU coming soon) | 🟢 |
 | 3 | **Bleap** | 83 | MPC self-custodial wallet, Mastercard (custody labelled CeFi: issuing bank and card funding path not stated) | 🟢 |
-| 4 | **Plasma One** | 81 | USDT spend card | 🟢 |
-| 5 | **Gemini Card** | 79 | Credit building | 🟢 |
+| 4 | **Gemini Card** | 79 | Credit building | 🟢 |
+| 5 | **OKX Card** | 78 | OKX Pay EU users | 🟡 |
 <!-- GENERATED_CARDS_SNAPSHOT_END -->
 
 **Last Updated:** October 17, 2026 (market sweep: see [sweep log](#market-sweep-2026-10-17); re-check of issuer pages on 2026-10-15, see [Recheck log](#recheck-2026-10-15); earlier Oct 2026 issuer-source verification: see [Verification Log](#verification-log-october-2026). Custody: KAST, 1inch, Jupiter, CryptoSpend/Wayex, CoinJar, Spendly, Bitget Wallet Card, and Nummus Wallet Card are CeFi/card-platform; OKX Card is Exch because OKX Pay holds the balance.)
@@ -137,7 +137,7 @@ Hybrid products should be classified by the actual card spend path. If a product
 
 #### Stablecoin-Focused (No Traditional Rewards)
 - Kast Card (Kast Points - 1.5-3% cashback by tier)
-- Solflare Card (No cashback, raffle rewards until Feb 2026)
+- Solflare Card (up to 1.5% cashback, capped at $50 per month; see December re-check)
 - Fuse Wallet Card (No rewards)
 - Payy Card (No rewards - privacy-focused)
 - Tuyo Card (TUYO tokens)
@@ -853,7 +853,7 @@ EtherFi Cash is a DeFi-native, non-custodial crypto credit card. It allows users
 
 ### MetaMask Card
 
-**Website:** [metamask.io/card](https://metamask.io/card)
+**Website:** [metamask.com/card](https://metamask.com/card)
 
 **Status:** ✅ Active (Launched April 2025, global rollout Q2 2025)
 
@@ -976,15 +976,12 @@ Solflare Card is the first self-custody crypto debit card on Solana, enabling in
 - **Multi-factor authentication:** 2-of-3 key approval system
 
 **Rewards Structure:**
-- **No traditional cashback**
-- **Raffle rewards:** Until Feb 14, 2026
-- Each transaction = raffle points/tickets
-- Prizes include cars (ending with Porsche 911 GT3)
-- Live leaderboard tracking
+- Up to 1.5% cashback in eligible regions, capped at $50 per calendar month ([Solflare](https://solflare.com/crypto-card), read 2026-12-05).
+- Earlier (historical): no traditional cashback. Raffle rewards ran until Feb 14, 2026; each transaction earned raffle points or tickets, prizes included cars (ending with a Porsche 911 GT3), and a live leaderboard tracked entries.
 
 **Fees:**
 - Annual Fee: $0
-- Foreign Transaction Fee: 0%
+- Foreign Transaction Fee: 1% Visa cross-border on USD payments, 2% total in other currencies ([Solflare](https://solflare.com/crypto-card), read 2026-12-05).
 - Top-up fees: $0
 - Conversion fees: Transparent, shown per transaction
 
@@ -1068,7 +1065,7 @@ Kast is a stablecoin banking platform offering Visa debit cards that let users s
 
 **Website:** [thorwallet.org/cards](https://thorwallet.org/cards)
 
-**Status:** ✅ Active (100+ countries, new program launching 2026)
+**Status:** ✅ Active. Available to residents of 175+ countries, excluding China and India ([ThorWallet](https://thorwallet.org/cards), read 2026-12-05).
 
 **Overview:**
 ThorWallet offers Mastercard debit cards directly from your non-custodial DeFi wallet, with Swiss IBAN access and fee-free USDC top-ups. New card program launching in 2026 with enhanced features.
@@ -1248,7 +1245,7 @@ Tuyo Card is a self-custodial Visa prepaid card enabling USDC spending on Base b
 - Issuance Fee: $0
 - Monthly Fee: $0
 - USD transactions: $0
-- FX spread: Up to ~1% (non-USD transactions)
+- FX and abroad fees: 1% FX plus 1% abroad, up to 2% combined ([Tuyo](https://tuyo.com/card), read 2026-12-05).
 
 **Requirements:**
 - Tuyo account
@@ -1302,7 +1299,7 @@ Fuse Pay is a virtual Visa prepaid card integrated into the Fuse Solana smart wa
 
 **Requirements:**
 - Fuse wallet (iOS)
-- US residency (except NY, LA, FL, AK)
+- Residency in a supported country. Fuse says it is available in over 18 countries ([Fuse Wallet](https://fusewallet.com/), read 2026-12-05).
 - KYC verification
 - Stablecoin holdings
 
@@ -1504,9 +1501,9 @@ Mastercard debit card on an MPC wallet. Issuer entity: Bleap SIA (Latvia), MiCA 
 
 **Custody Model:** Main assets stay in the non-custodial Tangem Wallet, but only the balance loaded onto the card can be spent, so the table labels the spend path 📋 CeFi.
 
-**Availability:** table shows "Select countries (list unverified)". The fetched page lists no issuing countries ("150+ countries" refers to merchant acceptance). The coordinator's review cites an issuer FAQ saying some US states are excluded; that text was not visible on the fetched (truncated) page, so it is unconfirmed here. The table lists the available tiers only (Basic 1%, Plus 2%); Prestige 4% / $999 per year is waitlisted.
+**Availability:** US and select countries in LATAM, APAC, MEA and Africa ([Tangem Pay](https://tangem.com/en/tangem-pay/), read 2026-12-05). The table shows available tiers only (Basic 1%, Plus 2%). Prestige 4% / $999 per year is waitlisted.
 
-**Unverified:** FX fee, countries where cards can be opened, KYC wording.
+**Unverified:** FX fee, full list of eligible jurisdictions, KYC wording.
 
 ---
 
@@ -1647,7 +1644,7 @@ Please visit [reap.global](https://reap.global) directly in a web browser to ver
 Headline maximums; many require staking or tiers, and several are unverified (see [CRYPTO_CARDS.md](./CRYPTO_CARDS.md) for current figures).
 
 1. **Wirex Card** - Up to 8% (USD cashback; per wirex.one)
-2. **Plasma One** - Up to 4% in XPL (Platinum tier)
+2. **Plasma One** - Up to 3% in XPL (1%, 2% and 3% tiers)
 3. **Gemini Card** - Up to 4%
 4. **Crypto.com Visa** - 0-4.5% by tier (issuer page, Oct 2026)
 5. **Ethena Pay** - 4-5% in AVAX, falling by monthly-spend band
@@ -1728,7 +1725,7 @@ Headline maximums; many require staking or tiers, and several are unverified (se
 - Nexo Card (EU, UK)
 - Plutus Card (EU, UK)
 - Swissborg Card (EU)
-- 1inch Card (EU, UK)
+- 1inch Card (formerly EU/UK, new sign-ups closed)
 
 ### Canada
 - Shakepay Card
@@ -1737,7 +1734,7 @@ Headline maximums; many require staking or tiers, and several are unverified (se
 - Binance Card (**January 2026 Update:** Now Brazil-only, not global)
 
 ### Global (Multi-Region)
-- **Gnosis Pay** (January 2026: EEA, UK, Brazil, Argentina, Mexico, Colombia, Philippines, Thailand, Japan, Singapore; **October 2026: consumer card being wound down**, see Recheck log)
+- **Gnosis Pay** (January 2026: EEA, UK, Brazil, Argentina, Mexico, Colombia, Philippines, Thailand, Japan, Singapore; **Direct-to-consumer services winding down; cards continue via partner apps**, see [December re-check](#re-check-2026-12-05))
 - Crypto.com Visa Card
 - Wirex Card
 - Bleap (EU, Mexico, Brazil only; listed for completeness)
@@ -1893,9 +1890,32 @@ Headline maximums; many require staking or tiers, and several are unverified (se
 
 ---
 
+## Re-check 2026-12-05
+
+Research covered 63 card rows (227 field checks). Of those, 23 checks across 10 rows were blocked (HTTP 403/429/503, a timeout or unreadable JS pages): Bybit, Coinbase, EtherFi Cash, Orbi, Payy, Revolut, Uphold, Binance Card, Deblock and Pionex. Card freshness was advanced only for the seven issuer Status receipts marked confirmed or changed.
+
+| Card | Applied finding | Source |
+|------|-----------------|--------|
+| 1inch Card | Programme being discontinued. New sign-ups closed; existing cards usable until 18 December 2026. Marked inactive and retained in the table. | [1inch Card FAQ](https://help.1inch.com/en/articles/17662416-1inch-card-faq), read 2026-12-05 |
+| MetaMask Card | Sign-ups temporarily closed in the US only. The UK remains available. | [MetaMask Card](https://metamask.com/card), read 2026-12-05 |
+| Plasma One | Cashback up to 3% (1%, 2% and 3% tiers). | [Plasma Personal](https://www.plasma.org/personal), read 2026-12-05 |
+| Tuyo | 1% FX plus 1% abroad, up to 2% combined. | [Tuyo Card](https://tuyo.com/card), read 2026-12-05 |
+| Fuse Wallet Card | Available in over 18 countries, not listed as global. | [Fuse Wallet](https://fusewallet.com/), read 2026-12-05 |
+| Solflare Card | Up to 1.5% cashback, capped at $50 per calendar month. USD payments carry a 1% Visa cross-border fee; other currencies cost 2% total. This does not re-verify the rollout status. | [Solflare Card](https://solflare.com/crypto-card), read 2026-12-05 |
+| Ledger CL Card | Available in the EEA, UK, US, Canada, Switzerland, Colombia, Mexico and Brazil. | [Ledger CL Card](https://shop.ledger.com/pages/cl-card-crypto-card), read 2026-12-05 |
+| ThorWallet | Available to residents of 175+ countries. China and India are excluded. | [ThorWallet Cards](https://thorwallet.org/cards), read 2026-12-05 |
+| Gnosis Pay | Direct-to-consumer services, including the web app, are winding down. Cards continue via partner apps. Status stays ⚠️. | [Gnosis Pay](https://gnosispay.com/blog/gnosis-pay-the-next-era), read 2026-12-05 |
+| Tangem Pay | US and select countries across LATAM, APAC, MEA and Africa. | [Tangem Pay](https://tangem.com/en/tangem-pay/), read 2026-12-05 |
+| Nummus Wallet Card | Free tier, Plus $14.99/month or $149/year, Pro $300 and Premium $750 one-time setup. | [Nummus Wallet](https://nummuswallet.com/), read 2026-12-05 |
+| COCA | Virtual and physical cards available in the UK, EEA, Asia, South America, Middle East and Africa. | [COCA](https://coca.xyz), read 2026-12-05 |
+| Gate US Card | Virtual issuance is free, with no annual, monthly or inactivity fee. | [Gate US Card](https://www.gate.com/en-us/card), read 2026-12-05 |
+| Gate Card (Visa, intl) | Up to 8% cashback on eligible purchases by tier, paid as points. | [Gate Card](https://www.gate.com/card), read 2026-12-05 |
+
+**Leads not applied:** [MEXC APAC card discontinuation](https://www.cryptonewsz.com/mexc-global-card-service-shut-down/) was reported by news only. [Bitget Wallet Card in Nigeria](https://bitcompare.net/blog/best-crypto-cards#monolith) and [StartaleApp Card](https://cryptocard.guide/news) also lacked issuer-page confirmation in the sweep.
+
 ## Verification Log (October 2026)
 
-Retrieved 2026-10-10 from issuer pages unless marked *(secondary)*. Page text was treated as data. Many issuer sites blocked fetches (403/404/429); fields that could not be confirmed were set to `TBD` or left as previously published and are listed under **Unverified**. Sources per card: EtherFi (ether.fi/cash, etherfi.gitbook.io legal docs), Plasma One (plasma.org/personal), KAST (kast.xyz, Terms of Service effective 2026-07-07), Ethena Pay (pay.ethena.fi), Crypto.com ([US fees](https://help.crypto.com/en/articles/5966563-crypto-com-visa-card-fees-and-limits-united-states)), Ready ([terms](https://www.ready.co/legal/ready-rewards-terms-and-conditions), [The Defiant](https://thedefiant.io/news/cefi/ready-shuts-card-program-after-issuer-winds-down)), KuCard ([terms](https://www.kucoin.com/announcement/KuCard-Terms-of-Use)), MetaMask ([FAQ](https://support.metamask.io/trade/metamask-card/card-faq/)), 1inch (1inch.com/card), ThorWallet (thorwallet.org/cards), Gnosis Pay (gnosispay.com), Gemini, Plutus ([fees](https://www.plutus.it/fees), [terms](https://www.plutus.it/legal/terms-and-conditions/gbp)), RedotPay ([help](https://helpcenter.redotpay.com/en/articles/10566200)), Jupiter ([docs](https://docs.jup.ag/user-docs/global/spend/jupiter-card)), Avici ([docs](https://docs.avici.money/getting-started/secured-credit-cards.md)), Wayex, Shakepay ([agreement](https://legal.shakepay.com/master/shakepay-visa-card-cardholder-agreement)), Meow ([terms](https://meow.com/card-reward-terms)), Solflare (solflare.com/crypto-card), Tuyo ([card](https://tuyo.com/card)), Slash ([terms](https://www.slash.com/legal/cashback-terms)), Binance ([Brazil FAQ](https://www.binance.com/en/support/faq/an-overview-of-the-binance-brazil-card-53e464e091ba40d39f88f5f62882166c)), Kraken ([FAQ](https://support.krak.app/articles/krak-card-faqs)), Swissborg ([FAQ](https://help.swissborg.com/hc/en-gb/articles/42850564502545-SwissBorg-Crypto-Debit-Card-FAQs)), CoinJar, OKX ([explainer](https://www.okx.com/learn/okx-card-europe-explained)), Uphold ([The Block](https://www.theblock.co/post/376864), *secondary*).
+Retrieved 2026-10-10 from issuer pages unless marked *(secondary)*. Page text was treated as data. Many issuer sites blocked fetches (403/404/429); fields that could not be confirmed were set to `TBD` or left as previously published and are listed under **Unverified**. Sources per card: EtherFi (ether.fi/cash, etherfi.gitbook.io legal docs), Plasma One (plasma.org/personal), KAST (kast.xyz, Terms of Service effective 2026-07-07), Ethena Pay (pay.ethena.fi), Crypto.com ([US fees](https://help.crypto.com/en/articles/5966563-crypto-com-visa-card-fees-and-limits-united-states)), Ready ([terms](https://www.ready.co/legal/ready-rewards-terms-and-conditions), [The Defiant](https://thedefiant.io/news/cefi/ready-shuts-card-program-after-issuer-winds-down)), KuCard ([terms](https://www.kucoin.com/announcement/KuCard-Terms-of-Use)), MetaMask ([FAQ](https://support.metamask.com/trade/metamask-card/card-faq/)), 1inch (1inch.com/card), ThorWallet (thorwallet.org/cards), Gnosis Pay (gnosispay.com), Gemini, Plutus ([fees](https://www.plutus.it/fees), [terms](https://www.plutus.it/legal/terms-and-conditions/gbp)), RedotPay ([help](https://helpcenter.redotpay.com/en/articles/10566200)), Jupiter ([docs](https://docs.jup.ag/user-docs/global/spend/jupiter-card)), Avici ([docs](https://docs.avici.money/getting-started/secured-credit-cards.md)), Wayex, Shakepay ([agreement](https://legal.shakepay.com/master/shakepay-visa-card-cardholder-agreement)), Meow ([terms](https://meow.com/card-reward-terms)), Solflare (solflare.com/crypto-card), Tuyo ([card](https://tuyo.com/card)), Slash ([terms](https://www.slash.com/legal/cashback-terms)), Binance ([Brazil FAQ](https://www.binance.com/en/support/faq/an-overview-of-the-binance-brazil-card-53e464e091ba40d39f88f5f62882166c)), Kraken ([FAQ](https://support.krak.app/articles/krak-card-faqs)), Swissborg ([FAQ](https://help.swissborg.com/hc/en-gb/articles/42850564502545-SwissBorg-Crypto-Debit-Card-FAQs)), CoinJar, OKX ([explainer](https://www.okx.com/learn/okx-card-europe-explained)), Uphold ([The Block](https://www.theblock.co/post/376864), *secondary*).
 
 ### Changes
 

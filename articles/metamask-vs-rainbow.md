@@ -2,7 +2,7 @@
 title: "MetaMask vs Rainbow: Which Wallet is Better for Everyday Ethereum Use?"
 description: "Compare MetaMask (80) vs Rainbow (69) with Wallet Radar scores, stability, and UX focus."
 category: comparison
-lastUpdated: "2026-10-15"
+lastUpdated: "2026-12-05"
 author: "Wallet Radar"
 wallets: ["MetaMask", "Rainbow"]
 tags: ["comparison", "software-wallets", "ethereum"]
@@ -34,7 +34,7 @@ Source: `data/tables/SOFTWARE_WALLETS.md`
 | NFT/Ethereum UX | ✅ Strong | ⚠️ Basic |
 | Ecosystem compatibility | ⚠️ Medium | ✅ Highest |
 | Release cadence | ~4/mo | ~5/mo |
-| Tx simulation | ❌ | ⚠️ Limited |
+| Tx simulation | ⚠️ Limited | ⚠️ Limited |
 | Custom RPC | ⚠️ Limited | ✅ |
 
 ---

@@ -2,6 +2,11 @@
 
 Status changes, recommendation changes, data corrections and docs changes. Newest first within each section.
 
+## 2026-12-05
+
+- **Data refresh.** Rechecked card, ramp, QR and wallet data. Marked 1inch Card discontinued, updated issuer-backed terms and card freshness, and regenerated scores. Hardware prices were unchanged.
+- **Link and article cleanup.** Updated links to `metamask.com` and `7702beat.eth.sh`. Aligned article feature labels, recommendations, comparison counts and score references with the tables.
+
 ## 2026-12-04
 
 - **Affiliate links, switched off.** `frontend/src/lib/outbound-links.json` lists the vendors whose links could earn a commission. Every link is still the plain official one. When a tracking link is added, the product link is labelled "paid link", gets `rel="sponsored noopener"`, and a disclosure line appears. Scores and ranks never read the file. Product clicks are counted from the site's own access log, without cookies or identifiers. How it works: `docs/AFFILIATE_LINKS.md`. About and the home page no longer say "no tracking": the site uses Google Analytics.

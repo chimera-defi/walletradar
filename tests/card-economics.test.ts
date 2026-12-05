@@ -120,14 +120,14 @@ describe('minimum rate disclosure', () => {
 });
 
 describe('real CRYPTO_CARDS.md cells', () => {
-  it('keeps 25 of main\'s 26 estimates at the default inputs (crypto-com-visa states CRO staker tiers, so it is not computable)', async () => {
+  it('keeps 22 estimates at the default inputs (crypto-com-visa states CRO staker tiers; 1inch is discontinued; Tuyo and Solflare state compound or conditional FX fees the estimator does not model)', async () => {
     const cwd = vi.spyOn(process, 'cwd').mockReturnValue(path.resolve(__dirname, '../frontend'));
     const { parseCryptoCards } = await import('../frontend/src/lib/wallet-data');
     cwd.mockRestore();
     const count = parseCryptoCards().filter(card =>
       estimateEarnings(card, { monthlySpend: 1000, foreignSharePct: 20 }).kind === 'range'
     ).length;
-    expect(count).toBeGreaterThanOrEqual(25);
+    expect(count).toBeGreaterThanOrEqual(22);
   });
   it('never throw', () => {
     const lines = fs.readFileSync(path.join(__dirname, '..', 'data', 'tables', 'CRYPTO_CARDS.md'), 'utf8').split('\n');

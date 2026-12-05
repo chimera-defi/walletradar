@@ -2,7 +2,7 @@
 title: "How Wallet Radar Works: Data, Scores and How to Read Them"
 description: "Where Wallet Radar data comes from, how the 0-100 scores are computed (with one wallet recomputed by the script), and how to read the tables, filters and compare view."
 category: guide
-lastUpdated: "2026-10-17"
+lastUpdated: "2026-12-05"
 author: "Wallet Radar"
 tags: ["methodology", "scoring", "data-sources", "guide"]
 ---
@@ -11,7 +11,7 @@ tags: ["methodology", "scoring", "data-sources", "guide"]
 
 Wallet Radar is four markdown tables and one script. The tables hold what we could source about software wallets, hardware wallets, crypto cards and ramps. The script turns each row into a 0-100 score. The website reads the same tables and the same scoring code, so what you see is what the script computes.
 
-This page covers where the data comes from, how a score is built, how to read the comparison pages, and where the numbers stop being reliable. Counts are from the tables on 2026-10-17: 33 software wallets, 43 hardware wallets, 63 cards and 22 ramps.
+This page covers where the data comes from, how a score is built, how to read the comparison pages, and where the numbers stop being reliable. Counts are from the tables on 2026-12-05: 33 software wallets, 44 hardware wallets, 63 cards and 22 ramps.
 
 ## Where the data comes from
 
@@ -102,7 +102,7 @@ The coloured Rec mark (🟢 🟡 🔴 ⚪) is a rank band set per table each tim
 3. The remaining rows are sorted by score, lowest first. The bottom `floor(N × 0.25)` rows are 🔴, the next rows up to `floor(N × 0.5)` are 🟡, and the rest are 🟢. Rows with equal scores are ordered as they appear in the table.
 4. A "launching" product cannot be 🟢. It is capped at 🟡.
 
-The software table shows how much this matters. Of 33 wallets, 17 are ⚪ because they miss the developer gate. Only 9 are ranked: 2 🔴, 2 🟡, 5 🟢. With the inactive rows that makes 9 🔴 in all. Rabby is 🟢 because it is in the top 5 of 9, not because 86 crosses a line. Elsewhere: 43 hardware wallets give 18 🟢, 9 🟡, 16 🔴; 63 cards give 29, 16, 18; 22 ramps give 11, 6, 5.
+The software table shows how much this matters. Of 33 wallets, 17 are ⚪ because they miss the developer gate. Only 9 are ranked: 2 🔴, 2 🟡, 5 🟢. With the inactive rows that makes 9 🔴 in all. Rabby is 🟢 because it is in the top 5 of 9, not because 86 crosses a line. Elsewhere: 44 hardware wallets give 18 🟢, 9 🟡, 17 🔴; 63 cards give 28 🟢, 16 🟡, 19 🔴; 22 ramps give 11, 6, 5.
 
 ## How to read a comparison
 
@@ -114,9 +114,9 @@ Open Explore. Four tabs sit at the top: Software, Hardware, Cards and Ramps, eac
 
 ### The score badge
 
-The number in the circle is the score out of 100. The colour of the circle, the small dot on its corner and the bar under it all show the Rec band, not the score range. Green is Recommended, yellow is Situational, red is Avoid or Not for dev. The bar length is the score. Hover the badge in a table for the score, the Rec, the methodology version and the category breakdown.
+The number in the circle is the score out of 100. The colour of the circle, the small dot on its corner and the bar under it all show the Rec band, not the score range. Green is Recommended, yellow is Situational, and red is Avoid. The tables mark Not for dev with ⚪, but the badge shows it in red too, so hover it to tell the two apart. The bar length is the score. Hover the badge in a table for the score, the Rec, the methodology version and the category breakdown.
 
-Because the colour is a rank band, a high score can still be red. Safe scores 77 and shows red, because its Core cell is ❌ and the software table marks it Not for dev. The same score can also be green in one table and yellow in another.
+Because the colour is a rank band, a high score does not guarantee a green badge. Safe scores 77 and is marked ⚪ Not for dev in the table (a red badge) because its Core cell is ❌. The same score can also be green in one table and yellow in another.
 
 ### Columns and marks
 
@@ -164,11 +164,11 @@ Each row has a page, such as `/wallets/software/rabby/`. It shows the score, the
 
 ### Cards and discontinued products
 
-Card rows keep products that have shut down. Cypher Card and Ready Card are marked Discontinued and score 1 and 41. Their Status is Inactive, which drives the penalty and the red band. Set the Status filter to Inactive to list them: 4 of the 63 cards.
+Card rows keep products that have shut down or are winding down. Cypher Card (1), 1inch Card (27) and Ready Card (41) are marked Discontinued. Their Status is Inactive, which drives the penalty and the red band. 1inch has closed new sign-ups, but existing cards remain usable until 18 December 2026. Set the Status filter to Inactive to list these cards alongside Spendly and Kontigo, for 5 of the 63 cards.
 
 ![The Cards tab filtered to Status Inactive: Cypher Card (1), Spendly (29) and Ready Card (41), each with a red badge and an Inactive status.](/articles/how-wallet-radar-works/cards-discontinued.png)
 
-*Cards filtered to Status Inactive. The raw text of the source cell is shown under each name, including the Discontinued note.*
+*Example captured before the 1inch update. The Inactive filter shows the raw text of the source cell under each name, including the Discontinued note where present.*
 
 A card's detail page does not show the penalty. Cypher Card's five categories add up to 29 raw points. The 28-point inactive penalty comes off, then the result is scaled, which gives 1.
 
@@ -182,7 +182,7 @@ On a phone the table keeps all its columns and scrolls sideways.
 
 - **A score ranks rows inside one table.** An 86 software wallet and an 86 ramp are not comparable. Hardware, cards and ramps use different categories and different weights.
 - **The software score is built for developers.** If you hold a long-term balance and never test dapps, the ranking may not match what you want. The weights are in one file, so you can read them and disagree.
-- **Rec is relative.** The software ranking is over 8 wallets, so one new row can move a wallet between bands with no change to its own data.
+- **Rec is relative.** The software ranking covers 9 wallets, so one new row can move a wallet between bands with no change to its own data.
 - **Only table cells count.** Anything that is not a column, such as support quality, incident history or a team's reputation, is outside the score. Hardware incidents appear in the details pages, not in the number.
 - **Unsourced cells still score.** TBD cells use a default. UNVERIFIED and ‡ cells keep their old value and still feed the score.
 - **Not every cell was re-fetched.** Several issuer and store sites block automated checks, so those values stay UNVERIFIED until someone confirms them by hand. `docs/VERIFICATION.md` lists them.

@@ -7,9 +7,9 @@
       "source_url": "https://etherfi.gitbook.io"
     },
     "Ethena Pay": {
-      "last_verified": "2026-10-15",
-      "source": "Recheck (2026-10-15) 'Checked and unchanged (primary page matched the table)'",
-      "source_url": "https://pay.ethena.fi"
+      "last_verified": "2026-12-05",
+      "source": "https://pay.ethena.fi/",
+      "source_url": "https://pay.ethena.fi/"
     },
     "Bleap": {
       "last_verified": "2026-10-15",
@@ -32,9 +32,9 @@
       "source_url": "https://my.okx.com/pay"
     },
     "MetaMask Card": {
-      "last_verified": "2026-10-15",
-      "source": "Recheck (2026-10-15) 'Checked and unchanged (primary page matched the table)'",
-      "source_url": "https://metamask.io/card"
+      "last_verified": "2026-12-05",
+      "source": "https://metamask.com/card",
+      "source_url": "https://metamask.com/card"
     },
     "Avici Money": {
       "last_verified": "2026-10-10",
@@ -86,9 +86,9 @@
       "source_url": "https://fusewallet.com"
     },
     "1inch Card": {
-      "last_verified": "2026-10-10",
-      "source": "Verification Log (October 2026), issuer pages retrieved 2026-10-10: 1inch.com/card; 2026-10-15 recheck says page states neither cashback nor regions",
-      "source_url": "https://1inch.com/card"
+      "last_verified": "2026-12-05",
+      "source": "https://help.1inch.com/en/articles/17662416-1inch-card-faq",
+      "source_url": "https://help.1inch.com/en/articles/17662416-1inch-card-faq"
     },
     "COCA": {
       "last_verified": "2026-10-17",
@@ -130,13 +130,13 @@
       "source_url": "https://tria.so"
     },
     "Wirex Card": {
-      "last_verified": "2026-10-17",
-      "source": "Market sweep (2026-10-17): status.wirexapp.com (primary); also wirex.one fetched 2026-10-15",
+      "last_verified": "2026-12-05",
+      "source": "https://status.wirexapp.com/",
       "source_url": "https://status.wirexapp.com/"
     },
     "Gnosis Pay": {
-      "last_verified": "2026-10-15",
-      "source": "Recheck (2026-10-15) 'Checked and unchanged (primary page matched the table)'; issuer blog fetched 2026-10-15 (wind-down); end date 2026-12-20 is secondary",
+      "last_verified": "2026-12-05",
+      "source": "https://gnosispay.com/blog/gnosis-pay-the-next-era",
       "source_url": "https://gnosispay.com/blog/gnosis-pay-the-next-era"
     },
     "Coinbase Card": {
@@ -229,8 +229,8 @@
       "source_url": "https://oobit.com"
     },
     "Tangem Pay": {
-      "last_verified": "2026-10-15",
-      "source": "Row added 2026-10-15 from tangem.com/en/tangem-pay (fetched 2026-10-15)",
+      "last_verified": "2026-12-05",
+      "source": "https://tangem.com/en/tangem-pay/",
       "source_url": "https://tangem.com/en/tangem-pay/"
     },
     "Xplace Platinum": {
@@ -266,8 +266,8 @@
       "source": "Parked-domain status from a secondary source only"
     },
     "Cypher Card": {
-      "last_verified": "2026-10-15",
-      "source": "Recheck (2026-10-15) table: cypherhq.io wind-down page (primary)",
+      "last_verified": "2026-12-05",
+      "source": "https://www.cypherhq.io/wind-down-support/what-is-happening-to-cypher",
       "source_url": "https://www.cypherhq.io/wind-down-support/what-is-happening-to-cypher"
     },
     "Lava Card": {
