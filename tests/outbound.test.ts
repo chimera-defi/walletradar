@@ -73,3 +73,19 @@ test('click counts read the Amplify access-log format', () => {
   expect(execFileSync(process.execPath, [script, log], { encoding: 'utf8' })).toBe('day,host,place,clicks\n2026-12-05,trezor.io,table,2\n');
   rmSync(dirname(log), { recursive: true });
 });
+
+test('every product row in a comparison table has an affiliate slot (outbound-links.json entry)', () => {
+  const root = new URL('../', import.meta.url).pathname;
+  const links: Record<string, unknown> = JSON.parse(readFileSync(root + 'frontend/src/lib/outbound-links.json', 'utf8'));
+  const tables = readdirSync(root + 'data/tables').filter(f => f.endsWith('.md') && !f.includes('DETAILS'));
+  const missing: string[] = [];
+  for (const file of tables) {
+    for (const [, name, href] of readFileSync(root + 'data/tables/' + file, 'utf8').matchAll(/^\|\s*\[\*\*([^*]+)\*\*\]\((https?:\/\/[^)\s]+)\)/gm)) {
+      const url = new URL(href);
+      const host = url.hostname.replace(/^www\./, '');
+      if (host.endsWith('github.com') || host.endsWith('github.io')) continue; // source repos, not vendors
+      if (!Object.hasOwn(links, host) && !Object.hasOwn(links, host + url.pathname.replace(/\/$/, ''))) missing.push(`${file}: ${name} (${host})`);
+    }
+  }
+  expect(missing).toEqual([]);
+});

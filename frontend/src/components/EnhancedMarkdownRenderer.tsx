@@ -12,6 +12,7 @@ import { cn } from '@/lib/utils';
 import { addReferrerTracking, isExternalLink, getExternalLinkTitle } from '@/lib/link-utils';
 import { buildAnchorMap, headingToId, resolveMarkdownLink } from '@/lib/markdown-links';
 import { OutboundLink } from '@/components/OutboundLink';
+import { ProductLink } from '@/components/ProductLink';
 import { Search, X, ChevronDown, ChevronUp, ChevronRight } from 'lucide-react';
 import { HeaderTooltip } from '@/components/Tooltip';
 import {
@@ -537,7 +538,7 @@ function parseMarkdownTable(tableContent: string): ParsedTable | null {
     : null;
 }
 
-function SearchableTable({ tableContent, title }: { tableContent: string; title?: string }) {
+function SearchableTable({ tableContent, title, productLinks }: { tableContent: string; title?: string; productLinks: boolean }) {
   const [searchQuery, setSearchQuery] = useState('');
   const [sortColumn, setSortColumn] = useState<number | null>(null);
   const [sortDirection, setSortDirection] = useState<'asc' | 'desc'>('asc');
@@ -742,7 +743,7 @@ function SearchableTable({ tableContent, title }: { tableContent: string; title?
                             rehypePlugins={[rehypeRaw]}
                             components={{
                               p: ({ children }) => <>{children}</>,
-                              a: MarkdownAnchor,
+                              a: productLinks && cellIndex === 0 ? ProductCellAnchor : MarkdownAnchor,
                             }}
                           >
                             {cell}
@@ -761,7 +762,8 @@ function SearchableTable({ tableContent, title }: { tableContent: string; title?
   );
 }
 
-function MarkdownContent({ content, className, enableTableSearch = false }: { content: string; className?: string; enableTableSearch?: boolean }) {
+// productLinks: category pages only; article tables keep plain links (docs/AFFILIATE_LINKS.md).
+function MarkdownContent({ content, className, enableTableSearch = false, productLinks = false }: { content: string; className?: string; enableTableSearch?: boolean; productLinks?: boolean }) {
   const { contentWithoutMainTable, mainTable, tableTitle } = useMemo(() => {
     if (!enableTableSearch) {
       return { contentWithoutMainTable: content, mainTable: null, tableTitle: null };
@@ -809,7 +811,7 @@ function MarkdownContent({ content, className, enableTableSearch = false }: { co
               {part}
             </ReactMarkdown>
             {index === 0 && mainTable && (
-              <SearchableTable tableContent={mainTable} title={tableTitle || undefined} />
+              <SearchableTable tableContent={mainTable} title={tableTitle || undefined} productLinks={productLinks} />
             )}
           </div>
         ))}
@@ -831,6 +833,16 @@ function MarkdownContent({ content, className, enableTableSearch = false }: { co
 }
 
 const AnchorMapContext = createContext<Map<string, string> | undefined>(undefined);
+
+// First-column product links in comparison tables can carry an affiliate link (outbound-links.json).
+function ProductCellAnchor({ href, children }: { href?: string; children?: React.ReactNode }) {
+  if (!href || !isExternalLink(href)) return <MarkdownAnchor href={href}>{children}</MarkdownAnchor>;
+  return (
+    <ProductLink href={href} place="table" className="text-primary hover:underline">
+      {children}
+    </ProductLink>
+  );
+}
 
 function MarkdownAnchor({ href, children }: { href?: string; children?: React.ReactNode }) {
   const anchors = useContext(AnchorMapContext);
@@ -949,6 +961,7 @@ export function EnhancedMarkdownRenderer({
               <MarkdownContent
                 content={segment.content}
                 enableTableSearch={isComparisonPage}
+                productLinks
               />
             </InlineCollapsibleSection>
           );
@@ -959,6 +972,7 @@ export function EnhancedMarkdownRenderer({
             key={index}
             content={segment.content}
             enableTableSearch={isComparisonPage}
+            productLinks
           />
         );
       })}
