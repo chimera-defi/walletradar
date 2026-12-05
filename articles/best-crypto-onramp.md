@@ -31,7 +31,7 @@ Source: `data/tables/RAMPS.md`, checked 2026-10-17. Scores are generated from th
 | **Guardarian** | 86 | 170+ countries, 1000+ coins per its site (2026-10-15) |
 | **Coinbase Pay** | 84 | Coinbase ecosystem, all Coinbase countries except Japan |
 | **Sardine** | 84 | Card and bank-transfer purchases; fees not published |
-| **Transak** | 81 | SDK; fees and country count UNVERIFIED (no fee page; sources disagree on country count) |
+| **Transak** | 82 | SDK; published minimums vary by method, from €1 for SEPA on-ramp. Sources still disagree on country count. |
 | **MoonPay** | 79 | Card fee up to 4.5%, minimum up to $3.99 |
 
 ---

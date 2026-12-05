@@ -5,7 +5,7 @@
 | Wallet | Score | GitHub | Air-Gap | Open Source | Secure Elem | Display | Price | Conn | Activity | Founded | Funding | Rec |
 |--------|-------|--------|---------|-------------|-------------|---------|-------|------|----------|---------|---------|-----|
 | [**Keystone 3 Pro**](https://keyst.one/) | 92 | [keystone3-firmware](https://github.com/KeystoneHQ/keystone3-firmware) | ✅ Full | ✅ Full | ✅ 3× SE | Touch Color | ~$149 | QR | ✅ Active | 2017 | 🟡 VC | 🟢 |
-| [**ColdCard Mk4**](https://coldcard.com/) | 88 | [firmware](https://github.com/Coldcard/firmware) | ✅ Full | ✅ Full | ✅ Dual SE | Mono LCD | ~$160‡ | MicroSD | ✅ Active | 2011 | 🟢 Self | 🟢 |
+| [**ColdCard Mk4**](https://coldcard.com/) *(not sold; replaced by Mk5)* | 88 | [firmware](https://github.com/Coldcard/firmware) | ✅ Full | ✅ Full | ✅ Dual SE | Mono LCD | ~$160‡ | MicroSD | ✅ Active | 2011 | 🟢 Self | 🟢 |
 | [**ColdCard Mk5**](https://coldcard.com/mk5) | 86 | [firmware](https://github.com/Coldcard/firmware) | ✅ Full | ✅ Full | ✅ Dual SE | LCD | ~$219 | MicroSD/NFC | ✅ Active | 2011 | 🟢 Self | 🟢 |
 | [**ColdCard Q**](https://coldcard.com/q) | 84 | [firmware](https://github.com/Coldcard/firmware) | ✅ Full | ✅ Full | ✅ Dual SE | LCD | ~$319 | QR/MicroSD/NFC | ✅ Active | 2011 | 🟢 Self | 🟢 |
 | [**Keycard Shell**](https://keycard.tech/products/keycard-shell) | 83 | [keycard-shell](https://github.com/keycard-tech/keycard-shell) | ✅ Full | ✅ Full | ✅ SE | Touch Keypad | ~€129 | QR/USB | ✅ Active | 2017 | 🟢 Status | 🟢 |
@@ -39,9 +39,9 @@
 | [**KeepKey**](https://keepkey.com/) | 58 | [keepkey-firmware](https://github.com/keepkey/keepkey-firmware) | ❌ | ✅ Full | ❌ None | OLED | ~$60 | USB | ⚠️ Slow | 2014 | 🟢 ShapeShift | 🟡 |
 | [**Bitkey**](https://bitkey.world/) | 55 | [bitkey](https://github.com/proto-at-block/bitkey) | ❌ | ✅ Full† | ❌ Not documented | OLED Touch | ~€230 | NFC/USB-C | ✅ Active | 2009 | 🟢 Block | 🔴 |
 | [**Firefly**](https://firefly.city/) *(partial data)* | 55 | [wallet](https://github.com/firefly/wallet) | ✅ Full | ✅ Full | ❌ None | OLED | ~$5* | TBD | ❌ Inactive | TBD | 🔴 Unknown | 🔴 |
+| [**OneKey Pro 2**](https://onekey.so/products/onekey-pro-2/) *(partial data)* | 55 | TBD | ❌ | ✅ Full | ✅ SE | Touch Color | ~$299 | USB-C/BT/NFC/QR | TBD | 2019 | 🟡 VC | 🔴 |
 | [**imKey Pro**](https://imkey.im/) *(partial data)* | 53 | [imkey-core](https://github.com/consenlabs/imkey-core) | TBD | ⚠️ Partial | ✅ SE EAL6+ | TBD | ~$110 | USB/BT | ❌ Inactive | 2018 | 🟢 Self | 🔴 |
 | [**SafePal X1**](https://www.safepal.com/en/store) | 52 | Private | ❌ | ⚠️ Partial | ✅ SE | LCD | ~$70 | BT | 🔒 Private | 2018 | 🟢 Binance | 🔴 |
-| [**OneKey Pro 2**](https://onekey.so/products/onekey-pro-2/) *(partial data)* | 51 | TBD | ❌ | ✅ Full | ✅ SE | Touch Color | ~$299 | USB/BT/NFC | TBD | 2019 | 🟡 VC | 🔴 |
 | [**Ellipal Titan 2.0**](https://www.ellipal.com/) | 48 | Private | ✅ Full | ❌ Closed | ❌ None | Touch Color | ~$169 | QR | 🔒 Private | 2018 | 🔴 Unknown | 🔴 |
 | [**SecuX V20**](https://secuxtech.com/) | 48 | Private | ❌ | ❌ Closed | ✅ SE | Touch Color | ~$99 | USB/BT | 🔒 Private | 2018 | 🔴 Unknown | 🔴 |
 | [**Tangem Wallet**](https://tangem.com/) | 46 | Private | ❌ | ⚠️ Partial | ✅ SE | None | ~$55 | NFC | 🔒 Private | 2017 | 🟡 VC | 🔴 |
@@ -51,8 +51,9 @@
 
 *\* DIY wallets — price varies based on components purchased; requires self-assembly*
 *‡ Price UNVERIFIED on 2026-10-17: ColdCard Mk4 is not sold any more (coldcard.com/mk4: "replaced by Mk5") and has no current price, so ~$160 is the previous value. Arculus ~$60 is the current sale price on getarculus.com (list $99), read from the product page on 2026-10-17.*
+*Prices re-checked 2026-12-05 during Black Friday sales; list prices kept.*
 *Prices are USD from official stores on 2026-10-15 (BitBox02, BitBox02 Nova, Cypherock X1 Standard, imKey Pro, Jade Core and OneKey Pro 2 on 2026-10-17) unless the cell shows € (scored by face value, like a USD amount) (store sells in euros and no USD price was available: Keycard, Passport Prime, Bitkey, BC Vault, BitBox02 and Nova at €149 and €175 on shop.bitbox.swiss). Blockstream Jade is on sale at $67 (list $79); Jade Plus is $149 plastic, $169 metal.*
-*Cypherock X1 Standard $179 is the sale price (list $209, cypherock.com/shop). Keycard Shell €129 is the sale price (regular €149, keycard.tech). imKey Pro is $109.99 (shop.imkey.im). Jade Core is $99 on blockstream.com/jade and store.blockstream.com/products/blockstream-jade-core; the page lists USB-C, Bluetooth and a 1.9" LCD but no camera or air-gap feature, so Air-Gap reads ❌. OneKey Pro 2 ($299, onekey.so/products/onekey-pro-2/) is partial data: the page lists 4 EAL6+ secure elements, Bluetooth, NFC, USB-C and Air-Gap, and says all software and firmware are open source, but no public Pro 2 firmware repo was identified, so GitHub and Activity are TBD and Air-Gap is ❌ to match the existing OneKey Pro row, although the vendor spec table lists camera-based QR signing; the Connectivity cell omits QR for the same reason.*
+*Cypherock X1 Standard $179 is the sale price (list $209, cypherock.com/shop). Keycard Shell €129 is the sale price (regular €149, keycard.tech). imKey Pro is $109.99 (shop.imkey.im). Jade Core is $99 on blockstream.com/jade and store.blockstream.com/products/blockstream-jade-core; the page lists USB-C, Bluetooth and a 1.9" LCD but no camera or air-gap feature, so Air-Gap reads ❌. OneKey Pro 2 ($299, onekey.so/products/onekey-pro-2/) is partial data: the page lists 4 EAL6+ secure elements, Bluetooth, NFC, USB-C and Air-Gap, and says all software and firmware are open source, but no public Pro 2 firmware repo was identified, so GitHub and Activity are TBD and Air-Gap is ❌ to match the existing OneKey Pro row, although the vendor spec table lists camera-based QR signing, which is included in Connectivity.*
 *Jade and Jade Plus use a "virtual secure element" (open-source blind oracle) instead of a physical chip, so the Secure Elem cell reads None.*
 *Activity follows the linked firmware repo (default-branch commits; the weekly refresh sets the Activity and Last Commit cells). OneKey Classic 1S rows link the `firmware` repo, so they read Inactive even though the device is still sold. Discontinued devices (Passport Core, Ledger Nano S) are set to Inactive.*
 *† Bitkey publishes app, server, schematics, and firmware code under MIT, but external parties still cannot build every firmware component because the fingerprint matching library remains proprietary.*
@@ -131,7 +132,7 @@
 
 > **TL;DR:** Use **Keystone 3 Pro** (92) when you want the strongest air-gapped multi-asset option, **ColdCard Mk5 / Q** (86 / 84) for Bitcoin-first security (read the July 2026 seed-generation advisory first), **Keycard Shell** (83) or **Blockstream Jade** (74) for open QR-capable setups, and **Trezor Safe 7 / 5 / 3** (78 / 78 / 77) when you prefer a USB-first open-source workflow with mainstream wallet integrations. The original Foundation Passport is discontinued.
 
-**Last Updated:** October 17, 2026 | [Scoring Methodology](./HARDWARE_WALLETS_DETAILS.md#-scoring-methodology) | [GitHub Activity Data](./HARDWARE_WALLETS_DETAILS.md#github-metrics-firmware-repositories) | [View Company Aggregates](./HARDWARE_WALLETS_DETAILS.md#company-aggregates-derived)
+**Last Updated:** December 5, 2026 | [Scoring Methodology](./HARDWARE_WALLETS_DETAILS.md#-scoring-methodology) | [GitHub Activity Data](./HARDWARE_WALLETS_DETAILS.md#github-metrics-firmware-repositories) | [View Company Aggregates](./HARDWARE_WALLETS_DETAILS.md#company-aggregates-derived)
 
 **Related:** See [Software Wallet Comparison](./SOFTWARE_WALLETS.md) for EVM wallet recommendations and integration details.
 **Companies:** See [Hardware Wallet Companies](./HARDWARE_WALLETS_DETAILS.md#company-aggregates-derived) for aggregated scores and wallet counts by manufacturer.

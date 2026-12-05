@@ -19,7 +19,7 @@
 | 5 | **Brave** | 75 | Brave users | 🟢 |
 <!-- GENERATED_SOFTWARE_SNAPSHOT_END -->
 
-**Data Sources:** GitHub REST API (stars, issues, last commit; refreshed weekly), [WalletBeat](https://walletbeat.fyi) (Dec 2025)
+**Data Sources:** GitHub REST API (stars, issues, last commit; refreshed weekly), [WalletBeat](https://walletbeat.fyi)
 
 **Related:** See [Hardware Wallet Comparison](./HARDWARE_WALLETS.md) for cold storage recommendations.
 
@@ -75,7 +75,7 @@ Scores below are the generated scores from [SOFTWARE_WALLETS.md](./SOFTWARE_WALL
 ### Avoid (inactive or abandoned)
 
 - **Block**: abandoned; source-available, non-commercial licence.
-- **Frame**: inactive since Feb 2025.
+- **Frame**: deprecated per [Frame](https://frame.sh/) and the [floating/frame repository](https://github.com/floating/frame) is archived and read-only (both read 2026-12-05).
 - **Argent** (now Ready): inactive repo, Starknet-only desktop.
 - **imToken**: inactive (see Last Commit in the GitHub Metrics table).
 
@@ -122,7 +122,7 @@ Scores below are the generated scores from [SOFTWARE_WALLETS.md](./SOFTWARE_WALL
 - **Stability:** ⭐⭐ = High churn (>6 rel/mo) | ⭐⭐⭐ = Medium | ⭐⭐⭐⭐ = Stable (<3 rel/mo)
 - **Private:** Closed-source repos have no public metrics
 
-**Data Sources:** GitHub REST API (refreshed weekly), [WalletBeat](https://walletbeat.fyi) (Dec 2025)
+**Data Sources:** GitHub REST API (refreshed weekly), [WalletBeat](https://walletbeat.fyi)
 
 ---
 
@@ -872,7 +872,7 @@ Each wallet has quirks. Test your dApp with at least 3 wallets before production
 - Chain counts from wallet APIs and registries
 - Custom RPC data from WalletBeat
 
-**WalletBeat Data (December 2025):**
+**Historical WalletBeat data:**
 - License information (per-variant: browser, mobile, core)
 - Device/platform support (mobile, browser, desktop)
 - Testnet support (via custom chains capability)
@@ -923,6 +923,15 @@ Several previously recommended wallets have **stopped active development**. See 
 | **Taho** | Aug 2026 | ⚠️ SLOW | Last commit Aug 20, 2026 |
 
 ---
+
+## Re-check 2026-12-05
+
+Research recorded 10 checks across 10 software-wallet rows. Two checks were blocked: Rainbow (empty JS blog and HTTP 404 on its learning site) and PillarX (empty JS app and HTTP 403 on Pillar's site).
+
+- **Phantom** deprecated Sui and Monad. Both were removed from its chain footnote. [Phantom updates](https://docs.phantom.com/updates), read 2026-12-05.
+- **Frame** says the wallet is deprecated, and its repository is archived and read-only. The row stays inactive. [Frame](https://frame.sh/) and [floating/frame](https://github.com/floating/frame), read 2026-12-05.
+- **Gem Wallet** reports support for 100+ blockchains. The cell now reads Multi-chain and retains the partial-data label. [Gem Wallet](https://gemwallet.com/), read 2026-12-05.
+- **Lead not applied:** The [Mt Pelerin](https://www.mtpelerin.com/) site check returned HTTP 404. No Bridge Wallet change was verified.
 
 ## Recheck log (2026-10-17)
 

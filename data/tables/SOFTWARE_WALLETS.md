@@ -26,7 +26,7 @@
 | [**Wigwam**](https://wigwam.app/) | 47 | ✅ | ~2 | ✅ | [wigwam](https://github.com/wigwamapp/wigwam) | ✅ | <img src="/chains/eth.svg" width="16" title="EVM"> | 🌐 | ✅ | ✅ MPL-2 | ❌ Closed | ❓ None | 🔴 Unknown | ❌ | ⚠️ | EOA | ❌ None | ✅ | Stability | 🔴 |
 | [**Exodus**](https://www.exodus.com/) | 46 | ✅ | ? | ❌ | Private | 🔒 | <img src="/chains/eth.svg" width="16" title="EVM"><img src="/chains/btc.svg" width="16" title="Bitcoin"><img src="/chains/sol.svg" width="16" title="Solana">⁷ | 📱🌐💻 | ❌ | ❌ Prop | ❌ Closed | ❓ Priv | 🟢 PublicCo | ❌ | ⚠️ | EOA | ❌ None | ✅ | Multi-asset desktop | ⚪ |
 | [**Uniswap**](https://wallet.uniswap.org/) | 46 | ❌ | ~5 | ⚠️ | [interface](https://github.com/Uniswap/interface) | ✅ | <img src="/chains/eth.svg" width="16" title="EVM"> | 📱🔗 | ✅ | ✅ GPL-3 | ⚠️ Limited | ❓ None | 🟢 Uniswap | ❌ | ⚠️ | EOA | ❌ None | ❌ | DeFi/Swaps | ⚪ |
-| [**Gem Wallet**](https://gemwallet.com/) *(partial data)* | 45 | ❌ | ? | TBD | [wallet](https://github.com/gemwalletcom/wallet) | ✅ | <img src="/chains/eth.svg" width="16" title="EVM"> | 📱 | TBD | ✅ GPL-3 | TBD | ✅ CertiK 2026 | 🟢 Self | ⚠️ | ⚠️ | EOA | ✅ Basic | TBD | Unverified: WalletBeat-sourced fields only | ⚪ |
+| [**Gem Wallet**](https://gemwallet.com/) *(partial data)* | 45 | ❌ | ? | TBD | [wallet](https://github.com/gemwalletcom/wallet) | ✅ | Multi-chain | 📱 | TBD | ✅ GPL-3 | TBD | ✅ CertiK 2026 | 🟢 Self | ⚠️ | ⚠️ | EOA | ✅ Basic | TBD | Unverified: WalletBeat-sourced fields only | ⚪ |
 | [**PillarX**](https://pillarx.app/) *(partial data)* | 45 | ✅ | ? | TBD | [x](https://github.com/pillarwallet/x) | ⚠️ | <img src="/chains/eth.svg" width="16" title="EVM"> | 📱🌐 | TBD | ✅ MIT | TBD | ❓ None | 🔴 Unknown | TBD | TBD | EOA+7702 | TBD | TBD | Unverified: WalletBeat-sourced fields only | ⚪ |
 | [**Zeus**](https://github.com/greekfetacheese/zeus) *(partial data)* | 42 | ❌ | ? | TBD | [zeus](https://github.com/greekfetacheese/zeus) | ✅ | <img src="/chains/eth.svg" width="16" title="EVM"> | 💻 | TBD | ✅ MIT | TBD | ❓ None | 🟢 Self | ✅ | ⚠️ | EOA | TBD | TBD | Unverified: WalletBeat-sourced fields only | ⚪ |
 | [**Frame**](https://frame.sh/) | 41 | ❌ | ~1 | ✅ | [frame](https://github.com/floating/frame) | ❌ | <img src="/chains/eth.svg" width="16" title="EVM"> | 💻⚡ | ✅ | ✅ GPL-3 | ✅ None | ❓ None | 🔴 Donate | ✅ | ⚠️ | EOA | ❌ None | ✅ | ~~Desktop~~ | 🔴 |
@@ -75,7 +75,7 @@
 | ³ | Enkrypt | <img src="/chains/kadena.svg" width="14"> Kadena, Massa |
 | ⁴ | Ledger Live | <img src="/chains/xrp.svg" width="14"> XRP, <img src="/chains/stellar.svg" width="14"> Stellar, <img src="/chains/tezos.svg" width="14"> Tezos, <img src="/chains/cardano.svg" width="14"> Cardano |
 | ⁵ | MetaMask | <img src="/chains/tron.svg" width="14"> TRON (Jan 2026), <img src="/chains/cosmos.svg" width="14"> Cosmos, <img src="/chains/cardano.svg" width="14"> Cardano, <img src="/chains/xrp.svg" width="14"> XRP, <img src="/chains/starknet.svg" width="14"> Starknet |
-| ⁶ | Phantom | Limited EVM support (Ethereum, Base, Polygon only - not all EVM chains), <img src="/chains/sui.png" width="14"> Sui, Monad, HyperEVM. Bitcoin support uses Native Segwit/Taproot. |
+| ⁶ | Phantom | Limited EVM support (Ethereum, Base, Polygon only - not all EVM chains); also supports HyperEVM. Bitcoin support uses Native Segwit/Taproot. |
 | ⁷ | Exodus | Supports many additional non-EVM assets (for example <img src="/chains/xrp.svg" width="14"> XRP and <img src="/chains/cardano.svg" width="14"> Cardano), but does not expose custom testnet/RPC workflows. |
 
 ### Legend
@@ -200,4 +200,4 @@ For organizations and treasury setups, **Safe** is still the strongest security 
 
 **Trust Wallet** remains the broadest multi-chain option in this table, while **MetaMask** has materially improved its non-EVM reach and **OKX** still covers a wide private-stack multi-chain surface. For focused Ethereum work, **Rabby** remains the higher-signal choice.
 
-**Last Updated:** October 17, 2026 | [Scoring Methodology](./SOFTWARE_WALLETS_DETAILS.md)
+**Last Updated:** December 5, 2026 | [Scoring Methodology](./SOFTWARE_WALLETS_DETAILS.md)
