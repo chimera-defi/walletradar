@@ -836,9 +836,9 @@ const AnchorMapContext = createContext<Map<string, string> | undefined>(undefine
 
 // First-column product links in comparison tables can carry an affiliate link (outbound-links.json).
 function ProductCellAnchor({ href, children }: { href?: string; children?: React.ReactNode }) {
-  if (!href || !isExternalLink(href)) return <MarkdownAnchor href={href}>{children}</MarkdownAnchor>;
+  if (!href || !/^https?:\/\//i.test(href)) return <MarkdownAnchor href={href}>{children}</MarkdownAnchor>;
   return (
-    <ProductLink href={href} place="table" className="text-primary hover:underline">
+    <ProductLink href={href} place="table" markdownTracking className="text-primary hover:underline">
       {children}
     </ProductLink>
   );

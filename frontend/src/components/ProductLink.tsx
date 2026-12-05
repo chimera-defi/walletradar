@@ -1,25 +1,30 @@
 'use client';
 
 import type { ComponentProps } from 'react';
-import { countClick } from '@/lib/analytics';
+import { countClick, trackOutboundLink } from '@/lib/analytics';
+import { addReferrerTracking } from '@/lib/link-utils';
 import { resolveOutbound } from '@/lib/outbound';
 
 type ProductLinkProps = ComponentProps<'a'> & {
   href: string;
   place: 'table' | 'compare' | 'detail';
+  /** Docs tables: an unsponsored link keeps its UTM tag, and clicks also send the GA outbound event. */
+  markdownTracking?: boolean;
 };
 
-export function ProductLink({ href, place, children, 'aria-label': label, onClick, onAuxClick, ...props }: ProductLinkProps) {
+export function ProductLink({ href, place, markdownTracking = false, children, 'aria-label': label, onClick, onAuxClick, ...props }: ProductLinkProps) {
   const link = resolveOutbound(href);
+  const finalHref = markdownTracking && !link.sponsored ? addReferrerTracking(link.href) : link.href;
   return (
     <a
       {...props}
-      href={link.href}
+      href={finalHref}
       target="_blank"
       rel={link.rel}
       aria-label={link.sponsored && label !== undefined ? `${label} (paid link)` : label}
       onClick={event => {
         onClick?.(event);
+        if (markdownTracking) trackOutboundLink(finalHref, typeof children === 'string' ? children : undefined);
         if (link.host && !event.defaultPrevented) void countClick(link.host, place);
       }}
       onAuxClick={event => {

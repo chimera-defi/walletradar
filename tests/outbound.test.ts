@@ -80,10 +80,10 @@ test('every product row in a comparison table has an affiliate slot (outbound-li
   const tables = readdirSync(root + 'data/tables').filter(f => f.endsWith('.md') && !f.includes('DETAILS'));
   const missing: string[] = [];
   for (const file of tables) {
-    for (const [, name, href] of readFileSync(root + 'data/tables/' + file, 'utf8').matchAll(/^\|\s*\[\*\*([^*]+)\*\*\]\((https?:\/\/[^)\s]+)\)/gm)) {
+    // First-column link of every row, struck-through (discontinued) rows included.
+    for (const [, name, href] of readFileSync(root + 'data/tables/' + file, 'utf8').matchAll(/^\|\s*(?:~~)?\[(?:\*\*)?([^\]*]+)(?:\*\*)?\]\((https?:\/\/[^)\s]+)\)/gm)) {
       const url = new URL(href);
       const host = url.hostname.replace(/^www\./, '');
-      if (host.endsWith('github.com') || host.endsWith('github.io')) continue; // source repos, not vendors
       if (!Object.hasOwn(links, host) && !Object.hasOwn(links, host + url.pathname.replace(/\/$/, ''))) missing.push(`${file}: ${name} (${host})`);
     }
   }
