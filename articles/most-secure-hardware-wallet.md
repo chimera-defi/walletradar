@@ -300,6 +300,8 @@ Backup: Trezor Safe 5 (same ecosystem)
 Seed Storage: Steel plates
 ```
 
+The Safe 5 scores 78, the same as the Safe 7. For how it compares with OneKey's newest device, see [Trezor Safe 5 vs OneKey Pro 2](/articles/trezor-safe-5-vs-onekey-pro-2/).
+
 ### 💼 Enterprise/High Net Worth
 
 ```
