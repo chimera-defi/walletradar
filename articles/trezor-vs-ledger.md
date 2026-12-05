@@ -82,6 +82,19 @@ Source: `data/tables/HARDWARE_WALLETS.md`
 
 ---
 
+## Trezor vs Tangem
+
+Tangem is a card-shaped wallet that signs over NFC with a phone. In the [hardware table](/docs/hardware-wallets/) it scores **46**, against **77-78** for the Trezor Safe 3, 5 and 7.
+
+- **Price:** Tangem ~$55; Trezor Safe 3 ~$59.
+- **Screen:** Tangem has none, so you confirm transactions on the phone. Every Trezor shows them on the device.
+- **Code:** Tangem's GitHub is private and its open-source status is partial. Trezor's firmware is public.
+- **Both** use a secure element.
+
+Choose Tangem for a card you can carry in a wallet. Choose Trezor to check each transaction on a trusted screen.
+
+---
+
 ## FAQ
 
 **Is Ledger still safe?**  
