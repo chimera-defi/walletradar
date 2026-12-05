@@ -268,6 +268,14 @@ No 2026 vulnerability reports for Keystone, OneKey, Tangem, Jade or SafePal turn
 
 ---
 
+## Re-check 2026-12-05
+
+Research covered 44 hardware rows (77 field checks). Ten checks across eight rows were blocked: Keycard, Keycard Shell, GridPlus Lattice1 and SecuX V20 returned HTTP 429; BitBox02 and BitBox02 Nova returned HTTP 403; Ledger Nano X and Stax prices were not readable in the JS-rendered pages. Prices were re-checked during Black Friday sales and no table prices changed.
+
+- **ColdCard Mk4** is not sold and was replaced by the Mk5. The row now labels that status without changing the Mk4 score. [ColdCard Mk4](https://coldcard.com/mk4) (existing replacement notice) and [ColdCard's current lineup](https://coldcard.com/), read 2026-12-05.
+- **OneKey Pro 2** now lists USB-C, Bluetooth, NFC and QR in Connectivity. It remains partial data. [OneKey Pro 2](https://onekey.so/products/onekey-pro-2/), read 2026-12-05.
+- **Lead not applied:** [Ledger Atom](https://shop.ledger.com/pages/ledger-atom) is still in development and not on sale.
+
 ## Recheck log (2026-10-17, pass 3)
 
 | Item | Result | Source |
@@ -318,7 +326,7 @@ Derived from [HARDWARE_WALLETS.md](./HARDWARE_WALLETS.md) by `scripts/sync_table
 | **NGRAVE** | 65.0 | 1 | NGRAVE ZERO |
 | **Ledger** | 62.5 | 6 | Ledger Nano S+, Ledger Nano Gen5, Ledger Flex, Ledger Nano S, Ledger Nano X, Ledger Stax |
 | **Cypherock** | 62.0 | 1 | Cypherock X1 Standard |
-| **OneKey** | 61.0 | 4 | OneKey Pro, OneKey Classic 1S Pure, OneKey Classic 1S, OneKey Pro 2 |
+| **OneKey** | 62.0 | 4 | OneKey Pro, OneKey Classic 1S Pure, OneKey Classic 1S, OneKey Pro 2 |
 | **SafePal** | 60.5 | 2 | SafePal S1, SafePal X1 |
 | **KeepKey** | 58.0 | 1 | KeepKey |
 | **Bitkey** | 55.0 | 1 | Bitkey |

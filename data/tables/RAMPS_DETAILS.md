@@ -41,7 +41,7 @@ Fees are the biggest friction point for users. They typically consist of three p
 | Provider | Est. Processing Fee | Est. Spread | Min. Fee | Notes |
 |----------|---------------------|-------------|----------|-------|
 | **Ramp** | Up to 1.40% (manual bank transfer), up to 2.40% (easy bank transfer), up to 3.9% (card in USD/EUR/GBP), up to 5.45% (card in other currencies), up to 2.90% (Pix) | UNVERIFIED | €2.49 | Source: rampnetwork.com/pricing-policy, 2026-10-15. Percentages are maximums; pricing varies by asset, currency and country |
-| **Transak** | UNVERIFIED (~3.5% cards, ~$5.00 minimum are older figures; transak.com returned 403 on 2026-10-15) | UNVERIFIED | UNVERIFIED | Transak docs say fees depend on region, payment method and volume; use the quote endpoint for live fees |
+| **Transak** | Varies by method | UNVERIFIED | €1 SEPA on-ramp; €3 SEPA off-ramp; €3.49 EUR card off-ramp; €5.99 non-EUR card off-ramp | [Transak fee schedule](https://support.transak.com/en/articles/7845942-how-does-transak-calculate-prices-and-fees), read 2026-12-05. Use the quote endpoint for live fees. |
 | **MoonPay** | Up to 4.5% (card) | UNVERIFIED | Up to $3.99 direct, up to $4.50 for partner referrals | Source: moonpay.com/legal/pricing_disclosure, 2026-10-15. Non-USD orders add 0.25% to 10% to the minimum. Virtual accounts typically about 1%. Cash App Pay 2.9% + $0.30 |
 | **Stripe** | Custom | Custom | Custom | Usage-based pricing for businesses. Stripe docs (2026-10-15) publish no fee figures; hosted onramp is in public preview and needs an application |
 | **Coinbase Pay (Onramp)** | 2.5% credit card, 0.5% ACH, plus spread | UNVERIFIED | n/a (not a fee; Apple Pay / Google Pay minimum purchase about $5) | Source: docs.cdp.coinbase.com FAQ, 2026-10-15. Free for developers. Guest checkout in the hosted widget deprecated 2026-06-30 |
@@ -233,7 +233,7 @@ Why this model:
 
 ### Reap Integration
 - **Widget:** No widget (API-only)
-- **API:** Full API (off-ramp only)
+- **API:** Off-ramp and Mexico-only on-ramp
 - **Documentation:** Business API documentation
 - **Support:** Business support
 
@@ -373,6 +373,7 @@ Why this model:
 
 ### Coinify
 - **Website:** [coinify.com](https://www.coinify.com/)
+- **Status:** ⚠️ The site says services are temporarily unavailable (read 2026-12-05).
 - European focus
 - Good API
 - Medium fees
@@ -382,14 +383,14 @@ Why this model:
 ### onesafe
 - **Website:** [onesafe.io](https://onesafe.io/)
 - Enterprise-focused
-- Variable pricing
+- 0.15% for fiat deposits and withdrawals; USDC is free on paid plans ([onesafe pricing](https://onesafe.io/pricing), read 2026-12-05).
 - Select global coverage
 - Good API
 - Best for enterprise use cases
 
 ### Reap
 - **Website:** [reap.global](https://reap.global/)
-- **Off-ramp only** (no on-ramp)
+- **Partial on-ramp:** Mexico only, deposit pesos via SPEI to receive USDC ([Reap On-Ramp](https://reap.global/products/on-ramp), read 2026-12-05).
 - Business-focused
 - Global coverage
 - Variable fees
@@ -397,7 +398,7 @@ Why this model:
 
 ### Coinmama
 - **Website:** [coinmama.com](https://www.coinmama.com/)
-- **On-ramp only** (no off-ramp) in the table. UNVERIFIED: coinmama.com now says "Payouts in 180 countries", which suggests a sell flow; the sell page was not found (HTTP 404), so the Off-Ramp cell is unchanged
+- **Partial off-ramp:** Selling is available only through European banks that support SEPA bank transfers ([Coinmama Sell](https://www.coinmama.com/sell), read 2026-12-05).
 - Simple integration
 - High fees
 - ~190+ countries (buying), per coinmama.com 2026-10-15
@@ -423,6 +424,12 @@ Why this model:
 | Robinhood Connect | Robinhood Europe UAB. This is the EU entity, not the US on-ramp product, so it is not a licence for Connect | LT | 29/05/2025 |
 
 No host match (not verified either way): Stripe, Changelly, Sardine, Guardarian, Alchemy Pay, Mercuryo, Transak, CoinSwitch, onesafe, Utorg, Modern Treasury, Reap, Coinmama. Utorg's own site says "Aligned with MiCA" without naming an authorisation. The register lists an entity-level match only; product and region scope were not checked.
+
+## Re-check 2026-12-05
+
+Research covered 22 ramp rows (110 field checks). Five checks were blocked, all for Alchemy Pay (no readable content; the docs host also returned ENOTFOUND). The refresh marked Coinify temporarily unavailable, documented Coinmama's SEPA-only European off-ramp and Reap's Mexico-only SPEI-to-USDC on-ramp, and updated Transak's method-specific EUR minimum fees and onesafe's 0.15% fiat fee. The issuer links and read dates are in the provider and fee notes above.
+
+**Lead not applied:** [Offramp's reported shutdown](https://www.offramp.xyz/blog/were-shutting-down-offramp/) was a news lead only. The official post was not read and Offramp is not a table provider.
 
 ## Verification status by provider (2026-10-15)
 

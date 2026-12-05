@@ -42,7 +42,7 @@ tags: ["comparison", "hardware-wallets", "software-wallets", "security"]
 
 **Hardware (cold storage):**
 - **Keystone 3 Pro** (92)
-- **ColdCard Mk4** (88)
+- **ColdCard Mk5** (86), the current Bitcoin-only model to buy. The Mk4 (88) is no longer sold.
 - **Trezor Safe 7** (78)
 
 **Software (daily use):**

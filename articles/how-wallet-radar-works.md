@@ -102,7 +102,7 @@ The coloured Rec mark (🟢 🟡 🔴 ⚪) is a rank band set per table each tim
 3. The remaining rows are sorted by score, lowest first. The bottom `floor(N × 0.25)` rows are 🔴, the next rows up to `floor(N × 0.5)` are 🟡, and the rest are 🟢. Rows with equal scores are ordered as they appear in the table.
 4. A "launching" product cannot be 🟢. It is capped at 🟡.
 
-The software table shows how much this matters. Of 33 wallets, 17 are ⚪ because they miss the developer gate. Only 9 are ranked: 2 🔴, 2 🟡, 5 🟢. With the inactive rows that makes 9 🔴 in all. Rabby is 🟢 because it is in the top 5 of 9, not because 86 crosses a line. Elsewhere: 44 hardware wallets give 18 🟢, 9 🟡, 17 🔴; 63 cards give 29, 16, 18; 22 ramps give 11, 6, 5.
+The software table shows how much this matters. Of 33 wallets, 17 are ⚪ because they miss the developer gate. Only 9 are ranked: 2 🔴, 2 🟡, 5 🟢. With the inactive rows that makes 9 🔴 in all. Rabby is 🟢 because it is in the top 5 of 9, not because 86 crosses a line. Elsewhere: 44 hardware wallets give 18 🟢, 9 🟡, 17 🔴; 63 cards give 28 🟢, 16 🟡, 19 🔴; 22 ramps give 11, 6, 5.
 
 ## How to read a comparison
 
@@ -164,11 +164,11 @@ Each row has a page, such as `/wallets/software/rabby/`. It shows the score, the
 
 ### Cards and discontinued products
 
-Card rows keep products that have shut down. Cypher Card and Ready Card are marked Discontinued and score 1 and 41. Their Status is Inactive, which drives the penalty and the red band. Set the Status filter to Inactive to list them alongside Spendly and Kontigo, for 4 of the 63 cards.
+Card rows keep products that have shut down or are winding down. Cypher Card (1), 1inch Card (27) and Ready Card (41) are marked Discontinued. Their Status is Inactive, which drives the penalty and the red band. 1inch has closed new sign-ups, but existing cards remain usable until 18 December 2026. Set the Status filter to Inactive to list these cards alongside Spendly and Kontigo, for 5 of the 63 cards.
 
 ![The Cards tab filtered to Status Inactive: Cypher Card (1), Spendly (29) and Ready Card (41), each with a red badge and an Inactive status.](/articles/how-wallet-radar-works/cards-discontinued.png)
 
-*Cards filtered to Status Inactive. The raw text of the source cell is shown under each name, including the Discontinued note where present.*
+*Example captured before the 1inch update. The Inactive filter shows the raw text of the source cell under each name, including the Discontinued note where present.*
 
 A card's detail page does not show the penalty. Cypher Card's five categories add up to 29 raw points. The 28-point inactive penalty comes off, then the result is scaled, which gives 1.
 

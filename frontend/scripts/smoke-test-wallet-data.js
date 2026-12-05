@@ -760,7 +760,7 @@ function run() {
     if (!/Self/.test(custody)) fail(`Plasma One custody drifted (expected Self), got: "${custody}"`);
     // Card column should now have URL embedded
     if (!/plasma\.org/i.test(card)) fail(`Plasma One card column should contain plasma.org URL, got: "${card}"`);
-    if (!/4%/.test(cashback)) fail(`Plasma One cash back should be up to 4%, got: "${cashback}"`);
+    if (!/3%/.test(cashback)) fail(`Plasma One cash back should be up to 3%, got: "${cashback}"`);
     ok('Crypto cards table: Plasma One spot-check passed');
   }
 
