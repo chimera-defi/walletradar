@@ -562,8 +562,8 @@ function SearchableTable({ tableContent, title, productLinks }: { tableContent: 
       const aVal = a.cells[sortColumn] || '';
       const bVal = b.cells[sortColumn] || '';
 
-      const aNum = parseFloat(aVal.replace(/[^0-9.-]/g, ''));
-      const bNum = parseFloat(bVal.replace(/[^0-9.-]/g, ''));
+      const aNum = cellNumber(aVal);
+      const bNum = cellNumber(bVal);
 
       if (!isNaN(aNum) && !isNaN(bNum)) {
         return sortDirection === 'asc' ? aNum - bNum : bNum - aNum;
@@ -830,6 +830,13 @@ function MarkdownContent({ content, className, enableTableSearch = false, produc
       </ReactMarkdown>
     </div>
   );
+}
+
+// Sort value of a table cell: "~$651M" and "~$5.40B" compare by magnitude; "−0.0001%" is negative.
+function cellNumber(cell: string): number {
+  const money = cell.match(/\$\s*([\d.,]+)\s*([KMB])\b/i);
+  if (money) return parseFloat(money[1].replace(/,/g, '')) * { K: 1e3, M: 1e6, B: 1e9 }[money[2].toUpperCase() as 'K' | 'M' | 'B'];
+  return parseFloat(cell.replace(/\u2212/g, '-').replace(/[^0-9.-]/g, ''));
 }
 
 const AnchorMapContext = createContext<Map<string, string> | undefined>(undefined);
