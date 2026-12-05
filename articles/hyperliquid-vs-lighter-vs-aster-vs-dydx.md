@@ -1,6 +1,6 @@
 ---
 title: "Hyperliquid vs Lighter vs Aster vs dYdX: Perp DEX Fees Compared"
-description: "Hyperliquid has the most open interest (~$5.40B), Lighter charges 0% on regular orders, Aster 0.04% taker, dYdX 0.05%. Fees, leverage, chains and US access, read 2026-12-05."
+description: "Taker fees: Lighter 0% (standard account, regular orders), Aster 0.04% (crypto general markets), Hyperliquid 0.045%, dYdX 0.05%. Hyperliquid has the most open interest. Read 2026-12-05."
 category: comparison
 lastUpdated: "2026-12-05"
 author: "Wallet Radar"
