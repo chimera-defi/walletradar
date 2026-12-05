@@ -11,7 +11,7 @@ tags: ["comparison", "perp-dexes", "hyperliquid", "lighter", "aster", "dydx"]
 
 ## Quick Answer
 
-**Pick Hyperliquid for liquidity, Lighter for the lowest fees.** Hyperliquid had ~$5.40B of open interest on December 5, 2026, the most of any perp DEX. Lighter charges 0% on its standard account. Aster sits between them. dYdX is the oldest of the four but now has the least open interest (~$16M).
+**Pick Hyperliquid for liquidity, Lighter for the lowest fees.** Hyperliquid had ~$5.40B of open interest on December 5, 2026, the most of any perp DEX. Lighter charges 0% on regular orders from its standard account. Aster sits between them. dYdX is the oldest of the four but now has the least open interest (~$16M).
 
 | | Hyperliquid | Lighter | Aster | dYdX |
 |---|---|---|---|---|
