@@ -1,0 +1,184 @@
+---
+title: "Trezor Safe 5 vs OneKey Pro 2: Which to Buy?"
+description: "Trezor Safe 5 (78) or OneKey Pro 2 (55, partial data)? Which to buy, with scores, price, connectivity and what is still unverified."
+category: comparison
+lastUpdated: "2026-12-05"
+author: "Wallet Radar"
+wallets: ["Trezor", "OneKey"]
+tags: ["comparison", "hardware-wallets", "trezor", "onekey"]
+---
+
+# Trezor Safe 5 vs OneKey Pro 2
+
+## Quick Answer
+
+**Buy the Trezor Safe 5 (78/100, ~$129) if you want the safer, better-documented choice.** Its firmware repo is public and active, and the table has full data for it. **Choose the OneKey Pro 2 (55/100, ~$299) only if you need Bluetooth, NFC or QR signing and accept that some claims are still unverified.**
+
+The Pro 2's low score mostly reflects missing verifiable data, not a known flaw. Wallet Radar could not find a public firmware repository for the Pro 2, so the table marks its row as partial data and leaves GitHub and Activity as TBD.
+
+Prices vary with sales. Trezor was showing Black Friday sale prices on 2026-12-05. This article quotes the list prices in the table.
+
+---
+
+## Score Snapshot
+
+| Wallet | Score | Price (table) | Recommendation |
+|--------|-------|---------------|----------------|
+| **Trezor Safe 5** | **78** | ~$129 | 🟢 |
+| **OneKey Pro 2** *(partial data)* | 55 | ~$299 | 🔴 |
+
+For context, from the same table:
+
+| Wallet | Score | Price (table) |
+|--------|-------|---------------|
+| Trezor Safe 7 | 78 | ~$249 |
+| Trezor Safe 3 | 77 | ~$59 |
+| OneKey Pro (original) | 67 | ~$278 |
+
+Sources: `data/tables/HARDWARE_WALLETS.md` and the [hardware wallet table](/docs/hardware-wallets/).
+
+---
+
+## Feature Comparison
+
+| Feature | Trezor Safe 5 | OneKey Pro 2 |
+|---------|---------------|--------------|
+| Score | 78 | 55 (partial data) |
+| Price (table) | ~$129 | ~$299 |
+| Firmware repo | [trezor-firmware](https://github.com/trezor/trezor-firmware) | TBD (none found) |
+| Open source | ✅ Full | ✅ Full (vendor claim; no repo found) |
+| Secure element | ✅ Optiga Trust M (EAL6+) | ✅ SE (4 × EAL 6+ per vendor; model not stated) |
+| Display | Touch Color (size not stated) | 3.54-inch colour AMOLED touchscreen, 1024 × 604 (vendor) |
+| Connectivity | USB-C | USB-C, Bluetooth, QR codes, NFC (vendor and table) |
+| Air-gap (table) | ❌ | ❌ (vendor claims QR air-gap; see note) |
+| Development activity | ✅ Active | TBD |
+| Founded | 2013 | 2019 |
+| Funding | 🟢 SatoshiLabs | 🟡 VC |
+
+Sources: `data/tables/HARDWARE_WALLETS.md`, `data/tables/HARDWARE_WALLETS_DETAILS.md`, and the [OneKey Pro 2 product page](https://onekey.so/products/onekey-pro-2/) (read 2026-12-05).
+
+**Air-gap note:** the OneKey page lists QR codes and "Air-Gap", and the table's connection cell now includes QR. The Air-Gap column stays ❌ until Wallet Radar can check how the QR mode isolates the device. Treat air-gapped use as a vendor claim for now.
+
+---
+
+## Key Differences
+
+### 1) Verifiable Transparency
+- **Trezor Safe 5:** Public firmware repo, active development, and a ✅ for reproducible builds in the details table.
+- **OneKey Pro 2:** OneKey says "All software and firmware are open source, with independent audits by SlowMist and Keylabs." No Pro 2 firmware repo was found on github.com/OneKeyHQ. The `firmware-pro` repo is for the original Pro.
+
+This is the main reason for the score gap. A claim you cannot check scores lower than one you can.
+
+### 2) Connectivity
+- **Trezor Safe 5:** USB-C only in the table.
+- **OneKey Pro 2:** USB-C, Bluetooth, QR codes and NFC, per the vendor.
+
+If you want to sign from a phone without a cable, the Pro 2 offers more ways. That is a real advantage on paper.
+
+### 3) Secure Element
+- **Trezor Safe 5:** One Optiga Trust M (EAL6+) chip, per the details table.
+- **OneKey Pro 2:** "4 × EAL 6+" secure elements per the vendor. The chip model is not stated.
+
+More chips is not proof of more security. Without the model and a public design, it is hard to compare.
+
+### 4) Price
+- **Trezor Safe 5:** ~$129 list in the table.
+- **OneKey Pro 2:** ~$299 on the vendor page on 2026-12-05, while the site ran a Black Friday promo. The page did not show a separate regular price.
+
+The Pro 2 costs more than twice as much at list price. Sales change this, so check the live price.
+
+### 5) Display
+- **OneKey Pro 2:** 3.54-inch AMOLED, 1024 × 604, per the vendor.
+- **Trezor Safe 5:** Touch Color. Screen size and resolution are not stated in the table.
+
+---
+
+## What the Pro 2 Score Does and Does Not Mean
+
+The Pro 2 scores 55 and is flagged 🔴 in the table. That does not mean the device is unsafe. It means the evidence is thin:
+
+- No public Pro 2 firmware repo was found, so Activity and code signals could not be scored.
+- The Pro 2 has no row in the security features table in `HARDWARE_WALLETS_DETAILS.md`. Reproducible builds, multisig and duress PIN are not stated for it.
+- Several spec claims come from the vendor page alone.
+
+If OneKey publishes the firmware repo and build details, the row can be rescored. Until then, 55 should be read as "not enough verified data".
+
+For reference, the original OneKey Pro scores 67 with a public repo, and has ⚠️ for reproducible builds in the details table.
+
+---
+
+## Pros & Cons
+
+**Trezor Safe 5**
+- ✅ Highest tier Trezor score (78, same as Safe 7)
+- ✅ Public firmware, active development, reproducible builds
+- ✅ Lower list price (~$129)
+- ⚠️ USB-C only; no air-gap (❌ in the table)
+- ⚠️ No duress PIN (❌ in the details table)
+
+**OneKey Pro 2**
+- ✅ Bluetooth, NFC and QR listed by the vendor
+- ✅ Large 3.54-inch touchscreen
+- ✅ Vendor cites audits by SlowMist and Keylabs
+- ⚠️ Score 55, partial data
+- ⚠️ No public firmware repo found
+- ⚠️ ~$299, over twice the Safe 5 list price
+
+---
+
+## Recommendations
+
+- **Most buyers:** Trezor Safe 5. Better score, lower price, checkable code.
+- **Budget:** Trezor Safe 3 (77, ~$59) has the same repo and a mono OLED display.
+- **Want Bluetooth, NFC or QR:** OneKey Pro 2, but wait for a public firmware repo if you can. The original OneKey Pro (67) is the better-documented OneKey option today.
+- **Want the strongest isolation:** neither. Neither is rated air-gapped in the table. See [Most Secure Hardware Wallet](/articles/most-secure-hardware-wallet/).
+
+---
+
+## Frequently Asked Questions
+
+### Which should I buy, Trezor Safe 5 or OneKey Pro 2?
+Buy the Trezor Safe 5 for most uses. It scores 78 against 55, costs about $129 at list price against about $299, and has a public firmware repo. Pick the Pro 2 only for its extra connectivity and accept the missing data.
+
+### Is the OneKey Pro 2 safe?
+Wallet Radar cannot say it is unsafe. The 55 score reflects partial data, mainly no public Pro 2 firmware repo. OneKey says the firmware is open source and audited by SlowMist and Keylabs. We have not verified that.
+
+### Is the Trezor Safe 5 the same as the "Trezor 5"?
+People search for "Trezor 5" and "Trezor Safe 5". Wallet Radar means the Trezor Safe 5 in the table: a USB-C device with an Optiga secure element and a colour touchscreen.
+
+### Does the OneKey Pro 2 support Bluetooth and NFC?
+Yes, per OneKey: USB-C, Bluetooth, QR codes and NFC. The Trezor Safe 5 lists USB-C only.
+
+### How many secure elements does the OneKey Pro 2 have?
+OneKey states "4 × EAL 6+". The chip model is not stated.
+
+### What does the Trezor Safe 5 cost?
+The table lists ~$129. Trezor was running Black Friday sale prices on 2026-12-05, so the live price may be lower. Check the store.
+
+### Should I pick Trezor Safe 7 instead?
+The Safe 7 scores the same 78 at ~$249 and adds Bluetooth. See [Coldcard vs Trezor Safe 7](/articles/coldcard-vs-trezor-safe-7/) and [Trezor vs Ledger](/articles/trezor-vs-ledger/).
+
+### Should I use a hardware wallet at all?
+That depends on how much you hold and how you use it. See [Hardware vs Software Wallets](/articles/hardware-vs-software-wallets/).
+
+---
+
+## Related
+
+- [Trezor vs Ledger](/articles/trezor-vs-ledger/)
+- [Most Secure Hardware Wallet](/articles/most-secure-hardware-wallet/)
+- [ColdCard Mk4 vs Trezor Safe 7](/articles/coldcard-vs-trezor-safe-7/)
+- [Hardware vs Software Wallets](/articles/hardware-vs-software-wallets/)
+- [Full hardware wallet table](/docs/hardware-wallets/)
+
+---
+
+## Sources
+
+- Wallet Radar hardware table: `data/tables/HARDWARE_WALLETS.md` (rows Trezor Safe 5, Safe 7, Safe 3, OneKey Pro, OneKey Pro 2). Table prices are from official stores on 2026-10-15 (OneKey Pro 2 on 2026-10-17).
+- Wallet Radar details: `data/tables/HARDWARE_WALLETS_DETAILS.md` (security features table).
+- OneKey Pro 2 product page, read 2026-12-05: https://onekey.so/products/onekey-pro-2/
+- Trezor firmware: https://github.com/trezor/trezor-firmware
+- OneKey GitHub (original Pro firmware): https://github.com/OneKeyHQ/firmware-pro
+
+Last updated 2026-12-05. Scores are Wallet Radar's, not the vendors'.

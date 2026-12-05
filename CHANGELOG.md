@@ -5,6 +5,7 @@ Status changes, recommendation changes, data corrections and docs changes. Newes
 ## 2026-12-05
 
 - **Data refresh.** Rechecked card, ramp, QR and wallet data. Marked 1inch Card discontinued, updated issuer-backed terms and card freshness, and regenerated scores. Hardware prices were unchanged.
+- **New article: Trezor Safe 5 vs OneKey Pro 2.** Compares the two devices by score, list price, connectivity and verifiable firmware. It is linked from Trezor vs Ledger and Most Secure Hardware Wallet.
 - **Link and article cleanup.** Updated links to `metamask.com` and `7702beat.eth.sh`. Aligned article feature labels, recommendations, comparison counts and score references with the tables.
 
 ## 2026-12-04
