@@ -1,6 +1,6 @@
 ---
 title: "Coinbase Wallet vs MetaMask: Which Should You Use?"
-description: "Compare Coinbase Wallet (67) vs MetaMask (80) for compatibility, account abstraction, and ecosystem support."
+description: "Compare Coinbase Wallet (67) vs MetaMask (80) for compatibility, account abstraction, and ecosystem support, and how MetaMask differs from a Coinbase exchange account."
 category: comparison
 lastUpdated: "2026-12-05"
 author: "Wallet Radar"
@@ -57,6 +57,17 @@ Source: `data/tables/SOFTWARE_WALLETS.md`
 
 ---
 
+## MetaMask vs a Coinbase Exchange Account
+
+Coinbase also runs an exchange, which is a different product from Coinbase Wallet.
+
+- **Coinbase exchange account:** Coinbase holds the crypto for you. You sign in to an account, and there is no seed phrase.
+- **MetaMask and Coinbase Wallet:** self-custody. You control the keys, backed up by a seed phrase or, in some setups, a passkey or social login. The wallet maker cannot move your funds or restore your access on its own.
+
+A common setup is to buy on the exchange, then withdraw to MetaMask or another self-custody wallet. See the [on/off-ramp comparison](/docs/ramps/) for other ways to buy.
+
+---
+
 ## Pros & Cons
 
 **Coinbase Wallet**
@@ -85,3 +96,6 @@ Use MetaMask for compatibility testing. Coinbase Wallet supports AA, but is mark
 
 **Which is more stable?**  
 Coinbase Wallet tends to update less frequently.
+
+**Is MetaMask the same as Coinbase?**  
+No. MetaMask is a self-custody wallet, and a Coinbase exchange account is custodial. You can withdraw from Coinbase to a MetaMask address.

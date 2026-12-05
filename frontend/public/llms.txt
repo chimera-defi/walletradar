@@ -15,9 +15,9 @@
 
 - [Best Crypto Card in 2026](https://walletradar.org/articles/best-crypto-card/): Wallet Radar picks for crypto cards: EtherFi Cash (92), Ethena Pay (84), Plasma One (77), and MetaMask Card (77) lead the self-custody options. Business cards: Meow (68), Reap (64), Slash (63).
 - [Best Crypto On-Ramp and Off-Ramp in 2026](https://walletradar.org/articles/best-crypto-onramp/): Wallet Radar picks for on- and off-ramps by table score: CoinGate (90), BitPay (89), Stripe (88), Ramp (86), Guardarian (86), Coinbase Pay (84), and which ramps cash out crypto to a bank.
-- [Best Ethereum Wallet in 2026: Guide](https://walletradar.org/articles/best-ethereum-wallet/): Wallet Radar picks for Ethereum: Rabby (86), Trust (82), Rainbow (69), and MetaMask (80) for compatibility.
+- [Best Ethereum Wallet in 2026: Self-Custody Picks](https://walletradar.org/articles/best-ethereum-wallet/): Wallet Radar picks for self-custody Ethereum wallets: Rabby (86), Trust (82), Rainbow (69), and MetaMask (80) for compatibility.
 - [Best Wallet for Ethereum Developers in 2026: Top 5 Picks](https://walletradar.org/articles/best-wallet-for-ethereum-developers/): Expert guide to the best crypto wallets for Ethereum development. Compare Rabby, Rainbow, Safe, MetaMask, and Trust Wallet for smart contract development, DeFi testing, and dApp integration.
-- [Coinbase Wallet vs MetaMask: Which Should You Use?](https://walletradar.org/articles/coinbase-wallet-vs-metamask/): Compare Coinbase Wallet (67) vs MetaMask (80) for compatibility, account abstraction, and ecosystem support.
+- [Coinbase Wallet vs MetaMask: Which Should You Use?](https://walletradar.org/articles/coinbase-wallet-vs-metamask/): Compare Coinbase Wallet (67) vs MetaMask (80) for compatibility, account abstraction, and ecosystem support, and how MetaMask differs from a Coinbase exchange account.
 - [ColdCard Mk4 vs Trezor Safe 7: Bitcoin Air-Gap vs Multi-Chain](https://walletradar.org/articles/coldcard-vs-trezor-safe-7/): Compare ColdCard Mk4 (88) and Trezor Safe 7 (78) for security, transparency, and use case fit. For new ColdCard purchases, choose the Mk5 (86). Includes the July 2026 seed-generation advisory.
 - [Hardware vs Software Wallets (Cold vs Hot): Which Should You Use?](https://walletradar.org/articles/hardware-vs-software-wallets/): Hardware (cold) vs software (hot) wallets: the tradeoffs, when to use each, and Wallet Radar picks for both.
 - [Hyperliquid vs Lighter vs Aster vs dYdX: Perp DEX Fees Compared](https://walletradar.org/articles/hyperliquid-vs-lighter-vs-aster-vs-dydx/): Taker fees: Lighter 0% (standard account, regular orders), Aster 0.04% (crypto general markets), Hyperliquid 0.045%, dYdX 0.05%. Hyperliquid has the most open interest. Read 2026-12-05.
@@ -28,7 +28,7 @@
 - [Trezor Safe 5 vs OneKey Pro 2: Which to Buy?](https://walletradar.org/articles/trezor-safe-5-vs-onekey-pro-2/): Trezor Safe 5 (78) or OneKey Pro 2 (55, partial data)? Which to buy, with scores, price, connectivity and what is still unverified.
 - [Trezor vs Ledger: Which Hardware Wallet is Safer in 2026?](https://walletradar.org/articles/trezor-vs-ledger/): Compare Trezor Safe 7 (78) vs Ledger models (59-67). Security model, transparency, and recovery risks based on Wallet Radar scores.
 - [Trust Wallet vs Rabby: Multi-Chain vs Developer-First](https://walletradar.org/articles/trust-wallet-vs-rabby/): Compare Trust Wallet (82) and Rabby (86) using Wallet Radar scores for stability, chains, and developer tooling.
-- [Wallet Setup Guide: Hardware and Software](https://walletradar.org/articles/wallet-setup-guide/): Step-by-step hardware and software wallet setup checklists with safety best practices.
+- [How to Set Up a Crypto Wallet: Hardware and Software](https://walletradar.org/articles/wallet-setup-guide/): How to set up a crypto wallet step by step: install from the official source, secure its recovery method, lock the app, and send a small test first.
 
 ## Method
 
