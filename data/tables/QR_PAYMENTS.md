@@ -57,7 +57,6 @@
 - **Processing Fee:** Charged by the payment provider (from 1% for CoinGate, NOWPayments and BitPay's top tier; 2% + 25¢ for BitPay under $500k/month)
 - **Network Fee:** Blockchain gas costs (varies by network)
 - **Spread:** Price difference from market rate (some providers hide fees in spread)
-- Most QR payment providers offer competitive fees to attract merchants
 
 **QR Payment Flow:**
 1. Customer scans QR code with crypto wallet
@@ -82,7 +81,7 @@
 
 ---
 
-> ⚠️ **Data Accuracy Note:** Re-checked 2026-10-15 against provider pages. Changes: BitPay fee is tiered 2% + 25¢ (not 1%); NOWPayments starts at 1% (not 0.5%); YODL Pay is live in AR, BO, BR, CO, PE, PH and VN, with TH and IN listed as coming soon and no page support for ID, MY, PromptPay, QRIS or UPI; Coinbase said the Commerce portal would close after 2026-03-31; current state not verified 2026-12-05 (official pages returned 502/403); Flexa's SPEDN consumer app shut down on 2026-03-31. **Scores are estimates and were not recomputed:** no script scores this table, so they still reflect the older inputs. Binance Pay regional columns and merchant fee, and Alchemy Pay figures remain UNVERIFIED. Flexa publishes a 1% fee (see [December re-check](./QR_PAYMENTS_DETAILS.md#re-check-2026-12-05)).
+> ⚠️ **Data Accuracy Note:** Re-checked 2026-10-15 against provider pages. Changes: BitPay's fee is tiered 2% + 25¢ (not 1%). NOWPayments starts at 1% (not 0.5%). YODL Pay is live in AR, BO, BR, CO, PE, PH and VN, with TH and IN listed as coming soon. Its page shows no support for ID, MY, PromptPay, QRIS or UPI. Coinbase said the Commerce portal would close after 2026-03-31. Its current state was not verified on 2026-12-05 (official pages returned 502/403). Flexa's SPEDN consumer app shut down on 2026-03-31. **Scores are estimates and were not recomputed:** no script scores this table, so they still reflect the older inputs. Binance Pay regional columns and merchant fee, and Alchemy Pay figures, remain UNVERIFIED. Flexa publishes a 1% fee (see [December re-check](./QR_PAYMENTS_DETAILS.md#re-check-2026-12-05)).
 
 ---
 
@@ -92,10 +91,10 @@
 
 ## Quick Summary
 
-> **TL;DR:** Use **Flexa** (88) for retail in-store payments with guaranteed settlement, **NOWPayments** (85) for wide crypto support (300+ coins, from 1%), **Coinbase Commerce** (83, portal closure announced; current state not verified) for brand trust and easy integration, **BitPay** (82) for Bitcoin-focused merchants, **CoinGate** (80) for EU compliance, **YODL Pay** (78) for emerging market street vendors, **Binance Pay** (77) for Binance ecosystem users, or **Alchemy Pay** (75) for hybrid fiat+crypto solutions.
+> **TL;DR:** Use **Flexa** (88) for retail in-store payments with guaranteed settlement. Use **NOWPayments** (85) for wide crypto support (300+ coins, from 1%), **BitPay** (82) for Bitcoin-focused merchants and **CoinGate** (80) for EU compliance. **Coinbase Commerce** (83) has brand trust and easy integration, but its portal closure was announced and its current state is not verified. **YODL Pay** (78) suits street vendors in emerging markets, **Binance Pay** (77) suits Binance users, and **Alchemy Pay** (75) suits hybrid fiat and crypto setups.
 
 **Last Updated:** December 5, 2026 | [Scoring Methodology](./QR_PAYMENTS_DETAILS.md#scoring-methodology) | [Integration Guides](./QR_PAYMENTS_DETAILS.md#integration-guides)
 
 **Related:** See [Crypto On/Off-Ramp Comparison](./RAMPS.md), [Crypto Credit Card Comparison](./CRYPTO_CARDS.md), and [Software Wallet Comparison](./SOFTWARE_WALLETS.md) for related recommendations.
 
-> 📖 **Want more details?** See the [full documentation with detailed provider reviews, scoring breakdowns, and integration guides](./QR_PAYMENTS_DETAILS.md).
+> 📖 **More detail:** [provider reviews, scoring breakdowns and integration guides](./QR_PAYMENTS_DETAILS.md).

@@ -2,7 +2,7 @@
 
 > **Source of truth note:** Current `Score` values are generated from the visible columns in [RAMPS.md](./RAMPS.md) via `scripts/sync_table_scores.js` (`2026-04-visible-columns-v3`). If a long-form section below mentions older rankings or approximate scores, trust the main comparison table.
 
-> **TL;DR:** The generated snapshot below mirrors the current main-table ordering and scores. Use it for the latest rankings; the long-form sections below explain fee structures, geographic coverage, and integration tradeoffs.
+> **TL;DR:** The generated snapshot below mirrors the main table's order and scores. Use it for the latest rankings. The sections after it explain fee structures, geographic coverage and integration tradeoffs.
 
 <!-- GENERATED_RAMPS_SNAPSHOT_START -->
 > **Current generated snapshot:** CoinGate (90, Low fees, 🟢), BitPay (89, Bitcoin focus, 🟢), Stripe (88, Trust, 🟢), and Guardarian (86, EU focus, 🟢). Regenerated from [RAMPS.md](./RAMPS.md) by `scripts/sync_table_scores.js` using methodology `2026-04-visible-columns-v3`.
@@ -17,7 +17,7 @@
 | 5 | **Ramp** | 86 | EU / Speed | 🟢 |
 <!-- GENERATED_RAMPS_SNAPSHOT_END -->
 
-**Data Sources:** Provider fee pages, developer docs, ESMA MiCA CASP register, company press releases. Re-checked 2026-10-15; anything not re-checked is listed under "Verification status by provider" below.
+**Data Sources:** Provider fee pages, developer docs, ESMA MiCA CASP register, company press releases. Re-checked 2026-10-15. Anything not re-checked is listed under "Verification status by provider" below.
 
 **Verification Status:** Re-checked 2026-10-15 against provider pages fetched that day. Where a page blocked the fetch (HTTP 403) or published no figure, the value is marked UNVERIFIED rather than guessed. Values marked "~" are approximate.
 
@@ -65,7 +65,7 @@ Fees are the biggest friction point for users. They typically consist of three p
 *   **Tiered KYC:**
     *   **Low Tier (<$150):** Often just Name + Address + DOB (Simplified).
     *   **High Tier (>$150):** ID Scan + Selfie required.
-*   **Friction:** **Sardine** and **Stripe** are noted for better fraud detection that reduces false declines, a major issue with crypto purchases.
+*   **Friction:** **Sardine** and **Stripe** are noted for better fraud detection, which reduces false declines. False declines are a major issue with crypto purchases.
 
 ### 3. Supported Chains
 *   **Transak & MoonPay:** Support the widest range of long-tail assets and chains (L1s, L2s, some L3s).
@@ -89,7 +89,7 @@ Fees are the biggest friction point for users. They typically consist of three p
     *   👉 **Ramp Network** (especially for bank transfers/SEPA).
 
 *   **...higher limits & instant settlement in the US:**
-    *   👉 **Sardine**. Their "Instant ACH" is a game changer for high-value NFT mints or DeFi deposits.
+    *   👉 **Sardine**. Their "Instant ACH" suits high-value NFT mints or DeFi deposits.
 
 *   **...my users to feel safe:**
     *   👉 **Stripe**. Users recognize the brand and UI.
@@ -102,7 +102,7 @@ Fees are the biggest friction point for users. They typically consist of three p
 ## ⚠️ Implementation Checklist
 1.  **Webhooks:** Set up webhooks to listen for `ORDER_COMPLETED` or `ORDER_FAILED` events to update your UI.
 2.  **Environment:** Always test in `STAGING` / `SANDBOX` mode first. Real money testing is painful.
-3.  **Geo-Blocking:** Ensure your UI handles unsupported regions (e.g., New York, Texas, Crimea, etc.) gracefully if the widget doesn't auto-detect.
+3.  **Geo-Blocking:** Handle unsupported regions (e.g., New York, Texas, Crimea) gracefully in your UI if the widget doesn't auto-detect them.
 
 ---
 
@@ -138,7 +138,7 @@ Why this model:
 ### Transak Integration
 - **Widget:** React SDK available, easy integration
 - **API:** Enterprise API for custom UI
-- **Documentation:** Comprehensive docs with examples
+- **Documentation:** Detailed docs with examples
 - **Support:** Active developer community
 
 ### MoonPay Integration
@@ -265,7 +265,7 @@ Why this model:
 - **Website:** [docs.cdp.coinbase.com/onramp](https://docs.cdp.coinbase.com/onramp/introduction/welcome)
 - Now branded Coinbase Onramp (developer docs: docs.cdp.coinbase.com/onramp). Available in all countries Coinbase operates in except Japan; debit cards in the US plus 90+ countries, credit cards in 90 countries excluding the US, ACH US only
 - Guest checkout (debit card, Apple Pay) via the hosted widget was deprecated on 2026-06-30
-- Seamless Coinbase ecosystem integration
+- Close integration with the Coinbase ecosystem
 - Strong Base L2 support
 - Excellent SDK and documentation
 - Medium fees
@@ -349,7 +349,7 @@ Why this model:
 
 ### CoinGate
 - **Website:** [coingate.com](https://coingate.com/)
-- Very low fees
+- Low fees
 - Strong API
 - Global coverage
 - Bitcoin and altcoin support
@@ -473,6 +473,6 @@ New providers: none added. No candidate had primary-source figures for every col
 **Last Updated:** October 17, 2026
 
 **Verification Notes:**
-- Re-checked 2026-10-15; sources are cited inline and in the section below.
+- Re-checked 2026-10-15. Sources are cited inline and in the section below.
 - Coverage counts, fees and limits change often. Check the provider before integrating.
-- Values marked with "~" are approximate; UNVERIFIED means the provider page was blocked or published no figure.
+- Values marked with "~" are approximate. UNVERIFIED means the provider page was blocked or published no figure.

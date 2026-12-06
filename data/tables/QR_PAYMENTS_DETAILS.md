@@ -1,16 +1,16 @@
 # QR Payment Crypto Providers - Full Documentation
 
-> **TL;DR:** **Flexa** is the leader for retail POS with guaranteed settlement and widest asset support. **NOWPayments** offers payments from 1% (0.5% on some third-party reports, UNVERIFIED) with 300+ cryptos. **Coinbase Commerce** has published integration documentation, but its current availability is unverified. **YODL Pay** enables QR payments in emerging markets where merchants receive local fiat.
+> **TL;DR:** **Flexa** leads for retail POS, with guaranteed settlement and the widest asset support. **NOWPayments** offers payments from 1% (0.5% on some third-party reports, UNVERIFIED) with 300+ cryptos. **Coinbase Commerce** has published integration documentation, but its current availability is unverified. **YODL Pay** enables QR payments in emerging markets where merchants receive local fiat.
 
 **Data Sources:** Developer Documentation, Fee Schedules, Integration Guides (re-checked 2026-10-15).
 
-**Verification Status:** Re-checked 2026-10-15. Items that could not be confirmed from a primary page are marked UNVERIFIED. Scores live only in the main table [QR_PAYMENTS.md](./QR_PAYMENTS.md); they are older estimates, and no script computes QR scores, so they were not recomputed. Values marked with "~" are approximate and should be verified on official provider websites before integration.
+**Verification Status:** Re-checked 2026-10-15. Items that could not be confirmed from a primary page are marked UNVERIFIED. Scores live only in the main table [QR_PAYMENTS.md](./QR_PAYMENTS.md). They are older estimates, and no script computes QR scores, so they were not recomputed. Values marked with "~" are approximate. Check them on official provider websites before integration.
 
 ---
 
 ## 💰 Fee Structure Analysis
 
-Fees are critical for merchant adoption. QR payment providers typically offer lower fees than traditional card networks.
+Fees matter for merchant adoption. QR payment providers typically charge less than traditional card networks.
 
 | Provider | Est. Processing Fee | Spread | Settlement | Notes |
 |----------|---------------------|--------|------------|-------|
@@ -23,7 +23,7 @@ Fees are critical for merchant adoption. QR payment providers typically offer lo
 | **Binance Pay** | UNVERIFIED for merchants (page says no gas fees on P2P transfers) | Variable | Crypto | Binance ecosystem only |
 | **Alchemy Pay** | Variable | Variable | Fiat | ACH token rewards. Verify on alchemypay.org |
 
-> **Key Insight:** CoinGate lists 1% and NOWPayments from 1%; BitPay is tiered from 1% to 2% plus 25¢. Flexa lists 1% per payment. Binance Pay settles in crypto only.
+> **Key Insight:** CoinGate lists 1% and NOWPayments from 1%. BitPay is tiered from 1% to 2% plus 25¢. Flexa lists 1% per payment. Binance Pay settles in crypto only.
 
 ---
 
@@ -123,7 +123,7 @@ Fees are critical for merchant adoption. QR payment providers typically offer lo
 2. **KYC/KYB Onboarding:** Complete merchant verification with chosen provider
 3. **Integration Method:** Choose widget, API, SDK, or POS integration
 4. **Testing:** Use testnet/sandbox mode before going live
-5. **QR Code Display:** Ensure QR codes are properly sized and scannable
+5. **QR Code Display:** Size QR codes so they scan reliably
 6. **Webhooks:** Set up webhooks for payment confirmations
 7. **Fallback Options:** Provide alternative payment methods
 
@@ -158,7 +158,7 @@ The scoring system evaluates QR payment providers across multiple dimensions:
 ### Flexa Integration
 - **Website:** [flexa.co](https://flexa.co/)
 - **Method:** SDK/API integration with existing POS systems
-- **Documentation:** Comprehensive API docs
+- **Documentation:** Detailed API docs
 - **Support:** Enterprise support available
 - **Key Feature:** Connects directly to existing payment infrastructure
 
@@ -340,9 +340,9 @@ All items below stay UNVERIFIED; no cell changed.
 **Last Updated:** October 17, 2026
 
 **Verification Notes:**
-- Re-checked 2026-10-15 from provider pages; UNVERIFIED items listed in QR_PAYMENTS.md and below
-- Fee structures and coverage should be verified directly with providers before integration
-- Values marked with "~" are approximate estimates
+- Re-checked 2026-10-15 from provider pages. UNVERIFIED items are listed in QR_PAYMENTS.md and below
+- Check fee structures and coverage with providers before integration
+- Values marked with "~" are approximate
 - Emerging providers (YODL Pay) may have limited documentation
 
 ### Notes from the 2026-10-15 check
