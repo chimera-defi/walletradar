@@ -12,7 +12,7 @@ tags: ["guide", "hardware-wallets", "software-wallets", "setup"]
 ## Quick Answer
 
 1. Get the wallet from its official site or app store listing, or buy a hardware wallet from the maker.
-2. Create a new wallet and back up its recovery method. For a seed phrase, write it on paper, offline. Some wallets use a passkey or social login instead; set that up before you deposit.
+2. Create a new wallet and back up its recovery method. For a seed phrase, write it on paper, offline. Some wallets use a passkey or social login instead. Set that up before you deposit.
 3. Lock it with a PIN or biometrics.
 4. Send a small amount in, then out, before you move more.
 
@@ -25,7 +25,7 @@ A hardware wallet keeps the keys on the device and suits savings. A software wal
 1. Buy from the official vendor only.  
 2. Update firmware on first boot.  
 3. Generate a new seed on-device (never import old seeds).  
-4. Write the seed offline; never photograph it.  
+4. Write the seed offline. Never photograph it.
 5. Enable a passphrase if supported.  
 
 ### Step-by-Step Setup

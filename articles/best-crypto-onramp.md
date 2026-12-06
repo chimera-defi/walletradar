@@ -57,7 +57,7 @@ For a personal cash-out, the consumer ramps with the highest scores are **Guarda
 ## FAQ
 
 **How do I cash out crypto to my bank account?**  
-Use an off-ramp: you send crypto to the provider, it sells it and pays your bank. Most ramps in the [table](/docs/ramps/) do this; Robinhood Connect does not. Exchanges such as Coinbase also let you sell and withdraw to a bank.
+Use an off-ramp: you send crypto to the provider, it sells it and pays your bank. Most ramps in the [table](/docs/ramps/) do this. Robinhood Connect does not. Exchanges such as Coinbase also let you sell and withdraw to a bank.
 
 **Do ramps require KYC?**  
 Yes, reputable ramps require identity verification.

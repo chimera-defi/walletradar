@@ -12,7 +12,7 @@ tags: ["comparison", "software-wallets", "ethereum"]
 
 ## Quick Answer
 
-**MetaMask (80/100)** scores higher in the Wallet Radar table and is essential for compatibility testing. **Rainbow (69/100)** is the pick for everyday Ethereum and NFT use because of its UX and lower release churn (~4/mo vs ~5/mo).
+**MetaMask (80/100)** scores higher in the Wallet Radar table and is needed for compatibility testing. **Rainbow (69/100)** is the pick for everyday Ethereum and NFT use because of its UX and lower release churn (~4/mo vs ~5/mo).
 
 ---
 

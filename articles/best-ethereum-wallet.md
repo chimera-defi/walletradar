@@ -34,16 +34,16 @@ Source: `data/tables/SOFTWARE_WALLETS.md`
 ## Top Picks by Use Case
 
 ### 1) Developers + Safety
-**Rabby (86)** — Best transaction simulation and safety tooling.
+**Rabby (86)**: Best transaction simulation and safety tooling.
 
 ### 2) Multi-Chain Users
-**Trust (82)** — Broad chain support with stable release cadence.
+**Trust (82)**: Broad chain support with stable release cadence.
 
 ### 3) Ethereum UX
-**Rainbow (69)** — Strong Ethereum/NFT focus and clean UX.
+**Rainbow (69)**: Strong Ethereum/NFT focus and clean UX.
 
 ### 4) Compatibility
-**MetaMask (80)** — Required for broad dApp coverage.
+**MetaMask (80)**: Required for broad dApp coverage.
 
 ### 5) DeFi
 - **Rabby (86)**: best for DeFi safety. Transaction simulation and scam detection reduce costly mistakes and reveals approvals before signing.
@@ -56,7 +56,7 @@ Source: `data/tables/SOFTWARE_WALLETS.md`
 - **MetaMask (80)**: best compatibility, including older dApps.
 
 ### 7) Multi-Chain Coverage
-- **Trust (82)**: best multi-chain coverage. Supports a wide range of chains and is a strong choice for multi-chain users.
+- **Trust (82)**: best multi-chain coverage. It supports many chains.
 - **Rabby (86)**: best EVM safety, with transaction simulation and security features for EVM chains.
 
 Building on Ethereum? See [Best Wallet for Ethereum Developers](/articles/best-wallet-for-ethereum-developers) for developer-specific recommendations.

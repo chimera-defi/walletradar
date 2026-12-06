@@ -234,11 +234,11 @@ The feature breakdown below describes the older Mk4. For a new purchase, choose 
 
 ### What is the most secure hardware wallet?
 
-Keystone 3 Pro (92/100) leads the Wallet Radar table. For a new Bitcoin-only device, choose the ColdCard Mk5 (86/100). The older Mk4 (88/100) is no longer sold. Trezor Safe 7 scores 78/100. Keystone offers air-gap security with multi-chain support, ColdCard is Bitcoin-only and air-gapped (update to firmware 5.6.0 or later first), and Trezor Safe 7 has the newest secure element design.
+Keystone 3 Pro (92/100) leads the Wallet Radar table. For a new Bitcoin-only device, choose the ColdCard Mk5 (86/100). The older Mk4 (88/100) is no longer sold. Trezor Safe 7 scores 78/100. Keystone has air-gap security with multi-chain support. ColdCard is Bitcoin-only and air-gapped (update to firmware 5.6.0 or later first). Trezor Safe 7 has the newest secure element design.
 
 ### Do I need air-gap for maximum security?
 
-Air-gap (ColdCard, Keystone) provides maximum security against malware by never connecting to internet-connected devices. However, Trezor Safe 7's Secure Element + open source also provides excellent security. Air-gap = maximum paranoid security, but slower UX.
+Air-gap (ColdCard, Keystone) provides maximum security against malware by never connecting to internet-connected devices. Trezor Safe 7's Secure Element + open source also provides excellent security. Air-gap is the most paranoid option, with slower UX.
 
 ### What is a Secure Element and why does it matter?
 
@@ -262,7 +262,7 @@ Properly designed hardware wallets (Trezor, ColdCard, Keystone) are extremely di
 
 ### How much crypto should I keep in a hardware wallet?
 
-Any amount you can't afford to lose. For long-term holdings over $10,000, hardware wallets are essential. For $100K+, consider multi-signature setups with multiple hardware wallets. For $1M+, consider institutional custody or advanced multi-sig.
+Any amount you can't afford to lose. For long-term holdings over $10,000, use a hardware wallet. For $100K+, consider multi-signature setups with multiple hardware wallets. For $1M+, consider institutional custody or advanced multi-sig.
 
 ### Do I need multiple hardware wallets?
 
