@@ -22,6 +22,7 @@ const navItems = [
   { href: '/docs/qr-payments', label: 'QR Payments' },
   { href: '/docs/perp-dexes', label: 'Perp DEXes' },
   { href: '/docs/lending', label: 'Lending' },
+  { href: '/docs/launchpads', label: 'Launchpads' },
   { href: '/articles', label: 'Articles' },
   { href: '/docs', label: 'Docs' },
 ];
