@@ -22,7 +22,7 @@ tags: ["comparison", "perp-dexes", "hyperliquid", "lighter", "aster", "dydx"]
 | **Open interest** | ~$5.40B | ~$651M | ~$1.66B | ~$16M |
 | **US users** | not confirmed | barred | not confirmed | barred |
 
-Fees are the base tier for low-volume accounts and exclude funding, gas and spread. Aster's 0.04% applies to its crypto general markets; its Group B pairs charge 0.1% taker and its RWA pairs 0.0125%. Open interest is from [PerpDexList](https://perpdexlist.com/exchanges) on December 5, 2026. All 20 venues are in the [Perp DEX comparison](/docs/perp-dexes/).
+Fees are the base tier for low-volume accounts and exclude funding, gas and spread. Aster's 0.04% applies to its crypto general markets. Its Group B pairs charge 0.1% taker and its RWA pairs 0.0125%. Open interest is from [PerpDexList](https://perpdexlist.com/exchanges) on December 5, 2026. All 20 venues are in the [Perp DEX comparison](/docs/perp-dexes/).
 
 ---
 
@@ -38,13 +38,13 @@ A market order pays the taker fee. Open and close a $10,000 position with market
 | dYdX | $10.00 |
 
 - **Lighter** standard accounts pay nothing on regular orders and 0.01% on TWAP, advanced orders and RFQ. Its premium account charges 0.028% taker and 0.004% maker for lower latency, aimed at high-frequency traders.
-- **Aster** charges 0% to makers, so an order that rests on the book and fills as maker costs nothing. A limit order that crosses the spread fills as taker and pays the taker fee; a post-only order never does.
+- **Aster** charges 0% to makers, so an order that rests on the book and fills as maker costs nothing. A limit order that crosses the spread fills as taker and pays the taker fee. A post-only order never does.
 - **Hyperliquid** lowers fees as your rolling 14-day volume grows, and **dYdX** as your 30-day volume grows.
 - Funding is not in these numbers. Depending on your side and the rate, it can add to your cost or pay you, and on a position held for days it can outweigh the trading fee. Each venue sets how often it settles.
 
 ## Open interest: where the positions are
 
-Open interest is the value of all open positions. It is a rough guide to how much a venue is used; it does not measure order-book depth or the slippage on your order.
+Open interest is the value of all open positions. It is a rough guide to how much a venue is used. It does not measure order-book depth or the slippage on your order.
 
 | Venue | Open interest (Dec 5, 2026) | Share of the $14.70B PerpDexList tracks |
 |---|---|---|

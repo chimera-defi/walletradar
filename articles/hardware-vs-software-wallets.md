@@ -48,9 +48,9 @@ A hardware wallet is a **cold wallet**: its keys never leave the device. It sign
 - **Trezor Safe 7** (78)
 
 **Software (daily use):**
-- **Rabby** (86) — dev + safety features  
-- **Trust** (82) — multi-chain stability  
-- **Rainbow** (69) — Ethereum/NFT UX
+- **Rabby** (86): dev + safety features  
+- **Trust** (82): multi-chain stability  
+- **Rainbow** (69): Ethereum/NFT UX
 
 Sources: `data/tables/HARDWARE_WALLETS_DETAILS.md`, `data/tables/SOFTWARE_WALLETS.md`
 
@@ -81,7 +81,7 @@ Use if you:
 ## FAQ
 
 **Is a cold wallet the same as a hardware wallet?**  
-Mostly. "Cold" means the keys stay offline; a hardware wallet is the common way to do that. A paper wallet whose keys were generated and kept offline is also cold, and so is an air-gapped device that signs by QR code. See the [hardware wallet table](/docs/hardware-wallets/) (Air-Gap column).
+Mostly. "Cold" means the keys stay offline. A hardware wallet is the common way to do that. A paper wallet whose keys were generated and kept offline is also cold, and so is an air-gapped device that signs by QR code. See the [hardware wallet table](/docs/hardware-wallets/) (Air-Gap column).
 
 **Is a hot wallet safe?**  
 For small, everyday amounts, yes, if you keep the device updated and the recovery phrase offline. Keep large balances in a cold wallet.
