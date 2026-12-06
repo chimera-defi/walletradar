@@ -6,7 +6,7 @@ import { brand, withBrand } from '@/lib/brand';
 
 export const metadata: Metadata = {
   title: 'Documentation',
-  description: 'Browse documentation, guides, and research for wallets, cards, ramps, and related crypto access products.',
+  description: 'Comparison tables, guides and the scoring method for crypto wallets, cards, ramps and related products.',
   keywords: [
     'crypto product documentation',
     'wallet comparison guides',
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     title: withBrand('Documentation'),
-    description: 'Browse documentation, guides, and research for wallets, cards, ramps, and related crypto access products.',
+    description: 'Comparison tables, guides and the scoring method for crypto wallets, cards, ramps and related products.',
     url: `${brand.baseUrl}/docs/`,
     type: 'website',
     images: [
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: withBrand('Documentation'),
-    description: 'Browse documentation, guides, and research for crypto access products.',
+    description: 'Comparison tables, guides and the scoring method for crypto products.',
     creator: brand.twitterHandle,
     site: brand.twitterHandle,
     images: [`${brand.baseUrl}/og-image.svg?${brand.ogImageVersion}`],
@@ -52,8 +52,8 @@ export default function DocsPage() {
       <header className="mb-8">
         <h1 className="text-3xl md:text-4xl font-bold mb-4 text-foreground">Documentation</h1>
         <p className="text-lg text-muted-foreground max-w-2xl">
-          Browse documentation, guides, and research materials for wallets, cards, ramps, and related crypto access products.
-          Our resources help developers make informed decisions with transparent methodology and source-backed data.
+          Comparison tables, guides and the scoring method for wallets, cards, ramps and related crypto products.
+          The method is published and the data links to its sources.
         </p>
       </header>
 

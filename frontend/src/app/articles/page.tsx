@@ -6,10 +6,10 @@ import { brand, withBrand } from '@/lib/brand';
 
 export const metadata: Metadata = {
   title: 'Articles',
-  description: 'Expert guides and comparisons for crypto wallets. Learn about wallet security, compare features, and find the best wallet for your needs.',
+  description: 'Guides and head-to-head comparisons for crypto wallets: security, features and which wallet fits which use.',
   openGraph: {
     title: withBrand('Wallet Comparison Articles'),
-    description: 'Expert guides and comparisons for crypto wallets. Compare wallets, learn about security, and make informed decisions.',
+    description: 'Guides and head-to-head comparisons for crypto wallets: security, features and which wallet fits which use.',
     url: `${brand.baseUrl}/articles/`,
     type: 'website',
     images: [
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: withBrand('Wallet Comparison Articles'),
-    description: 'Expert guides and comparisons for crypto wallets.',
+    description: 'Guides and head-to-head comparisons for crypto wallets.',
     creator: brand.twitterHandle,
     site: brand.twitterHandle,
     images: [`${brand.baseUrl}/og-image.svg`],
@@ -52,8 +52,8 @@ export default function ArticlesPage() {
       <div className="mt-6 mb-12">
         <h1 className="text-3xl md:text-4xl font-bold mb-4 text-foreground">Wallet Comparison Articles</h1>
         <p className="text-lg text-muted-foreground max-w-3xl">
-          Expert guides, detailed comparisons, and practical advice for choosing the right crypto wallet.
-          Compare features, security, and developer experience across hardware and software wallets.
+          Guides and head-to-head comparisons for choosing a crypto wallet.
+          They cover features, security and developer experience for hardware and software wallets.
         </p>
       </div>
 

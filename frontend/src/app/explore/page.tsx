@@ -13,7 +13,7 @@ import { SocialShare } from '@/components/SocialShare';
 import { brand, withBrand } from '@/lib/brand';
 
 const pageTitle = 'Explore & Compare Crypto Products';
-const pageDescription = 'Filter, sort, and compare wallets, hardware devices, crypto cards, and ramps side-by-side. Advanced filtering for developer, security, fee, and coverage tradeoffs.';
+const pageDescription = 'Filter, sort and compare wallets, hardware devices, crypto cards and ramps side by side, by developer features, security, fees and coverage.';
 const pageUrl = `${brand.baseUrl}/explore/`;
 const ogImageUrl = `${brand.baseUrl}/og-image.svg?${brand.ogImageVersion}`;
 
@@ -89,7 +89,7 @@ export default async function ExplorePage() {
           <div>
             <h1 className="text-3xl font-bold mb-2 text-foreground">Explore &amp; Compare</h1>
             <p className="text-muted-foreground">
-              Filter, sort, and compare wallets, cards, and ramps side-by-side. Select products to see a detailed comparison.
+              Filter and sort wallets, cards and ramps. Select products to compare them side by side.
             </p>
           </div>
           <SocialShare
