@@ -277,7 +277,7 @@ export default function HomePage() {
           {/* Hero Left - Text Content */}
           <div>
             <span className="inline-flex items-center px-3 py-1 text-xs font-medium text-sky-700 dark:text-sky-400 border border-sky-500/50 rounded-full mb-6">
-              No pay-to-rank
+              Scores from public data
             </span>
 
             <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4 leading-tight">
