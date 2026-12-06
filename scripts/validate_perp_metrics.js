@@ -1,0 +1,180 @@
+#!/usr/bin/env node
+/**
+ * Fail-closed validator for the perp DEX numbers (data/tables/perp_metrics.json -> PERP_DEXES.md).
+ * A metric that fails renders N/A in the table; this script checks the table says so.
+ *
+ *   bun scripts/validate_perp_metrics.js [--now ISO] [--json]
+ *
+ * --now defaults to the end of the file's as_of day, so the check is repeatable; pass the real time to test staleness.
+ * States: VERIFIED (independent source within 25%, timestamp-matched) | ESTIMATED | STALE | CONFLICTING | UNCONFIRMED.
+ * STALE, CONFLICTING and UNCONFIRMED render N/A.
+ */
+const fs = require('node:fs');
+const path = require('node:path');
+const { parseTable, stripMarkdown } = require('../frontend/src/lib/table-parse.js');
+
+const T = {
+  staleHours: 24, skewMinutes: 60, jump: 5,
+  ratioWarn: 20, ratioFail: 50, // 24h volume / open interest
+  divWarn: 0.25, divFail: 1.0, // cross-source, relative to the independent value
+  sumWarn: 0.05, sumFail: 0.2, // aggregate vs sum of constituents
+};
+const FAIL_STATES = new Set(['STALE', 'CONFLICTING', 'UNCONFIRMED']);
+
+/** Date-only strings cover the whole UTC day; anything else is a point. Returns [startMs, endMs] or null. */
+function span(s) {
+  if (!s) return null;
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return [Date.parse(`${s}T00:00:00Z`), Date.parse(`${s}T23:59:59Z`)];
+  const t = Date.parse(s);
+  return Number.isNaN(t) ? null : [t, t];
+}
+function skewMinutes(a, b) {
+  const x = span(a); const y = span(b);
+  if (!x || !y) return Infinity;
+  return Math.max(0, x[0] - y[1], y[0] - x[1]) / 60000;
+}
+const rel = (v, ref) => Math.abs(v - ref) / ref;
+
+/** Validate one metric. rec = venue record; key = 'open_interest' | 'volume_24h'. Returns { state, issues }. */
+function validateMetric(rec, key, now, { previous } = {}) {
+  const m = rec[key];
+  const issues = [];
+  let state = 'ESTIMATED';
+  const fail = (s, msg) => { issues.push(`FAIL ${msg}`); if (!FAIL_STATES.has(state)) state = s; };
+  const warn = (msg) => issues.push(`WARN ${msg}`);
+  if (!m || typeof m.value !== 'number' || !m.observed_at || !m.source || !m.window) {
+    return { state: 'UNCONFIRMED', issues: ['FAIL missing value, observed_at, source or window'] };
+  }
+  const ind = rec.independent && rec.independent[key];
+  const confirmed = ind && rel(m.value, ind.value) <= T.divWarn;
+  const at = span(m.observed_at);
+  if (!at) fail('UNCONFIRMED', `observed_at "${m.observed_at}" is not a date`);
+  else if ((now - at[1]) / 3600000 > T.staleHours) fail('STALE', `observed ${m.observed_at}, older than ${T.staleHours}h`);
+
+  if (m.value > 0 && rec.market_count === 0 && !rec.aggregate_only) {
+    if (confirmed) warn('0 tracked markets, but an independent source agrees within 25%');
+    else fail('UNCONFIRMED', 'value > 0 with 0 tracked markets and no documented aggregate-only source');
+  }
+  if (key === 'volume_24h' && rec.open_interest && rec.open_interest.value > 0) {
+    const r = m.value / rec.open_interest.value;
+    if (r > T.ratioFail && !confirmed) fail('UNCONFIRMED', `volume/OI ${r.toFixed(0)}x > ${T.ratioFail}x without independent confirmation`);
+    else if (r > T.ratioWarn) warn(`volume/OI ${r.toFixed(0)}x > ${T.ratioWarn}x`);
+  }
+  if (ind) {
+    const d = rel(m.value, ind.value);
+    if (d > T.divFail && ind.timestamp_matched) fail('CONFLICTING', `diverges ${(d * 100).toFixed(0)}% from ${ind.source}`);
+    else if (d > T.divWarn) warn(`diverges ${(d * 100).toFixed(0)}% from ${ind.source}${ind.timestamp_matched ? '' : ' (not timestamp-matched, so warn only)'}`);
+  }
+  if (previous && previous.value > 0) {
+    const j = m.value / previous.value;
+    if ((j > T.jump || j < 1 / T.jump) && !confirmed) fail('UNCONFIRMED', `${j.toFixed(1)}x jump since ${previous.observed_at}, quarantined`);
+  }
+  if (state === 'ESTIMATED' && confirmed && ind.timestamp_matched && !issues.length) state = 'VERIFIED';
+  return { state, issues };
+}
+
+/** Turnover and rankings only compare metrics observed close together. */
+function turnoverAllowed(rec) {
+  return !!(rec.open_interest && rec.volume_24h) && skewMinutes(rec.open_interest.observed_at, rec.volume_24h.observed_at) <= T.skewMinutes;
+}
+
+/** Namespace identity {platform, namespace, parent}: unique, and a parent must exist as a venue's platform. */
+function validateNamespaces(venues) {
+  const issues = [];
+  const seen = new Set();
+  const platforms = new Set(venues.filter((v) => !v.namespace.parent).map((v) => v.namespace.platform));
+  for (const v of venues) {
+    const { platform, namespace, parent } = v.namespace;
+    const id = `${platform}/${namespace}`;
+    if (seen.has(id)) issues.push(`FAIL duplicate namespace ${id} (${v.venue})`);
+    seen.add(id);
+    if (parent && !platforms.has(parent)) issues.push(`FAIL ${v.venue}: parent "${parent}" is not a listed platform`);
+    if (parent && v.namespace.platform !== parent) issues.push(`FAIL ${v.venue}: platform must equal parent`);
+  }
+  return issues;
+}
+
+/** Sum a metric across venues; refuses when a child is listed beside a parent that includes it (scope other than "core"). */
+function aggregate(venues, key) {
+  const byPlatform = new Map(venues.filter((v) => !v.namespace.parent).map((v) => [v.namespace.platform, v]));
+  for (const v of venues) {
+    const p = v.namespace.parent && byPlatform.get(v.namespace.parent);
+    if (p && p.scope !== 'core') throw new Error(`${v.venue} is inside ${p.venue} (scope "${p.scope}"): parent+child would double count`);
+  }
+  return venues.reduce((s, v) => s + v[key].value, 0);
+}
+
+/** Published aggregate vs the sum of its constituents. */
+function checkConstituents(total, parts) {
+  const d = rel(parts.reduce((a, b) => a + b, 0), total);
+  return d > T.sumFail ? 'fail' : d > T.sumWarn ? 'warn' : 'ok';
+}
+
+function fmt(v) {
+  const [n, u] = v >= 1e9 ? [v / 1e9, 'B'] : v >= 1e6 ? [v / 1e6, 'M'] : [v / 1e3, 'K'];
+  return `~$${n >= 100 ? n.toFixed(0) : n >= 10 ? n.toFixed(n >= 1e1 && u === 'B' ? 2 : 0) : n.toFixed(2)}${u}`;
+}
+const render = (value, state) => (FAIL_STATES.has(state) ? 'N/A' : fmt(value));
+
+function parseCell(cell) {
+  const s = stripMarkdown(cell).replace(/[‖†‡§¶]/g, '').trim();
+  if (/^N\/A/.test(s)) return 'N/A';
+  const m = s.match(/\$([\d.]+)([BMK])/);
+  return m ? Number(m[1]) * { B: 1e9, M: 1e6, K: 1e3 }[m[2]] : null;
+}
+
+function validateAll(data, now) {
+  const results = data.venues.map((v) => ({
+    venue: v.venue,
+    open_interest: validateMetric(v, 'open_interest', now),
+    volume_24h: validateMetric(v, 'volume_24h', now),
+    turnover: turnoverAllowed(v),
+  }));
+  return { results, namespaceIssues: validateNamespaces(data.venues) };
+}
+
+/** The published table must show N/A exactly where the validator fails, and the recorded value (within 10%) elsewhere. */
+function checkTable(markdown, data, results) {
+  const lines = markdown.split('\n');
+  const h = lines.findIndex((l, i) => l.startsWith('|') && /^\|[\s:|-]+\|$/.test((lines[i + 1] || '').trim()));
+  const { header, rows } = parseTable(lines, h);
+  const col = (name) => header.findIndex((c) => stripMarkdown(c) === name);
+  const idx = { open_interest: col('Open Interest'), volume_24h: col('24h Volume') };
+  const errors = [];
+  for (const v of data.venues) {
+    const row = rows.find((r) => stripMarkdown(r[0]) === v.venue || stripMarkdown(r[0]).startsWith(`${v.venue} `));
+    if (!row) { errors.push(`${v.venue}: no table row`); continue; }
+    const res = results.find((r) => r.venue === v.venue);
+    for (const key of Object.keys(idx)) {
+      const got = parseCell(row[idx[key]]);
+      const failed = FAIL_STATES.has(res[key].state);
+      if (failed && got !== 'N/A') errors.push(`${v.venue} ${key}: ${res[key].state} but table shows "${row[idx[key]]}", expected N/A`);
+      else if (!failed && (got === 'N/A' || got === null || rel(got, v[key].value) > 0.1)) errors.push(`${v.venue} ${key}: table "${row[idx[key]]}" does not match recorded ${fmt(v[key].value)}`);
+    }
+  }
+  return errors;
+}
+
+function main(argv) {
+  const root = path.join(__dirname, '..', 'data', 'tables');
+  const data = JSON.parse(fs.readFileSync(path.join(root, 'perp_metrics.json'), 'utf8'));
+  const ni = argv.indexOf('--now');
+  const now = ni >= 0 ? Date.parse(argv[ni + 1]) : Date.parse(`${data.as_of}T23:59:59Z`);
+  const { results, namespaceIssues } = validateAll(data, now);
+  const tableErrors = checkTable(fs.readFileSync(path.join(root, 'PERP_DEXES.md'), 'utf8'), data, results);
+  if (argv.includes('--json')) console.log(JSON.stringify({ results, namespaceIssues, tableErrors }, null, 1));
+  else {
+    for (const r of results) {
+      for (const k of ['open_interest', 'volume_24h']) {
+        const bad = r[k].state !== 'ESTIMATED' || r[k].issues.length;
+        if (bad) console.log(`${r[k].state.padEnd(11)} ${r.venue} ${k}\n    ${r[k].issues.join('\n    ') || 'ok'}`);
+      }
+    }
+    for (const e of [...namespaceIssues, ...tableErrors]) console.log(`ERROR ${e}`);
+    console.log(`${results.length} venues, ${namespaceIssues.length + tableErrors.length} errors`);
+  }
+  return namespaceIssues.length + tableErrors.length ? 1 : 0;
+}
+
+if (require.main === module) process.exit(main(process.argv.slice(2)));
+module.exports = { validateMetric, validateNamespaces, validateAll, aggregate, checkConstituents, turnoverAllowed, render, checkTable, skewMinutes, T };

@@ -8,15 +8,15 @@ A perp DEX lets you trade perpetual futures from your own wallet, without a cent
 
 | Venue | Chain | Model | Taker | Maker | Max Leverage (BTC) | Collateral | US Users | Token | Airdrop | Open Interest | 24h Volume |
 |-------|-------|-------|-------|-------|--------------------|------------|----------|-------|---------|---------------|-------------|
-| [**Hyperliquid**](https://hyperliquid.xyz/) | Own L1 | Order book | 0.045% | 0.015% | 40x | USDC | ? | HYPE | Token live (airdrop done) | ~$5.40B | ~$11.22B |
-| [**tradeXYZ**](https://trade.xyz/) | Hyperliquid (HIP-3) | Order book | 0.09% † | 0.03% † | No BTC market | ? | ? | ? | None stated | ~$3.88B | ~$966M |
+| [**Hyperliquid Core**](https://hyperliquid.xyz/) | Own L1 | Order book | 0.045% | 0.015% | 40x | USDC | ? | HYPE | Token live (airdrop done) | ~$5.40B | ~$11.22B |
+| [**tradeXYZ**](https://trade.xyz/) | Hyperliquid (HIP-3, dex `xyz`) | Order book | 0.09% † | 0.03% † | No BTC market | ? | ? | ? | None stated | ~$3.88B | ~$966M |
 | [**Aster**](https://www.asterdex.com/en) | Aster Chain; BNB, Ethereum, Solana, Arbitrum | Hybrid | 0.04% | 0% | ? | ? | ? | ASTER | Token live (staged airdrops) | ~$1.66B | ~$2.28B |
 | [**Variational**](https://variational.io/) | Arbitrum | RFQ | 0% | 0% | 50x | USDC | ❌ | VAR (announced) | Announced (TGE Q4 2026) | ~$1.01B | ~$989M |
 | [**Lighter**](https://lighter.xyz/) | Ethereum ZK rollup | Order book | 0% ‡ | 0% ‡ | 50x | USDC | ❌ | LIT | Token live (airdrop done) | ~$651M | ~$3.12B |
 | [**edgeX**](https://edgex.exchange/) | StarkEx (Ethereum) | Order book | ? | ? | ? | ? | ? | EDGE | Token live (airdrop done) | ~$269M | ~$3.71B |
 | [**GRVT**](https://grvt.io/) | Deposits: Ethereum, Arbitrum, BNB Chain | Order book + RFQ | 0.045% | −0.0001% (rebate) | ? | USDT | ❌ | GRVT | Token live (airdrop Jul 2026) | ~$240M | ~$368M |
 | [**ApeX Omni**](https://www.apex.exchange/) | ? | ? | ? | ? | 100x | USDT; USDC, ETH, WBTC as cross-collateral | ? | APEX | Token live | ~$75M | ~$481M |
-| [**Vest Markets**](https://www.vestmarkets.com/) | Deposits: Base, Arbitrum | ? | 0.01% | 0% | ? | USDC | ? | ? | ? | ~$72M | ~$8.15B ‖ |
+| [**Vest Markets**](https://www.vestmarkets.com/) | Deposits: Base, Arbitrum | ? | 0.01% | 0% | ? | USDC | ? | ? | ? | ~$72M | N/A ‖ |
 | [**Ondo Perps**](https://ondoperps.xyz/) | Off-chain matching; deposits Ethereum, Arbitrum | Order book | 0.05% | 0.02% | 40x | USDC, tokenized stocks | ❌ | None | Points live | ~$72M | ~$99M |
 | [**Pacifica**](https://pacifica.fi/) | Solana | Order book | 0.04% | 0.015% | 50x | USDC | ❌ | Points | Points live | ~$61M | ~$501M |
 | [**Extended**](https://extended.exchange/) | Arc (moved from Starknet) | Order book + RFQ | 0.035% | 0% | 50x | USDC + other assets | ? | XTEN | Token live (airdrop Nov 2026) | ~$56M | ~$218M |
@@ -39,8 +39,8 @@ A perp DEX lets you trade perpetual futures from your own wallet, without a cent
 | **Max Leverage (BTC)** | Highest leverage on the BTC perp in the venue's docs or market API |
 | **US Users** | ❌ The venue's terms bar US persons. ? We could not confirm either way |
 | **Airdrop** | Status only, read on December 6, 2026 from each venue's docs or press coverage (links under [Sources](#sources)); not a promise of any reward. **Points live**: a points programme is open and no token is announced. **Announced**: a token and airdrop are announced but the token has not launched. **Token live**: the token has launched; the brackets say what we found on its airdrop. **Points ended**: past seasons closed, nothing new found. **None stated**: no token or points programme found. **?**: sources conflict or none found |
-| **Open Interest** | Total open positions on December 5, 2026, from [PerpDexList](https://perpdexlist.com/exchanges). It moves daily. |
-| **24h Volume** | Notional traded in the 24 hours before December 6, 2026 (about 05:45 UTC), from each venue's page on [PerpDexList](https://perpdexlist.com/exchanges). It moves hourly. |
+| **Open Interest** | Total open positions on December 5, 2026, from [PerpDexList](https://perpdexlist.com/exchanges). It moves daily. Observation times, windows and scope for every figure are in `perp_metrics.json`; open interest and volume were read on different days, so we show no turnover ratio or ranking by volume. |
+| **24h Volume** | Notional traded in the 24 hours before December 6, 2026 (about 05:45 UTC), from each venue's page on [PerpDexList](https://perpdexlist.com/exchanges). It moves hourly. **N/A**: the figure failed a check in `scripts/validate_perp_metrics.js` and is withheld. |
 | **?** | Not stated on the official pages we could read on December 5, 2026 |
 
 **Notes:**
@@ -48,7 +48,8 @@ A perp DEX lets you trade perpetual futures from your own wallet, without a cent
 - ‡ Lighter's standard account is free for regular orders. TWAP and other advanced orders and RFQ trades pay 0.01%. Its premium account charges 0.028% taker and 0.004% maker for lower latency.
 - § Veranta (renamed from Avantis) charges the side that adds to the open-interest imbalance 0.045% and the side that reduces it 0.001%. Its fee-schedule page swaps the maker and taker labels, so we leave Maker open.
 - ¶ Hibachi's docs give 7x to 20x leverage tiers; its market API returns 30x for BTC.
-- ‖ Vest's PerpDexList page shows 0 markets tracked next to the volume figure, so treat it as unconfirmed.
+- ‖ Vest's PerpDexList page showed $8.15B of 24h volume (113x its open interest) with 0 markets tracked. Independent trackers show roughly $35–53M a day. We cannot confirm either, so volume is N/A until a source with a matching timestamp backs a figure.
+- Hyperliquid Core is the default Hyperliquid dex (`""`), without HIP-3 deployers. Its open interest ($5.40B on Dec 5; the Hyperliquid API showed $6.04B on Dec 6) fits core only, so tradeXYZ (dex `xyz`, $3.96B on the API) is a separate row. Never add the two as if neither contained the other.
 - Airdrop status is a snapshot of public information on December 6, 2026. Venues change their programmes without notice, and several sources are press or aggregator pages, so check the venue's own channels. Points programmes do not guarantee a token.
 - Fees exclude funding payments, gas and spread. Fee tiers drop with 30-day volume on most venues.
 
