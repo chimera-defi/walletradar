@@ -45,7 +45,7 @@ const DOCUMENT_CONFIG: Record<string, Omit<MarkdownDocument, 'slug' | 'content'>
   },
   'data/tables/QR_PAYMENTS.md': {
     title: 'QR Payment Crypto Providers',
-    description: 'Comparison of QR code crypto payment providers for merchants with fees, coverage, and integration options',
+    description: 'QR code crypto payment providers for merchants, compared by fees, coverage and integration options.',
     category: 'comparison',
     order: 5,
   },
@@ -69,7 +69,7 @@ const DOCUMENT_CONFIG: Record<string, Omit<MarkdownDocument, 'slug' | 'content'>
   },
   'README.md': {
     title: 'Overview',
-    description: 'Wallet research documentation hub - quick recommendations and data sources',
+    description: 'Quick recommendations and data sources for the wallet research.',
     category: 'guide',
     order: 0,
   },
@@ -81,19 +81,19 @@ const DOCUMENT_CONFIG: Record<string, Omit<MarkdownDocument, 'slug' | 'content'>
   },
   'docs/site/ABOUT.md': {
     title: `About ${brand.displayName}`,
-    description: `Educational research platform for comparing crypto access products. Independent, developer-focused, and source available.`,
+    description: `An independent, source-available research site that compares crypto products for developers.`,
     category: 'guide',
     order: 6,
   },
   'docs/site/DATA_SOURCES.md': {
     title: 'Data Sources & External Links',
-    description: 'Transparency about external links, data verification, and link tracking. Why we link to wallet sites and how to verify information.',
+    description: 'Why we link to wallet sites, how links are tracked and how to verify the data.',
     category: 'guide',
     order: 6.5,
   },
   'CHANGELOG.md': {
     title: 'Changelog',
-    description: 'Track significant changes to wallet statuses, recommendations, and documentation structure',
+    description: 'Significant changes to wallet statuses, recommendations and documentation structure.',
     category: 'guide',
     order: 7,
   },

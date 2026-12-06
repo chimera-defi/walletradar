@@ -76,7 +76,7 @@ function TopPickCard({ category, name, score, summary, badges, href, icon, categ
       </div>
 
       <div className="mb-4 flex items-center justify-between text-xs text-muted-foreground">
-        <span>Live score</span>
+        <span>Score</span>
         <span>{score}/100</span>
       </div>
       <ScoreBreakdownBar breakdown={breakdown} barClassName="h-1.5 mb-4" />
@@ -230,7 +230,7 @@ export default function HomePage() {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
     name: withBrand('Top Developer Picks'),
-    description: 'Curated selection of the strongest crypto access products for developers based on transparent scoring',
+    description: 'The top pick in each category: software wallets, hardware wallets, crypto cards and ramps.',
     itemListElement: topPickCards.map((pick, index) => ({
       '@type': 'ListItem',
       position: index + 1,
@@ -241,7 +241,7 @@ export default function HomePage() {
         applicationCategory: pick.category === 'Software' ? 'FinanceApplication' : undefined,
         operatingSystem: pick.category === 'Software' ? 'Web, Desktop, Mobile' : undefined,
         url: `${baseUrl}${pick.href}/`,
-        description: `Score: ${pick.score} — ${pick.summary}.`,
+        description: `Score ${pick.score}: ${pick.summary}.`,
       },
     })),
   };
@@ -277,19 +277,19 @@ export default function HomePage() {
           {/* Hero Left - Text Content */}
           <div>
             <span className="inline-flex items-center px-3 py-1 text-xs font-medium text-sky-700 dark:text-sky-400 border border-sky-500/50 rounded-full mb-6">
-              Evidence-led UI
+              No pay-to-rank
             </span>
 
             <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4 leading-tight">
-              <span className="bg-gradient-to-r from-sky-400 to-indigo-400 bg-clip-text text-transparent">Audit-grade</span> crypto product comparisons for developers
+              <span className="bg-gradient-to-r from-sky-400 to-indigo-400 bg-clip-text text-transparent">Source-linked</span> crypto product comparisons for developers
             </h1>
 
             <p className="text-lg text-muted-foreground mb-3 max-w-xl speakable-summary">
-              {brand.displayName} compares wallets, cards, and ramps for developers using transparent scoring, verifiable sources, and side-by-side research.
+              {brand.displayName} compares crypto wallets, cards and ramps side by side for developers. The scoring method is published and the sources are linked.
             </p>
 
             <p className="text-lg text-muted-foreground mb-8 max-w-xl">
-              Every score is generated from visible table inputs and synced by code, so the UI stays tied to the evidence instead of hand-tuned copy.
+              A script computes each wallet, card and ramp score from the columns shown in its table.
             </p>
 
             <div className="flex flex-wrap gap-3 mb-6">
@@ -366,7 +366,7 @@ export default function HomePage() {
           {/* Hero Right - Quick Stats Card */}
           <div className="lg:justify-self-end w-full lg:max-w-md">
             <div className="glass-card p-6 md:p-8">
-              <h3 className="text-lg font-semibold text-foreground mb-6 text-center">Why Trust Our Data</h3>
+              <h3 className="text-lg font-semibold text-foreground mb-6 text-center">What We Track</h3>
               <div className="grid grid-cols-2 gap-6">
                 <div className="text-center">
                   <div className="w-12 h-12 mx-auto mb-3 rounded-xl bg-sky-500/10 flex items-center justify-center">
@@ -384,13 +384,13 @@ export default function HomePage() {
                   <div className="w-12 h-12 mx-auto mb-3 rounded-xl bg-amber-500/10 flex items-center justify-center">
                     <span className="text-2xl font-bold text-amber-700 dark:text-amber-400">{totalVisibleColumns}</span>
                   </div>
-                  <div className="text-sm text-muted-foreground">Visible Columns</div>
+                  <div className="text-sm text-muted-foreground">Table Columns</div>
                 </div>
                 <div className="text-center">
                   <div className="w-12 h-12 mx-auto mb-3 rounded-xl bg-cyan-500/10 flex items-center justify-center">
                     <span className="text-sm font-bold text-cyan-700 dark:text-cyan-300">{scoreEngineVersion}</span>
                   </div>
-                  <div className="text-sm text-muted-foreground">Score Engine</div>
+                  <div className="text-sm text-muted-foreground">Scoring Version</div>
                 </div>
               </div>
               <div className="mt-6 pt-6 border-t border-border text-center">
@@ -429,7 +429,7 @@ export default function HomePage() {
             <span className="hidden md:inline text-border">/</span>
             <span className="flex items-center gap-2">
               <Database className="h-4 w-4 text-muted-foreground/70" />
-              Generated scores
+              Computed scores
             </span>
           </div>
         </div>
@@ -437,7 +437,7 @@ export default function HomePage() {
 
       {/* Top Picks Section */}
       <section className="container mx-auto max-w-7xl px-4 md:px-6 pb-12 md:pb-16">
-        <h2 className="text-2xl font-bold text-foreground mb-6">Top Picks + Evidence</h2>
+        <h2 className="text-2xl font-bold text-foreground mb-6">Top Picks</h2>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {topPickCards.map((pick) => (
@@ -533,9 +533,9 @@ export default function HomePage() {
       <section className="container mx-auto max-w-7xl px-4 md:px-6 pb-12 md:pb-16">
         <div className="flex items-center justify-between mb-6">
           <div>
-            <h2 className="text-2xl font-bold text-foreground">Live Score Pulse</h2>
+            <h2 className="text-2xl font-bold text-foreground">Current Top Scores</h2>
             <p className="mt-2 text-sm text-muted-foreground">
-              These rows are pulled from the current parsed tables, not copied into the UI by hand.
+              Read from the comparison tables at each build.
             </p>
           </div>
           <Link
@@ -549,17 +549,17 @@ export default function HomePage() {
 
         <div className="glass-card overflow-hidden">
           <p className="px-4 pt-3 text-xs text-muted-foreground sm:hidden">
-            Swipe horizontally to read all columns.
+            Swipe to see all columns.
           </p>
           <div className="overflow-x-auto" role="region" aria-label="Score comparison table" tabIndex={0}>
             <table className="w-full">
               <thead className="bg-muted/50 border-b border-border">
                 <tr>
                   <th className="py-3 px-4 text-left text-sm font-semibold text-muted-foreground">Category</th>
-                  <th className="py-3 px-4 text-left text-sm font-semibold text-muted-foreground">Wallet</th>
+                  <th className="py-3 px-4 text-left text-sm font-semibold text-muted-foreground">Product</th>
                   <th className="py-3 px-4 text-left text-sm font-semibold text-muted-foreground">Score</th>
                   <th className="py-3 px-4 text-left text-sm font-semibold text-muted-foreground">Best For</th>
-                  <th className="py-3 px-4 text-left text-sm font-semibold text-muted-foreground">Strongest Signal</th>
+                  <th className="py-3 px-4 text-left text-sm font-semibold text-muted-foreground">Strongest Area</th>
                 </tr>
               </thead>
               <tbody>
@@ -637,19 +637,19 @@ export default function HomePage() {
             <>
               <ResourceCard
                 title={aboutBrandLabel()}
-                description="Learn how we evaluate and score wallets based on security, developer experience, and more."
+                description="What this site is and how it stays independent."
                 href="/docs/about"
                 icon={<FileText className="h-6 w-6" />}
               />
               <ResourceCard
                 title="Data Sources"
-                description="Transparency about where our data comes from and how we verify it."
+                description="Where the data comes from and how to verify it."
                 href="/docs/data-sources"
                 icon={<Database className="h-6 w-6" />}
               />
               <ResourceCard
                 title="Contributing"
-                description="Help improve our product comparisons by contributing data or suggestions."
+                description="How to add a product or correct a row."
                 href="/docs/contributing"
                 icon={<Shield className="h-6 w-6" />}
               />
@@ -672,7 +672,7 @@ export default function HomePage() {
 
             <h2 className="text-2xl font-bold text-foreground mb-3">New to Crypto Wallets?</h2>
             <p className="text-muted-foreground mb-6 max-w-2xl">
-              A wallet is your gateway to Web3. It stores your keys, lets you sign transactions, and connects you to decentralized apps. Here&apos;s how to get started in 3 steps:
+              A wallet stores your keys, signs transactions and connects you to decentralized apps. Start in 3 steps:
             </p>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
@@ -680,7 +680,7 @@ export default function HomePage() {
                 <div className="flex-shrink-0 w-8 h-8 rounded-full bg-sky-500/20 border border-sky-500/30 flex items-center justify-center text-sky-700 dark:text-sky-400 font-bold text-sm">1</div>
                 <div>
                   <h3 className="font-semibold text-foreground mb-1">Choose a Wallet</h3>
-                  <p className="text-sm text-muted-foreground">Pick based on your job to be done: development, long-term storage, spending, or fiat on/off-ramping.</p>
+                  <p className="text-sm text-muted-foreground">Pick by use: development, long-term storage, spending, or moving between fiat and crypto.</p>
                 </div>
               </div>
               <div className="flex gap-3">
@@ -729,7 +729,7 @@ export default function HomePage() {
       <section className="container mx-auto max-w-7xl px-4 md:px-6 pb-16 md:pb-20">
         <h2 className="text-2xl font-bold text-foreground mb-2">Sources &amp; Transparency</h2>
         <p className="text-sm text-muted-foreground mb-6">
-          All links point to official, verified sources. Source attribution and any commercial relationship should be disclosed plainly.
+          Links go to official sources. A link that can earn us a commission is marked &quot;paid link&quot;, and a paid placement is labelled &quot;Sponsor&quot;.
         </p>
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">

@@ -47,7 +47,7 @@ export async function generateMetadata({ params: paramsPromise }: PageProps): Pr
 
   const pageUrl = `${brand.baseUrl}/docs/${params.slug}/`;
   const rawDescription = document.description || 
-    `Comprehensive ${document.category} guide for crypto product comparison. ${document.title.includes('Comparison') ? 'Compare wallets, cards, ramps, and related products with detailed scoring, security research, and developer experience metrics.' : 'Expert insights and analysis for developers.'}`;
+    `${document.title}. ${document.title.includes('Comparison') ? 'Wallets, cards, ramps and related products compared by score, security and developer experience.' : `A ${document.category} page for developers.`}`;
   const enhancedDescription = optimizeMetaDescription(rawDescription);
 
   // Generate dynamic keywords based on content
@@ -125,7 +125,7 @@ export default async function DocumentPage({ params: paramsPromise }: PageProps)
   // Page URL and description
   const pageUrl = `${brand.baseUrl}/docs/${params.slug}/`;
   const rawDescription = document.description || 
-    `Comprehensive ${document.category} guide for crypto product comparison. ${document.title.includes('Comparison') ? 'Compare wallets, cards, ramps, and related products with detailed scoring, security research, and developer experience metrics.' : 'Expert insights and analysis for developers.'}`;
+    `${document.title}. ${document.title.includes('Comparison') ? 'Wallets, cards, ramps and related products compared by score, security and developer experience.' : `A ${document.category} page for developers.`}`;
   const enhancedDescription = optimizeMetaDescription(rawDescription);
   const summaryText = document.description || enhancedDescription;
 
