@@ -1327,7 +1327,7 @@ Fuse Pay is a virtual Visa prepaid card built into the Fuse Solana smart wallet.
 **Status:** ✅ Active (180+ countries, instant virtual cards)
 
 **Overview:**
-Spendly issues instant no-KYC virtual prepaid cards funded with cryptocurrency. It supports multiple cryptocurrencies and turns crypto into usable cards in seconds.
+Spendly provides instant no-KYC virtual prepaid cards funded with cryptocurrency. It supports multiple cryptocurrencies and turns crypto into usable cards in seconds.
 
 **Business Support:** ❌ Personal only
 
