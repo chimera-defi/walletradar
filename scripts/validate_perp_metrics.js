@@ -46,16 +46,18 @@ function validateMetric(rec, key, now, { previous } = {}) {
     return { state: 'UNCONFIRMED', issues: ['FAIL missing value, observed_at, source or window'] };
   }
   const ind = rec.independent && rec.independent[key];
-  const confirmed = ind && rel(m.value, ind.value) <= T.divWarn;
+  // Confirmed needs agreement AND a matched, fresh independent timestamp; a stale or unmatched value only warns.
+  const indAt = ind && span(ind.observed_at);
+  const confirmed = !!(ind && ind.timestamp_matched && indAt && (now - indAt[1]) / 3600000 <= T.staleHours && rel(m.value, ind.value) <= T.divWarn);
   const at = span(m.observed_at);
   if (!at) fail('UNCONFIRMED', `observed_at "${m.observed_at}" is not a date`);
   else if ((now - at[1]) / 3600000 > T.staleHours) fail('STALE', `observed ${m.observed_at}, older than ${T.staleHours}h`);
 
   if (m.value > 0 && rec.market_count === 0 && !rec.aggregate_only) {
-    if (confirmed) warn('0 tracked markets, but an independent source agrees within 25%');
+    if (confirmed) warn('0 tracked markets, but a fresh, timestamp-matched independent source agrees within 25%');
     else fail('UNCONFIRMED', 'value > 0 with 0 tracked markets and no documented aggregate-only source');
   }
-  if (key === 'volume_24h' && rec.open_interest && rec.open_interest.value > 0) {
+  if (key === 'volume_24h' && rec.open_interest && rec.open_interest.value > 0 && turnoverAllowed(rec)) { // skewed timestamps: no ratio check
     const r = m.value / rec.open_interest.value;
     if (r > T.ratioFail && !confirmed) fail('UNCONFIRMED', `volume/OI ${r.toFixed(0)}x > ${T.ratioFail}x without independent confirmation`);
     else if (r > T.ratioWarn) warn(`volume/OI ${r.toFixed(0)}x > ${T.ratioWarn}x`);
@@ -69,7 +71,7 @@ function validateMetric(rec, key, now, { previous } = {}) {
     const j = m.value / previous.value;
     if ((j > T.jump || j < 1 / T.jump) && !confirmed) fail('UNCONFIRMED', `${j.toFixed(1)}x jump since ${previous.observed_at}, quarantined`);
   }
-  if (state === 'ESTIMATED' && confirmed && ind.timestamp_matched && !issues.length) state = 'VERIFIED';
+  if (state === 'ESTIMATED' && confirmed && !issues.length) state = 'VERIFIED';
   return { state, issues };
 }
 
@@ -123,14 +125,28 @@ function parseCell(cell) {
   return m ? Number(m[1]) * { B: 1e9, M: 1e6, K: 1e3 }[m[2]] : null;
 }
 
-function validateAll(data, now) {
-  const results = data.venues.map((v) => ({
-    venue: v.venue,
-    open_interest: validateMetric(v, 'open_interest', now),
-    volume_24h: validateMetric(v, 'volume_24h', now),
-    turnover: turnoverAllowed(v),
-  }));
-  return { results, namespaceIssues: validateNamespaces(data.venues) };
+/** history = { "<venue>": { open_interest|volume_24h: { value, observed_at } } } from the prior day; absent = no jump check. */
+function validateAll(data, now, history = {}) {
+  const results = data.venues.map((v) => {
+    const prev = history[v.venue] || {};
+    return {
+      venue: v.venue,
+      open_interest: validateMetric(v, 'open_interest', now, { previous: prev.open_interest }),
+      volume_24h: validateMetric(v, 'volume_24h', now, { previous: prev.volume_24h }),
+      turnover: turnoverAllowed(v),
+    };
+  });
+  const aggregateIssues = [];
+  for (const key of ['open_interest', 'volume_24h']) {
+    try { aggregate(data.venues, key); } catch (e) { aggregateIssues.push(`FAIL ${key}: ${e.message}`); }
+  }
+  // Optional published totals: data.aggregates = [{ name, key, total, venues: [venue names] }]
+  for (const a of data.aggregates || []) {
+    const parts = a.venues.map((n) => (data.venues.find((v) => v.venue === n) || { [a.key]: { value: 0 } })[a.key].value);
+    const c = checkConstituents(a.total, parts);
+    if (c !== 'ok') aggregateIssues.push(`${c === 'fail' ? 'FAIL' : 'WARN'} ${a.name} ${a.key}: total ${a.total} vs sum of parts ${parts.reduce((x, y) => x + y, 0)}`);
+  }
+  return { results, namespaceIssues: validateNamespaces(data.venues), aggregateIssues };
 }
 
 /** The published table must show N/A exactly where the validator fails, and the recorded value (within 10%) elsewhere. */
@@ -160,9 +176,11 @@ function main(argv) {
   const data = JSON.parse(fs.readFileSync(path.join(root, 'perp_metrics.json'), 'utf8'));
   const ni = argv.indexOf('--now');
   const now = ni >= 0 ? Date.parse(argv[ni + 1]) : Date.parse(`${data.as_of}T23:59:59Z`);
-  const { results, namespaceIssues } = validateAll(data, now);
+  const hp = path.join(root, 'perp_metrics.history.json');
+  const history = fs.existsSync(hp) ? JSON.parse(fs.readFileSync(hp, 'utf8')) : {};
+  const { results, namespaceIssues, aggregateIssues } = validateAll(data, now, history);
   const tableErrors = checkTable(fs.readFileSync(path.join(root, 'PERP_DEXES.md'), 'utf8'), data, results);
-  if (argv.includes('--json')) console.log(JSON.stringify({ results, namespaceIssues, tableErrors }, null, 1));
+  if (argv.includes('--json')) console.log(JSON.stringify({ results, namespaceIssues, aggregateIssues, tableErrors }, null, 1));
   else {
     for (const r of results) {
       for (const k of ['open_interest', 'volume_24h']) {
@@ -170,10 +188,11 @@ function main(argv) {
         if (bad) console.log(`${r[k].state.padEnd(11)} ${r.venue} ${k}\n    ${r[k].issues.join('\n    ') || 'ok'}`);
       }
     }
-    for (const e of [...namespaceIssues, ...tableErrors]) console.log(`ERROR ${e}`);
-    console.log(`${results.length} venues, ${namespaceIssues.length + tableErrors.length} errors`);
+    const errs = [...namespaceIssues, ...aggregateIssues.filter((i) => i.startsWith('FAIL')), ...tableErrors];
+    for (const e of errs) console.log(`ERROR ${e}`);
+    console.log(`${results.length} venues, ${errs.length} errors`);
   }
-  return namespaceIssues.length + tableErrors.length ? 1 : 0;
+  return namespaceIssues.length + aggregateIssues.filter((i) => i.startsWith('FAIL')).length + tableErrors.length ? 1 : 0;
 }
 
 if (require.main === module) process.exit(main(process.argv.slice(2)));
