@@ -127,7 +127,7 @@
 - Scores are generated directly from the table columns, not from manual bonus / penalty overrides.
 - The score comes from status, custody model, region coverage, rewards, annual fee and FX fee.
 - To change a score, update the data columns and rerun `scripts/sync_table_scores.js --write`.
-- Custody labels classify the **card spend path**, not the provider's broader wallet marketing. If a product offers a non-custodial wallet but requires loading, converting, or transferring funds into a card/issuer/partner balance before spend, it belongs in **📋 CeFi** unless official card docs say funds remain user-controlled until authorization or purchase.
+- Custody labels classify the **card spend path**, not the provider's broader wallet marketing. If a product offers a non-custodial wallet but requires loading, converting, or transferring funds into a card/issuer/partner balance before spend, it belongs in **📋 CeFi**. The exception is when official card docs say funds remain user-controlled until authorization or purchase.
 
 **Market sweep (October 17, 2026):** web research for launches, changes and shutdowns since about 2026-07-15. Sources and open items are in [CRYPTO_CARDS_DETAILS.md](./CRYPTO_CARDS_DETAILS.md#market-sweep-2026-10-17).
 - **Added** (new to the table; fields the issuer page does not state are TBD or marked secondary): Ledger CL Card, Xplace Platinum, COCA, Oobit, Deblock, Lava Card.

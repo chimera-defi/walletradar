@@ -379,7 +379,7 @@ The Binance Card is a debit card linked to your Binance account. It pays BNB rew
 **Website:** [wirexapp.com/card](https://www.wirexapp.com/card)
 
 **Overview:**
-The Wirex Card is a multi-crypto debit card. As of 2026-10-15 the issuer's page (wirex.one) advertises Wirex One: "up to 8% cashback in USD on every purchase", "Zero-fee FX and ATM worldwide" and availability in "130+ countries". Secondary reports (SpendNode, June 2026) say the older WXT rewards and paid subscription tiers were replaced by a WPAY-based membership; wirex.one did not state this, so the annual/monthly fee is shown as TBD.
+The Wirex Card is a multi-crypto debit card. As of 2026-10-15 the issuer's page (wirex.one) advertises Wirex One: "up to 8% cashback in USD on every purchase", "Zero-fee FX and ATM worldwide" and availability in "130+ countries". Secondary reports (SpendNode, June 2026) say the older WXT rewards and paid subscription tiers were replaced by a WPAY-based membership. The wirex.one page did not state this, so the annual/monthly fee is shown as TBD.
 
 **Business Support:** ✅ Yes (Wirex Business accounts available)
 
@@ -744,7 +744,7 @@ The CryptoSpend Card is a multi-crypto rewards debit card available in Australia
 - Requires CryptoSpend account
 - Debit card (no credit building)
 
-**Custody Model:** 📋 CeFi / custodial app wallet. June 2026 recheck moved this from self-custody because official Wayex materials describe Wayex as a custodial wallet where the user does not see the private key; Wayex also advertises optional self-custody for advanced users, but the card row tracks the default card/app spending model.
+**Custody Model:** 📋 CeFi / custodial app wallet. June 2026 recheck moved this from self-custody because official Wayex materials describe Wayex as a custodial wallet where the user does not see the private key. Wayex also advertises optional self-custody for advanced users, but the card row tracks the default card/app spending model.
 
 ---
 
@@ -1055,7 +1055,7 @@ Kast is a stablecoin banking platform. Its Visa debit cards let users spend USDT
 - Some tiers are expensive ($10K/year)
 - Card funding uses partner custody / KAST treasury handling rather than user-controlled keys
 
-**Custody Model:** 📋 CeFi / partner custody. June 2026 recheck moved this from self-custody because official KAST terms say user-transferred virtual assets are sold to KAST and then managed by a custodian for KAST, not held for the user.
+**Custody Model:** 📋 CeFi / partner custody. June 2026 recheck moved this from self-custody. The reason: official KAST terms say user-transferred virtual assets are sold to KAST and then managed by a custodian for KAST, not held for the user.
 
 **Score: 76**
 
