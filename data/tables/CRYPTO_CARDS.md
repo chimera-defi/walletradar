@@ -73,9 +73,9 @@
 ## Pros & Cons (Top Picks)
 
 **EtherFi Cash (92)**
-- ✅ Highest current overall score
+- ✅ Highest overall score
 - ✅ Self-custodial + credit model + global reach
-- ⚠️ Availability still varies by jurisdiction and program rollout
+- ⚠️ Availability varies by jurisdiction and program rollout
 
 **Plasma One (77)**
 - ✅ Self-custody spend path (issuer page: does not custody assets; Rain is named as issuer/program manager)
@@ -83,8 +83,8 @@
 - ⚠️ Availability varies by region and tier
 
 **Crypto.com Visa (71)**
-- ✅ High upside rewards and broad availability
-- ✅ Strong card economics for the right tier
+- ✅ High reward ceiling and broad availability
+- ✅ Good value at the right tier
 - ❌ Custodial exchange risk and tier complexity
 
 ### Legend
@@ -125,28 +125,28 @@
 
 **Methodology Update (April 2026):**
 - Scores are generated directly from the table columns, not from manual bonus / penalty overrides.
-- Status, custody model, region coverage, rewards, annual fee, and FX fee now drive the score mechanically.
-- If you want to change a score, update the data columns and rerun `scripts/sync_table_scores.js --write`.
+- The score comes from status, custody model, region coverage, rewards, annual fee and FX fee.
+- To change a score, update the data columns and rerun `scripts/sync_table_scores.js --write`.
 - Custody labels classify the **card spend path**, not the provider's broader wallet marketing. If a product offers a non-custodial wallet but requires loading, converting, or transferring funds into a card/issuer/partner balance before spend, it belongs in **📋 CeFi** unless official card docs say funds remain user-controlled until authorization or purchase.
 
-**Market sweep (October 17, 2026):** web research for launches, changes and shutdowns since about 2026-07-15; sources and open items in [CRYPTO_CARDS_DETAILS.md](./CRYPTO_CARDS_DETAILS.md#market-sweep-2026-10-17).
+**Market sweep (October 17, 2026):** web research for launches, changes and shutdowns since about 2026-07-15. Sources and open items are in [CRYPTO_CARDS_DETAILS.md](./CRYPTO_CARDS_DETAILS.md#market-sweep-2026-10-17).
 - **Added** (new to the table; fields the issuer page does not state are TBD or marked secondary): Ledger CL Card, Xplace Platinum, COCA, Oobit, Deblock, Lava Card.
 - **Updated**: Wirex (legacy app discontinued for EEA 2026-09-30), Gnosis Pay (cashback ended 2026-09-30, secondary), Plutus (status set to Verify), link fixes for Payy, Amp Pay and CryptoSpend.
 
-**Recheck (October 15, 2026):** issuer pages re-fetched; full log with sources in [CRYPTO_CARDS_DETAILS.md](./CRYPTO_CARDS_DETAILS.md#recheck-2026-10-15).
-- **Gnosis Pay**: consumer card and web app are being wound down in favour of partner cards (issuer blog 2026-09-03); press gives 2026-12-20 as the end date. Status set to ⚠️.
-- **Ready Card** and **Solflare Card**: issuer Kulipa wound down in late July 2026. Ready is marked Discontinued; Solflare cards are still paused on 2026-10-15 (return "expected in August" not met).
+**Recheck (October 15, 2026):** issuer pages re-fetched. The full log with sources is in [CRYPTO_CARDS_DETAILS.md](./CRYPTO_CARDS_DETAILS.md#recheck-2026-10-15).
+- **Gnosis Pay**: consumer card and web app are being wound down in favour of partner cards (issuer blog 2026-09-03). Press gives 2026-12-20 as the end date. Status set to ⚠️.
+- **Ready Card** and **Solflare Card**: issuer Kulipa wound down in late July 2026. Ready is marked Discontinued. Solflare cards are still paused on 2026-10-15 (return "expected in August" not met).
 - **Cypher Card**: marked Discontinued (cards cancelled 2026-08-08, service ended 2026-09-06).
-- **Wirex Card**: issuer page now advertises Wirex One with up to 8% cashback in USD; the old monthly fee range is no longer stated and is TBD. The Wirex-issued Cardano Card ends 2026-10-31 (secondary).
+- **Wirex Card**: issuer page now advertises Wirex One with up to 8% cashback in USD. The old monthly fee range is no longer stated and is TBD. The Wirex-issued Cardano Card ends 2026-10-31 (secondary).
 - **Added**: Bleap, Tangem Pay, Phantom Cash Card. **Updated**: Kraken (Krak US Visa card launched 2026-08-18; UK/EEA Mastercard), OKX FX 0%, Nummus annual fee, Gemini and Bitget reward assets, region asterisks removed for Tuyo, Fuse and Jupiter (US availability stated on their pages).
 
 **Key Corrections (February 2026):**
 - **Custody recheck (June 2026):** KAST changed from **🔐 Self** to **📋 CeFi** because official KAST terms say transferred virtual assets are sold to KAST and managed through a custodian for KAST. CryptoSpend/Wayex and Spendly also moved from **🔐 Self** to **📋 CeFi** because official materials describe custodial/prepaid top-up models rather than user-controlled keys through card spend.
 - **Second-pass custody review (June 2026):** Jupiter Card changed from **🔐 Self** to **📋 CeFi** because official Jupiter docs say Spend/card balances are managed by regulated financial partners. Bitget Wallet Card changed from **🔐 Self** to **📋 CeFi** because card terms authorize program access/liquidation of wallet assets and DCS card prepayments are not held for the user. Nummus Wallet Card returned to **📋 CeFi** because the card is issued/managed by external financial providers even though Nummus can integrate a non-custodial crypto wallet.
-- **OKX custody (superseded, Oct 2026):** a June 2026 note moved OKX Card to Self; the Oct 2026 review (operator ruling) returned it to **🏦 Exch** because OKX Pay holds the balance. OKX's own explainer is ambiguous.
-- **Wirex custody note (June 2026):** Wirex remains **📋 CeFi** in this table because self-custody evidence found during review maps to Wirex One / Wirex BaaS, not clearly to the existing legacy Wirex Card row.
+- **OKX custody (superseded, Oct 2026):** a June 2026 note moved OKX Card to Self. The Oct 2026 review returned it to **🏦 Exch** because OKX Pay holds the balance. OKX's own explainer is ambiguous.
+- **Wirex custody note (June 2026):** Wirex stays **📋 CeFi** in this table. The self-custody evidence found during review maps to Wirex One / Wirex BaaS, not clearly to the legacy Wirex Card row.
 - **Gnosis Pay**: Region expanded from EU/UK to **🌍 Global\*** (EEA, UK, Brazil, Argentina, Mexico, Colombia, Philippines, Thailand, Japan, Singapore) - verified via gnosispay.com January 2026. **Not available in US.**
-- **MetaMask Card**: Available in EU, UK, Switzerland, Canada, select LATAM. **US signups temporarily closed**. Metal card ($199/yr) offers 3% cashback, virtual card is 1%.
+- **MetaMask Card**: Available in EU, UK, Switzerland, Canada, select LATAM. **US signups temporarily closed**. The metal card ($199/yr) pays 3% cashback, the virtual card 1%.
 - **Binance Card**: Region changed from Global to **🇧🇷 Brazil only** - verified via binance.com January 2026; FX fee is 1-2%
 - **RedotPay**: Region clarified to **🌍 Global\*** (US and Singapore unavailable per official issuance restrictions); annual fee corrected to **$0** with one-time card issuance fees tracked separately
 - Ready Card: Cash back verified at **3%** (was incorrectly listed as "Up to 10%")
@@ -154,7 +154,7 @@
 - Crypto.com Visa: Base tier has **0%** cash back (requires $400+ CRO stake for rewards); US now has **Visa Signature® Credit Card** with different tier structure
 - Nexo Card: Has **FX fees on weekdays** (was listed as 0%)
 - **Hi Card**: Website shows 2021-2022 copyright, card product status uncertain ⚠️
-- **Kontigo**: ❌ Card program shut down by Rain in January 2026; company experienced $340K USDC hack affecting 1,005 users
+- **Kontigo**: ❌ Card program shut down by Rain in January 2026. The company had a $340K USDC hack affecting 1,005 users
 - **Tuyo**: Available in 41 countries (US, Spain, EU, LATAM) but NOT Australia; correct URL is tuyo.com/card
 - **Fuse Wallet Card**: "available in over 18 countries" (excluded US states: NY, AK); virtual prepaid Visa issued by Lead Bank, program manager Bridge Ventures (fusewallet.com)
 - **Solflare Card**: UK/EEA only (not global); up to 1.5% cashback capped at $50/mo (read 2026-12-05). Earlier: no cashback, raffle rewards until Feb 2026
@@ -176,7 +176,7 @@
 
 ## Quick Summary
 
-> **TL;DR:** Use **EtherFi Cash** (92) as the strongest overall self-custodial option, **Plasma One** (77) or **MetaMask Card** (77, US signups paused) for self-custody spend paths. Use **Gemini Card** (79), **Crypto.com Visa** (71), or **Kast** (71) only if you accept custodial tradeoffs for rewards or familiarity.
+> **TL;DR:** **EtherFi Cash** (92) is the top self-custodial card. **Plasma One** (77) and **MetaMask Card** (77, US signups paused) are self-custody alternatives. Use **Gemini Card** (79), **Crypto.com Visa** (71) or **Kast** (71) only if you accept custodial tradeoffs for rewards or familiarity.
 >
 > **🔐 Self-Custody Spend-Path Cards:** EtherFi Cash, Tria*, MetaMask Card, Gnosis Pay, ThorWallet*, Payy*, Avici Money, Plasma One, Ethena Pay (beta; collateral can be liquidated), Tuyo, and Solflare (paused). *Official card terms not fully retrievable; see the Oct 2026 verification log in [CRYPTO_CARDS_DETAILS.md](./CRYPTO_CARDS_DETAILS.md#verification-log-october-2026). OKX Card is Exch (OKX Pay holds the balance); 1inch Card is CeFi (prepaid Mastercard, Monavate/Baanx).
 
@@ -184,7 +184,7 @@
 
 **Related:** See [Software Wallet Comparison](./SOFTWARE_WALLETS.md) and [Hardware Wallet Comparison](./HARDWARE_WALLETS.md) for wallet recommendations.
 
-> 📖 **Want more details?** See the [full documentation with detailed card reviews, scoring breakdowns, and business support info](./CRYPTO_CARDS_DETAILS.md).
+> 📖 **More detail:** [card reviews, scoring breakdowns and business support](./CRYPTO_CARDS_DETAILS.md).
 
 ---
 
@@ -192,40 +192,40 @@
 
 ### What is the best crypto credit card in 2026?
 
-**EtherFi Cash** (92/100) is the current top card in this table because it combines self-custody, global reach, zero annual fee, and a strong rewards profile. **Plasma One** (77) and **MetaMask Card** (77) are self-custody alternatives. Ready and 1inch are marked discontinued. Gnosis Pay is winding down direct-to-consumer services, but cards continue via partner apps.
+**EtherFi Cash** (92/100) is the top card in this table. It combines self-custody, global reach, zero annual fee and strong rewards. **Plasma One** (77) and **MetaMask Card** (77) are self-custody alternatives. Ready and 1inch are marked discontinued. Gnosis Pay is winding down direct-to-consumer services, but cards continue via partner apps.
 
 ### Which crypto cards have a self-custody spend path?
 
-Self-custodial options are listed in the Custody column; see the verification log for per-card issuer, key-holder and source. KAST, 1inch, Jupiter, CryptoSpend/Wayex, OKX, Bitget Wallet Card and Nummus are not treated as self-custodial.
+The Custody column lists the self-custodial options. The verification log gives each card's issuer, key-holder and source. KAST, 1inch, Jupiter, CryptoSpend/Wayex, OKX, Bitget Wallet Card and Nummus are not treated as self-custodial.
 
 ### What is the best crypto card for the US?
 
-For US users, **EtherFi Cash** is the strongest current option. If you are comfortable with custody on a centralized platform, **Fold**, **Gemini**, and **Coinbase Card** are still relevant depending on whether you prioritize Bitcoin rewards, credit-building, or exchange convenience.
+For US users, **EtherFi Cash** is the top option. If you accept custody on a centralized platform, **Fold**, **Gemini** and **Coinbase Card** are options. Choose by whether you want Bitcoin rewards, credit-building or exchange convenience.
 
 ### What is the best crypto card for business/corporate use?
 
-**EtherFi Cash** is still the cleanest business-ready option in the table. **Reap** is the more explicitly business-focused spending product, while **Revolut Crypto** and **Crypto.com** are practical if you already operate inside those ecosystems.
+**EtherFi Cash** is the cleanest business-ready option in the table. **Reap** is the more business-focused spending product. **Revolut Crypto** and **Crypto.com** are practical if you already use those platforms.
 
 ### Should I use a custodial or self-custody crypto card?
 
-If you can get the same economics, a self-custody spend path is the safer default because it reduces exchange and account-freeze risk. Custodial cards can still be worth it when the rewards, credit underwriting, or local availability are meaningfully better for your use case.
+If the economics are the same, a self-custody spend path is the safer default because it reduces exchange and account-freeze risk. A custodial card can be worth it when its rewards, credit underwriting or local availability are clearly better for you.
 
 ### What happened to Crypto.com Card?
 
-It still exists and now ranks much higher than it used to in this project because the score is generated mechanically from the visible columns. That said, you still need to evaluate the real tier requirements, reward lockups, and exchange-custody tradeoffs before treating the headline cashback as “free.”
+It still exists. It ranks much higher than it used to in this project, because the score is generated from the visible columns. Check the tier requirements, reward lockups and exchange-custody tradeoffs before you treat the headline cashback as “free.”
 
 ### Which crypto cards work globally?
 
-The strongest global or near-global entries in the current table are **EtherFi Cash**, **Plasma One**, **Crypto.com Visa**, **KuCard**, **MetaMask Card**, **Jupiter Card**, and **Kast**. Exact launch countries still change often, so always verify against the provider before applying.
+The strongest global or near-global entries in the table are **EtherFi Cash**, **Plasma One**, **Crypto.com Visa**, **KuCard**, **MetaMask Card**, **Jupiter Card** and **Kast**. Launch countries change often, so check with the provider before applying.
 
 ### What are the highest cashback crypto cards?
 
-On headline percentages, **Hi Card**, **Crypto.com Visa**, **Tria**, and **Coinbase Card** have the biggest headline ceilings (several unverified). In practice, the better comparison is effective rewards after tiers, regional limits, and custody tradeoffs, which is why **EtherFi Cash** still leads overall.
+**Hi Card**, **Crypto.com Visa**, **Tria** and **Coinbase Card** have the biggest headline percentages (several unverified). The better comparison is effective rewards after tiers, regional limits and custody tradeoffs. On that basis **EtherFi Cash** leads overall.
 
 ### Do crypto cards charge foreign exchange fees?
 
-Many do. Several newer self-custody or regional programs advertise `0%` FX, but others still charge around `1-3%` or hide friction in the conversion path. Check the `FX Fee` column and the provider’s live card terms before deciding.
+Many do. Several newer self-custody or regional programs advertise `0%` FX. Others charge around `1-3%` or hide the cost in the conversion path. Check the `FX Fee` column and the provider’s live card terms before deciding.
 
 ### Can I get a crypto card without KYC?
 
-No mainstream regulated card in this table is truly no-KYC. Even self-custodial programs generally require identity checks because the card rails and issuing banks do. Treat “no-KYC crypto card” marketing with extreme skepticism.
+No mainstream regulated card in this table is no-KYC. Even self-custodial programs generally require identity checks, because the card rails and issuing banks do. Be skeptical of “no-KYC crypto card” marketing.
