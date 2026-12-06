@@ -53,7 +53,7 @@ const faqItems = [
   },
   {
     question: 'How are wallet scores calculated?',
-    answer: 'A script computes each score from the columns shown in the comparison table, using published category weights for security, developer UX, activity, coverage, fees, custody and related inputs.',
+    answer: 'A script computes each score from the columns shown in the comparison table. It uses published category weights for security, developer UX, activity, coverage, fees, custody and related inputs.',
     category: 'comparison',
   },
   {

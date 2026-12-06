@@ -289,7 +289,7 @@ export default function HomePage() {
             </p>
 
             <p className="text-lg text-muted-foreground mb-8 max-w-xl">
-              A script computes each score from the columns shown in the table. No score is set by hand.
+              A script computes each wallet, card and ramp score from the columns shown in its table.
             </p>
 
             <div className="flex flex-wrap gap-3 mb-6">
@@ -729,7 +729,7 @@ export default function HomePage() {
       <section className="container mx-auto max-w-7xl px-4 md:px-6 pb-16 md:pb-20">
         <h2 className="text-2xl font-bold text-foreground mb-2">Sources &amp; Transparency</h2>
         <p className="text-sm text-muted-foreground mb-6">
-          Links go to official sources. A link that can earn us a commission is marked &quot;paid link&quot;.
+          Links go to official sources. A link that can earn us a commission is marked &quot;paid link&quot;, and a paid placement is labelled &quot;Sponsor&quot;.
         </p>
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">

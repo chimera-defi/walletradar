@@ -42,7 +42,7 @@ const faqData: FAQItem[] = [
   },
   {
     question: 'What is transaction simulation and why does it matter?',
-    answer: 'Transaction simulation shows what a transaction will do before you sign it: which tokens leave or enter your wallet, the gas cost and the risks. Wallets like Rabby include it to help you avoid scams and mistakes. It matters most with contracts you have not used before.',
+    answer: 'Transaction simulation shows what a transaction will do before you sign it: which tokens leave or enter your wallet, the gas cost and potential risks. Wallets like Rabby include it to help you avoid scams and mistakes. It is especially useful with unfamiliar contracts.',
     category: 'security',
   },
   {
@@ -53,7 +53,7 @@ const faqData: FAQItem[] = [
   // Comparison
   {
     question: brandFaqQuestion('What is Wallet Radar?'),
-    answer: brandFaqAnswer('Wallet Radar compares crypto wallets, cards and ramps for developers. Scores use GitHub activity, security audits, release frequency and developer experience metrics. All data is public and verifiable. A link that can earn us a commission is marked "paid link".'),
+    answer: brandFaqAnswer('Wallet Radar compares crypto wallets, cards and ramps for developers. Scores use GitHub activity, security audits, release frequency and developer experience metrics. All data is public and verifiable. A link that can earn us a commission is marked "paid link", and a paid placement is labelled "Sponsor".'),
     category: 'comparison',
   },
   {
@@ -63,7 +63,7 @@ const faqData: FAQItem[] = [
   },
   {
     question: 'How are wallet scores calculated?',
-    answer: 'A script computes each score from the columns shown in the comparison table. No score is adjusted by hand. Each category has published weights for inputs such as custody, fees, platform coverage, activity, audits and developer UX. The result is a 0-100 score that anyone can reproduce.',
+    answer: 'A script computes each score from the columns shown in the comparison table, with no hand-tuning afterwards. Each category has published weights for inputs such as custody, fees, platform coverage, activity, audits and developer UX. The result is a 0-100 score that anyone can reproduce.',
     category: 'comparison',
   },
   {
