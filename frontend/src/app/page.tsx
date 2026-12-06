@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, Shield, Cpu, BookOpen, CheckCircle, GitCompare, ArrowLeftRight, FileText, Lock, Eye, UserX, Database, CreditCard, Sparkles, Smartphone, HardDrive, ArrowUpDown, LineChart } from 'lucide-react';
+import { ArrowRight, Shield, Cpu, BookOpen, CheckCircle, GitCompare, ArrowLeftRight, FileText, Lock, Eye, UserX, Database, CreditCard, Sparkles, Smartphone, HardDrive, ArrowUpDown, LineChart, Landmark, Rocket } from 'lucide-react';
 import { Github } from '@/components/BrandIcons';
 import { getAllDocuments } from '@/lib/markdown';
 import { getAllArticles } from '@/lib/articles';
@@ -303,7 +303,7 @@ export default function HomePage() {
             </div>
 
             {/* Direct Category Links */}
-            <div className="grid grid-cols-1 gap-3 sm:flex sm:flex-wrap">
+            <div className="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
               <Link
                 href="/docs/software-wallets"
                 className="inline-flex w-full items-center justify-center gap-2 border border-indigo-500/40 bg-indigo-500/10 hover:border-indigo-400 hover:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300 font-medium px-4 py-2 rounded-lg transition-colors sm:w-auto sm:justify-start"
@@ -338,6 +338,20 @@ export default function HomePage() {
               >
                 <LineChart className="h-4 w-4" />
                 Crypto perp list: 20 perp DEXes compared
+              </Link>
+              <Link
+                href="/docs/lending"
+                className="inline-flex w-full items-center justify-center gap-2 border border-sky-500/40 bg-sky-500/10 hover:border-sky-400 hover:bg-sky-500/20 text-sky-700 dark:text-sky-300 font-medium px-4 py-2 rounded-lg transition-colors sm:w-auto sm:justify-start"
+              >
+                <Landmark className="h-4 w-4" />
+                Lending
+              </Link>
+              <Link
+                href="/docs/launchpads"
+                className="inline-flex w-full items-center justify-center gap-2 border border-orange-500/40 bg-orange-500/10 hover:border-orange-400 hover:bg-orange-500/20 text-orange-700 dark:text-orange-300 font-medium px-4 py-2 rounded-lg transition-colors sm:w-auto sm:justify-start"
+              >
+                <Rocket className="h-4 w-4" />
+                Launchpads
               </Link>
             </div>
           </div>
@@ -480,6 +494,22 @@ export default function HomePage() {
             <LineChart className="h-8 w-8 mx-auto mb-2 text-sky-700 dark:text-sky-400" />
             <h3 className="font-semibold text-foreground group-hover:text-sky-400 transition-colors">Crypto Perp List</h3>
             <p className="text-xs text-muted-foreground mt-1">20 perp DEXes compared</p>
+          </Link>
+          <Link
+            href="/docs/lending"
+            className="glass-card-hover p-4 text-center group"
+          >
+            <Landmark className="h-8 w-8 mx-auto mb-2 text-sky-700 dark:text-sky-400" />
+            <h3 className="font-semibold text-foreground group-hover:text-sky-400 transition-colors">Lending</h3>
+            <p className="text-xs text-muted-foreground mt-1">Crypto lenders</p>
+          </Link>
+          <Link
+            href="/docs/launchpads"
+            className="glass-card-hover p-4 text-center group"
+          >
+            <Rocket className="h-8 w-8 mx-auto mb-2 text-orange-700 dark:text-orange-400" />
+            <h3 className="font-semibold text-foreground group-hover:text-orange-400 transition-colors">Launchpads</h3>
+            <p className="text-xs text-muted-foreground mt-1">Token launch platforms</p>
           </Link>
         </div>
       </section>
