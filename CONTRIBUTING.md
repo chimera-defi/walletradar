@@ -276,7 +276,7 @@ In `data/tables/HARDWARE_WALLETS_DETAILS.md`:
 - [ ] **GitHub Metrics (Firmware Repositories)** (if open source)
 - [ ] **Security Features Comparison**
 - [ ] **Quick Recommendations** and **Wallets to Avoid or Use with Caution**, if the wallet belongs there
-- [ ] **Changelog** — Add entry to [CHANGELOG.md](./CHANGELOG.md)
+- [ ] **Changelog**: Add entry to [CHANGELOG.md](./CHANGELOG.md)
 
 ### Step 4: Run Verification
 
@@ -352,7 +352,7 @@ In `data/tables/RAMPS_DETAILS.md`:
 - [ ] **Integration Guides**
 - [ ] **Provider-Specific Notes**
 - [ ] **Verification status by provider**
-- [ ] **Changelog** — Add entry to [CHANGELOG.md](./CHANGELOG.md)
+- [ ] **Changelog**: Add entry to [CHANGELOG.md](./CHANGELOG.md)
 
 ### Step 4: Frontend Integration
 

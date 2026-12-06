@@ -1,6 +1,6 @@
 # Crypto Credit Card Detailed Comparison
 
-> **Comprehensive guide to crypto-backed and crypto rewards credit/debit cards**
+> **Guide to crypto-backed and crypto rewards credit/debit cards**
 
 > **Source of truth note:** Current `Score` values are generated from the visible columns in [CRYPTO_CARDS.md](./CRYPTO_CARDS.md) via `scripts/sync_table_scores.js` (`2026-04-visible-columns-v3`). If a long-form section below mentions older rankings or manual bonuses, trust the main comparison table.
 
@@ -50,7 +50,7 @@ Current scoring buckets are:
 4. **Fee Friction (20):** `Annual Fee` + `FX Fee`.
 5. **Delivery Confidence (10):** `Status` signal.
 
-Raw card totals are normalized to a 0-100 score so changes in visible columns are reflected automatically without manual overrides.
+Raw card totals are normalized to a 0-100 score, so changes in visible columns show up in the score without manual overrides.
 
 Recommendation bands are percentile-based per sync run:
 
@@ -62,11 +62,11 @@ Why this model:
 
 - Uses only table-visible inputs to prevent hidden-variable drift.
 - Keeps recommendations reproducible and auditable via one sync script.
-- Avoids hand-tuned score edits; update the row data, then rerun sync.
+- Avoids hand-tuned score edits. Update the row data, then rerun sync.
 
 ### Custody Model Taxonomy
 
-WalletRadar intentionally keeps three primary custody labels for crypto cards, but the labels classify the **card spend path**, not the provider's broader wallet marketing.
+WalletRadar keeps three primary custody labels for crypto cards. The labels classify the **card spend path**, not the provider's broader wallet marketing.
 
 | Label | WalletRadar Meaning | Use When |
 |-------|---------------------|----------|
@@ -74,7 +74,7 @@ WalletRadar intentionally keeps three primary custody labels for crypto cards, b
 | 🏦 Exch | Exchange custody | The card draws from a centralized exchange account, spot wallet, card funding wallet, or assets-on-platform balance. |
 | 📋 CeFi | CeFi / card-platform custody | Card spend uses prepaid balances, fintech ledgers, partner banks, card issuers, custodians, or other non-exchange centralized rails. |
 
-Hybrid products should be classified by the actual card spend path. If a product includes a non-custodial wallet but requires users to deposit, convert, preload, or transfer assets into a card balance before spending, the primary label is **📋 CeFi**. The non-custodial wallet integration can be documented in notes, but it should not earn the self-custody custody signal unless official card docs say assets remain user-controlled until authorization or purchase.
+Hybrid products should be classified by the actual card spend path. If a product includes a non-custodial wallet but requires users to deposit, convert, preload, or transfer assets into a card balance before spending, the primary label is **📋 CeFi**. The non-custodial wallet integration can be documented in notes. It should not earn the self-custody signal unless official card docs say assets stay user-controlled until authorization or purchase.
 
 ---
 
@@ -160,7 +160,7 @@ Hybrid products should be classified by the actual card spend path. If a product
 **Website:** [coinbase.com/card](https://www.coinbase.com/card)
 
 **Overview:**
-The Coinbase Card is a debit card that allows users to spend crypto and earn crypto rewards. It's linked directly to your Coinbase account.
+The Coinbase Card is a debit card for spending crypto and earning crypto rewards. It links directly to your Coinbase account.
 
 **Key Features:**
 - Instant crypto rewards (no waiting for statement)
@@ -202,7 +202,7 @@ The Coinbase Card is a debit card that allows users to spend crypto and earn cry
 **Website:** [crypto.com/cards](https://crypto.com/cards)
 
 **Overview:**
-The Crypto.com Visa Card is a prepaid debit card with tiered rewards based on CRO token staking. Higher staking tiers unlock better rewards and perks.
+The Crypto.com Visa Card is a prepaid debit card with tiered rewards based on CRO token staking. Higher staking tiers bring better rewards and perks.
 
 **Business Support:** ✅ Yes (Crypto.com Business accounts available)
 
@@ -252,7 +252,7 @@ The Crypto.com Visa Card is a prepaid debit card with tiered rewards based on CR
 **Website:** [gemini.com/credit-card](https://www.gemini.com/credit-card)
 
 **Overview:**
-The Gemini Credit Card is a traditional credit card that earns crypto rewards. It's issued by WebBank and offers flexible crypto reward options.
+The Gemini Credit Card is a traditional credit card that earns crypto rewards. It is issued by WebBank and has flexible crypto reward options.
 
 **Business Support:** ❌ Personal only
 
@@ -338,7 +338,7 @@ The Nexo Card is a crypto-backed credit card that uses your crypto holdings as c
 **Website:** [binance.com/en/cards](https://www.binance.com/en/cards)
 
 **Overview:**
-The Binance Card is a debit card linked to your Binance account, offering BNB rewards and instant crypto-to-fiat conversion.
+The Binance Card is a debit card linked to your Binance account. It pays BNB rewards and converts crypto to fiat instantly.
 
 **Business Support:** ✅ Yes (Binance Business accounts available)
 
@@ -420,7 +420,7 @@ The Wirex Card is a multi-crypto debit card. As of 2026-10-15 the issuer's page 
 **Website:** [foldapp.com](https://foldapp.com)
 
 **Overview:**
-The Fold Card is a Bitcoin rewards debit card available in the US, offering rotating category bonuses.
+The Fold Card is a Bitcoin rewards debit card available in the US, with rotating category bonuses.
 
 **Business Support:** ❌ Personal only
 
@@ -465,7 +465,7 @@ The Fold Card is a Bitcoin rewards debit card available in the US, offering rota
 **Status:** ✅ Active (✅ Verified December 2025)
 
 **Overview:**
-The Plutus Card is a debit card available in EU and UK, offering PLU token rewards. Base rate is 3%, can climb to 9% via loyalty tiers.
+The Plutus Card is a debit card available in EU and UK that pays PLU token rewards. The base rate is 3% and can climb to 9% via loyalty tiers.
 
 **Business Support:** ❌ Personal only
 
@@ -589,7 +589,7 @@ The Shakepay Card is a Bitcoin rewards debit card available in Canada.
 **Website:** [bitpay.com/card](https://bitpay.com/card)
 
 **Overview:**
-The BitPay Card is a prepaid debit card that allows spending Bitcoin, available in the US.
+The BitPay Card is a prepaid debit card for spending Bitcoin, available in the US.
 
 **Business Support:** ✅ Yes (BitPay Business accounts available)
 
@@ -755,7 +755,7 @@ The CryptoSpend Card is a multi-crypto rewards debit card available in Australia
 **Status:** ✅ Active (✅ Verified January 2026 via browser automation)
 
 **Overview:**
-EtherFi Cash is a DeFi-native, non-custodial crypto credit card. It allows users to borrow against and spend their ether.fi balance in the real world without selling their crypto. Available for individuals, families, and businesses.
+EtherFi Cash is a DeFi-native, non-custodial crypto credit card. Users borrow against and spend their ether.fi balance without selling their crypto. Available for individuals, families, and businesses.
 
 **Business Support:** ✅ Yes (Corporate cards available for crypto-native businesses)
 
@@ -858,7 +858,7 @@ EtherFi Cash is a DeFi-native, non-custodial crypto credit card. It allows users
 **Status:** ✅ Active (Launched April 2025, global rollout Q2 2025)
 
 **Overview:**
-The MetaMask Card is a self-custodial Mastercard debit card developed by MetaMask in partnership with Baanx and Mastercard. It enables users to spend cryptocurrency directly from their MetaMask wallet without pre-loading funds or custodial wallets.
+The MetaMask Card is a self-custodial Mastercard debit card developed by MetaMask in partnership with Baanx and Mastercard. Users spend cryptocurrency directly from their MetaMask wallet, without pre-loading funds or using custodial wallets.
 
 **Business Support:** ❌ Personal only
 
@@ -908,7 +908,7 @@ The MetaMask Card is a self-custodial Mastercard debit card developed by MetaMas
 **Status:** ✅ Active (Beta launched October 2025, 250K+ users)
 
 **Overview:**
-Tria Card is a self-custodial Visa credit card that enables spending from 1,000+ cryptocurrencies while maintaining full control of private keys. Part of Tria's cross-chain neobank platform with gas-free transactions.
+Tria Card is a self-custodial Visa credit card. It spends from 1,000+ cryptocurrencies while the user keeps full control of private keys. It is part of Tria's cross-chain neobank platform, which has gas-free transactions.
 
 **Business Support:** ❌ Personal only
 
@@ -963,7 +963,7 @@ Tria Card is a self-custodial Visa credit card that enables spending from 1,000+
 **Status:** ⚠️ Paused. solflare.com/crypto-card (2026-10-15): "Solflare Cards are paused today while we move to a new issuing partner", cards "expected to return in August" (not met). SpendNode (secondary, 2026-07-29): paused 2026-07-28 after issuer Kulipa wound down. Funds stay in the self-custodial wallet.
 
 **Overview:**
-Solflare Card is the first self-custody crypto debit card on Solana, enabling instant USDC spending worldwide without top-ups, custodians, or hidden fees. Developed in partnership with Mastercard and Bridge.
+Solflare Card is the first self-custody crypto debit card on Solana. It spends USDC instantly worldwide without top-ups, custodians, or hidden fees. Developed in partnership with Mastercard and Bridge.
 
 **Business Support:** ❌ Personal only
 
@@ -1014,7 +1014,7 @@ Solflare Card is the first self-custody crypto debit card on Solana, enabling in
 **Status:** ✅ Active (150+ countries, multiple tiers available)
 
 **Overview:**
-Kast is a stablecoin banking platform offering Visa debit cards that let users spend USDT, USDC, and USDe across 100M+ merchants worldwide. Features tiered cashback system with Kast Points.
+Kast is a stablecoin banking platform. Its Visa debit cards let users spend USDT, USDC, and USDe across 100M+ merchants worldwide. It has a tiered cashback system with Kast Points.
 
 **Business Support:** ❌ Personal only (virtual USD bank accounts available)
 
@@ -1052,7 +1052,7 @@ Kast is a stablecoin banking platform offering Visa debit cards that let users s
 **Limitations:**
 - Annual fees for higher tiers
 - Rewards in Kast Points (not USD)
-- Some tiers very expensive ($10K/year)
+- Some tiers are expensive ($10K/year)
 - Card funding uses partner custody / KAST treasury handling rather than user-controlled keys
 
 **Custody Model:** 📋 CeFi / partner custody. June 2026 recheck moved this from self-custody because official KAST terms say user-transferred virtual assets are sold to KAST and then managed by a custodian for KAST, not held for the user.
@@ -1068,7 +1068,7 @@ Kast is a stablecoin banking platform offering Visa debit cards that let users s
 **Status:** ✅ Active. Available to residents of 175+ countries, excluding China and India ([ThorWallet](https://thorwallet.org/cards), read 2026-12-05).
 
 **Overview:**
-ThorWallet offers Mastercard debit cards directly from your non-custodial DeFi wallet, with Swiss IBAN access and fee-free USDC top-ups. New card program launching in 2026 with enhanced features.
+ThorWallet offers Mastercard debit cards that spend directly from your non-custodial DeFi wallet, with Swiss IBAN access and fee-free USDC top-ups. A new card program is launching in 2026.
 
 **Business Support:** ❌ Personal only
 
@@ -1126,7 +1126,7 @@ ThorWallet offers Mastercard debit cards directly from your non-custodial DeFi w
 **Status:** ✅ Active (Solana-powered payments)
 
 **Overview:**
-Amp Pay Black Card is a Solana-powered crypto debit card enabling instant spending of USDC and SOL with low transaction fees. Part of the Amp Pay decentralized payment platform.
+Amp Pay Black Card is a Solana-powered crypto debit card for instant spending of USDC and SOL with low transaction fees. It is part of the Amp Pay decentralized payment platform.
 
 **Business Support:** ❌ Personal only
 
@@ -1176,7 +1176,7 @@ Amp Pay Black Card is a Solana-powered crypto debit card enabling instant spendi
 **Status:** ✅ Active (Launched August 2025 by Polybase Labs)
 
 **Overview:**
-Payy Card is the first non-custodial, privacy-preserving stablecoin Visa card. Built by a former Apple engineer, it uses zero-knowledge proofs to enable private crypto spending without revealing transaction data on public blockchains.
+Payy Card is the first non-custodial, privacy-preserving stablecoin Visa card. Built by a former Apple engineer, it uses zero-knowledge proofs so that spending does not reveal transaction data on public blockchains.
 
 **Business Support:** ❌ Personal only
 
@@ -1209,7 +1209,7 @@ Payy Card is the first non-custodial, privacy-preserving stablecoin Visa card. B
 **Limitations:**
 - No cashback/rewards
 - USDC only (no multi-crypto)
-- Very new platform (August 2025 launch)
+- New platform (August 2025 launch)
 
 **Custody Model:** 🔐 Self-custody with ZK privacy
 
@@ -1224,7 +1224,7 @@ Payy Card is the first non-custodial, privacy-preserving stablecoin Visa card. B
 **Status:** ✅ Active (41 countries, TUYO rewards program)
 
 **Overview:**
-Tuyo Card is a self-custodial Visa prepaid card enabling USDC spending on Base blockchain. Features TUYO token rewards program with planned TGE in early 2026.
+Tuyo Card is a self-custodial Visa prepaid card for spending USDC on the Base blockchain. It has a TUYO token rewards program, with a TGE planned for early 2026.
 
 **Business Support:** ❌ Personal only
 
@@ -1277,7 +1277,7 @@ Tuyo Card is a self-custodial Visa prepaid card enabling USDC spending on Base b
 **Status:** ⚠️ Verify (fusewallet.com advertises the card; card terms not read)
 
 **Overview:**
-Fuse Pay is a virtual Visa prepaid card integrated into the Fuse Solana smart wallet, enabling stablecoin spending directly from your wallet. Partnership with Bridge for payment processing.
+Fuse Pay is a virtual Visa prepaid card built into the Fuse Solana smart wallet. It spends stablecoins directly from your wallet. It partners with Bridge for payment processing.
 
 **Business Support:** ❌ Personal only
 
@@ -1327,7 +1327,7 @@ Fuse Pay is a virtual Visa prepaid card integrated into the Fuse Solana smart wa
 **Status:** ✅ Active (180+ countries, instant virtual cards)
 
 **Overview:**
-Spendly provides instant no-KYC virtual prepaid cards funded with cryptocurrency. Turn crypto into usable cards in seconds with support for multiple cryptocurrencies.
+Spendly provides instant no-KYC virtual prepaid cards funded with cryptocurrency. It supports multiple cryptocurrencies and turns crypto into usable cards in seconds.
 
 **Business Support:** ❌ Personal only
 
@@ -1380,7 +1380,7 @@ Spendly provides instant no-KYC virtual prepaid cards funded with cryptocurrency
 **Status:** ✅ Active (3 years operating, turned 3 on Jan 3, 2026)
 
 **Overview:**
-Avici is a self-custodial neobank offering a collateral-backed Visa credit card. Users post crypto as collateral to unlock spending limits without selling their assets.
+Avici is a self-custodial neobank with a collateral-backed Visa credit card. Users post crypto as collateral to get a spending limit without selling their assets.
 
 **Business Support:** ⚠️ Coming (Business cards mentioned as upcoming)
 
@@ -1438,7 +1438,7 @@ Avici is a self-custodial neobank offering a collateral-backed Visa credit card.
 **Status:** ❌ Discontinued (Card program shut down January 2026)
 
 **Overview:**
-Kontigo was a USDC-focused neobank offering stablecoin cards with Bitcoin cashback, primarily serving Latino markets. Card program was terminated by Rain in January 2026 following banking access issues and a $340K hack.
+Kontigo was a USDC-focused neobank that offered stablecoin cards with Bitcoin cashback, primarily serving Latino markets. Rain terminated the card program in January 2026, following banking access issues and a $340K hack.
 
 **Timeline of Issues:**
 - **December 2025:** JP Morgan and Checkbook cut banking access citing Venezuela compliance risks
@@ -1537,7 +1537,7 @@ Mastercard debit card on an MPC wallet. Issuer entity: Bleap SIA (Latvia), MiCA 
 **Status:** ✅ Active (✅ Verified December 2025 via browser automation)
 
 **Overview:**
-Reap is a business-focused payment platform offering corporate Visa credit cards with flexible bill repayment in fiat or digital currencies. The Reap Card is a secured corporate credit card with advanced spend control, easy access, and additional perks.
+Reap is a business-focused payment platform. It offers corporate Visa credit cards with flexible bill repayment in fiat or digital currencies. The Reap Card is a secured corporate credit card with advanced spend control, easy access, and additional perks.
 
 **Business Support:** ✅ Yes (Business-focused platform)
 
@@ -1620,7 +1620,7 @@ Reap is a business-focused payment platform offering corporate Visa credit cards
 - ⚠️ Need to verify crypto rewards structure (if applicable)
 
 **Action Required:**
-Please visit [reap.global](https://reap.global) directly in a web browser to verify:
+Open [reap.global](https://reap.global) in a web browser to verify:
 1. Card product offerings (if any)
 2. Crypto payment features
 3. Fee structure
@@ -1641,7 +1641,7 @@ Please visit [reap.global](https://reap.global) directly in a web browser to ver
 
 ### Highest Cash Back Rates
 
-Headline maximums; many require staking or tiers, and several are unverified (see [CRYPTO_CARDS.md](./CRYPTO_CARDS.md) for current figures).
+Headline maximums. Many require staking or tiers, and several are unverified (see [CRYPTO_CARDS.md](./CRYPTO_CARDS.md) for current figures).
 
 1. **Wirex Card** - Up to 8% (USD cashback; per wirex.one)
 2. **Plasma One** - Up to 3% in XPL (1%, 2% and 3% tiers)
