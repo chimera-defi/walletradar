@@ -4,7 +4,7 @@
 
 > **Source of truth note:** Current `Score` and `Rec` values are generated from the visible columns in [SOFTWARE_WALLETS.md](./SOFTWARE_WALLETS.md) via `scripts/sync_table_scores.js` (`2026-04-visible-columns-v3`). If a long-form section below mentions older numeric scores, trust the main comparison table.
 
-> **TL;DR:** The generated snapshot below mirrors the current main-table ordering and scores. Use it for the latest rankings; the long-form sections below explain audits, integration tradeoffs, and developer workflow details.
+> **TL;DR:** The generated snapshot below mirrors the main table's order and scores. Use it for the latest rankings. The sections after it explain audits, integration tradeoffs and developer workflow.
 
 <!-- GENERATED_SOFTWARE_SNAPSHOT_START -->
 > **Current generated snapshot:** Rabby (86, Development, 🟢), Trust (82, Multi-chain, 🟢), MetaMask (80, Compatibility, 🟢), and Safe (77, Treasury/DAO, ⚪). Regenerated from [SOFTWARE_WALLETS.md](./SOFTWARE_WALLETS.md) by `scripts/sync_table_scores.js` using methodology `2026-04-visible-columns-v3`.
@@ -224,14 +224,14 @@ START HERE
 - ✅ **MetaMask**: Delegation framework audited by Diligence and Cyfrin (reports in `MetaMask/delegation-framework/audits`, latest Cyfrin 10-26). No separate public report found for the extension itself.
 - ✅ **Trust Wallet**: Core library audited Sep 2023
 - 🐛 **Brave**: Active HackerOne bug bounty program
-- ⚠️ **imToken**: Last audit was 2018 - very old
+- ⚠️ **imToken**: Last audit was in 2018
 - ❓ **Rainbow, MEW, Enkrypt, Taho**: Open source but no public security audits found
 
 ---
 
 ## ⚡ Known Quirks & Gotchas
 
-Every wallet has quirks that can cause developer headaches. Know them before you integrate:
+Every wallet has quirks. Know them before you integrate:
 
 | Wallet | Quirk | Impact | Workaround |
 |--------|-------|--------|------------|
@@ -255,36 +255,36 @@ Every wallet has quirks that can cause developer headaches. Know them before you
 
 ### Common Integration Pitfalls
 
-1. **Don't assume MetaMask behavior is standard** — Other wallets may handle edge cases differently
-2. **Test transaction simulation** — Only Rabby and Frame have this; don't rely on it everywhere
-3. **EIP-6963 adoption is incomplete** — Always fall back to `window.ethereum`
-4. **Mobile ≠ Desktop** — Same wallet can behave differently across platforms
-5. **Hardware wallet connection varies** — WebUSB vs Bluetooth vs QR vs WalletConnect
-6. **Desktop-Mobile Sync** — Most wallets don't automatically sync between desktop and mobile. Users can import the same seed phrase on both platforms to access the same accounts, but transactions and state don't sync in real-time.
+1. **Don't assume MetaMask behavior is standard**: Other wallets may handle edge cases differently
+2. **Test transaction simulation**: Only Rabby and Frame have this; don't rely on it everywhere
+3. **EIP-6963 adoption is incomplete**: Always fall back to `window.ethereum`
+4. **Mobile ≠ Desktop**: Same wallet can behave differently across platforms
+5. **Hardware wallet connection varies**: WebUSB vs Bluetooth vs QR vs WalletConnect
+6. **Desktop-Mobile Sync**: Most wallets don't sync between desktop and mobile automatically. Users can import the same seed phrase on both platforms to reach the same accounts, but transactions and state don't sync in real time.
 
 ### Integration Best Practices
 
 1. **Use EIP-6963** for wallet detection (modern standard, but always fall back to `window.ethereum`)
-2. **Use EIP-712 for message signing** — Enables human-readable display (foundational for clear signing)
-3. **Consider EIP-7730 for enhanced clear signing** — Provides formatting metadata for better display (especially important for hardware wallets like Ledger)
-4. **Support multiple wallets** — Don't lock users into one wallet
-5. **Test with multiple wallets** — Each has quirks and edge cases
-6. **Handle errors gracefully** — Wallet errors vary significantly between implementations
-7. **Provide clear error messages** — Help users debug connection issues
-8. **Test on both desktop and mobile** — User experiences differ across platforms
-9. **Monitor wallet updates** — Breaking changes happen, especially with high-release-frequency wallets
-10. **Use TypeScript** — Catch integration issues early with type checking
-11. **Document wallet-specific quirks** — Save time for future maintenance
-12. **Consider wallet abstraction libraries** — wagmi, ethers.js, viem reduce dependency on specific wallets
+2. **Use EIP-712 for message signing**: Enables human-readable display (foundational for clear signing)
+3. **Consider EIP-7730 for enhanced clear signing**: Provides formatting metadata for better display (especially important for hardware wallets like Ledger)
+4. **Support multiple wallets**: Don't lock users into one wallet
+5. **Test with multiple wallets**: Each has quirks and edge cases
+6. **Handle errors gracefully**: Wallet errors vary significantly between implementations
+7. **Provide clear error messages**: Help users debug connection issues
+8. **Test on both desktop and mobile**: User experiences differ across platforms
+9. **Monitor wallet updates**: Breaking changes happen, especially with high-release-frequency wallets
+10. **Use TypeScript**: Catch integration issues early with type checking
+11. **Document wallet-specific quirks**: Save time for future maintenance
+12. **Consider wallet abstraction libraries**: wagmi, ethers.js, viem reduce dependency on specific wallets
 
 ### Stability Maintenance
 
 1. **Pin wallet versions** in development (if possible)
 2. **Monitor release notes** for breaking changes
 3. **Test after wallet updates** before deploying to production
-4. **Have fallback wallets** — Don't depend on a single wallet
-5. **Track wallet issues** — Monitor GitHub, Discord, and community forums
-6. **Consider wallet abstraction** — Reduces dependency on specific wallet implementations
+4. **Have fallback wallets**: Don't depend on a single wallet
+5. **Track wallet issues**: Monitor GitHub, Discord, and community forums
+6. **Consider wallet abstraction**: Reduces dependency on specific wallet implementations
 
 ---
 
@@ -313,13 +313,13 @@ Complete explanations for all table columns:
 | **Rec** | 🟢 / 🟡 / 🔴 / ⚪ | 🟢 = Top half of active developer-fit rows | 🟡 = Middle quartile | 🔴 = Bottom quartile or inactive | ⚪ = Not for developers |
 
 **Special Notes:**
-- † Safe is web app only — requires WalletConnect
+- † Safe is web app only and requires WalletConnect
 - § Brave Wallet is built into Brave browser
 - ‡ Ledger Live is hardware wallet companion
 - ⁂ Argent desktop extension is Starknet-only
 - ~~Strikethrough~~ = was recommended, now inactive
 
-**Tracked EIPs:** EIP-712 (Typed Data), EIP-2612 (Permit), EIP-4337 (Account Abstraction), EIP-5792 (Wallet Call API), EIP-7702 (Set EOA Code) — see [EIP Support Matrix](#-eip-support-matrix)
+**Tracked EIPs:** EIP-712 (Typed Data), EIP-2612 (Permit), EIP-4337 (Account Abstraction), EIP-5792 (Wallet Call API), EIP-7702 (Set EOA Code). See [EIP Support Matrix](#-eip-support-matrix)
 
 ---
 
@@ -452,9 +452,9 @@ See [Hardware Wallet Comparison](./HARDWARE_WALLETS.md) for detailed hardware wa
 | **Argent** | N/A | N/A | N/A | ✅ | ✅ | Mobile + Starknet desktop (WalletConnect) |
 
 **Browser Integration Standards:**
-- **EIP-1193:** Provider API (`window.ethereum`) — standard wallet injection
-- **EIP-2700:** Provider Events (`accountsChanged`, `chainChanged`) — event handling
-- **EIP-6963:** Multi-Wallet Discovery — modern standard for detecting multiple wallets
+- **EIP-1193:** Provider API (`window.ethereum`). Standard wallet injection
+- **EIP-2700:** Provider Events (`accountsChanged`, `chainChanged`). Event handling
+- **EIP-6963:** Multi-Wallet Discovery. Modern standard for detecting multiple wallets
 - **WC v2:** WalletConnect v2 (current standard; v1 deprecated June 2023)
 - **N/A:** Mobile-only or web-app wallets don't inject into browser (use WalletConnect instead)
 
@@ -488,19 +488,19 @@ Detailed EIP support for developers building dApps:
 | **Argent** | ✅ | ✅ | ✅ | ⚠️ Partial | ❌ | ✅ v4 |
 
 **EIP Definitions:**
-- **EIP-712:** Typed structured data hashing and signing (common for permits, orders) — Foundational standard for human-readable message signing
+- **EIP-712:** Typed structured data hashing and signing (common for permits, orders). Foundational standard for human-readable message signing
 - **EIP-2612:** Permit extension for ERC-20 (gasless approvals)
 - **EIP-4337:** Account Abstraction (smart contract wallets, paymasters)
 - **EIP-5792:** Wallet Call API (`wallet_sendCalls` method for batch transactions, atomic operations)
 - **EIP-7702:** Set EOA account code (upgrade EOA to smart account temporarily)
-- **EIP-7730:** Structured Data Clear Signing Format — Proposed by Ledger, currently Draft status. Standardizes JSON format for clear-signing smart contract calls and typed messages. Designed for hardware wallets with limited screen space. **Wallet support status unknown** — too new for widespread adoption (as of Dec 2025)
+- **EIP-7730:** Structured Data Clear Signing Format. Proposed by Ledger, currently Draft status. Standardizes JSON format for clear-signing smart contract calls and typed messages. Designed for hardware wallets with limited screen space. **Wallet support status unknown**: too new for widespread adoption (as of Dec 2025)
 - **Typed Data:** eth_signTypedData version support (v4 is current standard)
 
 **Clear Signing & Safety Features:**
-- **Clear Signing** refers to wallets displaying structured data in human-readable format when users sign messages or transactions, rather than showing opaque hexadecimal strings
-- **EIP-712** is the foundational standard that enables human-readable message signing — all modern wallets support it
+- **Clear Signing** means the wallet shows structured data in human-readable form when users sign messages or transactions, instead of opaque hexadecimal strings
+- **EIP-712** is the foundational standard for human-readable message signing. All modern wallets support it
 - **EIP-7730** builds on EIP-712 by adding formatting metadata for better display (especially important for hardware wallets like Ledger)
-- **Enhanced clear signing:** Rabby offers enhanced domain verification and address highlighting (via EIP-712)
+- **Enhanced clear signing:** Rabby adds domain verification and address highlighting (via EIP-712)
 - **Safety features:** All wallets include phishing protection; Rabby adds transaction simulation and risk checks
 
 **EIP Support Status:**
@@ -509,25 +509,25 @@ Detailed EIP support for developers building dApps:
 - ❌ **No Support:** Wallet does not implement this EIP
 
 **EIP-5792 Partial Support Details:**
-- **MetaMask:** Experimental/limited support — may require specific configurations or extensions
-- **Coinbase:** Partial implementation — supports `wallet_sendCalls` but may have limitations
-- **OKX:** Partial implementation — supports batch transactions via EIP-5792 methods
-- **Safe:** Partial support — smart contract wallets can batch, but EIP-5792 API may be limited
-- **Argent:** Partial support — smart contract wallet batching available, EIP-5792 API support varies
-- **Sequence:** ✅ Full support — native implementation of EIP-5792 `wallet_sendCalls` API
+- **MetaMask:** Experimental/limited support. May require specific configurations or extensions
+- **Coinbase:** Partial implementation. Supports `wallet_sendCalls` but may have limitations
+- **OKX:** Partial implementation. Supports batch transactions via EIP-5792 methods
+- **Safe:** Partial support. Smart contract wallets can batch, but EIP-5792 API may be limited
+- **Argent:** Partial support. Smart contract wallet batching available, EIP-5792 API support varies
+- **Sequence:** ✅ Full support. Native implementation of EIP-5792 `wallet_sendCalls` API
 
 **Developer Notes:**
-- All modern wallets support EIP-712 — use it for permits and orders
-- EIP-2612 (permit) is widely supported — prefer gasless approvals
-- EIP-4337 requires bundler infrastructure — only relevant for smart wallets
-- EIP-5792 is new (2024) — Sequence has full support; MetaMask, Coinbase, OKX, Safe, and Argent have partial support. Standardizes `wallet_sendCalls` for atomic batch transactions.
-- EIP-7702 is cutting edge — MetaMask, Ambire, Trust, and OKX support it ([source](https://github.com/fireblocks-labs/awesome-eip-7702#wallets-support-updates))
+- All modern wallets support EIP-712. Use it for permits and orders
+- EIP-2612 (permit) is widely supported. Prefer gasless approvals
+- EIP-4337 requires bundler infrastructure, so it is only relevant for smart wallets
+- EIP-5792 is new (2024). Sequence has full support. MetaMask, Coinbase, OKX, Safe and Argent have partial support. It standardizes `wallet_sendCalls` for atomic batch transactions.
+- EIP-7702 is supported by MetaMask, Ambire, Trust and OKX ([source](https://github.com/fireblocks-labs/awesome-eip-7702#wallets-support-updates))
 
 ---
 
 ## 🔧 EIP-7702 Wallet Support (Pectra Upgrade)
 
-EIP-7702 allows EOAs (Externally Owned Accounts) to temporarily delegate to smart contract code, enabling features like batching, gas sponsorship, and session keys without converting to a full smart contract wallet.
+EIP-7702 lets an EOA (Externally Owned Account) temporarily delegate to smart contract code. That enables features such as batching, gas sponsorship and session keys without converting to a full smart contract wallet.
 
 ### Wallets with EIP-7702 Support
 
@@ -549,10 +549,10 @@ EIP-7702 allows EOAs (Externally Owned Accounts) to temporarily delegate to smar
 ### Developer Resources
 
 - [EIP-7702 Specification](https://eips.ethereum.org/EIPS/eip-7702)
-- [Awesome EIP-7702](https://github.com/fireblocks-labs/awesome-eip-7702) — Curated list of tools, guides, and implementations
-- [7702 Checker](https://7702checker.azfuller.com/) — Check chain support for EIP-7702
-- [MetaMask Delegation Framework](https://github.com/MetaMask/delegation-framework) — Reference implementation
-- [Viem EIP-7702 Support](https://viem.sh/docs/eip7702) — TypeScript library support
+- [Awesome EIP-7702](https://github.com/fireblocks-labs/awesome-eip-7702): Curated list of tools, guides, and implementations
+- [7702 Checker](https://7702checker.azfuller.com/): Check chain support for EIP-7702
+- [MetaMask Delegation Framework](https://github.com/MetaMask/delegation-framework): Reference implementation
+- [Viem EIP-7702 Support](https://viem.sh/docs/eip7702): TypeScript library support
 
 **Note:** EIP-7702 was activated in Ethereum's Pectra upgrade. Check [7702 Beat](https://7702beat.eth.sh/) for current chain and wallet adoption status.
 
@@ -587,7 +587,7 @@ How accurately do wallets estimate gas and preview transaction effects?
 | **Others** | ⚠️ Basic | ❌ None | ⚠️ Basic | ❌ External | eth_estimateGas |
 
 **Recommendations:**
-- For development: Use **Rabby** or **Safe** — catch issues before mainnet
+- For development: Use **Rabby** or **Safe** to catch issues before mainnet
 - For security-critical txs: Prefer wallets with full asset change preview
 - For approvals: Only Rabby, Safe, Ambire show clear unlimited approval warnings
 
@@ -595,7 +595,7 @@ How accurately do wallets estimate gas and preview transaction effects?
 
 ## 📱 Mobile Deep-linking & Integration
 
-For dApps with mobile support, deep-linking is critical for good UX:
+For dApps with mobile support, deep-linking matters for UX:
 
 | Wallet | Universal Links | Custom Scheme | WC Mobile Link | App Links (Android) |
 |--------|-----------------|---------------|----------------|---------------------|
@@ -636,16 +636,16 @@ Qualitative assessment based on common developer tasks:
 | **Phantom** | ✅ Good | ✅ Good | ✅ Clear | ❌ None | ✅ Active |
 
 **Best for Developers:**
-1. **Safe** — Best documentation, SDK, and AA support
-2. **Coinbase** — Excellent SDK with clear error handling
-3. **Sequence** — Purpose-built for game/app developers
-4. **MetaMask** — Widest ecosystem but fragmented docs
+1. **Safe**: Best documentation, SDK, and AA support
+2. **Coinbase**: Excellent SDK with clear error handling
+3. **Sequence**: Purpose-built for game/app developers
+4. **MetaMask**: Widest ecosystem but fragmented docs
 
 ---
 
 ## 💰 Monetization & Business Model
 
-Understanding how wallets make money helps assess long-term viability and potential conflicts of interest:
+How a wallet makes money affects its long-term viability and its potential conflicts of interest:
 
 | Wallet | Primary Revenue | Funding | Risk Level | Notes |
 |--------|-----------------|---------|------------|-------|
@@ -685,7 +685,7 @@ Understanding how wallets make money helps assess long-term viability and potent
 
 ## 🛡️ Security Features (Tx Simulation & Scam Protection)
 
-Key security features for protecting users from malicious transactions:
+Security features that protect users from malicious transactions:
 
 | Wallet | Tx Simulation | Scam Alerts | Approval Mgmt | Contract Verify | Spending Limits |
 |--------|---------------|-------------|---------------|-----------------|-----------------|
@@ -714,11 +714,11 @@ Key security features for protecting users from malicious transactions:
 - **Spending Limits:** Set daily/weekly transaction limits
 
 **Best for Security:**
-1. ✅ **Rabby** — Built-in simulation + scam detection + approval management
-2. ✅ **Safe** — Tenderly simulation + spending limits + multi-sig
-3. ✅ **Ambire** — Full security suite with spending limits
-4. ✅ **Phantom** — Good simulation and scam protection
-5. ⚠️ **Frame** — Good features but ❌ INACTIVE
+1. ✅ **Rabby**: Built-in simulation + scam detection + approval management
+2. ✅ **Safe**: Tenderly simulation + spending limits + multi-sig
+3. ✅ **Ambire**: Full security suite with spending limits
+4. ✅ **Phantom**: Good simulation and scam protection
+5. ⚠️ **Frame**: Good features but ❌ INACTIVE
 
 **Transaction Simulation Comparison:**
 | Feature | Rabby | Safe | MetaMask | Phantom |
@@ -766,9 +766,9 @@ What data each wallet collects affects user privacy and regulatory compliance:
 - **Analytics:** Telemetry data collection varies; check privacy settings
 
 **Privacy-First Options:**
-1. **Frame** — Desktop only, no default RPC, zero tracking (but ❌ inactive)
-2. **Brave** — Proxies RPC calls, minimal analytics
-3. **Rabby** — Encourages custom RPCs, minimal server-side data
+1. **Frame**: Desktop only, no default RPC, zero tracking (but ❌ inactive)
+2. **Brave**: Proxies RPC calls, minimal analytics
+3. **Rabby**: Encourages custom RPCs, minimal server-side data
 
 ---
 
@@ -828,7 +828,7 @@ WalletBeat tracks detailed technical information not found elsewhere:
 | **Testnets** | Testnet compatibility |
 | **License** | Open Source, Source Visible, Proprietary |
 
-**Gap:** No existing resource tracks release frequency, code quality, or developer experience. This document fills that gap with GitHub metrics and stability analysis.
+**Gap:** The resources above do not track release frequency, code quality or developer experience. This document adds GitHub metrics and stability analysis.
 
 ---
 
@@ -837,7 +837,7 @@ WalletBeat tracks detailed technical information not found elsewhere:
 **Quick Tips:**
 - Use wallet abstraction libraries (wagmi, viem) to avoid locking to one wallet
 - Prioritize: Developer-friendly (Rabby, Safe) → Stable & active (Rainbow, Enkrypt, Trust) → MetaMask (compatibility only)
-- Test with multiple wallets — each has quirks
+- Test with multiple wallets. Each has quirks
 
 ### Use Wallet Abstraction
 
@@ -845,7 +845,7 @@ WalletBeat tracks detailed technical information not found elsewhere:
 bun add wagmi viem
 ```
 
-Abstract wallet dependencies so you're not locked to any single wallet. See [Integration Best Practices](#integration-best-practices) for detailed guidance.
+Abstract wallet dependencies so you are not locked to one wallet. See [Integration Best Practices](#integration-best-practices).
 
 ### Prioritize Wallets in This Order
 

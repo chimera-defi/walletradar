@@ -4,7 +4,7 @@
 
 > **Source of truth note:** Current `Score` and `Rec` values are generated from the visible columns in [HARDWARE_WALLETS.md](./HARDWARE_WALLETS.md) via `scripts/sync_table_scores.js` (`2026-04-visible-columns-v3`). If a long-form section below mentions older numeric scores, trust the main comparison table.
 
-> **TL;DR:** The generated snapshot below mirrors the current main-table ordering and scores. Use it for the latest rankings; the long-form sections below explain security architecture, firmware transparency, and tradeoffs in more detail.
+> **TL;DR:** The generated snapshot below mirrors the main table's order and scores. Use it for the latest rankings. The sections after it explain security architecture, firmware transparency and tradeoffs.
 
 <!-- GENERATED_HARDWARE_SNAPSHOT_START -->
 > **Current generated snapshot:** Keystone 3 Pro (92, ✅ Active, 🟢), ColdCard Mk4 (88, ✅ Active, 🟢), ColdCard Mk5 (86, ✅ Active, 🟢), and ColdCard Q (84, ✅ Active, 🟢). Regenerated from [HARDWARE_WALLETS.md](./HARDWARE_WALLETS.md) by `scripts/sync_table_scores.js` using methodology `2026-04-visible-columns-v3`.
@@ -85,20 +85,20 @@ Complete explanations for all table columns:
 | **KeepKey** | [keepkey/keepkey-firmware](https://github.com/keepkey/keepkey-firmware) | Oct 16, 2026 | 168 | 26 | 15.5% | ⚠️ Slow |
 
 **Code Quality Notes:**
-- ✅ **ColdCard (1.1%):** Very few open issues relative to community size. This does not offset the July 2026 seed-generation advisory (see Security Incidents below).
+- ✅ **ColdCard (1.1%):** Few open issues relative to community size. This does not offset the July 2026 seed-generation advisory (see Security Incidents below).
 - ✅ **BitBox02 (18.5%), Blockstream Jade (20.7%), Specter DIY (21.6%), Krux (22.5%):** Moderate ratios.
-- ⚠️ **SeedSigner (22.8%):** Moderate; large community with many feature requests.
+- ⚠️ **SeedSigner (22.8%):** Moderate. Large community with many feature requests.
 - ⚠️ **Trezor (41.7%):** Higher ratio reflects a large feature set and user base.
-- ⚠️ **Keystone (60.3%):** High; many open issues relative to stars.
-- 🔴 **OneKey Pro (71.9%):** High ratio; the default branch is active again (see Last Commit in the table).
-- ⚠️ **KeepKey:** Activity follows the default branch (`master`), like every other row. Some work also lands on `develop`, which the refresh does not read; firmware v7.14.1 was released Jun 5, 2026. The device is on sale at keepkey.com. It is not abandoned.
+- ⚠️ **Keystone (60.3%):** High. Many open issues relative to stars.
+- 🔴 **OneKey Pro (71.9%):** High ratio. The default branch is active again (see Last Commit in the table).
+- ⚠️ **KeepKey:** Activity follows the default branch (`master`), like every other row. Some work also lands on `develop`, which the refresh does not read. Firmware v7.14.1 was released Jun 5, 2026. The device is on sale at keepkey.com. It is not abandoned.
 
 **Closed Source (no public firmware repos):** Ledger, NGRAVE, Ellipal, SafePal, SecuX, Tangem, BC Vault, GridPlus (checked for a firmware repo on GitHub, 2026-10-15; Bitkey and Cypherock repos are public and listed in the main table)
 
 **Partial firmware, not refresh-tracked:** ERA Wallet ([ERAWLT/ERA-firmware-p](https://github.com/ERAWLT/ERA-firmware-p) and the related repos ERA-bootloader-p, ERA-bootstrapper-p, ERA-apps-p, ERA-crypto-p; last commits Nov 30 to Dec 1, 2025; checked 2026-11-19). The code is source-available (Business Source License 1.1), and the README says it cannot be built independently.
 
 **Firmware Release Patterns:**
-Unlike software wallets where frequent updates can indicate instability, hardware wallet firmware updates are intentionally infrequent for security. Most manufacturers release 2-4 firmware updates per year. This is by design — each update requires extensive security review and user action to install.
+Frequent updates can indicate instability in a software wallet. Hardware wallet firmware updates are infrequent on purpose, for security. Most manufacturers release 2-4 firmware updates per year. Each update requires extensive security review and user action to install.
 
 | Wallet | GitHub releases, Oct 15 2025 to Oct 15 2026 | Pattern |
 |--------|------------------------|---------|
@@ -214,7 +214,7 @@ Secure element, firmware openness, reproducible builds and anti-tamper features 
 
 **Quick Reference:** Score = Security Architecture (34) + Transparency & Maintenance (28) + Usability & Value (32) + Company Track Record (6) = 100 total
 
-Hardware wallet scoring now uses generated values from visible columns in [HARDWARE_WALLETS.md](./HARDWARE_WALLETS.md), consistent with the same "visible columns only" model used across software, cards, and ramps:
+Hardware wallet scores are generated from the visible columns in [HARDWARE_WALLETS.md](./HARDWARE_WALLETS.md). This is the same "visible columns only" model used across software, cards and ramps:
 
 | Category | Weight | Description | Data Sources |
 |----------|--------|-------------|--------------|
@@ -231,7 +231,7 @@ Per-wallet scores are in the [HARDWARE_WALLETS.md](./HARDWARE_WALLETS.md) table.
 
 ## 2026 Security Incidents
 
-Checked 2026-10-15. Primary sources are named; anything only reported by news sites is marked.
+Checked 2026-10-15. Primary sources are named. Anything only reported by news sites is marked.
 
 | Date | Vendor | What happened | Source |
 |------|--------|---------------|--------|
@@ -240,7 +240,7 @@ Checked 2026-10-15. Primary sources are named; anything only reported by news si
 | 2026-08-13 and 2026-09-04 | Trezor | Shipping provider ShipMonk was breached. 13,689 customers affected in the first notice, about 67,000 more US customers added on Sep 4 (80,689 total per Trezor). Names, emails, phone numbers and addresses exposed. Devices, keys and backups not affected. | [Trezor blog](https://trezor.io/blog/news/recent-customer-data-exposed-in-shipping-provider-incident) |
 | 2026-08-17 | BitBox | Dixence update (firmware 9.26.5) fixed two severe firmware flaws found in internal audits; no exploitation reported. BitBox's GitHub release firmware/v9.26.5 (2026-08-17) confirms the release and lists "Security improvements"; the "two severe flaws" detail is from news reports only (UNVERIFIED against BitBox, whose blog was not found on 2026-10-17). | [BitBox release](https://github.com/BitBoxSwiss/bitbox02-firmware/releases/tag/firmware%2Fv9.26.5), [Cointelegraph](https://cointelegraph.com/news/bitbox-patches-severe-wallet-firmware-flaws) |
 
-No 2026 vulnerability reports for Keystone, OneKey, Tangem, Jade or SafePal turned up in searches run on 2026-10-15; this is an absence of search results, not an audit.
+Searches run on 2026-10-15 turned up no 2026 vulnerability reports for Keystone, OneKey, Tangem, Jade or SafePal. This is an absence of search results, not an audit.
 
 ---
 
@@ -248,11 +248,11 @@ No 2026 vulnerability reports for Keystone, OneKey, Tangem, Jade or SafePal turn
 
 **Ledger Recover (May 2023):** Firmware can extract and transmit seed phrase fragments to third-party custodians. Even if "optional," this capability violates the core principle that **private keys should NEVER leave the device**.
 
-- 🔴 Firmware CAN extract seed — attack surface exists
-- 🔴 Requires KYC — links identity to wallet  
+- 🔴 Firmware CAN extract seed, so the attack surface exists
+- 🔴 Requires KYC, which links identity to wallet
 - 🔴 2020 data breach exposed 272K users to phishing/physical threats
 
-**If you must use Ledger:** Always enable passphrase (25th word) — Recover cannot extract this.
+**If you must use Ledger:** Always enable passphrase (25th word). Recover cannot extract it.
 
 ---
 
@@ -286,21 +286,21 @@ Research covered 44 hardware rows (77 field checks). Ten checks across eight row
 ## Resources
 
 ### Manufactured Wallets
-- [Trezor](https://trezor.io/) — [GitHub](https://github.com/trezor)
-- [Keystone](https://keyst.one/) — [GitHub](https://github.com/KeystoneHQ)
-- [BitBox02](https://bitbox.swiss/) — [GitHub](https://github.com/BitBoxSwiss)
-- [Blockstream Jade](https://blockstream.com/jade/) — [GitHub](https://github.com/Blockstream/Jade)
-- [ColdCard](https://coldcard.com/) — [GitHub](https://github.com/Coldcard)
-- [Foundation Passport](https://foundation.xyz/) — [GitHub](https://github.com/Foundation-Devices)
-- [ERA Wallet](https://era-wallet.com/) — [GitHub](https://github.com/ERAWLT)
+- [Trezor](https://trezor.io/): [GitHub](https://github.com/trezor)
+- [Keystone](https://keyst.one/): [GitHub](https://github.com/KeystoneHQ)
+- [BitBox02](https://bitbox.swiss/): [GitHub](https://github.com/BitBoxSwiss)
+- [Blockstream Jade](https://blockstream.com/jade/): [GitHub](https://github.com/Blockstream/Jade)
+- [ColdCard](https://coldcard.com/): [GitHub](https://github.com/Coldcard)
+- [Foundation Passport](https://foundation.xyz/): [GitHub](https://github.com/Foundation-Devices)
+- [ERA Wallet](https://era-wallet.com/): [GitHub](https://github.com/ERAWLT)
 
 ### DIY Signing Devices
-- [SeedSigner](https://seedsigner.com/) — [GitHub](https://github.com/SeedSigner/seedsigner) — Raspberry Pi-based
-- [Specter DIY](https://specter.solutions/hardware/) — [GitHub](https://github.com/cryptoadvance/specter-diy) — ESP32-based
-- [Krux](https://selfcustody.github.io/krux/) — [GitHub](https://github.com/selfcustody/krux) — M5StickV/similar
+- [SeedSigner](https://seedsigner.com/): [GitHub](https://github.com/SeedSigner/seedsigner), Raspberry Pi-based
+- [Specter DIY](https://specter.solutions/hardware/): [GitHub](https://github.com/cryptoadvance/specter-diy), ESP32-based
+- [Krux](https://selfcustody.github.io/krux/): [GitHub](https://github.com/selfcustody/krux), M5StickV/similar
 
 ### Verification & Research
-- [WalletScrutiny](https://walletscrutiny.com/) — Open source verification
+- [WalletScrutiny](https://walletscrutiny.com/): Open source verification
 - [Bitcoin Wiki - Hardware Wallets](https://en.bitcoin.it/wiki/Hardware_wallet)
 
 ---
