@@ -321,7 +321,7 @@ export default async function DocumentPage({ params: paramsPromise }: PageProps)
                       <a href={`${brand.baseUrl}/merchant-center.xml`} className="text-sky-700 dark:text-sky-400 hover:text-sky-300 underline">
                         merchant-center.xml
                       </a>
-                      {' — Verified USD pricing for hardware wallets. Exclusions: '}
+                      {': verified USD pricing for hardware wallets. Exclusions: '}
                       <a href="https://github.com/chimera-defi/walletradar/blob/main/docs/MERCHANT_FEED.md" className="text-sky-700 dark:text-sky-400 hover:text-sky-300 underline" target="_blank" rel="noopener noreferrer">
                         MERCHANT_FEED.md
                       </a>

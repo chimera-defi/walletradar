@@ -45,7 +45,7 @@ A perp DEX lets you trade perpetual futures from your own wallet, without a cent
 
 **Notes:**
 - † tradeXYZ is a market deployer on Hyperliquid (HIP-3) and lists stocks, indices and commodities, not BTC. Markets in "growth mode" charge a tenth of these fees (0.009% taker, 0.003% maker).
-- ‡ Lighter's standard account is free for regular orders; TWAP and other advanced orders and RFQ trades pay 0.01%. Its premium account charges 0.028% taker and 0.004% maker for lower latency.
+- ‡ Lighter's standard account is free for regular orders. TWAP and other advanced orders and RFQ trades pay 0.01%. Its premium account charges 0.028% taker and 0.004% maker for lower latency.
 - § Veranta (renamed from Avantis) charges the side that adds to the open-interest imbalance 0.045% and the side that reduces it 0.001%. Its fee-schedule page swaps the maker and taker labels, so we leave Maker open.
 - ¶ Hibachi's docs give 7x to 20x leverage tiers; its market API returns 30x for BTC.
 - ‖ Vest's PerpDexList page shows 0 markets tracked next to the volume figure, so treat it as unconfirmed.
@@ -55,13 +55,13 @@ A perp DEX lets you trade perpetual futures from your own wallet, without a cent
 ## How to Choose
 
 - **Deepest liquidity:** Hyperliquid, with about 37% of the open interest PerpDexList tracks. tradeXYZ, second at ~$3.88B, runs on Hyperliquid too.
-- **Lowest fees:** Variational (0% on both sides), Lighter (0% on regular orders on the standard account) and Paradex (0% for Retail). Among venues that charge fees, Vest Markets lists the lowest standard taker fee at 0.01%; tradeXYZ markets in growth mode charge 0.009%.
+- **Lowest fees:** Variational (0% on both sides), Lighter (0% on regular orders on the standard account) and Paradex (0% for Retail). Among venues that charge fees, Vest Markets lists the lowest standard taker fee at 0.01%. tradeXYZ markets in growth mode charge 0.009%.
 - **Stocks and indices:** tradeXYZ and Ondo Perps.
 - **On Solana:** Pacifica and Phoenix. **On Base:** Veranta, and Gains Network among others. **On Arbitrum:** Variational, GMX, Gains Network.
-- **Pool-based (no order book):** GMX, Gains Network and Veranta trade against a vault at an oracle price, so there is no spread from an order book; fees are charged on open and close.
+- **Pool-based (no order book):** GMX, Gains Network and Veranta trade against a vault at an oracle price, so there is no spread from an order book. Fees are charged on open and close.
 - **US users:** 9 of the 20 bar US persons in their terms, and none of the rest confirmed US access on the pages we read.
 
-Perpetual futures use leverage: a position is closed automatically (liquidated) when its margin runs out.
+Perpetual futures use leverage. A position is closed automatically (liquidated) when its margin runs out.
 
 ## Sources
 
