@@ -1,4 +1,4 @@
-# Perp DEX Comparison
+# Crypto Perp List: Perp DEX Comparison
 
 A perp DEX lets you trade perpetual futures from your own wallet, without a centralised exchange holding your funds. **Hyperliquid has the most open interest**: about $5.40B of open interest out of $14.70B across the 47 venues [PerpDexList](https://perpdexlist.com/) tracked on December 5, 2026. **Lighter, Variational and Paradex (Retail)** charge 0% on regular orders on their standard accounts. **Ondo Perps and tradeXYZ** list stock and index perps.
 

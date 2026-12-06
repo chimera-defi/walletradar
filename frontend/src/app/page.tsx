@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, Shield, Cpu, BookOpen, CheckCircle, GitCompare, ArrowLeftRight, FileText, Lock, Eye, UserX, Database, CreditCard, Sparkles, Smartphone, HardDrive, ArrowUpDown, TrendingUp, Landmark, Rocket } from 'lucide-react';
+import { ArrowRight, Shield, Cpu, BookOpen, CheckCircle, GitCompare, ArrowLeftRight, FileText, Lock, Eye, UserX, Database, CreditCard, Sparkles, Smartphone, HardDrive, ArrowUpDown, LineChart, Landmark, Rocket } from 'lucide-react';
 import { Github } from '@/components/BrandIcons';
 import { getAllDocuments } from '@/lib/markdown';
 import { getAllArticles } from '@/lib/articles';
@@ -334,10 +334,10 @@ export default function HomePage() {
               </Link>
               <Link
                 href="/docs/perp-dexes"
-                className="inline-flex w-full items-center justify-center gap-2 border border-rose-500/40 bg-rose-500/10 hover:border-rose-400 hover:bg-rose-500/20 text-rose-700 dark:text-rose-300 font-medium px-4 py-2 rounded-lg transition-colors sm:w-auto sm:justify-start"
+                className="inline-flex w-full items-center justify-center gap-2 border border-sky-500/40 bg-sky-500/10 hover:border-sky-400 hover:bg-sky-500/20 text-sky-700 dark:text-sky-300 font-medium px-4 py-2 rounded-lg transition-colors sm:w-auto sm:justify-start"
               >
-                <TrendingUp className="h-4 w-4" />
-                Perp DEXes
+                <LineChart className="h-4 w-4" />
+                Crypto perp list: 20 perp DEXes compared
               </Link>
               <Link
                 href="/docs/lending"
@@ -454,7 +454,7 @@ export default function HomePage() {
       {/* Browse Categories */}
       <section className="container mx-auto max-w-7xl px-4 md:px-6 pb-12 md:pb-16">
         <h2 className="text-2xl font-bold text-foreground mb-6">Browse All Comparisons</h2>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
           <Link
             href="/docs/software-wallets"
             className="glass-card-hover p-4 text-center group"
@@ -491,9 +491,9 @@ export default function HomePage() {
             href="/docs/perp-dexes"
             className="glass-card-hover p-4 text-center group"
           >
-            <TrendingUp className="h-8 w-8 mx-auto mb-2 text-rose-700 dark:text-rose-400" />
-            <h3 className="font-semibold text-foreground group-hover:text-rose-400 transition-colors">Perp DEXes</h3>
-            <p className="text-xs text-muted-foreground mt-1">Crypto perp DEX list</p>
+            <LineChart className="h-8 w-8 mx-auto mb-2 text-sky-700 dark:text-sky-400" />
+            <h3 className="font-semibold text-foreground group-hover:text-sky-400 transition-colors">Crypto Perp List</h3>
+            <p className="text-xs text-muted-foreground mt-1">20 perp DEXes compared</p>
           </Link>
           <Link
             href="/docs/lending"
