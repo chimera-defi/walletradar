@@ -72,7 +72,7 @@ Wallet Radar is **educational research only**. We do NOT:
 ## Common Questions
 
 **Q: Are you affiliated with any wallet providers?**
-A: No provider can pay for ranking or inclusion. Some "visit site" links may be affiliate links: if you buy or sign up through one, Wallet Radar may earn a commission at no extra cost to you. Each one is marked "paid link". Scores never use which links pay, and an automated test checks it.
+A: No provider can pay for ranking or inclusion. Some "visit site" links may be affiliate links. If you buy or sign up through one, Wallet Radar may earn a commission at no extra cost to you. Each one is marked "paid link". Scores never use which links pay, and an automated test checks it.
 
 **Q: Why was I warned about phishing?**
 A: This is a false positive. Chrome's Safe Browsing uses heuristics that sometimes flag new educational sites about wallets and cryptocurrencies by mistake. It is NOT a security issue with our site. We do NOT phish for passwords, collect wallets or have login pages. See our [security information](/.well-known/security.txt) to verify.

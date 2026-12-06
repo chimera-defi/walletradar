@@ -69,7 +69,7 @@ Fees are the biggest friction point for users. They typically consist of three p
 
 ### 3. Supported Chains
 *   **Transak & MoonPay:** Support the widest range of long-tail assets and chains (L1s, L2s, some L3s).
-*   **Coinbase Pay:** Strong integration with Coinbase products (Base, Ethereum, Solana, Bitcoin, and Coinbase-supported chains).
+*   **Coinbase Pay:** Strong Coinbase ecosystem integration (Base, Ethereum, Solana, Bitcoin, and Coinbase-supported chains).
 *   **Ramp:** Strong focus on Ethereum L2s (Arbitrum, Optimism, zkSync, Base).
 *   **Stripe:** More conservative asset list (mostly majors: BTC, ETH, SOL, USDC).
 *   **Modern Treasury:** Enterprise payment infrastructure with crypto capabilities, primarily US-focused.
@@ -265,7 +265,7 @@ Why this model:
 - **Website:** [docs.cdp.coinbase.com/onramp](https://docs.cdp.coinbase.com/onramp/introduction/welcome)
 - Now branded Coinbase Onramp (developer docs: docs.cdp.coinbase.com/onramp). Available in all countries Coinbase operates in except Japan; debit cards in the US plus 90+ countries, credit cards in 90 countries excluding the US, ACH US only
 - Guest checkout (debit card, Apple Pay) via the hosted widget was deprecated on 2026-06-30
-- Close integration with Coinbase products
+- Close integration with the Coinbase ecosystem
 - Strong Base L2 support
 - Excellent SDK and documentation
 - Medium fees

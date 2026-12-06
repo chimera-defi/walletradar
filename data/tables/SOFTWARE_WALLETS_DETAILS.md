@@ -828,7 +828,7 @@ WalletBeat tracks detailed technical information not found elsewhere:
 | **Testnets** | Testnet compatibility |
 | **License** | Open Source, Source Visible, Proprietary |
 
-**Gap:** The resources above do not track release frequency, code quality or developer experience. This document adds GitHub metrics and stability analysis.
+**Gap:** No existing resource tracks release frequency, code quality or developer experience. This document fills that gap with GitHub metrics and stability analysis.
 
 ---
 
