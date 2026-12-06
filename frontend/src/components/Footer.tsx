@@ -53,7 +53,7 @@ export function Footer() {
               </li>
               <li>
                 <Link href="/docs/perp-dexes" className="text-muted-foreground hover:text-foreground">
-                  Perp DEXes
+                  Perp List
                 </Link>
               </li>
               <li>
