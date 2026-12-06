@@ -51,7 +51,7 @@ const DOCUMENT_CONFIG: Record<string, Omit<MarkdownDocument, 'slug' | 'content'>
   },
   'data/tables/PERP_DEXES.md': {
     title: 'Crypto Perp List: 20 Perp DEXes Compared (Hyperliquid, Lighter, Aster, dYdX)',
-    description: 'Perpetual futures DEXes compared by taker and maker fees, open interest, max leverage, chain and US access: Hyperliquid, Lighter, Aster, dYdX and more.',
+    description: 'Perpetual futures DEXes compared by taker and maker fees, open interest, 24h volume, airdrop status, max leverage, chain and US access: Hyperliquid, Lighter, Aster, dYdX and more.',
     category: 'comparison',
     order: 5.5,
   },
