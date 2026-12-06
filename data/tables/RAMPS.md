@@ -102,7 +102,7 @@
 
 ---
 
-> ⚠️ **Data Accuracy Note:** Fees, coverage and availability change often. Values marked with "~" are estimates from available documentation. Check fees and country counts with the provider before you integrate.
+> ⚠️ **Data Accuracy Note:** Fees, coverage and availability change often. Values marked with "~" are estimates from available documentation. Before you integrate, check fees, coverage, availability and country counts on the provider's official website.
 
 ---
 
@@ -150,7 +150,7 @@ Yes. Legitimate ramps are regulated checkouts, so KYC is normal. What varies is 
 
 ### Can I integrate a crypto ramp into my dApp?
 
-Yes. The strongest developer options are **Coinbase Pay**, **Stripe**, **Ramp**, **Transak**, **Sardine** and **Alchemy Pay**. The choice depends less on `SDK vs widget` than on three things: who owns KYC, how much UI control you need, and whether your users already use an exchange.
+Yes. The strongest developer options are **Coinbase Pay**, **Stripe**, **Ramp**, **Transak**, **Sardine** and **Alchemy Pay**. The choice depends less on `SDK vs widget` than on KYC ownership, UI control and whether your users already use an exchange.
 
 ### What payment methods do crypto ramps accept?
 

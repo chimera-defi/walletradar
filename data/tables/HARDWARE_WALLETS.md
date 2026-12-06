@@ -52,7 +52,7 @@
 *\* DIY wallets: the price varies with the components bought. Self-assembly required.*
 *‡ Price UNVERIFIED on 2026-10-17: ColdCard Mk4 is not sold any more (coldcard.com/mk4: "replaced by Mk5") and has no current price, so ~$160 is the previous value. Arculus ~$60 is the current sale price on getarculus.com (list $99), read from the product page on 2026-10-17.*
 *Prices re-checked 2026-12-05 during Black Friday sales; list prices kept.*
-*Prices are USD from official stores on 2026-10-15. BitBox02, BitBox02 Nova, Cypherock X1 Standard, imKey Pro, Jade Core and OneKey Pro 2 were read on 2026-10-17. A cell shows € when the store sells in euros and no USD price was available: Keycard, Passport Prime, Bitkey, BC Vault, and BitBox02 and Nova at €149 and €175 on shop.bitbox.swiss. A euro price is scored by face value, like a USD amount. Blockstream Jade is on sale at $67 (list $79). Jade Plus is $149 plastic, $169 metal.*
+*Prices are USD from official stores on 2026-10-15. BitBox02, BitBox02 Nova, Cypherock X1 Standard, imKey Pro, Jade Core and OneKey Pro 2 were read on 2026-10-17. A cell shows € when the store sells in euros and no USD price was available: Keycard, Passport Prime, Bitkey, BC Vault, BitBox02 and BitBox02 Nova. BitBox02 and Nova are €149 and €175 on shop.bitbox.swiss. A euro price is scored by face value, like a USD amount. Blockstream Jade is on sale at $67 (list $79). Jade Plus is $149 plastic, $169 metal.*
 *Cypherock X1 Standard $179 is the sale price (list $209, cypherock.com/shop). Keycard Shell €129 is the sale price (regular €149, keycard.tech). imKey Pro is $109.99 (shop.imkey.im). Jade Core is $99 on blockstream.com/jade and store.blockstream.com/products/blockstream-jade-core. The page lists USB-C, Bluetooth and a 1.9" LCD but no camera or air-gap feature, so Air-Gap reads ❌. OneKey Pro 2 ($299, onekey.so/products/onekey-pro-2/) is partial data. The page lists 4 EAL6+ secure elements, Bluetooth, NFC, USB-C and Air-Gap, and says all software and firmware are open source. No public Pro 2 firmware repo was identified, so GitHub and Activity are TBD. Air-Gap is ❌ to match the existing OneKey Pro row. The vendor spec table lists camera-based QR signing, which is included in Connectivity.*
 *Jade and Jade Plus use a "virtual secure element" (open-source blind oracle) instead of a physical chip, so the Secure Elem cell reads None.*
 *Activity follows the linked firmware repo (default-branch commits; the weekly refresh sets the Activity and Last Commit cells). OneKey Classic 1S rows link the `firmware` repo, so they read Inactive even though the device is still sold. Discontinued devices (Passport Core, Ledger Nano S) are set to Inactive.*
@@ -153,7 +153,7 @@ Choose **Trezor** for transparent firmware, easier browser-wallet integrations a
 
 ### What is the most secure hardware wallet?
 
-For isolated signing, the strongest options in this list are **Keystone 3 Pro**, the **ColdCard** line (after migrating any seed made on affected firmware) and **Blockstream Jade** in QR mode. For a balance of transparency and mainstream usability, the **Trezor Safe** line is a strong choice.
+For isolated signing, the strongest options in this list are **Keystone 3 Pro**, the **ColdCard** line and **Blockstream Jade** in QR mode. For ColdCard, first migrate any seed made on affected firmware. For a balance of transparency and mainstream usability, the **Trezor Safe** line is a strong choice.
 
 ### What is the best budget hardware wallet?
 
@@ -169,7 +169,7 @@ Air-gapped wallets do not sign over a direct USB or Bluetooth connection. They p
 
 ### Are open source hardware wallets safer?
 
-Usually yes. Public firmware can be audited, which supports long-term trust. The community can inspect how signing, updates and recovery work. Closed or partly closed devices are usable, but they require more trust in the vendor.
+Usually yes. Public firmware can be audited, which supports long-term trust. The community can inspect how signing, updates and recovery work. Closed or partly closed devices can be usable, but they require more trust in the vendor.
 
 ### Can I use a hardware wallet with my phone?
 
