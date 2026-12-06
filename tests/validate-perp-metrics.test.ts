@@ -68,6 +68,13 @@ describe('validate_perp_metrics', () => {
     expect(v.validateMetric(rec({ ...base, independent: indv('2025-01-01', true) }), 'volume_24h', NOW).state).toBe('UNCONFIRMED');
     expect(v.validateMetric(rec({ ...base, independent: indv('2026-12-06T05:50:00Z', true) }), 'volume_24h', NOW).state).toBe('ESTIMATED');
   });
+  it('a fresh, agreeing but unmatched independent source does not confirm; a future-dated one does not either', () => {
+    const base = { market_count: 0, volume_24h: vol(8.15e9), open_interest: oi(72e6) };
+    const indv = (at: string, matched: boolean) => ({ volume_24h: { value: 8e9, observed_at: at, source: 'i', timestamp_matched: matched } });
+    expect(v.validateMetric(rec({ ...base, independent: indv('2026-12-06T05:50:00Z', false) }), 'volume_24h', NOW).state).toBe('UNCONFIRMED');
+    expect(v.validateMetric(rec({ ...base, independent: indv('2030-01-01', true) }), 'volume_24h', NOW).state).toBe('UNCONFIRMED');
+    expect(v.validateMetric(rec({ ...base, independent: indv('2026-12-06T06:03:00Z', true) }), 'volume_24h', NOW).state).toBe('ESTIMATED');
+  });
   it('checkTable rejects publishing a failed metric and a mismatched valid one', () => {
     const data = { venues: [rec({ venue: 'Vest', market_count: 0, aggregate_only: true, volume_24h: vol(8.15e9) })] };
     const { results } = v.validateAll(data, NOW);

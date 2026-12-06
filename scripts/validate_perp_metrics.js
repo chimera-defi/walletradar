@@ -17,6 +17,7 @@ const T = {
   staleHours: 24, skewMinutes: 60, jump: 5,
   ratioWarn: 20, ratioFail: 50, // 24h volume / open interest
   divWarn: 0.25, divFail: 1.0, // cross-source, relative to the independent value
+  clockMs: 5 * 60000, // tolerated clock skew for observations dated after now
   sumWarn: 0.05, sumFail: 0.2, // aggregate vs sum of constituents
 };
 const FAIL_STATES = new Set(['STALE', 'CONFLICTING', 'UNCONFIRMED']);
@@ -48,7 +49,7 @@ function validateMetric(rec, key, now, { previous } = {}) {
   const ind = rec.independent && rec.independent[key];
   // Confirmed needs agreement AND a matched, fresh independent timestamp; a stale or unmatched value only warns.
   const indAt = ind && span(ind.observed_at);
-  const confirmed = !!(ind && ind.timestamp_matched && indAt && (now - indAt[1]) / 3600000 <= T.staleHours && rel(m.value, ind.value) <= T.divWarn);
+  const confirmed = !!(ind && ind.timestamp_matched && indAt && (now - indAt[1]) / 3600000 <= T.staleHours && indAt[0] - now <= T.clockMs && rel(m.value, ind.value) <= T.divWarn);
   const at = span(m.observed_at);
   if (!at) fail('UNCONFIRMED', `observed_at "${m.observed_at}" is not a date`);
   else if ((now - at[1]) / 3600000 > T.staleHours) fail('STALE', `observed ${m.observed_at}, older than ${T.staleHours}h`);
