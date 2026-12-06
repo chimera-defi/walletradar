@@ -2,6 +2,10 @@
 
 Status changes, recommendation changes, data corrections and docs changes. Newest first within each section.
 
+## 2026-12-06
+
+- **Perp DEX volume: Vest withheld, Hyperliquid split, checks added.** Vest Markets' 24h volume ($8.15B, 113x its open interest, 0 markets tracked) is now N/A; independent trackers show about $35–53M a day. The Hyperliquid row is now "Hyperliquid Core" and tradeXYZ (HIP-3 dex `xyz`) is listed as its child, so the two are not added together. `data/tables/perp_metrics.json` records the time, window and scope of each figure, and `scripts/validate_perp_metrics.js` (with tests) fails a figure that has 0 tracked markets, an implausible volume/OI ratio, a conflicting second source, stale data or a jump above 5x. Open interest (Dec 5) and volume (Dec 6) were read on different days, so there is no turnover ratio or volume ranking.
+
 ## 2026-12-05
 
 - **New section: Launchpads.** `/docs/launchpads/` compares 8 token launchpads (clanker, Flap, Meteora DBC, Montra, Pons, pump.fun, Raydium LaunchLab, StonkFun) by chain, launch model, cost to create, trading fee, creator share, graduation, US access and token, read from each launchpad's own docs on 2026-12-05. Picked from the largest by fees in DefiLlama's Launchpad category (selection only). No scores. Each launchpad has an empty affiliate slot in `outbound-links.json`. Added to the footer, sitemap, `llms.txt` and the freshness check; not to the top nav, which is full at 1280 wide.

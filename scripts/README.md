@@ -250,6 +250,14 @@ Add or update the row in `data/tables/HARDWARE_WALLETS.md`. Public firmware repo
 - `bun` (or `node`) for the `.js` scripts
 - `python3` for `generate_merchant_feed.py`, `validate_merchant_feed.py` and `verify-ramps.py`
 
+### `validate_perp_metrics.js` (Perp DEX number checks)
+
+Checks `data/tables/perp_metrics.json` (time, window, scope, namespace and second source per figure) and that `PERP_DEXES.md` shows N/A wherever a figure fails (0 tracked markets, volume/OI above 50x, conflicting source, stale over 24h, 5x jump). Covered by `tests/validate-perp-metrics.test.ts`.
+
+```bash
+bun scripts/validate_perp_metrics.js [--now ISO] [--json]
+```
+
 ### `check_freshness.js` (Table freshness)
 
 Reads each table's `**Last Updated:**` line and reports age in days. Warns past 30 days; `--strict` exits 1 past 90 days or when the line is missing. Runs monthly in `external-links.yml`.
