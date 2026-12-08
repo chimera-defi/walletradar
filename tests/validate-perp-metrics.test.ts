@@ -4,21 +4,27 @@ import fs from 'node:fs';
 
 const require = createRequire(import.meta.url);
 const v = require('../scripts/validate_perp_metrics.js');
+const hardening = require('./perp-metrics-hardening.cjs');
+describe('perp validator hardening', () => {
+  for (const [name, run] of Object.entries(hardening)) {
+    it(name, () => (run as (validator: typeof v) => void)(v));
+  }
+});
 const NOW = Date.parse('2026-12-06T06:00:00Z');
 const vol = (value: number, at = '2026-12-06T05:45:00Z') => ({ value, observed_at: at, source: 's', window: 'rolling-24h' });
 const oi = (value: number, at = '2026-12-06T05:45:00Z') => ({ value, observed_at: at, source: 's', window: 'snapshot' });
 const rec = (o: object = {}) => ({ venue: 'X', namespace: { platform: 'x', namespace: '', parent: null }, scope: 'venue', market_count: 10, open_interest: oi(72e6), volume_24h: vol(100e6), ...o });
 
 describe('validate_perp_metrics', () => {
-  it('fails Vest-like rows: 0 markets and 113x volume/OI render N/A', () => {
+  it('withholds a Vest-like 0-market volume without using quarantined OI in the ratio', () => {
     const r = v.validateMetric(rec({ market_count: 0, volume_24h: vol(8.15e9) }), 'volume_24h', NOW);
     expect(r.state).toBe('UNCONFIRMED');
-    expect(r.issues.filter((i: string) => i.startsWith('FAIL')).length).toBe(2);
+    expect(r.issues).toEqual([expect.stringMatching(/^FAIL.*0 tracked markets/)]);
     expect(v.render(8.15e9, r.state)).toBe('N/A');
   });
   it('allows 0 markets for a documented aggregate-only source, or a fresh matched independent source within 25%', () => {
     expect(v.validateMetric(rec({ market_count: 0, aggregate_only: true }), 'open_interest', NOW).state).toBe('ESTIMATED');
-    const ind = { open_interest: { value: 70e6, observed_at: '2026-12-06T05:50:00Z', source: 'i', timestamp_matched: true } };
+    const ind = { open_interest: { value: 70e6, observed_at: '2026-12-06T05:50:00Z', source: 'i', window: 'snapshot', timestamp_matched: true } };
     expect(v.validateMetric(rec({ market_count: 0, independent: ind }), 'open_interest', NOW).state).toBe('ESTIMATED');
   });
   it('warns above 20x and fails above 50x volume/OI', () => {
@@ -26,7 +32,7 @@ describe('validate_perp_metrics', () => {
     expect(v.validateMetric(rec({ volume_24h: vol(72e6 * 60) }), 'volume_24h', NOW).state).toBe('UNCONFIRMED');
   });
   it('cross-source: >25% warns, >100% fails only when timestamp-matched, within 25% and matched is VERIFIED', () => {
-    const ind = (value: number, matched: boolean) => ({ volume_24h: { value, observed_at: '2026-12-06T05:50:00Z', source: 'i', timestamp_matched: matched } });
+    const ind = (value: number, matched: boolean) => ({ volume_24h: { value, observed_at: '2026-12-06T05:50:00Z', source: 'i', window: 'rolling-24h', timestamp_matched: matched } });
     expect(v.validateMetric(rec({ independent: ind(60e6, true) }), 'volume_24h', NOW).state).toBe('ESTIMATED');
     expect(v.validateMetric(rec({ independent: ind(30e6, false) }), 'volume_24h', NOW).state).toBe('ESTIMATED');
     expect(v.validateMetric(rec({ independent: ind(30e6, true) }), 'volume_24h', NOW).state).toBe('CONFLICTING');
@@ -38,10 +44,10 @@ describe('validate_perp_metrics', () => {
     const prev = { value: 10e6, observed_at: '2026-12-05' };
     expect(v.validateMetric(rec(), 'volume_24h', NOW, { previous: prev }).state).toBe('UNCONFIRMED');
   });
-  it('skew over 60 minutes (or a date-only day far away) disables turnover', () => {
-    expect(v.turnoverAllowed(rec())).toBe(true);
-    expect(v.turnoverAllowed(rec({ open_interest: oi(72e6, '2026-12-05') }))).toBe(false);
-    expect(v.turnoverAllowed(rec({ open_interest: oi(72e6, '2026-12-06') }))).toBe(true);
+  it('skew or date-only precision disables turnover', () => {
+    expect(v.turnoverAllowed(rec(), NOW)).toBe(true);
+    expect(v.turnoverAllowed(rec({ open_interest: oi(72e6, '2026-12-05') }), NOW)).toBe(false);
+    expect(v.turnoverAllowed(rec({ open_interest: oi(72e6, '2026-12-06') }), NOW)).toBe(false);
   });
   it('skewed OI and volume timestamps skip the volume/OI ratio instead of failing on it', () => {
     const skewed = rec({ open_interest: oi(72e6, '2026-12-05'), volume_24h: vol(72e6 * 60) });
@@ -58,22 +64,22 @@ describe('validate_perp_metrics', () => {
     const xyz = rec({ venue: 'xyz', namespace: { platform: 'hl', namespace: 'xyz', parent: 'hl' } });
     expect(v.validateAll({ venues: [hl, xyz] }, NOW).aggregateIssues.join()).toMatch(/double count/);
     expect(v.validateAll({ venues: [{ ...hl, scope: 'core' }, xyz] }, NOW).aggregateIssues).toEqual([]);
-    const agg = { venues: [rec()], aggregates: [{ name: 'all', key: 'open_interest', total: 100e6, venues: ['X'] }] };
+    const agg = { venues: [rec()], aggregates: [{ name: 'all', key: 'open_interest', total: 100e6, observed_at: '2026-12-06T05:45:00Z', window: 'snapshot', venues: ['X'] }] };
     expect(v.validateAll(agg, NOW).aggregateIssues[0]).toMatch(/^FAIL all/);
   });
   it('a stale or unmatched independent value does not confirm a 0-market 113x row', () => {
     const base = { market_count: 0, volume_24h: vol(8.15e9), open_interest: oi(72e6) };
-    const indv = (at: string, matched: boolean) => ({ volume_24h: { value: 8e9, observed_at: at, source: 'i', timestamp_matched: matched } });
+    const indv = (at: string, matched: boolean) => ({ volume_24h: { value: 8e9, observed_at: at, source: 'i', window: 'rolling-24h', timestamp_matched: matched } });
     expect(v.validateMetric(rec({ ...base, independent: indv('2025-01-01', false) }), 'volume_24h', NOW).state).toBe('UNCONFIRMED');
     expect(v.validateMetric(rec({ ...base, independent: indv('2025-01-01', true) }), 'volume_24h', NOW).state).toBe('UNCONFIRMED');
     expect(v.validateMetric(rec({ ...base, independent: indv('2026-12-06T05:50:00Z', true) }), 'volume_24h', NOW).state).toBe('ESTIMATED');
   });
   it('a fresh, agreeing but unmatched independent source does not confirm; a future-dated one does not either', () => {
     const base = { market_count: 0, volume_24h: vol(8.15e9), open_interest: oi(72e6) };
-    const indv = (at: string, matched: boolean) => ({ volume_24h: { value: 8e9, observed_at: at, source: 'i', timestamp_matched: matched } });
+    const indv = (at: string, matched: boolean) => ({ volume_24h: { value: 8e9, observed_at: at, source: 'i', window: 'rolling-24h', timestamp_matched: matched } });
     expect(v.validateMetric(rec({ ...base, independent: indv('2026-12-06T05:50:00Z', false) }), 'volume_24h', NOW).state).toBe('UNCONFIRMED');
     expect(v.validateMetric(rec({ ...base, independent: indv('2030-01-01', true) }), 'volume_24h', NOW).state).toBe('UNCONFIRMED');
-    expect(v.validateMetric(rec({ ...base, independent: indv('2026-12-06T06:03:00Z', true) }), 'volume_24h', NOW).state).toBe('ESTIMATED');
+    expect(v.validateMetric(rec({ ...base, independent: indv('2026-12-06T06:03:00Z', true) }), 'volume_24h', NOW).state).toBe('UNCONFIRMED');
   });
   it('checkTable rejects publishing a failed metric and a mismatched valid one', () => {
     const data = { venues: [rec({ venue: 'Vest', market_count: 0, aggregate_only: true, volume_24h: vol(8.15e9) })] };
@@ -88,8 +94,8 @@ describe('validate_perp_metrics', () => {
     const xyz = rec({ venue: 'xyz', namespace: { platform: 'hl', namespace: 'xyz', parent: 'hl' } });
     expect(v.validateNamespaces([hl, xyz])).toEqual([]);
     expect(v.validateNamespaces([xyz]).length).toBe(1);
-    expect(() => v.aggregate([hl, xyz], 'open_interest')).toThrow(/double count/);
-    expect(v.aggregate([{ ...hl, scope: 'core' }, xyz], 'open_interest')).toBe(144e6);
+    expect(() => v.aggregate([hl, xyz], 'open_interest', NOW)).toThrow(/double count/);
+    expect(v.aggregate([{ ...hl, scope: 'core' }, xyz], 'open_interest', NOW)).toBe(144e6);
   });
   it('aggregate vs sum of constituents: >5% warn, >20% fail', () => {
     expect(v.checkConstituents(100, [60, 41])).toBe('ok');

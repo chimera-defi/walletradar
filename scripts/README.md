@@ -252,10 +252,17 @@ Add or update the row in `data/tables/HARDWARE_WALLETS.md`. Public firmware repo
 
 ### `validate_perp_metrics.js` (Perp DEX number checks)
 
-Checks `data/tables/perp_metrics.json` (time, window, scope, namespace and second source per figure) and that `PERP_DEXES.md` shows N/A wherever a figure fails (0 tracked markets, volume/OI above 50x, conflicting source, stale over 24h, 5x jump). Covered by `tests/validate-perp-metrics.test.ts`.
+Checks `data/tables/perp_metrics.json` and requires `PERP_DEXES.md` to show N/A for failed metrics. Values must be finite and non-negative. Open interest uses `snapshot` and volume uses `rolling-24h`.
+
+- Default clock: end of the file's `as_of` UTC day. Use `--now` with an explicit ISO offset for live freshness. A primary timestamp up to 5 minutes ahead is warning-only and display-only. Later points (and future date-only records) are withheld. Date-only records can be displayed but cannot verify, support turnover or be summed.
+- `VERIFIED` needs a distinct, comparable source with its own `window`, `timestamp_matched: true`, two exact non-future timestamps no more than 24h old and within 60 minutes, and agreement within 25%. Ineligible comparisons warn without confirming or vetoing a value. Turnover needs two publishable, time-aligned metrics and positive open interest.
+- Optional `perp_metrics.history.json` jump checks use the prior UTC day only. Optional `aggregates` entries are `{ name, key, total, observed_at, window, venues }`. Members must be unique, known, publishable and in disjoint scopes, and all exact observations, including the total, must fit within one 60-minute span. The comparison table itself is not a published aggregate.
 
 ```bash
 bun scripts/validate_perp_metrics.js [--now ISO] [--json]
+bunx vitest run tests/validate-perp-metrics.test.ts
+node --test tests/perp-metrics-hardening.cjs
+node tests/perp-metrics-mutations.cjs
 ```
 
 ### `check_freshness.js` (Table freshness)
