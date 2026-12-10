@@ -62,6 +62,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/docs/prediction-markets" className="text-muted-foreground hover:text-foreground">
+                  Prediction Markets
+                </Link>
+              </li>
+              <li>
                 <Link href="/docs/launchpads" className="text-muted-foreground hover:text-foreground">
                   Launchpads
                 </Link>

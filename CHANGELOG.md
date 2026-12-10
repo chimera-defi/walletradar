@@ -2,6 +2,10 @@
 
 Status changes, recommendation changes, data corrections and docs changes. Newest first within each section.
 
+## 2026-12-10
+
+- Added an unscored prediction markets comparison with source links.
+
 ## 2026-12-06
 
 - **Perp DEX volume: Vest withheld, Hyperliquid split, checks added.** Vest Markets' 24h volume ($8.15B, 113x its open interest, 0 markets tracked) is now N/A; independent trackers show about $35–53M a day. The Hyperliquid row is now "Hyperliquid Core" and tradeXYZ (HIP-3 dex `xyz`) is listed as its child, so the two are not added together. `data/tables/perp_metrics.json` records the time, window and scope of each figure, and `scripts/validate_perp_metrics.js` (with tests) fails a figure that has 0 tracked markets, an implausible volume/OI ratio, a conflicting second source, stale data or a jump above 5x. Open interest (Dec 5) and volume (Dec 6) were read on different days, so there is no turnover ratio or volume ranking.
