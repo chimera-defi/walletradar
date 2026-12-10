@@ -11,7 +11,7 @@ tags: ["methodology", "scoring", "data-sources", "guide"]
 
 Wallet Radar is four markdown tables and one script. The tables hold what we could source about software wallets, hardware wallets, crypto cards and ramps. The script turns each row into a 0-100 score. The website reads the same tables and the same scoring code, so what you see is what the script computes.
 
-This page covers where the data comes from, how a score is built, how to read the comparison pages, and where the numbers stop being reliable. Counts are from the tables on 2026-12-05: 33 software wallets, 44 hardware wallets, 63 cards and 22 ramps.
+Counts are from the tables on 2026-12-05: 33 software wallets, 44 hardware wallets, 63 cards and 22 ramps.
 
 ## Where the data comes from
 
@@ -35,7 +35,7 @@ Each table row is a line of cells. The scoring code (`frontend/src/lib/scoring.j
 
 The same code runs in two places. `scripts/sync_table_scores.js` rewrites the Score and Rec cells in the markdown and sorts rows by score. The site build runs the same functions and shows the result. A smoke test fails if the markdown and the computed values drift apart.
 
-The method is defined once, in the [contributing guide](https://github.com/chimera-defi/walletradar/blob/main/CONTRIBUTING.md#score-sync-workflow) and the scoring code. This page does not copy it. In short:
+The method is defined in the [contributing guide](https://github.com/chimera-defi/walletradar/blob/main/CONTRIBUTING.md#score-sync-workflow) and the scoring code:
 
 - Each table has its own categories and weights, so scores are only comparable inside one table.
 - Software wallets are scored for a developer who needs a wallet to test dapps against. Core readiness is the gate, and developer safety and control (transaction simulation, custom RPC, testnets, scam alerts, hardware signing) is the largest category.
@@ -181,7 +181,7 @@ On a phone the table keeps all its columns and scrolls sideways.
 ## Limits
 
 - **A score ranks rows inside one table.** An 86 software wallet and an 86 ramp are not comparable. Hardware, cards and ramps use different categories and different weights.
-- **The software score is built for developers.** If you hold a long-term balance and never test dapps, the ranking may not match what you want. The weights are in one file, so you can read them and disagree.
+- **The software score is built for developers.** If you hold a long-term balance and never test dapps, the ranking may not match what you want. The weights are in one file.
 - **Rec is relative.** The software ranking covers 9 wallets, so one new row can move a wallet between bands with no change to its own data.
 - **Only table cells count.** Anything that is not a column, such as support quality, incident history or a team's reputation, is outside the score. Hardware incidents appear in the details pages, not in the number.
 - **Unsourced cells still score.** TBD cells use a default. UNVERIFIED and ‡ cells keep their old value and still feed the score.
