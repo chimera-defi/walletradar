@@ -78,5 +78,5 @@ Yes. Meow Card (68), Reap (64) and Slash Platinum (63) are business cards. See t
 See `data/tables/CRYPTO_CARDS.md` for US-available options.
 
 **Is self-custody safer?**  
-Yes, you retain control of funds.
+You retain control of funds.
 

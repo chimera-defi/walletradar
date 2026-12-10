@@ -4,7 +4,7 @@
 
 Wallet Radar is an **independent, educational research platform**. It compares crypto access products, payment rails and blockchain tools.
 
-No product provider, exchange or financial institution owns or controls us. We publish source-linked research so developers and crypto users can make informed decisions.
+No product provider, exchange or financial institution owns or controls us. We publish source-linked research for developers and crypto users.
 
 ## What We Do
 
@@ -26,14 +26,14 @@ Our research draws from:
 
 ## Why Independence Matters
 
-Crypto product research is crowded with sponsored lists, opaque rankings and copied marketing claims. Wallet Radar puts disclosure first:
+Our independence and disclosures:
 
 - **Independent scoring** - No provider can pay for rank, inclusion, or methodology changes
 - **Clear disclosures** - A link that can earn us a commission is marked "paid link" next to the link, and a paid placement is labelled "Sponsor"
 - **No pay-to-rank** - Commercial considerations must stay separate from research conclusions
 - **Source-available code** - View and audit our methodology on GitHub. Licensed under the [Business Source License 1.1](https://github.com/chimera-defi/walletradar/blob/main/LICENSE); not open source.
-- **Community-driven** - Contribute corrections and improvements via public GitHub Issues
-- **Transparent scoring** - All comparison metrics are documented, reproducible, and auditable
+- **Contributions** - Contribute corrections and improvements via public GitHub Issues
+- **Scoring** - All comparison metrics are documented, reproducible, and auditable
 - **Educational focus** - We explain *why* features matter as well as *what* is available
 - **No credential collection** - We never ask for passwords, seed phrases, or personal information
 
@@ -78,7 +78,7 @@ A: No provider can pay for ranking or inclusion. Some "visit site" links may be 
 A: This is a false positive. Chrome's Safe Browsing uses heuristics that sometimes flag new educational sites about wallets and cryptocurrencies by mistake. It is NOT a security issue with our site. We do NOT phish for passwords, collect wallets or have login pages. See our [security information](/.well-known/security.txt) to verify.
 
 **Q: Can I trust this data?**
-A: All data comes from official repositories and published research, and the sources are linked. This is educational research, not financial advice. Verify critical information yourself.
+A: Our linked sources include official repositories, published research and community research. This is educational research, not financial advice. Verify critical information yourself.
 
 **Q: How do I report an error?**
 A: [Open an issue on GitHub](https://github.com/chimera-defi/walletradar/issues) or [email us](mailto:chimera_deFi@protonmail.com).

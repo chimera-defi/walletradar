@@ -1,6 +1,6 @@
 # Data sources and external links
 
-Wallet Radar links to outside sites. This page says why, how links are tagged, and how we check data.
+Wallet Radar links to outside sites.
 
 ## Types of external links
 
@@ -8,7 +8,7 @@ Wallet Radar links to outside sites. This page says why, how links are tagged, a
 
 Examples: trezor.io, ledger.com, coldcard.com, keyst.one, bitbox.swiss.
 
-We link them so you can verify features, download from the real source and tell real sites from fakes. We avoid redirect URLs, shortened links, look-alike domains and unofficial mirrors.
+Use these links to verify features, download from the official source and identify fake sites. We avoid redirect URLs, shortened links, look-alike domains and unofficial mirrors.
 
 ### GitHub repositories
 
@@ -18,7 +18,7 @@ We link them to check open-source claims, track commits and releases, and show c
 
 ### Security audits and certifications
 
-We cite specific published audit reports, not a bare "audited" claim. The link is the evidence, not our opinion.
+We cite specific published audit reports, not a bare "audited" claim. The link provides evidence.
 
 ### Research and reference sites
 
@@ -92,7 +92,7 @@ What we could not confirm is marked UNVERIFIED in the data. The reasons are in t
 - ❌ Inactive, defunct or not available
 - 🔒 Private repository: no public activity to check
 
-Always confirm on the official site before you decide.
+Confirm information on the official site before you decide.
 
 ## Phishing sites vs. Wallet Radar
 
