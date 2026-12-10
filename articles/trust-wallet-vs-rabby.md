@@ -48,11 +48,11 @@ Source: `data/tables/SOFTWARE_WALLETS.md`
 
 ### 2) Multi-Chain Coverage
 - **Trust:** Broad chain support (EVM + non-EVM).
-- **Rabby:** EVM-focused with strong developer UX.
+- **Rabby:** EVM-focused with transaction simulation and scam detection.
 
 ### 3) Stability
 - **Trust:** Lower release churn (~3/mo per Wallet Radar notes).
-- **Rabby:** Moderate churn with strong QA.
+- **Rabby:** Moderate churn (~4/mo).
 
 ---
 
@@ -60,7 +60,7 @@ Source: `data/tables/SOFTWARE_WALLETS.md`
 
 **Rabby**
 - ✅ Best dev tooling (tx simulation)
-- ✅ Strong security features
+- ✅ Transaction simulation and scam detection
 - ⚠️ EVM-focused
 
 **Trust**

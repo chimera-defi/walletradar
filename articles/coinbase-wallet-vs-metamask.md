@@ -95,7 +95,7 @@ A common setup is to buy on the exchange, then withdraw to MetaMask or another s
 Use MetaMask for compatibility testing. Coinbase Wallet supports AA, but is marked inactive and is not recommended.
 
 **Which is more stable?**  
-Coinbase Wallet tends to update less frequently.
+Coinbase Wallet updates less frequently (~2 releases/month vs MetaMask’s ~5).
 
 **Is MetaMask the same as Coinbase?**  
 No. MetaMask is a self-custody wallet, and a Coinbase exchange account is custodial. You can withdraw from Coinbase to a MetaMask address.
