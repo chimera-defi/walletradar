@@ -189,7 +189,7 @@ Daily Development:
 **Rabby Advantages:**
 - Fewer surprise updates breaking your dApp
 - Built-in transaction simulation supports debugging
-- Better multi-chain UX means less network configuration
+- Better multi-chain UX means less network config pain
 
 **MetaMask Advantages:**
 - Better documentation (larger community)

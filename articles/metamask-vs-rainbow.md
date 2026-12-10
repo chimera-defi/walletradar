@@ -43,7 +43,7 @@ Source: `data/tables/SOFTWARE_WALLETS.md`
 
 ### 1) User Experience
 - **Rainbow:** NFT-friendly interface.
-- **MetaMask:** Functional UX.
+- **MetaMask:** Functional but less refined UX.
 
 ### 2) Ecosystem Coverage
 - **MetaMask:** Widest dApp support and integrations.
