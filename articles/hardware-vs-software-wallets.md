@@ -87,7 +87,7 @@ Mostly. "Cold" means the keys stay offline. A hardware wallet is the common way 
 For small, everyday amounts, yes, if you keep the device updated and the recovery phrase offline. Keep large balances in a cold wallet.
 
 **Is a hardware wallet required?**  
-Not required, but strongly recommended for long-term security.
+A hardware wallet is not required. It is strongly recommended for long-term security.
 
 **Can I connect a hardware wallet to a software wallet?**  
 Yes, most software wallets support hardware connections.
