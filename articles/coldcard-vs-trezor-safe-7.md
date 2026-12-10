@@ -53,8 +53,8 @@ Source: `data/tables/HARDWARE_WALLETS.md`
 - **ColdCard:** Advanced, security-first workflows.
 
 ### 3) Threat Model
-- **ColdCard:** Maximum Bitcoin security, air-gap friendly.
-- **Trezor:** Strong security with broader usability.
+- **ColdCard:** Bitcoin-only and air-gap friendly.
+- **Trezor:** Multi-asset support and broader usability.
 
 ---
 
@@ -67,7 +67,6 @@ Source: `data/tables/HARDWARE_WALLETS.md`
 
 **ColdCard Mk4**
 - ✅ Bitcoin-only security focus
-- ✅ Excellent code quality signals
 - ⚠️ Not ideal for multi-asset users
 
 ---
