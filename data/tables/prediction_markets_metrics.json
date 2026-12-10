@@ -1,0 +1,210 @@
+{
+  "as_of": "2026-12-10T23:31:21.458Z",
+  "source": "https://api.llama.fi (DefiLlama)",
+  "venues": {
+    "Polymarket": {
+      "slug": "polymarket-international",
+      "vol24h": 36417987,
+      "vol30d": 1993103931,
+      "volAll": 52125901546,
+      "listedAt": 1635250158,
+      "raises": [
+        {
+          "date": 1603065600,
+          "round": "Seed",
+          "amount": 4,
+          "valuation": null
+        },
+        {
+          "date": 1715644800,
+          "round": "Series A",
+          "amount": 25,
+          "valuation": null
+        },
+        {
+          "date": 1715644800,
+          "round": "Series B",
+          "amount": 45,
+          "valuation": null
+        },
+        {
+          "date": 1730419200,
+          "round": null,
+          "amount": 55,
+          "valuation": "350"
+        },
+        {
+          "date": 1759795200,
+          "round": null,
+          "amount": 150,
+          "valuation": "1200"
+        },
+        {
+          "date": 1759795200,
+          "round": "Strategic",
+          "amount": 1000,
+          "valuation": "9000"
+        },
+        {
+          "date": 1774569600,
+          "round": null,
+          "amount": 600,
+          "valuation": null
+        }
+      ]
+    },
+    "Kalshi": {
+      "slug": "kalshi",
+      "vol24h": 574420770,
+      "vol30d": 20154768756,
+      "volAll": 125436142693,
+      "listedAt": null,
+      "raises": [
+        {
+          "date": 1750809600,
+          "round": "Series C",
+          "amount": 185,
+          "valuation": "2000"
+        },
+        {
+          "date": 1760054400,
+          "round": "Series D",
+          "amount": 300,
+          "valuation": "5000"
+        },
+        {
+          "date": 1763596800,
+          "round": "Series E",
+          "amount": 1000,
+          "valuation": "11000"
+        },
+        {
+          "date": 1773878400,
+          "round": null,
+          "amount": 1000,
+          "valuation": "22000"
+        },
+        {
+          "date": 1775174400,
+          "round": null,
+          "amount": 1200,
+          "valuation": null
+        },
+        {
+          "date": 1779235200,
+          "round": "Series F",
+          "amount": 200,
+          "valuation": "22000"
+        },
+        {
+          "date": 1793232000,
+          "round": "Series G",
+          "amount": 1000,
+          "valuation": "40000"
+        }
+      ]
+    },
+    "Limitless": {
+      "slug": "limitless-exchange",
+      "vol24h": 4937,
+      "vol30d": 410684,
+      "volAll": 1468229019,
+      "listedAt": 1727294687,
+      "raises": [
+        {
+          "date": 1726531200,
+          "round": "Angel & Pre-Seed",
+          "amount": 3,
+          "valuation": null
+        },
+        {
+          "date": 1751328000,
+          "round": "Strategic",
+          "amount": 4,
+          "valuation": null
+        },
+        {
+          "date": 1759622400,
+          "round": "Public token sale",
+          "amount": 1,
+          "valuation": "75"
+        },
+        {
+          "date": 1760918400,
+          "round": "Seed",
+          "amount": 9,
+          "valuation": null
+        }
+      ]
+    },
+    "Myriad": {
+      "slug": "myriad-markets",
+      "vol24h": 62.02,
+      "vol30d": 15204.15,
+      "volAll": 235097716.19,
+      "listedAt": 1756873217,
+      "raises": [
+        {
+          "date": 1773878400,
+          "round": "Seed",
+          "amount": null,
+          "valuation": null
+        }
+      ]
+    },
+    "Azuro": {
+      "slug": "azuro",
+      "vol24h": 0,
+      "vol30d": 0,
+      "volAll": 9576861,
+      "listedAt": 1657701519,
+      "raises": [
+        {
+          "date": 1642636800,
+          "round": "Seed",
+          "amount": 3.5,
+          "valuation": null
+        },
+        {
+          "date": 1656374400,
+          "round": "Strategic",
+          "amount": 4,
+          "valuation": null
+        },
+        {
+          "date": 1712793600,
+          "round": "Private",
+          "amount": 3.5,
+          "valuation": null
+        }
+      ]
+    },
+    "Opinion": {
+      "slug": "opinion",
+      "vol24h": 4843788,
+      "vol30d": 198447164,
+      "volAll": 12966608632,
+      "listedAt": 1761694223,
+      "raises": [
+        {
+          "date": 1724284800,
+          "round": "Private",
+          "amount": null,
+          "valuation": null
+        },
+        {
+          "date": 1742169600,
+          "round": "Seed",
+          "amount": 5,
+          "valuation": null
+        },
+        {
+          "date": 1770163200,
+          "round": "Series A",
+          "amount": 20,
+          "valuation": null
+        }
+      ]
+    }
+  }
+}
