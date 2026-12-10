@@ -2,6 +2,10 @@
 
 Status changes, recommendation changes, data corrections and docs changes. Newest first within each section.
 
+## 2026-12-11
+
+- Prediction markets: added 24h, 30d and all-time volume, listing date and latest raise (DefiLlama), refreshed by `scripts/refresh_prediction_metrics.js`.
+
 ## 2026-12-10
 
 - Added an unscored prediction markets comparison with source links.
