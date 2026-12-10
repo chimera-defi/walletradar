@@ -1,6 +1,6 @@
 # Prediction Markets Details
 
-Sources below were read December 10, 2026. Unknown means the supplied research could not verify a value from an official page. Fees and access can change.
+Sources below were read December 10, 2026. Unknown means the value is not verified from an official source. Fees and access can change.
 
 ## Polymarket
 
@@ -10,7 +10,7 @@ Sources: [contracts](https://docs.polymarket.com/resources/contracts.md), [fees]
 
 ## Kalshi
 
-CFTC oversight is stated by Kalshi. State-level availability is Unknown. Fees apply to expected earnings; makers pay on some markets. The fee coefficient is Unknown. Resolution follows contract terms and settlement sources. Custody and open source status are Unknown. REST, WebSocket and FIX APIs are available.
+CFTC oversight is stated by Kalshi. State-level availability is Unknown. Fees apply to expected earnings; makers pay on some markets. Fee coefficients are in Kalshi's [fee schedule](https://kalshi.com/docs/kalshi-fee-schedule.pdf). Resolution follows contract terms and settlement sources. Custody and open source status are Unknown. REST, WebSocket and FIX APIs are available.
 
 Sources: [fees](https://help.kalshi.com/en/articles/13823805-fees), [rounding](https://docs.kalshi.com/getting_started/fee_rounding.md), [series](https://api.elections.kalshi.com/trade-api/v2/series?limit=2), [API](https://docs.kalshi.com/welcome).
 

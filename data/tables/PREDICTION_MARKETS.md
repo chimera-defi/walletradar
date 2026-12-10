@@ -2,7 +2,7 @@
 
 Prediction markets offer contracts on events. Manifold uses play money. The entries are unscored and are not ranked.
 
-> Facts were read on December 10, 2026. Fees, access and availability can change. Check the linked sources and the terms for your location before using a venue. Unknown means the fact sheet could not verify the value from an official page.
+> Facts were read on December 10, 2026. Fees, access and availability can change. Check the linked sources and the terms for your location before using a venue. Unknown means the value is not verified from an official source.
 
 | Venue | Type | Chain or jurisdiction | Collateral | US access | Status |
 |-------|------|-----------------------|------------|-----------|--------|
