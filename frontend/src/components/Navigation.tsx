@@ -23,6 +23,7 @@ const navItems = [
   { href: '/docs/perp-dexes', label: 'Perp List' },
   { href: '/docs/lending', label: 'Lending' },
   { href: '/docs/launchpads', label: 'Launchpads' },
+  { href: '/docs/prediction-markets', label: 'Prediction Markets' },
   { href: '/articles', label: 'Articles' },
   { href: '/docs', label: 'Docs' },
 ];

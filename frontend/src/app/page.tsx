@@ -346,6 +346,9 @@ export default function HomePage() {
                 <Landmark className="h-4 w-4" />
                 Lending
               </Link>
+              <Link href="/docs/prediction-markets" className="inline-flex w-full items-center justify-center gap-2 border border-border bg-card text-foreground font-medium px-4 py-2 rounded-lg sm:w-auto">
+                Prediction Markets
+              </Link>
               <Link
                 href="/docs/launchpads"
                 className="inline-flex w-full items-center justify-center gap-2 border border-orange-500/40 bg-orange-500/10 hover:border-orange-400 hover:bg-orange-500/20 text-orange-700 dark:text-orange-300 font-medium px-4 py-2 rounded-lg transition-colors sm:w-auto sm:justify-start"
@@ -509,6 +512,10 @@ export default function HomePage() {
             <Landmark className="h-8 w-8 mx-auto mb-2 text-sky-700 dark:text-sky-400" />
             <h3 className="font-semibold text-foreground group-hover:text-sky-400 transition-colors">Lending</h3>
             <p className="text-xs text-muted-foreground mt-1">Crypto lenders</p>
+          </Link>
+          <Link href="/docs/prediction-markets" className="glass-card-hover p-4 text-center group">
+            <h3 className="font-semibold text-foreground">Prediction Markets</h3>
+            <p className="text-xs text-muted-foreground mt-1">Event contracts</p>
           </Link>
           <Link
             href="/docs/launchpads"

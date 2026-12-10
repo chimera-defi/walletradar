@@ -67,6 +67,12 @@ const DOCUMENT_CONFIG: Record<string, Omit<MarkdownDocument, 'slug' | 'content'>
     category: 'comparison',
     order: 5.7,
   },
+  'data/tables/PREDICTION_MARKETS.md': {
+    title: 'Prediction Markets Comparison',
+    description: 'Prediction markets compared by type, chain, collateral, US access and status.',
+    category: 'comparison',
+    order: 5.8,
+  },
   'README.md': {
     title: 'Overview',
     description: 'Quick recommendations and data sources for the wallet research.',
@@ -156,6 +162,7 @@ const DETAILS_FILES: Record<string, string> = {
   'crypto-cards': 'data/tables/CRYPTO_CARDS_DETAILS.md',
   'ramps': 'data/tables/RAMPS_DETAILS.md',
   'qr-payments': 'data/tables/QR_PAYMENTS_DETAILS.md',
+  'prediction-markets': 'data/tables/PREDICTION_MARKETS_DETAILS.md',
 };
 
 function readContent(filename: string): string | null {

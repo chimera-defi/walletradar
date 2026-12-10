@@ -41,6 +41,7 @@ What you get:
 | QR payments | 8 | QR payment providers, counted apart from the 162 |
 | Perp DEXes | 20 | Perpetual futures DEXes, unscored, counted apart from the 162 (added 2026-12-05) |
 | Lending | 15 | DeFi protocols and centralised crypto lenders, unscored, counted apart from the 162 (added 2026-12-05) |
+| Prediction markets | 8 | Event markets, unscored, counted apart from the 162 (added 2026-12-10) |
 | Launchpads | 8 | Token launchpads, unscored, counted apart from the 162 (added 2026-12-05) |
 
 Counts are table rows as of 2026-11-19, including discontinued and partial-data rows. QR payment providers are in [QR_PAYMENTS.md](./data/tables/QR_PAYMENTS.md).
