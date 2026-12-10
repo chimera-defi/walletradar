@@ -181,8 +181,8 @@ export function filterHardwareWallets(
     }
 
     // Price range filter
-    if (filters.priceRange && wallet.price !== null) {
-      if (wallet.price < filters.priceRange.min || wallet.price > filters.priceRange.max) {
+    if (filters.priceRange) {
+      if (wallet.price === null || wallet.price < filters.priceRange.min || wallet.price > filters.priceRange.max) {
         return false;
       }
     }
@@ -252,8 +252,8 @@ export function filterCryptoCards(
     }
 
     // Cashback min filter
-    if (filters.cashBackMin !== undefined && card.cashBackMax !== null) {
-      if (card.cashBackMax < filters.cashBackMin) return false;
+    if (filters.cashBackMin !== undefined) {
+      if (card.cashBackMax === null || card.cashBackMax < filters.cashBackMin) return false;
     }
 
     // Status filter
