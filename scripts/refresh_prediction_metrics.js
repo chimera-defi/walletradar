@@ -44,8 +44,8 @@ function usd(n) {
 const month = (sec) => new Date(sec * 1000).toISOString().slice(0, 7);
 
 function raiseText(raises) {
-  const r = (raises || []).filter((x) => x.amount).sort((a, b) => a.date - b.date).pop();
-  if (!r) return '-';
+  const r = (raises || []).filter((x) => x.date).sort((a, b) => a.date - b.date).pop();
+  if (!r || !r.amount) return '-';
   const val = r.valuation ? `, ${usd(Number(r.valuation) * 1e6)} valuation` : '';
   return `${usd(r.amount * 1e6)}${r.round ? ` ${r.round}` : ''}${val} (${month(r.date)})`;
 }
@@ -68,11 +68,8 @@ async function fetchVenue(slug) {
 async function main() {
   const out = { as_of: new Date().toISOString(), source: 'https://api.llama.fi (DefiLlama)', venues: {} };
   for (const [name, slug] of Object.entries(SLUGS)) {
-    try {
-      out.venues[name] = await fetchVenue(slug);
-    } catch (e) {
-      console.error(`skip ${name}: ${e.message}`);
-    }
+    // Any failure (including 429/403) aborts before anything is written, so a good table is never overwritten.
+    out.venues[name] = await fetchVenue(slug);
   }
   const cells = (m) =>
     m
@@ -93,7 +90,7 @@ async function main() {
   });
 
   const day = out.as_of.slice(0, 10);
-  const note = `> **Metrics:** volume, listing date and latest raise come from [DefiLlama](https://defillama.com/protocols/prediction%20market) as of ${day}. A dash means DefiLlama does not track the value for that venue. Volume is DefiLlama's figure and may differ from the venue's own.`;
+  const note = `> **Metrics:** volume, listing date and latest raise come from [DefiLlama](https://defillama.com/protocols/prediction%20market) as of ${day}. A dash means the value is not available from DefiLlama for that venue. Volume is DefiLlama's figure and may differ from the venue's own.`;
   let md = lines.join('\n');
   md = /^> \*\*Metrics:\*\*/m.test(md)
     ? md.replace(/^> \*\*Metrics:\*\*.*$/m, note)
