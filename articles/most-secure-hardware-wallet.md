@@ -96,7 +96,8 @@ The feature breakdown below describes the older Mk4. For a new purchase, choose 
    - Transactions signed via MicroSD card
 
 2. **Bitcoin-Only Focus**
-   - No altcoin code reduces the attack surface
+   - No altcoin code = smaller attack surface
+   - Simpler firmware = fewer bugs
    - Bitcoin-specific optimizations
 
 3. **Dual Secure Elements**
