@@ -82,6 +82,9 @@ Wallet Radar is licensed under the [Business Source License 1.1](https://github.
 ### Lending
 - **Lending comparison:** [LENDING.md](./data/tables/LENDING.md). Unscored. DeFi rows are the largest lending protocols by amount borrowed in DefiLlama's lending category, used only to pick venues (DefiLlama's terms bar republishing its data, so no DefiLlama figures go on the page). Centralised rows come from Google search suggestions. Every cell comes from the lender's own site, docs, terms, address registry or on-chain settings (Coinbase's from its help text as shown in search results, as the page notes); `?` means not stated there. LTV figures name their market.
 
+### Prediction Markets
+- **Prediction markets comparison:** [PREDICTION_MARKETS.md](./data/tables/PREDICTION_MARKETS.md) | [Details](./data/tables/PREDICTION_MARKETS_DETAILS.md). Unscored; use official sources and preserve Unknown where a fact cannot be verified.
+
 ### Launchpads
 - **Launchpad comparison:** [LAUNCHPADS.md](./data/tables/LAUNCHPADS.md). Unscored. Rows are the largest launchpads by 30-day fees in DefiLlama's Launchpad category, used only to pick venues (no DefiLlama figures go on the page); launchpads with no readable official docs or terms are left out. Every cell, chains included, comes from the launchpad's own docs, site or terms; `?` means not stated there.
 

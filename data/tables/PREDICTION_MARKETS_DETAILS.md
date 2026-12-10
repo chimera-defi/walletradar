@@ -1,0 +1,51 @@
+# Prediction Markets Details
+
+Sources below were read December 10, 2026. Unknown means the value is not verified from an official source. Fees and access can change.
+
+## Polymarket
+
+The international site bars US persons; polymarket.us is a separate US venue. Prediction markets resolve through UMA Optimistic Oracle; up-down markets use Chainlink TWAP. The company says it does not custody users' cryptoassets. Some code is open source. REST and WebSocket APIs are available. Taker fees depend on market and price; the fee page says there is no Polymarket deposit or withdrawal fee.
+
+Sources: [contracts](https://docs.polymarket.com/resources/contracts.md), [fees](https://docs.polymarket.com/polymarket-learn/trading/fees), [terms](https://polymarket.com/tos), [resolution](https://docs.polymarket.com/concepts/resolution.md), [code](https://github.com/Polymarket/ctf-exchange), [API](https://docs.polymarket.com/getting-started/api.md).
+
+## Kalshi
+
+CFTC oversight is stated by Kalshi. State-level availability is Unknown. Fees apply to expected earnings; makers pay on some markets. Fee coefficients are in Kalshi's [fee schedule](https://kalshi.com/docs/kalshi-fee-schedule.pdf). Resolution follows contract terms and settlement sources. Custody and open source status are Unknown. REST, WebSocket and FIX APIs are available.
+
+Sources: [fees](https://help.kalshi.com/en/articles/13823805-fees), [rounding](https://docs.kalshi.com/getting_started/fee_rounding.md), [series](https://api.elections.kalshi.com/trade-api/v2/series?limit=2), [API](https://docs.kalshi.com/welcome).
+
+## Manifold
+
+Mana is play money with no cash conversion. Users create questions; creators resolve them and moderators can overturn a resolution. The FAQ describes a market creation fee, while trading fees are Unknown. Custody is not applicable. The code is MIT licensed and an API is available.
+
+Sources: [FAQ](https://docs.manifold.markets/faq), [code](https://github.com/manifoldmarkets/manifold), [API](https://api.manifold.markets/v0/markets?limit=1).
+
+## Limitless
+
+Fees vary by venue and market. Resolution can use Pyth, Chainlink TWAP, other data providers, a creator wallet or the Limitless team. Custody is Unknown. An SDK and REST and WebSocket APIs are available; contract source status is Unknown.
+
+Sources: [docs](https://docs.limitless.exchange/), [fees](https://docs.limitless.exchange/user-guide/fees.md), [terms](https://docs.limitless.exchange/user-guide/terms-of-service.md), [resolution](https://docs.limitless.exchange/user-guide/market-resolution.md), [SDK](https://github.com/limitless-labs-group/limitless-exchange-ts-sdk), [API](https://docs.limitless.exchange/llms.txt).
+
+## Myriad
+
+The order book matches off-chain and settles on-chain. AMM buy fees range from 0% to 2% by market; order book taker fees vary with price. Myriad says funds remain in the user's wallet or a smart contract. Resolution and open source status are Unknown; an API is available.
+
+Sources: [order book](https://docs.myriad.markets/trading/order-book), [AMM](https://docs.myriad.markets/trading/amm), [builders](https://docs.myriad.markets/builders), [docs](https://docs.myriad.markets).
+
+## Azuro
+
+Protocol services are in an operational pause as of December 10, 2026. Resolution uses AzuroDAO and data providers; subgraphs provide API access. Collateral, fees and custody are Unknown. Public repositories exist; their licences are Unknown.
+
+Sources: [docs](https://gem.azuro.org/), [repositories](https://github.com/azuro-protocol).
+
+## PredictIt
+
+Official regulatory status, fees, custody and open source status are Unknown. The public API supplies market data. Political and event contracts are listed; resolution details are Unknown.
+
+Sources: [market data API](https://www.predictit.org/api/marketdata/all/), [terms](https://www.predictit.org/terms-and-conditions).
+
+## Opinion
+
+Taker fees range from 0% to 1%, with a $5 minimum order and $0.25 minimum fee. Most markets resolve through Opinion AI, with the method listed per market. Custody and open source status are Unknown. REST and WebSocket APIs and SDKs are available.
+
+Sources: [API](https://docs.opinion.trade/developer-guide/opinion-open-api/overview), [fees](https://docs.opinion.trade/trade-on-opinion.trade/fees), [terms](https://docs.opinion.trade/legal/terms-of-use), [resolution](https://docs.opinion.trade/trade-on-opinion.trade/resolution).
