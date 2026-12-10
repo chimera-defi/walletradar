@@ -78,7 +78,7 @@ Check the terms for where you live before you deposit.
 
 Other ways to sort: lowest fees overall (Variational, Paradex Retail), Solana venues (Pacifica, Phoenix) and pool-based venues (GMX, Gains Network) are covered in the [Perp DEX comparison](/docs/perp-dexes/).
 
-## Frequently Asked Questions
+## FAQ
 
 **Is Lighter really free?**
 On regular orders, yes: its standard account charges 0% maker and taker per its docs on December 5, 2026. TWAP, advanced orders and RFQ pay 0.01%, and funding and the spread still apply. The premium account charges fees.
