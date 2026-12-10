@@ -55,7 +55,7 @@ Source: `data/tables/HARDWARE_WALLETS.md`
 
 ### 3) Threat Model
 - **Trezor:** Designed for transparency-first security.
-- **Ledger:** Strong hardware, but Recover capability reduces trust for some users.
+- **Ledger:** Recover capability reduces trust for some users.
 
 ---
 
@@ -63,12 +63,10 @@ Source: `data/tables/HARDWARE_WALLETS.md`
 
 **Trezor (Safe 7)**
 - ✅ Open-source firmware
-- ✅ Strong security track record
 - ✅ Highest score in this comparison
 - ⚠️ Smaller ecosystem than Ledger
 
 **Ledger (Nano X/S+/Stax)**
-- ✅ Polished UX and ecosystem
 - ✅ Broad coin support
 - ❌ Recover capability reduces trust
 - ❌ Closed-source firmware
@@ -98,7 +96,7 @@ Choose Tangem for a card you can carry in a wallet. Choose Trezor to check each 
 ## FAQ
 
 **Is Ledger still safe?**  
-Ledger devices are secure, but the Recover capability adds a trust risk for some users.
+Ledger devices have a secure element. Recover adds a trust risk for some users.
 
 **Is Trezor open source?**  
 Yes. Firmware and tooling are open source.

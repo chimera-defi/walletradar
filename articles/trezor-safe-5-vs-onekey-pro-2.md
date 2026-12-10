@@ -63,7 +63,7 @@ Sources: `data/tables/HARDWARE_WALLETS.md`, `data/tables/HARDWARE_WALLETS_DETAIL
 
 ## Key Differences
 
-### 1) Verifiable Transparency
+### 1) Firmware Transparency
 - **Trezor Safe 5:** Public firmware repo, active development, and a ✅ for reproducible builds in the details table.
 - **OneKey Pro 2:** OneKey says "All software and firmware are open source, with independent audits by SlowMist and Keylabs." No Pro 2 firmware repo was found on github.com/OneKeyHQ. The `firmware-pro` repo is for the original Pro.
 
