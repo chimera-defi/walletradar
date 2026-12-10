@@ -40,23 +40,23 @@ Source: `data/tables/SOFTWARE_WALLETS.md`
 **Trust (82)**: Broad chain support with stable release cadence.
 
 ### 3) Ethereum UX
-**Rainbow (69)**: Strong Ethereum/NFT focus and clean UX.
+**Rainbow (69)**: Ethereum/NFT focus.
 
 ### 4) Compatibility
 **MetaMask (80)**: Required for broad dApp coverage.
 
 ### 5) DeFi
-- **Rabby (86)**: best for DeFi safety. Transaction simulation and scam detection reduce costly mistakes and reveals approvals before signing.
+- **Rabby (86)**: best for DeFi safety. Transaction simulation and scam detection reduce costly mistakes and reveal approvals before signing.
 - **Safe (77)**: best for treasuries and DAOs. A multisig standard for teams that require multi-approver security.
 - **MetaMask (80)**: best for compatibility, with the widest dApp coverage.
 
 ### 6) NFT Collectors
-- **Rainbow (69)**: best NFT UX. Optimized for Ethereum and NFT use, which suits collectors.
+- **Rainbow (69)**: best NFT UX. Optimized for Ethereum and NFT use.
 - **Rabby (86)**: best safety tooling. Transaction simulation helps avoid malicious approvals and fake collections.
 - **MetaMask (80)**: best compatibility, including older dApps.
 
 ### 7) Multi-Chain Coverage
-- **Trust (82)**: best multi-chain coverage. It supports many chains.
+- **Trust (82)**: best multi-chain coverage, with support for many chains.
 - **Rabby (86)**: best EVM safety, with transaction simulation and security features for EVM chains.
 
 Building on Ethereum? See [Best Wallet for Ethereum Developers](/articles/best-wallet-for-ethereum-developers) for developer-specific recommendations.
