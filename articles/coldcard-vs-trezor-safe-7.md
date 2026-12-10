@@ -45,7 +45,7 @@ Source: `data/tables/HARDWARE_WALLETS.md`
 ## Key Differences
 
 ### 1) Asset Coverage
-- **Trezor:** Multi-asset support and broader usability.
+- **Trezor:** Multi-asset support.
 - **ColdCard:** Bitcoin-only focus.
 
 ### 2) Usability
