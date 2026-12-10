@@ -31,7 +31,7 @@ Source: `data/tables/SOFTWARE_WALLETS.md`
 
 | Feature | Rainbow | MetaMask |
 |---------|---------|----------|
-| NFT/Ethereum UX | ✅ NFT/Ethereum focused | ⚠️ Basic |
+| NFT/Ethereum UX | ✅ Strong | ⚠️ Basic |
 | Ecosystem compatibility | ⚠️ Medium | ✅ Highest |
 | Release cadence | ~4/mo | ~5/mo |
 | Tx simulation | ⚠️ Limited | ⚠️ Limited |
@@ -42,12 +42,12 @@ Source: `data/tables/SOFTWARE_WALLETS.md`
 ## Key Differences
 
 ### 1) User Experience
-- **Rainbow:** NFT-friendly interface.
-- **MetaMask:** Functional UX.
+- **Rainbow:** Clean UI and NFT-friendly experience.
+- **MetaMask:** Functional but less refined UX.
 
 ### 2) Ecosystem Coverage
 - **MetaMask:** Widest dApp support and integrations.
-- **Rainbow:** Ethereum-first focus.
+- **Rainbow:** Strong Ethereum-first focus.
 
 ### 3) Stability
 - **MetaMask:** Higher release churn (~5/mo per Wallet Radar notes).
@@ -58,7 +58,7 @@ Source: `data/tables/SOFTWARE_WALLETS.md`
 ## Pros & Cons
 
 **Rainbow**
-- ✅ NFT-focused UX
+- ✅ Strong NFT UX
 - ✅ Lower churn than MetaMask
 - ⚠️ Smaller ecosystem
 
