@@ -4,7 +4,7 @@ Prediction markets offer contracts on events. Manifold uses play money. The entr
 
 > Facts were read on December 10, 2026. Fees, access and availability can change. Check the linked sources and the terms for your location before using a venue. Unknown means the value is not verified from an official source.
 
-> **Metrics:** volume, listing date and latest raise come from [DefiLlama](https://defillama.com/protocols/prediction%20market) as of 2026-12-10. A dash means DefiLlama does not track the value for that venue. Volume is DefiLlama's figure and may differ from the venue's own.
+> **Metrics:** volume, listing date and latest raise come from [DefiLlama](https://defillama.com/protocols/prediction%20market) as of 2026-12-10. A dash means the value is not available from DefiLlama for that venue. Volume is DefiLlama's figure and may differ from the venue's own.
 
 | Venue | Type | Chain or jurisdiction | Collateral | US access | Status | 24h Volume | 30d Volume | All-time Volume | On DefiLlama since | Latest raise |
 |-------|------|-----------------------|------------|-----------|--------|------------|------------|-----------------|--------------------|--------------|
