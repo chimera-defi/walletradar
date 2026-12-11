@@ -48,7 +48,7 @@ Borrow against your crypto without selling it. **DeFi protocols** (Aave, Morpho,
 
 - **Keep your keys:** a DeFi protocol (Aave, Morpho, Spark, Compound, Fluid, or Jupiter Lend and Kamino on Solana). You need a [self-custody wallet](/docs/software-wallets/), and you manage the loan yourself.
 - **Borrow against bitcoin for cash:** Ledn, Strike or Figure pay out cash; Coinbase pays out USDC. Each sets its own country and state rules.
-- **A fixed rate:** Figure.
+- **A fixed rate:** Figure, or Morpho Midnight in DeFi.
 - **More room before liquidation:** borrow well under the maximum.
 
 The LTV column shows each lender's liquidation level where we could read it. On Aave, Morpho and Spark, a position past its liquidation threshold can be liquidated through the smart contract.

@@ -14,7 +14,7 @@ Token launchpads provide tools to create and trade tokens. A **bonding curve** l
 | [**Montra**](https://montramarkets.xyz/) | Elysium (reached from HyperEVM) | Own pool from the first block | A launch fee in HYPE, when set, shown before you sign | 1%, 2%, 3%, 5% or 10% per trade, chosen by the creator; Montra takes 0.4% | 1.3% per trade on the 2% tier ‡ | None | Not stated | MONTRA |
 | [**Pons**](https://ponsfamily.com/) | Robinhood Chain | Own pool from the first block (v3) § | A launch fee, shown on the form | 1% per trade at launch; with a creator tax, 20% at most | 70% of the 1% fee (59.5% with buyback), plus any creator tax | None in v3 | Not named ¶ | PONS |
 | [**pump.fun**](https://pump.fun/) | Solana | Bonding curve | No platform fee; you pay the Solana network fee and deposit | 1.25% on the curve, plus app and launch-block fees †† | 0.30% of each curve trade; on PumpSwap, 0.05-0.95% by market cap †† | Moves to PumpSwap (0.015 SOL migration fee) | Not named ¶ | PUMP |
-| [**Raydium LaunchLab**](https://raydium.io/launchpad/) | Solana | Bonding curve | ~0.05-0.5 SOL in network fees and rent; no platform fee stated | Set per launch site (docs example: 1% each way) | A share set per launch site (20% of the fee in the docs example) | Moves to Raydium CPMM | Not stated | RAY |
+| [**Raydium LaunchLab**](https://raydium.io/launchpad/) | Solana | Bonding curve | ~0.05-0.5 SOL in network fees and rent; no platform fee stated | Set per launch site (docs example: 1% each way) | A share set per launch site (20% of the fee in the docs example) | Moves to Raydium CPMM; at 85 SOL raised in JustSendit mode | ? | RAY |
 | [**StonkFun**](https://stonkfun.xyz/) | Solana | Bonding curve, built on Raydium LaunchLab | A launch fee, amount not stated | 1% on the curve | A creator share sent to your wallet; percent not stated | Moves to Raydium CPMM | Not stated | STONK |
 
 ### Legend
@@ -30,7 +30,7 @@ Token launchpads provide tools to create and trade tokens. A **bonding curve** l
 | **Not stated** | Not stated on the official pages we could read on December 5, 2026 |
 
 **Notes:**
-- \* clanker's cut is the larger of 10% of the tax and 0.5% of the trade, and at most 1% of the trade.
+- \* clanker's cut is the larger of 10% of the tax and 0.5% of the trade, and at most 1% of the trade. An optional anti-sniper fee starts at 99% for the first 20 seconds and goes to clanker.
 - † Meteora's Dynamic Bonding Curve is infrastructure: a partner (a launch site or app) sets the curve, fees and graduation amount for its launches.
 - ‡ On Montra's 2% tier, 1.3% goes to the creator side, which the creator can keep, split or pay to holders. 70% of Montra's own share buys back and burns MONTRA.
 - § Pons v2 used a bonding curve that graduated to a Uniswap v4 pool; v3, the current version, launches straight into a locked pool. In v3, Pons takes 30% of the 1% hook fee (40.5% when buyback is on) and the creator gets the rest; the creator's opening buy pays no hook fee or creator tax. 80% of Pons protocol fees buy back and burn PONS.

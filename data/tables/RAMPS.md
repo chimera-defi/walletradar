@@ -6,7 +6,7 @@
 | -------- | ----- | ---- | ------- | -------- | -------- | --------- | ------- | ------ | ------ | ------- | ------- | -------- | --- |
 | [**CoinGate**](https://coingate.com/) | 90 | Both | ✅ | ✅ | Global | Low | €0.50 + 0.5% (crypto payouts) | Good (API) | ✅ | 2014 | 🟢 Self | Low fees | 🟢 |
 | [**BitPay**](https://bitpay.com/) | 89 | Both | ✅ | ✅ | Global | Medium | ~$1.00 ‡ | Good (API) | ✅ | 2011 | 🟢 Revenue | Bitcoin focus | 🟢 |
-| [**Stripe**](https://docs.stripe.com/stablecoins) | 88 | Both | ✅ | ❌ | Global | Usage Based | Custom | Excellent (SDK) | ✅ | 2010 | 🟢 PublicCo | Trust | 🟢 |
+| [**Stripe**](https://docs.stripe.com/stablecoins) | 88 | Both | ✅ | ✅ | Global | Usage Based | Custom | Excellent (SDK) | ✅ | 2010 | 🟢 PublicCo | Trust | 🟢 |
 | [**Guardarian**](https://guardarian.com/) | 86 | Both | ✅ | ✅ | ~170+ Countries | Low/Medium | ~€5.00 ‡ | Good (Widget) | ✅ | 2017 | 🟡 VC | EU focus | 🟢 |
 | [**Ramp**](https://rampnetwork.com/) | 86 | Both | ✅ | ✅ | ~150+ Countries | Low/Medium | ~€2.49 | Good (SDK) | ✅ | 2017 | 🟡 VC | EU / Speed | 🟢 |
 | [**Changelly**](https://changelly.com/) | 85 | Both | ✅ | ✅ | Global | Medium | ~$5.00 ‡ | Good (API) | ✅ | 2015 | 🟢 Revenue | Exchange | 🟢 |
