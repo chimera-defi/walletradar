@@ -39,17 +39,17 @@ Borrow against your crypto without selling it. **DeFi protocols** (Aave, Morpho,
 - \* Aave's terms bar sanctioned jurisdictions, and Spark's bar any place where using it is illegal or prohibited. Neither names the US. Check the app's own notices for where you live.
 - † Maple makes fixed-rate, overcollateralised loans to vetted institutional borrowers. Individuals use it to lend (supply), not to borrow.
 - ‡ Morpho markets use a variable rate. Morpho Midnight markets offer fixed-rate lending and borrowing.
-- § Coinbase converts your BTC to cbBTC and posts it to a Morpho market on Base. Coinbase's help pages could not be fetched directly on December 5, 2026; these values come from Coinbase's help text as shown in search results.
+- § Coinbase converts your BTC to cbBTC and posts it to a Morpho market on Base. Coinbase's help pages could not be fetched directly on December 5, 2026; these values are from a search snippet and are unverified.
 - ¶ Ledn says collateral is never lent out but may be re-posted to an institutional USD funding partner or a Ledn-sponsored financing vehicle.
 - Ledn's minimum loan is $500. Strike's minimum in the EEA is €5,000.
-- Kraken's borrow page (served in German to our reader) says it is not available in the US, the UK, Canada, Australia and some other regions.
+- Kraken's borrow page was not in English; terms not confirmed.
 
 ## How to Choose
 
 - **Keep your keys:** a DeFi protocol (Aave, Morpho, Spark, Compound, Fluid, or Jupiter Lend and Kamino on Solana). You need a [self-custody wallet](/docs/software-wallets/), and you manage the loan yourself.
 - **Borrow against bitcoin for cash:** Ledn, Strike or Figure pay out cash; Coinbase pays out USDC. Each sets its own country and state rules.
 - **A fixed rate:** Figure, or Morpho Midnight in DeFi.
-- **More room before liquidation:** borrow well under the maximum. For otherwise identical loan terms, a lower starting LTV leaves more room for the price to fall.
+- **More room before liquidation:** borrow well under the maximum.
 
 The LTV column shows each lender's liquidation level where we could read it. On Aave, Morpho and Spark, a position past its liquidation threshold can be liquidated through the smart contract.
 
