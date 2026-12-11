@@ -5,19 +5,19 @@
 > **Source of truth note:** Current `Score` values are generated from the visible columns in [CRYPTO_CARDS.md](./CRYPTO_CARDS.md) via `scripts/sync_table_scores.js` (`2026-04-visible-columns-v3`). If a long-form section below mentions older rankings or manual bonuses, trust the main comparison table.
 
 <!-- GENERATED_CARDS_SNAPSHOT_START -->
-> **Current generated snapshot:** EtherFi Cash (92, Self-custody DeFi, 🟢), Ethena Pay (84, Non-US AVAX-cashback spend card (47 listed jurisdictions; EU coming soon), 🟢), Bleap (83, MPC self-custodial wallet, Mastercard (custody labelled CeFi: issuing bank and card funding path not stated), 🟢), and Gemini Card (79, Credit building, 🟢). Regenerated from [CRYPTO_CARDS.md](./CRYPTO_CARDS.md) by `scripts/sync_table_scores.js` using methodology `2026-04-visible-columns-v3`.
+> **Current generated snapshot:** Ethena Pay (84, Non-US AVAX-cashback spend card (47 listed jurisdictions; EU coming soon), 🟢), Bleap (83, MPC self-custodial wallet, Mastercard (custody labelled CeFi: issuing bank and card funding path not stated), 🟢), EtherFi Cash (83, Core cashback uses progressive monthly bands; business and paid-tier terms differ, 🟢), and Gemini Card (79, Credit building, 🟢). Regenerated from [CRYPTO_CARDS.md](./CRYPTO_CARDS.md) by `scripts/sync_table_scores.js` using methodology `2026-04-visible-columns-v3`.
 
 ### Current Top Rows (generated)
 | Rank | Card | Score | Best For | Rec |
 | ---- | ---- | ----- | -------- | --- |
-| 1 | **EtherFi Cash** | 92 | Self-custody DeFi | 🟢 |
-| 2 | **Ethena Pay** | 84 | Non-US AVAX-cashback spend card (47 listed jurisdictions; EU coming soon) | 🟢 |
-| 3 | **Bleap** | 83 | MPC self-custodial wallet, Mastercard (custody labelled CeFi: issuing bank and card funding path not stated) | 🟢 |
+| 1 | **Ethena Pay** | 84 | Non-US AVAX-cashback spend card (47 listed jurisdictions; EU coming soon) | 🟢 |
+| 2 | **Bleap** | 83 | MPC self-custodial wallet, Mastercard (custody labelled CeFi: issuing bank and card funding path not stated) | 🟢 |
+| 3 | **EtherFi Cash** | 83 | Core cashback uses progressive monthly bands; business and paid-tier terms differ | 🟢 |
 | 4 | **Gemini Card** | 79 | Credit building | 🟢 |
 | 5 | **OKX Card** | 78 | OKX Pay EU users | 🟡 |
 <!-- GENERATED_CARDS_SNAPSHOT_END -->
 
-**Last Updated:** 2026-12-05 (market sweep: see [sweep log](#market-sweep-2026-10-17); re-check of issuer pages on 2026-10-15, see [Recheck log](#recheck-2026-10-15); earlier Oct 2026 issuer-source verification: see [Verification Log](#verification-log-october-2026). Custody: KAST, 1inch, Jupiter, CryptoSpend/Wayex, CoinJar, Spendly, Bitget Wallet Card, and Nummus Wallet Card are CeFi/card-platform; OKX Card is Exch because OKX Pay holds the balance.)
+**Last Updated:** 2026-12-11 (market sweep: see [sweep log](#market-sweep-2026-10-17); re-check of issuer pages on 2026-10-15, see [Recheck log](#recheck-2026-10-15); earlier Oct 2026 issuer-source verification: see [Verification Log](#verification-log-october-2026). Custody: KAST, 1inch, Jupiter, CryptoSpend/Wayex, CoinJar, Spendly, Bitget Wallet Card, and Nummus Wallet Card are CeFi/card-platform; OKX Card is Exch because OKX Pay holds the balance.)
 
 ---
 
@@ -105,10 +105,11 @@ Hybrid products should be classified by the actual card spend path. If a product
 - **Swissborg Card** - EU debit card
 - **Fold Card** - Bitcoin rewards debit card
 - **CoinJar Card** - Australia Bitcoin rewards card
-- **CryptoSpend Card** - Australia multi-crypto rewards card (Wayex custodial app/card)
 - ~~**Kontigo Card**~~ - USDC neobank card (Discontinued Jan 2026)
 
 #### Prepaid Cards
+- **Wayex (AU)** - Australian Flexewallet prepaid Visa
+- **Wayex (USD)** - Lead Bank prepaid Visa funded through a USD balance
 - **Tuyo Card** - Self-custodial Visa prepaid (USDC on Base)
 - **Fuse Wallet Card** - Virtual Visa prepaid (Solana smart wallet)
 - **Spendly Card** - Privacy-focused virtual prepaid cards
@@ -124,7 +125,7 @@ Hybrid products should be classified by the actual card spend path. If a product
 - BitPay Card (spending, not rewards)
 
 #### Multi-Crypto Rewards
-- EtherFi Cash (ETH, BTC, Stables)
+- EtherFi Cash (ETHFI)
 - MetaMask Card (MetaMask Rewards points + crypto cashback)
 - Tria Card (TRIA tokens - up to 6%)
 - ThorWallet Card (Multi-currency support, no cashback currently)
@@ -133,7 +134,6 @@ Hybrid products should be classified by the actual card spend path. If a product
 - Gemini Card (BTC or 50+ cryptos)
 - Wirex Card (USD cashback)
 - Uphold Card (XRP, BTC, ETH, others)
-- CryptoSpend Card (BTC, ETH, others)
 
 #### Stablecoin-Focused (No Traditional Rewards)
 - Kast Card (Kast Points - 1.5-3% cashback by tier)
@@ -707,147 +707,31 @@ The CoinJar Card is a crypto debit card for Australia. The official AU card page
 
 ---
 
-### CryptoSpend Card
+### Wayex (AU)
 
-**Website:** cryptospend.com.au (no response 2026-10-17); current site [wayex.com](https://www.wayex.com/en-US/)
+CryptoSpend Pty Ltd trades as Wayex. The Australian program is a custodial, reloadable prepaid Visa issued by Flexewallet for eligible Australian users subject to KYC. It has no annual fee or added card FX fee; crypto-funded purchases incur a separate 0–0.40% conversion fee by volume. BTC and ETH are funding assets. Recurring cashback and reward asset are TBD. [AU card](https://www.wayex.com/au/card/) · [Terms](https://www.wayex.com/au/applegal/appterms/) · [Fees](https://help.wayex.com/en/articles/9166801-wayex-fees).
 
-**Overview:**
-The CryptoSpend Card is a multi-crypto rewards debit card available in Australia.
+### Wayex (USD)
 
-**Business Support:** ❌ Personal only
-
-**Key Features:**
-- Multi-crypto rewards
-- Australia-only availability
-- Debit card
-
-**Rewards Structure:**
-- 1% cash back in crypto
-- Rewards paid in BTC, ETH, or other supported cryptocurrencies
-
-**Fees:**
-- Annual Fee: $0
-- Foreign Transaction Fee: 0%
-
-**Requirements:**
-- Australia residency
-- CryptoSpend account
-- KYC verification
-
-**Best For:**
-- Australian residents
-- Multi-crypto users
-- Debit card users
-
-**Limitations:**
-- Australia only
-- Requires CryptoSpend account
-- Debit card (no credit building)
-
-**Custody Model:** 📋 CeFi / custodial app wallet. June 2026 recheck moved this from self-custody because official Wayex materials describe Wayex as a custodial wallet where the user does not see the private key. Wayex also advertises optional self-custody for advanced users, but the card row tracks the default card/app spending model.
+The separate USD program is a custodial prepaid Visa issued by Lead Bank with Bridge as program manager. It uses a USD balance, has no annual fee, charges 1.5% card FX on non-USD purchases and no card FX fee on USD purchases. Funding and conversion costs are separate. The issuer lists 18 eligible markets including the US and Argentina. Recurring cashback and reward asset are TBD. [Card](https://www.wayex.com/en/card/) · [Availability](https://help.wayex.com/global/en/articles/13008621-supported-countries-for-the-wayex-card) · [Fees](https://help.wayex.com/global/en/articles/12628575-fees-limits-on-wayex).
 
 ---
 
 ### EtherFi Cash
 
-**Website:** [ether.fi/cash](https://ether.fi/cash)
+EtherFi Cash is a self-custody spend-path credit card with business support. Its score is 83 on Core terms, tied with Bleap and below Ethena Pay at 84. Eligibility is restricted by jurisdiction; US personal accounts have state limits. [Retail eligibility](https://help.ether.fi/en/articles/758780-in-which-countries-is-the-ether-fi-card-available) · [Business eligibility](https://help.ether.fi/en/articles/909315-in-which-countries-are-business-accounts-available) · [Cash product](https://etherfi.gitbook.io/etherfi/products/cash.md).
 
-**Status:** ✅ Active (✅ Verified January 2026 via browser automation)
+Core standard spend earns 3% on the first US$2,000 monthly, 1% on the next $1,000 and 0.5% thereafter. EUR/CHF purchases use US$800 and $1,500 equivalent bands, then 0.1%; one progressive monthly counter applies and merchant currency determines the rate. Cashback is claimable in ETHFI. Business terms differ. Core rates change for new members on 2027-01-08 and existing members on 2027-02-08. [Cashback schedule](https://help.ether.fi/en/articles/262374-how-does-cashback-work).
 
-**Overview:**
-EtherFi Cash is a DeFi-native, non-custodial crypto credit card. Users borrow against and spend their ether.fi balance without selling their crypto. Available for individuals, families, and businesses.
+Core has no recurring fee. Added FX markup is 0.5% when applicable outside USD/EUR; underlying conversion rates still apply. Core virtual issuance can cost $10 per card in Argentina. Optional paid upgrades and other tiers have different terms. [Membership](https://help.ether.fi/en/articles/303625-how-do-membership-levels-work) · [FX](https://help.ether.fi/en/articles/304414-what-s-the-foreign-exchange-fx-rate-used-on-cash-transactions) · [Issuance](https://help.ether.fi/en/articles/833743-why-is-there-a-10-fee-for-my-virtual-cash-card).
 
-**Business Support:** ✅ Yes (Corporate cards available for crypto-native businesses)
+---
 
-**Key Features:**
-- **Non-custodial:** Your crypto remains in your control ✅ Verified
-- **Crypto-backed credit:** Borrow against your ether.fi balance
-- **No monthly minimums:** Repay anytime
-- **No spending limits:** All tiers have no spending limits
-- **Apple Pay & Google Pay:** Contactless payments supported ✅ Verified
-- **Global acceptance:** Over 100 million locations worldwide
-- **Family cards:** Coming soon (family member cards with controls)
-- **Virtual & Physical cards:** Multiple cards per account
+### Gnosis Pay legacy card
 
-**Rewards Structure:**
-| Tier | Requirements | Cash Back | Physical Cards | Virtual Cards |
-|------|-------------|-----------|----------------|---------------|
-| **Core** | Free (all members) | 2% | 1 | 3 |
-| **Luxe** | 10K Membership Points | 3% | 1 | 5 |
-| **Pinnacle** | 50K Membership Points | 3% | 2 | Unlimited |
-| **VIP** | Invite only | Higher | More | Unlimited |
+New direct signups and new IBANs are closed. Existing cards stop at 2026-12-20 23:59 UTC and the old app becomes withdrawals-only. The Safe and funds remain accessible without a withdrawal deadline. GNO cashback eligibility ended 2026-09-30. [Formal notice](https://help.gnosispay.com/articles/1452055581-formal-notice-closure-of-the-gnosis-pay-web-app-and-card-21-september-2026) · [Cashback and withdrawals](https://help.gnosispay.com/articles/3101071374).
 
-**Current Promotion:** 3% cashback on ALL purchases until December 31
-
-**Fees:**
-- Annual Fee: $0 ✅ Verified (Free Club membership)
-- Foreign Transaction Fee: 1% (0% for VIP tier) ✅ Verified
-- ATM Fee: 2% ✅ Verified
-- Monthly minimums: None ✅ Verified
-
-**Cardholder Benefits:**
-- Airport Companion lounge access (all tiers)
-- Concierge service (all tiers)
-- Priority 24/7 support (Luxe+)
-- Crypto conference lounge access (Luxe+)
-- Exclusive hotel discounts up to 65% (all tiers)
-- Event passes - crypto, sports, and more (Pinnacle+)
-- Crypto concierge (Pinnacle+)
-- EtherFi Ventures Access (VIP only)
-
-**Purchase Protection & Insurance:**
-- Price protection: Up to $2K
-- Purchase protection: Up to $10K
-- Extended warranty: Up to $10K
-- Auto rental insurance: ✅
-- Baggage delay coverage: Up to $500
-- Baggage loss coverage: Up to $1K
-
-**Referral Program:**
-- 1% Cashback on referral purchases
-- 10% points on referral deposits
-
-**Supported Assets:**
-- ETH (Ethereum)
-- BTC (Bitcoin)
-- Stablecoins (value-accruing stables)
-- Other ether.fi ecosystem assets
-
-**Requirements:**
-- EtherFi account (join The Club for free)
-- KYC verification
-- No credit check required (crypto-backed)
-
-**Best For:**
-- DeFi users who want a self-custody spend path
-- Users who want to spend without selling crypto
-- Businesses needing corporate crypto cards
-- Users seeking full control over their funds
-
-**Limitations:**
-- Requires ether.fi ecosystem participation
-- 1% FX fee (not 0% like some competitors)
-- Some features marked as "coming soon" (family cards, event passes)
-
-**Custody Model:** 🔐 Self-custody spend path
-- Your crypto stays in your control
-- Card is issued separately from ether.fi protocol
-
-**Historical Score Breakdown (legacy manual 85 points):**
-
-| Category | Points | Calculation |
-|----------|--------|-------------|
-| **Cash Back Rate** | 18/30 | 2-3% = 18 pts (3-4% range per methodology) |
-| **Fees** | 15/20 | $0 annual + 1% FX = 15 pts |
-| **Crypto Rewards** | 15/15 | Multi-crypto (ETH, BTC, Stables) = 15 pts |
-| **Availability** | 10/10 | Global (100M+ locations) = 10 pts |
-| **Staking Requirements** | 10/10 | None required = 10 pts |
-| **Card Type** | 10/10 | Credit card = 10 pts |
-| **Trust & Security** | 5/5 | Established DeFi protocol + self-custody spend path = 5 pts |
-| **Human Suggestions** | +3 | Legacy manual custody signal |
-| **TOTAL** | **86** | Rounded to **85** |
-
-**Note:** Ether.Fi Cash card is not affiliated with the ether.fi protocol and issued subject to separate terms provided by Issuer.
+Eligible EUR users can migrate to Rebind. Picnic is the Brazil migration route, but first card orders are paused. MiniPay is a new account, not an import of the Safe, balance or card. Partner products do not inherit the legacy score or terms. [Migration guide](https://help.gnosispay.com/articles/9340240615) · [Picnic notice](https://usepicnic.com/br/help/articles/novos-pedidos-cartao-picnic-temporariamente-pausados).
 
 ---
 
@@ -1532,108 +1416,11 @@ Mastercard debit card on an MPC wallet. Issuer entity: Bleap SIA (Latvia), MiCA 
 
 ### Reap
 
-**Website:** [reap.global](https://reap.global)
+Reap offers a secured corporate Visa credit card with physical and virtual cards, 1:1 collateral and USD/HKD settlement. Reap holds the collateral; USDC and USDT are collateral or repayment assets, not rewards. Entity KYB is required. Reap confirms issuance in Hong Kong and Mexico; wider KYB documentation is not a card issuance whitelist. [Product](https://reap.global/products/cards) · [KYB](https://support.reap.global/hc/en-us/articles/16363991667343-KYB-document-requirements-by-country).
 
-**Status:** ✅ Active (✅ Verified December 2025 via browser automation)
+The annual fee is $0 and purchase FX is 2% outside the card's settlement currency. ATM and payout FX fees are separate. Recurring cashback and its reward asset are TBD. [Pricing](https://reap.global/resources/info/pricing).
 
-**Overview:**
-Reap is a business-focused payment platform. It offers corporate Visa credit cards with flexible bill repayment in fiat or digital currencies. The Reap Card is a secured corporate credit card with advanced spend control, easy access, and additional perks.
-
-**Business Support:** ✅ Yes (Business-focused platform)
-
-**Key Features:**
-- Corporate Visa credit card (Physical & Virtual)
-- Flexible bill repayment (Fiat currency or Stablecoins)
-- Advanced spend control and team management
-- Multi-currency support (USD, HKD)
-- Mobile app access
-- Card-level and team-level spend controls
-
-**Rewards Structure:**
-- Cash Back: 0% (No cashback rewards)
-- Rewards: Stablecoin repayment option available
-
-**Fees:**
-- Annual Fee: $0 ✅ Verified (FREE)
-- Foreign Transaction Fee: 2% ✅ Verified (FX fee)
-- ATM Withdrawal Fee: 2% ✅ Verified
-- Monthly Bill Repayment: FREE ✅ Verified (Fiat or Stablecoins)
-- Late Fee: May apply (amount not specified)
-
-**Requirements:**
-- Business account required
-- Collateral: 1:1 ratio ✅ Verified (Credit limit = 100% of collateral)
-- Available in: 200+ countries globally including US, EU, UK, Canada, Hong Kong, Singapore, Australia, and more
-
-**Best For:**
-- Businesses needing corporate credit cards
-- Companies wanting stablecoin payment options
-- Multi-currency treasury management
-- Teams requiring spend control and expense management
-
-**Limitations:**
-- Business accounts only (no personal accounts)
-- Requires collateral (1:1 ratio)
-- Limited currency support (USD, HKD)
-- Geographic availability varies by region
-
-**⚠️ Verification Required - Cloudflare Protected:**
-- **Website Access:** Entire website protected by Cloudflare - visit [reap.global](https://reap.global) directly in browser with JavaScript enabled
-- **All Pages Protected:** Homepage, /about, /help, /docs, /blog, /contact, /features, /solutions, /api, /privacy, /terms, /pricing all require Cloudflare challenge
-- **Card Products:** Need to verify if physical/virtual cards are offered
-- **Crypto Features:** Need to verify crypto payment processing capabilities
-- **Rewards:** Need to verify if rewards program exists
-- **Fees:** Need to verify fee structure from website (check pricing page when accessible)
-- **Availability:** Need to verify geographic regions served
-- **Footer Links:** Check footer for additional documentation links that may contain product information
-
-**Key Features (Unverified - Needs Confirmation):**
-- Business payment solutions platform
-- Crypto payment processing (needs verification)
-- Global payment infrastructure (needs verification)
-- Business-focused services
-
-**Rewards Structure:**
-- ⚠️ **Verify on website** - May focus on payment processing rather than consumer rewards
-- May not offer traditional card rewards
-
-**Fees:**
-- Annual Fee: ⚠️ **Verify on website**
-- Foreign Transaction Fee: ⚠️ **Verify on website**
-- Processing fees: ⚠️ **Verify on website**
-
-**Requirements:**
-- Business account required (likely - needs verification)
-- KYC/verification required (likely - needs verification)
-- Geographic availability: ⚠️ **Verify on website**
-
-**Business Support:** ✅ Yes (Business-focused platform - confirmed)
-
-**Best For:**
-- Businesses needing payment processing solutions
-- Companies looking for business payment infrastructure
-- Organizations requiring crypto payment capabilities (verify)
-
-**Limitations:**
-- Business accounts only (not for personal use - needs verification)
-- ⚠️ Need to verify specific card product availability
-- ⚠️ Need to verify crypto rewards structure (if applicable)
-
-**Action Required:**
-Open [reap.global](https://reap.global) in a web browser to verify:
-1. Card product offerings (if any)
-2. Crypto payment features
-3. Fee structure
-4. Rewards program (if applicable)
-5. Geographic availability
-
-**Notes:**
-- Website protected by Cloudflare - manual verification required
-- All information marked with ⚠️ needs verification from official website
-- See [docs/VERIFICATION.md](https://github.com/chimera-defi/walletradar/blob/main/docs/VERIFICATION.md) for verification checklist
-
----
-
+A one-time offer pays 10% of the first $5,000 qualifying spend, up to $500 once per eligible notified new business. It applies to qualifying advertising, software and cloud spend in a 30-day window, under the dated KYB and invitation terms. It is excluded from recurring cashback rankings. [Offer terms](https://reap.global/legal/reap-new-business-cashback-offer-terms-and-conditions).
 
 ---
 
@@ -1663,7 +1450,6 @@ Headline maximums. Many require staking or tiers, and several are unverified (se
 7. **Shakepay Card** - Up to 1.5%
 8. **Swissborg Card** - 1-2%
 9. **CoinJar Card** - 1% (rewards points)
-10. **CryptoSpend Card** - 1%
 
 ---
 
@@ -1730,12 +1516,15 @@ See the Foreign Fee column in [CRYPTO_CARDS.md](./CRYPTO_CARDS.md) (FX Fee).
 ### Brazil Only
 - Binance Card (**January 2026 Update:** Now Brazil-only, not global)
 
+### Select Jurisdictions
+- EtherFi Cash (US personal state limits)
+- Wayex (AU) (Australia)
+- Wayex (USD) (US and select markets)
+
 ### Global (Multi-Region)
-- **Gnosis Pay** (January 2026: EEA, UK, Brazil, Argentina, Mexico, Colombia, Philippines, Thailand, Japan, Singapore; **Direct-to-consumer services winding down; cards continue via partner apps**, see [December re-check](#re-check-2026-12-05))
 - Crypto.com Visa Card
 - Wirex Card
 - Bleap (EU, Mexico, Brazil only; listed for completeness)
-- EtherFi Cash (100M+ merchants worldwide)
 - Hi Card
 - KuCard (excludes US)
 - Revolut Crypto
@@ -1828,7 +1617,7 @@ See the Foreign Fee column in [CRYPTO_CARDS.md](./CRYPTO_CARDS.md) (FX Fee).
 **Reap**
 - **Website:** [reap.global](https://reap.global)
 - **Business Support:** ✅ Yes (Business-focused platform)
-- **Notes:** Business payment solutions platform offering crypto payment processing. Verify specific card products and features on website.
+- **Notes:** Secured corporate Visa; HK/MX issuance and KYB eligibility vary.
 
 ### Cards with Personal Only
 
@@ -1839,7 +1628,8 @@ See the Foreign Fee column in [CRYPTO_CARDS.md](./CRYPTO_CARDS.md) (FX Fee).
 - Fold Card
 - Shakepay Card
 - CoinJar Card
-- CryptoSpend Card
+- Wayex (AU)
+- Wayex (USD)
 
 ---
 
@@ -1883,9 +1673,13 @@ See the Foreign Fee column in [CRYPTO_CARDS.md](./CRYPTO_CARDS.md) (FX Fee).
 
 ### Best for Australia
 - **CoinJar Card** - 1% rewards points
-- **CryptoSpend Card** - 1% multi-crypto rewards
+- **Wayex (AU)** - prepaid Visa; recurring rewards TBD
 
 ---
+
+## Re-check 2026-12-11
+
+EtherFi Core, Wayex AU and USD, Reap and Gnosis Pay were rechecked against the linked issuer sources in their sections above. Gnosis legacy fees remain secondary inputs; the card stops 2026-12-20 23:59 UTC.
 
 ## Re-check 2026-12-05
 
@@ -1901,7 +1695,7 @@ Research covered 63 card rows (227 field checks). Of those, 23 checks across 10 
 | Solflare Card | Up to 1.5% cashback, capped at $50 per calendar month. USD payments carry a 1% Visa cross-border fee; other currencies cost 2% total. This does not re-verify the rollout status. | [Solflare Card](https://solflare.com/crypto-card), read 2026-12-05 |
 | Ledger CL Card | Available in the EEA, UK, US, Canada, Switzerland, Colombia, Mexico and Brazil. | [Ledger CL Card](https://shop.ledger.com/pages/cl-card-crypto-card), read 2026-12-05 |
 | ThorWallet | Available to residents of 175+ countries. China and India are excluded. | [ThorWallet Cards](https://thorwallet.org/cards), read 2026-12-05 |
-| Gnosis Pay | Direct-to-consumer services, including the web app, are winding down. Cards continue via partner apps. Status stays ⚠️. | [Gnosis Pay](https://gnosispay.com/blog/gnosis-pay-the-next-era), read 2026-12-05 |
+| Gnosis Pay | Direct-to-consumer services were reported winding down; see the 2026-12-11 re-check for the cutoff and partner routes. | [Gnosis Pay](https://gnosispay.com/blog/gnosis-pay-the-next-era), read 2026-12-05 |
 | Tangem Pay | US and select countries across LATAM, APAC, MEA and Africa. | [Tangem Pay](https://tangem.com/en/tangem-pay/), read 2026-12-05 |
 | Nummus Wallet Card | Free tier, Plus $14.99/month or $149/year, Pro $300 and Premium $750 one-time setup. | [Nummus Wallet](https://nummuswallet.com/), read 2026-12-05 |
 | COCA | Virtual and physical cards available in the UK, EEA, Asia, South America, Middle East and Africa. | [COCA](https://coca.xyz), read 2026-12-05 |
