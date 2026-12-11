@@ -13,7 +13,7 @@
 const fs = require('fs');
 const path = require('path');
 const { isFirstTableHeader, parseTable } = require('../src/lib/table-parse.js');
-const { prepareCardRow } = require('../src/lib/card-lifecycle.js');
+const { prepareCardRow, validateLifecycle } = require('../src/lib/card-lifecycle.js');
 const {
   SCORING_METHODOLOGY_VERSION,
   computeSoftwareScore,
@@ -697,7 +697,7 @@ function run() {
     'Rec',
   ];
   // Closed-signup cards leave the band pool (data/card-lifecycle.json); after a cutoff the table must be regenerated.
-  const cardLifecycle = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'data', 'card-lifecycle.json'), 'utf8'));
+  const cardLifecycle = validateLifecycle(JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'data', 'card-lifecycle.json'), 'utf8')));
   const cardsScoreInfos = cardsRows.map((row) => {
     const prepared = prepareCardRow(row, new Date(), cardLifecycle);
     const info = computeCardScore(prepared.cells);

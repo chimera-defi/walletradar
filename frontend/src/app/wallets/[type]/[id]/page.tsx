@@ -594,6 +594,7 @@ export default async function WalletDetailPage({ params: paramsPromise }: { para
           {'applicationStatus' in wallet && wallet.applicationStatus === 'closed' && (
             <div className="rounded-xl border border-border p-4 sm:p-6">
               <h2 className="text-lg font-semibold mb-3">{wallet.lifecycleLabel ?? 'New signups closed'}</h2>
+              {wallet.lifecycleNote && <p className="text-sm text-muted-foreground mb-3">{wallet.lifecycleNote}</p>}
               {wallet.noticeUrl && (
                 <ProductLink
                   href={wallet.noticeUrl}

@@ -5,7 +5,7 @@ import path from 'node:path';
 import { estimateEarnings } from '../frontend/src/lib/card-economics';
 
 const require = createRequire(import.meta.url);
-const { resolveLifecycle, prepareCardRow, resolveAlias } = require('../frontend/src/lib/card-lifecycle.js');
+const { resolveLifecycle, prepareCardRow, resolveAlias, validateLifecycle } = require('../frontend/src/lib/card-lifecycle.js');
 const { computeCardScore, assignRecommendationBands } = require('../frontend/src/lib/scoring.js');
 const { splitRow } = require('../frontend/src/lib/table-parse.js');
 const { processAllTables } = require('../scripts/sync_table_scores.js');
@@ -30,26 +30,42 @@ describe('card lifecycle clock', () => {
     expect(() => resolveLifecycle('gnosis-pay', undefined, data)).toThrow();
     for (const id of ['wayex-au', 'wayex-usd', 'etherfi-cash', 'reap']) expect(resolveLifecycle(id, AFTER, data)).toBeNull();
   });
-  it('scores Gnosis 53 red before the cutoff and 16 red at it, with the table row struck through and discontinued', () => {
-    const cells = row('Gnosis Pay');
+  // Both stored shapes: the Markdown as it is before the cutoff write, and as the weekly refresh writes it after.
+  const stored = row('Gnosis Pay');
+  const plain = (() => { const c = [...stored]; c[0] = c[0].replace(/^~~|~~$/g, ''); c[10] = data.lifecycle['gnosis-pay'].activeStatus; return c; })();
+  const struck = (() => { const c = [...plain]; c[0] = `~~${c[0]}~~`; c[10] = data.lifecycle['gnosis-pay'].discontinuedStatus; return c; })();
+  it.each([['pre-cutoff stored row', plain], ['post-cutoff stored row', struck]])('replays Gnosis identically from the %s: 53 red before the cutoff, 16 red at it', (_n, cells) => {
     const before = prepareCardRow(cells, BEFORE, data);
-    expect(before.cells).toBe(cells);
+    expect(before.cells).toEqual(plain);
     expect(computeCardScore(before.cells).score).toBe(53);
     const after = prepareCardRow(cells, AT, data);
-    expect(after.cells[0]).toMatch(/^~~.*~~$/);
+    expect(after.cells).toEqual(struck);
     expect(after.cells[10]).toBe('❌ Discontinued 2026-12-20 23:59 UTC');
     expect(computeCardScore(after.cells)).toMatchObject({ score: 16, recommendation: 'avoid' });
-    // idempotent: preparing an already discontinued row changes nothing more
     expect(prepareCardRow(after.cells, AFTER, data).cells).toEqual(after.cells);
   });
-  it('sync: before the cutoff the table is in sync; at the cutoff only the Gnosis row and the pool-independent bands change; a repeat pass is identical', () => {
-    expect(cardsAt(BEFORE).changed).toBe(false);
+  it('sync replay does not depend on the stored shape: a repeat pass is identical, only Gnosis differs between asOf values, and writing at the cutoff is then in sync', () => {
     const a = cardsAt(AT);
     const b = cardsAt(AT);
     expect(a.processedRows.map((r: { line: string }) => r.line)).toEqual(b.processedRows.map((r: { line: string }) => r.line));
-    const gnosis = a.processedRows.find((r: { name: string }) => r.name === 'Gnosis Pay');
-    expect(gnosis.score).toBe(16);
-    expect(a.processedRows.filter((r: { changed: boolean }) => r.changed).length).toBe(1);
+    const pre = cardsAt(BEFORE);
+    const preLine = new Map(pre.processedRows.map((r: { name: string; line: string }) => [r.name, r.line]));
+    const diff = a.processedRows.filter((r: { name: string; line: string }) => r.line !== preLine.get(r.name));
+    expect(diff.map((r: { name: string }) => r.name)).toEqual(['Gnosis Pay']);
+    expect(a.processedRows.find((r: { name: string }) => r.name === 'Gnosis Pay').score).toBe(16);
+    expect(pre.processedRows.find((r: { name: string }) => r.name === 'Gnosis Pay').score).toBe(53);
+  });
+  it('fails clearly on invalid lifecycle metadata and requires every id to have a table row', () => {
+    const bad = (mut: (d: any) => void) => { const d = JSON.parse(JSON.stringify(data)); mut(d); return () => validateLifecycle(d); };
+    expect(() => validateLifecycle(data)).not.toThrow();
+    expect(bad((d) => { d.lifecycle['gnosis-pay'].windDownEndsAt = '2026-12-20'; })).toThrow(/windDownEndsAt/);
+    expect(bad((d) => { delete d.lifecycle['gnosis-pay'].discontinuedNote; })).toThrow(/discontinuedNote/);
+    expect(bad((d) => { d.lifecycle['gnosis-pay'].noticeUrl = 'http://x'; })).toThrow(/https/);
+    expect(bad((d) => { d.lifecycle['gnosis-pay'].applicationStatus = 'close'; })).toThrow(/applicationStatus/);
+    expect(bad((d) => { d.aliases.cryptospend = 'nope'; })).toThrow(/alias/);
+    expect(() => validateLifecycle({})).toThrow();
+    const ids = new Set(table.filter((l) => l.startsWith('| ')).map((l) => require('../frontend/src/lib/card-lifecycle.js').slug(require('../frontend/src/lib/card-lifecycle.js').nameOf(splitRow(l)[0]))));
+    for (const id of [...Object.keys(data.lifecycle), ...Object.keys(data.estimateBlocks)]) expect(ids.has(id), id).toBe(true);
   });
   it('a closed 99-point card is never green and never shifts the pool', () => {
     const open = (score: number) => ({ score, signals: { status: 'active' } });

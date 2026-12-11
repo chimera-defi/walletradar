@@ -16,7 +16,7 @@ const {
 
 const { splitRow: parseRow, isSeparatorLine, tableEnd } = require('../frontend/src/lib/table-parse.js');
 
-const { prepareCardRow } = require('../frontend/src/lib/card-lifecycle.js');
+const { prepareCardRow, validateLifecycle } = require('../frontend/src/lib/card-lifecycle.js');
 
 const ROOT = path.resolve(__dirname, '..');
 const TABLES = path.join(ROOT, 'data', 'tables');
@@ -282,7 +282,7 @@ function replaceGeneratedBlock(content, startMarker, endMarker, nextBlock) {
 
 let lifecycleCache = null;
 function loadLifecycle() {
-  if (!lifecycleCache) lifecycleCache = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'card-lifecycle.json'), 'utf8'));
+  if (!lifecycleCache) lifecycleCache = validateLifecycle(JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'card-lifecycle.json'), 'utf8')));
   return lifecycleCache;
 }
 
