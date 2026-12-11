@@ -3,5 +3,10 @@
     "from": "/wallets/hardware/foundation-passport/",
     "to": "/wallets/hardware/foundation-passport-core/",
     "reason": "Row renamed to Foundation Passport (Core); the old URL is in the live sitemap."
+  },
+  {
+    "from": "/wallets/cards/cryptospend/",
+    "to": "/wallets/cards/wayex-au/",
+    "reason": "CryptoSpend/Wayex split by issuing program (2026-12-11); the old id means the AU program only."
   }
 ]

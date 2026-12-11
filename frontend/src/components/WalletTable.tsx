@@ -535,13 +535,13 @@ function CryptoCardItem({
             Fee: {card.annualFee} | FX: {card.fxFee}
           </span>
         </Tooltip>
-        {card.providerUrl && (
+        {(card.applicationStatus === 'closed' ? card.noticeUrl : card.providerUrl) && (
           <ProductLink
-            href={card.providerUrl}
+            href={(card.applicationStatus === 'closed' ? card.noticeUrl : card.providerUrl) as string}
             place="table"
             className="text-primary hover:underline inline-flex items-center gap-1"
           >
-            Apply
+            {card.applicationStatus === 'closed' ? (card.noticeLabel ?? 'Migration notice') : 'Apply'}
             <ExternalLink className="h-3 w-3" />
           </ProductLink>
         )}

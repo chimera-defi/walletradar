@@ -75,6 +75,12 @@ function assignRecommendationBands(kind, scoreInfos) {
       return;
     }
 
+    // Cards with a documented permanent signup closure and a hard end date are never recommended and never shift the pool.
+    if (signals.closedSignup === true) {
+      recommendations[index] = 'avoid';
+      return;
+    }
+
     // Software wallets that miss core developer requirements remain not-for-dev.
     if (normalizedKind === 'software') {
       const core = signals.core;

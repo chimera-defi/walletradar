@@ -224,14 +224,17 @@ const CARDS = {
     searchTerms: ['card', 'cashback', 'bitcoin', 'reward', 'fee'],
     description: 'Australia Bitcoin card'
   },
-  'cryptospend': {
-    name: 'CryptoSpend',
-    urls: [
-      'https://cryptospend.com.au',
-      'https://www.cryptospend.com.au'
-    ],
-    searchTerms: ['cashback', 'reward', 'fee', 'self-custody'],
-    description: 'Australia multi-crypto card'
+  'wayex-au': {
+    name: 'Wayex (AU)',
+    urls: ['https://www.wayex.com/au/card/', 'https://help.wayex.com/en/articles/9166801-wayex-fees'],
+    searchTerms: ['card', 'fee', 'prepaid'],
+    description: 'Australian prepaid Visa'
+  },
+  'wayex-usd': {
+    name: 'Wayex (USD)',
+    urls: ['https://www.wayex.com/en/card/', 'https://help.wayex.com/global/en/articles/13008621-supported-countries-for-the-wayex-card', 'https://help.wayex.com/global/en/articles/12628575-fees-limits-on-wayex'],
+    searchTerms: ['card', 'fee', 'prepaid'],
+    description: 'USD balance prepaid Visa'
   },
   'okx-card': {
     name: 'OKX Card',

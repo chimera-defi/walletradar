@@ -2,9 +2,9 @@
   "schema_version": 1,
   "cards": {
     "EtherFi Cash": {
-      "last_verified": "2026-10-15",
-      "source": "Recheck (2026-10-15) 'Checked and unchanged (primary page matched the table)': EtherFi network Visa via gitbook; cashback/fees on ether.fi/cash unverified (HTTP 429)",
-      "source_url": "https://etherfi.gitbook.io"
+      "last_verified": "2026-12-11",
+      "source": "EtherFi retail eligibility and Core cashback schedule",
+      "source_url": "https://help.ether.fi/en/articles/262374-how-does-cashback-work"
     },
     "Ethena Pay": {
       "last_verified": "2026-12-05",
@@ -40,11 +40,6 @@
       "last_verified": "2026-10-10",
       "source": "Verification Log (October 2026), issuer pages retrieved 2026-10-10: docs.avici.money secured credit cards docs; not in the 2026-10-15 recheck",
       "source_url": "https://docs.avici.money/getting-started/secured-credit-cards.md"
-    },
-    "CryptoSpend": {
-      "last_verified": "2026-10-10",
-      "source": "Verification Log (October 2026), issuer pages retrieved 2026-10-10 (Wayex); 2026-10-15 recheck says page states neither 1% cashback nor BTC/ETH rewards; cryptospend.com.au no response 2026-10-17",
-      "source_url": "https://www.wayex.com/en-US/"
     },
     "Kraken Card": {
       "last_verified": "2026-10-15",
@@ -135,18 +130,18 @@
       "source_url": "https://status.wirexapp.com/"
     },
     "Gnosis Pay": {
-      "last_verified": "2026-12-05",
-      "source": "https://gnosispay.com/blog/gnosis-pay-the-next-era",
-      "source_url": "https://gnosispay.com/blog/gnosis-pay-the-next-era"
+      "last_verified": "2026-12-11",
+      "source": "Gnosis Pay formal closure notice and migration guide",
+      "source_url": "https://help.gnosispay.com/articles/1452055581-formal-notice-closure-of-the-gnosis-pay-web-app-and-card-21-september-2026"
     },
     "Coinbase Card": {
       "last_verified": null,
       "source": "Primary pages returned 403 on 2026-10-10 and 2026-10-15; search snippets only"
     },
     "Reap": {
-      "last_verified": "2026-10-15",
-      "source": "Recheck (2026-10-15) 'Checked and unchanged (primary page matched the table)'; 0% cashback and 2% FX not listed on page",
-      "source_url": "https://reap.global"
+      "last_verified": "2026-12-11",
+      "source": "Reap direct-card pricing and new-business offer terms",
+      "source_url": "https://reap.global/resources/info/pricing"
     },
     "Bybit Card": {
       "last_verified": null,
@@ -304,6 +299,16 @@
       "last_verified": "2026-10-17",
       "source": "Row added 2026-10-17 from the Pionex card review blog (verified 2026-09-03 by Pionex) and help-center Visa fee schedule (read); issuer bank and FX fee not stated",
       "source_url": "https://www.pionex.com/blog/pionex-card-review/"
+    },
+    "Wayex (AU)": {
+      "last_verified": "2026-12-11",
+      "source": "Wayex AU card, terms and fees",
+      "source_url": "https://www.wayex.com/au/card/"
+    },
+    "Wayex (USD)": {
+      "last_verified": "2026-12-11",
+      "source": "Wayex USD card availability and fees",
+      "source_url": "https://help.wayex.com/global/en/articles/13008621-supported-countries-for-the-wayex-card"
     }
   }
 }
