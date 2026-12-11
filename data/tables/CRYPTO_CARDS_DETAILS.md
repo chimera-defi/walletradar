@@ -17,7 +17,7 @@
 | 5 | **OKX Card** | 78 | OKX Pay EU users | 🟡 |
 <!-- GENERATED_CARDS_SNAPSHOT_END -->
 
-**Last Updated:** October 17, 2026 (market sweep: see [sweep log](#market-sweep-2026-10-17); re-check of issuer pages on 2026-10-15, see [Recheck log](#recheck-2026-10-15); earlier Oct 2026 issuer-source verification: see [Verification Log](#verification-log-october-2026). Custody: KAST, 1inch, Jupiter, CryptoSpend/Wayex, CoinJar, Spendly, Bitget Wallet Card, and Nummus Wallet Card are CeFi/card-platform; OKX Card is Exch because OKX Pay holds the balance.)
+**Last Updated:** 2026-12-05 (market sweep: see [sweep log](#market-sweep-2026-10-17); re-check of issuer pages on 2026-10-15, see [Recheck log](#recheck-2026-10-15); earlier Oct 2026 issuer-source verification: see [Verification Log](#verification-log-october-2026). Custody: KAST, 1inch, Jupiter, CryptoSpend/Wayex, CoinJar, Spendly, Bitget Wallet Card, and Nummus Wallet Card are CeFi/card-platform; OKX Card is Exch because OKX Pay holds the balance.)
 
 ---
 
@@ -462,18 +462,18 @@ The Fold Card is a Bitcoin rewards debit card available in the US, with rotating
 
 **Website:** [plutus.it](https://plutus.it)
 
-**Status:** ✅ Active (✅ Verified December 2025)
+**Status:** ⚠️ Verify
 
 **Overview:**
-The Plutus Card is a debit card available in EU and UK that pays PLU token rewards. The base rate is 3% and can climb to 9% via loyalty tiers.
+The Plutus Card is a debit card available in the UK that pays PLU token rewards. The base rate is 3% and can climb to 9% via loyalty tiers.
 
 **Business Support:** ❌ Personal only
 
 **Key Features:**
 - PLU token rewards (PLUS Rewards)
-- EU/UK availability
+- UK availability
 - Debit card
-- No fees ✅ Verified ("No fees. No Catch.")
+- Foreign transaction fee: 2.5%
 
 **Rewards Structure:**
 - 3% base cash back ✅ Verified
@@ -483,11 +483,11 @@ The Plutus Card is a debit card available in EU and UK that pays PLU token rewar
 - Up to £10 back monthly at 50+ Perks ✅ Verified
 
 **Fees:**
-- Annual Fee: £0 ✅ Verified
-- Foreign Transaction Fee: 0%
+- Annual Fee: £0 (unverified)
+- Foreign Transaction Fee: 2.5%
 
 **Requirements:**
-- EU/UK residency
+- UK residency
 - KYC verification
 
 **Best For:**
@@ -905,15 +905,15 @@ The MetaMask Card is a self-custodial Mastercard debit card developed by MetaMas
 
 **Website:** [tria.so](https://tria.so)
 
-**Status:** ✅ Active (Beta launched October 2025, 250K+ users)
+**Status:** ⚠️ Verify
 
 **Overview:**
-Tria Card is a self-custodial Visa credit card. It spends from 1,000+ cryptocurrencies while the user keeps full control of private keys. It is part of Tria's cross-chain neobank platform, which has gas-free transactions.
+Tria Card is a self-custodial Visa prepaid card. It spends from 1,000+ cryptocurrencies while the user keeps full control of private keys. It is part of Tria's cross-chain neobank platform, which has gas-free transactions.
 
 **Business Support:** ❌ Personal only
 
 **Key Features:**
-- **Self-custodial credit card:** Spend from 1,000+ cryptos
+- **Self-custodial prepaid card:** Spend from 1,000+ cryptos
 - **Three tiers:** Virtual (free), Signature, Premium
 - **Gas-free transactions:** Cross-chain swaps without manual gas fees
 - **Global availability:** 150+ countries
@@ -931,8 +931,8 @@ Tria Card is a self-custodial Visa credit card. It spends from 1,000+ cryptocurr
 **Important:** Cashback displayed in USD but redeemable only for TRIA tokens 3 months after TGE. Token value volatility risk applies.
 
 **Fees:**
-- Annual Fee: $0
-- Foreign Transaction Fee: 1% (on international transactions in USD)
+- Annual Fee: TBD
+- Foreign Transaction Fee: TBD
 - Deposits/Withdrawals/Top-ups: $0 (promotional)
 
 **Requirements:**
@@ -1651,7 +1651,6 @@ Headline maximums. Many require staking or tiers, and several are unverified (se
 6. **Kast** - 1.5-3% by tier
 7. **Crypto.com Royal Indigo/Jade Green** - 3% (with $4k CRO stake)
 8. **Plutus Card** - 3% (PLU rewards)
-9. **Gemini Card** - Up to 4% (category bonuses)
 
 ### Base Cash Back Rates (No Staking)
 
@@ -1672,15 +1671,13 @@ Headline maximums. Many require staking or tiers, and several are unverified (se
 
 ### Annual Fees
 
-**All cards listed:** $0 annual fee
+See the Annual Fee column in [CRYPTO_CARDS.md](./CRYPTO_CARDS.md).
 
 *Note: Some premium tiers or subscription services may have fees (e.g., Coinbase One for higher rewards)*
 
 ### Foreign Transaction Fees
 
-**All cards listed:** 0% foreign transaction fees
-
-*This is a significant advantage over traditional credit cards*
+See the Foreign Fee column in [CRYPTO_CARDS.md](./CRYPTO_CARDS.md) (FX Fee).
 
 ### Other Fees
 
@@ -2065,4 +2062,4 @@ Not added after primary-page check (2026-10-10), reason:
 
 ---
 
-*Last updated: October 15, 2026 - Comprehensive score recalculation with verified data. Key corrections: Ready Card 3% (not 10%), Binance 3% (not 8%), Crypto.com base 0%. Clarified card spend-path custody scoring.*
+*Key corrections: Ready Card 3% (not 10%), Binance 3% (not 8%), Crypto.com base 0%. Clarified card spend-path custody scoring.*
