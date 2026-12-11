@@ -82,4 +82,4 @@ No, but Trust covers the broadest set among top-scoring wallets.
 Yes, for broad compatibility testing and older dApps.
 
 **Is Rabby safe?**  
-Rabby has the highest score in the table (86) and has built-in tx simulation.
+Rabby scores 86 on the visible columns and has built-in tx simulation. The score is not an audit.
