@@ -31,7 +31,7 @@
 | [**Tuyo**](https://tuyo.com/card) (@itstuyo) | 67 | Prepaid | 🔐 Self | ❌ | 🌍 Global | 0% | $0 | 1% FX + 1% abroad (up to 2% combined) | TUYO | ✅ | USDC on Base | 🟢 |
 | [**Wirex Card**](https://wirex.one) | 67 | Debit | 📋 CeFi | ⚠️ | 🌍 Global | Up to 8% | TBD | 0% | USD cash | ⚠️ | Multi-crypto; relaunched as Wirex One (USD cashback); legacy Wirex app discontinued for EEA 2026-09-30 (status.wirexapp.com); Cardano Card ends 2026-10-31 (secondary) | 🟢 |
 | [**COCA**](https://coca.xyz) | 66 | Debit | 📋 CeFi | ❌ | 🇬🇧🇪🇺 UK, EEA, Asia, South America, Middle East, Africa | Up to 8% | $0 | TBD | TBD | ⚠️ | Page claims non-custodial Visa card; issuer, funding path, fees and FX not stated, so custody labelled CeFi | 🟢 |
-| [**Gnosis Pay**](https://gnosispay.com) | 66 | Debit | 🔐 Self | ⚠️ | 🌍 Global* | TBD | €0 | 0% | GNO/SAFE | ⚠️ | Direct-to-consumer services, including the web app, are winding down; cards continue via partner apps (Gnosis Pay blog, read 2026-12-05). Press reported the card and web app ending 2026-12-20 and cashback ending 2026-09-30 (secondary) | 🟢 |
+| [**Gnosis Pay**](https://gnosispay.com) | 66 | Debit | 🔐 Self | ⚠️ | 🌍 Global* | TBD | €0 | 0% | GNO/SAFE | ⚠️ Card and web app stop 2026-12-20 (secondary) | Direct-to-consumer services, including the web app, are winding down; cards continue via partner apps (Gnosis Pay blog, read 2026-12-05). Press reported the card and web app ending 2026-12-20 and cashback ending 2026-09-30 (secondary) | 🟢 |
 | [**ThorWallet**](https://thorwallet.org) (@THORWalletORG) | 66 | Debit | 🔐 Self | ❌ | 175+ countries (excl. CN, IN) | 0.5% | $0-$124 one-off | 1.5% | Multi | ✅ | Cross-chain DeFi | 🟢 |
 | [**Coinbase Card**](https://www.coinbase.com/card) | 64 | Debit | 🏦 Exch | ❌ | 🇺🇸 US | TBD | $0 | 0% | BTC, ETH | ✅ | Coinbase users | 🟡 |
 | [**Reap**](https://reap.global) | 64 | Business | 📋 CeFi | ✅ | HK/MX | 0% | $0 | 2% | Stables | ✅ | Business | 🟡 |
@@ -65,7 +65,7 @@
 | [**Phantom Cash Card**](https://phantom.com/cash) | 40 | Prepaid | 📋 CeFi | ❌ | 🇺🇸 US | TBD | TBD | TBD | TBD | ⚠️ | Phantom users in US (not New York); Visa via Lead Bank/Bridge | 🔴 |
 | [**Orbi Card**](https://orbi.mx) | 39 | Debit | 📋 CeFi | ❌ | 🇲🇽 Mexico | TBD | TBD | TBD | TBD | ⚠️ | Mexico users; Mastercard announced 2026-10-08 with SoFi Tech Solutions as BIN sponsor, no launch date; orbi.mx URL unverified | 🔴 |
 | ~~[**Spendly**](https://www.usespendly.com)~~ (@SpendlyCC) | 29 | Prepaid | 📋 CeFi | ❌ | 🌍 Global | 0% | $0 | 0% | Multi | ❌ | ~~Privacy prepaid spending~~ (domain parked) | 🔴 |
-| ~~[**1inch Card**](https://1inch.com/card)~~ | 27 | Debit | 📋 CeFi | ❌ | 🇪🇺 EU/UK | Up to 2% | $0 | 0% | 1INCH | ❌ | ~~DeFi users~~ Discontinued (new sign-ups closed; existing cards usable until 18 December 2026) | 🔴 |
+| ~~[**1inch Card**](https://1inch.com/card)~~ | 27 | Debit | 📋 CeFi | ❌ | 🇪🇺 EU/UK | Up to 2% | $0 | 0% | 1INCH | ❌ | ~~DeFi users~~ Discontinued (new sign-ups closed; existing cards usable until 2026-12-18) | 🔴 |
 | ~~[**Cypher Card**](https://www.cypherhq.io/wind-down-support/what-is-happening-to-cypher)~~ | 1 | Debit | TBD | ❌ | TBD | TBD | TBD | TBD | TBD | ❌ | ~~Card~~ Discontinued (acquired by Nium; cards cancelled 2026-08-08, service ended 2026-09-06; cypherhq.io) | 🔴 |
 
 > **Scoring note:** `Score` and `Rec` are generated from the visible columns above using `scripts/sync_table_scores.js` and methodology version `2026-04-visible-columns-v3`. The table no longer relies on hand-tuned score adjustments.
@@ -83,8 +83,8 @@
 - ⚠️ Availability varies by region and tier
 
 **Crypto.com Visa (71)**
-- ✅ High reward ceiling and broad availability
-- ✅ Good value at the right tier
+- ✅ 0-4.5% cashback depending on tier
+- ✅ $0 annual fee
 - ❌ Custodial exchange risk and tier complexity
 
 ### Legend
@@ -104,7 +104,7 @@
 | | 🏦 Exch = Exchange custody (card draws from a centralized exchange account or funding wallet) |
 | | 📋 CeFi = CeFi / card-platform custody (prepaid balances, fintech ledgers, partner banks, issuers, or non-exchange custodians control card-spend funds) |
 | **Biz** | ✅ Business accounts supported | ❌ Personal only | ⚠️ Verify |
-| **Status** | ✅ Active | ⚠️ Verify | 🔄 Launching soon |
+| **Status** | ✅ Active; ⚠️ Verify / paused; 🔄 Launching soon; ❌ Discontinued |
 | **Cash Back** | Max % reward rate (may require staking/tiers) |
 | **Annual Fee** | Yearly card fee ($0 = no fee) |
 | **FX Fee** | Foreign transaction fee (0% = no fee) |
@@ -140,7 +140,7 @@
 - **Wirex Card**: issuer page now advertises Wirex One with up to 8% cashback in USD. The old monthly fee range is no longer stated and is TBD. The Wirex-issued Cardano Card ends 2026-10-31 (secondary).
 - **Added**: Bleap, Tangem Pay, Phantom Cash Card. **Updated**: Kraken (Krak US Visa card launched 2026-08-18; UK/EEA Mastercard), OKX FX 0%, Nummus annual fee, Gemini and Bitget reward assets, region asterisks removed for Tuyo, Fuse and Jupiter (US availability stated on their pages).
 
-**Key Corrections (February 2026):**
+**Key corrections:**
 - **Custody recheck (June 2026):** KAST changed from **🔐 Self** to **📋 CeFi** because official KAST terms say transferred virtual assets are sold to KAST and managed through a custodian for KAST. CryptoSpend/Wayex and Spendly also moved from **🔐 Self** to **📋 CeFi** because official materials describe custodial/prepaid top-up models rather than user-controlled keys through card spend.
 - **Second-pass custody review (June 2026):** Jupiter Card changed from **🔐 Self** to **📋 CeFi** because official Jupiter docs say Spend/card balances are managed by regulated financial partners. Bitget Wallet Card changed from **🔐 Self** to **📋 CeFi** because card terms authorize program access/liquidation of wallet assets and DCS card prepayments are not held for the user. Nummus Wallet Card returned to **📋 CeFi** because the card is issued/managed by external financial providers even though Nummus can integrate a non-custodial crypto wallet.
 - **OKX custody (superseded, Oct 2026):** a June 2026 note moved OKX Card to Self. The Oct 2026 review returned it to **🏦 Exch** because OKX Pay holds the balance. OKX's own explainer is ambiguous.
@@ -158,11 +158,11 @@
 - **Tuyo**: Available in 41 countries (US, Spain, EU, LATAM) but NOT Australia; correct URL is tuyo.com/card
 - **Fuse Wallet Card**: "available in over 18 countries" (excluded US states: NY, AK); virtual prepaid Visa issued by Lead Bank, program manager Bridge Ventures (fusewallet.com)
 - **Solflare Card**: UK/EEA only (not global); up to 1.5% cashback capped at $50/mo (read 2026-12-05). Earlier: no cashback, raffle rewards until Feb 2026
-- **Bybit Card**: Bybit card page lists 2-10% cashback, free issuance, $100 ATM withdrawals free then 2% fee; product is not available to EEA customers and supports USD fiat + BTC/ETH/XRP/TON/USDT/USDC/MNT/BNB.
-- **Swissborg Card**: Card page (swissborg.com/card) returns 404 in headless Chromium
-- **Uphold Card**: Card pages `/card` and `/debit-card` time out in headless Chromium; product status uncertain
+- **Bybit Card**: Cashback sources conflict, unverified; free issuance, $100 ATM withdrawals free then 2% fee; product is not available to EEA customers and supports USD fiat + BTC/ETH/XRP/TON/USDT/USDC/MNT/BNB.
+- **Swissborg Card**: Card page (swissborg.com/card) could not be retrieved at check time
+- **Uphold Card**: Card pages `/card` and `/debit-card` could not be retrieved at check time; product status uncertain
 - **Slash Platinum Card**: Verified on slash.com corporate cards page (April 2026): up to 2% cashback, free/pro pricing tiers ($0 or $25/month), and 1% foreign transaction fee (min $0.4). Card issued by Column N.A. (Member FDIC), Slash is fintech not bank.
-- **Meow Card**: Verified on meow.com/cards (April 2026): unlimited virtual/physical cards, no annual fee, no credit checks, global regions listed, and up to 2% cashback messaging with variable rewards disclosures. Meow is fintech; card issued by Community Federal Savings Bank.
+- **Meow Card**: Verified on meow.com/cards (April 2026): unlimited virtual/physical cards, no annual fee, no credit checks, global regions listed, and up to 1.5% cashback with variable rewards disclosures. Meow is fintech; card issued by Lead Bank.
 - **ToonPay Card**: Verified on toonpay.io (April 2026): Web2-to-Web3 debit card messaging, up to 15% cashback headline (and up to 30% via activated cashback plans), with published baseline plan fees showing 2% FX + 2% processing, $12 KYC, and $80 basic physical card.
 - **Nummus Wallet Card**: App Store listing (April 2026) confirms offshore accounts + virtual/physical cards + ATM withdrawals + fiat/crypto transfers. June 2026 terms confirm non-custodial wallet integration, but card issuance and financial accounts are controlled by external financial service providers, so custody remains **📋 CeFi** for card spend.
 
@@ -212,15 +212,15 @@ If the economics are the same, a self-custody spend path is the safer default be
 
 ### What happened to Crypto.com Card?
 
-It still exists. It ranks much higher than it used to in this project, because the score is generated from the visible columns. Check the tier requirements, reward lockups and exchange-custody tradeoffs before you treat the headline cashback as “free.”
+Its score is generated from the visible columns using the current scoring methodology.
 
 ### Which crypto cards work globally?
 
-The strongest global or near-global entries in the table are **EtherFi Cash**, **Plasma One**, **Crypto.com Visa**, **KuCard**, **MetaMask Card**, **Jupiter Card** and **Kast**. Launch countries change often, so check with the provider before applying.
+The strongest global or near-global entries in the table are **EtherFi Cash**, **Plasma One**, **Crypto.com Visa**, **MetaMask Card**, **Jupiter Card** and **Kast**. Launch countries change often, so check with the provider before applying.
 
 ### What are the highest cashback crypto cards?
 
-**Hi Card**, **Crypto.com Visa**, **Tria** and **Coinbase Card** have the biggest headline percentages (several unverified). The better comparison is effective rewards after tiers, regional limits and custody tradeoffs. On that basis **EtherFi Cash** leads overall.
+The biggest headline percentages in the table (several unverified) are not the best comparison. The better comparison is effective rewards after tiers, regional limits and custody tradeoffs. On that basis **EtherFi Cash** leads overall.
 
 ### Do crypto cards charge foreign exchange fees?
 
