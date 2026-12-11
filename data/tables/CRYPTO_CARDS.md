@@ -11,7 +11,7 @@
 | [**OKX Card**](https://www.okx.com) | 78 | Debit | 🏦 Exch | ⚠️ | 🇪🇺 EU | 2-10% | $0 | 0% | Stables | 🔄 | OKX Pay EU users | 🟡 |
 | [**MetaMask Card**](https://metamask.com/card) (@MetaMask) | 77 | Debit | 🔐 Self | ❌ | 🌍 Global* | 1-3% | $0-$199/yr | 0% | Multi | ⚠️ | Self-custodial spending (US signups paused) | 🟢 |
 | [**Plasma One**](https://www.plasma.org/personal) | 77 | Debit | 🔐 Self | ❌ | 🌍 Global* | Up to 3% | $0 (Lite) | 0-1% | XPL | ✅ | USDT spend card | 🟢 |
-| [**Avici Money**](https://avici.money) (@AviciMoney) | 76 | Credit | 🔐 Self | ⚠️ | 🌍 Global | 0% | $0 | 1-3% | None | ✅ | Collateral-backed | 🟢 |
+| [**Avici Money**](https://avici.money) (@AviciMoney) | 76 | Credit | 🔐 Self | ⚠️ | 🌍 Global | 0% | $0 | 1-3% | Multi | ✅ | Collateral-backed | 🟢 |
 | [**CryptoSpend**](https://www.wayex.com/en-US/) | 76 | Debit | 📋 CeFi | ❌ | 🌍 Global* | 1% (unverified) | $0 | 0% | BTC, ETH | ✅ | Australia (Wayex) | 🟢 |
 | [**Kraken Card**](https://www.kraken.com/features/crypto-card) | 74 | Debit | 🏦 Exch | ⚠️ | 🇺🇸🇪🇺 US/EU | 0.5-2% | $0 | 0-1% | Multi | ✅ | Krak/Kraken card: UK/EEA Mastercard (Monavate); US Visa (Lead Bank), launched 2026-08-18 | 🟢 |
 | [**Bitget Wallet Card**](https://web3.bitget.com/en/card) | 72 | Debit | 📋 CeFi | ❌ | 🌍 Global* | 2-3% | $0 ($10 activation) | 0-1.7% | Multi (BTC, gold, stocks, USDC) | ⚠️ | Bitget Wallet users | 🟢 |
@@ -104,7 +104,7 @@
 | | 🏦 Exch = Exchange custody (card draws from a centralized exchange account or funding wallet) |
 | | 📋 CeFi = CeFi / card-platform custody (prepaid balances, fintech ledgers, partner banks, issuers, or non-exchange custodians control card-spend funds) |
 | **Biz** | ✅ Business accounts supported | ❌ Personal only | ⚠️ Verify |
-| **Status** | ✅ Active | ⚠️ Verify / paused | 🔄 Launching soon | ❌ Discontinued |
+| **Status** | ✅ Active; ⚠️ Verify / paused; 🔄 Launching soon; ❌ Discontinued |
 | **Cash Back** | Max % reward rate (may require staking/tiers) |
 | **Annual Fee** | Yearly card fee ($0 = no fee) |
 | **FX Fee** | Foreign transaction fee (0% = no fee) |
@@ -220,7 +220,7 @@ The strongest global or near-global entries in the table are **EtherFi Cash**, *
 
 ### What are the highest cashback crypto cards?
 
-**Crypto.com Visa** and **Tria** have the biggest headline percentages (several unverified). The better comparison is effective rewards after tiers, regional limits and custody tradeoffs. On that basis **EtherFi Cash** leads overall.
+The biggest headline percentages in the table (several unverified) are not the best comparison. The better comparison is effective rewards after tiers, regional limits and custody tradeoffs. On that basis **EtherFi Cash** leads overall.
 
 ### Do crypto cards charge foreign exchange fees?
 

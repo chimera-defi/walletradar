@@ -1894,7 +1894,8 @@ Research covered 63 card rows (227 field checks). Of those, 23 checks across 10 
 | Card | Applied finding | Source |
 |------|-----------------|--------|
 | 1inch Card | Programme being discontinued. New sign-ups closed; existing cards usable until 18 December 2026. Marked inactive and retained in the table. | [1inch Card FAQ](https://help.1inch.com/en/articles/17662416-1inch-card-faq), read 2026-12-05 |
-| Plasma One | Cashback: Lite 2% / Core 3% / Platinum 4% in XPL. | [Plasma Personal](https://www.plasma.org/personal), read 2026-12-05 |
+| MetaMask Card | Sign-ups temporarily closed in the US only. The UK remains available. | [MetaMask Card](https://metamask.com/card), read 2026-12-05 |
+| Plasma One | Cashback up to 3% (1%, 2% and 3% tiers). | [Plasma Personal](https://www.plasma.org/personal), read 2026-12-05 |
 | Tuyo | 1% FX plus 1% abroad, up to 2% combined. | [Tuyo Card](https://tuyo.com/card), read 2026-12-05 |
 | Fuse Wallet Card | Available in over 18 countries, not listed as global. | [Fuse Wallet](https://fusewallet.com/), read 2026-12-05 |
 | Solflare Card | Up to 1.5% cashback, capped at $50 per calendar month. USD payments carry a 1% Visa cross-border fee; other currencies cost 2% total. This does not re-verify the rollout status. | [Solflare Card](https://solflare.com/crypto-card), read 2026-12-05 |
