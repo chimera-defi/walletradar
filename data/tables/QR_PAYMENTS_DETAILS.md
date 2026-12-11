@@ -1,6 +1,6 @@
 # QR Payment Crypto Providers - Full Documentation
 
-> **TL;DR:** **Flexa** leads for retail POS, with guaranteed settlement and the widest asset support. **NOWPayments** offers payments from 1% (0.5% on some third-party reports, UNVERIFIED) with 300+ cryptos. **Coinbase Commerce** has published integration documentation, but its current availability is unverified. **YODL Pay** enables QR payments in emerging markets where merchants receive local fiat.
+> **TL;DR:** **Flexa** leads for retail POS, with guaranteed settlement; **NOWPayments** has the widest stated asset support. **NOWPayments** offers payments from 1% (0.5% on some third-party reports, UNVERIFIED) with 300+ cryptos. **Coinbase Commerce** has published integration documentation, but its current availability is unverified. **YODL Pay** enables QR payments in emerging markets where merchants receive local fiat.
 
 **Data Sources:** Developer Documentation, Fee Schedules, Integration Guides (re-checked 2026-10-15).
 
@@ -10,7 +10,7 @@
 
 ## 💰 Fee Structure Analysis
 
-Fees matter for merchant adoption. QR payment providers typically charge less than traditional card networks.
+Fees matter for merchant adoption.
 
 | Provider | Est. Processing Fee | Spread | Settlement | Notes |
 |----------|---------------------|--------|------------|-------|
@@ -76,7 +76,7 @@ Fees matter for merchant adoption. QR payment providers typically charge less th
 
 | Provider | Chargeback Protection | Settlement Time | Settlement Currency |
 |----------|----------------------|-----------------|---------------------|
-| **Flexa** | ✅ 100% Guaranteed | Instant | Fiat (USD, EUR, etc.) |
+| **Flexa** | ✅ Guaranteed (per Flexa) | Instant | Fiat (USD, EUR, etc.) |
 | **NOWPayments** | ❌ | 10-60 min | Crypto or Fiat |
 | **Coinbase Commerce** | ✅ Crypto finality | Varies | Crypto or Fiat |
 | **BitPay** | ✅ Guaranteed | Daily (bitpay.com/pricing) | Fiat |
@@ -320,12 +320,12 @@ Research covered 8 QR provider rows (24 field checks). Six checks were blocked a
 
 ## Recheck log (2026-10-17, pass 3)
 
-All items below stay UNVERIFIED; no cell changed.
+Items below remained UNVERIFIED at the time; the Flexa fee entry is superseded.
 
 | Item | Result | Source |
 |------|--------|--------|
 | Coinbase Commerce status | coinbase.com/commerce now serves the "Coinbase Business" page (available in the US and Singapore). It does not mention Commerce, so the retirement date is not confirmed by a page we reached. commerce.coinbase.com still returns 502, help.coinbase.com a bot check, docs.cdp.coinbase.com/commerce a 404. Row keeps the Verify mark. | https://www.coinbase.com/commerce, https://commerce.coinbase.com/ |
-| Flexa fee | flexa.co and docs.flexa.co list no merchant fee (the site says only "zero fees for conversion or custody" on payouts). ~0.5% stays UNVERIFIED. | https://flexa.co/ |
+| Flexa fee | Superseded by the 2026-12-05 re-check: Flexa publishes a 1% fee per payment. | https://flexa.co/ |
 | Binance Pay merchant fee | pay.binance.com and binance.com help pages render empty in headless Chromium; developers.binance.com Binance Pay docs carry no fee figure. Stays UNVERIFIED. | https://developers.binance.com/docs/binance-pay/introduction |
 
 ## Related Resources
@@ -337,7 +337,7 @@ All items below stay UNVERIFIED; no cell changed.
 
 ---
 
-**Last Updated:** October 17, 2026
+**Last Updated:** December 5, 2026
 
 **Verification Notes:**
 - Re-checked 2026-10-15 from provider pages. UNVERIFIED items are listed in QR_PAYMENTS.md and below
@@ -348,4 +348,4 @@ All items below stay UNVERIFIED; no cell changed.
 ### Notes from the 2026-10-15 check
 
 - **Coinbase Commerce:** A Coinbase help-centre search result reported that the portal would close after 2026-03-31 and that the replacement, Coinbase Business, was open to US or Singapore businesses only. The official pages were not readable. See the [December re-check](#re-check-2026-12-05).
-- **Not re-checked (no primary figure found):** Flexa merchant fee (flexa.co and docs list none; flexa.co says payouts carry zero conversion or custody fees); Binance Pay merchant fee and regions (pay.binance.com and the merchant fee FAQ returned an empty page to headless Chromium on 2026-10-17; Binance's own post lists seven LATAM and Asia QR countries for tourist payments: Argentina, Bolivia, Brazil, Colombia, Peru, Philippines, Vietnam); Alchemy Pay QR fees and rewards; CoinGate settlement time.
+- **Not re-checked (no primary figure found):** Binance Pay merchant fee and regions (pay.binance.com and the merchant fee FAQ returned an empty page to headless Chromium on 2026-10-17; Binance's own post lists seven LATAM and Asia QR countries for tourist payments: Argentina, Bolivia, Brazil, Colombia, Peru, Philippines, Vietnam); Alchemy Pay QR fees and rewards; CoinGate settlement time.
