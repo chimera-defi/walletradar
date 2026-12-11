@@ -12,7 +12,7 @@ tags: ["comparison", "hardware-wallets", "security"]
 
 ## Quick Answer
 
-**Trezor Safe 7 (78/100)** is the safer choice for most users. **Ledger models score 59–67** (Nano S+ 67, Gen5 64, Flex 62, Nano X 61, Stax 59). Partial firmware openness affects the score. Ledger Recover is a separate trust concern, not a scoring penalty. If you must use Ledger, use a passphrase and keep firmware updated.
+**Trezor Safe 7 (78/100)** is the safer choice for most users. **Ledger models score 59–67** (Nano S+ 67, Gen5 64, Flex 62, Nano X 61, Stax 59). Partial firmware openness affects the score. If you must use Ledger, use a passphrase and keep firmware updated.
 
 Want a cheaper Trezor? The Trezor Safe 5 has the same 78 score at a lower table price (~$129 vs ~$249). See [Trezor Safe 5 vs OneKey Pro 2](/articles/trezor-safe-5-vs-onekey-pro-2/).
 
@@ -23,9 +23,9 @@ Want a cheaper Trezor? The Trezor Safe 5 has the same 78 score at a lower table 
 | Wallet | Score | Notes |
 |--------|-------|------|
 | **Trezor Safe 7** | **78** | Open-source firmware, Tropic01 + Optiga secure elements |
-| **Ledger Nano S+** | 67 | Optional Ledger Recover |
-| **Ledger Nano X** | 61 | Same Recover risk |
-| **Ledger Stax** | 59 | Same Recover risk |
+| **Ledger Nano S+** | 67 | Partly open-source firmware |
+| **Ledger Nano X** | 61 | Partly open-source firmware |
+| **Ledger Stax** | 59 | Partly open-source firmware |
 
 Source: `data/tables/HARDWARE_WALLETS.md`
 
@@ -36,7 +36,6 @@ Source: `data/tables/HARDWARE_WALLETS.md`
 | Feature | Trezor Safe 7 | Ledger (Stax/Nano X/S+) |
 |---------|---------------|-------------------------|
 | Open-source firmware | ✅ Full | ⚠️ Partial |
-| Recover capability | ❌ None | ⚠️ Optional (not scored) |
 | Secure element | ✅ Tropic01 + Optiga | ✅ ST33 (EAL5+/EAL6+) |
 | Air-gap | ❌ | ❌ |
 | Transparency | ✅ High | ⚠️ Limited |
@@ -47,7 +46,7 @@ Source: `data/tables/HARDWARE_WALLETS.md`
 
 ### 1) Transparency
 - **Trezor:** Open-source firmware and verifiable builds.
-- **Ledger:** Closed-source firmware; harder to independently audit.
+- **Ledger:** Partly open-source firmware; harder to independently audit.
 
 ### 2) Recovery Model
 - **Trezor:** No built-in cloud recovery.
@@ -55,7 +54,7 @@ Source: `data/tables/HARDWARE_WALLETS.md`
 
 ### 3) Threat Model
 - **Trezor:** Designed for transparency-first security.
-- **Ledger:** Recover capability reduces trust for some users.
+- **Ledger:** Partly open-source firmware limits independent review.
 
 ---
 
@@ -68,15 +67,14 @@ Source: `data/tables/HARDWARE_WALLETS.md`
 
 **Ledger (Nano X/S+/Stax)**
 - ✅ Broad coin support
-- ❌ Recover capability reduces trust
-- ❌ Closed-source firmware
+- ❌ Partly open-source firmware
 
 ---
 
 ## Who Should Choose What?
 
 - **Choose Trezor** if you prioritize transparency and minimizing trust assumptions.
-- **Choose Ledger** only if you accept Recover tradeoffs and need Ledger-specific features.
+- **Choose Ledger** if you accept partly open-source firmware and need Ledger-specific features.
 
 ---
 
@@ -102,7 +100,7 @@ Ledger devices have a secure element. Recover adds a trust risk for some users.
 Yes. Firmware and tooling are open source.
 
 **Which is better for long-term storage?**  
-Trezor is preferred by users who want maximal transparency.
+Trezor has fully open-source firmware; Ledger firmware is partly open source.
 
 ---
 
