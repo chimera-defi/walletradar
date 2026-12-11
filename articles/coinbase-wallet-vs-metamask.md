@@ -14,7 +14,7 @@ tags: ["comparison", "software-wallets", "account-abstraction"]
 
 **MetaMask** scores 80/100 and **Coinbase Wallet** scores 67/100 on Wallet Radar.  
 **MetaMask** wins on compatibility.  
-**Coinbase Wallet** wins on Coinbase ecosystem integration and AA support, but the table marks it ❌ Inactive and 🔴 Avoid. The Active status is hand-set from the SDK repository, not the wallet app.
+**Coinbase Wallet** wins on Coinbase ecosystem integration and AA support, but the table marks it ❌ Inactive and 🔴 Avoid. The inactive label is based on the SDK repository's activity, not the app.
 
 ---
 
@@ -85,7 +85,7 @@ A common setup is to buy on the exchange, then withdraw to MetaMask or another s
 ## Recommendations
 
 - **Primary wallet for compatibility:** MetaMask  
-- **Coinbase Wallet:** Supports AA and Coinbase integration, but is not recommended (❌ Inactive, 🔴 Avoid); the Active status is hand-set from the SDK repository, not the wallet app.
+- **Coinbase Wallet:** Supports AA and Coinbase integration, but is not recommended (❌ Inactive, 🔴 Avoid); the inactive label is based on the SDK repository's activity, not the app.
 
 ---
 

@@ -176,6 +176,7 @@ Daily Development:
 | DX Aspect | Rabby | MetaMask |
 |-----------|-------|----------|
 | Release Cadence | ~4/month | ~5/month |
+| Gas Accuracy | ✅ Excellent | ⚠️ Variable |
 | Documentation | ✅ Good | ✅ Excellent |
 | Developer Tools | ✅ Built-in | ⚠️ Requires extensions |
 
