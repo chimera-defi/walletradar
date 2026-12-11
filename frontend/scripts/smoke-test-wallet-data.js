@@ -29,6 +29,9 @@ const FRONTEND_DIR = path.resolve(__dirname, '..');
 const WALLETS_DIR = path.resolve(FRONTEND_DIR, '..');
 const REPO_ROOT = WALLETS_DIR;
 const TABLES_DIR = path.join(REPO_ROOT, 'data', 'tables');
+// SMOKE_AS_OF=ISO replays the cards table at that time (to test a cutoff before it happens); default is now.
+const AS_OF = process.env.SMOKE_AS_OF ? new Date(process.env.SMOKE_AS_OF) : new Date();
+if (Number.isNaN(AS_OF.getTime())) throw new Error('SMOKE_AS_OF is not a valid ISO date');
 const CURRENT_YEAR = new Date().getUTCFullYear();
 
 const SOFTWARE_CONTRACT_MUTATORS = {
@@ -699,7 +702,7 @@ function run() {
   // Closed-signup cards leave the band pool (data/card-lifecycle.json); after a cutoff the table must be regenerated.
   const cardLifecycle = validateLifecycle(JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'data', 'card-lifecycle.json'), 'utf8')));
   const cardsScoreInfos = cardsRows.map((row) => {
-    const prepared = prepareCardRow(row, new Date(), cardLifecycle);
+    const prepared = prepareCardRow(row, AS_OF, cardLifecycle);
     const info = computeCardScore(prepared.cells);
     return { ...info, signals: { ...info.signals, ...prepared.signals } };
   });
@@ -843,7 +846,7 @@ function run() {
     );
   }
 
-  const driftResults = processAllTables({ write: false }).filter((result) => result.changed);
+  const driftResults = processAllTables({ write: false, asOf: AS_OF }).filter((result) => result.changed);
   if (driftResults.length > 0) {
     fail(`Score sync drift detected in: ${driftResults.map((result) => result.label).join(', ')}`);
   } else {
