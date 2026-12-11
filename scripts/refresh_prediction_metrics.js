@@ -22,7 +22,7 @@ const SLUGS = {
   Azuro: 'azuro',
   Opinion: 'opinion',
 };
-const COLS = ['24h Volume', '30d Volume', 'All-time Volume', 'On DefiLlama since', 'Latest raise'];
+const COLS = ['24h Vol', '30d Vol', 'All-time Vol', 'Listed', 'Latest raise'];
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function get(url) {
@@ -90,7 +90,7 @@ async function main() {
   });
 
   const day = out.as_of.slice(0, 10);
-  const note = `> **Metrics:** volume, listing date and latest raise come from [DefiLlama](https://defillama.com/protocols/prediction%20market) as of ${day}. A dash means the value is not available from DefiLlama for that venue. Volume is DefiLlama's figure and may differ from the venue's own.`;
+  const note = `> **Metrics:** Vol is trading volume and Listed is the month DefiLlama first listed the venue. Both, and the latest raise, come from [DefiLlama](https://defillama.com/protocols/prediction%20market) as of ${day}. A dash means the value is not available from DefiLlama for that venue. Volume is DefiLlama's figure and may differ from the venue's own.`;
   let md = lines.join('\n');
   md = /^> \*\*Metrics:\*\*/m.test(md)
     ? md.replace(/^> \*\*Metrics:\*\*.*$/m, note)
