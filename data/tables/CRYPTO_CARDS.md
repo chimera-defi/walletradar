@@ -4,7 +4,7 @@
 
 | Card | Score | Type | Custody | Biz | Region | Cash Back | Annual Fee | FX Fee | Rewards | Status | Best For | Rec |
 | ---- | ----- | ---- | ------- | --- | ------ | --------- | ---------- | ------ | ------- | ------ | -------- | --- |
-| [**EtherFi Cash**](https://ether.fi/cash) | 92 | Credit | 🔐 Self | ✅ | 🌍 Global | 2-3% (unverified) | $0 (unverified) | 1% (unverified) | Multi | ✅ | Self-custody DeFi | 🟢 |
+| [**EtherFi Cash**](https://ether.fi/cash) | 92 | Credit | 🔐 Self | ✅ | 🌍 Global | 2-3% | $0 | 1% | Multi | ✅ | Self-custody DeFi | 🟢 |
 | [**Ethena Pay**](https://pay.ethena.fi) | 84 | Debit | 🔐 Self | ❌ | 🌍 Global* | 4-5% | $0 | ~1% | AVAX | ✅ | Non-US AVAX-cashback spend card (47 listed jurisdictions; EU coming soon) | 🟢 |
 | [**Bleap**](https://bleap.finance) | 83 | Debit | 📋 CeFi | ⚠️ | 🇪🇺 EU, MX, BR | Up to 20% (1% base) | $0 | 0% | USDC | ✅ | MPC self-custodial wallet, Mastercard (custody labelled CeFi: issuing bank and card funding path not stated) | 🟢 |
 | [**Gemini Card**](https://www.gemini.com/credit-card) | 79 | Credit | 🏦 Exch | ❌ | 🇺🇸 US | Up to 4% | $0 | 0% | Multi (BTC, 50+ cryptos) | ✅ | Credit building | 🟢 |
@@ -12,7 +12,7 @@
 | [**MetaMask Card**](https://metamask.com/card) (@MetaMask) | 77 | Debit | 🔐 Self | ❌ | 🌍 Global* | 1-3% | $0-$199/yr | 0% | Multi | ⚠️ | Self-custodial spending (US signups paused) | 🟢 |
 | [**Plasma One**](https://www.plasma.org/personal) | 77 | Debit | 🔐 Self | ❌ | 🌍 Global* | Up to 3% | $0 (Lite) | 0-1% | XPL | ✅ | USDT spend card | 🟢 |
 | [**Avici Money**](https://avici.money) (@AviciMoney) | 76 | Credit | 🔐 Self | ⚠️ | 🌍 Global | 0% | $0 | 1-3% | Multi | ✅ | Collateral-backed | 🟢 |
-| [**CryptoSpend**](https://www.wayex.com/en-US/) | 76 | Debit | 📋 CeFi | ❌ | 🌍 Global* | 1% (unverified) | $0 | 0% | BTC, ETH | ✅ | Australia (Wayex) | 🟢 |
+| [**CryptoSpend**](https://www.wayex.com/en-US/) | 76 | Debit | 📋 CeFi | ❌ | 🌍 Global* | 1% | $0 | 0% | BTC, ETH | ✅ | Australia (Wayex) | 🟢 |
 | [**Kraken Card**](https://www.kraken.com/features/crypto-card) | 74 | Debit | 🏦 Exch | ⚠️ | 🇺🇸🇪🇺 US/EU | 0.5-2% | $0 | 0-1% | Multi | ✅ | Krak/Kraken card: UK/EEA Mastercard (Monavate); US Visa (Lead Bank), launched 2026-08-18 | 🟢 |
 | [**Bitget Wallet Card**](https://web3.bitget.com/en/card) | 72 | Debit | 📋 CeFi | ❌ | 🌍 Global* | 2-3% | $0 ($10 activation) | 0-1.7% | Multi (BTC, gold, stocks, USDC) | ⚠️ | Bitget Wallet users | 🟢 |
 | [**Payy**](https://payy.network) (@payy_link) | 72 | Debit | 🔐 Self | ❌ | 🌍 Global | 0% | $0 | 0% | USDC | ⚠️ | Privacy-focused | 🟢 |
@@ -34,7 +34,7 @@
 | [**Gnosis Pay**](https://gnosispay.com) | 66 | Debit | 🔐 Self | ⚠️ | 🌍 Global* | TBD | €0 | 0% | GNO/SAFE | ⚠️ Card and web app stop 2026-12-20 (secondary) | Direct-to-consumer services, including the web app, are winding down; cards continue via partner apps (Gnosis Pay blog, read 2026-12-05). Press reported the card and web app ending 2026-12-20 and cashback ending 2026-09-30 (secondary) | 🟢 |
 | [**ThorWallet**](https://thorwallet.org) (@THORWalletORG) | 66 | Debit | 🔐 Self | ❌ | 175+ countries (excl. CN, IN) | 0.5% | $0-$124 one-off | 1.5% | Multi | ✅ | Cross-chain DeFi | 🟢 |
 | [**Coinbase Card**](https://www.coinbase.com/card) | 64 | Debit | 🏦 Exch | ❌ | 🇺🇸 US | TBD | $0 | 0% | BTC, ETH | ✅ | Coinbase users | 🟡 |
-| [**Reap**](https://reap.global) | 64 | Business | 📋 CeFi | ✅ | HK/MX | 0% (unverified) | $0 | 2% (unverified) | Stables | ✅ | Business | 🟡 |
+| [**Reap**](https://reap.global) | 64 | Business | 📋 CeFi | ✅ | HK/MX | 0% | $0 | 2% | Stables | ✅ | Business | 🟡 |
 | [**Bybit Card**](https://www.bybit.com/en/cards/) | 63 | Debit | 🏦 Exch | ✅ | 🌍 Non-EEA | TBD | $0 | TBD | Multi | ⚠️ | $100 ATM free then 2% | 🟡 |
 | [**Plutus Card**](https://plutus.it) | 63 | Debit | 📋 CeFi | ❌ | 🇬🇧 UK | 3-9% | £0 | 2.5% | PLU | ⚠️ | EU/UK perks; plutus.it links a '2026 Transition Update' we could not read; one review site claims a Modulr banking-partner collapse in Jan 2026 (unconfirmed) | 🟡 |
 | [**RedotPay**](https://redotpay.com) | 63 | Debit | 📋 CeFi | ✅ | 🌍 Global* | TBD | $0 ($10-$100 issuance) | 1.2% | USDT, USDC | ✅ | Multi-region (ex US/SG) | 🟡 |
