@@ -11,12 +11,12 @@ tags: ["comparison", "ramps", "payments"]
 
 ## Quick Answer
 
-- **Highest score:** **CoinGate (90)** and **BitPay (89)**, both aimed at merchant payments with two-way support. **Stripe (88)** is the highest-scoring developer ramp, but its onramp is in public preview and needs an application
+- **Highest score:** **CoinGate (90)** and **BitPay (89)**, both aimed at merchant payments with two-way support. **Stripe (88)** is the highest-scoring developer ramp, but its onramp is in public preview and needs an application (2026-10-15)
 - **Best documented EU bank-transfer fees:** **Ramp (86)**, up to 1.40% for manual bank transfer, minimum 2.49 EUR
 - **Best Coinbase integration:** **Coinbase Pay (84)**, now branded Coinbase Onramp, 2.5% credit card and 0.5% ACH
 - **Card fees to compare:** **MoonPay (79)** up to 4.5%; **Ramp (86)** up to 3.9% for USD/EUR/GBP cards and up to 5.45% for other currencies
 
-Source: `data/tables/RAMPS.md`, checked 2026-10-17. Scores are generated from the table columns, so a fee or coverage change can move them.
+Source: `data/tables/RAMPS.md`, last updated 2026-12-05. Scores are generated from the table columns, so a fee or coverage change can move them.
 
 ---
 
@@ -24,14 +24,14 @@ Source: `data/tables/RAMPS.md`, checked 2026-10-17. Scores are generated from th
 
 | Provider | Score | Notes |
 |----------|-------|------|
-| **CoinGate** | **90** | 1% payment processing fee, payments from 180+ countries (coingate.com/fees) |
+| **CoinGate** | **90** | 1% payment processing fee, payments from 180+ countries (coingate.com/pricing) |
 | **BitPay** | **89** | Merchant fee 2% + 25 cents under $500k/month, tiered down to 1% (bitpay.com/pricing) |
 | **Stripe** | **88** | Mainstream brand, fees not published in docs |
 | **Ramp** | **86** | Up to 1.40% bank transfer, up to 3.9% card (USD/EUR/GBP) |
 | **Guardarian** | 86 | 170+ countries, 1000+ coins per its site (2026-10-15) |
 | **Coinbase Pay** | 84 | Coinbase ecosystem, all Coinbase countries except Japan |
 | **Sardine** | 84 | Card and bank-transfer purchases; fees not published |
-| **Transak** | 82 | SDK; published minimums vary by method, from €1 for SEPA on-ramp. Sources still disagree on country count. |
+| **Transak** | 82 | SDK; published minimums vary by method, from €1 for SEPA on-ramp. ~64 countries (unverified). |
 | **MoonPay** | 79 | Card fee up to 4.5%, minimum up to $3.99 |
 
 ---
@@ -41,7 +41,7 @@ Source: `data/tables/RAMPS.md`, checked 2026-10-17. Scores are generated from th
 An off-ramp sells your crypto and pays the money to your bank account or card. 19 of the 22 providers in the [ramp table](/docs/ramps/) do both directions in full. The other three:
 
 - **Robinhood Connect (66):** on-ramp only, no cash-out.
-- **Coinmama (62):** cash-out only to European banks over SEPA.
+- **Coinmama (62):** buying is available in ~190+ countries; selling is available only through European banks that support SEPA transfers.
 - **Reap (72):** the reverse, a business off-ramp. Buying is limited to Mexico (SPEI to USDC).
 
 For a personal cash-out, the consumer ramps with the highest scores are **Guardarian (86)**, **Ramp (86)**, **Changelly (85)** and **Coinbase Pay (84)**. CoinGate and BitPay score higher but are built for merchants who settle payments to a bank.
