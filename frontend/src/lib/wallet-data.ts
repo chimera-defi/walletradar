@@ -3,6 +3,7 @@ import fs from 'fs';
 import path from 'path';
 import type { ApiOpenness, CardAttributes, CryptoCard, HardwareWallet, QRPayment, Ramp, SoftwareWallet, SourcedAttribute, WalletAttributes, WalletData } from '@/types/wallets';
 import scoring from '@/lib/scoring';
+import cardLifecycle from '@/lib/card-lifecycle';
 
 export type { ApiOpenness, CryptoCard, HardwareWallet, QRPayment, Ramp, SoftwareWallet, WalletData };
 
@@ -545,7 +546,22 @@ export function parseHardwareWallets(): HardwareWallet[] {
 }
 
 // Parse crypto cards from markdown
-export function parseCryptoCards(): CryptoCard[] {
+// Card lifecycle and estimator blocks (data/card-lifecycle.json), shared with scripts/sync_table_scores.js.
+type CardLifecycleData = { aliases?: Record<string, string>; lifecycle?: Record<string, unknown>; estimateBlocks?: Record<string, string> };
+let cardLifecycleCache: CardLifecycleData | null = null;
+export function loadCardLifecycle(): CardLifecycleData {
+  if (!cardLifecycleCache) {
+    try {
+      cardLifecycleCache = JSON.parse(fs.readFileSync(path.join(CONTENT_DIR, 'data', 'card-lifecycle.json'), 'utf-8'));
+    } catch {
+      cardLifecycleCache = {};
+    }
+  }
+  return cardLifecycleCache as CardLifecycleData;
+}
+
+/** `asOf` is explicit so tests can pin the clock; the static build uses the build time. */
+export function parseCryptoCards(asOf: Date = new Date()): CryptoCard[] {
   const filePath = path.join(TABLES_DIR, 'CRYPTO_CARDS.md');
 
   if (!fs.existsSync(filePath)) {
@@ -563,7 +579,10 @@ export function parseCryptoCards(): CryptoCard[] {
   // Card(0) Score(1) Type(2) Custody(3) Biz(4) Region(5) CashBack(6)
   // AnnualFee(7) FxFee(8) Rewards(9) Status(10) BestFor(11) Rec(12)
   // Card column now has format: [**Card Name**](url)
-  const parsed = dataRows.map(cells => {
+  const lifecycleData = loadCardLifecycle();
+  const parsed = dataRows.map(rawCells => {
+    const prepared = cardLifecycle.prepareCardRow(rawCells, asOf, lifecycleData);
+    const cells = prepared.cells;
     // Extract card name and URL from markdown link format: [**Card Name**](url)
     const linkMatch = cells[0]?.match(/\[(?:\*\*)?([^*\]]+)(?:\*\*)?\]\(([^)]+)\)/);
     const nameMatch = cells[0]?.match(/\*\*([^*]+)\*\*/);
@@ -582,6 +601,7 @@ export function parseCryptoCards(): CryptoCard[] {
 
     // Parse score (may have emoji)
     const scoreInfo = computeCardScore(cells);
+    scoreInfo.signals = { ...scoreInfo.signals, ...prepared.signals };
 
     const region = parseRegion(cells[5] || '');
 
@@ -599,10 +619,11 @@ export function parseCryptoCards(): CryptoCard[] {
       regionCode: region.code,
       regionCodes: region.codes,
       lastVerified: cardLastVerified(name),
-      cashBack: cells[6]?.trim() || '0%',
+      // A blank cell is unknown, never zero.
+      cashBack: cells[6]?.trim() || 'TBD',
       cashBackMax: parseCashBackMax(cells[6] || ''),
-      annualFee: cells[7]?.trim() || '$0',
-      fxFee: cells[8]?.trim() || '0%',
+      annualFee: cells[7]?.trim() || 'TBD',
+      fxFee: cells[8]?.trim() || 'TBD',
       rewards: cells[9]?.trim() || 'None',
       provider: name, // Provider is now the card name itself
       providerUrl: cardUrl, // URL now comes from Card column
@@ -611,6 +632,15 @@ export function parseCryptoCards(): CryptoCard[] {
       recommendation: scoreInfo.recommendation as 'recommended' | 'situational' | 'avoid',
       type: 'card' as const,
     };
+    if (prepared.lifecycle) {
+      card.applicationStatus = prepared.lifecycle.closedSignup ? 'closed' : 'open';
+      card.lifecycleLabel = prepared.lifecycle.label ?? undefined;
+      card.noticeLabel = prepared.lifecycle.noticeLabel ?? undefined;
+      card.noticeUrl = prepared.lifecycle.noticeUrl ?? undefined;
+      card.windDownEndsAt = prepared.lifecycle.windDownEndsAt ?? undefined;
+    }
+    const block = lifecycleData.estimateBlocks?.[card.id];
+    if (block) card.estimateBlock = block;
     return { card, scoreInfo };
   });
 

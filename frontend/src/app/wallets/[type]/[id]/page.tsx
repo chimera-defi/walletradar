@@ -591,7 +591,23 @@ export default async function WalletDetailPage({ params: paramsPromise }: { para
             </div>
           )}
 
-          {'providerUrl' in wallet && wallet.providerUrl && (
+          {'applicationStatus' in wallet && wallet.applicationStatus === 'closed' && (
+            <div className="rounded-xl border border-border p-4 sm:p-6">
+              <h2 className="text-lg font-semibold mb-3">{wallet.lifecycleLabel ?? 'New signups closed'}</h2>
+              {wallet.noticeUrl && (
+                <ProductLink
+                  href={wallet.noticeUrl}
+                  place="detail"
+                  className="inline-flex items-center gap-2 text-primary hover:underline"
+                >
+                  {wallet.noticeLabel ?? 'Migration notice'}
+                  <ExternalLink className="h-4 w-4" />
+                </ProductLink>
+              )}
+            </div>
+          )}
+
+          {'providerUrl' in wallet && wallet.providerUrl && !('applicationStatus' in wallet && wallet.applicationStatus === 'closed') && (
             <div className="rounded-xl border border-border p-4 sm:p-6">
               <h2 className="text-lg font-semibold mb-3">Apply or Learn More</h2>
               <ProductLink

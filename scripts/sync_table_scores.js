@@ -16,6 +16,8 @@ const {
 
 const { splitRow: parseRow, isSeparatorLine, tableEnd } = require('../frontend/src/lib/table-parse.js');
 
+const { prepareCardRow } = require('../frontend/src/lib/card-lifecycle.js');
+
 const ROOT = path.resolve(__dirname, '..');
 const TABLES = path.join(ROOT, 'data', 'tables');
 
@@ -47,6 +49,8 @@ const TABLE_CONFIGS = [
   {
     label: 'cards',
     file: path.join(TABLES, 'CRYPTO_CARDS.md'),
+    // Lifecycle (data/card-lifecycle.json): closed-signup cards leave the band pool; after the cutoff the row becomes discontinued.
+    prepare: (cells, { asOf }) => prepareCardRow(cells, asOf, loadLifecycle()),
     header: '| Card | Score | Type | Custody | Biz | Region | Cash Back | Annual Fee | FX Fee | Rewards | Status | Best For | Rec |',
     separator: '| ---- | ----- | ---- | ------- | --- | ------ | --------- | ---------- | ------ | ------- | ------ | -------- | --- |',
     legacyHeaders: [
@@ -276,7 +280,13 @@ function replaceGeneratedBlock(content, startMarker, endMarker, nextBlock) {
   return `${content.slice(0, startIndex)}${nextBlock}${content.slice(afterEnd)}`;
 }
 
-function processTable(config, { write = false } = {}) {
+let lifecycleCache = null;
+function loadLifecycle() {
+  if (!lifecycleCache) lifecycleCache = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'card-lifecycle.json'), 'utf8'));
+  return lifecycleCache;
+}
+
+function processTable(config, { write = false, asOf = new Date() } = {}) {
   const original = fs.readFileSync(config.file, 'utf8');
   const lines = original.split('\n');
   const supportedHeaders = [config.header, ...(config.legacyHeaders || [])].map((header) => header.trim());
@@ -291,8 +301,11 @@ function processTable(config, { write = false } = {}) {
   // Sort before banding: ties at a band cutoff break by row index, so the bands must see
   // the final row order (the one the site and smoke test read) for one pass to be stable.
   const scoredRows = sortRows(bodyLines.map((line) => {
-    const originalCells = parseRow(line);
-    const scoreInfo = config.compute(originalCells);
+    const parsedCells = parseRow(line);
+    const prepared = config.prepare ? config.prepare(parsedCells, { asOf }) : { cells: parsedCells, signals: {} };
+    const originalCells = prepared.cells;
+    const computed = config.compute(originalCells);
+    const scoreInfo = { ...computed, signals: { ...computed.signals, ...prepared.signals } };
     return {
       sourceLine: line,
       originalCells,
@@ -410,7 +423,10 @@ function processAllTables(options = {}) {
 
 function main() {
   const write = process.argv.includes('--write');
-  const results = processAllTables({ write });
+  const asOfIndex = process.argv.indexOf('--as-of');
+  const asOf = asOfIndex >= 0 ? new Date(process.argv[asOfIndex + 1]) : new Date();
+  if (Number.isNaN(asOf.getTime())) throw new Error('--as-of needs an ISO timestamp, e.g. 2026-12-20T23:59:00Z');
+  const results = processAllTables({ write, asOf });
   const changed = results.filter((result) => result.changed);
 
   results.forEach((result) => {

@@ -533,7 +533,7 @@ function CryptoCardComparison({
         />
       </label>
       <label className="flex flex-col gap-1">
-        <span className="text-muted-foreground">Spent abroad (%)</span>
+        <span className="text-muted-foreground" title="Share of spend in a currency other than the card's own settlement currency. It describes currency, not geography.">Non-settlement-currency spend (%)</span>
         <input
           type="number" min={0} max={100} step={5} value={foreignText}
           onChange={e => setForeignText(e.target.value)}
@@ -583,13 +583,16 @@ function CryptoCardComparison({
               <ComparisonRow label="FX Fee" values={items.map(c => c.fxFee)} />
               <ComparisonRow
                 label="Apply"
-                values={items.map(c =>
-                  c.providerUrl ? (
-                    <ProductLink key={c.id} href={c.providerUrl} place="compare" className="text-primary hover:underline inline-flex items-center gap-1">
-                      <ExternalLink className="h-4 w-4" />Apply
+                values={items.map(c => {
+                  // Closed signups never show Apply; the link, if any, is the migration notice.
+                  const closed = c.applicationStatus === 'closed';
+                  const href = closed ? c.noticeUrl : c.providerUrl;
+                  return href ? (
+                    <ProductLink key={c.id} href={href} place="compare" className="text-primary hover:underline inline-flex items-center gap-1">
+                      <ExternalLink className="h-4 w-4" />{closed ? (c.noticeLabel ?? 'Migration notice') : 'Apply'}
                     </ProductLink>
-                  ) : '-'
-                )}
+                  ) : '-';
+                })}
               />
             </>
           )}

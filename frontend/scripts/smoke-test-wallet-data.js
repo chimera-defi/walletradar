@@ -13,6 +13,7 @@
 const fs = require('fs');
 const path = require('path');
 const { isFirstTableHeader, parseTable } = require('../src/lib/table-parse.js');
+const { prepareCardRow } = require('../src/lib/card-lifecycle.js');
 const {
   SCORING_METHODOLOGY_VERSION,
   computeSoftwareScore,
@@ -695,7 +696,13 @@ function run() {
     'Best For',
     'Rec',
   ];
-  const cardsScoreInfos = cardsRows.map((row) => computeCardScore(row));
+  // Closed-signup cards leave the band pool (data/card-lifecycle.json); after a cutoff the table must be regenerated.
+  const cardLifecycle = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'data', 'card-lifecycle.json'), 'utf8'));
+  const cardsScoreInfos = cardsRows.map((row) => {
+    const prepared = prepareCardRow(row, new Date(), cardLifecycle);
+    const info = computeCardScore(prepared.cells);
+    return { ...info, signals: { ...info.signals, ...prepared.signals } };
+  });
   const cardsExpectedRecommendations = assignRecommendationBands('cards', cardsScoreInfos).recommendations;
   assertHeaders('Crypto cards table', cardsTable.header, cardsExpectedHeader);
   assertAllRowsColumnShape('Crypto cards table', cardsTable.header, cardsRows);

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "note": "Per-card lifecycle and estimator blocks, keyed by the card id (slug of the table row name). Read by frontend/src/lib/card-lifecycle.js. Not a scoring input beyond closedSignup and the post-cutoff status.",
+  "aliases": { "cryptospend": "wayex-au" },
+  "lifecycle": {
+    "gnosis-pay": {
+      "applicationStatus": "closed",
+      "windDownEndsAt": "2026-12-20T23:59:00Z",
+      "label": "Existing holders only — wind-down",
+      "discontinuedStatus": "❌ Discontinued 2026-12-20 23:59 UTC",
+      "noticeLabel": "Migration notice",
+      "noticeUrl": "https://help.gnosispay.com/articles/1452055581-formal-notice-closure-of-the-gnosis-pay-web-app-and-card-21-september-2026"
+    }
+  },
+  "estimateBlocks": {
+    "gnosis-pay": "New signups closed; legacy card winds down",
+    "etherfi-cash": "Tier, currency and effective date required",
+    "wayex-au": "Recurring cashback not verified",
+    "wayex-usd": "Recurring cashback not verified",
+    "reap": "Recurring cashback not verified; welcome offer excluded"
+  }
+}
