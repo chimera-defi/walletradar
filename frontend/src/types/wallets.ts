@@ -160,6 +160,7 @@ export interface CryptoCard {
   /** Set only for cards with a lifecycle entry (data/card-lifecycle.json). 'closed' hides Apply and keeps the card out of recommendations. */
   applicationStatus?: 'open' | 'closed';
   lifecycleLabel?: string;
+  lifecycleNote?: string;
   noticeLabel?: string;
   noticeUrl?: string;
   windDownEndsAt?: string;

@@ -551,11 +551,8 @@ type CardLifecycleData = { aliases?: Record<string, string>; lifecycle?: Record<
 let cardLifecycleCache: CardLifecycleData | null = null;
 export function loadCardLifecycle(): CardLifecycleData {
   if (!cardLifecycleCache) {
-    try {
-      cardLifecycleCache = JSON.parse(fs.readFileSync(path.join(CONTENT_DIR, 'data', 'card-lifecycle.json'), 'utf-8'));
-    } catch {
-      cardLifecycleCache = {};
-    }
+    // No catch: a missing or invalid file must fail the build, not silently drop the closure guard.
+    cardLifecycleCache = cardLifecycle.validateLifecycle(JSON.parse(fs.readFileSync(path.join(CONTENT_DIR, 'data', 'card-lifecycle.json'), 'utf-8')));
   }
   return cardLifecycleCache as CardLifecycleData;
 }
@@ -635,6 +632,7 @@ export function parseCryptoCards(asOf: Date = new Date()): CryptoCard[] {
     if (prepared.lifecycle) {
       card.applicationStatus = prepared.lifecycle.closedSignup ? 'closed' : 'open';
       card.lifecycleLabel = prepared.lifecycle.label ?? undefined;
+      card.lifecycleNote = prepared.lifecycle.note ?? undefined;
       card.noticeLabel = prepared.lifecycle.noticeLabel ?? undefined;
       card.noticeUrl = prepared.lifecycle.noticeUrl ?? undefined;
       card.windDownEndsAt = prepared.lifecycle.windDownEndsAt ?? undefined;

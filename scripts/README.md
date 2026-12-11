@@ -35,6 +35,17 @@ bun scripts/sync_table_scores.js --write
 - Recommendation bands are rank bands set per table on every run, not fixed score cutoffs. The rules are in [CONTRIBUTING.md](../CONTRIBUTING.md#how-the-rec-mark-is-set).
 - `frontend/scripts/smoke-test-wallet-data.js` expects the tables to be in sync
 - This script is now the source of truth for score/recommendation cells and the generated detail-doc snapshots
+- `--as-of ISO` replays the cards table at a given time (default: now). Card closures come from `data/card-lifecycle.json` (validated on load; an invalid file fails the run). Name strike-through and the Status cell are set from the clock, so replay gives the same result whatever shape the stored Markdown has.
+
+#### Gnosis Pay cutoff (2026-12-20 23:59 UTC): what happens, and what does not
+
+Nothing goes live on its own. The page code already shows "Discontinued — withdrawals only" for any build made at or after the cutoff, but the published site only changes when a build runs after that time from a Markdown table that was written after it. Steps, using only what already exists (no new scheduler):
+
+1. After 2026-12-20T23:59:00Z, run `refresh-wallet-data.yml` (manual `workflow_dispatch`, or wait for the Monday 2026-12-21 09:00 UTC run). Its `sync_table_scores.js --write` step strikes the Gnosis row, writes the Discontinued status and re-bands the table.
+2. The workflow opens an "[Auto] Refresh Wallet Activity Data" PR. Review and merge it as usual.
+3. The merge triggers the normal Amplify build; the site shows the notice after that build finishes.
+
+Local check: `bun scripts/sync_table_scores.js --write --as-of 2026-12-20T23:59:00Z`, then `bunx vitest run tests/`.
 
 ### `check_external_links.js` (External links)
 
