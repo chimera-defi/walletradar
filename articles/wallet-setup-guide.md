@@ -22,11 +22,8 @@ A hardware wallet keeps the keys on the device and suits savings. A software wal
 
 ### Quick Checklist
 
-1. Buy from the official vendor only.  
-2. Update firmware on first boot.  
-3. Generate a new seed on-device (never import old seeds).  
-4. Write the seed offline. Never photograph it.
-5. Enable a passphrase if supported.  
+1. Update firmware on first boot.
+2. Never import an old seed or photograph your seed.
 
 ### Step-by-Step Setup
 
@@ -54,11 +51,7 @@ A hardware wallet keeps the keys on the device and suits savings. A software wal
 
 ### Quick Checklist
 
-1. Download from the official site or app store.  
-2. Create a new wallet and secure the seed.  
-3. Enable biometrics/lock screen.  
-4. Verify network settings before connecting dApps.  
-5. Start with small test transactions.  
+1. Verify network settings before connecting dApps.
 
 ### Step-by-Step Setup
 
@@ -91,11 +84,9 @@ No. Always generate a fresh seed on the device.
 **Do I need a passphrase?**  
 Recommended for stronger protection.
 
-**Is a software wallet safe?**  
-It is safe for daily use if you follow good security practices.
-
 **Should I use multiple wallets?**  
 Yes, separate daily funds from long-term storage.
 
-**Can I set up a crypto wallet on Coinbase, Binance or Revolut?**  
-A balance on the Coinbase or Binance exchange, or crypto in a Revolut account, is held for you, and you get no seed phrase. Coinbase Wallet and Binance Wallet are separate self-custody wallets. To hold your own keys, set up a self-custody wallet as above and withdraw to its address. Send a small test withdrawal first.
+**Can I set up a crypto wallet on Coinbase or Revolut?**
+
+A balance on the Coinbase exchange, or crypto in a Revolut account, is held for you, and you get no seed phrase. Coinbase Wallet is a separate self-custody wallet. To hold your own keys, set up a self-custody wallet as above and withdraw to its address. Send a small test withdrawal first.
