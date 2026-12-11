@@ -157,6 +157,14 @@ export interface CryptoCard {
   provider: string;
   providerUrl: string | null;
   status: 'active' | 'verify' | 'launching' | 'inactive';
+  /** Set only for cards with a lifecycle entry (data/card-lifecycle.json). 'closed' hides Apply and keeps the card out of recommendations. */
+  applicationStatus?: 'open' | 'closed';
+  lifecycleLabel?: string;
+  noticeLabel?: string;
+  noticeUrl?: string;
+  windDownEndsAt?: string;
+  /** Why the generic earnings estimate must not run for this program (audit 2026-12-11). */
+  estimateBlock?: string;
   bestFor: string;
   recommendation: 'recommended' | 'situational' | 'avoid';
   type: 'card';
