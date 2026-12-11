@@ -4,17 +4,17 @@ Prediction markets offer contracts on events. Manifold uses play money. The entr
 
 > Facts were read on December 10, 2026. Fees, access and availability can change. Check the linked sources and the terms for your location before using a venue. Unknown means the value is not verified from an official source.
 
-> **Metrics:** Vol is trading volume; Listed is the month the venue was listed on DefiLlama. Volume, listing date and latest raise come from [DefiLlama](https://defillama.com/protocols/prediction%20market) as of 2026-12-10. A dash means the value is not available from DefiLlama for that venue. Volume is DefiLlama's figure and may differ from the venue's own.
+> **Metrics:** Vol is trading volume and Listed is the month DefiLlama first listed the venue. Both, and the latest raise, come from [DefiLlama](https://defillama.com/protocols/prediction%20market) as of 2026-12-11. A dash means the value is not available from DefiLlama for that venue. Volume is DefiLlama's figure and may differ from the venue's own.
 
 | Venue | Type | Chain or region | Collateral | US access | Status | 24h Vol | 30d Vol | All-time Vol | Listed | Latest raise |
 |-------|------|-----------------------|------------|-----------|--------|------------|------------|-----------------|--------------------|--------------|
-| [**Polymarket**](https://polymarket.com) | On-chain order book | Polygon | pUSD | Barred on the international site; separate US venue | Live | ~$36.4M | ~$1.99B | ~$52.1B | 2021-10 | ~$600M (2026-03) |
-| [**Kalshi**](https://kalshi.com) | CFTC-regulated exchange | US | USD | Unknown | Live | ~$574M | ~$20.2B | ~$125B | - | ~$1B Series G, ~$40B valuation (2026-10) |
+| [**Polymarket**](https://polymarket.com) | On-chain order book | Polygon | pUSD | Barred on the international site; separate US venue | Live | ~$23.9M | ~$1.96B | ~$52.1B | 2021-10 | ~$600M (2026-03) |
+| [**Kalshi**](https://kalshi.com) | CFTC-regulated exchange | US | USD | Unknown | Live | ~$604M | ~$20.2B | ~$126B | - | ~$1B Series G, ~$40B valuation (2026-10) |
 | [**Manifold**](https://manifold.markets) | Play-money | n/a | Mana (no cash value) | Unknown | Live | - | - | - | - | - |
-| [**Limitless**](https://limitless.exchange) | On-chain | Base | USDC | Barred | Live | ~$4.94K | ~$411K | ~$1.47B | 2024-09 | ~$9M Seed (2025-10) |
-| [**Myriad**](https://myriad.markets) | On-chain book and AMM | BNB Chain; other EVM | USD1; some USDT | Unknown | Live | ~$62 | ~$15.2K | ~$235M | 2025-09 | - |
+| [**Limitless**](https://limitless.exchange) | On-chain | Base | USDC | Barred | Live | ~$10.3K | ~$408K | ~$1.47B | 2024-09 | ~$9M Seed (2025-10) |
+| [**Myriad**](https://myriad.markets) | On-chain book and AMM | BNB Chain; other EVM | USD1; some USDT | Unknown | Live | ~$65 | ~$13.1K | ~$235M | 2025-09 | - |
 | [**Azuro**](https://azuro.org) | On-chain protocol | EVM chains | Unknown | Unknown | Paused | $0 | $0 | ~$9.58M | 2022-07 | ~$3.5M Private (2024-04) |
 | [**PredictIt**](https://www.predictit.org) | US exchange | US | USD | Unknown | Live | - | - | - | - | - |
-| [**Opinion**](https://opinion.trade) | On-chain | BNB Chain | Unknown | Barred | Live | ~$4.84M | ~$198M | ~$13B | 2025-10 | ~$20M Series A (2026-02) |
+| [**Opinion**](https://opinion.trade) | On-chain | BNB Chain | Unknown | Barred | Live | ~$1.99M | ~$197M | ~$13B | 2025-10 | ~$20M Series A (2026-02) |
 
 **Last Updated:** December 10, 2026
