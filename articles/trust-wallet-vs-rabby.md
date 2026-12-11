@@ -44,7 +44,7 @@ Source: `data/tables/SOFTWARE_WALLETS.md`
 
 ### 1) Developer Tooling
 - **Rabby:** Transaction simulation + scam detection.
-- **Trust:** Built-in security scanner (simulation plus scam screening) on supported networks only, per the software wallets table.
+- **Trust:** Built-in security scanner (simulation plus scam screening) on supported networks only, per Trust Wallet's Aug 2026 post.
 
 ### 2) Multi-Chain Coverage
 - **Trust:** Broad chain support (EVM + non-EVM).
@@ -59,6 +59,7 @@ Source: `data/tables/SOFTWARE_WALLETS.md`
 ## Pros & Cons
 
 **Rabby**
+- ✅ Best dev tooling (tx simulation)
 - ✅ Transaction simulation and scam detection
 - ⚠️ EVM-focused
 
