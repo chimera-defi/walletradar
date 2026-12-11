@@ -558,7 +558,8 @@ export function loadCardLifecycle(): CardLifecycleData {
 }
 
 /** `asOf` is explicit so tests can pin the clock; the static build uses the build time. */
-export function parseCryptoCards(asOf: Date = new Date()): CryptoCard[] {
+// CARD_AS_OF=ISO builds the site as of that time (to check the cutoff before it happens); default is now.
+export function parseCryptoCards(asOf: Date = process.env.CARD_AS_OF ? new Date(process.env.CARD_AS_OF) : new Date()): CryptoCard[] {
   const filePath = path.join(TABLES_DIR, 'CRYPTO_CARDS.md');
 
   if (!fs.existsSync(filePath)) {

@@ -45,7 +45,7 @@ Nothing goes live on its own. The page code already shows "Discontinued — with
 2. The workflow opens an "[Auto] Refresh Wallet Activity Data" PR. Review and merge it as usual.
 3. The merge triggers the normal Amplify build; the site shows the notice after that build finishes.
 
-Local check: `bun scripts/sync_table_scores.js --write --as-of 2026-12-20T23:59:00Z`, then `bunx vitest run tests/`.
+Local check: `bun scripts/sync_table_scores.js --write --as-of 2026-12-20T23:59:00Z`, then `bunx vitest run tests/` and `SMOKE_AS_OF=2026-12-20T23:59:00Z bun run test` in `frontend/`.
 
 ### `check_external_links.js` (External links)
 
