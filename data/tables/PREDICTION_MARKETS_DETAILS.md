@@ -4,7 +4,7 @@ Sources below were read December 10, 2026. Unknown means the value is not verifi
 
 ## Polymarket
 
-The international site bars US persons; polymarket.us is a separate US venue. Prediction markets resolve through UMA Optimistic Oracle; up-down markets use Chainlink TWAP. The company says it does not custody users' cryptoassets. The contracts docs name pUSD as collateral; the fee page says USDC. Some code is open source. REST and WebSocket APIs are available. Taker fees depend on market and price; the fee page says there is no Polymarket deposit or withdrawal fee.
+The international site bars US persons; polymarket.us is a separate US venue. Prediction markets resolve through UMA Optimistic Oracle; up-down markets use Chainlink TWAP. The company says it does not custody users' cryptoassets. The contracts docs name pUSD as collateral; the fee page says USDC. Some code is open source; the linked `ctf-exchange` repository is the exchange contracts. REST and WebSocket APIs are available. Taker fees depend on market and price; the fee page says there is no Polymarket deposit or withdrawal fee.
 
 Sources: [contracts](https://docs.polymarket.com/resources/contracts.md), [fees](https://docs.polymarket.com/polymarket-learn/trading/fees), [terms](https://polymarket.com/tos), [resolution](https://docs.polymarket.com/concepts/resolution.md), [code](https://github.com/Polymarket/ctf-exchange), [API](https://docs.polymarket.com/getting-started/api.md).
 
