@@ -17,7 +17,7 @@
 | 5 | **OKX Card** | 78 | OKX Pay EU users | 🟡 |
 <!-- GENERATED_CARDS_SNAPSHOT_END -->
 
-**Last Updated:** 2026-12-11 (market sweep: see [sweep log](#market-sweep-2026-10-17); re-check of issuer pages on 2026-10-15, see [Recheck log](#recheck-2026-10-15); earlier Oct 2026 issuer-source verification: see [Verification Log](#verification-log-october-2026). Custody: KAST, 1inch, Jupiter, CryptoSpend/Wayex, CoinJar, Spendly, Bitget Wallet Card, and Nummus Wallet Card are CeFi/card-platform; OKX Card is Exch because OKX Pay holds the balance.)
+**Last Updated:** 2026-12-12 ([ZePay provider submission](#market-sweep-2026-12-12); earlier market sweep: see [sweep log](#market-sweep-2026-10-17); re-check of issuer pages on 2026-10-15, see [Recheck log](#recheck-2026-10-15); earlier Oct 2026 issuer-source verification: see [Verification Log](#verification-log-october-2026). Custody: KAST, 1inch, Jupiter, CryptoSpend/Wayex, CoinJar, Spendly, Bitget Wallet Card, and Nummus Wallet Card are CeFi/card-platform; OKX Card is Exch because OKX Pay holds the balance.)
 
 ---
 
@@ -1676,6 +1676,17 @@ See the Foreign Fee column in [CRYPTO_CARDS.md](./CRYPTO_CARDS.md) (FX Fee).
 - **Wayex (AU)** - prepaid Visa; recurring rewards TBD
 
 ---
+
+## Market sweep (2026-12-12)
+
+The ZePay team submitted two USD-denominated virtual Mastercards for review:
+
+- [ZePay AI](https://getzepay.com/cards/#card-everyday) costs $49.90 to issue and supports online purchases and subscriptions where the merchant accepts the card. It does not support Apple Pay or Google Pay.
+- [ZePay](https://getzepay.com/cards/#card-wallet) costs $59.90 to issue and supports Apple Pay and Google Pay on compatible devices in supported regions.
+
+Both cards list $0 monthly service. Issuance is separate from the spending balance. USDT top-ups on TRON (TRC-20) carry a 3% service fee on the USD amount credited, plus the network fee in the quote. The provider's example for a $100 credit is about 108 USDT, including an estimated 5 USDT network fee at 1 USDT = $1. The sending wallet or exchange may add its own fee. [Card conditions](https://getzepay.com/card-terms/) · [Fee schedule and calculator](https://getzepay.com/fees/).
+
+**Open for verification before scoring:** issuing institution, debit or prepaid classification, eligible issuance countries and purchase FX fees. The [service terms](https://getzepay.com/terms/) make issuance subject to provider approval and location. Mobile-wallet availability does not establish eligibility to order a card in a given country.
 
 ## Re-check 2026-12-11
 
