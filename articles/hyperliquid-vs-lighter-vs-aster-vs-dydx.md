@@ -11,7 +11,7 @@ tags: ["comparison", "perp-dexes", "hyperliquid", "lighter", "aster", "dydx"]
 
 ## Quick Answer
 
-**Pick Hyperliquid for the most open interest, Lighter for no trading fee.** Hyperliquid had ~$5.40B of open interest on December 5, 2026, the most of any perp DEX. Lighter charges 0% on regular orders from its standard account. Aster sits between them. dYdX is the oldest of the four but now has the least open interest (~$16M).
+**Pick Hyperliquid for the most open interest, Lighter for no trading fee.** Hyperliquid Core (the default dex, without HIP-3 deployers such as tradeXYZ) had ~$5.40B of open interest on December 5, 2026, the most of any perp DEX. Lighter charges 0% on regular orders from its standard account. dYdX has the least open interest of the four (~$16M).
 
 | | Hyperliquid | Lighter | Aster | dYdX |
 |---|---|---|---|---|
@@ -37,7 +37,7 @@ A market order pays the taker fee. Open and close a $10,000 position with market
 | Hyperliquid | $9.00 |
 | dYdX | $10.00 |
 
-- **Lighter** standard accounts pay nothing on regular orders and 0.01% on TWAP, advanced orders and RFQ. Its premium account charges 0.028% taker and 0.004% maker for lower latency, aimed at high-frequency traders.
+- **Lighter** standard accounts pay nothing on regular orders and 0.01% on TWAP, advanced orders and RFQ. Its premium account charges 0.028% taker and 0.004% maker for lower latency.
 - **Aster** charges 0% to makers, so an order that rests on the book and fills as maker costs nothing. A limit order that crosses the spread fills as taker and pays the taker fee. A post-only order never does.
 - **Hyperliquid** lowers fees as your rolling 14-day volume grows, and **dYdX** as your 30-day volume grows.
 - Funding is not in these numbers. Depending on your side and the rate, it can add to your cost or pay you, and on a position held for days it can outweigh the trading fee. Each venue sets how often it settles.
