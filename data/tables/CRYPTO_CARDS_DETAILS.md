@@ -376,7 +376,7 @@ The Binance Card is a debit card linked to your Binance account. It pays BNB rew
 
 ### Wirex Card
 
-**Website:** [wirexapp.com/card](https://www.wirexapp.com/card)
+**Website:** [wirexapp.com](https://www.wirexapp.com/)
 
 **Overview:**
 The Wirex Card is a multi-crypto debit card. As of 2026-10-15 the issuer's page (wirex.one) advertises Wirex One: "up to 8% cashback in USD on every purchase", "Zero-fee FX and ATM worldwide" and availability in "130+ countries". Secondary reports (SpendNode, June 2026) say the older WXT rewards and paid subscription tiers were replaced by a WPAY-based membership. The wirex.one page did not state this, so the annual/monthly fee is shown as TBD.
@@ -1600,7 +1600,7 @@ See the Foreign Fee column in [CRYPTO_CARDS.md](./CRYPTO_CARDS.md) (FX Fee).
 - **Notes:** Binance Business accounts available
 
 **Wirex Card**
-- **Website:** [wirexapp.com/card](https://www.wirexapp.com/card)
+- **Website:** [wirexapp.com](https://www.wirexapp.com/)
 - **Business Support:** ✅ Yes
 - **Notes:** Wirex Business accounts available
 
@@ -1787,7 +1787,7 @@ Web sweep for cards launched, changed or discontinued since about 2026-07-15. Al
 | Pionex Card | Row added, ✅ | Visa or Mastercard by account and region; Visa 1% transaction fee, Mastercard up to 3.5%; no annual or inactivity fee; Visa ATM 2%; cashback up to 1%; 5% Earn on card balance; virtual standard, physical Visa phased; L2 KYC | Issuing bank (card issuer is stated as Pionex), FX fee, exact region list. Secondary: US, CA, UK, FR, NL, SG, HK, JP, CN restricted (spendnode) | [Pionex card review](https://www.pionex.com/blog/pionex-card-review/) (verified by Pionex 2026-09-03), [help center Visa fee schedule](https://help.pionex.com/en/articles/14616381-visa-card-fees-schedule) |
 | BitMart Card | Not added as a row; discontinued (secondary source only) | BitMart's own notice (2026-07-25, read through The Block, zendesk returned 403) ends trading 2026-08-26 and the platform 2027-01-31; it does not mention the card. ucard.observer lists the card as "Defunct" | Any card-specific official notice; issuer; custody. The card was never in the table, so no struck-through row was created | [The Block](https://www.theblock.co/post/409670), [ucard.observer](https://ucard.observer/en/compare/) (secondary) |
 
-**Link fixes (external-link sweep, 2026-10-17):** Payy site is payy.network (payy.link redirects); wirexapp.com/card needs `www.`; getamp.pay and ampay.com, and cryptospend.com.au, gave no response and are shown as text, not links.
+**Link fixes (external-link sweep, 2026-10-17):** Payy site is payy.network (payy.link redirects); wirexapp.com needs `www.` (the /card page now returns 404); getamp.pay and ampay.com, and cryptospend.com.au, gave no response and are shown as text, not links.
 
 **Watchlist retry (2026-10-17, second pass):** Lava Card was added as a row after lava.xyz/card was read (up to 5% BTC, no annual fee, no FX fee; issuing bank unnamed). Still unconfirmed (details above): MEXC Card (launch release only, cashback cap conflicts), Pionex Card (third-party table only), BitMart Card (exchange wind-down; no card-specific notice; bitmart.com/card 403), ThorWallet card (thorwallet.org/cards.html: Basic $5 one-off, Premium $124 one-off with 0.5% USDC, FX 1.5%; FAQ snippet conflicts), Tria Lite ($20/yr secondary only; a Jan 2026 legal disclosure reportedly lists $25), Orbi Mexico (SoFi BIN sponsor, no terms), Gate Card / Gate Money (press release 2026-10-09, no issuer or fees), Gate US Card (Lead Bank per snippets), Square/Block Bitcoin credit card (2026-10-13 reports only).
 
