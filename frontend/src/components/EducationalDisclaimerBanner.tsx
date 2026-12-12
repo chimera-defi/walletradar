@@ -40,7 +40,7 @@ export function EducationalDisclaimerBanner() {
           <p className="font-semibold">Educational Research &amp; Data Only</p>
           <p className="text-muted-foreground">
             No login pages, no wallet connections, no seed phrases. All data is public and verifiable.{' '}
-            <Link href="/docs/about" className="underline text-foreground hover:text-primary">
+            <Link href="/docs/about" className="whitespace-nowrap underline text-foreground hover:text-primary">
               Why we&apos;re not phishing
             </Link>
             . Full disclosure in the{' '}
@@ -53,7 +53,7 @@ export function EducationalDisclaimerBanner() {
         <button
           type="button"
           onClick={dismissBanner}
-          className="rounded-md p-1.5 text-muted-foreground hover:text-foreground hover:bg-sky-500/20 transition-colors"
+          className="-m-2 rounded-md p-3.5 text-muted-foreground hover:text-foreground hover:bg-sky-500/20 transition-colors"
           aria-label="Dismiss educational data notice"
         >
           <X className="h-4 w-4" aria-hidden="true" />
