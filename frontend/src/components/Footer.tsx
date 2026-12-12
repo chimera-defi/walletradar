@@ -159,7 +159,7 @@ export function Footer() {
               <p><strong className="text-muted-foreground">Source available:</strong> <a href={appendUtm(brand.githubUrl)} target="_blank" rel="noopener noreferrer" onClick={() => trackOutboundLink(brand.githubUrl, 'View on GitHub')} className="text-sky-700 dark:text-sky-400 hover:text-sky-300 transition-colors">View on GitHub</a></p>
               <p><strong className="text-muted-foreground">Found an issue?</strong> <a href={appendUtm(brand.issuesUrl)} target="_blank" rel="noopener noreferrer" onClick={() => trackOutboundLink(brand.issuesUrl, 'Report on GitHub Issues')} className="text-sky-700 dark:text-sky-400 hover:text-sky-300 transition-colors">Report on GitHub Issues</a></p>
             </div>
-            <div className="flex items-center gap-6">
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
               <a
                 href={`mailto:${brand.contactEmail}`}
                 className="flex items-center gap-2 text-sm text-muted-foreground hover:text-sky-400 transition-colors"

@@ -9,7 +9,7 @@ export function ThemeToggle() {
   return (
     <button
       onClick={toggleTheme}
-      className="p-2 rounded-lg hover:bg-muted transition-colors"
+      className="p-3 rounded-lg hover:bg-muted transition-colors"
       type="button"
       aria-pressed={theme === 'dark'}
       aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
