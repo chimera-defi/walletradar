@@ -8,8 +8,8 @@ Borrow against your crypto without selling it. **DeFi protocols** (Aave, Morpho,
 
 | Lender | Type | Chains / Where | Collateral | You Borrow | Rate | LTV (named market) | Collateral Held By | US Users | Token |
 |--------|------|----------------|------------|------------|------|--------------------|--------------------|----------|-------|
-| [**Aave**](https://aave.com/) | DeFi pool | Ethereum, Base, Optimism, Polygon, Avalanche and others | Listed assets, per market | USDC, GHO and other listed assets | Variable | ETH, Ethereum core market: 81% max, liquidation at 84% | Smart contract | Not named * | AAVE |
-| [**Compound**](https://www.compound.xyz/) | DeFi pool | Ethereum, Base, Arbitrum, Optimism, Polygon and 5 more | Listed crypto assets, per market | One base asset per market (USDC on the first Ethereum market) | ? | Varies by market | Smart contract | ? | COMP |
+| [**Aave**](https://aave.com/) | DeFi pool | Ethereum, Base, OP Mainnet, Polygon, Avalanche and others | Listed assets, per market | USDC, GHO and other listed assets | Variable | ETH, Ethereum core market: 81% max, liquidation at 84% | Smart contract | Not named * | AAVE |
+| [**Compound**](https://www.compound.xyz/) | DeFi pool | Ethereum, Base, Arbitrum, OP Mainnet, Polygon and 5 more | Listed crypto assets, per market | One base asset per market (USDC on the first Ethereum market) | ? | Varies by market | Smart contract | ? | COMP |
 | [**Fluid**](https://fluid.io/) | DeFi pool | ? | ? | ? | ? | Varies by market | ? | ? | ? |
 | [**Jupiter Lend**](https://jup.ag/lend) | DeFi pool | Solana | Listed assets, per market | ? | ? | Varies by market | Smart contract | ❌ | JUP |
 | [**Kamino**](https://kamino.com/) | DeFi pool | Solana | ? | ? | ? | Varies by market | ? | ? | ? |
@@ -19,8 +19,8 @@ Borrow against your crypto without selling it. **DeFi protocols** (Aave, Morpho,
 | [**Binance Loans**](https://www.binance.com/en/loan) | Exchange loan | Binance | ? | ? | Flexible (floating) or fixed term | ? | ? | ? | BNB |
 | [**Coinbase**](https://www.coinbase.com/loans) | Exchange loan, runs on Morpho (Base) § | US (not New York) | BTC (held as cbBTC) | USDC | Variable | Liquidation at 86% | Morpho smart contract | ✅ (not NY) | None |
 | [**Figure**](https://www.figure.com/crypto-backed-loan/) | Lender | US | BTC, ETH, SOL | Cash or crypto | Fixed | Up to 75% at start | Qualified custodian, not rehypothecated | ✅ (most states) | None |
-| [**Kraken Borrow**](https://www.kraken.com/features/borrow) | Exchange loan | Kraken | BTC, ETH and other assets held on Kraken | ? | ? | ? | Kraken | ❌ | None |
-| [**Ledn**](https://ledn.io/bitcoin-backed-loans) | Lender | Depends on country, state or province | BTC | USD, USDC, USDT or local currency | ? | Typically 50% at start, liquidation at 80% | Ledn or partners ¶ | Varies by state | None |
+| [**Kraken Borrow**](https://www.kraken.com/features/borrow) | Exchange loan | Kraken | BTC, ETH and other assets held on Kraken | ? | ? | ? | Kraken | ? | None |
+| [**Ledn**](https://ledn.io/bitcoin-backed-loans) | Lender | Depends on country, state or province | BTC | USD, USDC, USDT or local currency | ? | Typically 50% at start, liquidation at 80% | Ledn or partners ¶ | ✅ (some states) | None |
 | [**Nexo**](https://nexo.com/borrow) | Lender | Not in some jurisdictions | 100+ assets | ? | ? | BTC and ETH 50% max; USDT and USDC 90% | ? | ? | NEXO |
 | [**Strike**](https://strike.me/) | Lender | US (some states), EEA | BTC | Cash | ? | 50% at start, margin call at 70% (Strike's example) | The lender | ✅ (some states) | None |
 
@@ -28,7 +28,7 @@ Borrow against your crypto without selling it. **DeFi protocols** (Aave, Morpho,
 
 | Column | Meaning |
 |--------|---------|
-| **Type** | DeFi pool: you supply and borrow from a shared smart-contract pool. DeFi isolated markets: each market pairs one collateral asset with one loan asset. Exchange loan: an exchange lends against crypto in your account. Lender: a company lends against crypto you deposit with it |
+| **Type** | DeFi pool: you supply and borrow from a shared smart-contract pool. DeFi isolated markets: each market pairs one collateral asset with one loan asset. Exchange loan: an exchange lends against crypto in your account. Lender: a company lends against crypto you deposit with it. Institutional lender: a lender that serves businesses and institutions |
 | **Rate** | Fixed or variable as the lender describes it. Live rates are left out because they change by the minute |
 | **LTV** | Loan-to-value: the loan as a share of the collateral's value. "Max" is the most you can borrow; liquidation is where the collateral is sold. Each figure is for the named market only |
 | **Collateral Held By** | Where your collateral sits while the loan is open |
@@ -46,7 +46,7 @@ Borrow against your crypto without selling it. **DeFi protocols** (Aave, Morpho,
 
 ## How to Choose
 
-- **Keep your keys:** a DeFi protocol (Aave, Morpho, Spark, Compound, Fluid, or Jupiter Lend and Kamino on Solana). You need a [self-custody wallet](/docs/software-wallets/), and you manage the loan yourself.
+- **Keep your keys:** a DeFi protocol (Aave, Morpho, Spark, Compound, Fluid, or Jupiter Lend and Kamino on Solana). You need a [self-custody wallet](./SOFTWARE_WALLETS.md), and you manage the loan yourself.
 - **Borrow against bitcoin for cash:** Ledn, Strike or Figure pay out cash; Coinbase pays out USDC. Each sets its own country and state rules.
 - **A fixed rate:** Figure, or Morpho Midnight in DeFi.
 - **More room before liquidation:** borrow well under the maximum.

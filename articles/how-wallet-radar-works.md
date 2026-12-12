@@ -9,9 +9,9 @@ tags: ["methodology", "scoring", "data-sources", "guide"]
 
 # How Wallet Radar Works
 
-Wallet Radar is four markdown tables and one script. The tables hold what we could source about software wallets, hardware wallets, crypto cards and ramps. The script turns each row into a 0-100 score. The website reads the same tables and the same scoring code, so what you see is what the script computes.
+Wallet Radar is four markdown tables and one script. The tables hold what we could source about software wallets, hardware wallets, crypto cards and ramps. The script turns each row into a 0-100 score. The website reads the same tables and the same scoring code, so what you see is what the script computes. The site also carries QR payment, perp DEX, lending, launchpad and prediction market tables; the script does not score them.
 
-Counts are from the tables on 2026-12-05: 33 software wallets, 44 hardware wallets, 63 cards and 22 ramps.
+Counts are from the tables on 2026-12-05: 33 software wallets, 44 hardware wallets, 64 cards and 22 ramps.
 
 ## Where the data comes from
 
@@ -102,7 +102,7 @@ The coloured Rec mark (🟢 🟡 🔴 ⚪) is a rank band set per table each tim
 3. The remaining rows are sorted by score, lowest first. The bottom `floor(N × 0.25)` rows are 🔴, the next rows up to `floor(N × 0.5)` are 🟡, and the rest are 🟢. Rows with equal scores are ordered as they appear in the table.
 4. A "launching" product cannot be 🟢. It is capped at 🟡.
 
-The software table shows how much this matters. Of 33 wallets, 17 are ⚪ because they miss the developer gate. Only 9 are ranked: 2 🔴, 2 🟡, 5 🟢. With the inactive rows that makes 9 🔴 in all. Rabby is 🟢 because it is in the top 5 of 9, not because 86 crosses a line. Elsewhere: 44 hardware wallets give 18 🟢, 9 🟡, 17 🔴; 63 cards give 28 🟢, 16 🟡, 19 🔴; 22 ramps give 11, 6, 5.
+The software table shows how much this matters. Of 33 wallets, 17 are ⚪ because they miss the developer gate. Only 9 are ranked: 2 🔴, 2 🟡, 5 🟢. With the inactive rows that makes 9 🔴 in all. Rabby is 🟢 because it is in the top 5 of 9, not because 86 crosses a line. Elsewhere: 44 hardware wallets give 18 🟢, 9 🟡, 17 🔴; 64 cards give 28 🟢, 16 🟡, 20 🔴; 22 ramps give 11, 6, 5.
 
 ## How to read a comparison
 
@@ -164,7 +164,7 @@ Each row has a page, such as `/wallets/software/rabby/`. It shows the score, the
 
 ### Cards and discontinued products
 
-Card rows keep products that have shut down or are winding down. Cypher Card (1), 1inch Card (27) and Ready Card (41) are marked Discontinued. Their Status is Inactive, which drives the penalty and the red band. 1inch has closed new sign-ups, but existing cards remain usable until 18 December 2026. Set the Status filter to Inactive to list these cards alongside Spendly and Kontigo, for 5 of the 63 cards.
+Card rows keep products that have shut down or are winding down. Cypher Card (1), 1inch Card (27) and Ready Card (41) are marked Discontinued. Their Status is Inactive, which drives the penalty and the red band. 1inch has closed new sign-ups, but existing cards remain usable until 18 December 2026. Set the Status filter to Inactive to list these cards alongside Spendly and Kontigo, for 5 of the 64 cards.
 
 ![The Cards tab filtered to Status Inactive: Cypher Card (1), Spendly (29) and Ready Card (41), each with a red badge and an Inactive status.](/articles/how-wallet-radar-works/cards-discontinued.png)
 
@@ -192,4 +192,4 @@ On a phone the table keeps all its columns and scrolls sideways.
 
 ## Check it yourself
 
-Everything here is in the public repo: the tables at the root, the scoring in `frontend/src/lib/scoring.js`, the sync in `scripts/sync_table_scores.js`, the data sources page and the contributing guide. If a number is wrong, send a pull request that changes the cell and adds the source link. Run the sync script and the score follows.
+Everything here is in the public repo: the tables in `data/tables/`, the scoring in `frontend/src/lib/scoring.js`, the sync in `scripts/sync_table_scores.js`, the data sources page and the contributing guide. If a number is wrong, send a pull request that changes the cell and adds the source link. Run the sync script and the score follows.
