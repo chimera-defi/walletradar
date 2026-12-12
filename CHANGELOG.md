@@ -2,6 +2,10 @@
 
 Status changes, recommendation changes, data corrections and docs changes. Newest first within each section.
 
+## 2026-12-12
+
+- Recorded ZePay and ZePay AI as candidates in the crypto card market sweep, with provider fee sources and open questions about issuer, card type, geographic eligibility and FX fees.
+
 ## 2026-12-11
 
 - **Crypto card audit.** Corrected EtherFi, Wayex AU, Reap, Wayex USD and Gnosis Pay scores to 83/61/60/59/53; Gnosis scores 16 at the 2026-12-20 23:59 UTC cutoff. Split the Wayex programs and excluded Reap’s one-time offer from recurring rankings.
