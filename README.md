@@ -78,7 +78,7 @@ Some provider sites block automated checks (403, 429, timeout). A headless Chrom
 
 ## Get started
 
-Needs Node.js 22 and Bun 1.3+.
+Use Node.js 22 and Bun 1.3+. The static preview also needs Python 3.
 
 ```bash
 git clone https://github.com/chimera-defi/walletradar.git
@@ -87,7 +87,8 @@ bun install
 bun run dev        # http://localhost:3000
 ```
 
-Build and preview the static export:
+Stop the dev server before previewing the static export. Both use port 3000.
+Run these commands from `frontend/`.
 
 ```bash
 bun run build
@@ -106,7 +107,8 @@ bun run start
 | `bun run generate-image-sizes` | Record article image dimensions (run after changing an article image) |
 | `bun run check-links` | Check internal links, assets and anchors in `out/` |
 
-From the repo root, run `bunx vitest run tests/` for the unit tests.
+The unit tests use the root package's dependencies. Run `bun install` and
+`bunx vitest run tests/` from the repository root.
 
 ## Project structure
 
@@ -135,6 +137,8 @@ docs/site/         Site pages (about, data sources, glossary)
 Details and attribution: [DATA_SOURCES.md](./docs/site/DATA_SOURCES.md).
 
 ## Refresh data
+
+Start in the repository root. The refresh script queries GitHub.
 
 ```bash
 cd scripts
