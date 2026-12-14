@@ -4,7 +4,7 @@ Compiled 2026-12-14 from web search results and the linked pages; several sites 
 
 | Site | What it lists | Angle | What our table adds |
 |------|---------------|-------|---------------------|
-| [DefiLlama prediction-market category](https://defillama.com/protocols/prediction%20market) | Venues with volume, listing date, raises | Protocol metrics; its [research note](https://defillama.com/research/spotlight/are-prediction-markets-still-hot) puts weekly category volume at a $5.01B peak (week of 2026-06-29), per search text | No access, collateral or status columns |
+| [DefiLlama prediction-market category](https://defillama.com/protocols/prediction%20market) | Venues with volume, listing date, raises | Protocol metrics; its [research note](https://defillama.com/research/spotlight/are-prediction-markets-still-hot) puts weekly category volume at a $5.01B peak (week of 2026-06-29), per search text | Access, collateral and status columns |
 | [Polymarket Analytics](https://polymarketanalytics.com) | Polymarket markets and traders | Whale tracking, volume rankings, dashboards; Polymarket-centred (per CoinGape) | Venue comparison |
 | Dune dashboards (Kalshi + Polymarket) | Per-venue trade data | Query-built; totals differ with each author's logic | One venue table with sources |
 | [Predictions.io](https://decrypt.co/376808/same-election-question-two-different-odds-predictions-io-launches-free-cross-venue-comparison-tools) (launch press release) | Markets across Kalshi, Polymarket, Manifold (9,700+ per the release) | Cross-venue odds gaps on the same question | Chain, collateral, access, status |
