@@ -17,7 +17,7 @@
 | 5 | **OKX Card** | 78 | OKX Pay EU users | 🟡 |
 <!-- GENERATED_CARDS_SNAPSHOT_END -->
 
-**Last Updated:** 2026-12-11 (market sweep: see [sweep log](#market-sweep-2026-10-17); re-check of issuer pages on 2026-10-15, see [Recheck log](#recheck-2026-10-15); earlier Oct 2026 issuer-source verification: see [Verification Log](#verification-log-october-2026). Custody: KAST, 1inch, Jupiter, CryptoSpend/Wayex, CoinJar, Spendly, Bitget Wallet Card, and Nummus Wallet Card are CeFi/card-platform; OKX Card is Exch because OKX Pay holds the balance.)
+**Last Updated:** 2026-12-12 ([ZePay provider submission](#market-sweep-2026-12-12); earlier market sweep: see [sweep log](#market-sweep-2026-10-17); re-check of issuer pages on 2026-10-15, see [Recheck log](#recheck-2026-10-15); earlier Oct 2026 issuer-source verification: see [Verification Log](#verification-log-october-2026). Custody: KAST, 1inch, Jupiter, CryptoSpend/Wayex, CoinJar, Spendly, Bitget Wallet Card, and Nummus Wallet Card are CeFi/card-platform; OKX Card is Exch because OKX Pay holds the balance.)
 
 ---
 
@@ -1676,6 +1676,19 @@ See the Foreign Fee column in [CRYPTO_CARDS.md](./CRYPTO_CARDS.md) (FX Fee).
 - **Wayex (AU)** - prepaid Visa; recurring rewards TBD
 
 ---
+
+## Market sweep (2026-12-12)
+
+The ZePay team submitted two USD-denominated virtual Mastercards for review:
+
+- [ZePay AI](https://getzepay.com/cards/#card-everyday) costs $49.90 to issue. The provider describes it as an online-only card for AI tools and subscriptions billed to a card number, and for shopping online. It does not support Apple Pay or Google Pay.
+- [ZePay](https://getzepay.com/cards/#card-wallet) costs $59.90 to issue and supports Apple Pay and Google Pay on compatible devices in supported regions.
+
+Both cards list $0 monthly service. Issuance is separate from the spending balance. USDT top-ups on TRON (TRC-20) carry a 3% service fee on the USD amount credited, plus the network fee in the quote. The provider's example for a $100 credit is about 108 USDT, including an estimated 5 USDT network fee at 1 USDT = $1. The sending wallet or exchange may add its own fee. The minimum top-up is $5 credited, the USDT total rounds up in 0.50 USDT steps, and the daily spending limit is up to $50,000. [Card conditions](https://getzepay.com/card-terms/) · [Fee schedule and calculator](https://getzepay.com/fees/).
+
+**Open for verification before scoring:** issuing institution, the operating company (getzepay.com names no legal entity, registration or jurisdiction), debit or prepaid classification, eligible issuance countries and purchase FX fees. The [cards page](https://getzepay.com/cards/) says issuance requires provider approval. The [service terms](https://getzepay.com/terms/) say availability depends on location, applicable rules and the provider's eligibility requirements. Mobile-wallet availability does not establish eligibility to order a card in a given country.
+
+Maintainer re-check, 2026-12-14: the issue fees, the $0 monthly fee, the 3% top-up fee with the 108 USDT example, and Apple Pay and Google Pay on ZePay only all match getzepay.com [/cards/](https://getzepay.com/cards/), [/fees/](https://getzepay.com/fees/), [/card-terms/](https://getzepay.com/card-terms/) and [/terms/](https://getzepay.com/terms/). None of those pages, nor /about/, names the issuer or the operator.
 
 ## Re-check 2026-12-11
 
