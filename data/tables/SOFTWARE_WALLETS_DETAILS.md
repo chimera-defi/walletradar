@@ -895,7 +895,7 @@ Each wallet has quirks. Test your dApp with at least 3 wallets before production
 | [MyEtherWallet/MyEtherWallet](https://github.com/MyEtherWallet/MyEtherWallet) | Oct 16, 2026 | ⚠️ Slow |
 | [AmbireTech/extension](https://github.com/AmbireTech/extension) | Nov 30, 2026 | ✅ Active |
 | [block-wallet/extension](https://github.com/block-wallet/extension) | Nov 27, 2024 | ❌ Inactive |
-| [wigwamapp/wigwam](https://github.com/wigwamapp/wigwam) | Nov 20, 2026 | ✅ Active |
+| [jettertech/wigwam](https://github.com/jettertech/wigwam) | Nov 20, 2026 | ✅ Active |
 | [safe-global/safe-wallet-monorepo](https://github.com/safe-global/safe-wallet-monorepo) | Nov 30, 2026 | ✅ Active |
 | [argentlabs/argent-x](https://github.com/argentlabs/argent-x) | Mar 14, 2025 | ❌ Inactive |
 | [floating/frame](https://github.com/floating/frame) | Feb 1, 2025 | ❌ Inactive |
