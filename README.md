@@ -74,7 +74,7 @@ Some provider sites block automated checks (403, 429, timeout). A headless Chrom
 
 - **Frontend:** Next.js 16, React 19, Tailwind CSS 4, TypeScript 6, Lucide icons, react-markdown with GFM.
 - **Data:** Markdown tables parsed at build time. Sources: GitHub REST API, WalletBeat, Rabby API, Trust Wallet registry, DeFiLlama.
-- **Hosting and CI:** AWS Amplify, GitHub Actions. OG images are generated with Canvas.
+- **Hosting and CI:** GitHub Pages (`.github/workflows/pages.yml`, deploys on merge to `main`), GitHub Actions. `customHttp.yml` and `amplify.yml` stay for an Amplify rollback. OG images are generated with Canvas.
 
 ## Get started
 
