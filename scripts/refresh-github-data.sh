@@ -301,12 +301,17 @@ for i in "${!REPOS[@]}"; do
     fi
     
     # Output based on format
+    # A repo that could not be read has DAYS_AGO "?": JSON needs null.
+    case "$DAYS_AGO" in
+        ''|*[!0-9]*) DAYS_AGO_JSON=null ;;
+        *) DAYS_AGO_JSON=$DAYS_AGO ;;
+    esac
     if [ "$OUTPUT_FORMAT" == "json" ]; then
         if [ "$FIRST" != "true" ]; then
             echo ","
         fi
         FIRST=false
-        echo -n "    {\"wallet\": \"$WALLET\", \"repo\": \"$REPO\", \"lastCommit\": \"$LAST_COMMIT_DATE\", \"daysAgo\": $DAYS_AGO, \"stars\": \"$STARS\", \"issues\": \"$ISSUES\", \"status\": \"$STATUS_EMOJI\", \"license\": \"$LICENSE\", \"archived\": \"$ARCHIVED\", \"pushedAt\": \"$PUSHED_AT\", \"lastRelease\": \"$RELEASE_TAG\", \"lastReleaseDate\": \"$RELEASE_DATE\"}"
+        echo -n "    {\"wallet\": \"$WALLET\", \"repo\": \"$REPO\", \"lastCommit\": \"$LAST_COMMIT_DATE\", \"daysAgo\": ${DAYS_AGO_JSON}, \"stars\": \"$STARS\", \"issues\": \"$ISSUES\", \"status\": \"$STATUS_EMOJI\", \"license\": \"$LICENSE\", \"archived\": \"$ARCHIVED\", \"pushedAt\": \"$PUSHED_AT\", \"lastRelease\": \"$RELEASE_TAG\", \"lastReleaseDate\": \"$RELEASE_DATE\"}"
     elif [ "$OUTPUT_FORMAT" == "markdown" ]; then
         echo "| **$WALLET** | [$REPO](https://github.com/$REPO) | $LAST_COMMIT_DATE | $DAYS_AGO | $STARS | $ISSUES | $STATUS | $LICENSE | $ARCHIVED | $PUSHED_AT | $RELEASE_TAG ($RELEASE_DATE) |"
     else
