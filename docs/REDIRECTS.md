@@ -15,6 +15,6 @@ Add it to a JSON file in `frontend/redirects/` (one file per area, for example `
 
 `from` starts and ends with `/`. The build fails if `from` is still a real page, if the `to` path (anchor ignored) is not in `out/`, if the target is itself a stub, or on a duplicate `from`. `node scripts/verify-build-output.js` then checks every stub exists, no stub is in the sitemap, and sitemap `<loc>`s are unique and built. Whenever you remove or rename a page, add its entry in the same PR.
 
-## Operator step (after the Amplify repoint)
+## Hosting
 
-Open Amplify Console, Hosting, Rewrites and redirects, choose Open text editor, and paste the contents of `out/amplify-redirects.json` from the latest build (also available as `https://<site>/amplify-redirects.json`). Until then the stubs cover the old URLs.
+The site is served by GitHub Pages, which has no server-side redirect rules, so the HTML stubs are the redirects (meta refresh plus canonical). `out/amplify-redirects.json` is still generated for an Amplify rollback: there, paste it into Amplify Console, Hosting, Rewrites and redirects, Open text editor, to get HTTP 301s.
