@@ -118,7 +118,7 @@ function FAQAccordion({ item, isOpen, onToggle }: { item: FAQItem; isOpen: boole
               {categoryLabels[item.category]}
             </span>
           </div>
-          <span className="text-foreground font-medium group-hover:text-primary transition-colors">
+          <span className="text-foreground font-medium group-hover:text-sky-400 transition-colors">
             {item.question}
           </span>
         </div>
@@ -129,7 +129,7 @@ function FAQAccordion({ item, isOpen, onToggle }: { item: FAQItem; isOpen: boole
           isOpen ? 'max-h-96 pb-4' : 'max-h-0'
         )}
       >
-        <p className="text-muted-foreground max-w-prose leading-relaxed pl-8">
+        <p className="text-muted-foreground text-sm leading-relaxed pl-8">
           {item.answer}
         </p>
       </div>
@@ -164,7 +164,7 @@ export function FAQ() {
       />
       <div className="flex items-center gap-3 mb-6">
         <HelpCircle className="h-6 w-6 text-sky-700 dark:text-sky-400" />
-        <h2 className="text-2xl font-medium text-foreground">Frequently Asked Questions</h2>
+        <h2 className="text-2xl font-bold text-foreground">Frequently Asked Questions</h2>
       </div>
 
       {/* Search and Filter */}
@@ -185,7 +185,7 @@ export function FAQ() {
               key={cat}
               onClick={() => setActiveCategory(cat)}
               className={cn(
-                'min-h-11 px-3 py-1.5 text-sm font-medium rounded-full border transition-colors',
+                'px-3 py-1.5 text-xs font-medium rounded-full border transition-colors',
                 activeCategory === cat
                   ? 'bg-sky-500/20 text-sky-700 dark:text-sky-400 border-sky-500/50'
                   : 'bg-muted/50 text-muted-foreground border-border hover:border-muted-foreground/50'
