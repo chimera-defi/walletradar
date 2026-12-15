@@ -43,7 +43,7 @@ What you get:
 | Lending | 15 | DeFi protocols and centralised crypto lenders, unscored, counted apart from the 162 (added 2026-12-05) |
 | Launchpads | 8 | Token launchpads, unscored, counted apart from the 162 (added 2026-12-05) |
 
-Counts are table rows as of 2026-11-19, including discontinued and partial-data rows. QR payment providers are in [QR_PAYMENTS.md](./data/tables/QR_PAYMENTS.md).
+Counts are table rows as of 2026-12-05, including discontinued and partial-data rows. QR payment providers are in [QR_PAYMENTS.md](./data/tables/QR_PAYMENTS.md).
 
 Note: the dataset files moved to `data/tables/` and ABOUT, DATA_SOURCES and GLOSSARY to `docs/site/` (MERCHANT_FEED to `docs/`), so GitHub deep links to their old root paths no longer resolve.
 
