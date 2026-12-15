@@ -273,10 +273,10 @@ export function markdownToPlainText(content: string): string {
     .replace(/```[\s\S]*?```/g, '')
     // Remove inline code
     .replace(/`([^`]+)`/g, '$1')
+    // Remove images before links, otherwise the link pass leaves a stray "!".
+    .replace(/!\[([^\]]*)\]\([^\)]+\)/g, '')
     // Convert markdown links to text
     .replace(/\[([^\]]+)\]\([^\)]+\)/g, '$1')
-    // Remove images
-    .replace(/!\[([^\]]*)\]\([^\)]+\)/g, '')
     // Remove headers but keep text
     .replace(/^#{1,6}\s+(.+)$/gm, '$1')
     // Remove bold/italic

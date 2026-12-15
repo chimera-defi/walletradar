@@ -165,3 +165,15 @@ describe('real CRYPTO_CARDS.md cells', () => {
     expect(n).toBeGreaterThan(100);
   });
 });
+
+describe('estimateEarnings gap cases', () => {
+  const card = { status: 'active', cashBack: '2%', annualFee: '$0', fxFee: '0-1%' };
+  it('reports the specific spend-condition reason before the generic caps reason', () => {
+    const r = estimateEarnings({ ...card, bestFor: '1% on $500' }, { monthlySpend: 1000, foreignSharePct: 0 });
+    expect(r).toEqual({ kind: 'uncomputable', reason: 'Cashback spend conditions are incomplete' });
+  });
+  it('refuses duplicate or ambiguous cap wording', () => {
+    const r = estimateEarnings({ ...card, bestFor: 'cashback capped at $250/mo, also capped elsewhere' }, { monthlySpend: 1000, foreignSharePct: 0 });
+    expect(r).toEqual({ kind: 'uncomputable', reason: 'Cashback cap is incomplete' });
+  });
+});

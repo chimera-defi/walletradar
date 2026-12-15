@@ -230,7 +230,7 @@ export function extractTableOfContents(content: string): { id: string; title: st
   let match;
   while ((match = headingRegex.exec(body)) !== null) {
     const level = match[1].length;
-    const title = match[2].replace(/\[([^\]]+)\]\([^)]+\)/g, '$1'); // Remove links
+    const title = match[2].replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/[`*~]/g, ''); // Remove links and inline formatting
     const base = headingToId(match[2]);
     const count = seen.get(base) ?? 0;
     seen.set(base, count + 1);
@@ -268,7 +268,12 @@ export function getWalletStats(documents: MarkdownDocument[]): {
   const latestUpdate = documents
     .filter(d => d.lastUpdated)
     .map(d => d.lastUpdated!)
-    .sort()
+    .sort((a, b) => {
+      const ta = Date.parse(a);
+      const tb = Date.parse(b);
+      if (!Number.isNaN(ta) && !Number.isNaN(tb) && ta !== tb) return ta - tb;
+      return a.localeCompare(b);
+    })
     .pop() || 'December 2025';
 
   return {
