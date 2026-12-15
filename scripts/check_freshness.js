@@ -15,7 +15,9 @@ const FAIL_DAYS = 90;
 const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
 
 function utcDate(year, monthIndex, day) {
-  const date = new Date(Date.UTC(year, monthIndex, day));
+  const date = new Date(0);
+  date.setUTCHours(0, 0, 0, 0);
+  date.setUTCFullYear(year, monthIndex, day);
   if (date.getUTCFullYear() !== year || date.getUTCMonth() !== monthIndex || date.getUTCDate() !== day) return null;
   return date;
 }

@@ -53,6 +53,7 @@ it('rejects impossible ISO dates and malformed activity JSON roots', () => {
   expect(fmtDate('2026-02-31')).toBeNull();
   expect(fmtDate('2026-00-10')).toBeNull();
   expect(fmtDate('2024-02-29')).toBe('Feb 29, 2024');
+  expect(fmtDate('0099-01-01')).toBe('Jan 1, 0099');
   const fs = require('node:fs') as typeof import('node:fs');
   const os = require('node:os') as typeof import('node:os');
   const path = require('node:path') as typeof import('node:path');
