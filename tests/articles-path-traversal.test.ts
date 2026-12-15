@@ -1,6 +1,8 @@
 import path from 'node:path';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 
+vi.mock('gray-matter', () => ({ default: (source: string) => ({ data: {}, content: source }) }));
+
 type Articles = typeof import('../frontend/src/lib/articles');
 let articles: Articles;
 
