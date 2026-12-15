@@ -80,7 +80,10 @@ def validate_pricing(pricing: dict[str, dict[str, str]] | object, names: set[str
 
 def image_error(url: str, public_dir: Path = PUBLIC_DIR) -> str | None:
     """Return why an image_link is invalid, or None if it maps to a file inside public_dir."""
-    parts = urlsplit(url)
+    try:
+        parts = urlsplit(url)
+    except ValueError:
+        return "is not a valid URL"
     if parts.scheme != "https" or parts.netloc != SITE_HOST:
         return f"not on https://{SITE_HOST}/"
     root = public_dir.resolve()
@@ -90,12 +93,15 @@ def image_error(url: str, public_dir: Path = PUBLIC_DIR) -> str | None:
     return None
 
 
-def validate_feed(pricing: dict[str, dict[str, str]]) -> list[str]:
+def validate_feed(pricing: dict[str, dict[str, str]] | object) -> list[str]:
     errors: list[str] = []
+    pricing_map = pricing if isinstance(pricing, dict) else {}
     try:
         tree = ET.parse(FEED_FILE)
     except ET.ParseError as exc:
         return [f"feed: malformed XML -- {exc}"]
+    except OSError as exc:
+        return [f"feed: cannot read feed file -- {exc}"]
     root = tree.getroot()
     if root.tag != "rss":
         return [f"feed: root element must be rss, got {root.tag}"]
@@ -114,7 +120,7 @@ def validate_feed(pricing: dict[str, dict[str, str]]) -> list[str]:
             errors.append(f"feed: {title} price not USD/EUR: {price}")
         if product_type != "Hardware Wallet":
             errors.append(f"feed: {title} unexpected product_type: {product_type}")
-        if title not in pricing:
+        if title not in pricing_map:
             errors.append(f"feed: {title} missing pricing entry")
         image = item.findtext("g:image_link", default="", namespaces=ns)
         problem = image_error(image)

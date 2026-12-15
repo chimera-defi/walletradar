@@ -26,6 +26,9 @@ class ImageLinkTest(unittest.TestCase):
         self.assertIsNotNone(image_error("http://walletradar.org/og-image.png"))
         self.assertIsNotNone(image_error("https://evil.example/og-image.png"))
 
+    def test_malformed_url_returns_error_without_throwing(self):
+        self.assertIsNotNone(image_error("https://[bad"))
+
 
 class MalformedInputTest(unittest.TestCase):
     def test_bad_calendar_date_rejected(self):
@@ -59,6 +62,11 @@ class MalformedInputTest(unittest.TestCase):
                     vm.FEED_FILE.write_text(body, encoding="utf-8")
                     errors = vm.validate_feed({})
                     self.assertTrue(any(pattern in e for e in errors), (body, errors))
+            original_feed = vm.FEED_FILE
+            vm.FEED_FILE = Path(tmp) / "missing.xml"
+            self.assertTrue(any("cannot read feed file" in e for e in vm.validate_feed({})))
+            vm.FEED_FILE = original_feed
+            self.assertTrue(vm.validate_feed(None))
         finally:
             vm.FEED_FILE = original
 

@@ -71,6 +71,19 @@ except ValueError as exc:
 `;
     const out = execFileSync('python3', ['-I', '-c', py, path.join(root, 'scripts/generate_merchant_feed.py')], { encoding: 'utf8' });
     expect(out).toContain('ERROR malformed table');
+
+    const py2 = `import importlib.util, sys
+spec = importlib.util.spec_from_file_location("gm", sys.argv[1])
+gm = importlib.util.module_from_spec(spec); sys.modules["gm"] = gm; spec.loader.exec_module(gm)
+for lines in (["| Wallet | Price |", "| --- |", "| Trezor | 59 |"], ["| Wallet | Price |", "| |", "| Trezor | 59 |"]):
+    try:
+        gm.parse_table(lines)
+        print("NO_ERROR")
+    except ValueError as exc:
+        print("ERROR", exc)
+`;
+    const out2 = execFileSync('python3', ['-I', '-c', py2, path.join(root, 'scripts/generate_merchant_feed.py')], { encoding: 'utf8' });
+    expect(out2.trim().split('\n')).toEqual(['ERROR malformed table: invalid separator row', 'ERROR malformed table: invalid separator row']);
   });
 
   it('writes the feed atomically under concurrent generation', async () => {
