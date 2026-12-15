@@ -6,6 +6,7 @@ import json
 import re
 import sys
 import xml.etree.ElementTree as ET
+from datetime import date
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
@@ -45,17 +46,32 @@ def parse_hardware_wallet_names() -> set[str]:
     return names
 
 
-def validate_pricing(pricing: dict[str, dict[str, str]], names: set[str]) -> list[str]:
+def valid_iso_date(value: str) -> bool:
+    if not isinstance(value, str) or not DATE_RE.match(value):
+        return False
+    try:
+        date.fromisoformat(value)
+    except ValueError:
+        return False
+    return True
+
+
+def validate_pricing(pricing: dict[str, dict[str, str]] | object, names: set[str]) -> list[str]:
+    if not isinstance(pricing, dict):
+        return ["pricing: root must be a JSON object"]
     errors: list[str] = []
     for name, entry in pricing.items():
+        if not isinstance(entry, dict):
+            errors.append(f"pricing: {name} entry must be an object")
+            continue
         price = entry.get("price", "")
         source = entry.get("source", "")
         checked = entry.get("last_checked", "")
-        if not price.endswith(ALLOWED_CURRENCIES):
+        if not isinstance(price, str) or not price.endswith(ALLOWED_CURRENCIES):
             errors.append(f"pricing: {name} price not USD/EUR: {price}")
-        if not source:
+        if not isinstance(source, str) or not source:
             errors.append(f"pricing: {name} missing source")
-        if not checked or not DATE_RE.match(checked):
+        if not valid_iso_date(checked):
             errors.append(f"pricing: {name} invalid last_checked: {checked}")
         if name not in names:
             errors.append(f"pricing: {name} not found in hardware table")
@@ -81,8 +97,16 @@ def validate_feed(pricing: dict[str, dict[str, str]]) -> list[str]:
     except ET.ParseError as exc:
         return [f"feed: malformed XML -- {exc}"]
     root = tree.getroot()
+    if root.tag != "rss":
+        return [f"feed: root element must be rss, got {root.tag}"]
+    channel = root.find("channel")
+    if channel is None:
+        return ["feed: missing channel element"]
+    items = channel.findall("item")
+    if not items:
+        return ["feed: no items"]
     ns = {"g": "http://base.google.com/ns/1.0"}
-    for item in root.findall("./channel/item"):
+    for item in items:
         price = item.findtext("g:price", default="", namespaces=ns)
         product_type = item.findtext("g:product_type", default="", namespaces=ns)
         title = item.findtext("g:title", default="", namespaces=ns)
