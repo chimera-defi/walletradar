@@ -61,3 +61,11 @@ it('rejects impossible ISO dates and malformed activity JSON roots', () => {
   fs.writeFileSync(f, '{"wallets":{}}');
   expect(() => loadEntries(f)).toThrow(/wallets must be an array/);
 });
+
+it('does not write Infinity or imprecise numbers for huge star/issue counts', () => {
+  const doc = '| Wallet | Last Commit | Stars | Issues | Ratio |\n|---|---|---|---|---|\n| **Rabby** | Nov 5, 2026 | 1,931 | 159 | 8.2% |';
+  const huge = [{ wallet: 'Rabby', repo: 'x/y', lastCommit: '2026-11-05', daysAgo: 1, stars: '9'.repeat(400), issues: '9'.repeat(400), status: '✅' }];
+  const out = applyToMarkdown(doc, huge as any);
+  expect(out.changed).toBe(0);
+  expect(out.text).toBe(doc);
+});

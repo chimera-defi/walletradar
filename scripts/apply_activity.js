@@ -40,7 +40,12 @@ const fmtDate = (iso) => {
   if (d.getUTCFullYear() !== year || d.getUTCMonth() !== month - 1 || d.getUTCDate() !== day) return null;
   return `${MONTHS[month - 1]} ${day}, ${year}`;
 };
-const num = (v) => (/^\d+$/.test(String(v)) ? Number(v) : null);
+const num = (v) => {
+  const s = String(v);
+  if (!/^\d+$/.test(s)) return null;
+  const n = Number(s);
+  return Number.isSafeInteger(n) ? n : null;
+};
 
 function loadEntries(file) {
   const target = path.isAbsolute(file) ? file : path.join(ROOT, file);
