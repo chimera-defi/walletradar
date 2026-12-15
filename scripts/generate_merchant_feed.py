@@ -54,6 +54,9 @@ def parse_table(lines: List[str]) -> List[Dict[str, str]]:
     if header_idx + 1 >= len(lines) or not re.match(r"^\s*\|[\s:|-]+\|\s*$", lines[header_idx + 1]):
         raise ValueError("malformed table: missing separator row")
     header = [h.strip() for h in lines[header_idx].strip().strip("|").split("|")]
+    separator = [c.strip() for c in lines[header_idx + 1].strip().strip("|").split("|")]
+    if len(separator) != len(header) or not all(re.match(r"^:?-+:?$", c) for c in separator):
+        raise ValueError("malformed table: invalid separator row")
     rows = []
     for line in lines[header_idx + 2 :]:
         if not line.strip().startswith("|"):
