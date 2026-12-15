@@ -274,18 +274,12 @@ for i in "${!REPOS[@]}"; do
     fi
     
     # Output based on format
-    case "$STARS" in ''|*[!0-9]*) STARS_JSON=null ;; *) STARS_JSON=$STARS ;; esac
-    case "$ISSUES" in ''|*[!0-9]*) ISSUES_JSON=null ;; *) ISSUES_JSON=$ISSUES ;; esac
-    case "$DAYS_AGO" in
-        ''|*[!0-9]*) DAYS_AGO_JSON=null ;;
-        *) DAYS_AGO_JSON=$DAYS_AGO ;;
-    esac
     if [ "$OUTPUT_FORMAT" == "json" ]; then
         if [ "$FIRST" != "true" ]; then
             echo ","
         fi
         FIRST=false
-        echo -n "$(jq -cn --arg wallet "$WALLET" --arg repo "$REPO" --arg lastCommit "$LAST_COMMIT_DATE" --argjson daysAgo "$DAYS_AGO_JSON" --argjson stars "$STARS_JSON" --argjson issues "$ISSUES_JSON" --arg ratio "$RATIO" --arg status "$STATUS_EMOJI" '{wallet:$wallet, repo:$repo, lastCommit:$lastCommit, daysAgo:$daysAgo, stars:$stars, issues:$issues, ratio:$ratio, status:$status}')"
+        echo -n "    {\"wallet\": \"$WALLET\", \"repo\": \"$REPO\", \"lastCommit\": \"$LAST_COMMIT_DATE\", \"daysAgo\": $DAYS_AGO, \"stars\": $STARS, \"issues\": $ISSUES, \"ratio\": \"$RATIO\", \"status\": \"$STATUS_EMOJI\"}"
     elif [ "$OUTPUT_FORMAT" == "markdown" ]; then
         echo "| **$WALLET** | [$REPO](https://github.com/$REPO) | $LAST_COMMIT_DATE | $DAYS_AGO | $STARS | $ISSUES | $RATIO | $STATUS |"
     else

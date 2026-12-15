@@ -51,3 +51,64 @@ describe('classify', () => {
     expect(classify('https://a.io', 0, 'https://a.io')).toBe('broken');
   });
 });
+
+describe('check retries and exit codes', () => {
+  const { check } = require('../scripts/check_external_links.js');
+
+  it('retries once on 429, 5xx and network failure, then returns the second result', async () => {
+    const resp = (status: number, url = 'https://a.io/x') => ({ status, url, body: { cancel: async () => {} } });
+    const calls = { n: 0 };
+    const first429 = await check('https://a.io/x', false, {
+      sleep: async () => {},
+      fetchImpl: async () => { calls.n++; return calls.n === 1 ? resp(429) : resp(200); },
+    });
+    expect(first429).toEqual({ status: 200, finalUrl: 'https://a.io/x' });
+    expect(calls.n).toBe(2);
+
+    calls.n = 0;
+    const twice500 = await check('https://a.io/x', false, {
+      sleep: async () => {},
+      fetchImpl: async () => { calls.n++; return resp(502); },
+    });
+    expect(twice500.status).toBe(502);
+    expect(calls.n).toBe(2);
+
+    calls.n = 0;
+    const recovered = await check('https://a.io/x', false, {
+      sleep: async () => {},
+      fetchImpl: async () => { calls.n++; if (calls.n === 1) throw new Error('network'); return resp(200); },
+    });
+    expect(recovered.status).toBe(200);
+    expect(calls.n).toBe(2);
+
+    calls.n = 0;
+    const dead = await check('https://a.io/x', false, {
+      sleep: async () => {},
+      fetchImpl: async () => { calls.n++; throw new Error('network'); },
+    });
+    expect(dead).toEqual({ status: 0, finalUrl: 'https://a.io/x' });
+    expect(calls.n).toBe(2);
+  });
+
+  it('does not retry a definitive 404', async () => {
+    let n = 0;
+    const r = await check('https://a.io/x', false, {
+      sleep: async () => {},
+      fetchImpl: async () => { n++; return { status: 404, url: 'https://a.io/x' }; },
+    });
+    expect(r.status).toBe(404);
+    expect(n).toBe(1);
+  });
+
+  it('exits 2 when --tsv has no path', () => {
+    const { execFileSync } = require('node:child_process') as typeof import('node:child_process');
+    let error: any;
+    try {
+      execFileSync('node', ['scripts/check_external_links.js', '--tsv'], { encoding: 'utf8', stdio: 'pipe' });
+    } catch (e) {
+      error = e;
+    }
+    expect(error?.status).toBe(2);
+    expect(String(error?.stderr)).toMatch(/--tsv needs a file path/);
+  });
+});

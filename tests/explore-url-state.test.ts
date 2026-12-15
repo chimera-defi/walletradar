@@ -193,3 +193,10 @@ describe('clearControlledQueryParams', () => {
     expect(params.toString()).toBe('utm=x');
   });
 });
+
+describe('parseSortState malformed input', () => {
+  it('falls back when the value has extra colon-separated segments', () => {
+    expect(parseSortState('score:asc:extra', tab('software'))).toEqual(DEFAULT_SORT);
+    expect(parseSortState('score:asc:', tab('software'))).toEqual(DEFAULT_SORT);
+  });
+});

@@ -32,12 +32,21 @@ const KEEP_STATUS = {
 
 const fmtDate = (iso) => {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
-  return m ? `${MONTHS[Number(m[2]) - 1]} ${Number(m[3])}, ${m[1]}` : null;
+  if (!m) return null;
+  const year = Number(m[1]);
+  const month = Number(m[2]);
+  const day = Number(m[3]);
+  const d = new Date(Date.UTC(year, month - 1, day));
+  if (d.getUTCFullYear() !== year || d.getUTCMonth() !== month - 1 || d.getUTCDate() !== day) return null;
+  return `${MONTHS[month - 1]} ${day}, ${year}`;
 };
 const num = (v) => (/^\d+$/.test(String(v)) ? Number(v) : null);
 
 function loadEntries(file) {
-  return JSON.parse(fs.readFileSync(path.join(ROOT, file), 'utf8')).wallets || [];
+  const target = path.isAbsolute(file) ? file : path.join(ROOT, file);
+  const data = JSON.parse(fs.readFileSync(target, 'utf8'));
+  if (!data || !Array.isArray(data.wallets)) throw new Error(`${file}: wallets must be an array`);
+  return data.wallets;
 }
 
 /** Swap the leading status token, keeping its style (bare emoji or "emoji Label") and any note after it. */
@@ -47,6 +56,7 @@ function statusCell(old, emoji) {
 
 /** New cell values for one row, or null when the row has no match. */
 function updateRow(cells, header, byRepo, byName) {
+  if (!Array.isArray(cells) || cells.length === 0 || cells.length !== header.length) return null;
   const line = cells.join('|');
   if (cells[0].includes('~~')) return null;
   const repos = [...line.matchAll(/github\.com\/([\w.-]+\/[\w.-]+)/g)].map((m) => m[1].toLowerCase());
@@ -75,8 +85,9 @@ function updateRow(cells, header, byRepo, byName) {
 
 /** Rewrite every table in `text`; returns { text, changed }. */
 function applyToMarkdown(text, allEntries) {
-  // Valid entries only: a known status emoji and a numeric daysAgo.
-  const entries = allEntries.filter((w) => LABEL[w.status] && Number.isFinite(w.daysAgo));
+  // Valid entries only: an object with a known status emoji and a numeric daysAgo.
+  const entries = (Array.isArray(allEntries) ? allEntries : [])
+    .filter((w) => w && typeof w === 'object' && LABEL[w.status] && Number.isFinite(w.daysAgo) && typeof w.repo === 'string' && typeof w.wallet === 'string');
   const byRepo = new Map(entries.map((w) => [String(w.repo).toLowerCase(), w]));
   const names = entries.map((w) => w.wallet);
   // Name join only for names that occur once (the hardware JSON repeats e.g. "Foundation Passport").
@@ -111,4 +122,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { applyToMarkdown, fmtDate };
+module.exports = { applyToMarkdown, fmtDate, loadEntries };
