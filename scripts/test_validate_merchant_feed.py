@@ -26,6 +26,11 @@ class ImageLinkTest(unittest.TestCase):
         self.assertIsNotNone(image_error("http://walletradar.org/og-image.png"))
         self.assertIsNotNone(image_error("https://evil.example/og-image.png"))
 
+    def test_malformed_path_is_reported_not_raised(self):
+        for path in ("/%00", "/bad%00name.png"):
+            with self.subTest(path=path):
+                self.assertIsNotNone(image_error(SITE + path))
+
 
 if __name__ == "__main__":
     unittest.main()
