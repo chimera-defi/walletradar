@@ -84,21 +84,30 @@ function listFiles() {
   return out;
 }
 
-async function check(url, retried = false) {
+async function check(url, retried = false, options = {}) {
+  const {
+    fetchImpl = fetch,
+    sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
+    delayMs = 3000,
+    timeoutMs = 20000,
+  } = options;
   const ctl = new AbortController();
-  const t = setTimeout(() => ctl.abort(), 20000);
+  const t = setTimeout(() => ctl.abort(), timeoutMs);
+  let outcome;
   try {
-    const res = await fetch(url, { redirect: 'follow', signal: ctl.signal, headers: { 'user-agent': UA } });
-    if (res.status === 429 && !retried) {
-      await new Promise((resolve) => setTimeout(resolve, 3000));
-      return check(url, true);
-    }
-    return { status: res.status, finalUrl: res.url };
+    const res = await fetchImpl(url, { redirect: 'follow', signal: ctl.signal, headers: { 'user-agent': UA } });
+    outcome = { status: res.status, finalUrl: res.url || url };
+    try { await res.body?.cancel?.(); } catch { /* body already consumed or absent */ }
   } catch {
-    return { status: 0, finalUrl: url };
+    outcome = { status: 0, finalUrl: url };
   } finally {
     clearTimeout(t);
   }
+  if (!retried && (outcome.status === 0 || outcome.status === 429 || outcome.status >= 500)) {
+    await sleep(delayMs);
+    return check(url, true, options);
+  }
+  return outcome;
 }
 
 async function pool(items, size, fn) {
@@ -164,7 +173,7 @@ async function main() {
   if (strict && counts.broken) process.exit(1);
 }
 
-module.exports = { extractUrls, shouldSkip, classify, trimUrl };
+module.exports = { extractUrls, shouldSkip, classify, trimUrl, check, pool };
 
 if (require.main === module) {
   main().catch((e) => {
