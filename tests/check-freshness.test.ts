@@ -27,6 +27,7 @@ describe('check_freshness edge cases', () => {
     expect(parseLastUpdated('**Last Updated:** February 29, 2024')?.toISOString().slice(0, 10)).toBe('2024-02-29');
     expect(parseLastUpdated('**Last Updated:** January 0, 2026')).toBeNull();
     expect(parseLastUpdated('**Last Updated:** October 17, 20269')).toBeNull();
+    expect(parseLastUpdated('**Last Updated:** January 1, 0099')?.toISOString().slice(0, 10)).toBe('0099-01-01');
   });
 
   it('exits 2 with an error on a missing or invalid --today instead of reporting fresh', () => {
