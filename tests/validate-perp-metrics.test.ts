@@ -100,6 +100,16 @@ describe('validate_perp_metrics', () => {
       expect(r.stderr).toMatch(/--now/);
     }
   });
+  it('reports missing aggregate constituents instead of crashing', () => {
+    const data = {
+      venues: [rec({ volume_24h: undefined })],
+      aggregates: [{ name: 'all', key: 'volume_24h', total: 1e8, venues: ['X', 'Ghost'] }],
+    };
+    expect(() => v.validateAll(data, NOW)).not.toThrow();
+    const out = v.validateAll(data, NOW);
+    expect(out.aggregateIssues.join()).toMatch(/FAIL all volume_24h: missing or invalid constituent X, Ghost/);
+    expect(out.aggregateIssues.join()).toMatch(/FAIL volume_24h: X has no valid volume_24h/);
+  });
   it('checkTable rejects publishing a failed metric and a mismatched valid one', () => {
     const data = { venues: [rec({ venue: 'Vest', market_count: 0, aggregate_only: true, volume_24h: vol(8.15e9) })] };
     const { results } = v.validateAll(data, NOW);
