@@ -106,3 +106,48 @@ describe('validate_perp_metrics', () => {
     expect(results.find((r: any) => r.venue === 'Vest Markets').volume_24h.state).toBe('UNCONFIRMED');
   });
 });
+
+describe('validate_perp_metrics edge cases', () => {
+  it('treats non-finite, negative and missing values as UNCONFIRMED', () => {
+    for (const value of [Infinity, -Infinity, NaN, -1]) {
+      const metric = { value, observed_at: '2026-12-06T05:45:00Z', source: 's', window: 'rolling-24h' };
+      expect(v.validateMetric(rec({ volume_24h: metric }), 'volume_24h', NOW).state, String(value)).toBe('UNCONFIRMED');
+    }
+  });
+
+  it('checkTable returns errors rather than throwing on empty or malformed markdown', () => {
+    const data = { venues: [rec({ venue: 'X' })] };
+    const { results } = v.validateAll(data, NOW);
+    expect(v.checkTable('', data, results).join()).toMatch(/no table header/);
+    expect(v.checkTable('| Name |\n|---|\n| X |', data, results).join()).toMatch(/missing column/);
+    expect(v.checkTable('| Name | Open Interest | 24h Volume |\n|---|---|---|\n| X | ~$72M | ~$100M |', { venues: [rec({ venue: 'X', volume_24h: undefined })] }, results).length).toBeGreaterThan(0);
+    expect(v.checkTable(null as any, data, results).join()).toMatch(/not a string/);
+  });
+
+  it('validateAll reports malformed data and aggregates instead of throwing', () => {
+    const now = NOW;
+    for (const data of [{}, { venues: null }, { venues: [null] }, { venues: [{ venue: 'X' }] }]) {
+      expect(() => v.validateAll(data as any, now)).not.toThrow();
+      const out = v.validateAll(data as any, now);
+      expect(out.namespaceIssues.concat(out.aggregateIssues).join()).toMatch(/FAIL/);
+    }
+    const base = rec({ venue: 'X' });
+    expect(v.validateAll({ venues: [{ ...base, open_interest: undefined }], aggregates: [{ name: 'all', key: 'open_interest', total: 5, venues: ['X'] }] } as any, now).aggregateIssues.join()).toMatch(/missing venue\/metric/);
+    expect(v.validateAll({ venues: [base], aggregates: { bad: true } } as any, now).aggregateIssues.join()).toMatch(/must be an array/);
+    expect(v.validateAll({ venues: [base], aggregates: [null] } as any, now).aggregateIssues.join()).toMatch(/invalid aggregate/);
+  });
+
+  it('exits 2 on a missing or unparseable --now instead of validating against NaN', () => {
+    const { execFileSync } = require('node:child_process') as typeof import('node:child_process');
+    for (const args of [['--now', 'bogus'], ['--now']]) {
+      let error: any;
+      try {
+        execFileSync('node', ['scripts/validate_perp_metrics.js', ...args], { encoding: 'utf8', stdio: 'pipe' });
+      } catch (e) {
+        error = e;
+      }
+      expect(error?.status, args.join(' ')).toBe(2);
+      expect(String(error?.stderr)).toMatch(/Invalid --now/);
+    }
+  });
+});

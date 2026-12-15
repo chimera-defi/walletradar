@@ -43,8 +43,8 @@ function validateMetric(rec, key, now, { previous } = {}) {
   let state = 'ESTIMATED';
   const fail = (s, msg) => { issues.push(`FAIL ${msg}`); if (!FAIL_STATES.has(state)) state = s; };
   const warn = (msg) => issues.push(`WARN ${msg}`);
-  if (!m || typeof m.value !== 'number' || !m.observed_at || !m.source || !m.window) {
-    return { state: 'UNCONFIRMED', issues: ['FAIL missing value, observed_at, source or window'] };
+  if (!m || typeof m.value !== 'number' || !Number.isFinite(m.value) || m.value < 0 || !m.observed_at || !m.source || !m.window) {
+    return { state: 'UNCONFIRMED', issues: ['FAIL missing or invalid value, observed_at, source or window'] };
   }
   const ind = rec.independent && rec.independent[key];
   // Confirmed needs agreement AND a matched, fresh independent timestamp; a stale or unmatched value only warns.
@@ -83,10 +83,19 @@ function turnoverAllowed(rec) {
 
 /** Namespace identity {platform, namespace, parent}: unique, and a parent must exist as a venue's platform. */
 function validateNamespaces(venues) {
+  if (!Array.isArray(venues)) return ['FAIL venues must be an array'];
   const issues = [];
   const seen = new Set();
-  const platforms = new Set(venues.filter((v) => !v.namespace.parent).map((v) => v.namespace.platform));
+  const valid = [];
   for (const v of venues) {
+    if (!v || typeof v !== 'object' || !v.namespace || typeof v.namespace !== 'object') {
+      issues.push(`FAIL venue entry ${v && typeof v === 'object' && v.venue ? v.venue : '(unnamed)'} is missing a namespace`);
+      continue;
+    }
+    valid.push(v);
+  }
+  const platforms = new Set(valid.filter((v) => !v.namespace.parent).map((v) => v.namespace.platform));
+  for (const v of valid) {
     const { platform, namespace, parent } = v.namespace;
     const id = `${platform}/${namespace}`;
     if (seen.has(id)) issues.push(`FAIL duplicate namespace ${id} (${v.venue})`);
@@ -128,45 +137,74 @@ function parseCell(cell) {
 
 /** history = { "<venue>": { open_interest|volume_24h: { value, observed_at } } } from the prior day; absent = no jump check. */
 function validateAll(data, now, history = {}) {
-  const results = data.venues.map((v) => {
-    const prev = history[v.venue] || {};
+  const venues = Array.isArray(data && data.venues) ? data.venues : [];
+  const hist = history && typeof history === 'object' ? history : {};
+  const aggregateIssues = [];
+  if (!data || !Array.isArray(data.venues)) aggregateIssues.push('FAIL data.venues must be an array');
+  const results = venues.map((raw) => {
+    const v = raw && typeof raw === 'object' ? raw : {};
+    const prev = hist[v.venue] && typeof hist[v.venue] === 'object' ? hist[v.venue] : {};
     return {
-      venue: v.venue,
+      venue: typeof v.venue === 'string' ? v.venue : '<invalid>',
       open_interest: validateMetric(v, 'open_interest', now, { previous: prev.open_interest }),
       volume_24h: validateMetric(v, 'volume_24h', now, { previous: prev.volume_24h }),
       turnover: turnoverAllowed(v),
     };
   });
-  const aggregateIssues = [];
   for (const key of ['open_interest', 'volume_24h']) {
-    try { aggregate(data.venues, key); } catch (e) { aggregateIssues.push(`FAIL ${key}: ${e.message}`); }
+    try { aggregate(venues, key); } catch (e) { aggregateIssues.push(`FAIL ${key}: ${e.message}`); }
   }
   // Optional published totals: data.aggregates = [{ name, key, total, venues: [venue names] }]
-  for (const a of data.aggregates || []) {
-    const parts = a.venues.map((n) => (data.venues.find((v) => v.venue === n) || { [a.key]: { value: 0 } })[a.key].value);
-    const c = checkConstituents(a.total, parts);
-    if (c !== 'ok') aggregateIssues.push(`${c === 'fail' ? 'FAIL' : 'WARN'} ${a.name} ${a.key}: total ${a.total} vs sum of parts ${parts.reduce((x, y) => x + y, 0)}`);
+  if (data && data.aggregates !== undefined) {
+    if (!Array.isArray(data.aggregates)) aggregateIssues.push('FAIL data.aggregates must be an array');
+    else {
+      for (const a of data.aggregates) {
+        if (!a || typeof a !== 'object' || !Array.isArray(a.venues) || typeof a.key !== 'string' || !Number.isFinite(a.total)) {
+          aggregateIssues.push(`FAIL invalid aggregate ${a && typeof a === 'object' && a.name ? a.name : '(unnamed)'}`);
+          continue;
+        }
+        const missing = [];
+        const parts = a.venues.map((n) => {
+          const venue = venues.find((v) => v && typeof v === 'object' && v.venue === n);
+          const value = venue && venue[a.key] && venue[a.key].value;
+          if (typeof value !== 'number' || !Number.isFinite(value) || value < 0) { missing.push(n); return 0; }
+          return value;
+        });
+        if (missing.length) aggregateIssues.push(`FAIL ${a.name} ${a.key}: missing venue/metric for ${missing.join(', ')}`);
+        const c = checkConstituents(a.total, parts);
+        if (c !== 'ok') aggregateIssues.push(`${c === 'fail' ? 'FAIL' : 'WARN'} ${a.name} ${a.key}: total ${a.total} vs sum of parts ${parts.reduce((x, y) => x + y, 0)}`);
+      }
+    }
   }
-  return { results, namespaceIssues: validateNamespaces(data.venues), aggregateIssues };
+  return { results, namespaceIssues: validateNamespaces(data && data.venues), aggregateIssues };
 }
 
 /** The published table must show N/A exactly where the validator fails, and the recorded value (within 10%) elsewhere. */
 function checkTable(markdown, data, results) {
+  if (typeof markdown !== 'string') return ['table: markdown is not a string'];
   const lines = markdown.split('\n');
   const h = lines.findIndex((l, i) => l.startsWith('|') && /^\|[\s:|-]+\|$/.test((lines[i + 1] || '').trim()));
+  if (h < 0 || h + 1 >= lines.length) return ['table: no table header found'];
   const { header, rows } = parseTable(lines, h);
   const col = (name) => header.findIndex((c) => stripMarkdown(c) === name);
   const idx = { open_interest: col('Open Interest'), volume_24h: col('24h Volume') };
+  const missingCols = Object.keys(idx).filter((key) => idx[key] < 0);
+  if (missingCols.length) return [`table: missing column(s) ${missingCols.join(', ')}`];
   const errors = [];
-  for (const v of data.venues) {
+  const venues = Array.isArray(data && data.venues) ? data.venues : [];
+  const safeResults = Array.isArray(results) ? results : [];
+  for (const v of venues) {
+    if (!v || typeof v !== 'object') { errors.push('invalid venue entry in data'); continue; }
     const row = rows.find((r) => stripMarkdown(r[0]) === v.venue || stripMarkdown(r[0]).startsWith(`${v.venue} `));
     if (!row) { errors.push(`${v.venue}: no table row`); continue; }
-    const res = results.find((r) => r.venue === v.venue);
+    const res = safeResults.find((r) => r.venue === v.venue);
+    if (!res) { errors.push(`${v.venue}: no validation result`); continue; }
     for (const key of Object.keys(idx)) {
       const got = parseCell(row[idx[key]]);
       const failed = FAIL_STATES.has(res[key].state);
+      const recorded = v[key] && v[key].value;
       if (failed && got !== 'N/A') errors.push(`${v.venue} ${key}: ${res[key].state} but table shows "${row[idx[key]]}", expected N/A`);
-      else if (!failed && (got === 'N/A' || got === null || rel(got, v[key].value) > 0.1)) errors.push(`${v.venue} ${key}: table "${row[idx[key]]}" does not match recorded ${fmt(v[key].value)}`);
+      else if (!failed && (got === 'N/A' || got === null || !Number.isFinite(recorded) || recorded <= 0 || rel(got, recorded) > 0.1)) errors.push(`${v.venue} ${key}: table "${row[idx[key]]}" does not match recorded ${Number.isFinite(recorded) ? fmt(recorded) : '(invalid)'}`);
     }
   }
   return errors;
@@ -174,13 +212,48 @@ function checkTable(markdown, data, results) {
 
 function main(argv) {
   const root = path.join(__dirname, '..', 'data', 'tables');
-  const data = JSON.parse(fs.readFileSync(path.join(root, 'perp_metrics.json'), 'utf8'));
+  let data;
+  try {
+    data = JSON.parse(fs.readFileSync(path.join(root, 'perp_metrics.json'), 'utf8'));
+  } catch (e) {
+    console.error(`Cannot read perp_metrics.json: ${e.message}`);
+    return 2;
+  }
   const ni = argv.indexOf('--now');
-  const now = ni >= 0 ? Date.parse(argv[ni + 1]) : Date.parse(`${data.as_of}T23:59:59Z`);
+  let now;
+  if (ni >= 0) {
+    const rawNow = argv[ni + 1];
+    now = rawNow ? Date.parse(rawNow) : NaN;
+    if (!Number.isFinite(now)) {
+      console.error(`Invalid --now value: ${rawNow || '(missing)'} (expected ISO date)`);
+      return 2;
+    }
+  } else {
+    now = Date.parse(`${data && data.as_of}T23:59:59Z`);
+    if (!Number.isFinite(now)) {
+      console.error(`Invalid as_of value: ${data && data.as_of}`);
+      return 2;
+    }
+  }
   const hp = path.join(root, 'perp_metrics.history.json');
-  const history = fs.existsSync(hp) ? JSON.parse(fs.readFileSync(hp, 'utf8')) : {};
+  let history = {};
+  if (fs.existsSync(hp)) {
+    try {
+      history = JSON.parse(fs.readFileSync(hp, 'utf8'));
+    } catch (e) {
+      console.error(`Cannot read perp_metrics.history.json: ${e.message}`);
+      return 2;
+    }
+  }
+  let markdown;
+  try {
+    markdown = fs.readFileSync(path.join(root, 'PERP_DEXES.md'), 'utf8');
+  } catch (e) {
+    console.error(`Cannot read PERP_DEXES.md: ${e.message}`);
+    return 2;
+  }
   const { results, namespaceIssues, aggregateIssues } = validateAll(data, now, history);
-  const tableErrors = checkTable(fs.readFileSync(path.join(root, 'PERP_DEXES.md'), 'utf8'), data, results);
+  const tableErrors = checkTable(markdown, data, results);
   if (argv.includes('--json')) console.log(JSON.stringify({ results, namespaceIssues, aggregateIssues, tableErrors }, null, 1));
   else {
     for (const r of results) {
