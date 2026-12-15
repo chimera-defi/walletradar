@@ -1,4 +1,7 @@
-import { readFileSync, readdirSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
 import { expect, test, vi } from 'vitest';
 import { hasAffiliateLinks, resolveOutbound } from '../frontend/src/lib/outbound';
 
@@ -58,6 +61,17 @@ test('only the link components read affiliate or sponsor data, so no score or ra
     'frontend/src/components/AffiliateDisclosure.tsx', 'frontend/src/components/ProductLink.tsx',
     'frontend/src/components/SponsorSlot.tsx', 'frontend/src/lib/outbound.ts',
   ]);
+});
+
+test('click counts read the Amplify access-log format', () => {
+  const log = join(mkdtempSync(join(tmpdir(), 'clicks-')), 'log.csv');
+  writeFileSync(log, 'date,time,c-ip,cs-method,cs-uri-stem,cs-uri-query,sc-status\n'
+    + '2026-12-05,10:00:00,192.0.2.1,GET,/click.txt,h=trezor.io&p=table,200\n'
+    + '2026-12-05,10:01:00,192.0.2.1,GET,/click.txt,h=trezor.io&p=table,304\n'
+    + '2026-12-05,10:02:00,192.0.2.1,GET,/explore/,-,200\n');
+  const script = new URL('../scripts/count_clicks.js', import.meta.url).pathname;
+  expect(execFileSync(process.execPath, [script, log], { encoding: 'utf8' })).toBe('day,host,place,clicks\n2026-12-05,trezor.io,table,2\n');
+  rmSync(dirname(log), { recursive: true });
 });
 
 test('every product row in a comparison table has an affiliate slot (outbound-links.json entry)', () => {

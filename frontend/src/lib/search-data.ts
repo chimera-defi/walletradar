@@ -51,7 +51,7 @@ export function searchItems(items: SearchItem[], query: string): SearchItem[] {
         relevance += 10;
       }
       // Content match
-      if (item.content.toLowerCase().includes(word)) {
+      if (item.content.includes(word)) {
         relevance += 5;
       }
       // Tag match
@@ -60,12 +60,12 @@ export function searchItems(items: SearchItem[], query: string): SearchItem[] {
       }
     });
 
-    // Boosts rank real text matches; they must not turn a non-match into a result.
-    if (relevance > 0) {
-      if (item.type === 'wallet') relevance += 5;
-      if (item.type === 'doc') relevance += 3;
-      if (item.score && item.score > 80) relevance += 3;
-    }
+    // Boost based on item type priority
+    if (item.type === 'wallet') relevance += 5;
+    if (item.type === 'doc') relevance += 3;
+
+    // Boost based on wallet score
+    if (item.score && item.score > 80) relevance += 3;
 
     return { item, relevance };
   });

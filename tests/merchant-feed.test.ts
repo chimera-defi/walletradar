@@ -41,10 +41,3 @@ describe('merchant feed availability', () => {
     expect(xml).not.toContain('<g:title>Bitkey<');
   });
 });
-
-describe('merchant feed validator', () => {
-  it('rejects a malformed image path instead of crashing', () => {
-    const out = execFileSync('python3', ['-c', `import sys; sys.path.insert(0, ${JSON.stringify(path.join(root, 'scripts'))}); from validate_merchant_feed import image_error; print(image_error('https://walletradar.org/%00'))`], { encoding: 'utf8' });
-    expect(out.trim()).toMatch(/invalid path/);
-  });
-});

@@ -59,7 +59,14 @@ export function trackCopyLink(url: string): void {
   safeGtag('event', 'copy_link', { link_url: url });
 }
 
-/** Track a product or sponsor click */
-export function countClick(host: string, place: string): void {
-  safeGtag('event', 'product_click', { link_domain: host, link_place: place });
+/** Count a product click through the static hosting access log. */
+export async function countClick(host: string, place: string): Promise<void> {
+  const query = new URLSearchParams({ h: host, p: place });
+  try {
+    await fetch(`/click.txt?${query}`, {
+      keepalive: true, cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer',
+    });
+  } catch {
+    // Counting must never interfere with navigation.
+  }
 }
