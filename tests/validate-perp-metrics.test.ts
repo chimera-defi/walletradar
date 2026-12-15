@@ -68,6 +68,13 @@ describe('validate_perp_metrics', () => {
     expect(v.validateMetric(rec({ ...base, independent: indv('2025-01-01', true) }), 'volume_24h', NOW).state).toBe('UNCONFIRMED');
     expect(v.validateMetric(rec({ ...base, independent: indv('2026-12-06T05:50:00Z', true) }), 'volume_24h', NOW).state).toBe('ESTIMATED');
   });
+  it('a future-dated primary metric is not fresh and cannot be published', () => {
+    const future = rec({ volume_24h: vol(100e6, '2030-01-01') });
+    expect(v.validateMetric(future, 'volume_24h', NOW).state).toBe('UNCONFIRMED');
+    const ind = { volume_24h: { value: 100e6, observed_at: '2026-12-06T05:50:00Z', source: 'i', timestamp_matched: true } };
+    expect(v.validateMetric(rec({ volume_24h: vol(100e6, '2030-01-01'), independent: ind }), 'volume_24h', NOW).state).toBe('UNCONFIRMED');
+    expect(v.validateMetric(rec({ volume_24h: vol(100e6, '2026-12-06T06:03:00Z') }), 'volume_24h', NOW).state).toBe('ESTIMATED');
+  });
   it('a fresh, agreeing but unmatched independent source does not confirm; a future-dated one does not either', () => {
     const base = { market_count: 0, volume_24h: vol(8.15e9), open_interest: oi(72e6) };
     const indv = (at: string, matched: boolean) => ({ volume_24h: { value: 8e9, observed_at: at, source: 'i', timestamp_matched: matched } });
