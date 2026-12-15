@@ -84,9 +84,6 @@ The frontend reads Markdown files from the repository root, `data/tables/` and `
 | `data/tables/RAMPS_DETAILS.md` | `/docs/ramps/#details` |
 | `data/tables/QR_PAYMENTS.md` | `/docs/qr-payments` |
 | `data/tables/QR_PAYMENTS_DETAILS.md` | `/docs/qr-payments/#details` |
-| `data/tables/PERP_DEXES.md` | `/docs/perp-dexes` |
-| `data/tables/LENDING.md` | `/docs/lending` |
-| `data/tables/LAUNCHPADS.md` | `/docs/launchpads` |
 | `docs/site/DATA_SOURCES.md` | `/docs/data-sources` |
 | `docs/site/GLOSSARY.md` | `/glossary` (not in `DOCUMENT_CONFIG`; see `src/lib/markdown.ts`) |
 | `CONTRIBUTING.md` | `/docs/contributing` |
