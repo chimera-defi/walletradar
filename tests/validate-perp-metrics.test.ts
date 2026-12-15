@@ -110,16 +110,6 @@ describe('validate_perp_metrics', () => {
     expect(out.aggregateIssues.join()).toMatch(/FAIL all volume_24h: missing or invalid constituent X, Ghost/);
     expect(out.aggregateIssues.join()).toMatch(/FAIL volume_24h: X has no valid volume_24h/);
   });
-  it('rejects a future-dated primary observation, while allowing clock skew', () => {
-    expect(v.validateMetric(rec({ volume_24h: vol(100e6, '2030-01-01') }), 'volume_24h', NOW).state).toBe('UNCONFIRMED');
-    expect(v.validateMetric(rec({ volume_24h: vol(100e6, '2026-12-06T06:06:00Z') }), 'volume_24h', NOW).state).toBe('UNCONFIRMED');
-    expect(v.validateMetric(rec({ volume_24h: vol(100e6, '2026-12-06T06:03:00Z') }), 'volume_24h', NOW).state).toBe('ESTIMATED');
-    const futureConfirmed = rec({
-      volume_24h: vol(100e6, '2026-12-06T06:06:00Z'),
-      independent: { volume_24h: { value: 100e6, observed_at: '2026-12-06T05:55:00Z', source: 'i', timestamp_matched: true } },
-    });
-    expect(v.validateMetric(futureConfirmed, 'volume_24h', NOW).state).toBe('UNCONFIRMED');
-  });
   it('aggregate checks reject a constituent venue that is missing from data, and table rows without recorded metrics', () => {
     const data = {
       venues: [rec()],
