@@ -34,6 +34,9 @@ describe('parseAnnualFee', () => {
     ['$0 ($10 activation)', { min: 0, max: 0, oneOffExcluded: true }],
     ['$0-$124 one-off', null],
     ['$99 or €89', null],
+    ['€0.50', null],
+    ['£0.50', null],
+    ['€0.00', { min: 0, max: 0, oneOffExcluded: false }],
     ['TBD', null],
   ])('%s', (cell, want) => {
     const got = parseAnnualFee(cell);

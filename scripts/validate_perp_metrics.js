@@ -116,7 +116,11 @@ function aggregate(venues, key) {
     const p = v.namespace.parent && byPlatform.get(v.namespace.parent);
     if (p && p.scope !== 'core') throw new Error(`${v.venue} is inside ${p.venue} (scope "${p.scope}"): parent+child would double count`);
   }
-  return venues.reduce((s, v) => s + v[key].value, 0);
+  return venues.reduce((s, v) => {
+    const metric = v[key];
+    if (!metric || !finiteNonNegative(metric.value)) throw new Error(`${v.venue} has no valid ${key}`);
+    return s + metric.value;
+  }, 0);
 }
 
 /** Published aggregate vs the sum of its constituents. */
@@ -155,7 +159,18 @@ function validateAll(data, now, history = {}) {
   }
   // Optional published totals: data.aggregates = [{ name, key, total, venues: [venue names] }]
   for (const a of data.aggregates || []) {
-    const parts = a.venues.map((n) => (data.venues.find((v) => v.venue === n) || { [a.key]: { value: 0 } })[a.key].value);
+    const names = Array.isArray(a.venues) ? a.venues : [];
+    const missing = [];
+    const parts = names.map((n) => {
+      const venue = data.venues.find((v) => v.venue === n);
+      const metric = venue && venue[a.key];
+      if (!metric || !finiteNonNegative(metric.value)) { missing.push(n); return 0; }
+      return metric.value;
+    });
+    if (missing.length) {
+      aggregateIssues.push(`FAIL ${a.name} ${a.key}: missing or invalid constituent ${missing.join(', ')}`);
+      continue;
+    }
     const c = checkConstituents(a.total, parts);
     if (c !== 'ok') aggregateIssues.push(`${c === 'fail' ? 'FAIL' : 'WARN'} ${a.name} ${a.key}: total ${a.total} vs sum of parts ${parts.reduce((x, y) => x + y, 0)}`);
   }
