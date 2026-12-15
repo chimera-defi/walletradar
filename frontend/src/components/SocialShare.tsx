@@ -5,6 +5,7 @@ import { Twitter, Facebook, Linkedin } from './BrandIcons';
 import { useState } from 'react';
 import { getSocialShareUrls } from '@/lib/seo';
 import { trackShare, trackCopyLink } from '@/lib/analytics';
+import { copyTextToClipboard } from '@/lib/clipboard';
 
 interface SocialShareProps {
   url: string;
@@ -23,14 +24,14 @@ export function SocialShare({ url, title, description, className = '', size = 'd
   const shareUrls = getSocialShareUrls(url, title, description);
 
   const handleCopyLink = async () => {
-    try {
-      await navigator.clipboard.writeText(url);
-      trackCopyLink(url);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch (err) {
-      console.error('Failed to copy:', err);
+    const copied = await copyTextToClipboard(url);
+    if (!copied) {
+      console.error('Failed to copy');
+      return;
     }
+    trackCopyLink(url);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
   };
 
   const handleShare = (platform: keyof typeof shareUrls) => {
