@@ -19,5 +19,3 @@ Every product row in `data/tables/*.md` has an entry (`link: null` until a progr
 
 ## Click counts
 Every click on a product or sponsor link (left or middle click) sends a GA4 `product_click` event with `link_domain` and `link_place` (`countClick` in `frontend/src/lib/analytics.ts`). Counts come from GA4: Reports, Engagement, Events, `product_click`, split by those two parameters once each is registered as an event-scoped custom dimension (Admin, Custom definitions). Links inside docs tables also send the `click` event (`event_category` `outbound`, `link_url`, `link_text`). The event carries no personal data from us; GA4's own cookies and collection rules apply.
-
-The site no longer runs on Amplify. The `/click.txt` request is still made on each click but nothing logs it on GitHub Pages, so the old access-log script (`bun scripts/count_clicks.js <access-log.csv>`) only reads logs saved before the move.
