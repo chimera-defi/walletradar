@@ -285,7 +285,13 @@ function processTable(config, { write = false } = {}) {
     throw new Error(`Could not find table header for ${config.label}: ${config.file}`);
   }
 
-  if (headerIndex + 1 >= lines.length || !isSeparatorLine(lines[headerIndex + 1])) {
+  const separatorLine = lines[headerIndex + 1];
+  if (
+    headerIndex + 1 >= lines.length ||
+    !isSeparatorLine(separatorLine) ||
+    !separatorLine.includes('-') ||
+    parseRow(separatorLine).length !== parseRow(lines[headerIndex]).length
+  ) {
     throw new Error(`Could not find table separator for ${config.label}: ${config.file}`);
   }
   const endIndex = tableEnd(lines, headerIndex);
