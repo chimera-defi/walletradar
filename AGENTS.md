@@ -23,7 +23,7 @@ Static Next.js site (`frontend/`) generated from the markdown comparison tables 
 - Never report results you did not verify; confirm generated artifacts exist and parse.
 
 ## Gotchas
-- Static export on GitHub Pages (`.github/workflows/pages.yml`, `npm ci` from `frontend/package-lock.json`; local work uses Bun, `bun.lock`). Pages sends no custom headers: the CSP and referrer policy are `<meta>` tags in `frontend/src/app/layout.tsx` (keep them in step with `customHttp.yml`, kept for an Amplify rollback), and an inline frame-buster replaces `X-Frame-Options`. The custom domain is set in the repo's Pages settings; `frontend/public/CNAME` mirrors it.
+- Static export: Next runtime headers do not apply; security headers live in `customHttp.yml`. Amplify builds with `npm ci` (`frontend/package-lock.json`); local work uses Bun (`bun.lock`).
 - Theme: use CSS-variable classes (`text-foreground`, `bg-card`, `border-border`), never hardcoded Tailwind colors; they break the light/dark toggle.
 - Use `next/image`, not `<img>`. OG images are 1200x630. Page metadata uses `og-image.svg` unless `getOgImagePath` in `seo.ts` maps the slug; `bun run generate-og` (`frontend/scripts/generate-og-images.js`) writes the table, explore, default and one article PNG; commit what it changes, and `frontend-ci.yml` fails if a listed PNG is missing.
 - Renaming a data file or route: update `markdown.ts`, `wallet-data.ts`, `seo.ts`, sitemap, nav/footer, OG script, then `rg` for the old name.

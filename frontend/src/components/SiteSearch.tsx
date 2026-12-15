@@ -206,12 +206,12 @@ export function SiteSearch({ searchData: initialData = [] }: SiteSearchProps) {
       {/* Search Trigger Button */}
       <button
         onClick={() => setIsOpen(true)}
-        className="flex items-center gap-2 min-w-11 min-h-11 px-3 py-1.5 text-sm text-muted-foreground bg-muted/50 border border-border rounded-lg hover:border-muted-foreground/50 hover:text-foreground transition-colors"
+        className="flex items-center gap-2 px-3 py-1.5 text-sm text-muted-foreground bg-muted/50 border border-border rounded-lg hover:border-muted-foreground/50 hover:text-foreground transition-colors"
         aria-label="Search site"
       >
         <Search className="h-4 w-4" />
         <span className="hidden sm:inline">Search</span>
-        <kbd className="hidden md:inline-flex items-center gap-0.5 px-1.5 py-0.5 text-xs font-medium bg-muted rounded-sm border border-border">
+        <kbd className="hidden md:inline-flex items-center gap-0.5 px-1.5 py-0.5 text-[10px] font-medium bg-muted rounded-sm border border-border">
           <Command className="h-2.5 w-2.5" />K
         </kbd>
       </button>
