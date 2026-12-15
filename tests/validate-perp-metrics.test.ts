@@ -110,6 +110,17 @@ describe('validate_perp_metrics', () => {
     expect(out.aggregateIssues.join()).toMatch(/FAIL all volume_24h: missing or invalid constituent X, Ghost/);
     expect(out.aggregateIssues.join()).toMatch(/FAIL volume_24h: X has no valid volume_24h/);
   });
+  it('aggregate checks reject a constituent venue that is missing from data, and table rows without recorded metrics', () => {
+    const data = {
+      venues: [rec()],
+      aggregates: [{ name: 'all', key: 'open_interest', total: 72e6, venues: ['X', 'Ghost'] }],
+    };
+    expect(v.validateAll(data, NOW).aggregateIssues.join()).toMatch(/^FAIL all open_interest:.*Ghost/);
+    const tableData = { venues: [rec({ venue: 'Vest', market_count: 0, aggregate_only: true, volume_24h: vol(8.15e9) })] };
+    const { results } = v.validateAll(tableData, NOW);
+    const table = `| Name | Open Interest | 24h Volume |\n|---|---|---|\n| Vest | ~$72M | N/A |\n| Ghost | ~$1M | ~$2M |`;
+    expect(v.checkTable(table, tableData, results).join()).toMatch(/Ghost.*no recorded metrics/);
+  });
   it('checkTable rejects publishing a failed metric and a mismatched valid one', () => {
     const data = { venues: [rec({ venue: 'Vest', market_count: 0, aggregate_only: true, volume_24h: vol(8.15e9) })] };
     const { results } = v.validateAll(data, NOW);

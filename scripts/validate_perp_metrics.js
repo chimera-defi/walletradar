@@ -185,8 +185,9 @@ function checkTable(markdown, data, results) {
   const col = (name) => header.findIndex((c) => stripMarkdown(c) === name);
   const idx = { open_interest: col('Open Interest'), volume_24h: col('24h Volume') };
   const errors = [];
+  const isRowFor = (row, venue) => stripMarkdown(row[0]) === venue || stripMarkdown(row[0]).startsWith(`${venue} `);
   for (const v of data.venues) {
-    const row = rows.find((r) => stripMarkdown(r[0]) === v.venue || stripMarkdown(r[0]).startsWith(`${v.venue} `));
+    const row = rows.find((r) => isRowFor(r, v.venue));
     if (!row) { errors.push(`${v.venue}: no table row`); continue; }
     const res = results.find((r) => r.venue === v.venue);
     for (const key of Object.keys(idx)) {
@@ -195,6 +196,9 @@ function checkTable(markdown, data, results) {
       if (failed && got !== 'N/A') errors.push(`${v.venue} ${key}: ${res[key].state} but table shows "${row[idx[key]]}", expected N/A`);
       else if (!failed && (got === 'N/A' || got === null || rel(got, v[key].value) > 0.1)) errors.push(`${v.venue} ${key}: table "${row[idx[key]]}" does not match recorded ${fmt(v[key].value)}`);
     }
+  }
+  for (const row of rows) {
+    if (!data.venues.some((v) => isRowFor(row, v.venue))) errors.push(`${stripMarkdown(row[0])}: no recorded metrics`);
   }
   return errors;
 }
