@@ -285,9 +285,6 @@ function processTable(config, { write = false } = {}) {
     throw new Error(`Could not find table header for ${config.label}: ${config.file}`);
   }
 
-  if (headerIndex + 1 >= lines.length || !isSeparatorLine(lines[headerIndex + 1])) {
-    throw new Error(`Could not find table separator for ${config.label}: ${config.file}`);
-  }
   const endIndex = tableEnd(lines, headerIndex);
 
   const bodyLines = lines.slice(headerIndex + 2, endIndex).filter((line) => line.trim().startsWith('|') && !isSeparatorLine(line));
