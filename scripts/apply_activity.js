@@ -47,6 +47,7 @@ function statusCell(old, emoji) {
 
 /** New cell values for one row, or null when the row has no match. */
 function updateRow(cells, header, byRepo, byName) {
+  if (!Array.isArray(cells) || cells.length === 0 || cells.length !== header.length) return null;
   const line = cells.join('|');
   if (cells[0].includes('~~')) return null;
   const repos = [...line.matchAll(/github\.com\/([\w.-]+\/[\w.-]+)/g)].map((m) => m[1].toLowerCase());
@@ -75,8 +76,9 @@ function updateRow(cells, header, byRepo, byName) {
 
 /** Rewrite every table in `text`; returns { text, changed }. */
 function applyToMarkdown(text, allEntries) {
-  // Valid entries only: a known status emoji and a numeric daysAgo.
-  const entries = allEntries.filter((w) => LABEL[w.status] && Number.isFinite(w.daysAgo));
+  // Valid entries only: an object with a known status emoji and a numeric daysAgo.
+  const entries = (Array.isArray(allEntries) ? allEntries : [])
+    .filter((w) => w && typeof w === 'object' && LABEL[w.status] && Number.isFinite(w.daysAgo) && typeof w.repo === 'string' && typeof w.wallet === 'string');
   const byRepo = new Map(entries.map((w) => [String(w.repo).toLowerCase(), w]));
   const names = entries.map((w) => w.wallet);
   // Name join only for names that occur once (the hardware JSON repeats e.g. "Foundation Passport").
