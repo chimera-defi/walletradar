@@ -119,13 +119,13 @@ export function estimateEarnings(card: EarningsCard, input: EarningsInput): Earn
   // The table's Basic/Plus wording pairs each rate with its actual plan fee.
   const plans = /Basic\s+(\d+(?:\.\d+)?)%\s+free,\s*Plus\s+(\d+(?:\.\d+)?)%\s+at\s+\$(\d+(?:\.\d+)?)\/mo/i.exec(terms);
   const cap = /(?:cashback|rewards?)\s+capped\s+at\s+\$(\d+(?:\.\d+)?)\s*\/\s*(mo|yr)/i.exec(terms);
+  if (/\b(?:on|per|first)\s+\$\d/i.test(terms)) {
+    return { kind: 'uncomputable', reason: 'Cashback spend conditions are incomplete' };
+  }
   const hasConditions = /\b(?:cap(?:ped|s)?|tiers?|tiered|stak\w*|M-Score|limit\w*)\b|\bmax\s+\$|\b(?:on|per|first)\s+\$\d/i.test(terms);
   if ((hasConditions && !plans && !cap) || (/\b(?:tiers?|tiered)\b/i.test(terms) && !plans) ||
       /\b(?:stak\w*|M-Score|limit\w*)\b|\bmax\s+\$/i.test(terms) || /\*/.test(card.cashBack)) {
     return { kind: 'uncomputable', reason: 'Cashback caps or tier requirements are incomplete' };
-  }
-  if (/\b(?:on|per|first)\s+\$\d/i.test(terms)) {
-    return { kind: 'uncomputable', reason: 'Cashback spend conditions are incomplete' };
   }
   if (plans && (Number(plans[1]) !== rate.min || Number(plans[2]) !== rate.max ||
       fee.min !== 0 || Math.abs(fee.max - Number(plans[3]) * 12) > 0.001)) {
