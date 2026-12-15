@@ -16,6 +16,13 @@ describe('cellNumber', () => {
     expect(cellNumber('$0-$29.99/mo')).toBe(0);
   });
 
+  it('handles comma-grouped amounts and signed money', () => {
+    expect(cellNumber('$1,234')).toBe(1234);
+    expect(cellNumber('$12,345.67')).toBeCloseTo(12345.67);
+    expect(cellNumber('1,875')).toBe(1875);
+    expect(cellNumber('−$5M')).toBe(-5e6);
+  });
+
   it('handles signed percentages, ranges and non-numeric cells', () => {
     expect(cellNumber('−0.0001% (rebate)')).toBeCloseTo(-0.0001);
     expect(cellNumber('2-3%')).toBe(2);
