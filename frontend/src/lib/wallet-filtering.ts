@@ -1,5 +1,4 @@
 import { cardFreshness } from '@/lib/card-freshness';
-import { parseAnnualFee } from '@/lib/card-economics';
 import type { CryptoCard, CustodyType, HardwareWallet, Ramp, SoftwareWallet, WalletData } from '@/types/wallets';
 
 /**
@@ -245,8 +244,10 @@ export function filterCryptoCards(
 
     // No annual fee filter
     if (filters.noAnnualFee !== undefined && filters.noAnnualFee) {
-      const fee = parseAnnualFee(card.annualFee);
-      const isFree = fee ? fee.max === 0 : card.annualFee.trim().toLowerCase() === 'free';
+      // Check if annual fee is $0, €0, £0, or "0" or "Free"
+      const feeValue = card.annualFee.toLowerCase();
+      const isFree = feeValue.includes('$0') || feeValue.includes('€0') || feeValue.includes('£0') || 
+                     feeValue === '0' || feeValue === 'free' || feeValue === '$0' || feeValue === '0%';
       if (!isFree) return false;
     }
 

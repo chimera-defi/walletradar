@@ -68,10 +68,7 @@ def image_error(url: str, public_dir: Path = PUBLIC_DIR) -> str | None:
     if parts.scheme != "https" or parts.netloc != SITE_HOST:
         return f"not on https://{SITE_HOST}/"
     root = public_dir.resolve()
-    try:
-        target = (root / unquote(parts.path).lstrip("/")).resolve()
-    except (OSError, ValueError):
-        return "has an invalid path in frontend/public"
+    target = (root / unquote(parts.path).lstrip("/")).resolve()
     if not target.is_relative_to(root) or not target.is_file():
         return "has no file in frontend/public"
     return None
