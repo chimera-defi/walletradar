@@ -77,7 +77,7 @@ Some provider sites block automated checks (403, 429, timeout). A headless Chrom
 
 ## Get started
 
-Needs Node.js 22 and Bun 1.3+.
+Needs Node.js 22, Bun 1.3+ and python3 (for `bun run start`).
 
 ```bash
 git clone https://github.com/chimera-defi/walletradar.git
@@ -105,7 +105,7 @@ bun run start
 | `bun run generate-image-sizes` | Record article image dimensions (run after changing an article image) |
 | `bun run check-links` | Check internal links, assets and anchors in `out/` |
 
-From the repo root, run `bunx vitest run tests/` for the unit tests.
+From the repo root, run `bun install && bunx vitest run tests/` for the unit tests.
 
 ## Project structure
 
