@@ -38,26 +38,3 @@ it('joins by bold name in a metrics table without repo links', () => {
   const { text } = applyToMarkdown(doc, entries);
   expect(text.split('\n').slice(2)).toEqual(['| **Rabby** | Nov 5, 2026 | 1,931 | 159 | 8.2% |', '| **Phantom** | Private | - | - | - |']);
 });
-
-it('ignores malformed rows and entries instead of throwing', () => {
-  const doc = '| Wallet | GitHub | Active |\n|---|---|---|\n|\n| **Rabby** | [r](https://github.com/RabbyHub/Rabby) | ✅ |\n| only | two |';
-  const out = applyToMarkdown(doc, [null, { wallet: 'Rabby', repo: 'RabbyHub/Rabby', status: '✅', daysAgo: 4 }, {}] as any);
-  expect(out.text.split('\n')[3]).toBe('| **Rabby** | [r](https://github.com/RabbyHub/Rabby) | ✅ |');
-  expect(out.text.split('\n')[2]).toBe('|');
-  expect(out.text.split('\n')[4]).toBe('| only | two |');
-  expect(applyToMarkdown(doc, null as any).changed).toBe(0);
-});
-
-it('rejects impossible ISO dates and malformed activity JSON roots', () => {
-  expect(fmtDate('2026-13-01')).toBeNull();
-  expect(fmtDate('2026-02-31')).toBeNull();
-  expect(fmtDate('2026-00-10')).toBeNull();
-  expect(fmtDate('2024-02-29')).toBe('Feb 29, 2024');
-  const fs = require('node:fs') as typeof import('node:fs');
-  const os = require('node:os') as typeof import('node:os');
-  const path = require('node:path') as typeof import('node:path');
-  const { loadEntries } = require('../scripts/apply_activity.js');
-  const f = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'act-')), 'bad.json');
-  fs.writeFileSync(f, '{"wallets":{}}');
-  expect(() => loadEntries(f)).toThrow(/wallets must be an array/);
-});

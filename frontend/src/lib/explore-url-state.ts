@@ -200,9 +200,7 @@ export function serializeSortState(sort: SortState, tab: ExploreTab) {
 export function parseSortState(value: string | null, tab: ExploreTab): SortState {
   const fallback = DEFAULT_SORTS[tab];
   if (!value) return fallback;
-  const parts = value.split(':');
-  if (parts.length !== 2) return fallback;
-  const [field, direction] = parts;
+  const [field, direction] = value.split(':');
   if (!field || (direction !== 'asc' && direction !== 'desc')) return fallback;
   if (!SORT_FIELDS_BY_TAB[tab].has(field as SortField)) return fallback;
   return { field, direction };

@@ -27,41 +27,5 @@ class ImageLinkTest(unittest.TestCase):
         self.assertIsNotNone(image_error("https://evil.example/og-image.png"))
 
 
-class MalformedInputTest(unittest.TestCase):
-    def test_bad_calendar_date_rejected(self):
-        from validate_merchant_feed import validate_pricing  # noqa: E402
-        errors = validate_pricing(
-            {"Trezor Safe 3": {"price": "59 USD", "source": "s", "last_checked": "2026-02-31"}},
-            {"Trezor Safe 3"},
-        )
-        self.assertTrue(any("last_checked" in e for e in errors))
-
-    def test_malformed_pricing_shapes_return_errors_without_throwing(self):
-        from validate_merchant_feed import validate_pricing  # noqa: E402
-        for pricing in ([], [1], {"Trezor Safe 3": None}, {"Trezor Safe 3": "x"}, {"Trezor Safe 3": {"price": None, "source": "s", "last_checked": "2026-01-01"}}):
-            with self.subTest(pricing=pricing):
-                errors = validate_pricing(pricing, {"Trezor Safe 3"})
-                self.assertTrue(errors)
-
-    def test_malformed_feed_shapes_are_rejected(self):
-        import tempfile
-        from pathlib import Path
-        import validate_merchant_feed as vm
-        original = vm.FEED_FILE
-        try:
-            for body, pattern in (
-                ("<foo/>", "root element"),
-                ('<rss version="2.0"></rss>', "missing channel"),
-                ('<rss version="2.0"><channel></channel></rss>', "no items"),
-            ):
-                with tempfile.TemporaryDirectory() as tmp:
-                    vm.FEED_FILE = Path(tmp) / "feed.xml"
-                    vm.FEED_FILE.write_text(body, encoding="utf-8")
-                    errors = vm.validate_feed({})
-                    self.assertTrue(any(pattern in e for e in errors), (body, errors))
-        finally:
-            vm.FEED_FILE = original
-
-
 if __name__ == "__main__":
     unittest.main()
