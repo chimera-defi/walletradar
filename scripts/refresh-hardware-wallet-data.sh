@@ -274,12 +274,19 @@ for i in "${!REPOS[@]}"; do
     fi
     
     # Output based on format
+    case "$STARS" in ''|*[!0-9]*) STARS_JSON=null ;; *) STARS_JSON=$STARS ;; esac
+    case "$ISSUES" in ''|*[!0-9]*) ISSUES_JSON=null ;; *) ISSUES_JSON=$ISSUES ;; esac
+    # A repo that could not be read has DAYS_AGO "?": JSON needs null.
+    case "$DAYS_AGO" in
+        ''|*[!0-9]*) DAYS_AGO_JSON=null ;;
+        *) DAYS_AGO_JSON=$DAYS_AGO ;;
+    esac
     if [ "$OUTPUT_FORMAT" == "json" ]; then
         if [ "$FIRST" != "true" ]; then
             echo ","
         fi
         FIRST=false
-        echo -n "    {\"wallet\": \"$WALLET\", \"repo\": \"$REPO\", \"lastCommit\": \"$LAST_COMMIT_DATE\", \"daysAgo\": $DAYS_AGO, \"stars\": $STARS, \"issues\": $ISSUES, \"ratio\": \"$RATIO\", \"status\": \"$STATUS_EMOJI\"}"
+        echo -n "    {\"wallet\": \"$WALLET\", \"repo\": \"$REPO\", \"lastCommit\": \"$LAST_COMMIT_DATE\", \"daysAgo\": ${DAYS_AGO_JSON}, \"stars\": ${STARS_JSON}, \"issues\": ${ISSUES_JSON}, \"ratio\": \"$RATIO\", \"status\": \"$STATUS_EMOJI\"}"
     elif [ "$OUTPUT_FORMAT" == "markdown" ]; then
         echo "| **$WALLET** | [$REPO](https://github.com/$REPO) | $LAST_COMMIT_DATE | $DAYS_AGO | $STARS | $ISSUES | $RATIO | $STATUS |"
     else

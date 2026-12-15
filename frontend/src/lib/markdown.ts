@@ -67,6 +67,12 @@ const DOCUMENT_CONFIG: Record<string, Omit<MarkdownDocument, 'slug' | 'content'>
     category: 'comparison',
     order: 5.7,
   },
+  'data/tables/PREDICTION_MARKETS.md': {
+    title: 'Prediction Markets Comparison',
+    description: 'Prediction markets compared by type, chain, collateral, US access and status.',
+    category: 'comparison',
+    order: 5.8,
+  },
   'README.md': {
     title: 'Overview',
     description: 'Quick recommendations and data sources for the wallet research.',
@@ -103,29 +109,9 @@ function getMarkdownFiles(): string[] {
   return Object.keys(DOCUMENT_CONFIG);
 }
 
-let cachedDocuments: MarkdownDocument[] | null = null;
-let cachedDocumentsKey = '';
-
-function documentsCacheKey(files: string[]): string {
-  return files
-    .map((filename) => {
-      try {
-        const stat = fs.statSync(path.join(CONTENT_DIR, filename));
-        return `${filename}:${stat.mtimeMs}:${stat.size}`;
-      } catch {
-        return `${filename}:missing`;
-      }
-    })
-    .join('|');
-}
-
 export function getAllDocuments(): MarkdownDocument[] {
   const files = getMarkdownFiles();
-  const key = documentsCacheKey(files);
-  if (cachedDocuments && cachedDocumentsKey === key) {
-    return cachedDocuments.slice();
-  }
-
+  
   const documents = files
     .map((filename) => {
       const filePath = path.join(CONTENT_DIR, filename);
@@ -161,9 +147,7 @@ export function getAllDocuments(): MarkdownDocument[] {
     .filter((doc): doc is MarkdownDocument => doc !== null)
     .sort((a, b) => a.order - b.order);
   
-  cachedDocuments = documents;
-  cachedDocumentsKey = key;
-  return documents.slice();
+  return documents;
 }
 
 export function getDocumentBySlug(slug: string): MarkdownDocument | null {
@@ -178,6 +162,7 @@ const DETAILS_FILES: Record<string, string> = {
   'crypto-cards': 'data/tables/CRYPTO_CARDS_DETAILS.md',
   'ramps': 'data/tables/RAMPS_DETAILS.md',
   'qr-payments': 'data/tables/QR_PAYMENTS_DETAILS.md',
+  'prediction-markets': 'data/tables/PREDICTION_MARKETS_DETAILS.md',
 };
 
 function readContent(filename: string): string | null {

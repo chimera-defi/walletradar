@@ -22,7 +22,10 @@ const NUM = /\d+(?:\.\d+)?/g;
 
 /** Largest percentage in a cashback cell (1-1.5% -> 1.5, Up to 20% (1% base) -> 20). Null if none. */
 export function parseCashbackMax(cell: string): number | null {
-  const nums = [...clean(cell).matchAll(/(\d+(?:\.\d+)?)\s*%/g)].map(m => parseFloat(m[1]));
+  // A cell that mentions a one-time welcome or new-customer offer is unknown, never a sortable recurring maximum.
+  const text = clean(cell);
+  if (/\b(?:welcome|promo\w*|one-time|new[- ](?:business|user|customer|member))\b/i.test(text)) return null;
+  const nums = [...text.matchAll(/(\d+(?:\.\d+)?)\s*%/g)].map(m => parseFloat(m[1]));
   return nums.length ? Math.max(...nums) : null;
 }
 
@@ -90,6 +93,10 @@ export type EarningsEstimate =
 
 interface EarningsCard {
   status: string;
+  /** 'closed': new signups are permanently closed (lifecycle data); checked before any rate is parsed */
+  applicationStatus?: string;
+  /** Reason the generic estimate cannot apply to this program; checked before any rate is parsed */
+  estimateBlock?: string;
   cashBack: string;
   annualFee: string;
   fxFee: string;
@@ -98,6 +105,8 @@ interface EarningsCard {
 
 export function estimateEarnings(card: EarningsCard, input: EarningsInput): EarningsEstimate {
   if (card.status === 'inactive') return { kind: 'none', reason: 'Discontinued' };
+  if (card.applicationStatus === 'closed') return { kind: 'none', reason: card.estimateBlock ?? 'New signups closed' };
+  if (card.estimateBlock) return { kind: 'uncomputable', reason: card.estimateBlock };
   const rate = parseCashback(card.cashBack);
   if (!rate) return { kind: 'uncomputable', reason: 'Cashback is TBD or not a plain rate' };
   const fee = parseAnnualFee(card.annualFee);
