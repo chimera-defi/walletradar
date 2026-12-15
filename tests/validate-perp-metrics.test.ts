@@ -137,9 +137,25 @@ describe('validate_perp_metrics edge cases', () => {
     expect(v.validateAll({ venues: [base], aggregates: [null] } as any, now).aggregateIssues.join()).toMatch(/invalid aggregate/);
   });
 
+  it('rejects impossible calendar dates in --now and observed_at, and malformed aggregates/results', () => {
+    expect(v.parseIsoInstant('2026-02-31')).toBeNull();
+    expect(v.parseIsoInstant('12345')).toBeNull();
+    expect(v.parseIsoInstant('2026-12-06')).not.toBeNull();
+    expect(v.parseIsoInstant('2026-12-06T05:45:00Z')).not.toBeNull();
+    const metric = { value: 1e6, observed_at: '2026-02-31', source: 's', window: 'w' };
+    expect(v.validateMetric(rec({ volume_24h: metric }), 'volume_24h', NOW).state).toBe('UNCONFIRMED');
+    expect(v.validateMetric(null as any, 'volume_24h', NOW).state).toBe('UNCONFIRMED');
+    const base = rec({ venue: 'X' });
+    const badAgg = v.validateAll({ venues: [base], aggregates: [{ name: 'a', key: 'open_interest', total: -1, venues: ['X'] }] } as any, NOW);
+    expect(badAgg.aggregateIssues.join()).toMatch(/invalid aggregate/);
+    const badKey = v.validateAll({ venues: [base], aggregates: [{ name: 'a', key: 'bogus', total: 0, venues: [] }] } as any, NOW);
+    expect(badKey.aggregateIssues.join()).toMatch(/invalid aggregate/);
+    expect(v.checkTable('| Name | Open Interest | 24h Volume |\n|---|---|---|\n| X | ~$72M | ~$100M |', { venues: [base] }, [{ venue: 'X' }] as any).join()).toMatch(/no validation result/);
+  });
+
   it('exits 2 on a missing or unparseable --now instead of validating against NaN', () => {
     const { execFileSync } = require('node:child_process') as typeof import('node:child_process');
-    for (const args of [['--now', 'bogus'], ['--now']]) {
+    for (const args of [['--now', 'bogus'], ['--now'], ['--now', '2026-02-31'], ['--now', '12345']]) {
       let error: any;
       try {
         execFileSync('node', ['scripts/validate_perp_metrics.js', ...args], { encoding: 'utf8', stdio: 'pipe' });

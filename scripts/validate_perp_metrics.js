@@ -22,12 +22,40 @@ const T = {
 };
 const FAIL_STATES = new Set(['STALE', 'CONFLICTING', 'UNCONFIRMED']);
 
+function validCalendarDate(year, month, day) {
+  if (!Number.isInteger(year) || !Number.isInteger(month) || !Number.isInteger(day)) return false;
+  const d = new Date(0);
+  d.setUTCHours(0, 0, 0, 0);
+  d.setUTCFullYear(year, month - 1, day);
+  return d.getUTCFullYear() === year && d.getUTCMonth() === month - 1 && d.getUTCDate() === day;
+}
+
+function parseIsoInstant(value) {
+  if (typeof value !== 'string') return null;
+  const m = /^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2})(?::(\d{2})(?:\.\d+)?)?(Z|[+-]\d{2}:?\d{2})?)?$/.exec(value);
+  if (!m) return null;
+  const [, y, mo, d, hh, mm, ss, tz] = m;
+  if (!validCalendarDate(Number(y), Number(mo), Number(d))) return null;
+  if (hh !== undefined) {
+    if (Number(hh) > 23 || Number(mm) > 59 || (ss !== undefined && Number(ss) > 59)) return null;
+    if (tz && (Number(tz.slice(1, 3)) > 23 || Number(tz.slice(-2)) > 59)) return null;
+  }
+  const t = Date.parse(value);
+  return Number.isFinite(t) ? t : null;
+}
+
 /** Date-only strings cover the whole UTC day; anything else is a point. Returns [startMs, endMs] or null. */
 function span(s) {
-  if (!s) return null;
-  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return [Date.parse(`${s}T00:00:00Z`), Date.parse(`${s}T23:59:59Z`)];
+  if (typeof s !== 'string' || !s) return null;
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) {
+    const [y, mo, d] = s.split('-').map(Number);
+    if (!validCalendarDate(y, mo, d)) return null;
+    return [Date.parse(`${s}T00:00:00Z`), Date.parse(`${s}T23:59:59Z`)];
+  }
+  const datePrefix = /^(\d{4})-(\d{2})-(\d{2})(?:T|$)/.exec(s);
+  if (datePrefix && !validCalendarDate(Number(datePrefix[1]), Number(datePrefix[2]), Number(datePrefix[3]))) return null;
   const t = Date.parse(s);
-  return Number.isNaN(t) ? null : [t, t];
+  return Number.isFinite(t) ? [t, t] : null;
 }
 function skewMinutes(a, b) {
   const x = span(a); const y = span(b);
@@ -38,11 +66,14 @@ const rel = (v, ref) => Math.abs(v - ref) / ref;
 
 /** Validate one metric. rec = venue record; key = 'open_interest' | 'volume_24h'. Returns { state, issues }. */
 function validateMetric(rec, key, now, { previous } = {}) {
-  const m = rec[key];
   const issues = [];
   let state = 'ESTIMATED';
   const fail = (s, msg) => { issues.push(`FAIL ${msg}`); if (!FAIL_STATES.has(state)) state = s; };
   const warn = (msg) => issues.push(`WARN ${msg}`);
+  if (!rec || typeof rec !== 'object') {
+    return { state: 'UNCONFIRMED', issues: ['FAIL missing or invalid value, observed_at, source or window'] };
+  }
+  const m = rec[key];
   if (!m || typeof m.value !== 'number' || !Number.isFinite(m.value) || m.value < 0 || !m.observed_at || !m.source || !m.window) {
     return { state: 'UNCONFIRMED', issues: ['FAIL missing or invalid value, observed_at, source or window'] };
   }
@@ -159,7 +190,7 @@ function validateAll(data, now, history = {}) {
     if (!Array.isArray(data.aggregates)) aggregateIssues.push('FAIL data.aggregates must be an array');
     else {
       for (const a of data.aggregates) {
-        if (!a || typeof a !== 'object' || !Array.isArray(a.venues) || typeof a.key !== 'string' || !Number.isFinite(a.total)) {
+        if (!a || typeof a !== 'object' || !Array.isArray(a.venues) || !['open_interest', 'volume_24h'].includes(a.key) || !Number.isFinite(a.total) || a.total < 0) {
           aggregateIssues.push(`FAIL invalid aggregate ${a && typeof a === 'object' && a.name ? a.name : '(unnamed)'}`);
           continue;
         }
@@ -197,13 +228,15 @@ function checkTable(markdown, data, results) {
     if (!v || typeof v !== 'object') { errors.push('invalid venue entry in data'); continue; }
     const row = rows.find((r) => stripMarkdown(r[0]) === v.venue || stripMarkdown(r[0]).startsWith(`${v.venue} `));
     if (!row) { errors.push(`${v.venue}: no table row`); continue; }
-    const res = safeResults.find((r) => r.venue === v.venue);
+    const res = safeResults.find((r) => r && typeof r === 'object' && r.venue === v.venue);
     if (!res) { errors.push(`${v.venue}: no validation result`); continue; }
     for (const key of Object.keys(idx)) {
       const got = parseCell(row[idx[key]]);
-      const failed = FAIL_STATES.has(res[key].state);
+      const metricResult = res[key];
+      if (!metricResult || typeof metricResult.state !== 'string') { errors.push(`${v.venue} ${key}: no validation result`); continue; }
+      const failed = FAIL_STATES.has(metricResult.state);
       const recorded = v[key] && v[key].value;
-      if (failed && got !== 'N/A') errors.push(`${v.venue} ${key}: ${res[key].state} but table shows "${row[idx[key]]}", expected N/A`);
+      if (failed && got !== 'N/A') errors.push(`${v.venue} ${key}: ${metricResult.state} but table shows "${row[idx[key]]}", expected N/A`);
       else if (!failed && (got === 'N/A' || got === null || !Number.isFinite(recorded) || recorded <= 0 || rel(got, recorded) > 0.1)) errors.push(`${v.venue} ${key}: table "${row[idx[key]]}" does not match recorded ${Number.isFinite(recorded) ? fmt(recorded) : '(invalid)'}`);
     }
   }
@@ -223,17 +256,18 @@ function main(argv) {
   let now;
   if (ni >= 0) {
     const rawNow = argv[ni + 1];
-    now = rawNow ? Date.parse(rawNow) : NaN;
-    if (!Number.isFinite(now)) {
+    now = parseIsoInstant(rawNow);
+    if (now === null) {
       console.error(`Invalid --now value: ${rawNow || '(missing)'} (expected ISO date)`);
       return 2;
     }
   } else {
-    now = Date.parse(`${data && data.as_of}T23:59:59Z`);
-    if (!Number.isFinite(now)) {
+    const asOf = data && typeof data.as_of === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(data.as_of) ? parseIsoInstant(data.as_of) : null;
+    if (asOf === null) {
       console.error(`Invalid as_of value: ${data && data.as_of}`);
       return 2;
     }
+    now = asOf + 86399000;
   }
   const hp = path.join(root, 'perp_metrics.history.json');
   let history = {};
@@ -270,4 +304,4 @@ function main(argv) {
 }
 
 if (require.main === module) process.exit(main(process.argv.slice(2)));
-module.exports = { validateMetric, validateNamespaces, validateAll, aggregate, checkConstituents, turnoverAllowed, render, checkTable, skewMinutes, T };
+module.exports = { validateMetric, validateNamespaces, validateAll, aggregate, checkConstituents, turnoverAllowed, render, checkTable, skewMinutes, parseIsoInstant, T };
