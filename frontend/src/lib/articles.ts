@@ -37,12 +37,22 @@ export function getArticleSlugs(): string[] {
   }
 }
 
+function isSafeArticleSlug(slug: string): boolean {
+  if (!slug || slug === '.' || slug === '..') return false;
+  if (slug.includes('\0') || slug.includes('/') || slug.includes('\\')) return false;
+  return path.basename(slug) === slug;
+}
+
 /**
  * Get article by slug from articles directory
  */
 export function getArticleBySlug(slug: string): Article | null {
   try {
-    const filePath = path.join(ARTICLES_DIR, `${slug}.md`);
+    if (!isSafeArticleSlug(slug)) return null;
+
+    const root = path.resolve(ARTICLES_DIR);
+    const filePath = path.resolve(root, `${slug}.md`);
+    if (!filePath.startsWith(root + path.sep)) return null;
 
     if (!fs.existsSync(filePath)) {
       return null;
