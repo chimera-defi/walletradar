@@ -301,12 +301,16 @@ for i in "${!REPOS[@]}"; do
     fi
     
     # Output based on format
+    case "$DAYS_AGO" in
+        ''|*[!0-9]*) DAYS_AGO_JSON=null ;;
+        *) DAYS_AGO_JSON=$DAYS_AGO ;;
+    esac
     if [ "$OUTPUT_FORMAT" == "json" ]; then
         if [ "$FIRST" != "true" ]; then
             echo ","
         fi
         FIRST=false
-        echo -n "    {\"wallet\": \"$WALLET\", \"repo\": \"$REPO\", \"lastCommit\": \"$LAST_COMMIT_DATE\", \"daysAgo\": $DAYS_AGO, \"stars\": \"$STARS\", \"issues\": \"$ISSUES\", \"status\": \"$STATUS_EMOJI\", \"license\": \"$LICENSE\", \"archived\": \"$ARCHIVED\", \"pushedAt\": \"$PUSHED_AT\", \"lastRelease\": \"$RELEASE_TAG\", \"lastReleaseDate\": \"$RELEASE_DATE\"}"
+        echo -n "$(jq -cn --arg wallet "$WALLET" --arg repo "$REPO" --arg lastCommit "$LAST_COMMIT_DATE" --argjson daysAgo "$DAYS_AGO_JSON" --arg stars "$STARS" --arg issues "$ISSUES" --arg status "$STATUS_EMOJI" --arg license "$LICENSE" --arg archived "$ARCHIVED" --arg pushedAt "$PUSHED_AT" --arg lastRelease "$RELEASE_TAG" --arg lastReleaseDate "$RELEASE_DATE" '{wallet:$wallet, repo:$repo, lastCommit:$lastCommit, daysAgo:$daysAgo, stars:$stars, issues:$issues, status:$status, license:$license, archived:$archived, pushedAt:$pushedAt, lastRelease:$lastRelease, lastReleaseDate:$lastReleaseDate}')"
     elif [ "$OUTPUT_FORMAT" == "markdown" ]; then
         echo "| **$WALLET** | [$REPO](https://github.com/$REPO) | $LAST_COMMIT_DATE | $DAYS_AGO | $STARS | $ISSUES | $STATUS | $LICENSE | $ARCHIVED | $PUSHED_AT | $RELEASE_TAG ($RELEASE_DATE) |"
     else
