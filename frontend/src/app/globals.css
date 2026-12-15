@@ -42,22 +42,29 @@
 
   .dark {
     /* Dark Glass Design System */
+    /* Background: #0b1020 (HSL: 224 51% 8%) → #111827 (HSL: 221 39% 11%) */
     --background: 224 51% 8%;
     --foreground: 210 40% 98%;
+    /* Card: slate-900/70 (#0f172a @ 70% = semi-transparent dark) */
     --card: 222 47% 11%;
     --card-foreground: 210 40% 98%;
     --popover: 222 47% 11%;
     --popover-foreground: 210 40% 98%;
+    /* Primary: sky-400 (#38bdf8 = HSL: 198 93% 60%) */
     --primary: 198 93% 60%;
     --primary-foreground: 222 47% 11%;
+    /* Secondary: indigo-500 (#6366f1 = HSL: 239 84% 67%) */
     --secondary: 239 84% 67%;
     --secondary-foreground: 210 40% 98%;
+    /* Muted: slate-800 (#1e293b = HSL: 217 33% 17%) */
     --muted: 217 33% 17%;
+    /* Muted foreground: slate-400 (#94a3b8 = HSL: 215 20% 65%) */
     --muted-foreground: 215 20% 65%;
     --accent: 217 33% 17%;
     --accent-foreground: 210 40% 98%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 210 40% 98%;
+    /* Border: slate-700/60 (#334155 @ 60% = HSL: 217 19% 27%) */
     --border: 217 19% 27%;
     --input: 217 19% 27%;
     --ring: 198 93% 60%;
@@ -71,10 +78,46 @@
   body {
     @apply bg-background text-foreground;
     font-family: var(--font-body);
+    position: relative;
+    isolation: isolate;
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(circle at 12% 12%, rgba(45, 212, 191, 0.10), transparent 28%),
+      radial-gradient(circle at 88% 10%, rgba(250, 204, 21, 0.08), transparent 24%);
+    background-attachment: scroll;
   }
 
-  footer li a {
-    @apply inline-flex min-h-11 items-center;
+  .dark body {
+    background-image:
+      radial-gradient(circle at 12% 12%, rgba(45, 212, 191, 0.18), transparent 28%),
+      radial-gradient(circle at 88% 10%, rgba(250, 204, 21, 0.12), transparent 24%),
+      linear-gradient(180deg, rgba(7, 12, 20, 0.98), rgba(15, 23, 42, 0.96));
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+    background-size: 72px 72px;
+    mask-image: radial-gradient(circle at center, black 35%, transparent 85%);
+    opacity: 0.28;
+    z-index: -1;
+  }
+
+  @media (min-width: 768px) {
+    body {
+      background-attachment: fixed;
+    }
+  }
+
+  @media (max-width: 767px) {
+    body::before {
+      display: none;
+    }
   }
 
   h1,
@@ -226,13 +269,12 @@
   @apply bg-gradient-to-b from-[#0b1020] to-[#111827];
 }
 
-.glass-card,
-.glass-card-hover {
-  @apply bg-card border border-border rounded-xl shadow-sm;
+.glass-card {
+  @apply bg-card/65 border border-border backdrop-blur-md rounded-2xl shadow-[0_18px_60px_rgba(2,6,23,0.45)];
 }
 
 .glass-card-hover {
-  @apply hover:border-primary focus-visible:border-primary transition-colors;
+  @apply bg-card/65 border border-border backdrop-blur-md rounded-2xl shadow-[0_18px_60px_rgba(2,6,23,0.45)] hover:border-sky-500/40 hover:-translate-y-0.5 transition-all;
 }
 
 /* Target highlight */
@@ -264,13 +306,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+  .animate-fade-in {
+    animation: none;
+    opacity: 1;
   }
-
-  *, *::before, *::after {
-    transition-duration: 0s !important;
-    animation-duration: 0s !important;
-    animation-iteration-count: 1 !important;
+  .animate-slide-up {
+    animation: none;
+    opacity: 1;
   }
 }

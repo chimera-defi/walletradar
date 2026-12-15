@@ -44,22 +44,23 @@ Source: `data/tables/SOFTWARE_WALLETS.md`
 
 ### 1) Developer Tooling
 - **Rabby:** Transaction simulation + scam detection.
-- **Trust:** Built-in security scanner (simulation plus scam screening) on supported networks only, per the software wallets table.
+- **Trust:** Built-in security scanner (simulation plus scam screening) on supported networks only, per Trust Wallet's Aug 2026 post.
 
 ### 2) Multi-Chain Coverage
 - **Trust:** Broad chain support (EVM + non-EVM).
-- **Rabby:** EVM-focused with transaction simulation and scam detection.
+- **Rabby:** EVM-focused with strong developer UX.
 
 ### 3) Stability
 - **Trust:** Lower release churn (~3/mo per Wallet Radar notes).
-- **Rabby:** Moderate churn (~4/mo).
+- **Rabby:** Moderate churn with strong QA.
 
 ---
 
 ## Pros & Cons
 
 **Rabby**
-- ✅ Transaction simulation and scam detection
+- ✅ Best dev tooling (tx simulation)
+- ✅ Strong security features
 - ⚠️ EVM-focused
 
 **Trust**

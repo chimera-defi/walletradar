@@ -26,7 +26,6 @@ const comparisonItemTypes: Partial<Record<string, string>> = {
   'perp-dexes': 'Service',
   lending: 'FinancialProduct',
   launchpads: 'Service',
-  'prediction-markets': 'Service',
 };
 
 // Generate static params for all documents

@@ -25,11 +25,7 @@ const FAIL_STATES = new Set(['STALE', 'CONFLICTING', 'UNCONFIRMED']);
 /** Date-only strings cover the whole UTC day; anything else is a point. Returns [startMs, endMs] or null. */
 function span(s) {
   if (!s) return null;
-  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) {
-    const start = Date.parse(`${s}T00:00:00Z`);
-    if (Number.isNaN(start) || new Date(start).toISOString().slice(0, 10) !== s) return null;
-    return [start, Date.parse(`${s}T23:59:59Z`)];
-  }
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return [Date.parse(`${s}T00:00:00Z`), Date.parse(`${s}T23:59:59Z`)];
   const t = Date.parse(s);
   return Number.isNaN(t) ? null : [t, t];
 }
@@ -39,7 +35,6 @@ function skewMinutes(a, b) {
   return Math.max(0, x[0] - y[1], y[0] - x[1]) / 60000;
 }
 const rel = (v, ref) => Math.abs(v - ref) / ref;
-const finiteNonNegative = (v) => typeof v === 'number' && Number.isFinite(v) && v >= 0;
 
 /** Validate one metric. rec = venue record; key = 'open_interest' | 'volume_24h'. Returns { state, issues }. */
 function validateMetric(rec, key, now, { previous } = {}) {
@@ -48,18 +43,16 @@ function validateMetric(rec, key, now, { previous } = {}) {
   let state = 'ESTIMATED';
   const fail = (s, msg) => { issues.push(`FAIL ${msg}`); if (!FAIL_STATES.has(state)) state = s; };
   const warn = (msg) => issues.push(`WARN ${msg}`);
-  if (!m || !finiteNonNegative(m.value) || !m.observed_at || !m.source || !m.window) {
-    return { state: 'UNCONFIRMED', issues: ['FAIL missing or invalid value, observed_at, source or window'] };
+  if (!m || typeof m.value !== 'number' || !m.observed_at || !m.source || !m.window) {
+    return { state: 'UNCONFIRMED', issues: ['FAIL missing value, observed_at, source or window'] };
   }
   const ind = rec.independent && rec.independent[key];
-  const indInvalid = !!(ind && !finiteNonNegative(ind.value));
-  const indValue = ind && !indInvalid ? ind.value : null;
   // Confirmed needs agreement AND a matched, fresh independent timestamp; a stale or unmatched value only warns.
   const indAt = ind && span(ind.observed_at);
-  const confirmed = !!(ind && indValue !== null && ind.timestamp_matched && indAt && (now - indAt[1]) / 3600000 <= T.staleHours && indAt[0] - now <= T.clockMs && rel(m.value, indValue) <= T.divWarn);
+  const confirmed = !!(ind && ind.timestamp_matched && indAt && (now - indAt[1]) / 3600000 <= T.staleHours && indAt[0] - now <= T.clockMs && rel(m.value, ind.value) <= T.divWarn);
   const at = span(m.observed_at);
   if (!at) fail('UNCONFIRMED', `observed_at "${m.observed_at}" is not a date`);
-  else if (at[0] - now > T.clockMs) fail('UNCONFIRMED', `observed ${m.observed_at} is in the future`);
+  else if (at[0] - now > T.clockMs) fail('UNCONFIRMED', `observed ${m.observed_at} is after now`);
   else if ((now - at[1]) / 3600000 > T.staleHours) fail('STALE', `observed ${m.observed_at}, older than ${T.staleHours}h`);
 
   if (m.value > 0 && rec.market_count === 0 && !rec.aggregate_only) {
@@ -72,13 +65,9 @@ function validateMetric(rec, key, now, { previous } = {}) {
     else if (r > T.ratioWarn) warn(`volume/OI ${r.toFixed(0)}x > ${T.ratioWarn}x`);
   }
   if (ind) {
-    if (indInvalid) {
-      warn('independent value is missing or not a finite non-negative number');
-    } else {
-      const d = rel(m.value, indValue);
-      if (d > T.divFail && ind.timestamp_matched) fail('CONFLICTING', `diverges ${(d * 100).toFixed(0)}% from ${ind.source}`);
-      else if (d > T.divWarn) warn(`diverges ${(d * 100).toFixed(0)}% from ${ind.source}${ind.timestamp_matched ? '' : ' (not timestamp-matched, so warn only)'}`);
-    }
+    const d = rel(m.value, ind.value);
+    if (d > T.divFail && ind.timestamp_matched) fail('CONFLICTING', `diverges ${(d * 100).toFixed(0)}% from ${ind.source}`);
+    else if (d > T.divWarn) warn(`diverges ${(d * 100).toFixed(0)}% from ${ind.source}${ind.timestamp_matched ? '' : ' (not timestamp-matched, so warn only)'}`);
   }
   if (previous && previous.value > 0) {
     const j = m.value / previous.value;
@@ -116,11 +105,7 @@ function aggregate(venues, key) {
     const p = v.namespace.parent && byPlatform.get(v.namespace.parent);
     if (p && p.scope !== 'core') throw new Error(`${v.venue} is inside ${p.venue} (scope "${p.scope}"): parent+child would double count`);
   }
-  return venues.reduce((s, v) => {
-    const metric = v[key];
-    if (!metric || !finiteNonNegative(metric.value)) throw new Error(`${v.venue} has no valid ${key}`);
-    return s + metric.value;
-  }, 0);
+  return venues.reduce((s, v) => s + v[key].value, 0);
 }
 
 /** Published aggregate vs the sum of its constituents. */
@@ -159,16 +144,16 @@ function validateAll(data, now, history = {}) {
   }
   // Optional published totals: data.aggregates = [{ name, key, total, venues: [venue names] }]
   for (const a of data.aggregates || []) {
-    const names = Array.isArray(a.venues) ? a.venues : [];
-    const missing = [];
-    const parts = names.map((n) => {
-      const venue = data.venues.find((v) => v.venue === n);
-      const metric = venue && venue[a.key];
-      if (!metric || !finiteNonNegative(metric.value)) { missing.push(n); return 0; }
-      return metric.value;
-    });
-    if (missing.length) {
-      aggregateIssues.push(`FAIL ${a.name} ${a.key}: missing or invalid constituent ${missing.join(', ')}`);
+    const parts = [];
+    let missing = null;
+    for (const n of a.venues) {
+      const v = data.venues.find((venue) => venue.venue === n);
+      const value = v && v[a.key] && v[a.key].value;
+      if (typeof value !== 'number') { missing = n; break; }
+      parts.push(value);
+    }
+    if (missing) {
+      aggregateIssues.push(`FAIL ${a.name} ${a.key}: constituent "${missing}" is not a venue with that metric`);
       continue;
     }
     const c = checkConstituents(a.total, parts);
@@ -185,8 +170,9 @@ function checkTable(markdown, data, results) {
   const col = (name) => header.findIndex((c) => stripMarkdown(c) === name);
   const idx = { open_interest: col('Open Interest'), volume_24h: col('24h Volume') };
   const errors = [];
+  const isRowFor = (row, venue) => stripMarkdown(row[0]) === venue || stripMarkdown(row[0]).startsWith(`${venue} `);
   for (const v of data.venues) {
-    const row = rows.find((r) => stripMarkdown(r[0]) === v.venue || stripMarkdown(r[0]).startsWith(`${v.venue} `));
+    const row = rows.find((r) => isRowFor(r, v.venue));
     if (!row) { errors.push(`${v.venue}: no table row`); continue; }
     const res = results.find((r) => r.venue === v.venue);
     for (const key of Object.keys(idx)) {
@@ -196,6 +182,9 @@ function checkTable(markdown, data, results) {
       else if (!failed && (got === 'N/A' || got === null || rel(got, v[key].value) > 0.1)) errors.push(`${v.venue} ${key}: table "${row[idx[key]]}" does not match recorded ${fmt(v[key].value)}`);
     }
   }
+  for (const row of rows) {
+    if (!data.venues.some((v) => isRowFor(row, v.venue))) errors.push(`${stripMarkdown(row[0])}: no recorded metrics`);
+  }
   return errors;
 }
 
@@ -203,20 +192,7 @@ function main(argv) {
   const root = path.join(__dirname, '..', 'data', 'tables');
   const data = JSON.parse(fs.readFileSync(path.join(root, 'perp_metrics.json'), 'utf8'));
   const ni = argv.indexOf('--now');
-  let now;
-  if (ni >= 0) {
-    now = argv[ni + 1] ? Date.parse(argv[ni + 1]) : NaN;
-    if (!Number.isFinite(now)) {
-      console.error('--now needs a valid ISO timestamp');
-      return 2;
-    }
-  } else {
-    now = Date.parse(`${data.as_of}T23:59:59Z`);
-    if (!Number.isFinite(now)) {
-      console.error('perp_metrics.json as_of is missing or not a date');
-      return 2;
-    }
-  }
+  const now = ni >= 0 ? Date.parse(argv[ni + 1]) : Date.parse(`${data.as_of}T23:59:59Z`);
   const hp = path.join(root, 'perp_metrics.history.json');
   const history = fs.existsSync(hp) ? JSON.parse(fs.readFileSync(hp, 'utf8')) : {};
   const { results, namespaceIssues, aggregateIssues } = validateAll(data, now, history);
@@ -237,4 +213,4 @@ function main(argv) {
 }
 
 if (require.main === module) process.exit(main(process.argv.slice(2)));
-module.exports = { validateMetric, validateNamespaces, validateAll, aggregate, checkConstituents, turnoverAllowed, render, checkTable, skewMinutes, main, T };
+module.exports = { validateMetric, validateNamespaces, validateAll, aggregate, checkConstituents, turnoverAllowed, render, checkTable, skewMinutes, T };

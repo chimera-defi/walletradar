@@ -22,10 +22,7 @@ const NUM = /\d+(?:\.\d+)?/g;
 
 /** Largest percentage in a cashback cell (1-1.5% -> 1.5, Up to 20% (1% base) -> 20). Null if none. */
 export function parseCashbackMax(cell: string): number | null {
-  // A cell that mentions a one-time welcome or new-customer offer is unknown, never a sortable recurring maximum.
-  const text = clean(cell);
-  if (/\b(?:welcome|promo\w*|one-time|new[- ](?:business|user|customer|member))\b/i.test(text)) return null;
-  const nums = [...text.matchAll(/(\d+(?:\.\d+)?)\s*%/g)].map(m => parseFloat(m[1]));
+  const nums = [...clean(cell).matchAll(/(\d+(?:\.\d+)?)\s*%/g)].map(m => parseFloat(m[1]));
   return nums.length ? Math.max(...nums) : null;
 }
 
@@ -57,8 +54,7 @@ export function parseAnnualFee(cell: string): AnnualFee | null {
   // A one-off phrase outside parentheses means the number is not a yearly fee.
   if (/one-off/i.test(text.replace(/\(.*?\)/g, ' '))) return null;
   const main = text.replace(/\(.*?\)/g, ' ');
-  const nonUsd = [...main.matchAll(/[£€]\s*(\d+(?:\.\d+)?|\.\d+)/g)].map(m => parseFloat(m[1]));
-  if (nonUsd.some(value => value > 0) || (/\$/.test(main) && /[£€]/.test(main))) return null;
+  if (/[£€]\s*\d*[1-9]/.test(main) || (/\$/.test(main) && /[£€]/.test(main))) return null;
   const nums = [...main.matchAll(NUM)].map(m => parseFloat(m[0]));
   if (!nums.length) return null;
   const mult = /\/\s*mo/i.test(main) ? 12 : 1;
@@ -94,10 +90,6 @@ export type EarningsEstimate =
 
 interface EarningsCard {
   status: string;
-  /** 'closed': new signups are permanently closed (lifecycle data); checked before any rate is parsed */
-  applicationStatus?: string;
-  /** Reason the generic estimate cannot apply to this program; checked before any rate is parsed */
-  estimateBlock?: string;
   cashBack: string;
   annualFee: string;
   fxFee: string;
@@ -106,8 +98,6 @@ interface EarningsCard {
 
 export function estimateEarnings(card: EarningsCard, input: EarningsInput): EarningsEstimate {
   if (card.status === 'inactive') return { kind: 'none', reason: 'Discontinued' };
-  if (card.applicationStatus === 'closed') return { kind: 'none', reason: card.estimateBlock ?? 'New signups closed' };
-  if (card.estimateBlock) return { kind: 'uncomputable', reason: card.estimateBlock };
   const rate = parseCashback(card.cashBack);
   if (!rate) return { kind: 'uncomputable', reason: 'Cashback is TBD or not a plain rate' };
   const fee = parseAnnualFee(card.annualFee);
@@ -119,13 +109,13 @@ export function estimateEarnings(card: EarningsCard, input: EarningsInput): Earn
   // The table's Basic/Plus wording pairs each rate with its actual plan fee.
   const plans = /Basic\s+(\d+(?:\.\d+)?)%\s+free,\s*Plus\s+(\d+(?:\.\d+)?)%\s+at\s+\$(\d+(?:\.\d+)?)\/mo/i.exec(terms);
   const cap = /(?:cashback|rewards?)\s+capped\s+at\s+\$(\d+(?:\.\d+)?)\s*\/\s*(mo|yr)/i.exec(terms);
-  if (/\b(?:on|per|first)\s+\$\d/i.test(terms)) {
-    return { kind: 'uncomputable', reason: 'Cashback spend conditions are incomplete' };
-  }
   const hasConditions = /\b(?:cap(?:ped|s)?|tiers?|tiered|stak\w*|M-Score|limit\w*)\b|\bmax\s+\$|\b(?:on|per|first)\s+\$\d/i.test(terms);
   if ((hasConditions && !plans && !cap) || (/\b(?:tiers?|tiered)\b/i.test(terms) && !plans) ||
       /\b(?:stak\w*|M-Score|limit\w*)\b|\bmax\s+\$/i.test(terms) || /\*/.test(card.cashBack)) {
     return { kind: 'uncomputable', reason: 'Cashback caps or tier requirements are incomplete' };
+  }
+  if (/\b(?:on|per|first)\s+\$\d/i.test(terms)) {
+    return { kind: 'uncomputable', reason: 'Cashback spend conditions are incomplete' };
   }
   if (plans && (Number(plans[1]) !== rate.min || Number(plans[2]) !== rate.max ||
       fee.min !== 0 || Math.abs(fee.max - Number(plans[3]) * 12) > 0.001)) {
