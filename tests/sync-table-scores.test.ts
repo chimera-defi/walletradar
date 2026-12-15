@@ -40,4 +40,9 @@ it('rejects a header with no separator instead of silently reporting zero rows',
   };
   expect(() => processTable(config, { write: true })).toThrow(/separator/);
   expect(fs.readFileSync(file, 'utf8')).toBe(`${header}\n`);
+  for (const badSep of ['| |', '| --- |', '| --- | --- |']) {
+    fs.writeFileSync(file, `${header}\n${badSep}\n`);
+    expect(() => processTable(config, { write: true }), badSep).toThrow(/separator/);
+    expect(fs.readFileSync(file, 'utf8')).toBe(`${header}\n${badSep}\n`);
+  }
 });
