@@ -75,6 +75,27 @@ describe('validate_perp_metrics', () => {
     expect(v.validateMetric(rec({ ...base, independent: indv('2030-01-01', true) }), 'volume_24h', NOW).state).toBe('UNCONFIRMED');
     expect(v.validateMetric(rec({ ...base, independent: indv('2026-12-06T06:03:00Z', true) }), 'volume_24h', NOW).state).toBe('ESTIMATED');
   });
+  it('rejects a future-dated primary observation, while allowing clock skew', () => {
+    expect(v.validateMetric(rec({ volume_24h: vol(100e6, '2030-01-01') }), 'volume_24h', NOW).state).toBe('UNCONFIRMED');
+    expect(v.validateMetric(rec({ volume_24h: vol(100e6, '2026-12-06T06:06:00Z') }), 'volume_24h', NOW).state).toBe('UNCONFIRMED');
+    expect(v.validateMetric(rec({ volume_24h: vol(100e6, '2026-12-06T06:03:00Z') }), 'volume_24h', NOW).state).toBe('ESTIMATED');
+    const futureConfirmed = rec({
+      volume_24h: vol(100e6, '2026-12-06T06:06:00Z'),
+      independent: { volume_24h: { value: 100e6, observed_at: '2026-12-06T05:55:00Z', source: 'i', timestamp_matched: true } },
+    });
+    expect(v.validateMetric(futureConfirmed, 'volume_24h', NOW).state).toBe('UNCONFIRMED');
+  });
+  it('aggregate checks reject a constituent venue that is missing from data, and table rows without recorded metrics', () => {
+    const data = {
+      venues: [rec()],
+      aggregates: [{ name: 'all', key: 'open_interest', total: 72e6, venues: ['X', 'Ghost'] }],
+    };
+    expect(v.validateAll(data, NOW).aggregateIssues.join()).toMatch(/^FAIL all open_interest:.*Ghost/);
+    const tableData = { venues: [rec({ venue: 'Vest', market_count: 0, aggregate_only: true, volume_24h: vol(8.15e9) })] };
+    const { results } = v.validateAll(tableData, NOW);
+    const table = `| Name | Open Interest | 24h Volume |\n|---|---|---|\n| Vest | ~$72M | N/A |\n| Ghost | ~$1M | ~$2M |`;
+    expect(v.checkTable(table, tableData, results).join()).toMatch(/Ghost.*no recorded metrics/);
+  });
   it('checkTable rejects publishing a failed metric and a mismatched valid one', () => {
     const data = { venues: [rec({ venue: 'Vest', market_count: 0, aggregate_only: true, volume_24h: vol(8.15e9) })] };
     const { results } = v.validateAll(data, NOW);

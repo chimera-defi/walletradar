@@ -52,6 +52,7 @@ function validateMetric(rec, key, now, { previous } = {}) {
   const confirmed = !!(ind && ind.timestamp_matched && indAt && (now - indAt[1]) / 3600000 <= T.staleHours && indAt[0] - now <= T.clockMs && rel(m.value, ind.value) <= T.divWarn);
   const at = span(m.observed_at);
   if (!at) fail('UNCONFIRMED', `observed_at "${m.observed_at}" is not a date`);
+  else if (at[0] - now > T.clockMs) fail('UNCONFIRMED', `observed ${m.observed_at} is after now`);
   else if ((now - at[1]) / 3600000 > T.staleHours) fail('STALE', `observed ${m.observed_at}, older than ${T.staleHours}h`);
 
   if (m.value > 0 && rec.market_count === 0 && !rec.aggregate_only) {
@@ -143,7 +144,18 @@ function validateAll(data, now, history = {}) {
   }
   // Optional published totals: data.aggregates = [{ name, key, total, venues: [venue names] }]
   for (const a of data.aggregates || []) {
-    const parts = a.venues.map((n) => (data.venues.find((v) => v.venue === n) || { [a.key]: { value: 0 } })[a.key].value);
+    const parts = [];
+    let missing = null;
+    for (const n of a.venues) {
+      const v = data.venues.find((venue) => venue.venue === n);
+      const value = v && v[a.key] && v[a.key].value;
+      if (typeof value !== 'number') { missing = n; break; }
+      parts.push(value);
+    }
+    if (missing) {
+      aggregateIssues.push(`FAIL ${a.name} ${a.key}: constituent "${missing}" is not a venue with that metric`);
+      continue;
+    }
     const c = checkConstituents(a.total, parts);
     if (c !== 'ok') aggregateIssues.push(`${c === 'fail' ? 'FAIL' : 'WARN'} ${a.name} ${a.key}: total ${a.total} vs sum of parts ${parts.reduce((x, y) => x + y, 0)}`);
   }
@@ -158,8 +170,9 @@ function checkTable(markdown, data, results) {
   const col = (name) => header.findIndex((c) => stripMarkdown(c) === name);
   const idx = { open_interest: col('Open Interest'), volume_24h: col('24h Volume') };
   const errors = [];
+  const isRowFor = (row, venue) => stripMarkdown(row[0]) === venue || stripMarkdown(row[0]).startsWith(`${venue} `);
   for (const v of data.venues) {
-    const row = rows.find((r) => stripMarkdown(r[0]) === v.venue || stripMarkdown(r[0]).startsWith(`${v.venue} `));
+    const row = rows.find((r) => isRowFor(r, v.venue));
     if (!row) { errors.push(`${v.venue}: no table row`); continue; }
     const res = results.find((r) => r.venue === v.venue);
     for (const key of Object.keys(idx)) {
@@ -168,6 +181,9 @@ function checkTable(markdown, data, results) {
       if (failed && got !== 'N/A') errors.push(`${v.venue} ${key}: ${res[key].state} but table shows "${row[idx[key]]}", expected N/A`);
       else if (!failed && (got === 'N/A' || got === null || rel(got, v[key].value) > 0.1)) errors.push(`${v.venue} ${key}: table "${row[idx[key]]}" does not match recorded ${fmt(v[key].value)}`);
     }
+  }
+  for (const row of rows) {
+    if (!data.venues.some((v) => isRowFor(row, v.venue))) errors.push(`${stripMarkdown(row[0])}: no recorded metrics`);
   }
   return errors;
 }
