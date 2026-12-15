@@ -96,7 +96,8 @@ June 2026 recheck, extended in October 2026. Custody means who holds the funds o
 | Card | Old -> new | Evidence | Source |
 |---|---|---|---|
 | KAST | Self -> CeFi | Terms: assets transferred in are sold to KAST and held via a custodian for KAST. | https://www.kast.xyz/legal/terms-and-conditions-of-service |
-| CryptoSpend / Wayex | Self -> CeFi | Wayex academy: custodial wallet, holds the key for the user. | https://www.wayex.com/au/academy/module-3-wallets-and-security/ |
+| Wayex (AU) | CeFi | Australian Flexewallet prepaid Visa; CryptoSpend Pty Ltd trades as Wayex. | https://www.wayex.com/au/card/ |
+| Wayex (USD) | CeFi | Separate Lead Bank / Bridge prepaid Visa, funded from a USD balance. | https://www.wayex.com/en/card/ |
 | Spendly | Self -> CeFi | Terms describe top-up and prepaid loading, no user-key custody. | https://www.usespendly.com/tos |
 | Jupiter Card | Self -> CeFi | Jupiter does not custody wallet funds, but Spend balances sit with regulated partners. | https://docs.jup.ag/user-docs/global/spend |
 | Bitget Wallet Card | Self -> CeFi | Card terms authorise liquidation of wallet assets; DCS prepayments become DCS property. | https://www.bitget.com/support/articles/12560603881449 |

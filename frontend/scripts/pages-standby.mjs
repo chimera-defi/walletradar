@@ -1,0 +1,32 @@
+// GitHub Pages standby: runs only in pages-standby.yml, after `npm run build`.
+// Adds CNAME and .nojekyll, and copies the Amplify CSP (customHttp.yml) into each page as a meta tag.
+import { readFileSync, writeFileSync, readdirSync } from 'node:fs'
+import { join } from 'node:path'
+
+const out = new URL('../out', import.meta.url).pathname
+const yml = readFileSync(new URL('../../customHttp.yml', import.meta.url), 'utf8')
+const csp = yml.match(/key: 'Content-Security-Policy'\s+value: "([^"]+)"/)?.[1]
+if (!csp) throw new Error('CSP not found in customHttp.yml')
+// A meta tag ignores frame-ancestors.
+const policy = csp.split(';').map((d) => d.trim()).filter((d) => d && !d.startsWith('frame-ancestors')).join('; ')
+const meta = `<meta http-equiv="Content-Security-Policy" content="${policy}"/>`
+
+writeFileSync(join(out, 'CNAME'), 'walletradar.org\n')
+writeFileSync(join(out, '.nojekyll'), '')
+
+let count = 0
+const walk = (dir) => {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const path = join(dir, entry.name)
+    if (entry.isDirectory()) walk(path)
+    else if (entry.name.endsWith('.html')) {
+      const html = readFileSync(path, 'utf8')
+      if (html.includes('http-equiv="Content-Security-Policy"')) continue
+      if (!/<head[^>]*>/.test(html)) throw new Error(`no <head> in ${path}`)
+      writeFileSync(path, html.replace(/<head[^>]*>/, (m) => m + meta))
+      count++
+    }
+  }
+}
+walk(out)
+console.log(`CSP meta injected into ${count} pages`)

@@ -21,6 +21,7 @@ export function getOgImagePath(slug: string): string {
     'perp-dexes': '/og-image.svg',
     'lending': '/og-image.svg',
     'launchpads': '/og-image.svg',
+    'prediction-markets': '/og-prediction-markets-table.png',
     'rabby-vs-metamask': '/og/articles/rabby-vs-metamask.svg',
     'best-wallet-for-ethereum-developers': '/og/articles/best-wallet-for-ethereum-developers.svg',
     'most-secure-hardware-wallet': '/og/articles/most-secure-hardware-wallet.svg',
@@ -216,6 +217,10 @@ export function generateKeywords(
     contentKeywords.push('crypto loans', 'crypto lending', 'borrow against bitcoin', 'bitcoin backed loan', 'DeFi lending', 'crypto loan LTV');
   }
 
+  if (titleLower.includes('prediction market')) {
+    contentKeywords.push('prediction markets', 'event contracts', 'prediction market comparison');
+  }
+
   // Launchpad detection
   if (titleLower.includes('launchpad')) {
     contentKeywords.push('token launchpad', 'how to launch a token', 'pump.fun alternatives', 'bonding curve', 'Raydium LaunchLab', 'meme coin launchpad');
@@ -268,10 +273,10 @@ export function markdownToPlainText(content: string): string {
     .replace(/```[\s\S]*?```/g, '')
     // Remove inline code
     .replace(/`([^`]+)`/g, '$1')
+    // Remove images before links, otherwise the link pass leaves a stray "!".
+    .replace(/!\[([^\]]*)\]\([^\)]+\)/g, '')
     // Convert markdown links to text
     .replace(/\[([^\]]+)\]\([^\)]+\)/g, '$1')
-    // Remove images
-    .replace(/!\[([^\]]*)\]\([^\)]+\)/g, '')
     // Remove headers but keep text
     .replace(/^#{1,6}\s+(.+)$/gm, '$1')
     // Remove bold/italic

@@ -34,14 +34,14 @@ A perp DEX lets you trade perpetual futures from your own wallet, without a cent
 | Column | Meaning |
 |--------|---------|
 | **Chain** | Where the venue settles, or where it takes deposits when settlement is not documented |
-| **Model** | Order book: a central limit order book. Pool: trades against a liquidity vault at an oracle price. RFQ: quotes from market makers |
+| **Model** | Order book: a central limit order book. Pool: trades against a liquidity vault at an oracle price. RFQ: quotes from market makers. Hybrid and Order book + vault: the venue's docs describe an order book and a liquidity pool |
 | **Taker / Maker** | Base-tier perp fee for the lowest volume tier. A negative maker fee is a rebate |
 | **Max Leverage (BTC)** | Highest leverage on the BTC perp in the venue's docs or market API |
 | **US Users** | ❌ The venue's terms bar US persons. ? We could not confirm either way |
 | **Airdrop** | Status only, read on December 6, 2026 from each venue's docs or press coverage (links under [Sources](#sources)); not a promise of any reward. **Points live**: a points programme is open and no token is announced. **Announced**: a token and airdrop are announced but the token has not launched. **Token live**: the token has launched; the brackets say what we found on its airdrop. **Points ended**: past seasons closed, nothing new found. **None stated**: no token or points programme found. **?**: sources conflict or none found |
 | **Open Interest** | Total open positions on December 5, 2026, from [PerpDexList](https://perpdexlist.com/exchanges). It moves daily. Observation times, windows and scope for every figure are in `perp_metrics.json`; open interest and volume were read on different days, so we show no turnover ratio or ranking by volume. |
 | **24h Volume** | Notional traded in the 24 hours before December 6, 2026 (about 05:45 UTC), from each venue's page on [PerpDexList](https://perpdexlist.com/exchanges). It moves hourly. **N/A**: the figure failed a check in `scripts/validate_perp_metrics.js` and is withheld. |
-| **?** | Not stated on the official pages we could read on December 5, 2026 |
+| **?** | Not stated on the official pages we could read on December 5, 2026, or the official sources conflict (see Notes) |
 
 **Notes:**
 - † tradeXYZ is a market deployer on Hyperliquid (HIP-3) and lists stocks, indices and commodities, not BTC. Markets in "growth mode" charge a tenth of these fees (0.009% taker, 0.003% maker).
@@ -49,7 +49,7 @@ A perp DEX lets you trade perpetual futures from your own wallet, without a cent
 - § Veranta (renamed from Avantis) charges the side that adds to the open-interest imbalance 0.045% and the side that reduces it 0.001%. Its fee-schedule page swaps the maker and taker labels, so we leave Maker open.
 - ¶ Hibachi's docs give 7x to 20x leverage tiers; its market API returns 30x for BTC.
 - ‖ Vest's PerpDexList page showed $8.15B of 24h volume (113x its open interest) with 0 markets tracked. Independent trackers show roughly $35–53M a day. We cannot confirm either, so open interest and volume are N/A until a source with a matching timestamp backs a figure.
-- Hyperliquid Core is the default Hyperliquid dex (`""`), without HIP-3 deployers. Its open interest ($5.40B on Dec 5; the Hyperliquid API showed $6.04B on Dec 6) fits core only, so tradeXYZ (dex `xyz`, $3.96B on the API) is a separate row. Never add the two as if neither contained the other.
+- Hyperliquid Core is the default Hyperliquid dex (`""`), without HIP-3 deployers. Its open interest ($5.40B on Dec 5; the Hyperliquid API showed $6.04B on Dec 6) fits core only, so tradeXYZ (dex `xyz`, $3.96B on the API) is a separate row. The rows do not overlap, but their sum is still not a full Hyperliquid total, because other HIP-3 deployers are left out.
 - Airdrop status is a snapshot of public information on December 6, 2026. Venues change their programmes without notice, and several sources are press or aggregator pages, so check the venue's own channels. Points programmes do not guarantee a token.
 - Fees exclude funding payments, gas and spread. Fee tiers drop with 30-day volume on most venues.
 
@@ -59,7 +59,7 @@ A perp DEX lets you trade perpetual futures from your own wallet, without a cent
 - **Lowest fees:** Variational (0% on both sides), Lighter (0% on regular orders on the standard account) and Paradex (0% for Retail). Among venues that charge fees, Vest Markets lists the lowest standard taker fee at 0.01%. tradeXYZ markets in growth mode charge 0.009%.
 - **Stocks and indices:** tradeXYZ and Ondo Perps.
 - **On Solana:** Pacifica and Phoenix. **On Base:** Veranta, and Gains Network among others. **On Arbitrum:** Variational, GMX, Gains Network.
-- **Pool-based (no order book):** GMX, Gains Network and Veranta trade against a vault at an oracle price, so there is no spread from an order book. Fees are charged on open and close.
+- **Pool-based (no order book):** GMX, Gains Network and Veranta trade against a vault at an oracle price, so there is no order book spread. Fees are charged on open and close, and Gains Network adds a spread to its fee.
 - **US users:** 9 of the 20 bar US persons in their terms, and none of the rest confirmed US access on the pages we read.
 
 Perpetual futures use leverage. A position is closed automatically (liquidated) when its margin runs out.

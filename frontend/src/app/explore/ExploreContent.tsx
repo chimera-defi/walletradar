@@ -64,11 +64,15 @@ function isViewMode(value: string | null): value is ViewMode {
   return value === 'grid' || value === 'table';
 }
 
+// Retired ids that old links still carry (data/card-lifecycle.json aliases). cryptospend now means the AU program only.
+const ID_ALIASES: Record<string, string> = { cryptospend: 'wayex-au' };
+
 function parseSelectedIds(value: string | null, validIds: Set<string>): string[] {
   if (!value) return [];
   const ids = value
     .split(',')
     .map((id) => id.trim())
+    .map((id) => (validIds.has(id) ? id : ID_ALIASES[id] ?? id))
     .filter((id) => id.length > 0 && validIds.has(id));
 
   const uniqueIds: string[] = [];

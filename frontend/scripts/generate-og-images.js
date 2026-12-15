@@ -768,6 +768,28 @@ function generateHowItWorksImage() {
 /**
  * Main execution
  */
+function generatePredictionMarketsImage() {
+  const canvas = createCanvas(WIDTH, HEIGHT);
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#0f172a';
+  ctx.fillRect(0, 0, WIDTH, HEIGHT);
+  drawBranding(ctx);
+  ctx.fillStyle = COLORS.text;
+  ctx.font = 'bold 42px Arial, sans-serif';
+  ctx.fillText('Prediction Markets Comparison', 50, 160);
+  ctx.fillStyle = COLORS.textMuted;
+  ctx.font = '20px Arial, sans-serif';
+  ctx.fillText('Compare type, collateral, access and status', 50, 195);
+  drawTable(ctx, ['Venue', 'Type', 'Chain'], [
+    ['Polymarket', 'On-chain order book', 'Polygon'],
+    ['Kalshi', 'Exchange', 'US'],
+    ['Manifold', 'Play-money', 'n/a'],
+    ['Limitless', 'On-chain', 'Base'],
+  ], 230);
+  drawFooter(ctx, [{ value: '8', label: 'Venues' }, { value: 'Unscored', label: 'Comparison' }]);
+  return canvas;
+}
+
 async function main() {
   if (process.argv.includes('--only=how-wallet-radar-works')) {
     const articleDir = path.join(OUTPUT_DIR, 'og', 'articles');
@@ -790,6 +812,7 @@ async function main() {
   saveCanvas(generateCryptoCardsImage(), 'og-crypto-cards-table.png');
   saveCanvas(generateRampsImage(), 'og-ramps-table.png');
   saveCanvas(generateQRPaymentsImage(), 'og-qr-payments-table.png');
+  saveCanvas(generatePredictionMarketsImage(), 'og-prediction-markets-table.png');
 
   console.log('\n📰 Generating article images...');
   saveCanvas(generateHowItWorksImage(), 'og/articles/how-wallet-radar-works.png');

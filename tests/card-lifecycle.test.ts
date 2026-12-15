@@ -1,0 +1,114 @@
+import { describe, expect, it, vi } from 'vitest';
+import { createRequire } from 'node:module';
+import fs from 'node:fs';
+import path from 'node:path';
+import { estimateEarnings } from '../frontend/src/lib/card-economics';
+
+const require = createRequire(import.meta.url);
+const { resolveLifecycle, prepareCardRow, resolveAlias, validateLifecycle } = require('../frontend/src/lib/card-lifecycle.js');
+const { computeCardScore, assignRecommendationBands } = require('../frontend/src/lib/scoring.js');
+const { splitRow } = require('../frontend/src/lib/table-parse.js');
+const { processAllTables } = require('../scripts/sync_table_scores.js');
+
+const root = path.resolve(__dirname, '..');
+const data = JSON.parse(fs.readFileSync(path.join(root, 'data', 'card-lifecycle.json'), 'utf8'));
+const table = fs.readFileSync(path.join(root, 'data', 'tables', 'CRYPTO_CARDS.md'), 'utf8').split('\n');
+const row = (name: string) => splitRow(table.find((l) => l.startsWith(`| [**${name}**]`) || l.startsWith(`| ~~[**${name}**]`))!);
+
+const BEFORE = new Date('2026-12-20T23:58:59Z');
+const AT = new Date('2026-12-20T23:59:00Z');
+const AFTER = new Date('2026-12-20T23:59:01Z');
+const cardsAt = (asOf: Date) => processAllTables({ asOf }).find((r: { label: string }) => r.label === 'cards');
+
+describe('card lifecycle clock', () => {
+  it('the cutoff is inclusive: 23:58:59 wind-down, 23:59:00 and later discontinued', () => {
+    expect(resolveLifecycle('gnosis-pay', BEFORE, data)).toMatchObject({ closedSignup: true, discontinued: false, label: 'Existing holders only — wind-down' });
+    expect(resolveLifecycle('gnosis-pay', AT, data)).toMatchObject({ closedSignup: true, discontinued: true });
+    expect(resolveLifecycle('gnosis-pay', AFTER, data)).toMatchObject({ discontinued: true });
+  });
+  it('requires an explicit date and ignores cards without an entry; no partner inherits the Gnosis cutoff', () => {
+    expect(() => resolveLifecycle('gnosis-pay', undefined, data)).toThrow();
+    for (const id of ['wayex-au', 'wayex-usd', 'etherfi-cash', 'reap']) expect(resolveLifecycle(id, AFTER, data)).toBeNull();
+  });
+  // Both stored shapes: the Markdown as it is before the cutoff write, and as the weekly refresh writes it after.
+  const stored = row('Gnosis Pay');
+  const plain = (() => { const c = [...stored]; c[0] = c[0].replace(/^~~|~~$/g, ''); c[10] = data.lifecycle['gnosis-pay'].activeStatus; return c; })();
+  const struck = (() => { const c = [...plain]; c[0] = `~~${c[0]}~~`; c[10] = data.lifecycle['gnosis-pay'].discontinuedStatus; return c; })();
+  it.each([['pre-cutoff stored row', plain], ['post-cutoff stored row', struck]])('replays Gnosis identically from the %s: 53 red before the cutoff, 16 red at it', (_n, cells) => {
+    const before = prepareCardRow(cells, BEFORE, data);
+    expect(before.cells).toEqual(plain);
+    expect(computeCardScore(before.cells).score).toBe(53);
+    const after = prepareCardRow(cells, AT, data);
+    expect(after.cells).toEqual(struck);
+    expect(after.cells[10]).toBe('❌ Discontinued 2026-12-20 23:59 UTC');
+    expect(computeCardScore(after.cells)).toMatchObject({ score: 16, recommendation: 'avoid' });
+    expect(prepareCardRow(after.cells, AFTER, data).cells).toEqual(after.cells);
+  });
+  it('sync replay does not depend on the stored shape: a repeat pass is identical, only Gnosis differs between asOf values, and writing at the cutoff is then in sync', () => {
+    const a = cardsAt(AT);
+    const b = cardsAt(AT);
+    expect(a.processedRows.map((r: { line: string }) => r.line)).toEqual(b.processedRows.map((r: { line: string }) => r.line));
+    const pre = cardsAt(BEFORE);
+    const preLine = new Map(pre.processedRows.map((r: { name: string; line: string }) => [r.name, r.line]));
+    const diff = a.processedRows.filter((r: { name: string; line: string }) => r.line !== preLine.get(r.name));
+    expect(diff.map((r: { name: string }) => r.name)).toEqual(['Gnosis Pay']);
+    expect(a.processedRows.find((r: { name: string }) => r.name === 'Gnosis Pay').score).toBe(16);
+    expect(pre.processedRows.find((r: { name: string }) => r.name === 'Gnosis Pay').score).toBe(53);
+  });
+  it('fails clearly on invalid lifecycle metadata and requires every id to have a table row', () => {
+    const bad = (mut: (d: any) => void) => { const d = JSON.parse(JSON.stringify(data)); mut(d); return () => validateLifecycle(d); };
+    expect(() => validateLifecycle(data)).not.toThrow();
+    expect(bad((d) => { d.lifecycle['gnosis-pay'].windDownEndsAt = '2026-12-20'; })).toThrow(/windDownEndsAt/);
+    expect(bad((d) => { delete d.lifecycle['gnosis-pay'].discontinuedNote; })).toThrow(/discontinuedNote/);
+    expect(bad((d) => { d.lifecycle['gnosis-pay'].noticeUrl = 'http://x'; })).toThrow(/https/);
+    expect(bad((d) => { d.lifecycle['gnosis-pay'].applicationStatus = 'close'; })).toThrow(/applicationStatus/);
+    expect(bad((d) => { d.aliases.cryptospend = 'nope'; })).toThrow(/alias/);
+    expect(() => validateLifecycle({})).toThrow();
+    const ids = new Set(table.filter((l) => l.startsWith('| ')).map((l) => require('../frontend/src/lib/card-lifecycle.js').slug(require('../frontend/src/lib/card-lifecycle.js').nameOf(splitRow(l)[0]))));
+    for (const id of [...Object.keys(data.lifecycle), ...Object.keys(data.estimateBlocks)]) expect(ids.has(id), id).toBe(true);
+  });
+  it('a closed 99-point card is never green and never shifts the pool', () => {
+    const open = (score: number) => ({ score, signals: { status: 'active' } });
+    const pool = [10, 40, 60, 70, 80].map(open);
+    const baseline = assignRecommendationBands('cards', pool).recommendations;
+    const withClosed = assignRecommendationBands('cards', [...pool, { score: 99, signals: { status: 'verify', closedSignup: true } }]);
+    expect(withClosed.recommendations.slice(0, 5)).toEqual(baseline);
+    expect(withClosed.recommendations[5]).toBe('avoid');
+    expect(withClosed.bands.eligibleCount).toBe(5);
+  });
+});
+
+describe('real catalog after the 2026-12-11 audit', () => {
+  it('has 64 rows, the audited scores, and 58 cards in the band pool', () => {
+    const { processedRows } = cardsAt(new Date('2026-12-11T00:00:00Z'));
+    expect(processedRows.length).toBe(64);
+    const byName = Object.fromEntries(processedRows.map((r: { name: string; score: number }) => [r.name, r]));
+    expect([byName['EtherFi Cash'], byName['Wayex (AU)'], byName['Reap'], byName['Wayex (USD)'], byName['Gnosis Pay']].map((r) => r.score)).toEqual([83, 61, 60, 59, 53]);
+    expect(byName['EtherFi Cash'].scoreInfo.recommendation).toBe('recommended');
+    expect(byName['Gnosis Pay'].scoreInfo.recommendation).toBe('avoid');
+    const pool = processedRows.filter((r: { scoreInfo: { signals: { status: string; closedSignup?: boolean } } }) => r.scoreInfo.signals.status !== 'inactive' && !r.scoreInfo.signals.closedSignup);
+    expect(pool.length).toBe(58);
+  });
+  it('matches the 7f06b22 baseline except the audited rows and the Coinbase/Uphold band moves', async () => {
+    const cwd = vi.spyOn(process, 'cwd').mockReturnValue(path.join(root, 'frontend'));
+    const { parseCryptoCards } = await import('../frontend/src/lib/wallet-data');
+    cwd.mockRestore();
+    const cards = parseCryptoCards(new Date('2026-12-11T00:00:00Z'));
+    const baseline: { id: string; score: number; rec: string; est: unknown }[] = JSON.parse(fs.readFileSync(path.join(root, 'tests', 'fixtures', 'card-baseline-7f06b22.json'), 'utf8'));
+    expect(new Set(cards.map((c) => c.id)).size).toBe(64);
+    const audited = new Set(['etherfi-cash', 'cryptospend', 'reap', 'gnosis-pay']);
+    const bandMoves = new Set(['coinbase-card', 'uphold-card']);
+    for (const old of baseline) {
+      if (audited.has(old.id)) continue;
+      const now = cards.find((c) => c.id === old.id)!;
+      expect(now.score, old.id).toBe(old.score);
+      expect(estimateEarnings(now, { monthlySpend: 1000, foreignSharePct: 20 }), old.id).toEqual(old.est);
+      if (bandMoves.has(old.id)) expect([old.rec, now.recommendation]).toEqual(['situational', 'recommended']);
+      else expect(now.recommendation, old.id).toBe(old.rec);
+    }
+  });
+  it('keeps the old cryptospend id on the AU program only', () => {
+    expect(resolveAlias('cryptospend', data)).toBe('wayex-au');
+    expect(resolveAlias('wayex-usd', data)).toBe('wayex-usd');
+  });
+});

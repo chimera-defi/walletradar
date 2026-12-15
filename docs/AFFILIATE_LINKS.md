@@ -18,8 +18,4 @@ Every product row in `data/tables/*.md` has an entry (`link: null` until a progr
 `frontend/src/lib/sponsors.json` has three slots: `detail` (end of a product page's sidebar), `explore` (below the results) and `article` (end of an article). `null` shows nothing. To sell one, set it to `{ "name": "...", "text": "...", "url": "https://..." }` and set it back to `null` when the booking ends. It is one text link labelled "Sponsor": no script, image or iframe. A sponsor gets no say in scores, ranks or text.
 
 ## Click counts
-A click on a product or sponsor link requests `/click.txt?h=<host>&p=<place>` from this site. It sets no cookie and sends no identifier. Counts come from the Amplify access log (Amplify console, Monitoring, Access logs, download CSV):
-
-`bun scripts/count_clicks.js <access-log.csv>`
-
-Like any web server log, the Amplify log itself records IP addresses; the script reads only the date, the host and the place.
+Every click on a product or sponsor link (left or middle click) sends a GA4 `product_click` event with `link_domain` and `link_place` (`countClick` in `frontend/src/lib/analytics.ts`). Counts come from GA4: Reports, Engagement, Events, `product_click`, split by those two parameters once each is registered as an event-scoped custom dimension (Admin, Custom definitions). Links inside docs tables also send the `click` event (`event_category` `outbound`, `link_url`, `link_text`). The event carries no personal data from us; GA4's own cookies and collection rules apply.
