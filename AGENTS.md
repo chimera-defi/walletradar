@@ -11,7 +11,7 @@ Static Next.js site (`frontend/`) generated from the markdown comparison tables 
 
 ## Commands (Bun only)
 - Setup/dev: `cd frontend && bun install && bun run dev`
-- Verify, in order: `bun run lint`, `bun run type-check`, `bun run test` (data smoke test), `bun run build`; from the repo root `bunx vitest run tests/`.
+- Verify, in order: `bun run lint`, `bun run type-check`, `bun run test` (data smoke test), `bun run build`; from the repo root `bun install && bunx vitest run tests/`.
 - After editing a score table: `bun scripts/sync_table_scores.js --write`, then re-run the smoke test.
 - Weekly data refresh and merchant feed run from `.github/workflows/`; scripts are in `scripts/`.
 
