@@ -103,9 +103,29 @@ function getMarkdownFiles(): string[] {
   return Object.keys(DOCUMENT_CONFIG);
 }
 
+let cachedDocuments: MarkdownDocument[] | null = null;
+let cachedDocumentsKey = '';
+
+function documentsCacheKey(files: string[]): string {
+  return files
+    .map((filename) => {
+      try {
+        const stat = fs.statSync(path.join(CONTENT_DIR, filename));
+        return `${filename}:${stat.mtimeMs}:${stat.size}`;
+      } catch {
+        return `${filename}:missing`;
+      }
+    })
+    .join('|');
+}
+
 export function getAllDocuments(): MarkdownDocument[] {
   const files = getMarkdownFiles();
-  
+  const key = documentsCacheKey(files);
+  if (cachedDocuments && cachedDocumentsKey === key) {
+    return cachedDocuments.slice();
+  }
+
   const documents = files
     .map((filename) => {
       const filePath = path.join(CONTENT_DIR, filename);
@@ -141,7 +161,9 @@ export function getAllDocuments(): MarkdownDocument[] {
     .filter((doc): doc is MarkdownDocument => doc !== null)
     .sort((a, b) => a.order - b.order);
   
-  return documents;
+  cachedDocuments = documents;
+  cachedDocumentsKey = key;
+  return documents.slice();
 }
 
 export function getDocumentBySlug(slug: string): MarkdownDocument | null {
