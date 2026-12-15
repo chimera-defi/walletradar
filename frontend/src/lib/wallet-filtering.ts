@@ -244,10 +244,10 @@ export function filterCryptoCards(
 
     // No annual fee filter
     if (filters.noAnnualFee !== undefined && filters.noAnnualFee) {
-      // Exact zero only: "$0" / "€0" / "Free" with optional parenthetical notes.
-      // A range like "$0-$199/yr" or "$0.50" is not free.
-      const base = card.annualFee.trim().toLowerCase().replace(/\s*\([^)]*\)\s*$/, '').trim();
-      const isFree = base === 'free' || /^(?:[$€£]\s*)?0(?:\.0+)?%?$/.test(base);
+      // Check if annual fee is $0, €0, £0, or "0" or "Free"
+      const feeValue = card.annualFee.toLowerCase();
+      const isFree = feeValue.includes('$0') || feeValue.includes('€0') || feeValue.includes('£0') || 
+                     feeValue === '0' || feeValue === 'free' || feeValue === '$0' || feeValue === '0%';
       if (!isFree) return false;
     }
 

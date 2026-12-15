@@ -43,7 +43,7 @@ What you get:
 | Lending | 15 | DeFi protocols and centralised crypto lenders, unscored, counted apart from the 162 (added 2026-12-05) |
 | Launchpads | 8 | Token launchpads, unscored, counted apart from the 162 (added 2026-12-05) |
 
-Counts are table rows as of 2026-11-19, including discontinued and partial-data rows. QR payment providers are in [QR_PAYMENTS.md](./data/tables/QR_PAYMENTS.md).
+Counts are table rows as of 2026-12-05, including discontinued and partial-data rows. QR payment providers are in [QR_PAYMENTS.md](./data/tables/QR_PAYMENTS.md).
 
 Note: the dataset files moved to `data/tables/` and ABOUT, DATA_SOURCES and GLOSSARY to `docs/site/` (MERCHANT_FEED to `docs/`), so GitHub deep links to their old root paths no longer resolve.
 
@@ -77,7 +77,7 @@ Some provider sites block automated checks (403, 429, timeout). A headless Chrom
 
 ## Get started
 
-Needs Node.js 22 and Bun 1.3+.
+Needs Node.js 22, Bun 1.3+ and python3 (for `bun run start`).
 
 ```bash
 git clone https://github.com/chimera-defi/walletradar.git
@@ -105,7 +105,7 @@ bun run start
 | `bun run generate-image-sizes` | Record article image dimensions (run after changing an article image) |
 | `bun run check-links` | Check internal links, assets and anchors in `out/` |
 
-From the repo root, run `bunx vitest run tests/` for the unit tests.
+From the repo root, run `bun install && bunx vitest run tests/` for the unit tests.
 
 ## Project structure
 
