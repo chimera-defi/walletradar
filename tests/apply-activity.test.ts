@@ -13,6 +13,9 @@ const entries = [
 it('formats ISO dates like the tables', () => {
   expect(fmtDate('2026-10-07')).toBe('Oct 7, 2026');
   expect(fmtDate('?')).toBeNull();
+  expect(fmtDate('2026-13-45')).toBeNull();
+  expect(fmtDate('2026-02-30')).toBeNull();
+  expect(fmtDate('2024-02-29')).toBe('Feb 29, 2024');
 });
 
 it('rewrites status cells by repo and keeps their style and notes', () => {
@@ -37,4 +40,10 @@ it('joins by bold name in a metrics table without repo links', () => {
   const doc = '| Wallet | Last Commit | Stars | Issues | Ratio |\n|---|---|---|---|---|\n| **Rabby** | Oct 15, 2026 | 1,914 | 140 | 7.3% |\n| **Phantom** | Private | - | - | - |';
   const { text } = applyToMarkdown(doc, entries);
   expect(text.split('\n').slice(2)).toEqual(['| **Rabby** | Nov 5, 2026 | 1,931 | 159 | 8.2% |', '| **Phantom** | Private | - | - | - |']);
+});
+
+it('leaves Last Commit unchanged when the feed has an impossible date', () => {
+  const doc = '| Wallet | Last Commit | Active |\n|---|---|---|\n| **Rabby** | Oct 15, 2026 | ✅ |';
+  const { text } = applyToMarkdown(doc, [{ wallet: 'Rabby', repo: 'RabbyHub/Rabby', lastCommit: '2026-13-45', daysAgo: 4, stars: 1, issues: 1, status: '✅' }]);
+  expect(text).toBe(doc);
 });
