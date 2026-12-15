@@ -59,8 +59,9 @@ export function trackCopyLink(url: string): void {
   safeGtag('event', 'copy_link', { link_url: url });
 }
 
-/** Count a product click through the static hosting access log. */
+/** Count a product or sponsor click: a GA4 event, plus the static hosting access log. */
 export async function countClick(host: string, place: string): Promise<void> {
+  safeGtag('event', 'product_click', { link_domain: host, link_place: place });
   const query = new URLSearchParams({ h: host, p: place });
   try {
     await fetch(`/click.txt?${query}`, {
