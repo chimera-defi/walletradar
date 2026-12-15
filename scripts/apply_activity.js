@@ -32,12 +32,21 @@ const KEEP_STATUS = {
 
 const fmtDate = (iso) => {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
-  return m ? `${MONTHS[Number(m[2]) - 1]} ${Number(m[3])}, ${m[1]}` : null;
+  if (!m) return null;
+  const year = Number(m[1]);
+  const month = Number(m[2]);
+  const day = Number(m[3]);
+  const d = new Date(Date.UTC(year, month - 1, day));
+  if (d.getUTCFullYear() !== year || d.getUTCMonth() !== month - 1 || d.getUTCDate() !== day) return null;
+  return `${MONTHS[month - 1]} ${day}, ${year}`;
 };
 const num = (v) => (/^\d+$/.test(String(v)) ? Number(v) : null);
 
 function loadEntries(file) {
-  return JSON.parse(fs.readFileSync(path.join(ROOT, file), 'utf8')).wallets || [];
+  const target = path.isAbsolute(file) ? file : path.join(ROOT, file);
+  const data = JSON.parse(fs.readFileSync(target, 'utf8'));
+  if (!data || !Array.isArray(data.wallets)) throw new Error(`${file}: wallets must be an array`);
+  return data.wallets;
 }
 
 /** Swap the leading status token, keeping its style (bare emoji or "emoji Label") and any note after it. */
@@ -113,4 +122,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { applyToMarkdown, fmtDate };
+module.exports = { applyToMarkdown, fmtDate, loadEntries };

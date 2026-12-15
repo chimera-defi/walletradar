@@ -47,3 +47,17 @@ it('ignores malformed rows and entries instead of throwing', () => {
   expect(out.text.split('\n')[4]).toBe('| only | two |');
   expect(applyToMarkdown(doc, null as any).changed).toBe(0);
 });
+
+it('rejects impossible ISO dates and malformed activity JSON roots', () => {
+  expect(fmtDate('2026-13-01')).toBeNull();
+  expect(fmtDate('2026-02-31')).toBeNull();
+  expect(fmtDate('2026-00-10')).toBeNull();
+  expect(fmtDate('2024-02-29')).toBe('Feb 29, 2024');
+  const fs = require('node:fs') as typeof import('node:fs');
+  const os = require('node:os') as typeof import('node:os');
+  const path = require('node:path') as typeof import('node:path');
+  const { loadEntries } = require('../scripts/apply_activity.js');
+  const f = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'act-')), 'bad.json');
+  fs.writeFileSync(f, '{"wallets":{}}');
+  expect(() => loadEntries(f)).toThrow(/wallets must be an array/);
+});
