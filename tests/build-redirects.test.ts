@@ -38,6 +38,14 @@ describe('build-redirects path handling', () => {
     fs.rmSync(path.dirname(frontend), { recursive: true, force: true });
   });
 
+  it.each(['/\t/evil.example/', '/%09/evil.example/', '/\\evil.example/'])('refuses a redirect target with control or backslash characters: %j', (to) => {
+    const { result, frontend } = runRedirects([{ from: '/old/', to }]);
+    expect(result.status).not.toBe(0);
+    expect(result.stderr).toMatch(/must be local paths/);
+    expect(fs.existsSync(path.join(frontend, 'out', 'old', 'index.html'))).toBe(false);
+    fs.rmSync(path.dirname(frontend), { recursive: true, force: true });
+  });
+
   it('still builds a normal stub and Amplify rule', () => {
     const { result, frontend } = runRedirects([{ from: '/old/', to: '/victim/#details' }]);
     expect(result.status).toBe(0);

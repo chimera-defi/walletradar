@@ -19,7 +19,7 @@ const pagePath = (p) => {
 };
 function safeRedirectPath(value) {
   if (typeof value !== 'string' || !value.startsWith('/') || value.startsWith('//')) return false;
-  if (/[\\\0\r\n]/.test(value)) return false;
+  if (/[\u0000-\u001f\u007f\\]/.test(value)) return false;
   const pathPart = value.split('#')[0].split('?')[0];
   let decoded;
   try {
@@ -27,7 +27,7 @@ function safeRedirectPath(value) {
   } catch {
     return false;
   }
-  if (!decoded.startsWith('/') || decoded.startsWith('//') || decoded.includes('\\')) return false;
+  if (!decoded.startsWith('/') || decoded.startsWith('//') || /[\u0000-\u001f\u007f\\]/.test(decoded)) return false;
   return !decoded.split('/').some((segment) => segment === '.' || segment === '..');
 }
 const errors = [];
