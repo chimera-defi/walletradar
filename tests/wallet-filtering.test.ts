@@ -4,7 +4,7 @@
  */
 import path from 'path';
 import { describe, expect, it, vi } from 'vitest';
-import type { SoftwareWallet, HardwareWallet } from '../frontend/src/types/wallets';
+import type { SoftwareWallet, HardwareWallet, CryptoCard } from '../frontend/src/types/wallets';
 import {
   filterSoftwareWallets,
   filterHardwareWallets,
@@ -229,5 +229,18 @@ describe('sortWallets', () => {
     const original = [...wallets];
     sortWallets(wallets, 'score', 'asc');
     expect(wallets).toEqual(original);
+  });
+});
+
+describe('filterCryptoCards noAnnualFee', () => {
+  const card = (annualFee: string) => ({
+    name: 'Card', provider: 'Card', bestFor: 'x', score: 70, cardType: 'debit', custody: 'self',
+    regionCodes: ['US'], businessSupport: 'no', annualFee, cashBackMax: 2, status: 'active',
+    lastVerified: '2026-12-01',
+  } as unknown as CryptoCard);
+  it('keeps only cards whose maximum annual fee is zero', () => {
+    const cards = [card('$0'), card('€0'), card('$0 ($10 activation)'), card('$0-$199/yr'), card('$0-$25/mo'), card('TBD'), card('$0.50')];
+    expect(filterCryptoCards(cards, { noAnnualFee: true }).map(c => c.annualFee))
+      .toEqual(['$0', '€0', '$0 ($10 activation)']);
   });
 });
