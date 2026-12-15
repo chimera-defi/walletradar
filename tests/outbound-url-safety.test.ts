@@ -15,4 +15,17 @@ describe('resolveOutbound unsafe schemes', () => {
     expect(result.host).toBe('');
     expect(result.sponsored).toBe(false);
   });
+
+  it.each([
+    '//evil.example/',
+    ' //evil.example/',
+    '/\t/evil.example/',
+    '/\\evil.example/',
+    '\\\\evil.example/',
+  ])('does not return a protocol-relative href for %j', (href) => {
+    const result = resolveOutbound(href);
+    expect(result.href).toBe('');
+    expect(result.host).toBe('');
+    expect(result.sponsored).toBe(false);
+  });
 });
