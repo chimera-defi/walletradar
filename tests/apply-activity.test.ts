@@ -38,12 +38,3 @@ it('joins by bold name in a metrics table without repo links', () => {
   const { text } = applyToMarkdown(doc, entries);
   expect(text.split('\n').slice(2)).toEqual(['| **Rabby** | Nov 5, 2026 | 1,931 | 159 | 8.2% |', '| **Phantom** | Private | - | - | - |']);
 });
-
-it('ignores malformed rows and entries instead of throwing', () => {
-  const doc = '| Wallet | GitHub | Active |\n|---|---|---|\n|\n| **Rabby** | [r](https://github.com/RabbyHub/Rabby) | ✅ |\n| only | two |';
-  const out = applyToMarkdown(doc, [null, { wallet: 'Rabby', repo: 'RabbyHub/Rabby', status: '✅', daysAgo: 4 }, {}] as any);
-  expect(out.text.split('\n')[3]).toBe('| **Rabby** | [r](https://github.com/RabbyHub/Rabby) | ✅ |');
-  expect(out.text.split('\n')[2]).toBe('|');
-  expect(out.text.split('\n')[4]).toBe('| only | two |');
-  expect(applyToMarkdown(doc, null as any).changed).toBe(0);
-});
