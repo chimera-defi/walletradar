@@ -18,8 +18,6 @@ Every product row in `data/tables/*.md` has an entry (`link: null` until a progr
 `frontend/src/lib/sponsors.json` has three slots: `detail` (end of a product page's sidebar), `explore` (below the results) and `article` (end of an article). `null` shows nothing. To sell one, set it to `{ "name": "...", "text": "...", "url": "https://..." }` and set it back to `null` when the booking ends. It is one text link labelled "Sponsor": no script, image or iframe. A sponsor gets no say in scores, ranks or text.
 
 ## Click counts
-A click on a product or sponsor link requests `/click.txt?h=<host>&p=<place>` from this site. It sets no cookie and sends no identifier. Counts come from the Amplify access log (Amplify console, Monitoring, Access logs, download CSV):
+A click on a product or sponsor link sends a GA4 `click` event (`event_category` `outbound`, with `link_url` and `link_text`; `frontend/src/lib/analytics.ts`, `trackOutboundLink`) to the site's Google Analytics property. Counts come from GA4: Reports, Engagement, Events, `click`, split by `link_url`. No cookie is set by us and no identifier is sent by us; GA4 applies its own collection rules.
 
-`bun scripts/count_clicks.js <access-log.csv>`
-
-Like any web server log, the Amplify log itself records IP addresses; the script reads only the date, the host and the place.
+The site no longer runs on Amplify, so the old access-log count (`bun scripts/count_clicks.js <access-log.csv>`, from the `/click.txt` request) has no new data; it stays for logs saved before the move.
