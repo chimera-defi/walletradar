@@ -80,6 +80,10 @@ describe('estimateEarnings', () => {
     expect(estimateEarnings(tiered, { monthlySpend: 1000, foreignSharePct: 0 })).toMatchObject({ best: 120, conservative: -120 });
     expect(estimateEarnings(tiered, { monthlySpend: 10000, foreignSharePct: 0 })).toMatchObject({ best: 2040, conservative: 1200 });
   });
+  it('pairs an annual paid tier instead of mixing the free rate with the paid fee', () => {
+    const tiered = { ...card, cashBack: '1-3%', annualFee: '$0-$199/yr', bestFor: 'Virtual 1% free, metal 3% at $199/yr' };
+    expect(estimateEarnings(tiered, { monthlySpend: 1000, foreignSharePct: 0 })).toMatchObject({ kind: 'range', best: 161, conservative: 120 });
+  });
   it.each([
     { cashBack: '0-4.5%', bestFor: 'CRO stakers' },
     { cashBack: '2%', bestFor: 'cashback capped at an undisclosed amount' },
@@ -124,10 +128,14 @@ describe('real CRYPTO_CARDS.md cells', () => {
     const cwd = vi.spyOn(process, 'cwd').mockReturnValue(path.resolve(__dirname, '../frontend'));
     const { parseCryptoCards } = await import('../frontend/src/lib/wallet-data');
     cwd.mockRestore();
-    const count = parseCryptoCards().filter(card =>
+    const cards = parseCryptoCards();
+    const count = cards.filter(card =>
       estimateEarnings(card, { monthlySpend: 1000, foreignSharePct: 20 }).kind === 'range'
     ).length;
     expect(count).toBeGreaterThanOrEqual(22);
+    const metaMask = cards.find(card => card.name === 'MetaMask Card');
+    expect(metaMask && estimateEarnings(metaMask, { monthlySpend: 1000, foreignSharePct: 0 }))
+      .toMatchObject({ kind: 'range', best: 161, conservative: 120 });
   });
   it('never throw', () => {
     const lines = fs.readFileSync(path.join(__dirname, '..', 'data', 'tables', 'CRYPTO_CARDS.md'), 'utf8').split('\n');

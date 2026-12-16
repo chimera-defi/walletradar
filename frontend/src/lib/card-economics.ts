@@ -106,8 +106,9 @@ export function estimateEarnings(card: EarningsCard, input: EarningsInput): Earn
   if (!fx) return { kind: 'uncomputable', reason: 'FX fee is TBD or not a plain rate' };
 
   const terms = `${card.cashBack} ${card.bestFor ?? ''}`;
-  // The table's Basic/Plus wording pairs each rate with its actual plan fee.
-  const plans = /Basic\s+(\d+(?:\.\d+)?)%\s+free,\s*Plus\s+(\d+(?:\.\d+)?)%\s+at\s+\$(\d+(?:\.\d+)?)\/mo/i.exec(terms);
+  // Explicit two-tier wording pairs each rate with its actual plan fee, monthly or yearly.
+  const plans = /(?:\b[\w-]+\s+)?(\d+(?:\.\d+)?)%\s+free,\s*(?:\b[\w-]+\s+)?(\d+(?:\.\d+)?)%\s+at\s+\$(\d+(?:\.\d+)?)\s*\/\s*(mo|yr)/i.exec(terms);
+  const planFeeYearly = plans ? Number(plans[3]) * (plans[4].toLowerCase() === 'mo' ? 12 : 1) : null;
   const cap = /(?:cashback|rewards?)\s+capped\s+at\s+\$(\d+(?:\.\d+)?)\s*\/\s*(mo|yr)/i.exec(terms);
   const hasConditions = /\b(?:cap(?:ped|s)?|tiers?|tiered|stak\w*|M-Score|limit\w*)\b|\bmax\s+\$|\b(?:on|per|first)\s+\$\d/i.test(terms);
   if ((hasConditions && !plans && !cap) || (/\b(?:tiers?|tiered)\b/i.test(terms) && !plans) ||
@@ -118,7 +119,7 @@ export function estimateEarnings(card: EarningsCard, input: EarningsInput): Earn
     return { kind: 'uncomputable', reason: 'Cashback spend conditions are incomplete' };
   }
   if (plans && (Number(plans[1]) !== rate.min || Number(plans[2]) !== rate.max ||
-      fee.min !== 0 || Math.abs(fee.max - Number(plans[3]) * 12) > 0.001)) {
+      fee.min !== 0 || planFeeYearly === null || Math.abs(fee.max - planFeeYearly) > 0.001)) {
     return { kind: 'uncomputable', reason: 'Cashback and fee tiers do not match' };
   }
   // A cap must be a USD reward cap with an explicit period. Other cap wording is ambiguous.
@@ -131,8 +132,8 @@ export function estimateEarnings(card: EarningsCard, input: EarningsInput): Earn
     const gross = yearly * pct / 100;
     return cap ? Math.min(gross, Number(cap[1]) * (cap[2].toLowerCase() === 'mo' ? 12 : 1)) : gross;
   };
-  const tierValues = plans
-    ? [reward(Number(plans[1])), reward(Number(plans[2])) - Number(plans[3]) * 12]
+  const tierValues = plans && planFeeYearly !== null
+    ? [reward(Number(plans[1])), reward(Number(plans[2])) - planFeeYearly]
     : [reward(rate.max) - fee.min, reward(rate.min ?? 0) - fee.max];
   const best = Math.max(...tierValues) - foreign * fx.min / 100;
   const conservative = Math.min(...tierValues) - foreign * fx.max / 100;
