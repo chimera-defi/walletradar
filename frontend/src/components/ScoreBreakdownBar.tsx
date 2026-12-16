@@ -106,3 +106,5 @@ export function ScoreBreakdownBar({
     </div>
   );
 }
+
+export default ScoreBreakdownBar;

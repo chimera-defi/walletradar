@@ -992,3 +992,5 @@ export function ComparisonTool({
     </div>
   );
 }
+
+export default ComparisonTool;

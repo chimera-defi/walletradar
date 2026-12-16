@@ -21,6 +21,14 @@ ALLOWED_CURRENCIES = ("USD", "EUR")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 
+def slugify(value: str) -> str:
+    value = re.sub(r"\*\*|__", "", value)
+    value = re.sub(r"\[[^\]]+\]\([^\)]+\)", lambda m: re.sub(r"\[(.*?)\]\(.*\)", r"\1", m.group(0)), value)
+    value = re.sub(r"<[^>]+>", "", value)
+    value = re.sub(r"[^a-zA-Z0-9]+", "-", value).strip("-")
+    return value.lower()
+
+
 def parse_hardware_wallet_names() -> set[str]:
     content = HARDWARE_TABLE.read_text(encoding="utf-8").splitlines()
     names: set[str] = set()
