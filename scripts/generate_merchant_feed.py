@@ -13,8 +13,6 @@ import json
 import html
 import os
 import re
-import sys
-import tempfile
 from pathlib import Path
 from typing import List, Dict, Any
 
@@ -25,8 +23,6 @@ TABLE_FILES = {
     "hardware": BASE_DIR / "data" / "tables" / "HARDWARE_WALLETS.md",
 }
 PRICING_FILE = BASE_DIR / "data" / "merchant_pricing.json"
-# Keep in sync with validate_merchant_feed.py: Merchant Center accepts the currencies we verify.
-SUPPORTED_CURRENCIES = ("USD", "EUR")
 
 
 def slugify(value: str) -> str:
@@ -54,12 +50,7 @@ def parse_table(lines: List[str]) -> List[Dict[str, str]]:
     if header_idx is None:
         return []
 
-    if header_idx + 1 >= len(lines) or not re.match(r"^\s*\|[\s:|-]+\|\s*$", lines[header_idx + 1]):
-        raise ValueError("malformed table: missing separator row")
     header = [h.strip() for h in lines[header_idx].strip().strip("|").split("|")]
-    separator = [c.strip() for c in lines[header_idx + 1].strip().strip("|").split("|")]
-    if len(separator) != len(header) or not all(re.match(r"^:?-+:?$", c) for c in separator):
-        raise ValueError("malformed table: invalid separator row")
     rows = []
     for line in lines[header_idx + 2 :]:
         if not line.strip().startswith("|"):
@@ -74,10 +65,7 @@ def parse_table(lines: List[str]) -> List[Dict[str, str]]:
 def load_pricing(path: Path = PRICING_FILE) -> Dict[str, Dict[str, Any]]:
     if not path.exists():
         return {}
-    data = json.loads(path.read_text(encoding="utf-8"))
-    if not isinstance(data, dict):
-        raise ValueError("pricing file must contain a JSON object")
-    return data
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
 AVAILABILITY_VALUES = {"in stock", "out of stock", "preorder", "backorder"}
@@ -99,10 +87,10 @@ def build_item(row: Dict[str, str], pricing: Dict[str, Dict[str, Any]]) -> Dict[
         return None
     name = raw_name.replace("~~", "").strip()
     price_entry = pricing.get(name)
-    if not isinstance(price_entry, dict):
+    if not price_entry:
         return None
     price_value = price_entry.get("price", "")
-    if not isinstance(price_value, str) or not price_value.endswith(SUPPORTED_CURRENCIES):
+    if not price_value.endswith("USD"):
         return None
     slug = slugify(name)
     url = f"{BASE_URL}/docs/hardware-wallets#{slug}"
@@ -126,29 +114,20 @@ def build_item(row: Dict[str, str], pricing: Dict[str, Dict[str, Any]]) -> Dict[
 
 def write_feed(items: List[Dict[str, str]], output_path: Path) -> None:
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    fd, tmp_name = tempfile.mkstemp(prefix=f".{output_path.name}.", suffix=".tmp", dir=output_path.parent)
-    try:
-        with os.fdopen(fd, "w", encoding="utf-8") as f:
-            f.write("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n")
-            f.write("<rss version=\"2.0\" xmlns:g=\"http://base.google.com/ns/1.0\">\n")
-            f.write("  <channel>\n")
-            f.write("    <title>Wallet Radar Merchant Feed</title>\n")
-            f.write(f"    <link>{html.escape(BASE_URL)}</link>\n")
-            f.write("    <description>Wallet Radar product feed for hardware wallets.</description>\n")
-            for item in items:
-                f.write("    <item>\n")
-                for key, value in item.items():
-                    f.write(f"      <g:{key}>{html.escape(value)}</g:{key}>\n")
-                f.write("    </item>\n")
-            f.write("  </channel>\n")
-            f.write("</rss>\n")
-        os.replace(tmp_name, output_path)
-    except Exception:
-        try:
-            os.unlink(tmp_name)
-        except FileNotFoundError:
-            pass
-        raise
+    with output_path.open("w", encoding="utf-8") as f:
+        f.write("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n")
+        f.write("<rss version=\"2.0\" xmlns:g=\"http://base.google.com/ns/1.0\">\n")
+        f.write("  <channel>\n")
+        f.write("    <title>Wallet Radar Merchant Feed</title>\n")
+        f.write(f"    <link>{html.escape(BASE_URL)}</link>\n")
+        f.write("    <description>Wallet Radar product feed for hardware wallets.</description>\n")
+        for item in items:
+            f.write("    <item>\n")
+            for key, value in item.items():
+                f.write(f"      <g:{key}>{html.escape(value)}</g:{key}>\n")
+            f.write("    </item>\n")
+        f.write("  </channel>\n")
+        f.write("</rss>\n")
 
 
 def main() -> None:
@@ -158,23 +137,19 @@ def main() -> None:
     args = parser.parse_args()
 
     items: List[Dict[str, str]] = []
-    try:
-        pricing = load_pricing(Path(args.pricing))
-        for _, path in TABLE_FILES.items():
-            content = path.read_text(encoding="utf-8").splitlines()
-            rows = parse_table(content)
-            for row in rows:
-                if not row.get("Wallet"):
-                    continue
-                item = build_item(row, pricing)
-                if item:
-                    items.append(item)
+    pricing = load_pricing(Path(args.pricing))
+    for _, path in TABLE_FILES.items():
+        content = path.read_text(encoding="utf-8").splitlines()
+        rows = parse_table(content)
+        for row in rows:
+            if not row.get("Wallet"):
+                continue
+            item = build_item(row, pricing)
+            if item:
+                items.append(item)
 
-        output_path = Path(args.output)
-        write_feed(items, output_path)
-    except (OSError, ValueError, json.JSONDecodeError) as exc:
-        print(f"Error: {exc}", file=sys.stderr)
-        raise SystemExit(2)
+    output_path = Path(args.output)
+    write_feed(items, output_path)
 
 
 

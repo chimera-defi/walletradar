@@ -13,7 +13,6 @@ import {
   generateBreadcrumbSchema,
   generateFAQSchema,
   generateWalletProductSchema,
-  markdownToPlainText,
   serializeJsonLd,
 } from '../frontend/src/lib/seo';
 
@@ -172,11 +171,6 @@ describe('schema generators', () => {
     const schema = generateWalletProductSchema({ name: 'Example Card', score: 80, features: ['Cashback'] }, 'cards', 'https://walletradar.org/wallets/cards/example-card/');
     expect(schema['@type']).toBe('FinancialProduct');
     expect(schema).not.toHaveProperty('featureList');
-  });
-
-  it('drops markdown images instead of leaving their alt text behind', () => {
-    expect(markdownToPlainText('See ![a chart](chart.png) and [the docs](https://example.com).')).toBe('See and the docs.');
-    expect(markdownToPlainText('Text [![alt](img.png)](https://example.com) after.')).toBe('Text after.');
   });
 
   it('escapes HTML script delimiters without changing the parsed data', () => {

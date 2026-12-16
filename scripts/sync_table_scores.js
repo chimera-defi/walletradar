@@ -3,6 +3,7 @@
 
 const fs = require('fs');
 const path = require('path');
+
 const {
   SCORING_METHODOLOGY_VERSION,
   computeSoftwareScore,
@@ -14,9 +15,6 @@ const {
 } = require('../frontend/src/lib/scoring.js');
 
 const { splitRow: parseRow, isSeparatorLine, tableEnd } = require('../frontend/src/lib/table-parse.js');
-const { writeFileAtomic } = require('./lib/write-file-atomic.js');
-
-const { prepareCardRow, validateLifecycle } = require('../frontend/src/lib/card-lifecycle.js');
 
 const ROOT = path.resolve(__dirname, '..');
 const TABLES = path.join(ROOT, 'data', 'tables');
@@ -49,8 +47,6 @@ const TABLE_CONFIGS = [
   {
     label: 'cards',
     file: path.join(TABLES, 'CRYPTO_CARDS.md'),
-    // Lifecycle (data/card-lifecycle.json): closed-signup cards leave the band pool; after the cutoff the row becomes discontinued.
-    prepare: (cells, { asOf }) => prepareCardRow(cells, asOf, loadLifecycle()),
     header: '| Card | Score | Type | Custody | Biz | Region | Cash Back | Annual Fee | FX Fee | Rewards | Status | Best For | Rec |',
     separator: '| ---- | ----- | ---- | ------- | --- | ------ | --------- | ---------- | ------ | ------- | ------ | -------- | --- |',
     legacyHeaders: [
@@ -280,13 +276,7 @@ function replaceGeneratedBlock(content, startMarker, endMarker, nextBlock) {
   return `${content.slice(0, startIndex)}${nextBlock}${content.slice(afterEnd)}`;
 }
 
-let lifecycleCache = null;
-function loadLifecycle() {
-  if (!lifecycleCache) lifecycleCache = validateLifecycle(JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'card-lifecycle.json'), 'utf8')));
-  return lifecycleCache;
-}
-
-function processTable(config, { write = false, asOf = new Date() } = {}) {
+function processTable(config, { write = false } = {}) {
   const original = fs.readFileSync(config.file, 'utf8');
   const lines = original.split('\n');
   const supportedHeaders = [config.header, ...(config.legacyHeaders || [])].map((header) => header.trim());
@@ -295,30 +285,14 @@ function processTable(config, { write = false, asOf = new Date() } = {}) {
     throw new Error(`Could not find table header for ${config.label}: ${config.file}`);
   }
 
-  const separatorLine = lines[headerIndex + 1];
-  if (
-    headerIndex + 1 >= lines.length ||
-    !isSeparatorLine(separatorLine) ||
-    !separatorLine.includes('-') ||
-    parseRow(separatorLine).length !== parseRow(lines[headerIndex]).length
-  ) {
-    throw new Error(`Could not find table separator for ${config.label}: ${config.file}`);
-  }
   const endIndex = tableEnd(lines, headerIndex);
-  const expectedColumns = parseRow(lines[headerIndex]).length;
 
   const bodyLines = lines.slice(headerIndex + 2, endIndex).filter((line) => line.trim().startsWith('|') && !isSeparatorLine(line));
   // Sort before banding: ties at a band cutoff break by row index, so the bands must see
   // the final row order (the one the site and smoke test read) for one pass to be stable.
-  const scoredRows = sortRows(bodyLines.map((line, index) => {
-    const parsedCells = parseRow(line);
-    if (parsedCells.length !== expectedColumns) {
-      throw new Error(`${config.label} row ${index + 1} has ${parsedCells.length} columns, expected ${expectedColumns}`);
-    }
-    const prepared = config.prepare ? config.prepare(parsedCells, { asOf }) : { cells: parsedCells, signals: {} };
-    const originalCells = prepared.cells;
-    const computed = config.compute(originalCells);
-    const scoreInfo = { ...computed, signals: { ...computed.signals, ...prepared.signals } };
+  const scoredRows = sortRows(bodyLines.map((line) => {
+    const originalCells = parseRow(line);
+    const scoreInfo = config.compute(originalCells);
     return {
       sourceLine: line,
       originalCells,
@@ -363,7 +337,7 @@ function processTable(config, { write = false, asOf = new Date() } = {}) {
   const changed = next !== original;
 
   if (changed && write) {
-    writeFileAtomic(config.file, next);
+    fs.writeFileSync(config.file, next);
   }
 
   return {
@@ -372,7 +346,6 @@ function processTable(config, { write = false, asOf = new Date() } = {}) {
     changed,
     rows: processed.length,
     processedRows: processed,
-    next,
   };
 }
 
@@ -391,7 +364,7 @@ function processDetailSnapshots(tableResults, { write = false } = {}) {
     const changed = next !== original;
 
     if (changed && write) {
-      writeFileAtomic(config.file, next);
+      fs.writeFileSync(config.file, next);
     }
 
     return {
@@ -399,7 +372,6 @@ function processDetailSnapshots(tableResults, { write = false } = {}) {
       file: config.file,
       changed,
       rows: tableResult.processedRows.length,
-      next,
     };
   });
 }
@@ -417,7 +389,7 @@ function processDetailDerivedBlocks(tableResults, { write = false } = {}) {
     const changed = next !== original;
 
     if (changed && write) {
-      writeFileAtomic(config.file, next);
+      fs.writeFileSync(config.file, next);
     }
 
     return {
@@ -425,31 +397,20 @@ function processDetailDerivedBlocks(tableResults, { write = false } = {}) {
       file: config.file,
       changed,
       rows: tableResult.processedRows.length,
-      next,
     };
   });
 }
 
 function processAllTables(options = {}) {
-  const computeOptions = { ...options, write: false };
-  const tableResults = TABLE_CONFIGS.map((config) => processTable(config, computeOptions));
-  const detailResults = processDetailSnapshots(tableResults, computeOptions);
-  const detailDerivedResults = processDetailDerivedBlocks(tableResults, computeOptions);
-  const results = [...tableResults, ...detailResults, ...detailDerivedResults];
-  if (options.write) {
-    for (const result of results) {
-      if (result.changed) writeFileAtomic(result.file, result.next);
-    }
-  }
-  return results;
+  const tableResults = TABLE_CONFIGS.map((config) => processTable(config, options));
+  const detailResults = processDetailSnapshots(tableResults, options);
+  const detailDerivedResults = processDetailDerivedBlocks(tableResults, options);
+  return [...tableResults, ...detailResults, ...detailDerivedResults];
 }
 
 function main() {
   const write = process.argv.includes('--write');
-  const asOfIndex = process.argv.indexOf('--as-of');
-  const asOf = asOfIndex >= 0 ? new Date(process.argv[asOfIndex + 1]) : new Date();
-  if (Number.isNaN(asOf.getTime())) throw new Error('--as-of needs an ISO timestamp, e.g. 2026-12-20T23:59:00Z');
-  const results = processAllTables({ write, asOf });
+  const results = processAllTables({ write });
   const changed = results.filter((result) => result.changed);
 
   results.forEach((result) => {
@@ -463,12 +424,7 @@ function main() {
 }
 
 if (require.main === module) {
-  try {
-    main();
-  } catch (error) {
-    console.error(`sync_table_scores: ${error.message}`);
-    process.exitCode = 1;
-  }
+  main();
 }
 
 module.exports = {

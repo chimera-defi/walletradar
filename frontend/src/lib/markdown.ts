@@ -67,12 +67,6 @@ const DOCUMENT_CONFIG: Record<string, Omit<MarkdownDocument, 'slug' | 'content'>
     category: 'comparison',
     order: 5.7,
   },
-  'data/tables/PREDICTION_MARKETS.md': {
-    title: 'Prediction Markets Comparison',
-    description: 'Prediction markets compared by type, chain, collateral, US access and status.',
-    category: 'comparison',
-    order: 5.8,
-  },
   'README.md': {
     title: 'Overview',
     description: 'Quick recommendations and data sources for the wallet research.',
@@ -109,29 +103,9 @@ function getMarkdownFiles(): string[] {
   return Object.keys(DOCUMENT_CONFIG);
 }
 
-let cachedDocuments: MarkdownDocument[] | null = null;
-let cachedDocumentsKey = '';
-
-function documentsCacheKey(files: string[]): string {
-  return files
-    .map((filename) => {
-      try {
-        const stat = fs.statSync(path.join(CONTENT_DIR, filename));
-        return `${filename}:${stat.mtimeMs}:${stat.size}`;
-      } catch {
-        return `${filename}:missing`;
-      }
-    })
-    .join('|');
-}
-
 export function getAllDocuments(): MarkdownDocument[] {
   const files = getMarkdownFiles();
-  const key = documentsCacheKey(files);
-  if (cachedDocuments && cachedDocumentsKey === key) {
-    return cachedDocuments.slice();
-  }
-
+  
   const documents = files
     .map((filename) => {
       const filePath = path.join(CONTENT_DIR, filename);
@@ -147,7 +121,7 @@ export function getAllDocuments(): MarkdownDocument[] {
       const slug = path.basename(filename, '.md').toLowerCase().replace(/_/g, '-');
       
       // Extract last updated from content if present
-      const lastUpdatedMatch = content.match(/Last [Uu]pdated:?\s*([^\n\|]+)/);
+      const lastUpdatedMatch = content.match(/^\s*(?:\*\*)?Last [Uu]pdated:?(?:\*\*)?\s*([^\n|]+)/m);
       const lastUpdatedRaw = lastUpdatedMatch 
         ? lastUpdatedMatch[1].replace(/^\*+\s*/, '').replace(/\*+$/, '').trim() // Strip markdown bold/italic
         : undefined;
@@ -167,9 +141,7 @@ export function getAllDocuments(): MarkdownDocument[] {
     .filter((doc): doc is MarkdownDocument => doc !== null)
     .sort((a, b) => a.order - b.order);
   
-  cachedDocuments = documents;
-  cachedDocumentsKey = key;
-  return documents.slice();
+  return documents;
 }
 
 export function getDocumentBySlug(slug: string): MarkdownDocument | null {
@@ -184,7 +156,6 @@ const DETAILS_FILES: Record<string, string> = {
   'crypto-cards': 'data/tables/CRYPTO_CARDS_DETAILS.md',
   'ramps': 'data/tables/RAMPS_DETAILS.md',
   'qr-payments': 'data/tables/QR_PAYMENTS_DETAILS.md',
-  'prediction-markets': 'data/tables/PREDICTION_MARKETS_DETAILS.md',
 };
 
 function readContent(filename: string): string | null {
@@ -230,7 +201,7 @@ export function extractTableOfContents(content: string): { id: string; title: st
   let match;
   while ((match = headingRegex.exec(body)) !== null) {
     const level = match[1].length;
-    const title = match[2].replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/[`*~]/g, ''); // Remove links and inline formatting
+    const title = match[2].replace(/\[([^\]]+)\]\([^)]+\)/g, '$1'); // Remove links
     const base = headingToId(match[2]);
     const count = seen.get(base) ?? 0;
     seen.set(base, count + 1);
@@ -268,12 +239,7 @@ export function getWalletStats(documents: MarkdownDocument[]): {
   const latestUpdate = documents
     .filter(d => d.lastUpdated)
     .map(d => d.lastUpdated!)
-    .sort((a, b) => {
-      const ta = Date.parse(a);
-      const tb = Date.parse(b);
-      if (!Number.isNaN(ta) && !Number.isNaN(tb) && ta !== tb) return ta - tb;
-      return a.localeCompare(b);
-    })
+    .sort()
     .pop() || 'December 2025';
 
   return {

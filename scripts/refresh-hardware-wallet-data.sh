@@ -214,14 +214,14 @@ for i in "${!REPOS[@]}"; do
             echo "Error: GitHub API rate limit exceeded. Set GITHUB_TOKEN." >&2
             exit 1
         fi
-        STARS=$(echo "$REPO_RESPONSE" | jq -r '.stargazers_count // "?"' 2>/dev/null)
-        ISSUES=$(echo "$REPO_RESPONSE" | jq -r '.open_issues_count // "?"' 2>/dev/null)
+        STARS=$(echo "$REPO_RESPONSE" | jq -r '.stargazers_count // 0' 2>/dev/null)
+        ISSUES=$(echo "$REPO_RESPONSE" | jq -r '.open_issues_count // 0' 2>/dev/null)
     else
         REPO_URL="https://api.github.com/repos/$REPO"
         REPO_RESPONSE=$(curl -s "$REPO_URL" 2>/dev/null)
         if echo "$REPO_RESPONSE" | grep -q "API rate limit exceeded"; then
-            STAR_RAW=$(curl -s "https://r.jina.ai/http://github.com/$REPO" 2>/dev/null | grep -m1 "Star " | sed -n 's/.*Star[[:space:]]\{1,\}\([0-9][0-9.,kKmM]*\).*/\1/p')
-            ISSUE_RAW=$(curl -s "https://r.jina.ai/http://github.com/$REPO/issues?q=is%3Aissue+is%3Aopen" 2>/dev/null | grep -m1 "Open[[:space:]]\{1,\}[0-9]" | sed -n 's/.*Open[[:space:]]\{1,\}\([0-9][0-9.,kKmM]*\).*/\1/p')
+            STAR_RAW=$(curl -s "https://r.jina.ai/http://github.com/$REPO" 2>/dev/null | grep -m1 "Star " | sed -n 's/.*Star[[:space:]]\\{1,\\}\\([0-9][0-9.,kKmM]*\\).*/\\1/p')
+            ISSUE_RAW=$(curl -s "https://r.jina.ai/http://github.com/$REPO/issues?q=is%3Aissue+is%3Aopen" 2>/dev/null | grep -m1 "Open[[:space:]]\\{1,\\}[0-9]" | sed -n 's/.*Open[[:space:]]\\{1,\\}\\([0-9][0-9.,kKmM]*\\).*/\\1/p')
             STARS=$(normalize_count "$STAR_RAW")
             ISSUES=$(normalize_count "$ISSUE_RAW")
         else
@@ -259,17 +259,14 @@ for i in "${!REPOS[@]}"; do
         fi
     fi
     
-    COMMIT_EPOCH=""
-    if [ -n "$LAST_COMMIT" ]; then
-        # Convert to epoch and calculate days
-        COMMIT_EPOCH=$(date -d "$LAST_COMMIT" +%s 2>/dev/null || date -j -f "%Y-%m-%dT%H:%M:%SZ" "$LAST_COMMIT" +%s 2>/dev/null || true)
-    fi
-    if [ -z "$LAST_COMMIT" ] || ! [[ "$COMMIT_EPOCH" =~ ^[0-9]+$ ]]; then
+    if [ -z "$LAST_COMMIT" ]; then
         LAST_COMMIT_DATE="Unknown"
         DAYS_AGO="?"
         STATUS="?"
         STATUS_EMOJI="?"
     else
+        # Convert to epoch and calculate days
+        COMMIT_EPOCH=$(date -d "$LAST_COMMIT" +%s 2>/dev/null || date -j -f "%Y-%m-%dT%H:%M:%SZ" "$LAST_COMMIT" +%s 2>/dev/null)
         DAYS_AGO=$(( (CURRENT_DATE - COMMIT_EPOCH) / 86400 ))
         LAST_COMMIT_DATE=$(echo "$LAST_COMMIT" | cut -d'T' -f1)
         STATUS=$(get_status $DAYS_AGO)
@@ -277,19 +274,12 @@ for i in "${!REPOS[@]}"; do
     fi
     
     # Output based on format
-    case "$STARS" in ''|*[!0-9]*) STARS_JSON=null ;; *) STARS_JSON=$STARS ;; esac
-    case "$ISSUES" in ''|*[!0-9]*) ISSUES_JSON=null ;; *) ISSUES_JSON=$ISSUES ;; esac
-    # A repo that could not be read has DAYS_AGO "?": JSON needs null.
-    case "$DAYS_AGO" in
-        ''|*[!0-9]*) DAYS_AGO_JSON=null ;;
-        *) DAYS_AGO_JSON=$DAYS_AGO ;;
-    esac
     if [ "$OUTPUT_FORMAT" == "json" ]; then
         if [ "$FIRST" != "true" ]; then
             echo ","
         fi
         FIRST=false
-        echo -n "$(jq -cn --arg wallet "$WALLET" --arg repo "$REPO" --arg lastCommit "$LAST_COMMIT_DATE" --argjson daysAgo "$DAYS_AGO_JSON" --argjson stars "$STARS_JSON" --argjson issues "$ISSUES_JSON" --arg ratio "$RATIO" --arg status "$STATUS_EMOJI" '{wallet:$wallet, repo:$repo, lastCommit:$lastCommit, daysAgo:$daysAgo, stars:$stars, issues:$issues, ratio:$ratio, status:$status}')"
+        echo -n "    {\"wallet\": \"$WALLET\", \"repo\": \"$REPO\", \"lastCommit\": \"$LAST_COMMIT_DATE\", \"daysAgo\": $DAYS_AGO, \"stars\": $STARS, \"issues\": $ISSUES, \"ratio\": \"$RATIO\", \"status\": \"$STATUS_EMOJI\"}"
     elif [ "$OUTPUT_FORMAT" == "markdown" ]; then
         echo "| **$WALLET** | [$REPO](https://github.com/$REPO) | $LAST_COMMIT_DATE | $DAYS_AGO | $STARS | $ISSUES | $RATIO | $STATUS |"
     else

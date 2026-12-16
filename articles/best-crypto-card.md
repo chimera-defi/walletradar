@@ -1,6 +1,6 @@
 ---
 title: "Best Crypto Card in 2026"
-description: "Wallet Radar picks for crypto cards: EtherFi Cash (83), Ethena Pay (84), Plasma One (77), and MetaMask Card (77) lead the self-custody options. Business cards: Meow (68), Reap (60), Slash (63)."
+description: "Wallet Radar picks for crypto cards: EtherFi Cash (92), Ethena Pay (84), Plasma One (77), and MetaMask Card (77) lead the self-custody options. Business cards: Meow (68), Reap (64), Slash (63)."
 category: comparison
 lastUpdated: "2026-12-05"
 author: "Wallet Radar"
@@ -11,7 +11,7 @@ tags: ["comparison", "crypto-cards", "spending"]
 
 ## Quick Answer
 
-- **Best overall:** **EtherFi Cash (83)**  
+- **Best overall:** **EtherFi Cash (92)**  
 - **Best non-US self-custody spend card:** **Ethena Pay (84)**, AVAX cashback, collateral can be liquidated  
 - **Best self-custody alternative:** **Plasma One (77)**
 - **Self-custody, US signups paused:** **MetaMask Card (77)**
@@ -25,11 +25,11 @@ Source: `data/tables/CRYPTO_CARDS.md`
 
 | Card | Score | Notes |
 |------|-------|------|
-| **EtherFi Cash** | **83** | Non-custodial, strong rewards |
+| **EtherFi Cash** | **92** | Non-custodial, strong rewards |
 | **Ethena Pay** | 84 | Non-US, 4-5% in AVAX, Visa |
 | **Plasma One** | 77 | Self-custody spend path, up to 3% in XPL |
 | **MetaMask Card** | 77 | Self-custody option, US signups paused |
-| **Gnosis Pay** | 58 | Direct-to-consumer services and web app winding down; cards continue via partner apps |
+| **Gnosis Pay** | 66 | Direct-to-consumer services and web app winding down; cards continue via partner apps |
 | **Coinbase Card** | 64 | US-focused, custodial |
 
 ---
@@ -58,7 +58,7 @@ Three cards in the table are issued to companies, not people. All three are cust
 | Card | Score | Region | Cash back | FX fee | Rewards |
 |------|-------|--------|-----------|--------|---------|
 | **Meow Card** | **68** | Global | Up to 1.5% | TBD | USD cash |
-| **Reap** | 60 | Hong Kong, Mexico | 0% | 2% | Stablecoins |
+| **Reap** | 64 | Hong Kong, Mexico | 0% | 2% | Stablecoins |
 | **Slash Platinum** | 63 | US | 1.5-2% | 1% (min $0.40) | USD cash |
 
 - **Meow:** no credit check, unlimited virtual and physical cards.
@@ -72,7 +72,7 @@ Source: [crypto card table](/docs/crypto-cards/), Biz column.
 ## FAQ
 
 **Is there a crypto card for businesses?**  
-Yes. Meow Card (68), Reap (60) and Slash Platinum (63) are business cards. See the section above.
+Yes. Meow Card (68), Reap (64) and Slash Platinum (63) are business cards. See the section above.
 
 **Which card is best for the US?**  
 See `data/tables/CRYPTO_CARDS.md` for US-available options.

@@ -535,13 +535,13 @@ function CryptoCardItem({
             Fee: {card.annualFee} | FX: {card.fxFee}
           </span>
         </Tooltip>
-        {(card.applicationStatus === 'closed' ? card.noticeUrl : card.providerUrl) && (
+        {card.providerUrl && (
           <ProductLink
-            href={(card.applicationStatus === 'closed' ? card.noticeUrl : card.providerUrl) as string}
+            href={card.providerUrl}
             place="table"
             className="text-primary hover:underline inline-flex items-center gap-1"
           >
-            {card.applicationStatus === 'closed' ? (card.noticeLabel ?? 'Migration notice') : 'Apply'}
+            Apply
             <ExternalLink className="h-3 w-3" />
           </ProductLink>
         )}
@@ -758,27 +758,6 @@ export function WalletTable<T extends WalletData>({
   }
   const scoreMedian = calculateMedianScore(wallets);
 
-  const renderItem = (wallet: T, itemViewMode: 'grid' | 'table') => {
-    const commonProps = {
-      isSelected: selectedIds.includes(wallet.id),
-      isAtMax,
-      onToggleSelect: () => onToggleSelect(wallet.id),
-      viewMode: itemViewMode,
-      scoreMedian,
-    };
-    if (type === 'software') {
-      return <SoftwareWalletItem key={wallet.id} wallet={wallet as SoftwareWallet} {...commonProps} detailHref={getWalletDetailHref('software', wallet.id)} />;
-    }
-    if (type === 'hardware') {
-      return <HardwareWalletItem key={wallet.id} wallet={wallet as HardwareWallet} {...commonProps} detailHref={getWalletDetailHref('hardware', wallet.id)} />;
-    }
-    if (type === 'cards') {
-      return <CryptoCardItem key={wallet.id} card={wallet as CryptoCard} {...commonProps} detailHref={getWalletDetailHref('cards', wallet.id)} />;
-    }
-    return <RampItem key={wallet.id} ramp={wallet as Ramp} {...commonProps} detailHref={getWalletDetailHref('ramps', wallet.id)} />;
-  };
-
-
   if (viewMode === 'table') {
     return (
       <>
@@ -913,7 +892,63 @@ export function WalletTable<T extends WalletData>({
             </tr>
           </thead>
           <tbody>
-            {wallets.map(wallet => renderItem(wallet, 'table'))}
+            {wallets.map(wallet => {
+              const isSelected = selectedIds.includes(wallet.id);
+              if (type === 'software') {
+                return (
+                  <SoftwareWalletItem
+                    key={wallet.id}
+                    wallet={wallet as SoftwareWallet}
+                    isSelected={isSelected}
+                    isAtMax={isAtMax}
+                    onToggleSelect={() => onToggleSelect(wallet.id)}
+                    viewMode="table"
+                    detailHref={getWalletDetailHref('software', wallet.id)}
+                    scoreMedian={scoreMedian}
+                  />
+                );
+              }
+              if (type === 'hardware') {
+                return (
+                  <HardwareWalletItem
+                    key={wallet.id}
+                    wallet={wallet as HardwareWallet}
+                    isSelected={isSelected}
+                    isAtMax={isAtMax}
+                    onToggleSelect={() => onToggleSelect(wallet.id)}
+                    viewMode="table"
+                    detailHref={getWalletDetailHref('hardware', wallet.id)}
+                    scoreMedian={scoreMedian}
+                  />
+                );
+              }
+              if (type === 'cards') {
+                return (
+                  <CryptoCardItem
+                    key={wallet.id}
+                    card={wallet as CryptoCard}
+                    isSelected={isSelected}
+                    isAtMax={isAtMax}
+                    onToggleSelect={() => onToggleSelect(wallet.id)}
+                    viewMode="table"
+                    detailHref={getWalletDetailHref('cards', wallet.id)}
+                    scoreMedian={scoreMedian}
+                  />
+                );
+              }
+              return (
+                <RampItem
+                  key={wallet.id}
+                  ramp={wallet as Ramp}
+                  isSelected={isSelected}
+                  isAtMax={isAtMax}
+                  onToggleSelect={() => onToggleSelect(wallet.id)}
+                  viewMode="table"
+                  detailHref={getWalletDetailHref('ramps', wallet.id)}
+                  scoreMedian={scoreMedian}
+                />
+              );
+            })}
           </tbody>
           </table>
         </div>
@@ -925,7 +960,63 @@ export function WalletTable<T extends WalletData>({
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
       {type !== 'software' && <AffiliateDisclosure />}
-      {wallets.map(wallet => renderItem(wallet, 'grid'))}
+      {wallets.map(wallet => {
+        const isSelected = selectedIds.includes(wallet.id);
+        if (type === 'software') {
+          return (
+            <SoftwareWalletItem
+              key={wallet.id}
+              wallet={wallet as SoftwareWallet}
+              isSelected={isSelected}
+              isAtMax={isAtMax}
+              onToggleSelect={() => onToggleSelect(wallet.id)}
+              viewMode="grid"
+              detailHref={getWalletDetailHref('software', wallet.id)}
+              scoreMedian={scoreMedian}
+            />
+          );
+        }
+        if (type === 'hardware') {
+          return (
+            <HardwareWalletItem
+              key={wallet.id}
+              wallet={wallet as HardwareWallet}
+              isSelected={isSelected}
+              isAtMax={isAtMax}
+              onToggleSelect={() => onToggleSelect(wallet.id)}
+              viewMode="grid"
+              detailHref={getWalletDetailHref('hardware', wallet.id)}
+              scoreMedian={scoreMedian}
+            />
+          );
+        }
+        if (type === 'cards') {
+          return (
+            <CryptoCardItem
+              key={wallet.id}
+              card={wallet as CryptoCard}
+              isSelected={isSelected}
+              isAtMax={isAtMax}
+              onToggleSelect={() => onToggleSelect(wallet.id)}
+              viewMode="grid"
+              detailHref={getWalletDetailHref('cards', wallet.id)}
+              scoreMedian={scoreMedian}
+            />
+          );
+        }
+        return (
+          <RampItem
+            key={wallet.id}
+            ramp={wallet as Ramp}
+            isSelected={isSelected}
+            isAtMax={isAtMax}
+            onToggleSelect={() => onToggleSelect(wallet.id)}
+            viewMode="grid"
+            detailHref={getWalletDetailHref('ramps', wallet.id)}
+            scoreMedian={scoreMedian}
+          />
+        );
+      })}
     </div>
   );
 }

@@ -23,7 +23,6 @@ const navItems = [
   { href: '/docs/perp-dexes', label: 'Perp List' },
   { href: '/docs/lending', label: 'Lending' },
   { href: '/docs/launchpads', label: 'Launchpads' },
-  { href: '/docs/prediction-markets', label: 'Prediction Markets' },
   { href: '/articles', label: 'Articles' },
   { href: '/docs', label: 'Docs' },
 ];
@@ -48,21 +47,20 @@ export function Navigation({ searchData = [] }: NavigationProps) {
       <nav aria-label="Main" className="container mx-auto px-4">
         <div className="flex h-16 items-center justify-between">
           {/* Logo */}
-          <Link href="/" className="flex shrink-0 items-center space-x-2 min-h-11">
+          <Link href="/" className="flex items-center space-x-2">
             <Wallet className="h-6 w-6 text-sky-600 dark:text-sky-400" />
-            <span className="font-bold text-lg sm:text-xl text-foreground">{brand.displayName}</span>
+            <span className="font-bold text-xl text-foreground">{brand.displayName}</span>
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-1">
+          <div className="hidden xl:flex items-center space-x-1">
             {navItems.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 aria-current={isActive(pathname, item.href) ? 'page' : undefined}
                 className={cn(
-                  !['/', '/explore', '/articles', '/docs'].includes(item.href) && 'hidden 2xl:block',
-                  'px-2 py-3 text-sm whitespace-nowrap font-medium rounded-lg transition-colors hover:bg-muted/50',
+                  'px-2.5 py-2 text-sm whitespace-nowrap font-medium rounded-lg transition-colors hover:bg-muted/50',
                   isActive(pathname, item.href)
                     ? 'text-sky-700 dark:text-sky-400 bg-sky-500/10'
                     : 'text-muted-foreground hover:text-foreground'
@@ -74,7 +72,7 @@ export function Navigation({ searchData = [] }: NavigationProps) {
           </div>
 
           {/* Right side actions */}
-          <div className="flex items-center sm:space-x-2">
+          <div className="flex items-center space-x-2">
             {/* Site-wide search */}
             <SiteSearch searchData={searchData} />
 
@@ -103,7 +101,7 @@ export function Navigation({ searchData = [] }: NavigationProps) {
 
             {/* Mobile Menu Button */}
             <button
-              className="2xl:hidden p-2.5"
+              className="xl:hidden p-2"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label="Toggle menu"
               aria-expanded={mobileMenuOpen}
@@ -120,7 +118,7 @@ export function Navigation({ searchData = [] }: NavigationProps) {
 
         {/* Mobile Navigation */}
         {mobileMenuOpen && (
-          <div id="mobile-menu" className="2xl:hidden max-h-[calc(100dvh-4rem)] overflow-y-auto py-4 border-t border-border">
+          <div id="mobile-menu" className="xl:hidden py-4 border-t border-border">
             <div className="flex flex-col space-y-1">
               {navItems.map((item) => (
                 <Link
@@ -128,7 +126,7 @@ export function Navigation({ searchData = [] }: NavigationProps) {
                   href={item.href}
                   aria-current={isActive(pathname, item.href) ? 'page' : undefined}
                   className={cn(
-                    'px-3 py-3 text-sm font-medium rounded-lg transition-colors',
+                    'px-3 py-2 text-sm font-medium rounded-lg transition-colors',
                     isActive(pathname, item.href)
                       ? 'text-sky-700 dark:text-sky-400 bg-sky-500/10'
                       : 'text-muted-foreground hover:text-foreground hover:bg-muted/50'

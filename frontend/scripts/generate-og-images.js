@@ -41,17 +41,6 @@ const COLORS = {
   border: '#334155',
 };
 
-function createGradientCanvas(stops) {
-  const canvas = createCanvas(WIDTH, HEIGHT);
-  const ctx = canvas.getContext('2d');
-  const gradient = ctx.createLinearGradient(0, 0, WIDTH, HEIGHT);
-  stops.forEach(([offset, color]) => gradient.addColorStop(offset, color));
-  ctx.fillStyle = gradient;
-  ctx.fillRect(0, 0, WIDTH, HEIGHT);
-  drawBranding(ctx);
-  return { canvas, ctx };
-}
-
 // Wallet data for the images
 // Every number and name below is read from the markdown tables in data/tables
 // (SOFTWARE_WALLETS.md, HARDWARE_WALLETS.md, CRYPTO_CARDS.md, RAMPS.md, QR_PAYMENTS.md).
@@ -304,7 +293,18 @@ function drawFooter(ctx, stats) {
  * Generate Software Wallets OG Image
  */
 function generateSoftwareWalletsImage() {
-  const { canvas, ctx } = createGradientCanvas([[0, COLORS.background], [1, '#0c1929']]);
+  const canvas = createCanvas(WIDTH, HEIGHT);
+  const ctx = canvas.getContext('2d');
+  
+  // Background gradient
+  const gradient = ctx.createLinearGradient(0, 0, WIDTH, HEIGHT);
+  gradient.addColorStop(0, COLORS.background);
+  gradient.addColorStop(1, '#0c1929');
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, WIDTH, HEIGHT);
+  
+  // Branding
+  drawBranding(ctx);
   
   // Title
   ctx.fillStyle = COLORS.text;
@@ -334,7 +334,18 @@ function generateSoftwareWalletsImage() {
  * Generate Hardware Wallets OG Image
  */
 function generateHardwareWalletsImage() {
-  const { canvas, ctx } = createGradientCanvas([[0, '#0f172a'], [1, '#1e1b4b']]);
+  const canvas = createCanvas(WIDTH, HEIGHT);
+  const ctx = canvas.getContext('2d');
+  
+  // Background gradient
+  const gradient = ctx.createLinearGradient(0, 0, WIDTH, HEIGHT);
+  gradient.addColorStop(0, '#0f172a');
+  gradient.addColorStop(1, '#1e1b4b');
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, WIDTH, HEIGHT);
+  
+  // Branding
+  drawBranding(ctx);
   
   // Title
   ctx.fillStyle = COLORS.text;
@@ -364,7 +375,18 @@ function generateHardwareWalletsImage() {
  * Generate Crypto Cards OG Image
  */
 function generateCryptoCardsImage() {
-  const { canvas, ctx } = createGradientCanvas([[0, '#0f172a'], [1, '#14532d']]);
+  const canvas = createCanvas(WIDTH, HEIGHT);
+  const ctx = canvas.getContext('2d');
+  
+  // Background gradient
+  const gradient = ctx.createLinearGradient(0, 0, WIDTH, HEIGHT);
+  gradient.addColorStop(0, '#0f172a');
+  gradient.addColorStop(1, '#14532d');
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, WIDTH, HEIGHT);
+  
+  // Branding
+  drawBranding(ctx);
   
   // Title
   ctx.fillStyle = COLORS.text;
@@ -450,7 +472,18 @@ function saveCanvas(canvas, filename) {
  * Generate Ramps OG Image (Table)
  */
 function generateRampsImage() {
-  const { canvas, ctx } = createGradientCanvas([[0, '#0f172a'], [1, '#1e3a5f']]);
+  const canvas = createCanvas(WIDTH, HEIGHT);
+  const ctx = canvas.getContext('2d');
+  
+  // Background gradient
+  const gradient = ctx.createLinearGradient(0, 0, WIDTH, HEIGHT);
+  gradient.addColorStop(0, '#0f172a');
+  gradient.addColorStop(1, '#1e3a5f');
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, WIDTH, HEIGHT);
+  
+  // Branding
+  drawBranding(ctx);
   
   // Title
   ctx.fillStyle = COLORS.text;
@@ -487,7 +520,18 @@ function generateRampsImage() {
  * Generate QR Payments OG Image (Table)
  */
 function generateQRPaymentsImage() {
-  const { canvas, ctx } = createGradientCanvas([[0, '#0f172a'], [1, '#312e81']]);
+  const canvas = createCanvas(WIDTH, HEIGHT);
+  const ctx = canvas.getContext('2d');
+
+  // Background gradient (unique indigo for QR payments)
+  const gradient = ctx.createLinearGradient(0, 0, WIDTH, HEIGHT);
+  gradient.addColorStop(0, '#0f172a');
+  gradient.addColorStop(1, '#312e81');
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, WIDTH, HEIGHT);
+
+  // Branding
+  drawBranding(ctx);
 
   // Title
   ctx.fillStyle = COLORS.text;
@@ -525,7 +569,19 @@ function generateQRPaymentsImage() {
  * Shows the interactive comparison tool feature
  */
 function generateExploreImage() {
-  const { canvas, ctx } = createGradientCanvas([[0, '#0f172a'], [0.5, '#1e1b4b'], [1, '#0f172a']]);
+  const canvas = createCanvas(WIDTH, HEIGHT);
+  const ctx = canvas.getContext('2d');
+
+  // Background gradient (unique purple-blue for explore)
+  const gradient = ctx.createLinearGradient(0, 0, WIDTH, HEIGHT);
+  gradient.addColorStop(0, '#0f172a');
+  gradient.addColorStop(0.5, '#1e1b4b');
+  gradient.addColorStop(1, '#0f172a');
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, WIDTH, HEIGHT);
+
+  // Branding
+  drawBranding(ctx);
 
   // Title
   ctx.fillStyle = COLORS.text;
@@ -712,28 +768,6 @@ function generateHowItWorksImage() {
 /**
  * Main execution
  */
-function generatePredictionMarketsImage() {
-  const canvas = createCanvas(WIDTH, HEIGHT);
-  const ctx = canvas.getContext('2d');
-  ctx.fillStyle = '#0f172a';
-  ctx.fillRect(0, 0, WIDTH, HEIGHT);
-  drawBranding(ctx);
-  ctx.fillStyle = COLORS.text;
-  ctx.font = 'bold 42px Arial, sans-serif';
-  ctx.fillText('Prediction Markets Comparison', 50, 160);
-  ctx.fillStyle = COLORS.textMuted;
-  ctx.font = '20px Arial, sans-serif';
-  ctx.fillText('Compare type, collateral, access and status', 50, 195);
-  drawTable(ctx, ['Venue', 'Type', 'Chain'], [
-    ['Polymarket', 'On-chain order book', 'Polygon'],
-    ['Kalshi', 'Exchange', 'US'],
-    ['Manifold', 'Play-money', 'n/a'],
-    ['Limitless', 'On-chain', 'Base'],
-  ], 230);
-  drawFooter(ctx, [{ value: '8', label: 'Venues' }, { value: 'Unscored', label: 'Comparison' }]);
-  return canvas;
-}
-
 async function main() {
   if (process.argv.includes('--only=how-wallet-radar-works')) {
     const articleDir = path.join(OUTPUT_DIR, 'og', 'articles');
@@ -756,7 +790,6 @@ async function main() {
   saveCanvas(generateCryptoCardsImage(), 'og-crypto-cards-table.png');
   saveCanvas(generateRampsImage(), 'og-ramps-table.png');
   saveCanvas(generateQRPaymentsImage(), 'og-qr-payments-table.png');
-  saveCanvas(generatePredictionMarketsImage(), 'og-prediction-markets-table.png');
 
   console.log('\n📰 Generating article images...');
   saveCanvas(generateHowItWorksImage(), 'og/articles/how-wallet-radar-works.png');

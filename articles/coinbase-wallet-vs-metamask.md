@@ -14,7 +14,7 @@ tags: ["comparison", "software-wallets", "account-abstraction"]
 
 **MetaMask** scores 80/100 and **Coinbase Wallet** scores 67/100 on Wallet Radar.  
 **MetaMask** wins on compatibility.  
-**Coinbase Wallet** wins on Coinbase ecosystem integration and AA support, but the table marks it ❌ Inactive and 🔴 Avoid. The inactive label is based on the SDK repository's activity, not the app.
+**Coinbase Wallet** wins on Coinbase ecosystem integration and AA support, but the table marks it ❌ Inactive and 🔴 Avoid.
 
 ---
 
@@ -34,7 +34,7 @@ Source: `data/tables/SOFTWARE_WALLETS.md`
 | Feature | Coinbase Wallet | MetaMask |
 |---------|-----------------|----------|
 | Ecosystem coverage | ⚠️ Medium | ✅ Highest |
-| Account abstraction | ✅ (4337) | EOA+7702 |
+| Account abstraction | ✅ (4337) | ⚠️ Limited |
 | Release cadence | ~2/mo | ~5/mo |
 | Hardware wallet support | ✅ | ✅ |
 | Compatibility | ⚠️ | ✅ |
@@ -85,7 +85,7 @@ A common setup is to buy on the exchange, then withdraw to MetaMask or another s
 ## Recommendations
 
 - **Primary wallet for compatibility:** MetaMask  
-- **Coinbase Wallet:** Supports AA and Coinbase integration, but is not recommended (❌ Inactive, 🔴 Avoid); the inactive label is based on the SDK repository's activity, not the app.
+- **Coinbase Wallet:** Supports AA and Coinbase integration, but is not recommended (❌ Inactive, 🔴 Avoid).
 
 ---
 
@@ -95,7 +95,7 @@ A common setup is to buy on the exchange, then withdraw to MetaMask or another s
 Use MetaMask for compatibility testing. Coinbase Wallet supports AA, but is marked inactive and is not recommended.
 
 **Which is more stable?**  
-Coinbase Wallet updates less frequently (~2 releases/month vs MetaMask’s ~5).
+Coinbase Wallet tends to update less frequently.
 
 **Is MetaMask the same as Coinbase?**  
 No. MetaMask is a self-custody wallet, and a Coinbase exchange account is custodial. You can withdraw from Coinbase to a MetaMask address.

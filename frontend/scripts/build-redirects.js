@@ -12,38 +12,8 @@ const redirectsDir = path.join(root, 'redirects');
 const baseUrl = (process.env.NEXT_PUBLIC_BASE_URL || 'https://walletradar.org').replace(/\/+$/, '');
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const outRoot = path.resolve(out);
-const pagePath = (p) => {
-  const target = path.resolve(outRoot, p.replace(/^\/+|\/+$/g, ''), 'index.html');
-  return target.startsWith(outRoot + path.sep) ? target : null;
-};
-function safeRedirectPath(value) {
-  if (typeof value !== 'string' || !value.startsWith('/') || value.startsWith('//')) return false;
-  if (/[\u0000-\u001f\u007f\\]/.test(value)) return false;
-  const pathPart = value.split('#')[0].split('?')[0];
-  let decoded;
-  try {
-    decoded = decodeURIComponent(pathPart);
-  } catch {
-    return false;
-  }
-  if (!decoded.startsWith('/') || decoded.startsWith('//') || /[\u0000-\u001f\u007f\\]/.test(decoded)) return false;
-  return !decoded.split('/').some((segment) => segment === '.' || segment === '..');
-}
+const pagePath = (p) => path.join(out, p.replace(/^\/+|\/+$/g, ''), 'index.html');
 const errors = [];
-
-function hasDotSegments(value) {
-  const pathOnly = value.split('#')[0].split('?')[0];
-  return pathOnly.split('/').some((segment) => {
-    let decoded = segment;
-    try {
-      decoded = decodeURIComponent(segment);
-    } catch {
-      decoded = segment;
-    }
-    return segment === '.' || segment === '..' || decoded === '.' || decoded === '..';
-  });
-}
 
 if (!fs.existsSync(out)) {
   console.error('build-redirects: out/ not found; run next build first');
@@ -80,13 +50,8 @@ const seen = new Set();
 const rules = [];
 for (const e of entries) {
   const tag = `${e.file}[${e.i}]`;
-  if (typeof e.from !== 'string' || typeof e.to !== 'string' || !e.from.endsWith('/')) {
+  if (typeof e.from !== 'string' || typeof e.to !== 'string' || !e.from.startsWith('/') || !e.to.startsWith('/') || !e.from.endsWith('/')) {
     errors.push(`${tag}: "from" must be a path starting and ending with "/", and "to" a path starting with "/"`);
-    continue;
-  }
-  if (hasDotSegments(e.from) || hasDotSegments(e.to)) { errors.push(`${tag}: redirect paths must not contain dot segments`); continue; }
-  if (!safeRedirectPath(e.from) || !safeRedirectPath(e.to)) {
-    errors.push(`${tag}: "from" and "to" must be local paths without dot segments, backslashes or a leading //`);
     continue;
   }
   if (e.from.includes('#') || e.from.includes('?')) { errors.push(`${tag}: "from" must not contain # or ?`); continue; }
@@ -94,10 +59,9 @@ for (const e of entries) {
   seen.add(e.from);
   const toPath = e.to.split('#')[0].split('?')[0];
   if (toPath === e.from) { errors.push(`${tag}: "to" equals "from"`); continue; }
-  const fromFile = pagePath(e.from);
-  if (fromFile && fs.existsSync(fromFile) && !fs.readFileSync(fromFile, 'utf8').includes('data-redirect-stub')) { errors.push(`${tag}: "from" ${e.from} is a real page in out/`); continue; }
+  if (fs.existsSync(pagePath(e.from)) && !fs.readFileSync(pagePath(e.from), 'utf8').includes('data-redirect-stub')) { errors.push(`${tag}: "from" ${e.from} is a real page in out/`); continue; }
   const targetFile = pagePath(toPath);
-  if (!targetFile || !fs.existsSync(targetFile)) { errors.push(`${tag}: target ${toPath} does not exist in out/`); continue; }
+  if (!fs.existsSync(targetFile)) { errors.push(`${tag}: target ${toPath} does not exist in out/`); continue; }
   if (fs.readFileSync(targetFile, 'utf8').includes('data-redirect-stub')) { errors.push(`${tag}: target ${toPath} is itself a stub`); continue; }
 
   const m = fs.readFileSync(targetFile, 'utf8').match(/<title>([^<]*)<\/title>/i);
@@ -119,7 +83,6 @@ for (const e of entries) {
 </html>
 `;
   const dest = pagePath(e.from);
-  if (!dest) { errors.push(`${tag}: "from" resolves outside out/`); continue; }
   fs.mkdirSync(path.dirname(dest), { recursive: true });
   fs.writeFileSync(dest, html);
   const bare = e.from.replace(/\/+$/, '');
