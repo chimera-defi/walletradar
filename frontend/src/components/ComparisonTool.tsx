@@ -993,4 +993,3 @@ export function ComparisonTool({
   );
 }
 
-export default ComparisonTool;

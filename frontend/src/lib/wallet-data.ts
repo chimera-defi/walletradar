@@ -258,11 +258,6 @@ function parseRegion(cell: string): { region: string; code: string; codes: strin
   };
 }
 
-// Parse cashback max percentage
-function parseCashBackMax(cell: string): number | null {
-  return parseCashbackMax(cell);
-}
-
 // Parse card status
 function parseCardStatus(cell: string): 'active' | 'verify' | 'launching' | 'inactive' {
   if (cell.includes('❌') || cell.toLowerCase().includes('inactive') || cell.toLowerCase().includes('discontinued')) return 'inactive';
@@ -600,7 +595,7 @@ export function parseCryptoCards(): CryptoCard[] {
       regionCodes: region.codes,
       lastVerified: cardLastVerified(name),
       cashBack: cells[6]?.trim() || '0%',
-      cashBackMax: parseCashBackMax(cells[6] || ''),
+      cashBackMax: parseCashbackMax(cells[6] || ''),
       annualFee: cells[7]?.trim() || '$0',
       fxFee: cells[8]?.trim() || '0%',
       rewards: cells[9]?.trim() || 'None',
