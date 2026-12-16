@@ -34,6 +34,7 @@ describe('validate_perp_metrics', () => {
   });
   it('stale after 24h; a missing field is UNCONFIRMED; >5x jump is quarantined', () => {
     expect(v.validateMetric(rec({ volume_24h: vol(1e8, '2026-12-04T05:00:00Z') }), 'volume_24h', NOW).state).toBe('STALE');
+    expect(v.validateMetric(rec({ volume_24h: vol(1e8, '2030-01-01T00:00:00Z') }), 'volume_24h', NOW).state).toBe('UNCONFIRMED');
     expect(v.validateMetric(rec({ volume_24h: undefined }), 'volume_24h', NOW).state).toBe('UNCONFIRMED');
     const prev = { value: 10e6, observed_at: '2026-12-05' };
     expect(v.validateMetric(rec(), 'volume_24h', NOW, { previous: prev }).state).toBe('UNCONFIRMED');
