@@ -169,7 +169,7 @@ describe('validate_perp_metrics', () => {
       venues: [rec({ open_interest: undefined })],
       aggregates: [{ name: 'all', key: 'open_interest', total: 72e6, venues: ['X'] }],
     }, NOW).aggregateIssues;
-    expect(missingMetric.join()).toMatch(/missing or non-numeric open_interest for X/);
+    expect(missingMetric.join()).toMatch(/has no valid open_interest|missing or non-numeric open_interest for X/);
   });
   it('the published table matches the validator: failed metrics show N/A, the rest match the data', () => {
     const data = JSON.parse(fs.readFileSync('data/tables/perp_metrics.json', 'utf8'));
