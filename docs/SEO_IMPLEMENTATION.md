@@ -15,7 +15,7 @@ How walletradar.org is set up for search engines and for LLM citation. Covers on
 | Sitemap (docs, wallets, articles) | `frontend/src/app/sitemap.ts` |
 | robots.txt | `frontend/src/app/robots.ts` (served). `frontend/public/robots.txt` also exists but the static export publishes the generated one: allow all, `Host`, and the sitemap plus `merchant-center.xml` (checked in `out/robots.txt` after `bun run build`). Edit `robots.ts`. |
 | LLM discovery file | `frontend/public/llms.txt` |
-| OG images (1200x630) | Metadata points at `og-image.svg` (site, doc and wallet pages) and `og/articles/*` (mapped articles: SVGs plus one PNG; unmapped slugs fall back to `og-image.svg`). `frontend/scripts/generate-og-images.js` writes PNGs to `frontend/public/` (`og-*-table.png`, `og-explore.png`, `og-image.png`, `og/articles/how-wallet-radar-works.png`); only the last is page metadata; the root README embeds `og-image.png`, `og-software-wallets-table.png` and `og-explore.png`. |
+| OG images (1200x630) | Metadata points at `og-image.svg` (site, doc and wallet pages) and `og/articles/*` (mapped articles: SVGs plus one PNG; unmapped slugs fall back to `og-image.svg`). `frontend/scripts/generate-og-images.js` writes PNGs to `frontend/public/` (`og-*-table.png`, `og-explore.png`, `og/articles/how-wallet-radar-works.png`), plus the default `og-image.png` only when it is missing or with `--force`; only the article PNG is page metadata; the root README embeds `og-image.png`, `og-software-wallets-table.png` and `og-explore.png`. |
 | Multi-brand profiles | `frontend/src/lib/brand.ts`, `frontend/scripts/export-brands.js` |
 | Security headers (static export) | `customHttp.yml` |
 

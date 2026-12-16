@@ -224,7 +224,7 @@ Google Analytics 4 (GA4) is integrated with lazy-loaded scripts and event tracki
 **Tracked events:**
 | Event | Trigger | Params |
 |-------|---------|--------|
-| page_view | Initial load (config) + route change | page_path (page_title on route change) |
+| page_view | Initial load (config) + route change | page_path |
 | referral_detected | Initial load | referrer_host, referrer_path, traffic_source, traffic_medium, is_ai_referrer |
 | search | User selects search result | search_term |
 | click (outbound) | External link click | event_category, event_label, link_url, link_text |
