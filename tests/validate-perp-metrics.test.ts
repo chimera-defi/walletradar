@@ -107,3 +107,19 @@ describe('validate_perp_metrics', () => {
     expect(results.find((r: any) => r.venue === 'Vest Markets').volume_24h.state).toBe('UNCONFIRMED');
   });
 });
+
+
+describe('validate_perp_metrics command line', () => {
+  it('rejects missing and unparseable --now values', () => {
+    const { execFileSync } = require('node:child_process') as typeof import('node:child_process');
+    for (const args of [['--now', 'bogus'], ['--now']]) {
+      let error: any;
+      try {
+        execFileSync(process.execPath, ['scripts/validate_perp_metrics.js', ...args], { encoding: 'utf8', stdio: 'pipe' });
+      } catch (e) {
+        error = e;
+      }
+      expect(error?.status, args.join(' ')).toBe(2);
+    }
+  });
+});

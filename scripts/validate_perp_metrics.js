@@ -177,7 +177,21 @@ function main(argv) {
   const root = path.join(__dirname, '..', 'data', 'tables');
   const data = JSON.parse(fs.readFileSync(path.join(root, 'perp_metrics.json'), 'utf8'));
   const ni = argv.indexOf('--now');
-  const now = ni >= 0 ? Date.parse(argv[ni + 1]) : Date.parse(`${data.as_of}T23:59:59Z`);
+  let now;
+  if (ni >= 0) {
+    const rawNow = argv[ni + 1];
+    now = rawNow ? Date.parse(rawNow) : NaN;
+    if (!Number.isFinite(now)) {
+      console.error(`Invalid --now value: ${rawNow || '(missing)'} (expected an ISO date)`);
+      return 2;
+    }
+  } else {
+    now = Date.parse(`${data.as_of}T23:59:59Z`);
+    if (!Number.isFinite(now)) {
+      console.error(`Invalid as_of value: ${data.as_of}`);
+      return 2;
+    }
+  }
   const hp = path.join(root, 'perp_metrics.history.json');
   const history = fs.existsSync(hp) ? JSON.parse(fs.readFileSync(hp, 'utf8')) : {};
   const { results, namespaceIssues, aggregateIssues } = validateAll(data, now, history);
