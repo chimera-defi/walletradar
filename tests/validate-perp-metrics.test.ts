@@ -32,6 +32,11 @@ describe('validate_perp_metrics', () => {
     expect(v.validateMetric(rec({ independent: ind(30e6, true) }), 'volume_24h', NOW).state).toBe('CONFLICTING');
     expect(v.validateMetric(rec({ independent: ind(95e6, true) }), 'volume_24h', NOW).state).toBe('VERIFIED');
   });
+  it('rejects non-finite and negative metric values', () => {
+    for (const value of [Infinity, -Infinity, NaN, -1]) {
+      expect(v.validateMetric(rec({ open_interest: oi(value) }), 'open_interest', NOW).state, String(value)).toBe('UNCONFIRMED');
+    }
+  });
   it('stale after 24h; a missing field is UNCONFIRMED; >5x jump is quarantined', () => {
     expect(v.validateMetric(rec({ volume_24h: vol(1e8, '2026-12-04T05:00:00Z') }), 'volume_24h', NOW).state).toBe('STALE');
     expect(v.validateMetric(rec({ volume_24h: vol(1e8, '2030-01-01T00:00:00Z') }), 'volume_24h', NOW).state).toBe('UNCONFIRMED');

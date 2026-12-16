@@ -43,8 +43,8 @@ function validateMetric(rec, key, now, { previous } = {}) {
   let state = 'ESTIMATED';
   const fail = (s, msg) => { issues.push(`FAIL ${msg}`); if (!FAIL_STATES.has(state)) state = s; };
   const warn = (msg) => issues.push(`WARN ${msg}`);
-  if (!m || typeof m.value !== 'number' || !m.observed_at || !m.source || !m.window) {
-    return { state: 'UNCONFIRMED', issues: ['FAIL missing value, observed_at, source or window'] };
+  if (!m || typeof m.value !== 'number' || !Number.isFinite(m.value) || m.value < 0 || !m.observed_at || !m.source || !m.window) {
+    return { state: 'UNCONFIRMED', issues: ['FAIL missing or invalid value, observed_at, source or window'] };
   }
   const ind = rec.independent && rec.independent[key];
   // Confirmed needs agreement AND a matched, fresh independent timestamp; a stale or unmatched value only warns.
