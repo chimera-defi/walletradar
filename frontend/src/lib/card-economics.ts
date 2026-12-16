@@ -54,7 +54,8 @@ export function parseAnnualFee(cell: string): AnnualFee | null {
   // A one-off phrase outside parentheses means the number is not a yearly fee.
   if (/one-off/i.test(text.replace(/\(.*?\)/g, ' '))) return null;
   const main = text.replace(/\(.*?\)/g, ' ');
-  if (/[£€]\s*\d*[1-9]/.test(main) || (/\$/.test(main) && /[£€]/.test(main))) return null;
+  const foreignAmounts = [...main.matchAll(/[£€]\s*(\d+(?:\.\d+)?|\.\d+)/g)].map(m => parseFloat(m[1]));
+  if (foreignAmounts.some(n => n > 0) || (/\$/.test(main) && /[£€]/.test(main))) return null;
   const nums = [...main.matchAll(NUM)].map(m => parseFloat(m[0]));
   if (!nums.length) return null;
   const mult = /\/\s*mo/i.test(main) ? 12 : 1;
