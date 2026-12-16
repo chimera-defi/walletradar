@@ -39,30 +39,6 @@ export default function ArticlesPage() {
   const comparisonArticles = articles.filter(a => a.category === 'comparison');
   const guideArticles = articles.filter(a => a.category === 'guide');
 
-  const renderArticleSection = (title: string, list: typeof articles, className = '') => (
-    <section className={className}>
-      <h2 className="text-2xl font-bold mb-6 flex items-center gap-2 text-foreground">
-        <span className="inline-block w-1 h-6 bg-sky-400 rounded-sm"></span>
-        {title}
-      </h2>
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {list.map((article) => (
-          <ArticleCard
-            key={article.slug}
-            slug={article.slug}
-            category={article.category}
-            title={article.title}
-            description={article.description}
-            lastUpdated={article.lastUpdated}
-            content={article.content}
-            wallets={article.wallets}
-            variant="full"
-          />
-        ))}
-      </div>
-    </section>
-  );
-
   return (
     <div className="container mx-auto px-4 py-8 max-w-7xl">
       <Breadcrumbs
@@ -82,10 +58,54 @@ export default function ArticlesPage() {
       </div>
 
       {/* Comparison Articles */}
-      {comparisonArticles.length > 0 && renderArticleSection('Wallet Comparisons', comparisonArticles, 'mb-16')}
+      {comparisonArticles.length > 0 && (
+        <section className="mb-16">
+          <h2 className="text-2xl font-bold mb-6 flex items-center gap-2 text-foreground">
+            <span className="inline-block w-1 h-6 bg-sky-400 rounded-sm"></span>
+            Wallet Comparisons
+          </h2>
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {comparisonArticles.map((article) => (
+              <ArticleCard
+                key={article.slug}
+                slug={article.slug}
+                category={article.category}
+                title={article.title}
+                description={article.description}
+                lastUpdated={article.lastUpdated}
+                content={article.content}
+                wallets={article.wallets}
+                variant="full"
+              />
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Guide Articles */}
-      {guideArticles.length > 0 && renderArticleSection('Wallet Guides', guideArticles)}
+      {guideArticles.length > 0 && (
+        <section>
+          <h2 className="text-2xl font-bold mb-6 flex items-center gap-2 text-foreground">
+            <span className="inline-block w-1 h-6 bg-sky-400 rounded-sm"></span>
+            Wallet Guides
+          </h2>
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {guideArticles.map((article) => (
+              <ArticleCard
+                key={article.slug}
+                slug={article.slug}
+                category={article.category}
+                title={article.title}
+                description={article.description}
+                lastUpdated={article.lastUpdated}
+                content={article.content}
+                wallets={article.wallets}
+                variant="full"
+              />
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* No articles fallback */}
       {articles.length === 0 && (

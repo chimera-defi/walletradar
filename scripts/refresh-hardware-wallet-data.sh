@@ -286,7 +286,7 @@ for i in "${!REPOS[@]}"; do
             echo ","
         fi
         FIRST=false
-        echo -n "$(jq -cn --arg wallet "$WALLET" --arg repo "$REPO" --arg lastCommit "$LAST_COMMIT_DATE" --argjson daysAgo "$DAYS_AGO_JSON" --argjson stars "$STARS_JSON" --argjson issues "$ISSUES_JSON" --arg ratio "$RATIO" --arg status "$STATUS_EMOJI" '{wallet:$wallet, repo:$repo, lastCommit:$lastCommit, daysAgo:$daysAgo, stars:$stars, issues:$issues, ratio:$ratio, status:$status}')"
+        echo -n "    {\"wallet\": \"$WALLET\", \"repo\": \"$REPO\", \"lastCommit\": \"$LAST_COMMIT_DATE\", \"daysAgo\": ${DAYS_AGO_JSON}, \"stars\": ${STARS_JSON}, \"issues\": ${ISSUES_JSON}, \"ratio\": \"$RATIO\", \"status\": \"$STATUS_EMOJI\"}"
     elif [ "$OUTPUT_FORMAT" == "markdown" ]; then
         echo "| **$WALLET** | [$REPO](https://github.com/$REPO) | $LAST_COMMIT_DATE | $DAYS_AGO | $STARS | $ISSUES | $RATIO | $STATUS |"
     else

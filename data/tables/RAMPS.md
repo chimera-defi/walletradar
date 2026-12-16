@@ -4,24 +4,24 @@
 
 | Provider | Score | Type | On-Ramp | Off-Ramp | Coverage | Fee Model | Min Fee | Dev UX | Status | Founded | Funding | Best For | Rec |
 | -------- | ----- | ---- | ------- | -------- | -------- | --------- | ------- | ------ | ------ | ------- | ------- | -------- | --- |
-| [**CoinGate**](https://coingate.com/) | 90 | Both | ✅ | ✅ | Global | Low | €0.50 + 0.5% (crypto payouts) | Good (API) | ✅ | 2014 | 🟢 Self | Low fees | 🟢 |
+| [**CoinGate**](https://coingate.com/) | 93 | Both | ✅ | ✅ | Global | Low | €0.50 + 0.5% (crypto payouts) | Good (API) | ✅ | 2014 | 🟢 Self | Low fees | 🟢 |
 | [**BitPay**](https://bitpay.com/) | 89 | Both | ✅ | ✅ | Global | Medium | ~$1.00 ‡ | Good (API) | ✅ | 2011 | 🟢 Revenue | Bitcoin focus | 🟢 |
 | [**Stripe**](https://docs.stripe.com/stablecoins) | 88 | Both | ✅ | ✅ | Global | Usage Based | Custom | Excellent (SDK) | ✅ | 2010 | 🟢 PublicCo | Trust | 🟢 |
-| [**Guardarian**](https://guardarian.com/) | 86 | Both | ✅ | ✅ | ~170+ Countries | Low/Medium | ~€5.00 ‡ | Good (Widget) | ✅ | 2017 | 🟡 VC | EU focus | 🟢 |
-| [**Ramp**](https://rampnetwork.com/) | 86 | Both | ✅ | ✅ | ~150+ Countries | Low/Medium | ~€2.49 | Good (SDK) | ✅ | 2017 | 🟡 VC | EU / Speed | 🟢 |
+| [**Ramp**](https://rampnetwork.com/) | 87 | Both | ✅ | ✅ | ~150+ Countries | Low/Medium | ~€2.49 | Good (SDK) | ✅ | 2017 | 🟡 VC | EU / Speed | 🟢 |
 | [**Changelly**](https://changelly.com/) | 85 | Both | ✅ | ✅ | Global | Medium | ~$5.00 ‡ | Good (API) | ✅ | 2015 | 🟢 Revenue | Exchange | 🟢 |
+| [**Guardarian**](https://guardarian.com/) | 85 | Both | ✅ | ✅ | ~170+ Countries | Low/Medium | ~€5.00 ‡ | Good (Widget) | ✅ | 2017 | 🟡 VC | EU focus | 🟢 |
+| [**Transak**](https://transak.com/) | 85 | Both | ✅ | ✅ | ~64 Countries (sources conflict) ‡ | Medium (Spread + Fee) | From €1 (SEPA on-ramp; varies by method) | Excellent (React SDK) | ✅ | 2020 | 🟡 VC | Developers | 🟢 |
 | [**Coinbase Pay**](https://docs.cdp.coinbase.com/onramp/introduction/welcome) | 84 | Both | ✅ | ✅ | ~90+ Countries | Medium | Not published | Excellent (SDK) | ✅ | 2012 | 🟢 Coinbase | Coinbase users | 🟢 |
 | [**Sardine**](https://www.sardine.ai/) | 84 | Both | ✅ | ✅ | US + Select Global | Variable (Risk based) | Custom | Advanced (API/SDK) | ✅ | 2020 | 🟡 VC | US / Fraud | 🟢 |
 | [**Alchemy Pay**](https://ramp.alchemypay.org/#/index) | 82 | Both | ✅ | ✅ | ~170+ Countries | Variable | Custom | Advanced (Plugin/API) | ✅ | 2018 | 🟡 VC | Global pay rails | 🟢 |
 | [**Mercuryo**](https://mercuryo.io/) | 82 | Both | ✅ | ✅ | Global | Medium | Custom | Good | ✅ | 2018 | 🟡 VC | B2B | 🟢 |
-| [**Transak**](https://transak.com/) | 82 | Both | ✅ | ✅ | ~64 Countries (sources conflict) ‡ | Medium (Spread + Fee) | From €1 (SEPA on-ramp; varies by method) | Excellent (React SDK) | ✅ | 2020 | 🟡 VC | Developers | 🟢 |
 | [**Banxa**](https://banxa.com/) | 81 | Both | ✅ | ✅ | Global | Variable | Custom | Good | ✅ | 2014 | 🟢 OSL Group | Local Pay | 🟡 |
 | [**Simplex**](https://www.simplex.com/) | 81 | Both | ✅ | ✅ | ~190+ Countries | Medium/High | ~$10.00 ‡ | Good (Widget) | ✅ | 2014 | 🟢 Nuvei | High limits | 🟡 |
 | [**CoinSwitch**](https://coinswitch.co/) | 79 | Both | ✅ | ✅ | ~100+ Countries ‡ | Medium | ~₹100 ‡ | Good (API) | ✅ | 2017 | 🟡 VC | India / APAC | 🟡 |
 | [**MoonPay**](https://www.moonpay.com/) | 79 | Both | ✅ | ✅ | ~160+ Countries ‡ | High (Spread + Fee) | ~$3.99 | Great (Widget) | ✅ | 2019 | 🟡 VC | Coverage | 🟡 |
 | [**onesafe**](https://onesafe.io/) | 79 | Both | ✅ | ✅ | Select Global | 0.15% (fiat deposits/withdrawals) | Custom | Good (API) | ✅ | 2022 | 🔴 Unknown | Enterprise | 🟡 |
-| [**Coinify**](https://www.coinify.com/) | 78 | Both | ✅ | ✅ | ~170+ Countries | Medium | ~€5.00 ‡ | Good (API) | ⚠️ | 2014 | 🟢 Revenue | EU | 🔴 |
 | [**Utorg**](https://utorg.com/) | 78 | Both | ✅ | ✅ | ~130+ Countries | Medium | ~$5.00 ‡ | Good (Widget) | ✅ | 2020 | 🔴 Unknown | Multi-chain | 🟡 |
+| [**Coinify**](https://www.coinify.com/) | 77 | Both | ✅ | ✅ | ~170+ Countries | Medium | ~€5.00 ‡ | Good (API) | ⚠️ | 2014 | 🟢 Revenue | EU | 🔴 |
 | [**Modern Treasury**](https://www.moderntreasury.com/) | 73 | Both | ✅ | ✅ | US + Select | Usage Based | Custom | Excellent (API) | ✅ | 2018 | 🟡 VC | Enterprise | 🔴 |
 | [**Reap**](https://reap.global/) | 72 | Off-Ramp | ⚠️ MX only (SPEI → USDC) | ✅ | Global | Variable | Custom | Good (API) | ✅ | 2018 | 🟡 VC | Business off-ramp | 🔴 |
 | [**Robinhood Connect**](https://robinhood.com/us/en/on-ramp/) | 66 | On-Ramp | ✅ | ❌ | US (ex-NY) | Low (0.0-1.5% ‡) | None stated | Good (Widget) | ✅ | 2013 | 🟢 PublicCo | US dapps | 🔴 |

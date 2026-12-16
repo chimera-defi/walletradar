@@ -129,7 +129,7 @@ function buildProfile(profile) {
 
   patchStaticAssets(outDir, profile);
 
-  const targetRoot = path.resolve(APP_DIR, 'out-brands');
+  const targetRoot = path.join(APP_DIR, 'out-brands');
   const targetDir = path.resolve(targetRoot, profile.id);
   if (!targetDir.startsWith(targetRoot + path.sep)) {
     throw new Error(`Refusing to write outside out-brands: ${profile.id}`);
