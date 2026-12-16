@@ -20,6 +20,11 @@ describe('parseCashback', () => {
     ['1% on $500', { min: 1, max: 1 }],
     ['TBD', null],
     ['1-15%*', null],
+    ['2% + 1% bonus', null],
+    ['2% or 3%', null],
+    ['2% / 3%', null],
+    ['2% & 1%', null],
+    ['2% and 3%', null],
   ])('%s', (cell, want) => expect(parseCashback(cell)).toEqual(want));
   it('max handles decimals', () => expect(parseCashbackMax('1-1.5%')).toBe(1.5));
 });
@@ -36,8 +41,20 @@ describe('parseAnnualFee', () => {
     ['$99 or €89', null],
     ['€0.50', null],
     ['£0.50', null],
+    ['£0.99', null],
     ['€0.00', { min: 0, max: 0, oneOffExcluded: false }],
     ['£0.99', null],
+    ['€0', { min: 0, max: 0, oneOffExcluded: false }],
+    ['10 EUR', null],
+    ['0 EUR', { min: 0, max: 0, oneOffExcluded: false }],
+    ['10 CAD', null],
+    ['10 INR', null],
+    ['A$0', { min: 0, max: 0, oneOffExcluded: false }],
+    ['A$10', null],
+    ['CA$10', null],
+    ['US$10', { min: 10, max: 10, oneOffExcluded: false }],
+    ['¥100', null],
+    ['₹100', null],
     ['TBD', null],
   ])('%s', (cell, want) => {
     const got = parseAnnualFee(cell);

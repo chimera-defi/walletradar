@@ -737,7 +737,7 @@ export function parseQRPayments(): QRPayment[] {
       scoreBreakdown: [],
       paymentType: parseQRPaymentType(cells[2] || ''),
       qrSupport: parseBoolean(cells[3] || ''),
-      merchantFiat: parseBoolean(cells[4] || '') || cells[4]?.includes('⚠️') === false,
+      merchantFiat: parseBoolean(cells[4] || ''),
       coverage: cells[5]?.trim() || 'Unknown',
       feeModel: cells[6]?.trim() || 'Unknown',
       minFee: cells[7]?.trim() || 'None',

@@ -33,7 +33,7 @@ For context, from the same table:
 |--------|-------|---------------|
 | Trezor Safe 7 | 78 | ~$249 |
 | Trezor Safe 3 | 77 | ~$59 |
-| OneKey Pro (original) | 67 | ~$278 |
+| OneKey Pro (original) | 64 | ~$278 |
 
 Sources: `data/tables/HARDWARE_WALLETS.md` and the [hardware wallet table](/docs/hardware-wallets/).
 
@@ -103,7 +103,7 @@ The Pro 2 scores 55 and is flagged 🔴 in the table. That does not mean the dev
 
 If OneKey publishes the firmware repo and build details, the row can be rescored. Until then, read 55 alongside the partial-data label.
 
-For reference, the original OneKey Pro scores 67 with a public repo, and has ⚠️ for reproducible builds in the details table.
+For reference, the original OneKey Pro scores 64 with a public repo, and has ⚠️ for reproducible builds in the details table.
 
 ---
 
@@ -129,7 +129,7 @@ For reference, the original OneKey Pro scores 67 with a public repo, and has ⚠
 ## Recommendations
 
 - **Budget:** Trezor Safe 3 (77, ~$59) has the same repo and a mono OLED display.
-- **Want Bluetooth or QR signing:** OneKey Pro 2, but wait for a public firmware repo if you can. The original OneKey Pro (67) is the better-documented OneKey option today.
+- **Want Bluetooth or QR signing:** OneKey Pro 2, but wait for a public firmware repo if you can. The original OneKey Pro (64) is the better-documented OneKey option today.
 - **Want the strongest isolation:** neither. Neither is rated air-gapped in the table. See [Most Secure Hardware Wallet](/articles/most-secure-hardware-wallet/).
 
 ---

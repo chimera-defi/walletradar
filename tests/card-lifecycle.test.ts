@@ -34,14 +34,14 @@ describe('card lifecycle clock', () => {
   const stored = row('Gnosis Pay');
   const plain = (() => { const c = [...stored]; c[0] = c[0].replace(/^~~|~~$/g, ''); c[10] = data.lifecycle['gnosis-pay'].activeStatus; return c; })();
   const struck = (() => { const c = [...plain]; c[0] = `~~${c[0]}~~`; c[10] = data.lifecycle['gnosis-pay'].discontinuedStatus; return c; })();
-  it.each([['pre-cutoff stored row', plain], ['post-cutoff stored row', struck]])('replays Gnosis identically from the %s: 53 red before the cutoff, 16 red at it', (_n, cells) => {
+  it.each([['pre-cutoff stored row', plain], ['post-cutoff stored row', struck]])('replays Gnosis identically from the %s: 58 red before the cutoff, 20 red at it', (_n, cells) => {
     const before = prepareCardRow(cells, BEFORE, data);
     expect(before.cells).toEqual(plain);
-    expect(computeCardScore(before.cells).score).toBe(53);
+    expect(computeCardScore(before.cells).score).toBe(58);
     const after = prepareCardRow(cells, AT, data);
     expect(after.cells).toEqual(struck);
     expect(after.cells[10]).toBe('❌ Discontinued 2026-12-20 23:59 UTC');
-    expect(computeCardScore(after.cells)).toMatchObject({ score: 16, recommendation: 'avoid' });
+    expect(computeCardScore(after.cells)).toMatchObject({ score: 20, recommendation: 'avoid' });
     expect(prepareCardRow(after.cells, AFTER, data).cells).toEqual(after.cells);
   });
   it('sync replay does not depend on the stored shape: a repeat pass is identical, only Gnosis differs between asOf values, and writing at the cutoff is then in sync', () => {
@@ -52,8 +52,8 @@ describe('card lifecycle clock', () => {
     const preLine = new Map(pre.processedRows.map((r: { name: string; line: string }) => [r.name, r.line]));
     const diff = a.processedRows.filter((r: { name: string; line: string }) => r.line !== preLine.get(r.name));
     expect(diff.map((r: { name: string }) => r.name)).toEqual(['Gnosis Pay']);
-    expect(a.processedRows.find((r: { name: string }) => r.name === 'Gnosis Pay').score).toBe(16);
-    expect(pre.processedRows.find((r: { name: string }) => r.name === 'Gnosis Pay').score).toBe(53);
+    expect(a.processedRows.find((r: { name: string }) => r.name === 'Gnosis Pay').score).toBe(20);
+    expect(pre.processedRows.find((r: { name: string }) => r.name === 'Gnosis Pay').score).toBe(58);
   });
   it('fails clearly on invalid lifecycle metadata and requires every id to have a table row', () => {
     const bad = (mut: (d: any) => void) => { const d = JSON.parse(JSON.stringify(data)); mut(d); return () => validateLifecycle(d); };
@@ -83,13 +83,13 @@ describe('real catalog after the 2026-12-11 audit', () => {
     const { processedRows } = cardsAt(new Date('2026-12-11T00:00:00Z'));
     expect(processedRows.length).toBe(64);
     const byName = Object.fromEntries(processedRows.map((r: { name: string; score: number }) => [r.name, r]));
-    expect([byName['EtherFi Cash'], byName['Wayex (AU)'], byName['Reap'], byName['Wayex (USD)'], byName['Gnosis Pay']].map((r) => r.score)).toEqual([83, 61, 60, 59, 53]);
+    expect([byName['EtherFi Cash'], byName['Wayex (AU)'], byName['Reap'], byName['Wayex (USD)'], byName['Gnosis Pay']].map((r) => r.score)).toEqual([83, 61, 60, 59, 58]);
     expect(byName['EtherFi Cash'].scoreInfo.recommendation).toBe('recommended');
     expect(byName['Gnosis Pay'].scoreInfo.recommendation).toBe('avoid');
     const pool = processedRows.filter((r: { scoreInfo: { signals: { status: string; closedSignup?: boolean } } }) => r.scoreInfo.signals.status !== 'inactive' && !r.scoreInfo.signals.closedSignup);
     expect(pool.length).toBe(58);
   });
-  it('matches the 7f06b22 baseline except the audited rows and the Coinbase/Uphold band moves', async () => {
+  it('matches the 7f06b22 baseline except the audited rows, the fee-parsing score corrections and the Coinbase band move', async () => {
     const cwd = vi.spyOn(process, 'cwd').mockReturnValue(path.join(root, 'frontend'));
     const { parseCryptoCards } = await import('../frontend/src/lib/wallet-data');
     cwd.mockRestore();
@@ -97,14 +97,24 @@ describe('real catalog after the 2026-12-11 audit', () => {
     const baseline: { id: string; score: number; rec: string; est: unknown }[] = JSON.parse(fs.readFileSync(path.join(root, 'tests', 'fixtures', 'card-baseline-7f06b22.json'), 'utf8'));
     expect(new Set(cards.map((c) => c.id)).size).toBe(64);
     const audited = new Set(['etherfi-cash', 'cryptospend', 'reap', 'gnosis-pay']);
-    const bandMoves = new Set(['coinbase-card', 'uphold-card']);
+    const scoringUpdates: Record<string, { score: number; rec: string; est?: unknown }> = {
+      'bitget-wallet-card': { score: 74, rec: 'recommended' },
+      'toonpay-card': { score: 78, rec: 'recommended' },
+      'mexc-global-card': { score: 70, rec: 'recommended', est: { kind: 'uncomputable', reason: 'Cashback is TBD or not a plain rate' } },
+      'redotpay': { score: 69, rec: 'recommended' },
+      'plutus-card': { score: 68, rec: 'recommended' },
+      'kast': { score: 61, rec: 'situational' },
+      'nummus-wallet-card': { score: 51, rec: 'avoid' },
+    };
+    const bandMoves = new Set(['coinbase-card']);
     for (const old of baseline) {
       if (audited.has(old.id)) continue;
       const now = cards.find((c) => c.id === old.id)!;
-      expect(now.score, old.id).toBe(old.score);
-      expect(estimateEarnings(now, { monthlySpend: 1000, foreignSharePct: 20 }), old.id).toEqual(old.est);
+      const expected = scoringUpdates[old.id];
+      expect(now.score, old.id).toBe(expected?.score ?? old.score);
+      expect(estimateEarnings(now, { monthlySpend: 1000, foreignSharePct: 20 }), old.id).toEqual(expected?.est ?? old.est);
       if (bandMoves.has(old.id)) expect([old.rec, now.recommendation]).toEqual(['situational', 'recommended']);
-      else expect(now.recommendation, old.id).toBe(old.rec);
+      else expect(now.recommendation, old.id).toBe(expected?.rec ?? old.rec);
     }
   });
   it('keeps the old cryptospend id on the AU program only', () => {

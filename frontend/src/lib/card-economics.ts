@@ -1,3 +1,5 @@
+import feeText from './fee-text.js';
+
 /**
  * Parsers and a yearly-earnings estimate for the free-text fee/cashback cells in CRYPTO_CARDS.md.
  *
@@ -32,6 +34,7 @@ export function parseCashbackMax(cell: string): number | null {
 export function parseCashback(cell: string): CashbackRate | null {
   const text = clean(cell);
   if (!text || /tbd/i.test(text) || text.includes('*')) return null;
+  if (/\d(?:\.\d+)?\s*%\s*(?:\+|&|\/|\bor\b|\band\b)\s*\d/i.test(text)) return null;
   const max = parseCashbackMax(text);
   if (max === null) return null;
   if (/^up to/i.test(text)) {
@@ -54,11 +57,18 @@ export function parseAnnualFee(cell: string): AnnualFee | null {
   const text = clean(cell);
   if (!text || /tbd/i.test(text)) return null;
   const oneOffExcluded = /one-off|issuance|activation|setup|\bKYC\b/i.test(text);
+  const main = feeText.stripParentheticals(text);
   // A one-off phrase outside parentheses means the number is not a yearly fee.
-  if (/one-off/i.test(text.replace(/\(.*?\)/g, ' '))) return null;
-  const main = text.replace(/\(.*?\)/g, ' ');
-  const nonUsd = [...main.matchAll(/[£€]\s*(\d+(?:\.\d+)?|\.\d+)/g)].map(m => parseFloat(m[1]));
-  if (nonUsd.some(value => value > 0) || (/\$/.test(main) && /[£€]/.test(main))) return null;
+  if (/one-off/i.test(main)) return null;
+  // Prefixed dollars (A$ AU$ C$ CA$ NZ$ HK$ S$ etc.) are not USD; US$ and bare $ are.
+  const foreignDollar = /\b(?:AU|CA|NZ|NT|MX|HK|A|C|S|R)\$/i;
+  const hasUsd = /\$|\bUSD\b/i.test(main.replace(/\b(?:AU|CA|NZ|NT|MX|HK|A|C|S|R)\$/gi, ' '));
+  const hasForeign =
+    /[£€¥₹₩₽]/.test(main) ||
+    foreignDollar.test(main) ||
+    /\b(?:EUR|GBP|CAD|AUD|CHF|JPY|INR|NZD|HKD|SGD|MXN|BRL)\b/i.test(main);
+  if (hasUsd && hasForeign) return null;
+  if (hasForeign && [...main.matchAll(NUM)].some(m => parseFloat(m[0]) !== 0)) return null;
   const nums = [...main.matchAll(NUM)].map(m => parseFloat(m[0]));
   if (!nums.length) return null;
   const mult = /\/\s*mo/i.test(main) ? 12 : 1;
