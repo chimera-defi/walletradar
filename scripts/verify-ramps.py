@@ -52,7 +52,10 @@ def normalise_host(url: str) -> str:
     url = re.sub(r"^(https?)[.:;]/{1,2}", r"\1://", url, flags=re.I)
     if "://" not in url:
         url = "https://" + url
-    host = (urlparse(url).hostname or "").lower().rstrip(".")
+    try:
+        host = (urlparse(url).hostname or "").lower().rstrip(".")
+    except ValueError:
+        return ""
     return host[4:] if host.startswith("www.") else host
 
 
