@@ -10,6 +10,9 @@ export function selectCardPairs(cards: CryptoCard[]) {
   return pairs.sort((x, y) => y.score - x.score || x.slug.localeCompare(y.slug, 'en')).slice(0, 10);
 }
 
+let cachedCardPairs: ReturnType<typeof selectCardPairs> | null = null;
+
 export function getCardPairs() {
-  return selectCardPairs(parseCryptoCards());
+  if (!cachedCardPairs) cachedCardPairs = selectCardPairs(parseCryptoCards());
+  return cachedCardPairs;
 }
