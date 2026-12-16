@@ -41,6 +41,17 @@ const COLORS = {
   border: '#334155',
 };
 
+function createGradientCanvas(stops) {
+  const canvas = createCanvas(WIDTH, HEIGHT);
+  const ctx = canvas.getContext('2d');
+  const gradient = ctx.createLinearGradient(0, 0, WIDTH, HEIGHT);
+  stops.forEach(([offset, color]) => gradient.addColorStop(offset, color));
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, WIDTH, HEIGHT);
+  drawBranding(ctx);
+  return { canvas, ctx };
+}
+
 // Wallet data for the images
 // Every number and name below is read from the markdown tables in data/tables
 // (SOFTWARE_WALLETS.md, HARDWARE_WALLETS.md, CRYPTO_CARDS.md, RAMPS.md, QR_PAYMENTS.md).
@@ -293,18 +304,7 @@ function drawFooter(ctx, stats) {
  * Generate Software Wallets OG Image
  */
 function generateSoftwareWalletsImage() {
-  const canvas = createCanvas(WIDTH, HEIGHT);
-  const ctx = canvas.getContext('2d');
-  
-  // Background gradient
-  const gradient = ctx.createLinearGradient(0, 0, WIDTH, HEIGHT);
-  gradient.addColorStop(0, COLORS.background);
-  gradient.addColorStop(1, '#0c1929');
-  ctx.fillStyle = gradient;
-  ctx.fillRect(0, 0, WIDTH, HEIGHT);
-  
-  // Branding
-  drawBranding(ctx);
+  const { canvas, ctx } = createGradientCanvas([[0, COLORS.background], [1, '#0c1929']]);
   
   // Title
   ctx.fillStyle = COLORS.text;
@@ -334,18 +334,7 @@ function generateSoftwareWalletsImage() {
  * Generate Hardware Wallets OG Image
  */
 function generateHardwareWalletsImage() {
-  const canvas = createCanvas(WIDTH, HEIGHT);
-  const ctx = canvas.getContext('2d');
-  
-  // Background gradient
-  const gradient = ctx.createLinearGradient(0, 0, WIDTH, HEIGHT);
-  gradient.addColorStop(0, '#0f172a');
-  gradient.addColorStop(1, '#1e1b4b');
-  ctx.fillStyle = gradient;
-  ctx.fillRect(0, 0, WIDTH, HEIGHT);
-  
-  // Branding
-  drawBranding(ctx);
+  const { canvas, ctx } = createGradientCanvas([[0, '#0f172a'], [1, '#1e1b4b']]);
   
   // Title
   ctx.fillStyle = COLORS.text;
@@ -375,18 +364,7 @@ function generateHardwareWalletsImage() {
  * Generate Crypto Cards OG Image
  */
 function generateCryptoCardsImage() {
-  const canvas = createCanvas(WIDTH, HEIGHT);
-  const ctx = canvas.getContext('2d');
-  
-  // Background gradient
-  const gradient = ctx.createLinearGradient(0, 0, WIDTH, HEIGHT);
-  gradient.addColorStop(0, '#0f172a');
-  gradient.addColorStop(1, '#14532d');
-  ctx.fillStyle = gradient;
-  ctx.fillRect(0, 0, WIDTH, HEIGHT);
-  
-  // Branding
-  drawBranding(ctx);
+  const { canvas, ctx } = createGradientCanvas([[0, '#0f172a'], [1, '#14532d']]);
   
   // Title
   ctx.fillStyle = COLORS.text;
@@ -472,18 +450,7 @@ function saveCanvas(canvas, filename) {
  * Generate Ramps OG Image (Table)
  */
 function generateRampsImage() {
-  const canvas = createCanvas(WIDTH, HEIGHT);
-  const ctx = canvas.getContext('2d');
-  
-  // Background gradient
-  const gradient = ctx.createLinearGradient(0, 0, WIDTH, HEIGHT);
-  gradient.addColorStop(0, '#0f172a');
-  gradient.addColorStop(1, '#1e3a5f');
-  ctx.fillStyle = gradient;
-  ctx.fillRect(0, 0, WIDTH, HEIGHT);
-  
-  // Branding
-  drawBranding(ctx);
+  const { canvas, ctx } = createGradientCanvas([[0, '#0f172a'], [1, '#1e3a5f']]);
   
   // Title
   ctx.fillStyle = COLORS.text;
@@ -520,18 +487,7 @@ function generateRampsImage() {
  * Generate QR Payments OG Image (Table)
  */
 function generateQRPaymentsImage() {
-  const canvas = createCanvas(WIDTH, HEIGHT);
-  const ctx = canvas.getContext('2d');
-
-  // Background gradient (unique indigo for QR payments)
-  const gradient = ctx.createLinearGradient(0, 0, WIDTH, HEIGHT);
-  gradient.addColorStop(0, '#0f172a');
-  gradient.addColorStop(1, '#312e81');
-  ctx.fillStyle = gradient;
-  ctx.fillRect(0, 0, WIDTH, HEIGHT);
-
-  // Branding
-  drawBranding(ctx);
+  const { canvas, ctx } = createGradientCanvas([[0, '#0f172a'], [1, '#312e81']]);
 
   // Title
   ctx.fillStyle = COLORS.text;
@@ -569,19 +525,7 @@ function generateQRPaymentsImage() {
  * Shows the interactive comparison tool feature
  */
 function generateExploreImage() {
-  const canvas = createCanvas(WIDTH, HEIGHT);
-  const ctx = canvas.getContext('2d');
-
-  // Background gradient (unique purple-blue for explore)
-  const gradient = ctx.createLinearGradient(0, 0, WIDTH, HEIGHT);
-  gradient.addColorStop(0, '#0f172a');
-  gradient.addColorStop(0.5, '#1e1b4b');
-  gradient.addColorStop(1, '#0f172a');
-  ctx.fillStyle = gradient;
-  ctx.fillRect(0, 0, WIDTH, HEIGHT);
-
-  // Branding
-  drawBranding(ctx);
+  const { canvas, ctx } = createGradientCanvas([[0, '#0f172a'], [0.5, '#1e1b4b'], [1, '#0f172a']]);
 
   // Title
   ctx.fillStyle = COLORS.text;
