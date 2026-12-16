@@ -148,12 +148,23 @@ function validateAll(data, now, history = {}) {
   }
   // Optional published totals: data.aggregates = [{ name, key, total, venues: [venue names] }]
   for (const a of data.aggregates || []) {
-    const missing = (a.venues || []).filter((n) => !data.venues.some((v) => v.venue === n));
-    if (missing.length || !['open_interest', 'volume_24h'].includes(a.key)) {
-      aggregateIssues.push(`FAIL ${a.name} ${a.key}: ${missing.length ? `unknown venues ${missing.join(', ')}` : 'unknown key'}`);
+    const names = Array.isArray(a.venues) ? a.venues : null;
+    const keyOk = ['open_interest', 'volume_24h'].includes(a.key);
+    const missing = names ? names.filter((n) => !data.venues.some((v) => v.venue === n)) : [];
+    if (!names || missing.length || !keyOk) {
+      const why = !names ? 'venues must be an array' : missing.length ? `unknown venues ${missing.join(', ')}` : 'unknown key';
+      aggregateIssues.push(`FAIL ${a.name} ${a.key}: ${why}`);
       continue;
     }
-    const parts = a.venues.map((n) => data.venues.find((v) => v.venue === n)[a.key].value);
+    const badMetric = names.filter((n) => {
+      const m = data.venues.find((v) => v.venue === n)[a.key];
+      return !m || typeof m.value !== 'number' || !Number.isFinite(m.value);
+    });
+    if (badMetric.length) {
+      aggregateIssues.push(`FAIL ${a.name} ${a.key}: missing or non-numeric ${a.key} for ${badMetric.join(', ')}`);
+      continue;
+    }
+    const parts = names.map((n) => data.venues.find((v) => v.venue === n)[a.key].value);
     const c = checkConstituents(a.total, parts);
     if (c !== 'ok') aggregateIssues.push(`${c === 'fail' ? 'FAIL' : 'WARN'} ${a.name} ${a.key}: total ${a.total} vs sum of parts ${parts.reduce((x, y) => x + y, 0)}`);
   }
