@@ -11,6 +11,7 @@ import rehypeSlug from 'rehype-slug';
 import { cn } from '@/lib/utils';
 import { addReferrerTracking, isExternalLink, getExternalLinkTitle } from '@/lib/link-utils';
 import { buildAnchorMap, headingToId, resolveMarkdownLink } from '@/lib/markdown-links';
+import { cellNumber } from '@/lib/table-sort';
 import { OutboundLink } from '@/components/OutboundLink';
 import { ProductLink } from '@/components/ProductLink';
 import { Search, X, ChevronDown, ChevronUp, ChevronRight } from 'lucide-react';
@@ -830,13 +831,6 @@ function MarkdownContent({ content, className, enableTableSearch = false, produc
       </ReactMarkdown>
     </div>
   );
-}
-
-// Sort value of a table cell: "~$651M" and "~$5.40B" compare by magnitude; "−0.0001%" is negative.
-function cellNumber(cell: string): number {
-  const money = cell.match(/\$\s*([\d.,]+)\s*([KMB])\b/i);
-  if (money) return parseFloat(money[1].replace(/,/g, '')) * { K: 1e3, M: 1e6, B: 1e9 }[money[2].toUpperCase() as 'K' | 'M' | 'B'];
-  return parseFloat(cell.replace(/\u2212/g, '-').replace(/[^0-9.-]/g, ''));
 }
 
 const AnchorMapContext = createContext<Map<string, string> | undefined>(undefined);
