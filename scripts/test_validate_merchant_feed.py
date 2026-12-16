@@ -26,10 +26,49 @@ class ImageLinkTest(unittest.TestCase):
         self.assertIsNotNone(image_error("http://walletradar.org/og-image.png"))
         self.assertIsNotNone(image_error("https://evil.example/og-image.png"))
 
-    def test_malformed_path_is_reported_not_raised(self):
-        for path in ("/%00", "/bad%00name.png"):
-            with self.subTest(path=path):
-                self.assertIsNotNone(image_error(SITE + path))
+    def test_malformed_url_returns_error_without_throwing(self):
+        self.assertIsNotNone(image_error("https://[bad"))
+
+
+class MalformedInputTest(unittest.TestCase):
+    def test_bad_calendar_date_rejected(self):
+        from validate_merchant_feed import validate_pricing  # noqa: E402
+        errors = validate_pricing(
+            {"Trezor Safe 3": {"price": "59 USD", "source": "s", "last_checked": "2026-02-31"}},
+            {"Trezor Safe 3"},
+        )
+        self.assertTrue(any("last_checked" in e for e in errors))
+
+    def test_malformed_pricing_shapes_return_errors_without_throwing(self):
+        from validate_merchant_feed import validate_pricing  # noqa: E402
+        for pricing in ([], [1], {"Trezor Safe 3": None}, {"Trezor Safe 3": "x"}, {"Trezor Safe 3": {"price": None, "source": "s", "last_checked": "2026-01-01"}}):
+            with self.subTest(pricing=pricing):
+                errors = validate_pricing(pricing, {"Trezor Safe 3"})
+                self.assertTrue(errors)
+
+    def test_malformed_feed_shapes_are_rejected(self):
+        import tempfile
+        from pathlib import Path
+        import validate_merchant_feed as vm
+        original = vm.FEED_FILE
+        try:
+            for body, pattern in (
+                ("<foo/>", "root element"),
+                ('<rss version="2.0"></rss>', "missing channel"),
+                ('<rss version="2.0"><channel></channel></rss>', "no items"),
+            ):
+                with tempfile.TemporaryDirectory() as tmp:
+                    vm.FEED_FILE = Path(tmp) / "feed.xml"
+                    vm.FEED_FILE.write_text(body, encoding="utf-8")
+                    errors = vm.validate_feed({})
+                    self.assertTrue(any(pattern in e for e in errors), (body, errors))
+            original_feed = vm.FEED_FILE
+            vm.FEED_FILE = Path(tmp) / "missing.xml"
+            self.assertTrue(any("cannot read feed file" in e for e in vm.validate_feed({})))
+            vm.FEED_FILE = original_feed
+            self.assertTrue(vm.validate_feed(None))
+        finally:
+            vm.FEED_FILE = original
 
 
 if __name__ == "__main__":
