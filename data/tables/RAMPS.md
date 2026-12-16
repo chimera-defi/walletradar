@@ -39,7 +39,7 @@
 - ⚠️ Product is now called Coinbase Onramp. Guest checkout (debit card, Apple Pay) in the hosted widget was deprecated on 2026-06-30. The Headless Onramp API replaces it
 - ⚠️ Reach depends on Coinbase availability (all Coinbase countries except Japan)
 
-**CoinGate (90)**
+**CoinGate (93)**
 - ✅ Strong both-way coverage with low visible fees
 - ✅ Merchant and API friendly
 - ⚠️ Utilitarian, with less consumer polish
@@ -49,7 +49,7 @@
 - ✅ Good fit for Bitcoin-heavy flows
 - ⚠️ Weaker if you need the widest range of long-tail tokens
 
-**Ramp (86)**
+**Ramp (87)**
 - ✅ Competitive EU fees
 - ✅ Strong L2 support
 - ⚠️ Coverage is narrower than the broadest global providers
@@ -112,7 +112,7 @@
 
 ## Quick Summary
 
-> **TL;DR:** Use **Coinbase Pay** (84) when your users already have Coinbase accounts. Use **CoinGate** (90) or **BitPay** (89) for low-friction two-way coverage, and **Ramp** (86) for EU and L2-heavy consumer flows. Use **Stripe** (88) for enterprise trust, and **Sardine** (84) when US fraud controls matter more than the widest coverage.
+> **TL;DR:** Use **Coinbase Pay** (84) when your users already have Coinbase accounts. Use **CoinGate** (93) or **BitPay** (89) for low-friction two-way coverage, and **Ramp** (87) for EU and L2-heavy consumer flows. Use **Stripe** (88) for enterprise trust, and **Sardine** (84) when US fraud controls matter more than the widest coverage.
 
 **Last Updated:** December 5, 2026 | [Scoring Methodology](./RAMPS_DETAILS.md#scoring-methodology) | [Integration Guides](./RAMPS_DETAILS.md#integration-guides)
 
@@ -126,7 +126,7 @@
 
 ### What is the best crypto on-ramp for developers?
 
-**CoinGate** (90) tops the table, and **Stripe** (88) is the highest-scoring developer-facing ramp. **Coinbase Pay** (84) is strongest when users already have Coinbase accounts. For a neutral developer stack, **Ramp**, **Stripe**, **Transak** and **Sardine** are the better integration targets. The best fit depends on your user base.
+**CoinGate** (93) tops the table, and **Stripe** (88) is the highest-scoring developer-facing ramp. **Coinbase Pay** (84) is strongest when users already have Coinbase accounts. For a neutral developer stack, **Ramp**, **Stripe**, **Transak** and **Sardine** are the better integration targets. The best fit depends on your user base.
 
 ### What is the difference between on-ramp and off-ramp?
 

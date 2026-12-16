@@ -179,7 +179,7 @@
 
 ## Quick Summary
 
-> **TL;DR:** **EtherFi Cash** (83) ties Bleap and follows Ethena Pay (84). Its Core rewards are paid in ETHFI; regional restrictions apply. **Plasma One** (77) and **MetaMask Card** (77, US signups paused) are self-custody alternatives. Use **Gemini Card** (79), **Crypto.com Visa** (71) or **Kast** (71) only if you accept custodial tradeoffs for rewards or familiarity.
+> **TL;DR:** **EtherFi Cash** (83) ties Bleap and follows Ethena Pay (84). Its Core rewards are paid in ETHFI; regional restrictions apply. **Plasma One** (77) and **MetaMask Card** (77, US signups paused) are self-custody alternatives. Use **Gemini Card** (79), **Crypto.com Visa** (71) or **Kast** (61) only if you accept custodial tradeoffs for rewards or familiarity.
 >
 > **🔐 Self-Custody Spend-Path Cards:** EtherFi Cash, Tria*, MetaMask Card, ThorWallet*, Payy*, Avici Money, Plasma One, Ethena Pay (beta; collateral can be liquidated), Tuyo, and Solflare (paused). *Official card terms not fully retrievable; see the Oct 2026 verification log in [CRYPTO_CARDS_DETAILS.md](./CRYPTO_CARDS_DETAILS.md#verification-log-october-2026). OKX Card is Exch (OKX Pay holds the balance); 1inch Card is CeFi (prepaid Mastercard, Monavate/Baanx).
 

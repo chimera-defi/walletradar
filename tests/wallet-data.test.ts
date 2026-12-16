@@ -56,6 +56,8 @@ describe('parseSoftwareWallets audits', () => {
     expect(wallets.find((w) => w.name === 'MetaMask')?.audits).toBe('recent');
     expect(wallets.find((w) => w.name === 'Sequence')?.audits).toBe('recent');
     expect(wallets.find((w) => w.name === 'Gem Wallet')?.audits).toBe('recent');
+    expect(wallets.find((w) => w.name === 'Safe')?.audits).toBe('recent');
+    expect(wallets.find((w) => w.name === 'Ledger Live')?.audits).toBe('recent');
   });
 });
 

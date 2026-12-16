@@ -60,8 +60,13 @@ export function parseAnnualFee(cell: string): AnnualFee | null {
   const main = feeText.stripParentheticals(text);
   // A one-off phrase outside parentheses means the number is not a yearly fee.
   if (/one-off/i.test(main)) return null;
-  const hasUsd = /\$|\bUSD\b/i.test(main);
-  const hasForeign = /[£€]|\b(?:EUR|GBP|CAD|AUD|CHF|JPY|INR)\b/i.test(main);
+  // Prefixed dollars (A$ AU$ C$ CA$ NZ$ HK$ S$ etc.) are not USD; US$ and bare $ are.
+  const foreignDollar = /\b(?:AU|CA|NZ|NT|MX|HK|A|C|S|R)\$/i;
+  const hasUsd = /\$|\bUSD\b/i.test(main.replace(/\b(?:AU|CA|NZ|NT|MX|HK|A|C|S|R)\$/gi, ' '));
+  const hasForeign =
+    /[£€¥₹₩₽]/.test(main) ||
+    foreignDollar.test(main) ||
+    /\b(?:EUR|GBP|CAD|AUD|CHF|JPY|INR|NZD|HKD|SGD|MXN|BRL)\b/i.test(main);
   if (hasUsd && hasForeign) return null;
   if (hasForeign && [...main.matchAll(NUM)].some(m => parseFloat(m[0]) !== 0)) return null;
   const nums = [...main.matchAll(NUM)].map(m => parseFloat(m[0]));
