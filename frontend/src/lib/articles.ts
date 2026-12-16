@@ -38,6 +38,11 @@ export function getArticleSlugs(): string[] {
 }
 
 const articleCache = new Map<string, Article | null>();
+function isSafeArticleSlug(slug: string): boolean {
+  if (!slug || slug === '.' || slug === '..') return false;
+  if (slug.includes('\0') || slug.includes('/') || slug.includes('\\')) return false;
+  return path.basename(slug) === slug;
+}
 
 /**
  * Get article by slug from articles directory
@@ -45,7 +50,11 @@ const articleCache = new Map<string, Article | null>();
 export function getArticleBySlug(slug: string): Article | null {
   if (articleCache.has(slug)) return articleCache.get(slug) ?? null;
   try {
-    const filePath = path.join(ARTICLES_DIR, `${slug}.md`);
+    if (!isSafeArticleSlug(slug)) return null;
+
+    const root = path.resolve(ARTICLES_DIR);
+    const filePath = path.resolve(root, `${slug}.md`);
+    if (!filePath.startsWith(root + path.sep)) return null;
 
     if (!fs.existsSync(filePath)) {
       articleCache.set(slug, null);
