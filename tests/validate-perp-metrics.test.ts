@@ -39,6 +39,10 @@ describe('validate_perp_metrics', () => {
     const prev = { value: 10e6, observed_at: '2026-12-05' };
     expect(v.validateMetric(rec(), 'volume_24h', NOW, { previous: prev }).state).toBe('UNCONFIRMED');
   });
+  it('rejects a future-dated primary observation beyond the clock-skew allowance', () => {
+    expect(v.validateMetric(rec({ volume_24h: vol(1e8, '2030-01-01') }), 'volume_24h', NOW).state).toBe('UNCONFIRMED');
+    expect(v.validateMetric(rec({ volume_24h: vol(1e8, '2026-12-06') }), 'volume_24h', NOW).state).toBe('ESTIMATED');
+  });
   it('skew over 60 minutes (or a date-only day far away) disables turnover', () => {
     expect(v.turnoverAllowed(rec())).toBe(true);
     expect(v.turnoverAllowed(rec({ open_interest: oi(72e6, '2026-12-05') }))).toBe(false);
@@ -141,6 +145,31 @@ describe('validate_perp_metrics', () => {
     expect(v.checkConstituents(100, [60, 41])).toBe('ok');
     expect(v.checkConstituents(100, [60, 30])).toBe('warn');
     expect(v.checkConstituents(100, [60, 10])).toBe('fail');
+    expect(v.checkConstituents(0, [10])).toBe('fail');
+    expect(v.checkConstituents(0, [0])).toBe('ok');
+  });
+  it('rejects a published aggregate that names a venue not in the dataset', () => {
+    const data = { venues: [rec()], aggregates: [{ name: 'all', key: 'open_interest', total: 72e6, venues: ['missing'] }] };
+    expect(v.validateAll(data, NOW).aggregateIssues[0]).toMatch(/^FAIL all .*missing or invalid constituent missing/);
+  });
+  it('fails closed on non-finite, negative or missing aggregate totals and parts', () => {
+    expect(v.checkConstituents(NaN, [1])).toBe('fail');
+    expect(v.checkConstituents(undefined, [1])).toBe('fail');
+    expect(v.checkConstituents(-100, [100])).toBe('fail');
+    expect(v.checkConstituents(Infinity, [100])).toBe('fail');
+    expect(v.checkConstituents(100, [NaN])).toBe('fail');
+    const venues = [rec()];
+    const bad = (a: object) => v.validateAll({ venues, aggregates: [a] }, NOW).aggregateIssues;
+    expect(bad({ name: 'all', key: 'open_interest', venues: ['X'] }).join()).toMatch(/^FAIL all open_interest/);
+    expect(bad({ name: 'all', key: 'open_interest', total: NaN, venues: ['X'] }).join()).toMatch(/^FAIL all open_interest/);
+    expect(bad({ name: 'all', key: 'open_interest', total: 72e6 }).join()).toMatch(/venues must be an array|total .* vs sum of parts 0/);
+    expect(bad({ name: 'all', key: 'open_interest', total: 72e6, venues: null }).join()).toMatch(/venues must be an array|total .* vs sum of parts 0/);
+    expect(bad({ name: 'all', key: 'open_interest', total: 72e6, venues: ['X'] })).toEqual([]);
+    const missingMetric = v.validateAll({
+      venues: [rec({ open_interest: undefined })],
+      aggregates: [{ name: 'all', key: 'open_interest', total: 72e6, venues: ['X'] }],
+    }, NOW).aggregateIssues;
+    expect(missingMetric.join()).toMatch(/has no valid open_interest|missing or non-numeric open_interest for X/);
   });
   it('the published table matches the validator: failed metrics show N/A, the rest match the data', () => {
     const data = JSON.parse(fs.readFileSync('data/tables/perp_metrics.json', 'utf8'));
