@@ -79,6 +79,9 @@ describe('validate_perp_metrics', () => {
     const ind = { volume_24h: { value: 100e6, observed_at: '2026-12-06T05:50:00Z', source: 'i', timestamp_matched: true } };
     expect(v.validateMetric(rec({ volume_24h: vol(100e6, '2030-01-01'), independent: ind }), 'volume_24h', NOW).state).toBe('UNCONFIRMED');
     expect(v.validateMetric(rec({ volume_24h: vol(100e6, '2026-12-06T06:03:00Z') }), 'volume_24h', NOW).state).toBe('ESTIMATED');
+    expect(v.validateMetric(rec({ volume_24h: vol(100e6, '2026-12-06T06:06:00Z') }), 'volume_24h', NOW).state).toBe('UNCONFIRMED');
+    const closeInd = { volume_24h: { value: 100e6, observed_at: '2026-12-06T05:55:00Z', source: 'i', timestamp_matched: true } };
+    expect(v.validateMetric(rec({ volume_24h: vol(100e6, '2026-12-06T06:06:00Z'), independent: closeInd }), 'volume_24h', NOW).state).toBe('UNCONFIRMED');
   });
   it('a fresh, agreeing but unmatched independent source does not confirm; a future-dated one does not either', () => {
     const base = { market_count: 0, volume_24h: vol(8.15e9), open_interest: oi(72e6) };
