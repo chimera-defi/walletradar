@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { getCardPairs } from '@/lib/card-comparisons';
 import { brand } from '@/lib/brand';
 import { FreshnessBadge } from '@/components/FreshnessBadge';
+import { ProductLink } from '@/components/ProductLink';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -42,6 +43,6 @@ export default async function ComparePage({ params }: Props) {
       <tbody>{fields.map(([label, left, right]) => <tr key={label}><th className="border-b border-border p-3">{label}</th><td className="border-b border-border p-3">{left}</td><td className="border-b border-border p-3">{right}</td></tr>)}</tbody>
     </table></div>
     <div className="mt-6"><h2 className="font-semibold">Last verified</h2>{[a, b].map(card => <p key={card.id} className="mt-2">{card.name}: <FreshnessBadge lastVerified={card.lastVerified} /></p>)}</div>
-    <p className="mt-6">Sources: {[a, b].map((card, i) => <span key={card.id}>{i > 0 && ' · '}{card.providerUrl ? <a className="underline" href={card.providerUrl}>{card.name}</a> : card.name}</span>)}</p>
+    <p className="mt-6">Sources: {[a, b].map((card, i) => <span key={card.id}>{i > 0 && ' · '}{card.providerUrl ? <ProductLink className="underline" href={card.providerUrl} place="compare">{card.name}</ProductLink> : card.name}</span>)}</p>
   </main>;
 }
