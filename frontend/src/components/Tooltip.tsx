@@ -312,4 +312,3 @@ export function HeaderTooltip({ label, tooltip, className, linkHref, linkLabel }
   );
 }
 
-export default Tooltip;

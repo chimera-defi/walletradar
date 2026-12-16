@@ -107,4 +107,3 @@ export function ScoreBreakdownBar({
   );
 }
 
-export default ScoreBreakdownBar;

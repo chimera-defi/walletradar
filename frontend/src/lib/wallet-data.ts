@@ -122,8 +122,8 @@ function parseLicense(cell: string): { status: 'open' | 'partial' | 'closed'; ty
 
 // Parse audits
 function parseAudits(cell: string): 'recent' | 'old' | 'bounty' | 'none' {
-  if (cell.includes('✅')) return 'recent';
-  if (cell.includes('🐛') || cell.toLowerCase().includes('h1') || cell.toLowerCase().includes('bug bounty')) return 'bounty';
+  if (cell.includes('✅') && (cell.includes('2023') || cell.includes('2024') || cell.includes('2025'))) return 'recent';
+  if (cell.includes('🐛') || cell.toLowerCase().includes('h1')) return 'bounty';
   if (cell.includes('⚠️')) return 'old';
   if (cell.includes('❓') || cell.includes('❌')) return 'none';
   return 'none';
@@ -256,11 +256,6 @@ function parseRegion(cell: string): { region: string; code: string; codes: strin
     code,
     codes,
   };
-}
-
-// Parse cashback max percentage
-function parseCashBackMax(cell: string): number | null {
-  return parseCashbackMax(cell);
 }
 
 // Parse card status
@@ -600,7 +595,7 @@ export function parseCryptoCards(): CryptoCard[] {
       regionCodes: region.codes,
       lastVerified: cardLastVerified(name),
       cashBack: cells[6]?.trim() || '0%',
-      cashBackMax: parseCashBackMax(cells[6] || ''),
+      cashBackMax: parseCashbackMax(cells[6] || ''),
       annualFee: cells[7]?.trim() || '$0',
       fxFee: cells[8]?.trim() || '0%',
       rewards: cells[9]?.trim() || 'None',
