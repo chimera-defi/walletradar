@@ -43,6 +43,7 @@ describe('parseAnnualFee', () => {
     ['£0.50', null],
     ['£0.99', null],
     ['€0.00', { min: 0, max: 0, oneOffExcluded: false }],
+    ['£0.99', null],
     ['€0', { min: 0, max: 0, oneOffExcluded: false }],
     ['10 EUR', null],
     ['0 EUR', { min: 0, max: 0, oneOffExcluded: false }],

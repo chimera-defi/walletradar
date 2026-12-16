@@ -41,6 +41,18 @@ describe('wallet-data bestFor strikethrough', () => {
   });
 });
 
+describe('software wallet audits', () => {
+  it('marks every ✅ audit cell recent, including 2026 and named auditors', () => {
+    const spy = vi.spyOn(process, 'cwd').mockReturnValue(path.resolve(__dirname, '../frontend'));
+    const wallets = wd.parseSoftwareWallets();
+    spy.mockRestore();
+    const byName = new Map(wallets.map(w => [w.name, w]));
+    for (const name of ['MetaMask', 'Safe', 'Ledger Live', 'Sequence']) {
+      expect(byName.get(name)?.audits).toBe('recent');
+    }
+  });
+});
+
 describe('parseQRRecommendation', () => {
   it('maps the score-cell emoji to a recommendation and defaults to situational without one', () => {
     expect(wd.parseQRRecommendation('88 🟢')).toBe('recommended');

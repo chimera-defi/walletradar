@@ -259,11 +259,6 @@ function parseRegion(cell: string): { region: string; code: string; codes: strin
   };
 }
 
-// Parse cashback max percentage
-function parseCashBackMax(cell: string): number | null {
-  return parseCashbackMax(cell);
-}
-
 // Parse card status
 function parseCardStatus(cell: string): 'active' | 'verify' | 'launching' | 'inactive' {
   if (cell.includes('❌') || cell.toLowerCase().includes('inactive') || cell.toLowerCase().includes('discontinued')) return 'inactive';
@@ -313,6 +308,14 @@ export function parseMarkdownTable(content: string): string[][] {
   }
 
   return rows;
+}
+
+function readPrimaryTableRows(filePath: string, label: string): string[][] {
+  if (!fs.existsSync(filePath)) {
+    console.error(`${label} file not found:`, filePath);
+    return [];
+  }
+  return parseMarkdownTable(fs.readFileSync(filePath, 'utf-8')).slice(1);
 }
 
 interface RawAttributeEntry {
@@ -403,16 +406,7 @@ export function getUnmatchedAttributeKeys(): string[] {
 export function parseSoftwareWallets(): SoftwareWallet[] {
   const filePath = path.join(TABLES_DIR, 'SOFTWARE_WALLETS.md');
 
-  if (!fs.existsSync(filePath)) {
-    console.error('Software wallet file not found:', filePath);
-    return [];
-  }
-
-  const content = fs.readFileSync(filePath, 'utf-8');
-  const rows = parseMarkdownTable(content);
-
-  // Skip header row
-  const dataRows = rows.slice(1);
+  const dataRows = readPrimaryTableRows(filePath, 'Software wallet');
 
   const parsed = dataRows.map(cells => {
     // Extract wallet name from bold text
@@ -478,16 +472,7 @@ export function parseHardwareWallets(): HardwareWallet[] {
   const filePath = path.join(TABLES_DIR, 'HARDWARE_WALLETS.md');
   const pricing = loadMerchantPricing();
 
-  if (!fs.existsSync(filePath)) {
-    console.error('Hardware wallet file not found:', filePath);
-    return [];
-  }
-
-  const content = fs.readFileSync(filePath, 'utf-8');
-  const rows = parseMarkdownTable(content);
-
-  // Skip header row
-  const dataRows = rows.slice(1);
+  const dataRows = readPrimaryTableRows(filePath, 'Hardware wallet');
 
   const parsed = dataRows.map(cells => {
     // Extract wallet name and URL from markdown link
@@ -562,16 +547,7 @@ export function loadCardLifecycle(): CardLifecycleData {
 export function parseCryptoCards(asOf: Date = process.env.CARD_AS_OF ? new Date(process.env.CARD_AS_OF) : new Date()): CryptoCard[] {
   const filePath = path.join(TABLES_DIR, 'CRYPTO_CARDS.md');
 
-  if (!fs.existsSync(filePath)) {
-    console.error('Crypto card file not found:', filePath);
-    return [];
-  }
-
-  const content = fs.readFileSync(filePath, 'utf-8');
-  const rows = parseMarkdownTable(content);
-
-  // Skip header row
-  const dataRows = rows.slice(1);
+  const dataRows = readPrimaryTableRows(filePath, 'Crypto card');
 
   // Table columns (CRYPTO_CARDS.md) after merging Provider into Card column (Jan 2026):
   // Card(0) Score(1) Type(2) Custody(3) Biz(4) Region(5) CashBack(6)
@@ -619,7 +595,7 @@ export function parseCryptoCards(asOf: Date = process.env.CARD_AS_OF ? new Date(
       lastVerified: cardLastVerified(name),
       // A blank cell is unknown, never zero.
       cashBack: cells[6]?.trim() || 'TBD',
-      cashBackMax: parseCashBackMax(cells[6] || ''),
+      cashBackMax: parseCashbackMax(cells[6] || ''),
       annualFee: cells[7]?.trim() || 'TBD',
       fxFee: cells[8]?.trim() || 'TBD',
       rewards: cells[9]?.trim() || 'None',
@@ -655,6 +631,15 @@ export function parseCryptoCards(asOf: Date = process.env.CARD_AS_OF ? new Date(
   }));
 }
 
+// Parse a linked name cell formatted as [**Name**](url), **Name**, or plain text
+function parseLinkedName(cell: string | undefined): { name: string; url: string | null } {
+  const linkMatch = cell?.match(/\[(?:\*\*)?([^*]+)(?:\*\*)?\]\(([^)]+)\)/);
+  const nameMatch = cell?.match(/\*\*([^*]+)\*\*/);
+  if (linkMatch) return { name: linkMatch[1].trim(), url: linkMatch[2].trim() };
+  if (nameMatch) return { name: nameMatch[1].trim(), url: null };
+  return { name: cell?.trim() || 'Unknown', url: null };
+}
+
 // Parse ramp type
 function parseRampType(cell: string): 'both' | 'on-ramp' | 'off-ramp' {
   const lower = cell.toLowerCase();
@@ -667,36 +652,13 @@ function parseRampType(cell: string): 'both' | 'on-ramp' | 'off-ramp' {
 export function parseRamps(): Ramp[] {
   const filePath = path.join(TABLES_DIR, 'RAMPS.md');
 
-  if (!fs.existsSync(filePath)) {
-    console.error('Ramp file not found:', filePath);
-    return [];
-  }
-
-  const content = fs.readFileSync(filePath, 'utf-8');
-  const rows = parseMarkdownTable(content);
-
-  // Skip header row
-  const dataRows = rows.slice(1);
+  const dataRows = readPrimaryTableRows(filePath, 'Ramp');
 
   // Table columns (RAMPS.md):
   // Provider(0) Score(1) Type(2) On-Ramp(3) Off-Ramp(4) Coverage(5) Fee Model(6)
   // Min Fee(7) Dev UX(8) Status(9) Founded(10) Funding(11) Best For(12) Rec(13)
   const parsed = dataRows.map(cells => {
-    // Extract provider name and URL from markdown link format: [**Name**](url)
-    const linkMatch = cells[0]?.match(/\[(?:\*\*)?([^*]+)(?:\*\*)?\]\(([^)]+)\)/);
-    const nameMatch = cells[0]?.match(/\*\*([^*]+)\*\*/);
-    
-    let name = 'Unknown';
-    let url: string | null = null;
-    
-    if (linkMatch) {
-      name = linkMatch[1].trim();
-      url = linkMatch[2].trim();
-    } else if (nameMatch) {
-      name = nameMatch[1].trim();
-    } else {
-      name = cells[0]?.trim() || 'Unknown';
-    }
+    const { name, url } = parseLinkedName(cells[0]);
 
     // Parse score (may have emoji)
     const scoreInfo = computeRampScore(cells);
@@ -758,33 +720,10 @@ export function parseQRRecommendation(cell: string): 'recommended' | 'situationa
 export function parseQRPayments(): QRPayment[] {
   const filePath = path.join(TABLES_DIR, 'QR_PAYMENTS.md');
 
-  if (!fs.existsSync(filePath)) {
-    console.error('QR payments file not found:', filePath);
-    return [];
-  }
-
-  const content = fs.readFileSync(filePath, 'utf-8');
-  const rows = parseMarkdownTable(content);
-
-  // Skip header row
-  const dataRows = rows.slice(1);
+  const dataRows = readPrimaryTableRows(filePath, 'QR payments');
 
   return dataRows.map(cells => {
-    // Extract provider name and URL from markdown link format: [**Name**](url)
-    const linkMatch = cells[0]?.match(/\[(?:\*\*)?([^*]+)(?:\*\*)?\]\(([^)]+)\)/);
-    const nameMatch = cells[0]?.match(/\*\*([^*]+)\*\*/);
-
-    let name = 'Unknown';
-    let url: string | null = null;
-
-    if (linkMatch) {
-      name = linkMatch[1].trim();
-      url = linkMatch[2].trim();
-    } else if (nameMatch) {
-      name = nameMatch[1].trim();
-    } else {
-      name = cells[0]?.trim() || 'Unknown';
-    }
+    const { name, url } = parseLinkedName(cells[0]);
 
     // Parse score (may have emoji)
     const scoreMatch = cells[1]?.match(/(\d+)/);

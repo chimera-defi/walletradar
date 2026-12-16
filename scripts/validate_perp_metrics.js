@@ -125,7 +125,11 @@ function aggregate(venues, key) {
 
 /** Published aggregate vs the sum of its constituents. */
 function checkConstituents(total, parts) {
-  const d = rel(parts.reduce((a, b) => a + b, 0), total);
+  const sum = parts.reduce((a, b) => a + b, 0);
+  if (!Number.isFinite(total) || !Number.isFinite(sum) || total <= 0) {
+    return total === 0 && sum === 0 ? 'ok' : 'fail';
+  }
+  const d = rel(sum, total);
   return d > T.sumFail ? 'fail' : d > T.sumWarn ? 'warn' : 'ok';
 }
 
