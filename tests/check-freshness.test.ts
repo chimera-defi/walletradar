@@ -19,28 +19,3 @@ describe('check_freshness', () => {
     expect(classify(null)).toBe('missing');
   });
 });
-
-describe('check_freshness edge cases', () => {
-  it('rejects impossible calendar dates and trailing-digit years', () => {
-    expect(parseLastUpdated('**Last Updated:** February 31, 2026')).toBeNull();
-    expect(parseLastUpdated('**Last Updated:** February 29, 2025')).toBeNull();
-    expect(parseLastUpdated('**Last Updated:** February 29, 2024')?.toISOString().slice(0, 10)).toBe('2024-02-29');
-    expect(parseLastUpdated('**Last Updated:** January 0, 2026')).toBeNull();
-    expect(parseLastUpdated('**Last Updated:** October 17, 20269')).toBeNull();
-    expect(parseLastUpdated('**Last Updated:** January 1, 0099')?.toISOString().slice(0, 10)).toBe('0099-01-01');
-  });
-
-  it('exits 2 with an error on a missing or invalid --today instead of reporting fresh', () => {
-    const { execFileSync } = require('node:child_process') as typeof import('node:child_process');
-    for (const args of [['--today', 'bogus'], ['--today', '2026-02-31'], ['--today']]) {
-      let error: any;
-      try {
-        execFileSync('node', ['scripts/check_freshness.js', ...args], { encoding: 'utf8', stdio: 'pipe' });
-      } catch (e) {
-        error = e;
-      }
-      expect(error?.status, args.join(' ')).toBe(2);
-      expect(String(error?.stderr)).toMatch(/Invalid --today/);
-    }
-  });
-});

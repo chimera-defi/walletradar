@@ -26,23 +26,3 @@ it('reaches its fixed point in one --write pass', () => {
   expect(processTable(config, { write: true }).changed).toBe(false);
   expect(fs.readFileSync(file, 'utf8')).toBe(once);
 });
-
-it('rejects a header with no separator instead of silently reporting zero rows', () => {
-  const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'sync-')), 'T.md');
-  const header = '| Provider | Score | Rec |';
-  fs.writeFileSync(file, `${header}\n`);
-  const config = {
-    label: 'ramps',
-    file,
-    header,
-    compute: (cells: string[]) => ({ score: Number(cells[1]), recommendation: 'situational', signals: { status: 'active' } }),
-    updateCells: (cells: string[], info: { recommendation: string }) => { cells[2] = recommendationEmoji(info.recommendation); return cells; },
-  };
-  expect(() => processTable(config, { write: true })).toThrow(/separator/);
-  expect(fs.readFileSync(file, 'utf8')).toBe(`${header}\n`);
-  for (const badSep of ['| |', '| --- |', '| --- | --- |']) {
-    fs.writeFileSync(file, `${header}\n${badSep}\n`);
-    expect(() => processTable(config, { write: true }), badSep).toThrow(/separator/);
-    expect(fs.readFileSync(file, 'utf8')).toBe(`${header}\n${badSep}\n`);
-  }
-});

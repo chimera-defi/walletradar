@@ -8,6 +8,7 @@
  * Exit code 1 when any internal link, asset or anchor is broken.
  */
 const fs = require('fs');
+const fsp = require('fs/promises');
 const path = require('path');
 
 const OUT = path.join(__dirname, '..', 'out');
@@ -21,42 +22,54 @@ function walk(dir, acc = []) {
   return acc;
 }
 
+const targetCache = new Map();
 function resolveTarget(urlPath) {
+  if (targetCache.has(urlPath)) return targetCache.get(urlPath);
   const clean = decodeURIComponent(urlPath.split('?')[0]);
   const candidates = [
     path.join(OUT, clean),
     path.join(OUT, clean, 'index.html'),
     path.join(OUT, `${clean}.html`),
   ];
-  return candidates.find((c) => fs.existsSync(c) && fs.statSync(c).isFile());
+  let target;
+  for (const candidate of candidates) {
+    try {
+      if (fs.statSync(candidate, { throwIfNoEntry: false })?.isFile()) {
+        target = candidate;
+        break;
+      }
+    } catch {
+      // Not a path we can stat (e.g. a file used as a directory): keep looking.
+    }
+  }
+  targetCache.set(urlPath, target);
+  return target;
 }
 
 const idCache = new Map();
+function collectIds(html) {
+  const ids = new Set();
+  for (const m of html.matchAll(/\s(?:id|name)="([^"]+)"/g)) ids.add(m[1]);
+  return ids;
+}
 function idsFor(file) {
-  if (!idCache.has(file)) {
-    const html = fs.readFileSync(file, 'utf8');
-    const ids = new Set();
-    for (const m of html.matchAll(/\s(?:id|name)="([^"]+)"/g)) ids.add(m[1]);
-    idCache.set(file, ids);
-  }
+  if (!idCache.has(file)) idCache.set(file, collectIds(fs.readFileSync(file, 'utf8')));
   return idCache.get(file);
 }
 
-const pages = walk(OUT);
-const broken = [];
-const external = new Map();
-let checked = 0;
-
-for (const page of pages) {
+async function scanPage(page) {
   const rel = '/' + path.relative(OUT, page).replace(/index\.html$/, '');
-  const html = fs.readFileSync(page, 'utf8');
-  const refs = [...html.matchAll(/\s(?:href|src)="([^"]+)"/g)].map((m) => m[1].replace(/&amp;/g, '&'));
-  for (const ref of refs) {
+  const html = await fsp.readFile(page, 'utf8');
+  idCache.set(page, collectIds(html));
+  const broken = [];
+  const external = new Set();
+  let checked = 0;
+
+  for (const m of html.matchAll(/\s(?:href|src)="([^"]+)"/g)) {
+    const ref = m[1].replace(/&amp;/g, '&');
     if (/^(mailto:|tel:|javascript:|data:|blob:)/.test(ref)) continue;
     if (/^https?:\/\//.test(ref) || ref.startsWith('//')) {
-      const url = ref.startsWith('//') ? `https:${ref}` : ref;
-      if (!external.has(url)) external.set(url, []);
-      external.get(url).push(rel);
+      external.add(ref.startsWith('//') ? `https:${ref}` : ref);
       continue;
     }
     checked++;
@@ -73,9 +86,31 @@ for (const page of pages) {
       broken.push({ page: rel, ref, reason: 'missing anchor' });
     }
   }
+
+  return { broken, external, checked };
 }
 
-{
+async function main() {
+  const pages = walk(OUT);
+  const scans = new Array(pages.length);
+  let next = 0;
+  async function worker() {
+    while (next < pages.length) {
+      const i = next++;
+      scans[i] = await scanPage(pages[i]);
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(32, pages.length) }, worker));
+
+  const broken = [];
+  const external = new Set();
+  let checked = 0;
+  for (const scan of scans) {
+    broken.push(...scan.broken);
+    for (const url of scan.external) external.add(url);
+    checked += scan.checked;
+  }
+
   console.log(`pages: ${pages.length}, internal refs checked: ${checked}, unique external: ${external.size}`);
   if (broken.length) {
     console.log(`\nBROKEN INTERNAL (${broken.length}):`);
@@ -91,3 +126,8 @@ for (const page of pages) {
   }
   process.exit(broken.length ? 1 : 0);
 }
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});
