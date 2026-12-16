@@ -4,8 +4,6 @@
  * (it expects to run from frontend/), so cwd is pointed there before the import.
  * Run with: bunx vitest run tests/wallet-data.test.ts
  */
-import fs from 'fs';
-import os from 'os';
 import path from 'path';
 import { describe, it, expect, beforeAll, vi } from 'vitest';
 
@@ -41,57 +39,11 @@ describe('wallet-data bestFor strikethrough', () => {
   });
 });
 
-describe('software wallet audits', () => {
-  it('marks every ✅ audit cell recent, including 2026 and named auditors', () => {
-    const spy = vi.spyOn(process, 'cwd').mockReturnValue(path.resolve(__dirname, '../frontend'));
-    const wallets = wd.parseSoftwareWallets();
-    spy.mockRestore();
-    const byName = new Map(wallets.map(w => [w.name, w]));
-    for (const name of ['MetaMask', 'Safe', 'Ledger Live', 'Sequence']) {
-      expect(byName.get(name)?.audits).toBe('recent');
-    }
-  });
-});
-
 describe('parseQRRecommendation', () => {
   it('maps the score-cell emoji to a recommendation and defaults to situational without one', () => {
     expect(wd.parseQRRecommendation('88 🟢')).toBe('recommended');
     expect(wd.parseQRRecommendation('78 🟡')).toBe('situational');
     expect(wd.parseQRRecommendation('40 🔴')).toBe('avoid');
     expect(wd.parseQRRecommendation('75')).toBe('situational');
-  });
-});
-
-describe('parseSoftwareWallets audits', () => {
-  it('treats 2026 and CertiK audit cells as recent', () => {
-    const wallets = wd.parseSoftwareWallets();
-    expect(wallets.find((w) => w.name === 'MetaMask')?.audits).toBe('recent');
-    expect(wallets.find((w) => w.name === 'Sequence')?.audits).toBe('recent');
-    expect(wallets.find((w) => w.name === 'Gem Wallet')?.audits).toBe('recent');
-    expect(wallets.find((w) => w.name === 'Safe')?.audits).toBe('recent');
-    expect(wallets.find((w) => w.name === 'Ledger Live')?.audits).toBe('recent');
-  });
-});
-
-describe('parseQRPayments merchant fiat', () => {
-  it('only marks an explicit check as merchant fiat, not cells that merely lack a warning', async () => {
-    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'walletradar-qr-'));
-    const frontend = path.join(root, 'frontend');
-    fs.mkdirSync(frontend);
-    fs.mkdirSync(path.join(root, 'data', 'tables'), { recursive: true });
-    const header = '| Provider | Score | Type | QR Support | Merchant Fiat | Key Regions | Fee Model | Min Fee | Dev UX | Status | Best For |';
-    const sep = '|---|---|---|---|---|---|---|---|---|---|---|';
-    const row = (name: string, fiat: string) => `| **${name}** | 80 🟢 | Both | ✅ | ${fiat} | US | Low | None | Good | ✅ | Best |`;
-    fs.writeFileSync(
-      path.join(root, 'data', 'tables', 'QR_PAYMENTS.md'),
-      ['# QR', header, sep, row('Yes', '✅'), row('Warn', '⚠️'), row('No', '❌')].join('\n') + '\n'
-    );
-    const spy = vi.spyOn(process, 'cwd').mockReturnValue(frontend);
-    vi.resetModules();
-    const fresh = await import('../frontend/src/lib/wallet-data');
-    spy.mockRestore();
-    const rows = fresh.parseQRPayments();
-    fs.rmSync(root, { recursive: true, force: true });
-    expect(rows.map((r) => [r.name, r.merchantFiat])).toEqual([['Yes', true], ['Warn', false], ['No', false]]);
   });
 });

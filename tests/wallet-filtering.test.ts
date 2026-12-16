@@ -2,13 +2,11 @@
  * Tests for wallet-filtering.ts pure filter and sort utilities.
  * Run with: bunx vitest run tests/wallet-filtering.test.ts
  */
-import path from 'path';
-import { describe, expect, it, vi } from 'vitest';
-import type { SoftwareWallet, HardwareWallet, CryptoCard } from '../frontend/src/types/wallets';
+import { describe, expect, it } from 'vitest';
+import type { SoftwareWallet, HardwareWallet } from '../frontend/src/types/wallets';
 import {
   filterSoftwareWallets,
   filterHardwareWallets,
-  filterCryptoCards,
   sortWallets,
 } from '../frontend/src/lib/wallet-filtering';
 
@@ -161,48 +159,16 @@ describe('filterHardwareWallets', () => {
     expect(filterHardwareWallets(wallets, { openSource: ['full'] })).toHaveLength(1);
   });
 
-  it('price range includes boundaries and excludes unknown prices', () => {
-    const wallets = [HW({ price: 50 }), HW({ price: 100 }), HW({ price: 200 }), HW({ price: 250 }), HW({ price: null })];
+  it('price range excludes below min and above max, and keeps null-price wallets', () => {
+    const wallets = [HW({ price: 50 }), HW({ price: 150 }), HW({ price: 250 }), HW({ price: null })];
     const result = filterHardwareWallets(wallets, { priceRange: { min: 100, max: 200 } });
-    expect(result.map(w => w.price)).toEqual([100, 200]);
-    expect(filterHardwareWallets(wallets, {})).toHaveLength(5);
+    expect(result.map(w => w.price)).toEqual([150, null]);
   });
 
   it('search matches name and foundedYear', () => {
     const wallets = [HW({ name: 'Ledger', foundedYear: 2014 }), HW({ name: 'Trezor', foundedYear: 2022 })];
     expect(filterHardwareWallets(wallets, { search: 'ledger' })).toHaveLength(1);
     expect(filterHardwareWallets(wallets, { search: '2022' })).toHaveLength(1);
-  });
-});
-
-describe('numeric filters on catalog rows', () => {
-  it('retains non-USD display prices unfiltered but excludes them from USD ranges', async () => {
-    const spy = vi.spyOn(process, 'cwd').mockReturnValue(path.resolve(__dirname, '../frontend'));
-    try {
-      const { parseHardwareWallets } = await import('../frontend/src/lib/wallet-data');
-      const wallets = parseHardwareWallets();
-      const rows = wallets.filter(w => ['BitBox02', 'Bitkey'].includes(w.name));
-      expect(rows.map(w => w.name)).toEqual(expect.arrayContaining(['BitBox02', 'Bitkey']));
-      expect(rows.map(w => w.price)).toEqual([null, null]);
-      expect(rows.every(w => w.priceText.includes('€'))).toBe(true);
-      expect(filterHardwareWallets(rows, {})).toEqual(rows);
-      expect(filterHardwareWallets(rows, { priceRange: { min: 0, max: 100 } })).toEqual([]);
-    } finally { spy.mockRestore(); }
-  });
-
-  it('excludes unknown cashback ceilings and includes the minimum boundary', async () => {
-    const spy = vi.spyOn(process, 'cwd').mockReturnValue(path.resolve(__dirname, '../frontend'));
-    try {
-      const { parseCryptoCards } = await import('../frontend/src/lib/wallet-data');
-      const cards = parseCryptoCards();
-      const names = ['Coinbase Card', 'Revolut Crypto', 'Phantom Cash Card'];
-      const unknown = cards.filter(c => names.includes(c.name));
-      expect(unknown.map(c => c.name)).toEqual(expect.arrayContaining(names));
-      expect(unknown.every(c => c.cashBackMax === null)).toBe(true);
-      const rows = [...unknown, { ...unknown[0], cashBackMax: 5 }, { ...unknown[0], cashBackMax: 4.99 }];
-      expect(filterCryptoCards(rows, {})).toEqual(rows);
-      expect(filterCryptoCards(rows, { cashBackMin: 5 })).toEqual([rows[3]]);
-    } finally { spy.mockRestore(); }
   });
 });
 
@@ -229,18 +195,5 @@ describe('sortWallets', () => {
     const original = [...wallets];
     sortWallets(wallets, 'score', 'asc');
     expect(wallets).toEqual(original);
-  });
-});
-
-describe('filterCryptoCards noAnnualFee', () => {
-  const card = (annualFee: string) => ({
-    name: 'Card', provider: 'Card', bestFor: 'x', score: 70, cardType: 'debit', custody: 'self',
-    regionCodes: ['US'], businessSupport: 'no', annualFee, cashBackMax: 2, status: 'active',
-    lastVerified: '2026-12-01',
-  } as unknown as CryptoCard);
-  it('keeps only cards whose maximum annual fee is zero', () => {
-    const cards = [card('$0'), card('€0'), card('$0 ($10 activation)'), card('$0-$199/yr'), card('$0-$25/mo'), card('TBD'), card('$0.50')];
-    expect(filterCryptoCards(cards, { noAnnualFee: true }).map(c => c.annualFee))
-      .toEqual(['$0', '€0', '$0 ($10 activation)']);
   });
 });

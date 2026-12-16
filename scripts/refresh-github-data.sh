@@ -250,8 +250,8 @@ for i in "${!REPOS[@]}"; do
         STARS=$(normalize_count "$STAR_RAW")
         ISSUES=$(normalize_count "$ISSUE_RAW")
     elif [ -n "$AUTH_TOKEN" ]; then
-        STARS=$(echo "$REPO_RESPONSE" | jq -r '.stargazers_count // "?"' 2>/dev/null)
-        ISSUES=$(echo "$REPO_RESPONSE" | jq -r '.open_issues_count // "?"' 2>/dev/null)
+        STARS=$(echo "$REPO_RESPONSE" | jq -r '.stargazers_count // 0' 2>/dev/null)
+        ISSUES=$(echo "$REPO_RESPONSE" | jq -r '.open_issues_count // 0' 2>/dev/null)
     else
         STARS=$(echo "$REPO_RESPONSE" | jq -r '.stargazers_count // "?"' 2>/dev/null)
         ISSUES=$(echo "$REPO_RESPONSE" | jq -r '.open_issues_count // "?"' 2>/dev/null)
@@ -264,9 +264,6 @@ for i in "${!REPOS[@]}"; do
         PUSHED_AT=$(echo "$REPO_RESPONSE" | jq -r '(.pushed_at // "?") | .[0:10]' 2>/dev/null || echo "?")
         RELEASE=$(get_release "$REPO")
     fi
-    if [ -z "$LICENSE" ]; then LICENSE="?"; fi
-    if [ -z "$ARCHIVED" ]; then ARCHIVED="?"; fi
-    if [ -z "$PUSHED_AT" ]; then PUSHED_AT="?"; fi
     RELEASE_TAG="${RELEASE%%|*}"
     RELEASE_DATE="${RELEASE##*|}"
 
@@ -289,17 +286,14 @@ for i in "${!REPOS[@]}"; do
         fi
     fi
     
-    COMMIT_EPOCH=""
-    if [ -n "$LAST_COMMIT" ]; then
-        # Convert to epoch and calculate days
-        COMMIT_EPOCH=$(date -d "$LAST_COMMIT" +%s 2>/dev/null || date -j -f "%Y-%m-%dT%H:%M:%SZ" "$LAST_COMMIT" +%s 2>/dev/null || true)
-    fi
-    if [ -z "$LAST_COMMIT" ] || ! [[ "$COMMIT_EPOCH" =~ ^[0-9]+$ ]]; then
+    if [ -z "$LAST_COMMIT" ]; then
         LAST_COMMIT_DATE="Unknown"
         DAYS_AGO="?"
         STATUS="?"
         STATUS_EMOJI="?"
     else
+        # Convert to epoch and calculate days
+        COMMIT_EPOCH=$(date -d "$LAST_COMMIT" +%s 2>/dev/null || date -j -f "%Y-%m-%dT%H:%M:%SZ" "$LAST_COMMIT" +%s 2>/dev/null)
         DAYS_AGO=$(( (CURRENT_DATE - COMMIT_EPOCH) / 86400 ))
         LAST_COMMIT_DATE=$(echo "$LAST_COMMIT" | cut -d'T' -f1)
         STATUS=$(get_status $DAYS_AGO)
@@ -307,17 +301,12 @@ for i in "${!REPOS[@]}"; do
     fi
     
     # Output based on format
-    # A repo that could not be read has DAYS_AGO "?": JSON needs null.
-    case "$DAYS_AGO" in
-        ''|*[!0-9]*) DAYS_AGO_JSON=null ;;
-        *) DAYS_AGO_JSON=$DAYS_AGO ;;
-    esac
     if [ "$OUTPUT_FORMAT" == "json" ]; then
         if [ "$FIRST" != "true" ]; then
             echo ","
         fi
         FIRST=false
-        echo -n "$(jq -cn --arg wallet "$WALLET" --arg repo "$REPO" --arg lastCommit "$LAST_COMMIT_DATE" --argjson daysAgo "$DAYS_AGO_JSON" --arg stars "$STARS" --arg issues "$ISSUES" --arg status "$STATUS_EMOJI" --arg license "$LICENSE" --arg archived "$ARCHIVED" --arg pushedAt "$PUSHED_AT" --arg lastRelease "$RELEASE_TAG" --arg lastReleaseDate "$RELEASE_DATE" '{wallet:$wallet, repo:$repo, lastCommit:$lastCommit, daysAgo:$daysAgo, stars:$stars, issues:$issues, status:$status, license:$license, archived:$archived, pushedAt:$pushedAt, lastRelease:$lastRelease, lastReleaseDate:$lastReleaseDate}')"
+        echo -n "    {\"wallet\": \"$WALLET\", \"repo\": \"$REPO\", \"lastCommit\": \"$LAST_COMMIT_DATE\", \"daysAgo\": $DAYS_AGO, \"stars\": \"$STARS\", \"issues\": \"$ISSUES\", \"status\": \"$STATUS_EMOJI\", \"license\": \"$LICENSE\", \"archived\": \"$ARCHIVED\", \"pushedAt\": \"$PUSHED_AT\", \"lastRelease\": \"$RELEASE_TAG\", \"lastReleaseDate\": \"$RELEASE_DATE\"}"
     elif [ "$OUTPUT_FORMAT" == "markdown" ]; then
         echo "| **$WALLET** | [$REPO](https://github.com/$REPO) | $LAST_COMMIT_DATE | $DAYS_AGO | $STARS | $ISSUES | $STATUS | $LICENSE | $ARCHIVED | $PUSHED_AT | $RELEASE_TAG ($RELEASE_DATE) |"
     else

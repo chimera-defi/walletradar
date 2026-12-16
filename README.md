@@ -19,12 +19,12 @@
 
 ## What is Wallet Radar?
 
-Wallet Radar compares crypto access products so a developer can pick one fast. It tracks **163 products** (software wallets, hardware wallets, crypto cards, on/off-ramps; the home page counts the same four tables) and scores each from columns you can see in the tables. QR payment providers are listed separately and are not in that count.
+Wallet Radar compares crypto access products so a developer can pick one fast. It tracks **162 products** (software wallets, hardware wallets, crypto cards, on/off-ramps; the home page counts the same four tables) and scores each from columns you can see in the tables. QR payment providers are listed separately and are not in that count.
 
 The goal: find a MetaMask alternative with a mobile app and a browser extension, stable enough for daily development. Fewer releases per month means fewer surprise breaking changes.
 
 What you get:
-- **Scores you can reproduce.** The method is in [CONTRIBUTING.md](./CONTRIBUTING.md); `scripts/sync_table_scores.js` computes the software, hardware, cards and ramps tables (QR payments scores are hand-maintained).
+- **Scores you can reproduce.** The method is in [CONTRIBUTING.md](./CONTRIBUTING.md) and the tables are scored by `scripts/sync_table_scores.js`.
 - **GitHub activity.** Last commit, release rate and maintenance status, from the GitHub API.
 - **Audit history,** with links to the reports.
 - **Developer experience.** Docs, SDKs, simulation, error quality.
@@ -36,15 +36,14 @@ What you get:
 |----------|-------|----------------|
 | Software wallets | 33 | Browser extensions, mobile apps, desktop wallets |
 | Hardware wallets | 44 | Cold storage devices and secure element details |
-| Crypto cards | 64 | Crypto-backed credit and debit cards |
+| Crypto cards | 63 | Crypto-backed credit and debit cards |
 | On/off-ramps | 22 | Fiat-to-crypto providers |
-| QR payments | 8 | QR payment providers, counted apart from the 163 |
-| Perp DEXes | 20 | Perpetual futures DEXes, unscored, counted apart from the 163 (added 2026-12-05) |
-| Lending | 15 | DeFi protocols and centralised crypto lenders, unscored, counted apart from the 163 (added 2026-12-05) |
-| Prediction markets | 8 | Event markets, unscored, counted apart from the 163 (added 2026-12-10) |
-| Launchpads | 8 | Token launchpads, unscored, counted apart from the 163 (added 2026-12-05) |
+| QR payments | 8 | QR payment providers, counted apart from the 162 |
+| Perp DEXes | 20 | Perpetual futures DEXes, unscored, counted apart from the 162 (added 2026-12-05) |
+| Lending | 15 | DeFi protocols and centralised crypto lenders, unscored, counted apart from the 162 (added 2026-12-05) |
+| Launchpads | 8 | Token launchpads, unscored, counted apart from the 162 (added 2026-12-05) |
 
-Counts are current table rows, including discontinued and partial-data rows. QR payment providers are in [QR_PAYMENTS.md](./data/tables/QR_PAYMENTS.md).
+Counts are table rows as of 2026-11-19, including discontinued and partial-data rows. QR payment providers are in [QR_PAYMENTS.md](./data/tables/QR_PAYMENTS.md).
 
 Note: the dataset files moved to `data/tables/` and ABOUT, DATA_SOURCES and GLOSSARY to `docs/site/` (MERCHANT_FEED to `docs/`), so GitHub deep links to their old root paths no longer resolve.
 
@@ -74,23 +73,20 @@ Some provider sites block automated checks (403, 429, timeout). A headless Chrom
 
 - **Frontend:** Next.js 16, React 19, Tailwind CSS 4, TypeScript 6, Lucide icons, react-markdown with GFM.
 - **Data:** Markdown tables parsed at build time. Sources: GitHub REST API, WalletBeat, Rabby API, Trust Wallet registry, DeFiLlama.
-- **Hosting and CI:** GitHub Pages (`.github/workflows/pages.yml`, deploys on merge to `main`), GitHub Actions. `customHttp.yml` and `amplify.yml` stay for an Amplify rollback. OG images are generated with Canvas.
+- **Hosting and CI:** AWS Amplify, GitHub Actions. OG images are generated with Canvas.
 
 ## Get started
 
-Use Node.js 22 and Bun 1.3+. The static preview also needs Python 3.
+Needs Node.js 22 and Bun 1.3+.
 
 ```bash
 git clone https://github.com/chimera-defi/walletradar.git
-cd walletradar
-./scripts/setup-git-hooks.sh
-cd frontend
+cd walletradar/frontend
 bun install
 bun run dev        # http://localhost:3000
 ```
 
-Stop the dev server before previewing the static export. Both use port 3000.
-Run these commands from `frontend/`.
+Build and preview the static export:
 
 ```bash
 bun run build
@@ -105,13 +101,11 @@ bun run start
 | `bun run lint` | ESLint |
 | `bun run type-check` | TypeScript check |
 | `bun run test` | Data smoke test |
-| `bun run export:brands` | Build one static export per brand profile |
 | `bun run generate-og` | Generate OG images |
 | `bun run generate-image-sizes` | Record article image dimensions (run after changing an article image) |
 | `bun run check-links` | Check internal links, assets and anchors in `out/` |
 
-The unit tests use the root package's dependencies. Run `bun install` and
-`bunx vitest run tests/` from the repository root.
+From the repo root, run `bunx vitest run tests/` for the unit tests.
 
 ## Project structure
 
@@ -141,8 +135,6 @@ Details and attribution: [DATA_SOURCES.md](./docs/site/DATA_SOURCES.md).
 
 ## Refresh data
 
-Start in the repository root. The refresh script queries GitHub.
-
 ```bash
 cd scripts
 ./refresh-github-data.sh --markdown   # also --json; set GITHUB_TOKEN for full runs
@@ -159,7 +151,6 @@ Commit refreshed data through a PR after review. Full script docs: [scripts/READ
 - [QR_PAYMENTS.md](./data/tables/QR_PAYMENTS.md): QR payment providers
 - [PERP_DEXES.md](./data/tables/PERP_DEXES.md): perp DEXes (20 rows, unscored)
 - [LENDING.md](./data/tables/LENDING.md): crypto lenders (15 rows, unscored)
-- [PREDICTION_MARKETS.md](./data/tables/PREDICTION_MARKETS.md): prediction markets (8 rows, unscored)
 - [LAUNCHPADS.md](./data/tables/LAUNCHPADS.md): token launchpads (8 rows, unscored)
 - [ABOUT.md](./docs/site/ABOUT.md), [GLOSSARY.md](./docs/site/GLOSSARY.md), [DATA_SOURCES.md](./docs/site/DATA_SOURCES.md)
 - [CONTRIBUTING.md](./CONTRIBUTING.md): how to contribute and how scores work

@@ -10,7 +10,6 @@ const RENDERED_DOC_SLUGS = new Set([
   'perp-dexes',
   'lending',
   'launchpads',
-  'prediction-markets',
   'readme',
   'contributing',
   'about',

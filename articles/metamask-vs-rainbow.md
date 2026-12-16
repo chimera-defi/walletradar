@@ -31,7 +31,7 @@ Source: `data/tables/SOFTWARE_WALLETS.md`
 
 | Feature | Rainbow | MetaMask |
 |---------|---------|----------|
-| NFT/Ethereum UX | ✅ NFT/Ethereum focused | ⚠️ Basic |
+| NFT/Ethereum UX | ✅ Strong | ⚠️ Basic |
 | Ecosystem compatibility | ⚠️ Medium | ✅ Highest |
 | Release cadence | ~4/mo | ~5/mo |
 | Tx simulation | ⚠️ Limited | ⚠️ Limited |
@@ -42,27 +42,29 @@ Source: `data/tables/SOFTWARE_WALLETS.md`
 ## Key Differences
 
 ### 1) User Experience
-- **Rainbow:** NFT-friendly interface.
+- **Rainbow:** Clean UI and NFT-friendly experience.
+- **MetaMask:** Functional but less refined UX.
 
 ### 2) Ecosystem Coverage
 - **MetaMask:** Widest dApp support and integrations.
-- **Rainbow:** Ethereum-first focus.
+- **Rainbow:** Strong Ethereum-first focus.
 
 ### 3) Stability
 - **MetaMask:** Higher release churn (~5/mo per Wallet Radar notes).
-- **Rainbow:** About 4 releases per month, compared with MetaMask's 5.
+- **Rainbow:** Lower churn and better code quality signals.
 
 ---
 
 ## Pros & Cons
 
 **Rainbow**
-- ✅ NFT-focused UX
+- ✅ Strong NFT UX
 - ✅ Lower churn than MetaMask
 - ⚠️ Smaller ecosystem
 
 **MetaMask**
 - ✅ Universal compatibility
+- ✅ Widest WalletConnect coverage
 - ❌ Higher churn and maintenance burden
 
 ---
@@ -80,7 +82,7 @@ Source: `data/tables/SOFTWARE_WALLETS.md`
 Yes, for compatibility testing across most dApps.
 
 **Is Rainbow safe?**  
-Rainbow scores 69 in the table, which lists no public audit. Check its [row](https://github.com/chimera-defi/walletradar/blob/main/data/tables/SOFTWARE_WALLETS.md) for audit and licence details.
+Rainbow scores 69 in the table. Check its [row](https://github.com/chimera-defi/walletradar/blob/main/data/tables/SOFTWARE_WALLETS.md) for audit and licence details.
 
 ---
 

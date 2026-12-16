@@ -37,34 +37,21 @@ export function getArticleSlugs(): string[] {
   }
 }
 
-const articleCache = new Map<string, Article | null>();
-function isSafeArticleSlug(slug: string): boolean {
-  if (!slug || slug === '.' || slug === '..') return false;
-  if (slug.includes('\0') || slug.includes('/') || slug.includes('\\')) return false;
-  return path.basename(slug) === slug;
-}
-
 /**
  * Get article by slug from articles directory
  */
 export function getArticleBySlug(slug: string): Article | null {
-  if (articleCache.has(slug)) return articleCache.get(slug) ?? null;
   try {
-    if (!isSafeArticleSlug(slug)) return null;
-
-    const root = path.resolve(ARTICLES_DIR);
-    const filePath = path.resolve(root, `${slug}.md`);
-    if (!filePath.startsWith(root + path.sep)) return null;
+    const filePath = path.join(ARTICLES_DIR, `${slug}.md`);
 
     if (!fs.existsSync(filePath)) {
-      articleCache.set(slug, null);
       return null;
     }
 
     const fileContents = fs.readFileSync(filePath, 'utf8');
     const { data, content } = matter(fileContents);
 
-    const article: Article = {
+    return {
       slug,
       title: data.title || 'Untitled',
       description: data.description || '',
@@ -75,33 +62,27 @@ export function getArticleBySlug(slug: string): Article | null {
       wallets: data.wallets || [],
       tags: data.tags || [],
     };
-    articleCache.set(slug, article);
-    return article;
   } catch (error) {
     console.error(`Error reading article ${slug}:`, error);
     return null;
   }
 }
 
-let cachedArticles: Article[] | null = null;
-
 /**
  * Get all articles sorted by last updated date (newest first)
  */
 export function getAllArticles(): Article[] {
-  if (cachedArticles) return cachedArticles;
   const slugs = getArticleSlugs();
   const articles = slugs
     .map(slug => getArticleBySlug(slug))
     .filter((article): article is Article => article !== null);
 
   // Sort by lastUpdated date (newest first)
-  cachedArticles = articles.sort((a, b) => {
+  return articles.sort((a, b) => {
     const dateA = new Date(a.lastUpdated).getTime();
     const dateB = new Date(b.lastUpdated).getTime();
     return dateB - dateA;
   });
-  return cachedArticles;
 }
 
 /**
