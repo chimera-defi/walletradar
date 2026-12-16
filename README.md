@@ -24,7 +24,7 @@ Wallet Radar compares crypto access products so a developer can pick one fast. I
 The goal: find a MetaMask alternative with a mobile app and a browser extension, stable enough for daily development. Fewer releases per month means fewer surprise breaking changes.
 
 What you get:
-- **Scores you can reproduce.** The method is in [CONTRIBUTING.md](./CONTRIBUTING.md) and the tables are scored by `scripts/sync_table_scores.js`.
+- **Scores you can reproduce.** The method is in [CONTRIBUTING.md](./CONTRIBUTING.md); `scripts/sync_table_scores.js` computes the software, hardware, cards and ramps tables (QR payments scores are hand-maintained).
 - **GitHub activity.** Last commit, release rate and maintenance status, from the GitHub API.
 - **Audit history,** with links to the reports.
 - **Developer experience.** Docs, SDKs, simulation, error quality.
@@ -43,7 +43,7 @@ What you get:
 | Lending | 15 | DeFi protocols and centralised crypto lenders, unscored, counted apart from the 162 (added 2026-12-05) |
 | Launchpads | 8 | Token launchpads, unscored, counted apart from the 162 (added 2026-12-05) |
 
-Counts are table rows as of 2026-11-19, including discontinued and partial-data rows. QR payment providers are in [QR_PAYMENTS.md](./data/tables/QR_PAYMENTS.md).
+Counts are current table rows, including discontinued and partial-data rows. QR payment providers are in [QR_PAYMENTS.md](./data/tables/QR_PAYMENTS.md).
 
 Note: the dataset files moved to `data/tables/` and ABOUT, DATA_SOURCES and GLOSSARY to `docs/site/` (MERCHANT_FEED to `docs/`), so GitHub deep links to their old root paths no longer resolve.
 

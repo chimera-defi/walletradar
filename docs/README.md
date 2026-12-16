@@ -1,6 +1,6 @@
 # docs/
 
-Maintainer docs. Datasets live in `data/tables/` (the five tables and their `*_DETAILS.md`), site pages in `docs/site/` (ABOUT, DATA_SOURCES, GLOSSARY); user-facing process is in [CONTRIBUTING.md](../CONTRIBUTING.md).
+Maintainer docs. Datasets live in `data/tables/` (the eight comparison tables; five have `*_DETAILS.md`), site pages in `docs/site/` (ABOUT, DATA_SOURCES, GLOSSARY); user-facing process is in [CONTRIBUTING.md](../CONTRIBUTING.md).
 
 | Doc | What it is |
 |---|---|
