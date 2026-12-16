@@ -271,7 +271,7 @@ export function markdownToPlainText(content: string): string {
     // Remove images before links, since image syntax contains link syntax
     .replace(/!\[([^\]]*)\]\([^\)]+\)/g, '')
     // Convert markdown links to text
-    .replace(/\[([^\]]+)\]\([^\)]+\)/g, '$1')
+    .replace(/\[([^\]]*)\]\([^\)]+\)/g, '$1')
     // Remove headers but keep text
     .replace(/^#{1,6}\s+(.+)$/gm, '$1')
     // Remove bold/italic
