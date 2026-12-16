@@ -52,6 +52,7 @@ function validateMetric(rec, key, now, { previous } = {}) {
   const confirmed = !!(ind && ind.timestamp_matched && indAt && (now - indAt[1]) / 3600000 <= T.staleHours && indAt[0] - now <= T.clockMs && rel(m.value, ind.value) <= T.divWarn);
   const at = span(m.observed_at);
   if (!at) fail('UNCONFIRMED', `observed_at "${m.observed_at}" is not a date`);
+  else if (at[0] - now > T.clockMs) fail('UNCONFIRMED', `observed ${m.observed_at} is in the future`);
   else if ((now - at[1]) / 3600000 > T.staleHours) fail('STALE', `observed ${m.observed_at}, older than ${T.staleHours}h`);
 
   if (m.value > 0 && rec.market_count === 0 && !rec.aggregate_only) {
@@ -109,7 +110,11 @@ function aggregate(venues, key) {
 
 /** Published aggregate vs the sum of its constituents. */
 function checkConstituents(total, parts) {
-  const d = rel(parts.reduce((a, b) => a + b, 0), total);
+  const sum = parts.reduce((a, b) => a + b, 0);
+  if (!Number.isFinite(total) || !Number.isFinite(sum) || total <= 0) {
+    return total === 0 && sum === 0 ? 'ok' : 'fail';
+  }
+  const d = rel(sum, total);
   return d > T.sumFail ? 'fail' : d > T.sumWarn ? 'warn' : 'ok';
 }
 
@@ -143,7 +148,12 @@ function validateAll(data, now, history = {}) {
   }
   // Optional published totals: data.aggregates = [{ name, key, total, venues: [venue names] }]
   for (const a of data.aggregates || []) {
-    const parts = a.venues.map((n) => (data.venues.find((v) => v.venue === n) || { [a.key]: { value: 0 } })[a.key].value);
+    const missing = (a.venues || []).filter((n) => !data.venues.some((v) => v.venue === n));
+    if (missing.length || !['open_interest', 'volume_24h'].includes(a.key)) {
+      aggregateIssues.push(`FAIL ${a.name} ${a.key}: ${missing.length ? `unknown venues ${missing.join(', ')}` : 'unknown key'}`);
+      continue;
+    }
+    const parts = a.venues.map((n) => data.venues.find((v) => v.venue === n)[a.key].value);
     const c = checkConstituents(a.total, parts);
     if (c !== 'ok') aggregateIssues.push(`${c === 'fail' ? 'FAIL' : 'WARN'} ${a.name} ${a.key}: total ${a.total} vs sum of parts ${parts.reduce((x, y) => x + y, 0)}`);
   }
