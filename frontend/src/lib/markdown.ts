@@ -103,10 +103,7 @@ function getMarkdownFiles(): string[] {
   return Object.keys(DOCUMENT_CONFIG);
 }
 
-let cachedDocuments: MarkdownDocument[] | null = null;
-
 export function getAllDocuments(): MarkdownDocument[] {
-  if (cachedDocuments) return cachedDocuments;
   const files = getMarkdownFiles();
   
   const documents = files
@@ -144,7 +141,6 @@ export function getAllDocuments(): MarkdownDocument[] {
     .filter((doc): doc is MarkdownDocument => doc !== null)
     .sort((a, b) => a.order - b.order);
   
-  cachedDocuments = documents;
   return documents;
 }
 
