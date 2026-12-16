@@ -53,21 +53,20 @@ Source: `data/tables/HARDWARE_WALLETS.md`
 - **ColdCard:** Advanced, security-first workflows.
 
 ### 3) Threat Model
-- **ColdCard:** Maximum Bitcoin security, air-gap friendly.
-- **Trezor:** Strong security with broader usability.
+- **ColdCard:** Bitcoin-only and air-gap friendly.
+- **Trezor:** Multi-asset support and broader usability.
 
 ---
 
 ## Pros & Cons
 
 **Trezor Safe 7**
-- ✅ Highest-scoring multi-chain Trezor model (Safe 5 also 78)
+- ✅ Ties the Safe 5 as the highest-scoring multi-chain Trezor model (78)
 - ✅ Multi-asset support
 - ⚠️ Not Bitcoin-only
 
 **ColdCard Mk4**
 - ✅ Bitcoin-only security focus
-- ✅ Excellent code quality signals
 - ⚠️ Not ideal for multi-asset users
 
 ---
@@ -82,7 +81,7 @@ Source: `data/tables/HARDWARE_WALLETS.md`
 ## FAQ
 
 **Is ColdCard safer than Trezor?**  
-ColdCard is optimized for Bitcoin-only security, while Trezor balances security and usability.
+ColdCard is a Bitcoin-only air-gapped device. Trezor Safe 7 is a multi-asset USB device.
 
 **Can I hold altcoins on ColdCard?**  
 No, it is Bitcoin-only.

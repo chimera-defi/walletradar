@@ -24,7 +24,7 @@ Wallet Radar compares crypto access products so a developer can pick one fast. I
 The goal: find a MetaMask alternative with a mobile app and a browser extension, stable enough for daily development. Fewer releases per month means fewer surprise breaking changes.
 
 What you get:
-- **Scores you can reproduce.** The method is in [CONTRIBUTING.md](./CONTRIBUTING.md); `scripts/sync_table_scores.js` computes the software, hardware, cards and ramps tables (QR payments scores are hand-maintained).
+- **Scores you can reproduce.** The method is in [CONTRIBUTING.md](./CONTRIBUTING.md) and the tables are scored by `scripts/sync_table_scores.js`.
 - **GitHub activity.** Last commit, release rate and maintenance status, from the GitHub API.
 - **Audit history,** with links to the reports.
 - **Developer experience.** Docs, SDKs, simulation, error quality.
@@ -41,9 +41,10 @@ What you get:
 | QR payments | 8 | QR payment providers, counted apart from the 162 |
 | Perp DEXes | 20 | Perpetual futures DEXes, unscored, counted apart from the 162 (added 2026-12-05) |
 | Lending | 15 | DeFi protocols and centralised crypto lenders, unscored, counted apart from the 162 (added 2026-12-05) |
+| Prediction markets | 8 | Event markets, unscored, counted apart from the 162 (added 2026-12-10) |
 | Launchpads | 8 | Token launchpads, unscored, counted apart from the 162 (added 2026-12-05) |
 
-Counts are current table rows, including discontinued and partial-data rows. QR payment providers are in [QR_PAYMENTS.md](./data/tables/QR_PAYMENTS.md).
+Counts are table rows as of 2026-11-19 (prediction markets: 2026-12-10), including discontinued and partial-data rows. QR payment providers are in [QR_PAYMENTS.md](./data/tables/QR_PAYMENTS.md).
 
 Note: the dataset files moved to `data/tables/` and ABOUT, DATA_SOURCES and GLOSSARY to `docs/site/` (MERCHANT_FEED to `docs/`), so GitHub deep links to their old root paths no longer resolve.
 
@@ -73,11 +74,11 @@ Some provider sites block automated checks (403, 429, timeout). A headless Chrom
 
 - **Frontend:** Next.js 16, React 19, Tailwind CSS 4, TypeScript 6, Lucide icons, react-markdown with GFM.
 - **Data:** Markdown tables parsed at build time. Sources: GitHub REST API, WalletBeat, Rabby API, Trust Wallet registry, DeFiLlama.
-- **Hosting and CI:** AWS Amplify, GitHub Actions. OG images are generated with Canvas.
+- **Hosting and CI:** GitHub Pages (`.github/workflows/pages.yml`, deploys on merge to `main`), GitHub Actions. `customHttp.yml` and `amplify.yml` stay for an Amplify rollback. OG images are generated with Canvas.
 
 ## Get started
 
-Needs Node.js 22 and Bun 1.3+.
+Use Node.js 22 and Bun 1.3+. The static preview also needs Python 3.
 
 ```bash
 git clone https://github.com/chimera-defi/walletradar.git
@@ -86,7 +87,8 @@ bun install
 bun run dev        # http://localhost:3000
 ```
 
-Build and preview the static export:
+Stop the dev server before previewing the static export. Both use port 3000.
+Run these commands from `frontend/`.
 
 ```bash
 bun run build
@@ -105,7 +107,8 @@ bun run start
 | `bun run generate-image-sizes` | Record article image dimensions (run after changing an article image) |
 | `bun run check-links` | Check internal links, assets and anchors in `out/` |
 
-From the repo root, run `bunx vitest run tests/` for the unit tests.
+The unit tests use the root package's dependencies. Run `bun install` and
+`bunx vitest run tests/` from the repository root.
 
 ## Project structure
 
@@ -134,6 +137,8 @@ docs/site/         Site pages (about, data sources, glossary)
 Details and attribution: [DATA_SOURCES.md](./docs/site/DATA_SOURCES.md).
 
 ## Refresh data
+
+Start in the repository root. The refresh script queries GitHub.
 
 ```bash
 cd scripts

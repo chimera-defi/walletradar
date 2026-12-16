@@ -6,16 +6,16 @@ How walletradar.org is set up for search engines and for LLM citation. Covers on
 
 | Job | File |
 |---|---|
-| Schema generators (breadcrumb, FAQ, wallet product), meta description and keyword helpers | `frontend/src/lib/seo.ts` |
+| Schema generators (breadcrumb, FAQ, HowTo, wallet product), meta description and keyword helpers | `frontend/src/lib/seo.ts` |
 | Organization and WebSite JSON-LD, theme script, GA | `frontend/src/app/layout.tsx` |
 | Homepage FAQPage JSON-LD | `frontend/src/app/page.tsx` |
-| Doc pages: breadcrumb and Speakable JSON-LD on every page; FAQ when the page has FAQs; Article and ItemList on comparisons | `frontend/src/app/docs/[slug]/page.tsx` |
+| Doc pages: breadcrumb and Speakable JSON-LD on every page; FAQ when the page has FAQs; Article and ItemList on comparisons; HowTo on guides | `frontend/src/app/docs/[slug]/page.tsx` |
 | Wallet profile pages: breadcrumb and one product schema by type (Product/SoftwareApplication for wallets, FinancialProduct for cards, Service for ramps and QR payments; `seo.ts`) | `frontend/src/app/wallets/[type]/[id]/page.tsx` |
-| Article pages: breadcrumb, Article and FAQ JSON-LD | `frontend/src/app/articles/[slug]/page.tsx`, `frontend/src/lib/articles.ts` |
+| Article pages: breadcrumb, Article, FAQ, HowTo JSON-LD | `frontend/src/app/articles/[slug]/page.tsx`, `frontend/src/lib/articles.ts` |
 | Sitemap (docs, wallets, articles) | `frontend/src/app/sitemap.ts` |
-| robots.txt | `frontend/src/app/robots.ts` (served). `frontend/public/robots.txt` also exists but the static export publishes the generated one: allow all, `Host`, and the sitemap plus `merchant-center.xml` (checked in `out/robots.txt` after `bun run build`). Edit `robots.ts`. |
+| robots.txt | `frontend/src/app/robots.ts` (generated and served): allow all, `Host`, and the sitemap plus `merchant-center.xml` (checked in `out/robots.txt` after `bun run build`). Edit `robots.ts`. |
 | LLM discovery file | `frontend/public/llms.txt` |
-| OG images (1200x630) | Metadata points at `og-image.svg` (site, doc and wallet pages) and `og/articles/*` (mapped articles: SVGs plus one PNG; unmapped slugs fall back to `og-image.svg`). `frontend/scripts/generate-og-images.js` writes PNGs to `frontend/public/` (`og-*-table.png`, `og-explore.png`, `og/articles/how-wallet-radar-works.png`), plus the default `og-image.png` only when it is missing or with `--force`; only the article PNG is page metadata; the root README embeds `og-image.png`, `og-software-wallets-table.png` and `og-explore.png`. |
+| OG images (1200x630) | Metadata points at `og-image.svg` (site, doc and wallet pages) and `og/articles/*` (articles: SVGs plus one PNG). `frontend/scripts/generate-og-images.js` writes PNGs to `frontend/public/` (`og-*-table.png`, `og-explore.png`, `og-image.png`, `og/articles/how-wallet-radar-works.png`); only the last is page metadata; the root README embeds `og-image.png`, `og-software-wallets-table.png` and `og-explore.png`. |
 | Multi-brand profiles | `frontend/src/lib/brand.ts`, `frontend/scripts/export-brands.js` |
 | Security headers (static export) | `customHttp.yml` |
 

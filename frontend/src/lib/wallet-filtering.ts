@@ -1,4 +1,5 @@
 import { cardFreshness } from '@/lib/card-freshness';
+import { parseAnnualFee } from '@/lib/card-economics';
 import type { CryptoCard, CustodyType, HardwareWallet, Ramp, SoftwareWallet, WalletData } from '@/types/wallets';
 
 /**
@@ -181,8 +182,8 @@ export function filterHardwareWallets(
     }
 
     // Price range filter
-    if (filters.priceRange && wallet.price !== null) {
-      if (wallet.price < filters.priceRange.min || wallet.price > filters.priceRange.max) {
+    if (filters.priceRange) {
+      if (wallet.price === null || wallet.price < filters.priceRange.min || wallet.price > filters.priceRange.max) {
         return false;
       }
     }
@@ -244,16 +245,14 @@ export function filterCryptoCards(
 
     // No annual fee filter
     if (filters.noAnnualFee !== undefined && filters.noAnnualFee) {
-      // Check if annual fee is $0, €0, £0, or "0" or "Free"
-      const feeValue = card.annualFee.toLowerCase();
-      const isFree = feeValue.includes('$0') || feeValue.includes('€0') || feeValue.includes('£0') || 
-                     feeValue === '0' || feeValue === 'free' || feeValue === '$0' || feeValue === '0%';
+      const fee = parseAnnualFee(card.annualFee);
+      const isFree = fee ? fee.max === 0 : card.annualFee.trim().toLowerCase() === 'free';
       if (!isFree) return false;
     }
 
     // Cashback min filter
-    if (filters.cashBackMin !== undefined && card.cashBackMax !== null) {
-      if (card.cashBackMax < filters.cashBackMin) return false;
+    if (filters.cashBackMin !== undefined) {
+      if (card.cashBackMax === null || card.cashBackMax < filters.cashBackMin) return false;
     }
 
     // Status filter

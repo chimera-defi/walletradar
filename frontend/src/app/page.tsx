@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, Shield, Cpu, BookOpen, CheckCircle, GitCompare, ArrowLeftRight, FileText, Lock, Eye, UserX, Database, CreditCard, Sparkles, Smartphone, HardDrive, ArrowUpDown, TrendingUp, QrCode, Landmark, Rocket } from 'lucide-react';
+import { ArrowRight, Shield, Cpu, BookOpen, CheckCircle, GitCompare, ArrowLeftRight, FileText, Lock, Eye, UserX, Database, CreditCard, Sparkles, ChartNoAxesColumn, TrendingUp, QrCode, Landmark, Rocket } from 'lucide-react';
 import { Github } from '@/components/BrandIcons';
 import { getAllDocuments } from '@/lib/markdown';
 import { getAllArticles } from '@/lib/articles';
@@ -14,6 +14,18 @@ import { serializeJsonLd } from '@/lib/seo';
 import type { WalletData } from '@/types/wallets';
 
 const baseUrl = brand.baseUrl;
+
+const comparisons = [
+  ['software-wallets', 'Software Wallets', 'Browser & mobile', GitCompare],
+  ['hardware-wallets', 'Hardware Wallets', 'Cold storage', Shield],
+  ['crypto-cards', 'Crypto Cards', 'Spend crypto', CreditCard],
+  ['ramps', 'On/Off Ramps', 'Fiat ↔ Crypto', ArrowLeftRight],
+  ['perp-dexes', 'Perp DEXes', 'Crypto perp DEX list', TrendingUp],
+  ['lending', 'Lending', 'Crypto lenders', Landmark],
+  ['prediction-markets', 'Prediction Markets', 'Event contracts', ChartNoAxesColumn],
+  ['launchpads', 'Launchpads', 'Token launch platforms', Rocket],
+  ['qr-payments', 'QR Payments', 'Scan-to-pay apps', QrCode],
+] as const;
 
 export const metadata: Metadata = {
   alternates: { canonical: `${baseUrl}/` },
@@ -105,7 +117,7 @@ function ResourceCard({ title, description, href, icon }: ResourceCardProps) {
   return (
     <Link href={href} className="group glass-card-hover p-5">
       <div className="text-sky-700 dark:text-sky-400 mb-3">{icon}</div>
-      <h3 className="text-base font-semibold text-foreground mb-2 group-hover:text-sky-400 transition-colors">
+      <h3 className="text-base font-semibold text-foreground mb-2 group-hover:text-primary transition-colors">
         {title}
       </h3>
       <p className="text-sm text-muted-foreground line-clamp-2">{description}</p>
@@ -271,135 +283,60 @@ export default function HomePage() {
 
       <EducationalDisclaimerBanner />
 
-      {/* Hero Section */}
-      <section className="container mx-auto max-w-7xl px-4 md:px-6 pt-16 md:pt-20 pb-12 md:pb-16">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
-          {/* Hero Left - Text Content */}
-          <div>
-            <span className="inline-flex items-center px-3 py-1 text-xs font-medium text-sky-700 dark:text-sky-400 border border-sky-500/50 rounded-full mb-6">
-              No pay-to-rank
-            </span>
-
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4 leading-tight">
-              <span className="bg-gradient-to-r from-sky-400 to-indigo-400 bg-clip-text text-transparent">Source-linked</span> crypto product comparisons for developers
+      <section className="container mx-auto max-w-7xl px-4 md:px-6 py-9 md:py-14">
+        <div className="grid gap-10 lg:grid-cols-2 lg:gap-16 items-center">
+          <div className="grid justify-items-start gap-5">
+            <span className="text-sm font-medium uppercase tracking-widest text-primary">Scores from public data</span>
+            <h1 className="text-4xl md:text-5xl xl:text-6xl font-medium text-balance leading-[1.07]">
+              <span className="text-primary">Source-linked</span> crypto product comparisons for developers
             </h1>
-
-            <p className="text-lg text-muted-foreground mb-3 max-w-xl speakable-summary">
+            <p className="text-lg text-muted-foreground max-w-xl speakable-summary">
               {brand.displayName} compares crypto wallets, cards and ramps side by side for developers. The scoring method is published and the sources are linked.
             </p>
-
-            <p className="text-lg text-muted-foreground mb-8 max-w-xl">
-              A script computes each wallet, card and ramp score from the columns shown in its table.
-            </p>
-
-            <div className="flex flex-wrap gap-3 mb-6">
-              <Link
-                href="/explore"
-                className="inline-flex items-center gap-2 bg-sky-500 hover:bg-sky-400 text-slate-900 font-medium px-6 py-3 rounded-lg transition-colors shadow-[0_0_20px_rgba(56,189,248,0.4)] hover:shadow-[0_0_28px_rgba(56,189,248,0.6)]"
-              >
-                Start Comparison
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-
-            {/* Direct Category Links */}
-            <div className="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
-              <Link
-                href="/docs/software-wallets"
-                className="inline-flex w-full items-center justify-center gap-2 border border-indigo-500/40 bg-indigo-500/10 hover:border-indigo-400 hover:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300 font-medium px-4 py-2 rounded-lg transition-colors sm:w-auto sm:justify-start"
-              >
-                <Smartphone className="h-4 w-4" />
-                Software
-              </Link>
-              <Link
-                href="/docs/hardware-wallets"
-                className="inline-flex w-full items-center justify-center gap-2 border border-amber-500/40 bg-amber-500/10 hover:border-amber-400 hover:bg-amber-500/20 text-amber-700 dark:text-amber-300 font-medium px-4 py-2 rounded-lg transition-colors sm:w-auto sm:justify-start"
-              >
-                <HardDrive className="h-4 w-4" />
-                Hardware
-              </Link>
-              <Link
-                href="/docs/crypto-cards"
-                className="inline-flex w-full items-center justify-center gap-2 border border-emerald-500/40 bg-emerald-500/10 hover:border-emerald-400 hover:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-medium px-4 py-2 rounded-lg transition-colors sm:w-auto sm:justify-start"
-              >
-                <CreditCard className="h-4 w-4" />
-                Cards
-              </Link>
-              <Link
-                href="/docs/ramps"
-                className="inline-flex w-full items-center justify-center gap-2 border border-violet-500/40 bg-violet-500/10 hover:border-violet-400 hover:bg-violet-500/20 text-violet-700 dark:text-violet-300 font-medium px-4 py-2 rounded-lg transition-colors sm:w-auto sm:justify-start"
-              >
-                <ArrowUpDown className="h-4 w-4" />
-                Ramps
-              </Link>
-              <Link
-                href="/docs/perp-dexes"
-                className="inline-flex w-full items-center justify-center gap-2 border border-rose-500/40 bg-rose-500/10 hover:border-rose-400 hover:bg-rose-500/20 text-rose-700 dark:text-rose-300 font-medium px-4 py-2 rounded-lg transition-colors sm:w-auto sm:justify-start"
-              >
-                <TrendingUp className="h-4 w-4" />
-                Perp DEXes
-              </Link>
-              <Link
-                href="/docs/lending"
-                className="inline-flex w-full items-center justify-center gap-2 border border-sky-500/40 bg-sky-500/10 hover:border-sky-400 hover:bg-sky-500/20 text-sky-700 dark:text-sky-300 font-medium px-4 py-2 rounded-lg transition-colors sm:w-auto sm:justify-start"
-              >
-                <Landmark className="h-4 w-4" />
-                Lending
-              </Link>
-              <Link
-                href="/docs/launchpads"
-                className="inline-flex w-full items-center justify-center gap-2 border border-orange-500/40 bg-orange-500/10 hover:border-orange-400 hover:bg-orange-500/20 text-orange-700 dark:text-orange-300 font-medium px-4 py-2 rounded-lg transition-colors sm:w-auto sm:justify-start"
-              >
-                <Rocket className="h-4 w-4" />
-                Launchpads
-              </Link>
-              <Link
-                href="/docs/qr-payments"
-                className="inline-flex w-full items-center justify-center gap-2 border border-teal-500/40 bg-teal-500/10 hover:border-teal-400 hover:bg-teal-500/20 text-teal-700 dark:text-teal-300 font-medium px-4 py-2 rounded-lg transition-colors sm:w-auto sm:justify-start"
-              >
-                <QrCode className="h-4 w-4" />
-                QR Payments
-              </Link>
-            </div>
+            <Link
+              href="/explore"
+              className="group inline-flex items-center gap-3 border border-primary text-primary hover:bg-muted font-medium px-5 py-3 rounded-lg transition-colors"
+            >
+              Start Comparison
+              <ArrowRight className="h-4 w-4 motion-safe:transition-transform motion-safe:group-hover:translate-x-1" />
+            </Link>
+            <dl className="grid w-full grid-cols-2 sm:grid-cols-4 gap-4 pt-5 mt-2 border-t border-border">
+              {[
+                ['Products Tracked', allTracked.length],
+                ['Recommended Now', recommendedCount],
+                ['Table Columns', totalVisibleColumns],
+                ['Scoring Version', scoreEngineVersion],
+              ].map(([label, value]) => (
+                <div key={label} className="flex flex-col-reverse justify-end gap-1">
+                  <dt className="text-sm text-muted-foreground">{label}</dt>
+                  <dd className="text-3xl font-medium leading-none tabular-nums">{value}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
-
-          {/* Hero Right - Quick Stats Card */}
-          <div className="lg:justify-self-end w-full lg:max-w-md">
-            <div className="glass-card p-6 md:p-8">
-              <h3 className="text-lg font-semibold text-foreground mb-6 text-center">What We Track</h3>
-              <div className="grid grid-cols-2 gap-6">
-                <div className="text-center">
-                  <div className="w-12 h-12 mx-auto mb-3 rounded-xl bg-sky-500/10 flex items-center justify-center">
-                    <span className="text-2xl font-bold text-sky-700 dark:text-sky-400">{allTracked.length}</span>
-                  </div>
-                  <div className="text-sm text-muted-foreground">Products Tracked</div>
-                </div>
-                <div className="text-center">
-                  <div className="w-12 h-12 mx-auto mb-3 rounded-xl bg-emerald-500/10 flex items-center justify-center">
-                    <span className="text-2xl font-bold text-emerald-700 dark:text-emerald-400">{recommendedCount}</span>
-                  </div>
-                  <div className="text-sm text-muted-foreground">Recommended Now</div>
-                </div>
-                <div className="text-center">
-                  <div className="w-12 h-12 mx-auto mb-3 rounded-xl bg-amber-500/10 flex items-center justify-center">
-                    <span className="text-2xl font-bold text-amber-700 dark:text-amber-400">{totalVisibleColumns}</span>
-                  </div>
-                  <div className="text-sm text-muted-foreground">Table Columns</div>
-                </div>
-                <div className="text-center">
-                  <div className="w-12 h-12 mx-auto mb-3 rounded-xl bg-cyan-500/10 flex items-center justify-center">
-                    <span className="text-sm font-bold text-cyan-700 dark:text-cyan-300">{scoreEngineVersion}</span>
-                  </div>
-                  <div className="text-sm text-muted-foreground">Scoring Version</div>
-                </div>
-              </div>
-              <div className="mt-6 pt-6 border-t border-border text-center">
-                <p className="text-xs text-muted-foreground/70">
-                  Methodology: <span className="text-foreground">{methodologyVersion}</span> · independent research · synced from markdown tables
-                </p>
-              </div>
+          <nav aria-labelledby="comparisons" className="glass-card px-4 md:px-6 py-2">
+            <h2 id="comparisons" className="py-4 text-2xl font-medium">Browse All Comparisons</h2>
+            <div className="divide-y divide-border border-t border-border">
+              {comparisons.map(([slug, name, description, Icon]) => (
+                <Link
+                  key={slug}
+                  href={`/docs/${slug}`}
+                  className="group flex items-center gap-3 py-3 min-h-12 hover:text-primary transition-colors"
+                >
+                  <Icon aria-hidden="true" className="h-5 w-5 shrink-0 text-primary" />
+                  <span className="flex flex-1 flex-col sm:flex-row sm:items-center sm:justify-between sm:gap-2">
+                    <span className="font-medium">{name}</span>
+                    <span className="text-sm text-muted-foreground">{description}</span>
+                  </span>
+                  <ArrowRight aria-hidden="true" className="h-4 w-4 text-muted-foreground motion-safe:transition-transform motion-safe:group-hover:translate-x-1" />
+                </Link>
+              ))}
             </div>
-          </div>
+          </nav>
+        </div>
+        <div className="flex flex-wrap justify-between gap-2 mt-7 text-sm text-muted-foreground">
+          <p>A script computes each wallet, card and ramp score from the columns shown in its table.</p>
+          <p>Methodology: <span className="text-foreground">{methodologyVersion}</span> · independent research · synced from markdown tables</p>
         </div>
       </section>
 
@@ -411,22 +348,18 @@ export default function HomePage() {
               <Lock className="h-4 w-4 text-muted-foreground/70" />
               No login
             </span>
-            <span className="hidden md:inline text-border">/</span>
             <span className="flex items-center gap-2">
               <Eye className="h-4 w-4 text-muted-foreground/70" />
               No wallet connection
             </span>
-            <span className="hidden md:inline text-border">/</span>
             <span className="flex items-center gap-2">
               <UserX className="h-4 w-4 text-muted-foreground/70" />
               Clear disclosures
             </span>
-            <span className="hidden md:inline text-border">/</span>
             <span className="flex items-center gap-2">
               <CheckCircle className="h-4 w-4 text-muted-foreground/70" />
               Verified sources
             </span>
-            <span className="hidden md:inline text-border">/</span>
             <span className="flex items-center gap-2">
               <Database className="h-4 w-4 text-muted-foreground/70" />
               Computed scores
@@ -437,7 +370,7 @@ export default function HomePage() {
 
       {/* Top Picks Section */}
       <section className="container mx-auto max-w-7xl px-4 md:px-6 pb-12 md:pb-16">
-        <h2 className="text-2xl font-bold text-foreground mb-6">Top Picks</h2>
+        <h2 className="text-2xl md:text-3xl font-medium text-foreground mb-6">Top Picks</h2>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {topPickCards.map((pick) => (
@@ -458,89 +391,18 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Browse Categories */}
-      <section className="container mx-auto max-w-7xl px-4 md:px-6 pb-12 md:pb-16">
-        <h2 className="text-2xl font-bold text-foreground mb-6">Browse All Comparisons</h2>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          <Link
-            href="/docs/software-wallets"
-            className="glass-card-hover p-4 text-center group"
-          >
-            <GitCompare className="h-8 w-8 mx-auto mb-2 text-indigo-700 dark:text-indigo-400" />
-            <h3 className="font-semibold text-foreground group-hover:text-indigo-400 transition-colors">Software Wallets</h3>
-            <p className="text-xs text-muted-foreground mt-1">Browser & mobile</p>
-          </Link>
-          <Link
-            href="/docs/hardware-wallets"
-            className="glass-card-hover p-4 text-center group"
-          >
-            <Shield className="h-8 w-8 mx-auto mb-2 text-amber-700 dark:text-amber-400" />
-            <h3 className="font-semibold text-foreground group-hover:text-amber-400 transition-colors">Hardware Wallets</h3>
-            <p className="text-xs text-muted-foreground mt-1">Cold storage</p>
-          </Link>
-          <Link
-            href="/docs/crypto-cards"
-            className="glass-card-hover p-4 text-center group"
-          >
-            <CreditCard className="h-8 w-8 mx-auto mb-2 text-emerald-700 dark:text-emerald-400" />
-            <h3 className="font-semibold text-foreground group-hover:text-emerald-400 transition-colors">Crypto Cards</h3>
-            <p className="text-xs text-muted-foreground mt-1">Spend crypto</p>
-          </Link>
-          <Link
-            href="/docs/ramps"
-            className="glass-card-hover p-4 text-center group"
-          >
-            <ArrowLeftRight className="h-8 w-8 mx-auto mb-2 text-violet-700 dark:text-violet-400" />
-            <h3 className="font-semibold text-foreground group-hover:text-violet-400 transition-colors">On/Off Ramps</h3>
-            <p className="text-xs text-muted-foreground mt-1">Fiat ↔ Crypto</p>
-          </Link>
-          <Link
-            href="/docs/perp-dexes"
-            className="glass-card-hover p-4 text-center group"
-          >
-            <TrendingUp className="h-8 w-8 mx-auto mb-2 text-rose-700 dark:text-rose-400" />
-            <h3 className="font-semibold text-foreground group-hover:text-rose-400 transition-colors">Perp DEXes</h3>
-            <p className="text-xs text-muted-foreground mt-1">Crypto perp DEX list</p>
-          </Link>
-          <Link
-            href="/docs/lending"
-            className="glass-card-hover p-4 text-center group"
-          >
-            <Landmark className="h-8 w-8 mx-auto mb-2 text-sky-700 dark:text-sky-400" />
-            <h3 className="font-semibold text-foreground group-hover:text-sky-400 transition-colors">Lending</h3>
-            <p className="text-xs text-muted-foreground mt-1">Crypto lenders</p>
-          </Link>
-          <Link
-            href="/docs/launchpads"
-            className="glass-card-hover p-4 text-center group"
-          >
-            <Rocket className="h-8 w-8 mx-auto mb-2 text-orange-700 dark:text-orange-400" />
-            <h3 className="font-semibold text-foreground group-hover:text-orange-400 transition-colors">Launchpads</h3>
-            <p className="text-xs text-muted-foreground mt-1">Token launch platforms</p>
-          </Link>
-          <Link
-            href="/docs/qr-payments"
-            className="glass-card-hover p-4 text-center group"
-          >
-            <QrCode className="h-8 w-8 mx-auto mb-2 text-teal-700 dark:text-teal-400" />
-            <h3 className="font-semibold text-foreground group-hover:text-teal-400 transition-colors">QR Payments</h3>
-            <p className="text-xs text-muted-foreground mt-1">Scan-to-pay apps</p>
-          </Link>
-        </div>
-      </section>
-
       {/* Comparison Preview (Mini Table) */}
       <section className="container mx-auto max-w-7xl px-4 md:px-6 pb-12 md:pb-16">
-        <div className="flex items-center justify-between mb-6">
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
           <div>
-            <h2 className="text-2xl font-bold text-foreground">Current Top Scores</h2>
+            <h2 className="text-2xl md:text-3xl font-medium text-foreground">Current Top Scores</h2>
             <p className="mt-2 text-sm text-muted-foreground">
               Read from the comparison tables at each build.
             </p>
           </div>
           <Link
             href="/explore"
-            className="inline-flex items-center gap-2 border border-border hover:border-sky-500 text-foreground hover:text-sky-400 text-sm font-medium px-4 py-2 rounded-lg transition-colors"
+            className="inline-flex items-center gap-2 border border-border hover:border-primary text-foreground hover:text-primary text-sm font-medium px-4 py-2 rounded-lg transition-colors"
           >
             Open Explorer
             <ArrowRight className="h-4 w-4" />
@@ -583,11 +445,11 @@ export default function HomePage() {
 
       {/* Latest Articles */}
       <section className="container mx-auto max-w-7xl px-4 md:px-6 pb-12 md:pb-16">
-        <div className="flex items-center justify-between mb-6">
-          <h2 className="text-2xl font-bold text-foreground">Latest Articles</h2>
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <h2 className="text-2xl md:text-3xl font-medium text-foreground">Latest Articles</h2>
           <Link
             href="/articles"
-            className="inline-flex items-center gap-1 text-sm text-sky-700 dark:text-sky-400 hover:text-sky-300 transition-colors"
+            className="inline-flex items-center gap-1 text-sm text-sky-700 dark:text-sky-400 hover:text-primary hover:underline transition-colors"
           >
             View all
             <ArrowRight className="h-4 w-4" />
@@ -611,11 +473,11 @@ export default function HomePage() {
 
       {/* Resources & Guides */}
       <section className="container mx-auto max-w-7xl px-4 md:px-6 pb-12 md:pb-16">
-        <div className="flex items-center justify-between mb-6">
-          <h2 className="text-2xl font-bold text-foreground">Resources &amp; Guides</h2>
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <h2 className="text-2xl md:text-3xl font-medium text-foreground">Resources &amp; Guides</h2>
           <Link
             href="/docs"
-            className="inline-flex items-center gap-1 text-sm text-sky-700 dark:text-sky-400 hover:text-sky-300 transition-colors"
+            className="inline-flex items-center gap-1 text-sm text-sky-700 dark:text-sky-400 hover:text-primary hover:underline transition-colors"
           >
             View all
             <ArrowRight className="h-4 w-4" />
@@ -670,7 +532,7 @@ export default function HomePage() {
               <span className="text-sm font-medium text-sky-700 dark:text-sky-400">Quick Start</span>
             </div>
 
-            <h2 className="text-2xl font-bold text-foreground mb-3">New to Crypto Wallets?</h2>
+            <h2 className="text-2xl md:text-3xl font-medium text-foreground mb-3">New to Crypto Wallets?</h2>
             <p className="text-muted-foreground mb-6 max-w-2xl">
               A wallet stores your keys, signs transactions and connects you to decentralized apps. Start in 3 steps:
             </p>
@@ -702,7 +564,7 @@ export default function HomePage() {
             <div className="flex flex-wrap gap-3">
               <Link
                 href="/docs/software-wallets"
-                className="inline-flex items-center gap-2 text-sm font-medium text-sky-700 dark:text-sky-400 hover:text-sky-300 transition-colors"
+                className="inline-flex items-center gap-2 text-sm font-medium text-sky-700 dark:text-sky-400 hover:text-primary hover:underline transition-colors"
               >
                 Compare wallets
                 <ArrowRight className="h-4 w-4" />
@@ -727,7 +589,7 @@ export default function HomePage() {
 
       {/* Sources & Transparency */}
       <section className="container mx-auto max-w-7xl px-4 md:px-6 pb-16 md:pb-20">
-        <h2 className="text-2xl font-bold text-foreground mb-2">Sources &amp; Transparency</h2>
+        <h2 className="text-2xl md:text-3xl font-medium text-foreground mb-2">Sources &amp; Transparency</h2>
         <p className="text-sm text-muted-foreground mb-6">
           Links go to official sources. A link that can earn us a commission is marked &quot;paid link&quot;, and a paid placement is labelled &quot;Sponsor&quot;.
         </p>

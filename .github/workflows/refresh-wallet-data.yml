@@ -78,6 +78,11 @@ jobs:
           node scripts/sync_table_scores.js
           node frontend/scripts/smoke-test-wallet-data.js
 
+      - name: Refresh prediction market metrics (DefiLlama)
+        # Aborts without writing on any API error, so a blip keeps last week's table; it must not block the wallet refresh.
+        continue-on-error: true
+        run: node scripts/refresh_prediction_metrics.js
+
       - name: Check for changes
         id: check_changes
         run: |
@@ -119,6 +124,8 @@ jobs:
 
             **Tables:** `scripts/apply_activity.js` copied status, last commit, stars, issues and ratio into `data/tables/` (software and hardware tables plus their DETAILS docs); `scripts/sync_table_scores.js --write` re-scored them. Review status flips and rank moves in the diff.
             
+            **Prediction markets:** `scripts/refresh_prediction_metrics.js` refreshed the volume, listing-date and latest-raise columns from DefiLlama (`data/tables/PREDICTION_MARKETS.md`, `prediction_markets_metrics.json`).
+
             ## Testing & Verification
             - [ ] Verify activity statuses are accurate
             - [ ] Check for any newly inactive wallets
