@@ -176,6 +176,7 @@ describe('schema generators', () => {
 
   it('drops markdown images instead of leaving their alt text behind', () => {
     expect(markdownToPlainText('See ![a chart](chart.png) and [the docs](https://example.com).')).toBe('See and the docs.');
+    expect(markdownToPlainText('Text [![alt](img.png)](https://example.com) after.')).toBe('Text after.');
   });
 
   it('escapes HTML script delimiters without changing the parsed data', () => {
