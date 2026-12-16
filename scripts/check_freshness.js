@@ -19,7 +19,12 @@ function parseLastUpdated(text) {
   if (!m) return null;
   const month = MONTHS.indexOf(m[1].toLowerCase());
   if (month < 0) return null;
-  return new Date(Date.UTC(Number(m[3]), month, Number(m[2])));
+  const year = Number(m[3]);
+  const day = Number(m[2]);
+  const date = new Date(Date.UTC(year, month, day));
+  // Date.UTC normalizes impossible dates (for example February 31), so reject them.
+  if (date.getUTCFullYear() !== year || date.getUTCMonth() !== month || date.getUTCDate() !== day) return null;
+  return date;
 }
 
 function ageDays(date, today) {
@@ -27,7 +32,7 @@ function ageDays(date, today) {
 }
 
 function classify(age) {
-  if (age === null) return 'missing';
+  if (age === null || !Number.isFinite(age)) return 'missing';
   if (age > FAIL_DAYS) return 'stale';
   if (age > WARN_DAYS) return 'warn';
   return 'fresh';
@@ -36,7 +41,24 @@ function classify(age) {
 function main(argv) {
   const strict = argv.includes('--strict');
   const ti = argv.indexOf('--today');
-  const today = ti >= 0 ? new Date(`${argv[ti + 1]}T00:00:00Z`) : new Date();
+  let today = new Date();
+  if (ti >= 0) {
+    const raw = argv[ti + 1] || '';
+    const match = raw.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (match) {
+      const year = Number(match[1]);
+      const month = Number(match[2]) - 1;
+      const day = Number(match[3]);
+      today = new Date(Date.UTC(year, month, day));
+      if (today.getUTCFullYear() !== year || today.getUTCMonth() !== month || today.getUTCDate() !== day) today = new Date(NaN);
+    } else {
+      today = new Date(NaN);
+    }
+    if (!Number.isFinite(today.getTime())) {
+      console.error(`Invalid --today value: ${raw || '(missing)'} (expected YYYY-MM-DD)`);
+      return 2;
+    }
+  }
   const root = path.join(__dirname, '..');
   let fresh = 0;
   let bad = 0;
