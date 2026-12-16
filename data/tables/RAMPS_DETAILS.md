@@ -5,16 +5,16 @@
 > **TL;DR:** The generated snapshot below mirrors the main table's order and scores. Use it for the latest rankings. The sections after it explain fee structures, geographic coverage and integration tradeoffs.
 
 <!-- GENERATED_RAMPS_SNAPSHOT_START -->
-> **Current generated snapshot:** CoinGate (90, Low fees, 🟢), BitPay (89, Bitcoin focus, 🟢), Stripe (88, Trust, 🟢), and Guardarian (86, EU focus, 🟢). Regenerated from [RAMPS.md](./RAMPS.md) by `scripts/sync_table_scores.js` using methodology `2026-04-visible-columns-v3`.
+> **Current generated snapshot:** CoinGate (93, Low fees, 🟢), BitPay (89, Bitcoin focus, 🟢), Stripe (88, Trust, 🟢), and Ramp (87, EU / Speed, 🟢). Regenerated from [RAMPS.md](./RAMPS.md) by `scripts/sync_table_scores.js` using methodology `2026-04-visible-columns-v3`.
 
 ### Current Top Rows (generated)
 | Rank | Provider | Score | Best For | Rec |
 | ---- | -------- | ----- | -------- | --- |
-| 1 | **CoinGate** | 90 | Low fees | 🟢 |
+| 1 | **CoinGate** | 93 | Low fees | 🟢 |
 | 2 | **BitPay** | 89 | Bitcoin focus | 🟢 |
 | 3 | **Stripe** | 88 | Trust | 🟢 |
-| 4 | **Guardarian** | 86 | EU focus | 🟢 |
-| 5 | **Ramp** | 86 | EU / Speed | 🟢 |
+| 4 | **Ramp** | 87 | EU / Speed | 🟢 |
+| 5 | **Changelly** | 85 | Exchange | 🟢 |
 <!-- GENERATED_RAMPS_SNAPSHOT_END -->
 
 **Data Sources:** Provider fee pages, developer docs, ESMA MiCA CASP register, company press releases. Re-checked 2026-10-15. Anything not re-checked is listed under "Verification status by provider" below.

@@ -123,7 +123,8 @@ function parseLicense(cell: string): { status: 'open' | 'partial' | 'closed'; ty
 
 // Parse audits
 function parseAudits(cell: string): 'recent' | 'old' | 'bounty' | 'none' {
-  if (cell.includes('✅') && (cell.includes('2023') || cell.includes('2024') || cell.includes('2025'))) return 'recent';
+  if (cell.includes('✅') && /(2023|2024|2025|2026|certora|certik)/i.test(cell)) return 'recent';
+  if (cell.includes('✅')) return 'recent';
   if (cell.includes('🐛') || cell.toLowerCase().includes('h1')) return 'bounty';
   if (cell.includes('⚠️')) return 'old';
   if (cell.includes('❓') || cell.includes('❌')) return 'none';
@@ -798,7 +799,7 @@ export function parseQRPayments(): QRPayment[] {
       scoreBreakdown: [],
       paymentType: parseQRPaymentType(cells[2] || ''),
       qrSupport: parseBoolean(cells[3] || ''),
-      merchantFiat: parseBoolean(cells[4] || '') || cells[4]?.includes('⚠️') === false,
+      merchantFiat: parseBoolean(cells[4] || ''),
       coverage: cells[5]?.trim() || 'Unknown',
       feeModel: cells[6]?.trim() || 'Unknown',
       minFee: cells[7]?.trim() || 'None',
