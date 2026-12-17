@@ -38,6 +38,7 @@ function parseLastUpdated(text) {
 }
 
 function ageDays(date, today) {
+  if (!date || !today || Number.isNaN(today.getTime())) return null;
   return Math.floor((today.getTime() - date.getTime()) / 86400000);
 }
 
@@ -63,7 +64,13 @@ function main(argv) {
   let fresh = 0;
   let bad = 0;
   for (const f of FILES) {
-    const d = parseLastUpdated(fs.readFileSync(path.join(root, 'data', 'tables', f), 'utf8'));
+    let text = null;
+    try {
+      text = fs.readFileSync(path.join(root, 'data', 'tables', f), 'utf8');
+    } catch (error) {
+      console.error(`Could not read ${f}: ${error.message}`);
+    }
+    const d = text === null ? null : parseLastUpdated(text);
     const age = d ? ageDays(d, today) : null;
     const status = classify(age);
     if (status === 'fresh') fresh++;
