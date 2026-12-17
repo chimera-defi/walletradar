@@ -126,12 +126,22 @@ async function pool(items, size, fn) {
 
 async function main() {
   const args = process.argv.slice(2);
-  const strict = args.includes('--strict');
-  const tsvIdx = args.indexOf('--tsv');
-  const tsvPath = tsvIdx >= 0 && args[tsvIdx + 1] && !args[tsvIdx + 1].startsWith('--') ? args[tsvIdx + 1] : null;
-  if (tsvIdx >= 0 && !tsvPath) {
-    console.error('--tsv needs a file path');
-    process.exit(2);
+  let strict = false;
+  let tsvPath = null;
+  for (let i = 0; i < args.length; i += 1) {
+    if (args[i] === '--strict') strict = true;
+    else if (args[i] === '--tsv') {
+      if (!args[i + 1] || args[i + 1].startsWith('--')) {
+        console.error('--tsv needs a file path');
+        process.exit(2);
+      }
+      tsvPath = args[i + 1];
+      i += 1;
+    } else {
+      console.error(`Unknown argument: ${args[i]}`);
+      console.error('Usage: check_external_links.js [--strict] [--tsv out.tsv]');
+      process.exit(2);
+    }
   }
   const byUrl = new Map();
   for (const rel of listFiles()) {
