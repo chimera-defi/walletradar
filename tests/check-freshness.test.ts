@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const { parseLastUpdated, ageDays, classify } = require('../scripts/check_freshness.js');
+const { parseLastUpdated, ageDays, classify, FILES } = require('../scripts/check_freshness.js');
 
 describe('check_freshness', () => {
   it('parses the Last Updated line (null when missing or malformed) and computes age in days', () => {
@@ -42,5 +42,17 @@ describe('check_freshness edge cases', () => {
       expect(error?.status, args.join(' ')).toBe(2);
       expect(String(error?.stderr)).toMatch(/Invalid --today/);
     }
+  });
+});
+
+describe('check_freshness table coverage', () => {
+  it('checks every comparison table the site renders', () => {
+    const fs = require('node:fs') as typeof import('node:fs');
+    const path = require('node:path') as typeof import('node:path');
+    const source = fs.readFileSync(path.join(__dirname, '..', 'frontend', 'src', 'lib', 'markdown.ts'), 'utf8');
+    const documentConfig = source.slice(0, source.indexOf('const DETAILS_FILES'));
+    const tables = [...documentConfig.matchAll(/'(data\/tables\/[A-Z_]+\.md)'/g)].map((m) => path.basename(m[1]));
+    expect(tables.length).toBeGreaterThan(0);
+    for (const table of new Set(tables)) expect(FILES, table).toContain(table);
   });
 });

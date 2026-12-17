@@ -9,7 +9,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 
-const FILES = ['SOFTWARE_WALLETS.md', 'HARDWARE_WALLETS.md', 'CRYPTO_CARDS.md', 'RAMPS.md', 'QR_PAYMENTS.md', 'PERP_DEXES.md', 'LENDING.md', 'LAUNCHPADS.md'];
+const FILES = ['SOFTWARE_WALLETS.md', 'HARDWARE_WALLETS.md', 'CRYPTO_CARDS.md', 'RAMPS.md', 'QR_PAYMENTS.md', 'PERP_DEXES.md', 'LENDING.md', 'LAUNCHPADS.md', 'PREDICTION_MARKETS.md'];
 const WARN_DAYS = 30;
 const FAIL_DAYS = 90;
 const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
@@ -75,4 +75,4 @@ function main(argv) {
 }
 
 if (require.main === module) process.exit(main(process.argv.slice(2)));
-module.exports = { parseLastUpdated, ageDays, classify, parseIsoDate };
+module.exports = { parseLastUpdated, ageDays, classify, parseIsoDate, FILES };
