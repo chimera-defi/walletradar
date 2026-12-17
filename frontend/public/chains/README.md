@@ -20,12 +20,9 @@
 | Polkadot | <img src="polkadot.svg" width="24" height="24"> | polkadot.svg |
 | Move (Sui/Aptos) | <img src="move.svg" width="24" height="24"> | move.svg |
 | Starknet | <img src="starknet.svg" width="24" height="24"> | starknet.svg |
-| TON | <img src="ton.png" width="24" height="24"> | ton.png |
 | XRP | <img src="xrp.svg" width="24" height="24"> | xrp.svg |
 | Tron | <img src="tron.svg" width="24" height="24"> | tron.svg |
 | Cardano | <img src="cardano.svg" width="24" height="24"> | cardano.svg |
 | Stellar | <img src="stellar.svg" width="24" height="24"> | stellar.svg |
 | Tezos | <img src="tezos.svg" width="24" height="24"> | tezos.svg |
 | Kadena | <img src="kadena.svg" width="24" height="24"> | kadena.svg |
-| Sui | <img src="sui.png" width="24" height="24"> | sui.png |
-| Aptos | <img src="aptos.png" width="24" height="24"> | aptos.png |

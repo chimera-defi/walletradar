@@ -6,12 +6,12 @@ Static Next.js site (`frontend/`) generated from the markdown comparison tables 
 
 ## Layout
 - `data/tables/*.md`: data tables (`SOFTWARE_WALLETS`, `HARDWARE_WALLETS`, `CRYPTO_CARDS`, `RAMPS`, `QR_PAYMENTS`, `PERP_DEXES`, `LENDING`, `LAUNCHPADS` + `*_DETAILS`). `docs/site/*.md`: site pages (`ABOUT`, `GLOSSARY`, `DATA_SOURCES`). Root `*.md`: `README`, `CONTRIBUTING`, `CHANGELOG`, `AGENTS`, `CLAUDE`. Which files the site renders: `frontend/src/lib/markdown.ts`.
-- `frontend/`: the app (static export to `out/`). `scripts/`: data tooling, see `scripts/README.md`. `tests/`: vitest unit tests. `data/`, `articles/`, `branding/`: inputs. `docs/`: maintainer docs, index in `docs/README.md`.
+- `frontend/`: the app (static export to `out/`). `scripts/`: data tooling, see `scripts/README.md`. `tests/`: vitest unit tests. `data/`, `articles/`: inputs. `docs/`: maintainer docs, index in `docs/README.md`.
 - Scoring methodology and the update workflow: `CONTRIBUTING.md`. Do not restate it elsewhere.
 
 ## Commands (Bun only)
 - Setup/dev: `cd frontend && bun install && bun run dev`
-- Verify, in order: `bun run lint`, `bun run type-check`, `bun run test` (data smoke test), `bun run build`; from the repo root `bunx vitest run tests/`.
+- Verify, in order: `bun run lint`, `bun run type-check`, `bun run test` (data smoke test), `bun run build`; from the repo root `bun install && bunx vitest run tests/`.
 - After editing a score table: `bun scripts/sync_table_scores.js --write`, then re-run the smoke test.
 - Weekly data refresh and merchant feed run from `.github/workflows/`; scripts are in `scripts/`.
 
@@ -25,7 +25,7 @@ Static Next.js site (`frontend/`) generated from the markdown comparison tables 
 ## Gotchas
 - Static export: Next runtime headers do not apply; security headers live in `customHttp.yml`. Amplify builds with `npm ci` (`frontend/package-lock.json`); local work uses Bun (`bun.lock`).
 - Theme: use CSS-variable classes (`text-foreground`, `bg-card`, `border-border`), never hardcoded Tailwind colors; they break the light/dark toggle.
-- Use `next/image`, not `<img>`. OG images are 1200x630. Page metadata uses `og-image.svg` unless `getOgImagePath` in `seo.ts` maps the slug; `bun run generate-og` (`frontend/scripts/generate-og-images.js`) writes the table, explore, default and one article PNG; commit what it changes, and `frontend-ci.yml` fails if a listed PNG is missing.
+- Use `next/image`, not `<img>`. OG images are 1200x630. Page metadata uses `og-image.svg` unless `getOgImagePath` in `seo.ts` maps the slug; `bun run generate-og` (`frontend/scripts/generate-og-images.js`) writes the five table PNGs (software wallets, hardware wallets, crypto cards, ramps, QR payments), explore and one article PNG, plus the default `og-image.png` only when it is missing or with `--force`; commit what it changes, and `frontend-ci.yml` fails if a listed PNG is missing.
 - Renaming a data file or route: update `markdown.ts`, `wallet-data.ts`, `seo.ts`, sitemap, nav/footer, OG script, then `rg` for the old name.
 
 ## Git and attribution (enforced by CI)
