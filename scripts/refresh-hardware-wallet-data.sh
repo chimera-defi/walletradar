@@ -224,28 +224,28 @@ for i in "${!REPOS[@]}"; do
     # Get repository info (stars, issues)
     if [ -n "$AUTH_TOKEN" ]; then
         REPO_URL="https://api.github.com/repos/$REPO"
-        REPO_RESPONSE=$(gh_curl "$REPO_URL" 2>/dev/null)
+        REPO_RESPONSE=$(gh_curl "$REPO_URL" 2>/dev/null || true)
         if echo "$REPO_RESPONSE" | grep -q "API rate limit exceeded"; then
             echo "Error: GitHub API rate limit exceeded. Set GITHUB_TOKEN." >&2
             exit 1
         fi
-        STARS=$(echo "$REPO_RESPONSE" | jq -r '.stargazers_count // "?"' 2>/dev/null)
-        ISSUES=$(echo "$REPO_RESPONSE" | jq -r '.open_issues_count // "?"' 2>/dev/null)
+        STARS=$(echo "$REPO_RESPONSE" | jq -r '.stargazers_count // "?"' 2>/dev/null || true)
+        ISSUES=$(echo "$REPO_RESPONSE" | jq -r '.open_issues_count // "?"' 2>/dev/null || true)
     else
         REPO_URL="https://api.github.com/repos/$REPO"
-        REPO_RESPONSE=$(curl -s "$REPO_URL" 2>/dev/null)
+        REPO_RESPONSE=$(curl -s "$REPO_URL" 2>/dev/null || true)
         if echo "$REPO_RESPONSE" | grep -q "API rate limit exceeded"; then
-            STAR_RAW=$(curl -s "https://r.jina.ai/http://github.com/$REPO" 2>/dev/null | grep -m1 "Star " | sed -n 's/.*Star[[:space:]]\\{1,\\}\\([0-9][0-9.,kKmM]*\\).*/\\1/p')
-            ISSUE_RAW=$(curl -s "https://r.jina.ai/http://github.com/$REPO/issues?q=is%3Aissue+is%3Aopen" 2>/dev/null | grep -m1 "Open[[:space:]]\\{1,\\}[0-9]" | sed -n 's/.*Open[[:space:]]\\{1,\\}\\([0-9][0-9.,kKmM]*\\).*/\\1/p')
+            STAR_RAW=$(curl -s "https://r.jina.ai/http://github.com/$REPO" 2>/dev/null | grep -m1 "Star " | sed -n 's/.*Star[[:space:]]\\{1,\\}\\([0-9][0-9.,kKmM]*\\).*/\\1/p' || true)
+            ISSUE_RAW=$(curl -s "https://r.jina.ai/http://github.com/$REPO/issues?q=is%3Aissue+is%3Aopen" 2>/dev/null | grep -m1 "Open[[:space:]]\\{1,\\}[0-9]" | sed -n 's/.*Open[[:space:]]\\{1,\\}\\([0-9][0-9.,kKmM]*\\).*/\\1/p' || true)
             STARS=$(normalize_count "$STAR_RAW")
             ISSUES=$(normalize_count "$ISSUE_RAW")
         else
-            STARS=$(echo "$REPO_RESPONSE" | jq -r '.stargazers_count // "?"' 2>/dev/null)
-            ISSUES=$(echo "$REPO_RESPONSE" | jq -r '.open_issues_count // "?"' 2>/dev/null)
+            STARS=$(echo "$REPO_RESPONSE" | jq -r '.stargazers_count // "?"' 2>/dev/null || true)
+            ISSUES=$(echo "$REPO_RESPONSE" | jq -r '.open_issues_count // "?"' 2>/dev/null || true)
         fi
-        if [ -z "$STARS" ]; then STARS="?"; fi
-        if [ -z "$ISSUES" ]; then ISSUES="?"; fi
     fi
+    if [ -z "$STARS" ]; then STARS="?"; fi
+    if [ -z "$ISSUES" ]; then ISSUES="?"; fi
 
     # Calculate ratio (using awk for portability - bc not always available)
     if [ "$STARS" != "?" ] && [ "$ISSUES" != "?" ] && [ "$STARS" -gt 0 ] 2>/dev/null; then
@@ -258,7 +258,7 @@ for i in "${!REPOS[@]}"; do
     # Get the default branch commits
     if [ -n "$AUTH_TOKEN" ]; then
         API_URL="https://api.github.com/repos/$REPO/commits?per_page=1"
-        RESPONSE=$(gh_curl "$API_URL" 2>/dev/null)
+        RESPONSE=$(gh_curl "$API_URL" 2>/dev/null || true)
         if echo "$RESPONSE" | grep -q "API rate limit exceeded"; then
             echo "Error: GitHub API rate limit exceeded. Set GITHUB_TOKEN." >&2
             exit 1
@@ -266,10 +266,10 @@ for i in "${!REPOS[@]}"; do
         LAST_COMMIT=$(echo "$RESPONSE" | jq -r 'if type=="array" then (.[0].commit.committer.date // empty) else empty end' 2>/dev/null || true)
     else
         ATOM_URL="https://github.com/$REPO/commits/HEAD.atom"
-        LAST_COMMIT=$(curl -s "$ATOM_URL" 2>/dev/null | grep -m1 "<updated>" | sed -e 's/.*<updated>//' -e 's/<\/updated>.*//')
+        LAST_COMMIT=$(curl -s "$ATOM_URL" 2>/dev/null | grep -m1 "<updated>" | sed -e 's/.*<updated>//' -e 's/<\/updated>.*//' || true)
         if [ -z "$LAST_COMMIT" ]; then
             API_URL="https://api.github.com/repos/$REPO/commits?per_page=1"
-            RESPONSE=$(curl -s "$API_URL" 2>/dev/null)
+            RESPONSE=$(curl -s "$API_URL" 2>/dev/null || true)
             LAST_COMMIT=$(echo "$RESPONSE" | jq -r 'if type=="array" then (.[0].commit.committer.date // empty) else empty end' 2>/dev/null || true)
         fi
     fi

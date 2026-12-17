@@ -125,12 +125,12 @@ gh_curl() {
 # fall back to the newest tag (and its commit date). Prints "?|?" on failure.
 get_release() {
     local repo="$1" body code tag date
-    body=$(gh_curl -w '\n%{http_code}' "https://api.github.com/repos/$repo/releases/latest" 2>/dev/null)
+    body=$(gh_curl -w '\n%{http_code}' "https://api.github.com/repos/$repo/releases/latest" 2>/dev/null || true)
     code=${body##*$'\n'}
     body=${body%$'\n'*}
     if [ "$code" = "200" ]; then
-        tag=$(echo "$body" | jq -r '.tag_name // .name // empty' 2>/dev/null)
-        date=$(echo "$body" | jq -r '(.published_at // .created_at // empty) | .[0:10]' 2>/dev/null)
+        tag=$(echo "$body" | jq -r '.tag_name // .name // empty' 2>/dev/null || true)
+        date=$(echo "$body" | jq -r '(.published_at // .created_at // empty) | .[0:10]' 2>/dev/null || true)
         echo "${tag:-?}|${date:-?}"
         return
     fi
@@ -140,11 +140,11 @@ get_release() {
         # and every version-looking tag shares one prefix; otherwise (e.g.
         # trezor-firmware: 100+ tags, core/ and secmon/ prefixes) a "highest tag"
         # would be wrong, so report unknown ("?|?") instead of a misleading tag.
-        body=$(gh_curl "https://api.github.com/repos/$repo/tags?per_page=100" 2>/dev/null)
+        body=$(gh_curl "https://api.github.com/repos/$repo/tags?per_page=100" 2>/dev/null || true)
         tag=""
         if [ "$(echo "$body" | jq -r 'if type=="array" then length else 100 end' 2>/dev/null)" -lt 100 ] 2>/dev/null; then
             local vtags
-            vtags=$(echo "$body" | jq -r '.[].name' 2>/dev/null | grep -E '(^|/)v?[0-9]+(\.[0-9]+)+$')
+            vtags=$(echo "$body" | jq -r '.[].name' 2>/dev/null | grep -E '(^|/)v?[0-9]+(\.[0-9]+)+$' || true)
             if [ "$(echo "$vtags" | sed -n 's#[^/]*$##p' | sort -u | grep -c .)" -le 1 ] 2>/dev/null; then
                 tag=$(echo "$vtags" \
                     | awk '{ n=$0; sub(/^.*\//, "", n); sub(/^v/, "", n); print n "\t" $0 }' \
@@ -153,10 +153,10 @@ get_release() {
         fi
         if [ -n "$tag" ]; then
             local commit_url
-            commit_url=$(echo "$body" | jq -r --arg t "$tag" '(if type=="array" then .[] else empty end) | select(.name==$t) | .commit.url // empty' 2>/dev/null | head -1)
+            commit_url=$(echo "$body" | jq -r --arg t "$tag" '(if type=="array" then .[] else empty end) | select(.name==$t) | .commit.url // empty' 2>/dev/null | head -1 || true)
             date=""
             if [ -n "$commit_url" ]; then
-                date=$(gh_curl "$commit_url" 2>/dev/null | jq -r '(.commit.committer.date // empty) | .[0:10]' 2>/dev/null)
+                date=$(gh_curl "$commit_url" 2>/dev/null | jq -r '(.commit.committer.date // empty) | .[0:10]' 2>/dev/null || true)
             fi
             echo "${tag}|${date:-?}"
             return
@@ -253,23 +253,23 @@ for i in "${!REPOS[@]}"; do
     LICENSE="?"; ARCHIVED="?"; PUSHED_AT="?"; RELEASE="?|?"
     API_OK=true
     REPO_URL="https://api.github.com/repos/$REPO"
-    REPO_RESPONSE=$(gh_curl "$REPO_URL" 2>/dev/null)
+    REPO_RESPONSE=$(gh_curl "$REPO_URL" 2>/dev/null || true)
     if echo "$REPO_RESPONSE" | grep -q "API rate limit exceeded"; then
         API_OK=false
         if [ -n "$AUTH_TOKEN" ]; then
             echo "Error: GitHub API rate limit exceeded. Set GITHUB_TOKEN." >&2
             exit 1
         fi
-        STAR_RAW=$(curl -s "https://r.jina.ai/http://github.com/$REPO" 2>/dev/null | grep -m1 "Star " | sed -n 's/.*Star[[:space:]]\{1,\}\([0-9][0-9.,kKmM]*\).*/\1/p')
-        ISSUE_RAW=$(curl -s "https://r.jina.ai/http://github.com/$REPO/issues?q=is%3Aissue+is%3Aopen" 2>/dev/null | grep -m1 "Open[[:space:]]\{1,\}[0-9]" | sed -n 's/.*Open[[:space:]]\{1,\}\([0-9][0-9.,kKmM]*\).*/\1/p')
+        STAR_RAW=$(curl -s "https://r.jina.ai/http://github.com/$REPO" 2>/dev/null | grep -m1 "Star " | sed -n 's/.*Star[[:space:]]\{1,\}\([0-9][0-9.,kKmM]*\).*/\1/p' || true)
+        ISSUE_RAW=$(curl -s "https://r.jina.ai/http://github.com/$REPO/issues?q=is%3Aissue+is%3Aopen" 2>/dev/null | grep -m1 "Open[[:space:]]\{1,\}[0-9]" | sed -n 's/.*Open[[:space:]]\{1,\}\([0-9][0-9.,kKmM]*\).*/\1/p' || true)
         STARS=$(normalize_count "$STAR_RAW")
         ISSUES=$(normalize_count "$ISSUE_RAW")
     elif [ -n "$AUTH_TOKEN" ]; then
-        STARS=$(echo "$REPO_RESPONSE" | jq -r '.stargazers_count // "?"' 2>/dev/null)
-        ISSUES=$(echo "$REPO_RESPONSE" | jq -r '.open_issues_count // "?"' 2>/dev/null)
+        STARS=$(echo "$REPO_RESPONSE" | jq -r '.stargazers_count // "?"' 2>/dev/null || true)
+        ISSUES=$(echo "$REPO_RESPONSE" | jq -r '.open_issues_count // "?"' 2>/dev/null || true)
     else
-        STARS=$(echo "$REPO_RESPONSE" | jq -r '.stargazers_count // "?"' 2>/dev/null)
-        ISSUES=$(echo "$REPO_RESPONSE" | jq -r '.open_issues_count // "?"' 2>/dev/null)
+        STARS=$(echo "$REPO_RESPONSE" | jq -r '.stargazers_count // "?"' 2>/dev/null || true)
+        ISSUES=$(echo "$REPO_RESPONSE" | jq -r '.open_issues_count // "?"' 2>/dev/null || true)
     fi
     if [ -z "$STARS" ]; then STARS="?"; fi
     if [ -z "$ISSUES" ]; then ISSUES="?"; fi
@@ -277,6 +277,9 @@ for i in "${!REPOS[@]}"; do
         LICENSE=$(echo "$REPO_RESPONSE" | jq -r '.license.spdx_id // "NONE"' 2>/dev/null || echo "?")
         ARCHIVED=$(echo "$REPO_RESPONSE" | jq -r '(.archived | if . == null then "?" else tostring end)' 2>/dev/null || echo "?")
         PUSHED_AT=$(echo "$REPO_RESPONSE" | jq -r '(.pushed_at // "?") | .[0:10]' 2>/dev/null || echo "?")
+        if [ -z "$LICENSE" ]; then LICENSE="?"; fi
+        if [ -z "$ARCHIVED" ]; then ARCHIVED="?"; fi
+        if [ -z "$PUSHED_AT" ]; then PUSHED_AT="?"; fi
         RELEASE=$(get_release "$REPO")
     fi
     RELEASE_TAG="${RELEASE%%|*}"
@@ -285,7 +288,7 @@ for i in "${!REPOS[@]}"; do
     # Get the default branch commits
     if [ -n "$AUTH_TOKEN" ]; then
         API_URL="https://api.github.com/repos/$REPO/commits?per_page=1"
-        RESPONSE=$(gh_curl "$API_URL" 2>/dev/null)
+        RESPONSE=$(gh_curl "$API_URL" 2>/dev/null || true)
         if echo "$RESPONSE" | grep -q "API rate limit exceeded"; then
             echo "Error: GitHub API rate limit exceeded. Set GITHUB_TOKEN." >&2
             exit 1
@@ -293,10 +296,10 @@ for i in "${!REPOS[@]}"; do
         LAST_COMMIT=$(echo "$RESPONSE" | jq -r 'if type=="array" then (.[0].commit.committer.date // empty) else empty end' 2>/dev/null || true)
     else
         ATOM_URL="https://github.com/$REPO/commits/HEAD.atom"
-        LAST_COMMIT=$(curl -s "$ATOM_URL" 2>/dev/null | grep -m1 "<updated>" | sed -e 's/.*<updated>//' -e 's/<\/updated>.*//')
+        LAST_COMMIT=$(curl -s "$ATOM_URL" 2>/dev/null | grep -m1 "<updated>" | sed -e 's/.*<updated>//' -e 's/<\/updated>.*//' || true)
         if [ -z "$LAST_COMMIT" ]; then
             API_URL="https://api.github.com/repos/$REPO/commits?per_page=1"
-            RESPONSE=$(curl -s "$API_URL" 2>/dev/null)
+            RESPONSE=$(curl -s "$API_URL" 2>/dev/null || true)
             LAST_COMMIT=$(echo "$RESPONSE" | jq -r 'if type=="array" then (.[0].commit.committer.date // empty) else empty end' 2>/dev/null || true)
         fi
     fi
