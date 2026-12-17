@@ -105,6 +105,23 @@ describe('estimateEarnings', () => {
     const tiered = { ...card, cashBack: '1-3%', annualFee: '$0-$199/yr', bestFor: 'Virtual 1% free, metal 3% at $199/yr' };
     expect(estimateEarnings(tiered, { monthlySpend: 1000, foreignSharePct: 0 })).toMatchObject({ kind: 'range', best: 161, conservative: 120 });
   });
+  it.each([[9000, 90, 71], [10000, 101, 100], [12000, 121, 120], [24000, 241, 240]])(
+    'applies the paid annual spend band at $%i', (annual, best, conservative) => {
+      const tiered = { ...card, cashBack: '1-3%', annualFee: '$0-$199/yr',
+        bestFor: 'Virtual 1% free, metal 3% at $199/yr on first $10,000/yr, 1% thereafter' };
+      expect(estimateEarnings(tiered, { monthlySpend: annual / 12, foreignSharePct: 0 }))
+        .toMatchObject({ kind: 'range', best, conservative });
+    },
+  );
+  it('withholds estimates for incomplete or ambiguous annual spend bands', () => {
+    const tiered = { ...card, cashBack: '1-3%', annualFee: '$0-$199/yr' };
+    const plan = 'Virtual 1% free, metal 3% at $199/yr';
+    for (const suffix of ['on first $10,000/yr', 'on first $10,000/mo, 1% thereafter',
+      'on first $10,000/yr, 1% thereafter for select purchases']) {
+      expect(estimateEarnings({ ...tiered, bestFor: plan + ' ' + suffix },
+        { monthlySpend: 1000, foreignSharePct: 0 }).kind).toBe('uncomputable');
+    }
+  });
   it.each([
     { cashBack: '0-4.5%', bestFor: 'CRO stakers' },
     { cashBack: '2%', bestFor: 'cashback capped at an undisclosed amount' },
@@ -165,7 +182,7 @@ describe('real CRYPTO_CARDS.md cells', () => {
     expect(estimateEarnings(after, input)).toEqual({ kind: 'none', reason: 'Discontinued' });
     const metaMask = cards.find(c => c.id === 'metamask-card');
     expect(metaMask && estimateEarnings(metaMask, { monthlySpend: 1000, foreignSharePct: 0 }))
-      .toMatchObject({ kind: 'range', best: 161, conservative: 120 });
+      .toMatchObject({ kind: 'range', best: 121, conservative: 120 });
   });
   it('a blank cell is unknown, never a zero rate', () => {
     expect(estimateEarnings({ status: 'active', cashBack: 'TBD', annualFee: '$0', fxFee: '0%' }, { monthlySpend: 1000, foreignSharePct: 0 }).kind).toBe('uncomputable');

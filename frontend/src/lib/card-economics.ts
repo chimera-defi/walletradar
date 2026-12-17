@@ -130,7 +130,15 @@ export function estimateEarnings(card: EarningsCard, input: EarningsInput): Earn
   const plans = /(?:\b[\w-]+\s+)?(\d+(?:\.\d+)?)%\s+free,\s*(?:\b[\w-]+\s+)?(\d+(?:\.\d+)?)%\s+at\s+\$(\d+(?:\.\d+)?)\s*\/\s*(mo|yr)/i.exec(terms);
   const planFeeYearly = plans ? Number(plans[3]) * (plans[4].toLowerCase() === 'mo' ? 12 : 1) : null;
   const cap = /(?:cashback|rewards?)\s+capped\s+at\s+\$(\d+(?:\.\d+)?)\s*\/\s*(mo|yr)/i.exec(terms);
-  if (/\b(?:on|per|first)\s+\$\d/i.test(terms)) {
+  // A spend band is not a reward cap. Accept only a complete, annual tier suffix.
+  const suffix = plans ? clean(terms.slice(plans.index + plans[0].length)) : '';
+  const spendBand = plans && plans[4].toLowerCase() === 'yr'
+    ? /^on first \$([1-9]\d*)\/yr (\d+(?:\.\d+)?)% thereafter$/i.exec(suffix)
+    : null;
+  const spendLimit = spendBand ? Number(spendBand[1]) : 0;
+  const overflowRate = spendBand ? Number(spendBand[2]) : 0;
+  if (/\b(?:on|per|first)\s+\$\d/i.test(terms) &&
+      (!spendBand || cap || !Number.isSafeInteger(spendLimit) || overflowRate > Number(plans?.[2]))) {
     return { kind: 'uncomputable', reason: 'Cashback spend conditions are incomplete' };
   }
   const hasConditions = /\b(?:cap(?:ped|s)?|tiers?|tiered|stak\w*|M-Score|limit\w*)\b|\bmax\s+\$|\b(?:on|per|first)\s+\$\d/i.test(terms);
@@ -152,8 +160,11 @@ export function estimateEarnings(card: EarningsCard, input: EarningsInput): Earn
     const gross = yearly * pct / 100;
     return cap ? Math.min(gross, Number(cap[1]) * (cap[2].toLowerCase() === 'mo' ? 12 : 1)) : gross;
   };
+  const paidReward = plans && spendBand
+    ? (Math.min(yearly, spendLimit) * Number(plans[2]) + Math.max(0, yearly - spendLimit) * overflowRate) / 100
+    : plans ? reward(Number(plans[2])) : 0;
   const tierValues = plans && planFeeYearly !== null
-    ? [reward(Number(plans[1])), reward(Number(plans[2])) - planFeeYearly]
+    ? [reward(Number(plans[1])), paidReward - planFeeYearly]
     : [reward(rate.max) - fee.min, reward(rate.min ?? 0) - fee.max];
   const best = Math.max(...tierValues) - foreign * fx.min / 100;
   const conservative = Math.min(...tierValues) - foreign * fx.max / 100;
@@ -167,4 +178,4 @@ export function estimateEarnings(card: EarningsCard, input: EarningsInput): Earn
 }
 
 export const EARNINGS_CAVEAT =
-  'Estimates use stated USD reward caps and paired plan fees when computable; eligibility, one-off fees and token price moves are excluded. Monthly spend is assumed constant. Not advice.';
+  'Estimates use stated USD reward caps, spend bands and paired plan fees when computable; eligibility, one-off fees and token price moves are excluded. Monthly spend is assumed constant. Not advice.';
