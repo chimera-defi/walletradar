@@ -359,17 +359,6 @@ function getChainTooltip(chains: SupportedChains): string {
   return supported.length > 0 ? `Supported: ${supported.join(', ')}` : 'No chain support data';
 }
 
-export function getWalletDetailHref(type: 'software' | 'hardware' | 'cards' | 'ramps', id: string) {
-  return `/wallets/${type}/${id}`;
-}
-
-export const TABLE_METHOD_LINKS = {
-  software: '/docs/contributing#score-sync-workflow',
-  hardware: '/docs/hardware-wallets#-scoring-methodology',
-  cards: '/docs/crypto-cards#scoring-methodology',
-  ramps: '/docs/ramps#scoring-methodology',
-} as const;
-
 export function ChainIcons({
   chains,
   tooltipLinkHref,

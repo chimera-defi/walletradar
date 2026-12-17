@@ -15,6 +15,7 @@ import { ProductLink } from '@/components/ProductLink';
 import { SponsorSlot } from '@/components/SponsorSlot';
 import { STALE_AFTER_DAYS } from '@/lib/card-freshness';
 import { getCardPairs } from '@/lib/card-comparisons';
+import { WALLET_METHOD_LINKS } from '@/lib/wallet-links';
 import type { CryptoCard, HardwareWallet, Ramp, SoftwareWallet, WalletData } from '@/types/wallets';
 
 const typeLabels: Record<WalletType, string> = {
@@ -31,14 +32,6 @@ const typeDocs: Record<WalletType, { href: string; label: string }> = {
   cards: { href: '/docs/crypto-cards', label: 'Crypto Card Comparison' },
   ramps: { href: '/docs/ramps', label: 'Ramp Provider Comparison' },
   'qr-payments': { href: '/docs/qr-payments', label: 'QR Payment Provider Comparison' },
-};
-
-const methodologyDocs: Record<WalletType, string> = {
-  software: '/docs/contributing#score-sync-workflow',
-  hardware: '/docs/hardware-wallets#-scoring-methodology',
-  cards: '/docs/crypto-cards#scoring-methodology',
-  ramps: '/docs/ramps#scoring-methodology',
-  'qr-payments': '/docs/qr-payments#scoring-methodology',
 };
 
 const typeIcons: Record<WalletType, React.JSX.Element> = {
@@ -295,7 +288,7 @@ export default async function WalletDetailPage({ params: paramsPromise }: { para
       : nearestWallets
   ).slice(0, 3);
   const totalBreakdownMax = wallet.scoreBreakdown.reduce((sum, entry) => sum + entry.max, 0) || 1;
-  const methodologyHref = methodologyDocs[params.type];
+  const methodologyHref = WALLET_METHOD_LINKS[params.type];
 
   // Generate breadcrumb schema for better LLM navigation understanding
   const breadcrumbSchema = generateBreadcrumbSchema([

@@ -13,6 +13,7 @@ import { CHAIN_ICONS } from '@/lib/chain-icons';
 import { addReferrerTracking, isExternalLink, getExternalLinkTitle } from '@/lib/link-utils';
 import { buildAnchorMap, headingToId, resolveMarkdownLink, safeMarkdownImageSrc } from '@/lib/markdown-links';
 import { cellNumber } from '@/lib/table-sort';
+import { TABLE_METHOD_LINKS } from '@/lib/wallet-links';
 import { OutboundLink } from '@/components/OutboundLink';
 import { ProductLink } from '@/components/ProductLink';
 import { Search, X, ChevronDown, ChevronUp, ChevronRight } from 'lucide-react';
@@ -55,12 +56,6 @@ interface EnhancedMarkdownRendererProps {
 
 // Header to tooltip mapping for markdown tables
 type TableType = 'software' | 'hardware' | 'cards' | 'ramps';
-const TABLE_METHODOLOGY_LINK: Record<TableType, string> = {
-  software: '/docs/contributing#score-sync-workflow',
-  hardware: '/docs/hardware-wallets#-scoring-methodology',
-  cards: '/docs/crypto-cards#scoring-methodology',
-  ramps: '/docs/ramps#scoring-methodology',
-};
 const TABLE_DETAILS_LINK: Record<TableType, string> = {
   software: '/docs/software-wallets#details',
   hardware: '/docs/hardware-wallets#details',
@@ -170,10 +165,10 @@ const HEADER_TOOLTIP_MAP: Record<TableType, Record<string, string>> = {
 
 const HEADER_LINK_MAP: Record<TableType, Record<string, string>> = {
   software: {
-    score: TABLE_METHODOLOGY_LINK.software,
-    rec: TABLE_METHODOLOGY_LINK.software,
-    recommendation: TABLE_METHODOLOGY_LINK.software,
-    status: TABLE_METHODOLOGY_LINK.software,
+    score: TABLE_METHOD_LINKS.software,
+    rec: TABLE_METHOD_LINKS.software,
+    recommendation: TABLE_METHOD_LINKS.software,
+    status: TABLE_METHOD_LINKS.software,
     audits: '/docs/software-wallets#-security-audits-from-walletbeat--github',
     chains: '/docs/software-wallets#-eip-support-matrix',
     devices: '/docs/software-wallets#-mobile-deep-linking--integration',
@@ -184,22 +179,22 @@ const HEADER_LINK_MAP: Record<TableType, Record<string, string>> = {
     ens: '/docs/software-wallets#ens--address-resolution',
   },
   hardware: {
-    score: TABLE_METHODOLOGY_LINK.hardware,
-    rec: TABLE_METHODOLOGY_LINK.hardware,
-    recommendation: TABLE_METHODOLOGY_LINK.hardware,
-    status: TABLE_METHODOLOGY_LINK.hardware,
+    score: TABLE_METHOD_LINKS.hardware,
+    rec: TABLE_METHOD_LINKS.hardware,
+    recommendation: TABLE_METHOD_LINKS.hardware,
+    status: TABLE_METHOD_LINKS.hardware,
     airgap: '/docs/hardware-wallets#-security-deep-dive',
     opensource: '/docs/hardware-wallets#-security-deep-dive',
     secureelem: '/docs/hardware-wallets#-security-deep-dive',
     secureelement: '/docs/hardware-wallets#-security-deep-dive',
-    founded: TABLE_METHODOLOGY_LINK.hardware,
-    funding: TABLE_METHODOLOGY_LINK.hardware,
+    founded: TABLE_METHOD_LINKS.hardware,
+    funding: TABLE_METHOD_LINKS.hardware,
   },
   cards: {
-    score: TABLE_METHODOLOGY_LINK.cards,
-    rec: TABLE_METHODOLOGY_LINK.cards,
-    recommendation: TABLE_METHODOLOGY_LINK.cards,
-    status: TABLE_METHODOLOGY_LINK.cards,
+    score: TABLE_METHOD_LINKS.cards,
+    rec: TABLE_METHOD_LINKS.cards,
+    recommendation: TABLE_METHOD_LINKS.cards,
+    status: TABLE_METHOD_LINKS.cards,
     type: '/docs/crypto-cards#card-categories',
     cardtype: '/docs/crypto-cards#card-categories',
     custody: '/docs/crypto-cards#custody-model-taxonomy',
@@ -211,10 +206,10 @@ const HEADER_LINK_MAP: Record<TableType, Record<string, string>> = {
     region: '/docs/crypto-cards#geographic-availability',
   },
   ramps: {
-    score: TABLE_METHODOLOGY_LINK.ramps,
-    rec: TABLE_METHODOLOGY_LINK.ramps,
-    recommendation: TABLE_METHODOLOGY_LINK.ramps,
-    status: TABLE_METHODOLOGY_LINK.ramps,
+    score: TABLE_METHOD_LINKS.ramps,
+    rec: TABLE_METHOD_LINKS.ramps,
+    recommendation: TABLE_METHOD_LINKS.ramps,
+    status: TABLE_METHOD_LINKS.ramps,
     provider: '/docs/ramps#provider-specific-notes',
     type: '/docs/ramps#provider-specific-notes',
     onramp: '/docs/ramps#provider-specific-notes',
@@ -223,8 +218,8 @@ const HEADER_LINK_MAP: Record<TableType, Record<string, string>> = {
     feemodel: '/docs/ramps#-fee-structure-analysis',
     minfee: '/docs/ramps#-fee-structure-analysis',
     devux: '/docs/ramps#developer-experience-dx',
-    founded: TABLE_METHODOLOGY_LINK.ramps,
-    funding: TABLE_METHODOLOGY_LINK.ramps,
+    founded: TABLE_METHOD_LINKS.ramps,
+    funding: TABLE_METHOD_LINKS.ramps,
   },
 };
 
