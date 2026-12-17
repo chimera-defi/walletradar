@@ -13,14 +13,6 @@ export function serializeJsonLd(schema: object): string {
  */
 export function getOgImagePath(slug: string): string {
   const imageMap: Record<string, string> = {
-    'software-wallets': '/og-image.svg',
-    'hardware-wallets': '/og-image.svg',
-    'crypto-cards': '/og-image.svg',
-    'ramps': '/og-image.svg',
-    'qr-payments': '/og-image.svg',
-    'perp-dexes': '/og-image.svg',
-    'lending': '/og-image.svg',
-    'launchpads': '/og-image.svg',
     'rabby-vs-metamask': '/og/articles/rabby-vs-metamask.svg',
     'best-wallet-for-ethereum-developers': '/og/articles/best-wallet-for-ethereum-developers.svg',
     'most-secure-hardware-wallet': '/og/articles/most-secure-hardware-wallet.svg',
