@@ -27,6 +27,7 @@ if [ ! -f "$HARDWARE_TABLE" ]; then
     echo "Error: table not found: $HARDWARE_TABLE" >&2
     exit 1
 fi
+source "$SCRIPT_DIR/lib/github-refresh.sh"
 
 load_repos_from_table() {
     python3 - "$HARDWARE_TABLE" <<'PY'
@@ -127,52 +128,6 @@ else
     echo "Attempting HTML scrape fallback for stars/issues (best effort)." >&2
 fi
 
-# gh_curl [curl args...]: silent curl with the token header (call only when AUTH_TOKEN is set).
-gh_curl() {
-    printf 'header = "Authorization: Bearer %s"\n' "$AUTH_TOKEN" | curl -s -K - "$@"
-}
-
-# Function to get activity status based on days since last commit
-get_status() {
-    local days=$1
-    if [ "$days" -le 30 ]; then
-        echo "✅ Active"
-    elif [ "$days" -le 120 ]; then
-        echo "⚠️ Slow"
-    else
-        echo "❌ Inactive"
-    fi
-}
-
-# Function to get status emoji only
-get_status_emoji() {
-    local days=$1
-    if [ "$days" -le 30 ]; then
-        echo "✅"
-    elif [ "$days" -le 120 ]; then
-        echo "⚠️"
-    else
-        echo "❌"
-    fi
-}
-
-normalize_count() {
-    local raw="$1"
-    raw="${raw//,/}"
-    if [[ "$raw" =~ ^([0-9]+(\.[0-9]+)?)([kKmM])$ ]]; then
-        local num="${BASH_REMATCH[1]}"
-        local suffix="${BASH_REMATCH[3]}"
-        if [[ "$suffix" =~ [kK] ]]; then
-            awk "BEGIN {printf \"%d\", $num*1000}"
-        else
-            awk "BEGIN {printf \"%d\", $num*1000000}"
-        fi
-    else
-        echo "$raw"
-    fi
-}
-
-
 # Parse arguments
 OUTPUT_FORMAT="text"
 case "${1:-}" in
@@ -256,23 +211,7 @@ for i in "${!REPOS[@]}"; do
     fi
 
     # Get the default branch commits
-    if [ -n "$AUTH_TOKEN" ]; then
-        API_URL="https://api.github.com/repos/$REPO/commits?per_page=1"
-        RESPONSE=$(gh_curl "$API_URL" 2>/dev/null || true)
-        if echo "$RESPONSE" | grep -q "API rate limit exceeded"; then
-            echo "Error: GitHub API rate limit exceeded. Set GITHUB_TOKEN." >&2
-            exit 1
-        fi
-        LAST_COMMIT=$(echo "$RESPONSE" | jq -r 'if type=="array" then (.[0].commit.committer.date // empty) else empty end' 2>/dev/null || true)
-    else
-        ATOM_URL="https://github.com/$REPO/commits/HEAD.atom"
-        LAST_COMMIT=$(curl -s "$ATOM_URL" 2>/dev/null | grep -m1 "<updated>" | sed -e 's/.*<updated>//' -e 's/<\/updated>.*//' || true)
-        if [ -z "$LAST_COMMIT" ]; then
-            API_URL="https://api.github.com/repos/$REPO/commits?per_page=1"
-            RESPONSE=$(curl -s "$API_URL" 2>/dev/null || true)
-            LAST_COMMIT=$(echo "$RESPONSE" | jq -r 'if type=="array" then (.[0].commit.committer.date // empty) else empty end' 2>/dev/null || true)
-        fi
-    fi
+    LAST_COMMIT=$(get_last_commit "$REPO")
     
     if [ -z "$LAST_COMMIT" ]; then
         LAST_COMMIT_DATE="Unknown"
