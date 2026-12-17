@@ -34,6 +34,7 @@ echo '{}'
     const parsed = JSON.parse(result.stdout);
     expect(parsed.wallets).toHaveLength(1);
     expect(parsed.wallets[0].lastRelease).toBe(maliciousTag);
+    expect(parsed.wallets[0].injected).toBeUndefined();
     fs.rmSync(dir, { recursive: true, force: true });
   });
 });
@@ -44,7 +45,7 @@ describe('refresh-hardware-wallet-data JSON output', () => {
     const bin = path.join(dir, 'bin');
     fs.mkdirSync(bin);
     const fakeCurl = path.join(bin, 'curl');
-    const maliciousStars = '5\" , \"injected\": true, \"x\":\"';
+    const maliciousStars = '5" , "injected": true, "x":"';
     fs.writeFileSync(fakeCurl, `#!/bin/bash
 for arg in "$@"; do
   case "$arg" in

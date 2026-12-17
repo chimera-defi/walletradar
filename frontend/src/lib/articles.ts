@@ -39,7 +39,7 @@ export function getArticleSlugs(): string[] {
 
 const articleCache = new Map<string, Article | null>();
 function isSafeArticleSlug(slug: string): boolean {
-  if (!slug || slug === '.' || slug === '..') return false;
+  if (typeof slug !== 'string' || !slug || slug === '.' || slug === '..') return false;
   if (slug.includes('\0') || slug.includes('/') || slug.includes('\\')) return false;
   return path.basename(slug) === slug;
 }
