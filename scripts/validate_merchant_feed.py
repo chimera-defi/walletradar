@@ -72,6 +72,8 @@ def validate_pricing(pricing: dict[str, dict[str, str]] | object, names: set[str
 
 def image_error(url: str, public_dir: Path = PUBLIC_DIR) -> str | None:
     """Return why an image_link is invalid, or None if it maps to a file inside public_dir."""
+    if not isinstance(url, str):
+        return "is not a URL string"
     try:
         parts = urlsplit(url)
     except ValueError:
@@ -134,10 +136,17 @@ def main() -> None:
         sys.exit(1)
     try:
         pricing = json.loads(PRICING_FILE.read_text(encoding="utf-8"))
-    except json.JSONDecodeError as exc:
+    except (json.JSONDecodeError, OSError) as exc:
         print(f"Invalid JSON in {PRICING_FILE}: {exc}", file=sys.stderr)
         sys.exit(1)
-    names = parse_hardware_wallet_names()
+    if not isinstance(pricing, dict):
+        print(f"Invalid merchant_pricing.json: expected a JSON object", file=sys.stderr)
+        sys.exit(1)
+    try:
+        names = parse_hardware_wallet_names()
+    except OSError as exc:
+        print(f"Cannot read hardware table: {exc}", file=sys.stderr)
+        sys.exit(1)
     errors = []
     errors.extend(validate_pricing(pricing, names))
     if FEED_FILE.exists():
