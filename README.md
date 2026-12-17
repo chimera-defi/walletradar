@@ -24,7 +24,7 @@ Wallet Radar compares crypto access products so a developer can pick one fast. I
 The goal: find a MetaMask alternative with a mobile app and a browser extension, stable enough for daily development. Fewer releases per month means fewer surprise breaking changes.
 
 What you get:
-- **Scores you can reproduce.** The method is in [CONTRIBUTING.md](./CONTRIBUTING.md) and the tables are scored by `scripts/sync_table_scores.js`.
+- **Scores you can reproduce.** The method is in [CONTRIBUTING.md](./CONTRIBUTING.md); `scripts/sync_table_scores.js` computes the software, hardware, cards and ramps tables (QR payments scores are hand-maintained).
 - **GitHub activity.** Last commit, release rate and maintenance status, from the GitHub API.
 - **Audit history,** with links to the reports.
 - **Developer experience.** Docs, SDKs, simulation, error quality.
