@@ -23,6 +23,11 @@ set -e
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 HARDWARE_TABLE="$SCRIPT_DIR/../data/tables/HARDWARE_WALLETS.md"
 
+if [ ! -f "$HARDWARE_TABLE" ]; then
+    echo "Error: table not found: $HARDWARE_TABLE" >&2
+    exit 1
+fi
+
 load_repos_from_table() {
     python3 - "$HARDWARE_TABLE" <<'PY'
 import pathlib
@@ -167,12 +172,22 @@ normalize_count() {
     fi
 }
 
+
 # Parse arguments
 OUTPUT_FORMAT="text"
-if [ "$1" == "--json" ]; then
-    OUTPUT_FORMAT="json"
-elif [ "$1" == "--markdown" ]; then
-    OUTPUT_FORMAT="markdown"
+case "${1:-}" in
+    "" ) ;;
+    --json) OUTPUT_FORMAT="json" ;;
+    --markdown) OUTPUT_FORMAT="markdown" ;;
+    *)
+        echo "Unknown argument: $1" >&2
+        echo "Usage: $0 [--json|--markdown]" >&2
+        exit 2
+        ;;
+esac
+if [ "$#" -gt 1 ]; then
+    echo "Usage: $0 [--json|--markdown]" >&2
+    exit 2
 fi
 
 # Get current date
@@ -266,11 +281,18 @@ for i in "${!REPOS[@]}"; do
         STATUS_EMOJI="?"
     else
         # Convert to epoch and calculate days
-        COMMIT_EPOCH=$(date -d "$LAST_COMMIT" +%s 2>/dev/null || date -j -f "%Y-%m-%dT%H:%M:%SZ" "$LAST_COMMIT" +%s 2>/dev/null)
-        DAYS_AGO=$(( (CURRENT_DATE - COMMIT_EPOCH) / 86400 ))
-        LAST_COMMIT_DATE=$(echo "$LAST_COMMIT" | cut -d'T' -f1)
-        STATUS=$(get_status $DAYS_AGO)
-        STATUS_EMOJI=$(get_status_emoji $DAYS_AGO)
+        COMMIT_EPOCH=$(date -d "$LAST_COMMIT" +%s 2>/dev/null || date -j -f "%Y-%m-%dT%H:%M:%SZ" "$LAST_COMMIT" +%s 2>/dev/null || true)
+        if ! [[ "$COMMIT_EPOCH" =~ ^[0-9]+$ ]]; then
+            LAST_COMMIT_DATE="Unknown"
+            DAYS_AGO="?"
+            STATUS="?"
+            STATUS_EMOJI="?"
+        else
+            DAYS_AGO=$(( (CURRENT_DATE - COMMIT_EPOCH) / 86400 ))
+            LAST_COMMIT_DATE=$(echo "$LAST_COMMIT" | cut -d'T' -f1)
+            STATUS=$(get_status $DAYS_AGO)
+            STATUS_EMOJI=$(get_status_emoji $DAYS_AGO)
+        fi
     fi
     
     # Output based on format
