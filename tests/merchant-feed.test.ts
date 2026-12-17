@@ -42,6 +42,11 @@ describe('merchant feed availability', () => {
     expect(xml).toContain('<g:title>Bitkey<');
     expect(xml).toContain('<g:price>230 EUR<');
   });
+
+  it('skips currencies outside the validator allowlist', () => {
+    const xml = run({ Bitkey: { price: '230 GBP' } });
+    expect(xml).not.toContain('<g:title>Bitkey<');
+  });
 });
 
 
