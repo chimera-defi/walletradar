@@ -221,7 +221,9 @@ function main(argv) {
   const ni = argv.indexOf('--now');
   let now;
   if (ni >= 0) {
-    now = argv[ni + 1] ? Date.parse(argv[ni + 1]) : NaN;
+    const rawNow = argv[ni + 1];
+    // A date-only --now covers that whole day, like the as_of default; otherwise metrics observed later that day look future-dated.
+    now = rawNow ? Date.parse(/^\d{4}-\d{2}-\d{2}$/.test(rawNow) ? `${rawNow}T23:59:59Z` : rawNow) : NaN;
     if (!Number.isFinite(now)) {
       console.error('--now needs a valid ISO timestamp');
       return 2;
