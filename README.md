@@ -19,7 +19,7 @@
 
 ## What is Wallet Radar?
 
-Wallet Radar compares crypto access products so a developer can pick one fast. It tracks **162 products** (software wallets, hardware wallets, crypto cards, on/off-ramps; the home page counts the same four tables) and scores each from columns you can see in the tables. QR payment providers are listed separately and are not in that count.
+Wallet Radar compares crypto access products so a developer can pick one fast. It tracks **163 products** (software wallets, hardware wallets, crypto cards, on/off-ramps; the home page counts the same four tables) and scores each from columns you can see in the tables. QR payment providers are listed separately and are not in that count.
 
 The goal: find a MetaMask alternative with a mobile app and a browser extension, stable enough for daily development. Fewer releases per month means fewer surprise breaking changes.
 
@@ -36,15 +36,15 @@ What you get:
 |----------|-------|----------------|
 | Software wallets | 33 | Browser extensions, mobile apps, desktop wallets |
 | Hardware wallets | 44 | Cold storage devices and secure element details |
-| Crypto cards | 63 | Crypto-backed credit and debit cards |
+| Crypto cards | 64 | Crypto-backed credit and debit cards |
 | On/off-ramps | 22 | Fiat-to-crypto providers |
-| QR payments | 8 | QR payment providers, counted apart from the 162 |
-| Perp DEXes | 20 | Perpetual futures DEXes, unscored, counted apart from the 162 (added 2026-12-05) |
-| Lending | 15 | DeFi protocols and centralised crypto lenders, unscored, counted apart from the 162 (added 2026-12-05) |
-| Prediction markets | 8 | Event markets, unscored, counted apart from the 162 (added 2026-12-10) |
-| Launchpads | 8 | Token launchpads, unscored, counted apart from the 162 (added 2026-12-05) |
+| QR payments | 8 | QR payment providers, counted apart from the 163 |
+| Perp DEXes | 20 | Perpetual futures DEXes, unscored, counted apart from the 163 (added 2026-12-05) |
+| Lending | 15 | DeFi protocols and centralised crypto lenders, unscored, counted apart from the 163 (added 2026-12-05) |
+| Prediction markets | 8 | Event markets, unscored, counted apart from the 163 (added 2026-12-10) |
+| Launchpads | 8 | Token launchpads, unscored, counted apart from the 163 (added 2026-12-05) |
 
-Counts are table rows as of 2026-11-19 (prediction markets: 2026-12-10), including discontinued and partial-data rows. QR payment providers are in [QR_PAYMENTS.md](./data/tables/QR_PAYMENTS.md).
+Counts are table rows as of 2026-12-17, including discontinued and partial-data rows. QR payment providers are in [QR_PAYMENTS.md](./data/tables/QR_PAYMENTS.md).
 
 Note: the dataset files moved to `data/tables/` and ABOUT, DATA_SOURCES and GLOSSARY to `docs/site/` (MERCHANT_FEED to `docs/`), so GitHub deep links to their old root paths no longer resolve.
 
