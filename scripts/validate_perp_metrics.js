@@ -49,6 +49,7 @@ const finiteNonNegative = (v) => typeof v === 'number' && Number.isFinite(v) && 
 
 /** Validate one metric. rec = venue record; key = 'open_interest' | 'volume_24h'. Returns { state, issues }. */
 function validateMetric(rec, key, now, { previous } = {}) {
+  if (!rec || typeof rec !== 'object') return { state: 'UNCONFIRMED', issues: ['FAIL missing venue record'] };
   const m = rec[key];
   const issues = [];
   let state = 'ESTIMATED';
@@ -96,6 +97,7 @@ function validateMetric(rec, key, now, { previous } = {}) {
 
 /** Turnover and rankings only compare metrics observed close together. */
 function turnoverAllowed(rec) {
+  if (!rec || typeof rec !== 'object') return false;
   return !!(rec.open_interest && rec.volume_24h) && skewMinutes(rec.open_interest.observed_at, rec.volume_24h.observed_at) <= T.skewMinutes;
 }
 
@@ -105,6 +107,7 @@ function validateNamespaces(venues) {
   const seen = new Set();
   const names = new Set();
   for (const v of venues) {
+    if (!v) continue;
     if (names.has(v.venue)) issues.push(`FAIL duplicate venue name "${v.venue}"`);
     names.add(v.venue);
   }
@@ -170,10 +173,11 @@ function parseCell(cell) {
 
 /** history = { "<venue>": { open_interest|volume_24h: { value, observed_at } } } from the prior day; absent = no jump check. */
 function validateAll(data, now, history = {}) {
+  const hist = history && typeof history === 'object' && !Array.isArray(history) ? history : {};
   const results = data.venues.map((v) => {
-    const prev = history[v.venue] || {};
+    const prev = (v && hist[v.venue]) || {};
     return {
-      venue: v.venue,
+      venue: (v && v.venue) || '<unknown>',
       open_interest: validateMetric(v, 'open_interest', now, { previous: prev.open_interest }),
       volume_24h: validateMetric(v, 'volume_24h', now, { previous: prev.volume_24h }),
       turnover: turnoverAllowed(v),
@@ -216,8 +220,10 @@ function checkTable(markdown, data, results) {
   const errors = [];
   const isRowFor = (row, venue) => stripMarkdown(row[0]) === venue || stripMarkdown(row[0]).startsWith(`${venue} `);
   // A row belongs to the longest venue name it matches, so "Foo Pro" is not read as a second "Foo" row.
-  const venueFor = (row) => data.venues.filter((v) => isRowFor(row, v.venue)).sort((a, b) => b.venue.length - a.venue.length)[0];
+  const named = data.venues.filter((v) => v && typeof v.venue === 'string' && v.venue);
+  const venueFor = (row) => named.filter((v) => isRowFor(row, v.venue)).sort((a, b) => b.venue.length - a.venue.length)[0];
   for (const v of data.venues) {
+    if (!v || typeof v.venue !== 'string' || !v.venue) { errors.push('<unknown>: malformed venue entry'); continue; }
     const matches = rows.filter((r) => venueFor(r) === v);
     const row = matches[0];
     if (!row) { errors.push(`${v.venue}: no table row`); continue; }
@@ -227,12 +233,14 @@ function checkTable(markdown, data, results) {
     for (const key of Object.keys(idx)) {
       const got = parseCell(row[idx[key]]);
       const failed = FAIL_STATES.has(res[key].state);
+      const recorded = v[key] && v[key].value;
       if (failed && got !== 'N/A') errors.push(`${v.venue} ${key}: ${res[key].state} but table shows "${row[idx[key]]}", expected N/A`);
-      else if (!failed && (got === 'N/A' || got === null || rel(got, v[key].value) > 0.1)) errors.push(`${v.venue} ${key}: table "${row[idx[key]]}" does not match recorded ${fmt(v[key].value)}`);
+      else if (!failed && (typeof recorded !== 'number' || !Number.isFinite(recorded))) errors.push(`${v.venue} ${key}: missing recorded value`);
+      else if (!failed && (got === 'N/A' || got === null || rel(got, recorded) > 0.1)) errors.push(`${v.venue} ${key}: table "${row[idx[key]]}" does not match recorded ${fmt(recorded)}`);
     }
   }
   for (const row of rows) {
-    if (!data.venues.some((v) => isRowFor(row, v.venue))) errors.push(`${stripMarkdown(row[0])}: no recorded metrics`);
+    if (!named.some((v) => isRowFor(row, v.venue))) errors.push(`${stripMarkdown(row[0])}: no recorded metrics`);
   }
   return errors;
 }
@@ -268,6 +276,10 @@ function main(argv) {
   }
   if (!data.venues.length) {
     console.error('perp_metrics.json has no venues');
+    return 1;
+  }
+  if (!data.venues.every((v) => v && typeof v === 'object' && typeof v.venue === 'string' && v.venue && v.namespace && typeof v.namespace === 'object')) {
+    console.error('perp_metrics.json has malformed venue entries (each needs venue and namespace)');
     return 1;
   }
   const ni = argv.indexOf('--now');

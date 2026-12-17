@@ -164,6 +164,14 @@ describe('validate_perp_metrics', () => {
     expect(v.validateNamespaces([ok, bare])).toEqual(['FAIL Bare: missing namespace']);
     expect(v.validateNamespaces([rec({ venue: 'P', namespace: { platform: '', namespace: '', parent: null } })]).join()).toMatch(/P: missing namespace platform/);
   });
+  it('a null or nameless venue record is reported instead of crashing validateAll or checkTable', () => {
+    const data = { venues: [rec(), null, { ...rec(), venue: '' }], aggregates: [{ name: 'all', key: 'open_interest', total: 72e6, venues: ['X'] }] } as any;
+    expect(() => v.validateAll(data, NOW)).not.toThrow();
+    const { results, namespaceIssues } = v.validateAll(data, NOW);
+    expect(namespaceIssues.join()).toMatch(/missing namespace/);
+    const table = '| Name | Open Interest | 24h Volume |\n|---|---|---|\n| X | ~$72M | ~$100M |';
+    expect(v.checkTable(table, data, results).filter((e: string) => /malformed venue entry/.test(e)).length).toBe(2);
+  });
   it('namespaces: a venue name may appear only once', () => {
     const a = rec({ venue: 'Dup', namespace: { platform: 'a', namespace: '', parent: null } });
     const b = rec({ venue: 'Dup', namespace: { platform: 'b', namespace: '', parent: null } });
