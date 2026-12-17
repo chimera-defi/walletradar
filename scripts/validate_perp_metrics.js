@@ -31,7 +31,13 @@ function span(s) {
     return [start, Date.parse(`${s}T23:59:59Z`)];
   }
   const t = Date.parse(s);
-  return Number.isNaN(t) ? null : [t, t];
+  if (Number.isNaN(t)) return null;
+  const iso = /^(\d{4})-(\d{2})-(\d{2})(?:[T ]|$)/.exec(s);
+  if (iso) {
+    const start = Date.parse(`${iso[1]}-${iso[2]}-${iso[3]}T00:00:00Z`);
+    if (Number.isNaN(start) || new Date(start).toISOString().slice(0, 10) !== `${iso[1]}-${iso[2]}-${iso[3]}`) return null;
+  }
+  return [t, t];
 }
 function skewMinutes(a, b) {
   const x = span(a); const y = span(b);
@@ -143,7 +149,9 @@ function parseCell(cell) {
   const s = stripMarkdown(cell).replace(/[‖†‡§¶]/g, '').trim();
   if (/^N\/A/.test(s)) return 'N/A';
   const m = s.match(/\$([\d.]+)([BMK])/);
-  return m ? Number(m[1]) * { B: 1e9, M: 1e6, K: 1e3 }[m[2]] : null;
+  if (!m) return null;
+  const value = Number(m[1]) * { B: 1e9, M: 1e6, K: 1e3 }[m[2]];
+  return Number.isFinite(value) ? value : null;
 }
 
 /** history = { "<venue>": { open_interest|volume_24h: { value, observed_at } } } from the prior day; absent = no jump check. */

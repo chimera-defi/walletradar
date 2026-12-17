@@ -95,6 +95,7 @@ describe('validate_perp_metrics', () => {
       expect(v.validateMetric(rec({ open_interest: oi(value) }), 'open_interest', NOW).state).toBe('UNCONFIRMED');
     }
     expect(v.validateMetric(rec({ open_interest: oi(72e6, '2026-02-30') }), 'open_interest', NOW).state).toBe('UNCONFIRMED');
+    expect(v.validateMetric(rec({ open_interest: oi(72e6, '2026-02-30T00:00:00Z') }), 'open_interest', NOW).state).toBe('UNCONFIRMED');
     const stringInd = { volume_24h: { value: '100000000', observed_at: '2026-12-06T05:50:00Z', source: 'i', timestamp_matched: true } };
     expect(v.validateMetric(rec({ independent: stringInd }), 'volume_24h', NOW).state).toBe('ESTIMATED');
     expect(v.validateMetric(rec({ independent: stringInd }), 'volume_24h', NOW).issues.join()).toMatch(/^WARN independent value is missing or not a finite/);
@@ -135,6 +136,7 @@ describe('validate_perp_metrics', () => {
     expect(v.checkTable(table('~$72M', 'N/A'), data, results)).toEqual([]);
     expect(v.checkTable(table('~$72M', '~$8.15B'), data, results).join()).toMatch(/Vest volume_24h: UNCONFIRMED/);
     expect(v.checkTable(table('~$10M', 'N/A'), data, results).join()).toMatch(/does not match recorded/);
+    expect(v.checkTable(table('~$1.2.3B', 'N/A'), data, results).join()).toMatch(/Vest open_interest: table .* does not match/);
   });
   it('namespaces: parent must exist; parent+child aggregation is rejected unless the parent is core-only', () => {
     const hl = rec({ venue: 'HL', namespace: { platform: 'hl', namespace: '', parent: null }, scope: 'all' });
