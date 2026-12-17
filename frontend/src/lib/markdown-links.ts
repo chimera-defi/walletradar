@@ -64,6 +64,8 @@ type ResolvedLink =
 export function safeMarkdownImageSrc(src: unknown): string | undefined {
   if (typeof src !== 'string' || !src) return undefined;
   const normalized = src.replace(/^(?:\.\.?\/)*frontend\/public\//, '/');
+  // A URL parser strips leading/trailing whitespace, so " //evil" would resolve protocol-relative.
+  if (normalized !== normalized.trim()) return undefined;
   if (/[\u0000-\u001f\u007f\\]/.test(normalized)) return undefined;
   if (normalized.startsWith('//')) return undefined;
   if (!normalized.startsWith('/') && /^[a-z][a-z0-9+.-]*:/i.test(normalized)) return undefined;

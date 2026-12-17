@@ -16,6 +16,9 @@ describe('safeMarkdownImageSrc', () => {
     '\\\\evil.example/pixel.png',
     'data:image/svg+xml,<svg/>',
     '/articles/\t.png',
+    ' //evil.example/pixel.png',
+    ' https://evil.example/pixel.png',
+    '/articles/a.png ',
   ])('drops a src that is not a same-origin path: %j', (src) => {
     expect(safeMarkdownImageSrc(src)).toBeUndefined();
   });
