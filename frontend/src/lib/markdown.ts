@@ -147,7 +147,7 @@ export function getAllDocuments(): MarkdownDocument[] {
       const slug = path.basename(filename, '.md').toLowerCase().replace(/_/g, '-');
       
       // Extract last updated from content if present
-      const lastUpdatedMatch = content.match(/Last [Uu]pdated:?\s*([^\n\|]+)/);
+      const lastUpdatedMatch = content.match(/^\s*(?:\*\*)?Last [Uu]pdated:?(?:\*\*)?\s*([^\n|]+)/m);
       const lastUpdatedRaw = lastUpdatedMatch 
         ? lastUpdatedMatch[1].replace(/^\*+\s*/, '').replace(/\*+$/, '').trim() // Strip markdown bold/italic
         : undefined;

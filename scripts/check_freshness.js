@@ -42,7 +42,7 @@ function ageDays(date, today) {
 }
 
 function classify(age) {
-  if (age === null) return 'missing';
+  if (age === null || !Number.isFinite(age)) return 'missing';
   if (age > FAIL_DAYS) return 'stale';
   if (age > WARN_DAYS) return 'warn';
   return 'fresh';
