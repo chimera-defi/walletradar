@@ -39,9 +39,12 @@ describe('validate_perp_metrics', () => {
     const prev = { value: 10e6, observed_at: '2026-12-05' };
     expect(v.validateMetric(rec(), 'volume_24h', NOW, { previous: prev }).state).toBe('UNCONFIRMED');
   });
-  it('rejects a future-dated primary observation beyond the clock-skew allowance', () => {
+  it('rejects a future-dated observed_at beyond the clock skew instead of treating it as fresh', () => {
     expect(v.validateMetric(rec({ volume_24h: vol(1e8, '2030-01-01') }), 'volume_24h', NOW).state).toBe('UNCONFIRMED');
     expect(v.validateMetric(rec({ volume_24h: vol(1e8, '2026-12-06') }), 'volume_24h', NOW).state).toBe('ESTIMATED');
+    expect(v.validateMetric(rec({ volume_24h: vol(1e8, '2026-12-06T06:03:00Z') }), 'volume_24h', NOW).state).toBe('ESTIMATED');
+    expect(v.validateMetric(rec({ volume_24h: vol(1e8, '2026-12-06T06:06:00Z') }), 'volume_24h', NOW).state).toBe('UNCONFIRMED');
+    expect(v.validateMetric(rec({ volume_24h: vol(1e8, '2026-12-07') }), 'volume_24h', NOW).state).toBe('UNCONFIRMED');
   });
   it('skew over 60 minutes (or a date-only day far away) disables turnover', () => {
     expect(v.turnoverAllowed(rec())).toBe(true);

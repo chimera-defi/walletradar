@@ -129,8 +129,13 @@ export function estimateEarnings(card: EarningsCard, input: EarningsInput): Earn
   // Explicit two-tier wording pairs each rate with its actual plan fee, monthly or yearly.
   const plans = /(?:\b[\w-]+\s+)?(\d+(?:\.\d+)?)%\s+free,\s*(?:\b[\w-]+\s+)?(\d+(?:\.\d+)?)%\s+at\s+\$(\d+(?:\.\d+)?)\s*\/\s*(mo|yr)/i.exec(terms);
   const planFeeYearly = plans ? Number(plans[3]) * (plans[4].toLowerCase() === 'mo' ? 12 : 1) : null;
+  const afterPlans = plans ? terms.slice(plans.index + plans[0].length) : '';
+  const spendTier = plans
+    ? /^\s*(?:,|;)?\s*on\s+first\s+\$([\d,]+(?:\.\d+)?)\s*\/\s*(mo|yr)\s*,?\s+then\s+(\d+(?:\.\d+)?)%/i.exec(afterPlans)
+    : null;
+  const termsWithoutSpendTier = spendTier ? terms.replace(spendTier[0], '') : terms;
   const cap = /(?:cashback|rewards?)\s+capped\s+at\s+\$(\d+(?:\.\d+)?)\s*\/\s*(mo|yr)/i.exec(terms);
-  if (/\b(?:on|per|first)\s+\$\d/i.test(terms)) {
+  if (/\b(?:on|per|first)\s+\$\d/i.test(termsWithoutSpendTier)) {
     return { kind: 'uncomputable', reason: 'Cashback spend conditions are incomplete' };
   }
   const hasConditions = /\b(?:cap(?:ped|s)?|tiers?|tiered|stak\w*|M-Score|limit\w*)\b|\bmax\s+\$|\b(?:on|per|first)\s+\$\d/i.test(terms);
@@ -139,7 +144,8 @@ export function estimateEarnings(card: EarningsCard, input: EarningsInput): Earn
     return { kind: 'uncomputable', reason: 'Cashback caps or tier requirements are incomplete' };
   }
   if (plans && (Number(plans[1]) !== rate.min || Number(plans[2]) !== rate.max ||
-      fee.min !== 0 || planFeeYearly === null || Math.abs(fee.max - planFeeYearly) > 0.001)) {
+      fee.min !== 0 || planFeeYearly === null || Math.abs(fee.max - planFeeYearly) > 0.001 ||
+      (spendTier && Number(spendTier[3]) >= Number(plans[2])))) {
     return { kind: 'uncomputable', reason: 'Cashback and fee tiers do not match' };
   }
   // A cap must be a USD reward cap with an explicit period. Other cap wording is ambiguous.
@@ -148,12 +154,17 @@ export function estimateEarnings(card: EarningsCard, input: EarningsInput): Earn
   }
   const yearly = Math.max(0, input.monthlySpend) * 12;
   const foreign = yearly * Math.min(100, Math.max(0, input.foreignSharePct)) / 100;
-  const reward = (pct: number) => {
-    const gross = yearly * pct / 100;
-    return cap ? Math.min(gross, Number(cap[1]) * (cap[2].toLowerCase() === 'mo' ? 12 : 1)) : gross;
+  const capReward = (gross: number) =>
+    cap ? Math.min(gross, Number(cap[1]) * (cap[2].toLowerCase() === 'mo' ? 12 : 1)) : gross;
+  const reward = (pct: number) => capReward(yearly * pct / 100);
+  const paidPlanReward = (pct: number) => {
+    if (!spendTier) return reward(pct);
+    const fallbackPct = Number(spendTier[3]);
+    const spendCapYearly = Number(spendTier[1].replace(/,/g, '')) * (spendTier[2].toLowerCase() === 'mo' ? 12 : 1);
+    return capReward(yearly * fallbackPct / 100 + Math.min(yearly, spendCapYearly) * (pct - fallbackPct) / 100);
   };
   const tierValues = plans && planFeeYearly !== null
-    ? [reward(Number(plans[1])), reward(Number(plans[2])) - planFeeYearly]
+    ? [reward(Number(plans[1])), paidPlanReward(Number(plans[2])) - planFeeYearly]
     : [reward(rate.max) - fee.min, reward(rate.min ?? 0) - fee.max];
   const best = Math.max(...tierValues) - foreign * fx.min / 100;
   const conservative = Math.min(...tierValues) - foreign * fx.max / 100;
@@ -167,4 +178,4 @@ export function estimateEarnings(card: EarningsCard, input: EarningsInput): Earn
 }
 
 export const EARNINGS_CAVEAT =
-  'Estimates use stated USD reward caps and paired plan fees when computable; eligibility, one-off fees and token price moves are excluded. Monthly spend is assumed constant. Not advice.';
+  'Estimates use stated USD reward caps, rate thresholds and paired plan fees when computable; eligibility, one-off fees and token price moves are excluded. Monthly spend is assumed constant. Not advice.';
