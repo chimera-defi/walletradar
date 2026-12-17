@@ -305,12 +305,16 @@ function processTable(config, { write = false, asOf = new Date() } = {}) {
     throw new Error(`Could not find table separator for ${config.label}: ${config.file}`);
   }
   const endIndex = tableEnd(lines, headerIndex);
+  const expectedColumns = parseRow(lines[headerIndex]).length;
 
   const bodyLines = lines.slice(headerIndex + 2, endIndex).filter((line) => line.trim().startsWith('|') && !isSeparatorLine(line));
   // Sort before banding: ties at a band cutoff break by row index, so the bands must see
   // the final row order (the one the site and smoke test read) for one pass to be stable.
   const scoredRows = sortRows(bodyLines.map((line) => {
     const parsedCells = parseRow(line);
+    if (parsedCells.length !== expectedColumns) {
+      throw new Error(`${config.file}: row has ${parsedCells.length} columns, expected ${expectedColumns}: ${line}`);
+    }
     const prepared = config.prepare ? config.prepare(parsedCells, { asOf }) : { cells: parsedCells, signals: {} };
     const originalCells = prepared.cells;
     const computed = config.compute(originalCells);
@@ -368,6 +372,7 @@ function processTable(config, { write = false, asOf = new Date() } = {}) {
     changed,
     rows: processed.length,
     processedRows: processed,
+    content: next,
   };
 }
 
@@ -394,6 +399,7 @@ function processDetailSnapshots(tableResults, { write = false } = {}) {
       file: config.file,
       changed,
       rows: tableResult.processedRows.length,
+      content: next,
     };
   });
 }
@@ -419,15 +425,23 @@ function processDetailDerivedBlocks(tableResults, { write = false } = {}) {
       file: config.file,
       changed,
       rows: tableResult.processedRows.length,
+      content: next,
     };
   });
 }
 
 function processAllTables(options = {}) {
-  const tableResults = TABLE_CONFIGS.map((config) => processTable(config, options));
-  const detailResults = processDetailSnapshots(tableResults, options);
-  const detailDerivedResults = processDetailDerivedBlocks(tableResults, options);
-  return [...tableResults, ...detailResults, ...detailDerivedResults];
+  const readOnly = { ...options, write: false };
+  const tableResults = TABLE_CONFIGS.map((config) => processTable(config, readOnly));
+  const detailResults = processDetailSnapshots(tableResults, readOnly);
+  const detailDerivedResults = processDetailDerivedBlocks(tableResults, readOnly);
+  const results = [...tableResults, ...detailResults, ...detailDerivedResults];
+  if (options.write) {
+    for (const result of results) {
+      if (result.changed) fs.writeFileSync(result.file, result.content);
+    }
+  }
+  return results;
 }
 
 function main() {
@@ -435,7 +449,14 @@ function main() {
   const asOfIndex = process.argv.indexOf('--as-of');
   const asOf = asOfIndex >= 0 ? new Date(process.argv[asOfIndex + 1]) : new Date();
   if (Number.isNaN(asOf.getTime())) throw new Error('--as-of needs an ISO timestamp, e.g. 2026-12-20T23:59:00Z');
-  const results = processAllTables({ write, asOf });
+  let results;
+  try {
+    results = processAllTables({ write, asOf });
+  } catch (error) {
+    console.error(error.message);
+    process.exitCode = 1;
+    return;
+  }
   const changed = results.filter((result) => result.changed);
 
   results.forEach((result) => {
