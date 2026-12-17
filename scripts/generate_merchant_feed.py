@@ -24,6 +24,8 @@ TABLE_FILES = {
     "hardware": BASE_DIR / "data" / "tables" / "HARDWARE_WALLETS.md",
 }
 PRICING_FILE = BASE_DIR / "data" / "merchant_pricing.json"
+# Keep in sync with validate_merchant_feed.py: Merchant Center accepts the currencies we verify.
+SUPPORTED_CURRENCIES = ("USD", "EUR")
 
 
 def slugify(value: str) -> str:
@@ -99,7 +101,7 @@ def build_item(row: Dict[str, str], pricing: Dict[str, Dict[str, Any]]) -> Dict[
     if not isinstance(price_entry, dict):
         return None
     price_value = price_entry.get("price", "")
-    if not isinstance(price_value, str) or not price_value.endswith("USD"):
+    if not isinstance(price_value, str) or not price_value.endswith(SUPPORTED_CURRENCIES):
         return None
     slug = slugify(name)
     url = f"{BASE_URL}/docs/hardware-wallets#{slug}"

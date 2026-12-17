@@ -37,9 +37,10 @@ describe('merchant feed availability', () => {
     expect(() => run({ 'Trezor Safe 3': { price: '59 USD', availability: 'maybe' } })).toThrow();
   });
 
-  it('skips non-USD prices', () => {
+  it('includes EUR prices accepted by the feed validator', () => {
     const xml = run({ Bitkey: { price: '230 EUR' } });
-    expect(xml).not.toContain('<g:title>Bitkey<');
+    expect(xml).toContain('<g:title>Bitkey<');
+    expect(xml).toContain('<g:price>230 EUR<');
   });
 });
 
