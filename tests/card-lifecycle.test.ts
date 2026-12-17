@@ -112,8 +112,8 @@ describe('real catalog after the 2026-12-11 audit', () => {
       const now = cards.find((c) => c.id === old.id)!;
       const expected = scoringUpdates[old.id];
       expect(now.score, old.id).toBe(expected?.score ?? old.score);
-      // PR #267 pairs MetaMask's annual fee with its matching reward tier.
-      const est = old.id === 'metamask-card' ? { ...(old.est as object), best: 161, conservative: 120 } : expected?.est ?? old.est;
+      // PR #267 pairs MetaMask's annual fee with its matching reward tier; the metal card also caps 3% at the first $10,000/yr.
+      const est = old.id === 'metamask-card' ? { ...(old.est as object), best: 121, conservative: 120 } : expected?.est ?? old.est;
       expect(estimateEarnings(now, { monthlySpend: 1000, foreignSharePct: 20 }), old.id).toEqual(est);
       if (bandMoves.has(old.id)) expect([old.rec, now.recommendation]).toEqual(['situational', 'recommended']);
       else expect(now.recommendation, old.id).toBe(expected?.rec ?? old.rec);

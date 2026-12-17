@@ -10,7 +10,7 @@
 | [**Gemini Card**](https://www.gemini.com/credit-card) | 79 | Credit | 🏦 Exch | ❌ | 🇺🇸 US | Up to 4% | $0 | 0% | Multi (BTC, 50+ cryptos) | ✅ | Credit building | 🟢 |
 | [**OKX Card**](https://www.okx.com) | 78 | Debit | 🏦 Exch | ⚠️ | 🇪🇺 EU | 2-10% | $0 | 0% | Stables | 🔄 | OKX Pay EU users | 🟡 |
 | [**ToonPay Card**](https://www.toonpay.io/) (@ToonPayOfficial) | 78 | Debit | 📋 CeFi | ❌ | 🌍 Global | 1-15%* | $0 annual ($12 KYC, $80 card) | 2% + 2% processing | $TOON | ✅ | High-cashback community spend | 🟢 |
-| [**MetaMask Card**](https://metamask.com/card) (@MetaMask) | 77 | Debit | 🔐 Self | ❌ | 🌍 Global* | 1-3% | $0-$199/yr | 0% | Multi | ⚠️ | Self-custodial spending (US signups paused); virtual 1% free, metal 3% at $199/yr | 🟢 |
+| [**MetaMask Card**](https://metamask.com/card) (@MetaMask) | 77 | Debit | 🔐 Self | ❌ | 🌍 Global* | 1-3% | $0-$199/yr | 0% | Multi | ⚠️ | Self-custodial spending (US signups paused); virtual 1% free, metal 3% at $199/yr on first $10,000/yr, then 1% | 🟢 |
 | [**Plasma One**](https://www.plasma.org/personal) | 77 | Debit | 🔐 Self | ❌ | 🌍 Global* | Up to 3% | $0 (Lite) | 0-1% | XPL | ✅ | USDT spend card | 🟢 |
 | [**Avici Money**](https://avici.money) (@AviciMoney) | 76 | Credit | 🔐 Self | ⚠️ | 🌍 Global | 0% | $0 | 1-3% | Multi | ✅ | Collateral-backed | 🟢 |
 | [**Bitget Wallet Card**](https://web3.bitget.com/en/card) | 74 | Debit | 📋 CeFi | ❌ | 🌍 Global* | 2-3% | $0 ($10 activation) | 0-1.7% | Multi (BTC, gold, stocks, USDC) | ⚠️ | Bitget Wallet users | 🟢 |
@@ -149,7 +149,7 @@
 - **OKX custody (superseded, Oct 2026):** a June 2026 note moved OKX Card to Self. The Oct 2026 review returned it to **🏦 Exch** because OKX Pay holds the balance. OKX's own explainer is ambiguous.
 - **Wirex custody note (June 2026):** Wirex stays **📋 CeFi** in this table. The self-custody evidence found during review maps to Wirex One / Wirex BaaS, not clearly to the legacy Wirex Card row.
 - **Gnosis Pay**: The former regional listing is historical; direct signups are closed and the legacy card winds down on 2026-12-20 23:59 UTC.
-- **MetaMask Card**: Available in EU, UK, Switzerland, Canada, select LATAM. **US signups temporarily closed**. The metal card ($199/yr) pays 3% cashback, the virtual card 1%.
+- **MetaMask Card**: Available in EU, UK, Switzerland, Canada, select LATAM. **US signups temporarily closed**. The metal card ($199/yr) pays 3% cashback on the first $10,000/yr, then 1%; the virtual card pays 1%.
 - **Binance Card**: Region changed from Global to **🇧🇷 Brazil only** - verified via binance.com January 2026; FX fee is 1-2%
 - **RedotPay**: Region clarified to **🌍 Global\*** (US and Singapore unavailable per official issuance restrictions); annual fee corrected to **$0** with one-time card issuance fees tracked separately
 - Ready Card: Cash back verified at **3%** (was incorrectly listed as "Up to 10%")
