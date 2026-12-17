@@ -131,6 +131,9 @@ def validate_feed(pricing: dict[str, dict[str, str]] | object) -> list[str]:
 
 
 def main() -> None:
+    if len(sys.argv) > 1:
+        print("Usage: validate_merchant_feed.py", file=sys.stderr)
+        sys.exit(2)
     if not PRICING_FILE.exists():
         print("Missing merchant_pricing.json", file=sys.stderr)
         sys.exit(1)

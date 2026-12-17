@@ -117,7 +117,14 @@ function applyToMarkdown(text, allEntries) {
 }
 
 if (require.main === module) {
-  const write = process.argv.includes('--write');
+  const args = process.argv.slice(2);
+  const unknown = args.filter((arg) => arg !== '--write');
+  if (unknown.length) {
+    console.error(`Unknown argument: ${unknown[0]}`);
+    console.error('Usage: apply_activity.js [--write]');
+    process.exit(2);
+  }
+  const write = args.includes('--write');
   try {
     const outputs = [];
     for (const [json, docs] of TARGETS) {

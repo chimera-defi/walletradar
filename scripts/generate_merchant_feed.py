@@ -160,6 +160,8 @@ def main() -> None:
         for _, path in TABLE_FILES.items():
             content = path.read_text(encoding="utf-8").splitlines()
             rows = parse_table(content)
+            if not rows:
+                raise ValueError(f"No hardware wallet rows found in {path}")
             for row in rows:
                 if not row.get("Wallet"):
                     continue

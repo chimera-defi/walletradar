@@ -308,6 +308,9 @@ function processTable(config, { write = false, asOf = new Date() } = {}) {
   const expectedColumns = parseRow(lines[headerIndex]).length;
 
   const bodyLines = lines.slice(headerIndex + 2, endIndex).filter((line) => line.trim().startsWith('|') && !isSeparatorLine(line));
+  if (bodyLines.length === 0) {
+    throw new Error(`${config.file}: table has no data rows`);
+  }
   // Sort before banding: ties at a band cutoff break by row index, so the bands must see
   // the final row order (the one the site and smoke test read) for one pass to be stable.
   const scoredRows = sortRows(bodyLines.map((line) => {
@@ -445,9 +448,19 @@ function processAllTables(options = {}) {
 }
 
 function main() {
-  const write = process.argv.includes('--write');
-  const asOfIndex = process.argv.indexOf('--as-of');
-  const asOf = asOfIndex >= 0 ? new Date(process.argv[asOfIndex + 1]) : new Date();
+  const args = process.argv.slice(2);
+  for (let i = 0; i < args.length; i += 1) {
+    if (args[i] === '--as-of') { i += 1; continue; }
+    if (args[i] !== '--write') {
+      console.error(`Unknown argument: ${args[i]}`);
+      console.error('Usage: sync_table_scores.js [--write] [--as-of ISO]');
+      process.exitCode = 2;
+      return;
+    }
+  }
+  const write = args.includes('--write');
+  const asOfIndex = args.indexOf('--as-of');
+  const asOf = asOfIndex >= 0 ? new Date(args[asOfIndex + 1]) : new Date();
   if (Number.isNaN(asOf.getTime())) throw new Error('--as-of needs an ISO timestamp, e.g. 2026-12-20T23:59:00Z');
   let results;
   try {
