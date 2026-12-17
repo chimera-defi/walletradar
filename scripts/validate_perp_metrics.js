@@ -108,9 +108,15 @@ function validateNamespaces(venues) {
     if (names.has(v.venue)) issues.push(`FAIL duplicate venue name "${v.venue}"`);
     names.add(v.venue);
   }
-  const platforms = new Set(venues.filter((v) => !v.namespace.parent).map((v) => v.namespace.platform));
+  const wellFormed = venues.filter((v) => v && v.namespace && typeof v.namespace === 'object');
+  const platforms = new Set(wellFormed.filter((v) => !v.namespace.parent).map((v) => v.namespace.platform));
   for (const v of venues) {
+    if (!v || !v.namespace || typeof v.namespace !== 'object') {
+      issues.push(`FAIL ${(v && v.venue) || '<unknown>'}: missing namespace`);
+      continue;
+    }
     const { platform, namespace, parent } = v.namespace;
+    if (!platform || typeof platform !== 'string') issues.push(`FAIL ${v.venue || '<unknown>'}: missing namespace platform`);
     const id = `${platform}/${namespace}`;
     if (seen.has(id)) issues.push(`FAIL duplicate namespace ${id} (${v.venue})`);
     seen.add(id);
@@ -122,6 +128,9 @@ function validateNamespaces(venues) {
 
 /** Sum a metric across venues; refuses when a child is listed beside a parent that includes it (scope other than "core"). */
 function aggregate(venues, key) {
+  for (const v of venues) {
+    if (!v || !v.namespace || typeof v.namespace !== 'object') throw new Error(`${(v && v.venue) || '<unknown>'}: missing namespace`);
+  }
   const byPlatform = new Map(venues.filter((v) => !v.namespace.parent).map((v) => [v.namespace.platform, v]));
   for (const v of venues) {
     const p = v.namespace.parent && byPlatform.get(v.namespace.parent);
@@ -214,6 +223,7 @@ function checkTable(markdown, data, results) {
     if (!row) { errors.push(`${v.venue}: no table row`); continue; }
     if (matches.length > 1) errors.push(`${v.venue}: ${matches.length} table rows, expected one`);
     const res = results.find((r) => r.venue === v.venue);
+    if (!res) { errors.push(`${v.venue}: no validation result`); continue; }
     for (const key of Object.keys(idx)) {
       const got = parseCell(row[idx[key]]);
       const failed = FAIL_STATES.has(res[key].state);
@@ -227,30 +237,72 @@ function checkTable(markdown, data, results) {
   return errors;
 }
 
+/** Date.parse rolls 2026-02-30 over to March 2; require the leading YYYY-MM-DD to be a real calendar day. */
+function realCalendarDay(s) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s);
+  if (!m) return true; // not an ISO calendar prefix; Date.parse decides
+  const d = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])));
+  return d.getUTCFullYear() === Number(m[1]) && d.getUTCMonth() === Number(m[2]) - 1 && d.getUTCDate() === Number(m[3]);
+}
 function main(argv) {
   const root = path.join(__dirname, '..', 'data', 'tables');
-  const data = JSON.parse(fs.readFileSync(path.join(root, 'perp_metrics.json'), 'utf8'));
+  let data;
+  try {
+    data = JSON.parse(fs.readFileSync(path.join(root, 'perp_metrics.json'), 'utf8'));
+  } catch (e) {
+    console.error(`Cannot read perp_metrics.json: ${e.message}`);
+    return 1;
+  }
+  if (!data || typeof data !== 'object' || !Array.isArray(data.venues)) {
+    console.error('perp_metrics.json must be an object with a venues array');
+    return 1;
+  }
+  if (!data.venues.length) {
+    console.error('perp_metrics.json has no venues');
+    return 1;
+  }
   const ni = argv.indexOf('--now');
   let now;
   if (ni >= 0) {
     const rawNow = argv[ni + 1];
     // A date-only --now covers that whole day, like the as_of default; otherwise metrics observed later that day look future-dated.
-    now = rawNow ? Date.parse(/^\d{4}-\d{2}-\d{2}$/.test(rawNow) ? `${rawNow}T23:59:59Z` : rawNow) : NaN;
+    now = rawNow && !rawNow.startsWith('--') && realCalendarDay(rawNow)
+      ? Date.parse(/^\d{4}-\d{2}-\d{2}$/.test(rawNow) ? `${rawNow}T23:59:59Z` : rawNow) : NaN;
     if (!Number.isFinite(now)) {
       console.error('--now needs a valid ISO timestamp');
       return 2;
     }
   } else {
-    now = Date.parse(`${data.as_of}T23:59:59Z`);
+    now = typeof data.as_of === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(data.as_of) && realCalendarDay(data.as_of)
+      ? Date.parse(`${data.as_of}T23:59:59Z`) : NaN;
     if (!Number.isFinite(now)) {
       console.error('perp_metrics.json as_of is missing or not a date');
       return 2;
     }
   }
   const hp = path.join(root, 'perp_metrics.history.json');
-  const history = fs.existsSync(hp) ? JSON.parse(fs.readFileSync(hp, 'utf8')) : {};
+  let history = {};
+  if (fs.existsSync(hp)) {
+    try {
+      history = JSON.parse(fs.readFileSync(hp, 'utf8'));
+    } catch (e) {
+      console.error(`Cannot read perp_metrics.history.json: ${e.message}`);
+      return 1;
+    }
+    if (!history || typeof history !== 'object' || Array.isArray(history)) {
+      console.error('perp_metrics.history.json must be an object keyed by venue');
+      return 1;
+    }
+  }
   const { results, namespaceIssues, aggregateIssues } = validateAll(data, now, history);
-  const tableErrors = checkTable(fs.readFileSync(path.join(root, 'PERP_DEXES.md'), 'utf8'), data, results);
+  let markdown;
+  try {
+    markdown = fs.readFileSync(path.join(root, 'PERP_DEXES.md'), 'utf8');
+  } catch (e) {
+    console.error(`Cannot read PERP_DEXES.md: ${e.message}`);
+    return 1;
+  }
+  const tableErrors = checkTable(markdown, data, results);
   if (argv.includes('--json')) console.log(JSON.stringify({ results, namespaceIssues, aggregateIssues, tableErrors }, null, 1));
   else {
     for (const r of results) {
