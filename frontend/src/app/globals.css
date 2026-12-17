@@ -222,10 +222,6 @@
 }
 
 /* Dark Glass Design System Utilities */
-.dark-glass-bg {
-  @apply bg-gradient-to-b from-[#0b1020] to-[#111827];
-}
-
 .glass-card,
 .glass-card-hover {
   @apply bg-card border border-border rounded-xl shadow-sm;
