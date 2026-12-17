@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { createRequire } from 'node:module';
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -195,6 +195,17 @@ describe('validate_perp_metrics', () => {
 
 
 describe('validate_perp_metrics command line', () => {
+  it('treats a date-only --now as the end of that day', () => {
+    const asOf = (require('../data/tables/perp_metrics.json') as { as_of: string }).as_of;
+    const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+    try {
+      const baseline = v.main([]);
+      expect(v.main(['--now', asOf])).toBe(baseline);
+    } finally {
+      log.mockRestore();
+    }
+  });
+
   it('rejects missing and unparseable --now values', () => {
     const { execFileSync } = require('node:child_process') as typeof import('node:child_process');
     for (const args of [['--now', 'bogus'], ['--now']]) {
