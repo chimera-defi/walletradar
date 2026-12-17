@@ -101,6 +101,10 @@ describe('estimateEarnings', () => {
     expect(estimateEarnings(tiered, { monthlySpend: 1000, foreignSharePct: 0 })).toMatchObject({ best: 120, conservative: -120 });
     expect(estimateEarnings(tiered, { monthlySpend: 10000, foreignSharePct: 0 })).toMatchObject({ best: 2040, conservative: 1200 });
   });
+  it('pairs an annual paid tier instead of mixing the free rate with the paid fee', () => {
+    const tiered = { ...card, cashBack: '1-3%', annualFee: '$0-$199/yr', bestFor: 'Virtual 1% free, metal 3% at $199/yr' };
+    expect(estimateEarnings(tiered, { monthlySpend: 1000, foreignSharePct: 0 })).toMatchObject({ kind: 'range', best: 161, conservative: 120 });
+  });
   it.each([
     { cashBack: '0-4.5%', bestFor: 'CRO stakers' },
     { cashBack: '2%', bestFor: 'cashback capped at an undisclosed amount' },
@@ -159,6 +163,9 @@ describe('real CRYPTO_CARDS.md cells', () => {
     // after the cutoff the generic discontinued reason applies
     const after = parseCryptoCards(new Date('2026-12-20T23:59:00Z')).find(c => c.id === 'gnosis-pay')!;
     expect(estimateEarnings(after, input)).toEqual({ kind: 'none', reason: 'Discontinued' });
+    const metaMask = cards.find(c => c.id === 'metamask-card');
+    expect(metaMask && estimateEarnings(metaMask, { monthlySpend: 1000, foreignSharePct: 0 }))
+      .toMatchObject({ kind: 'range', best: 161, conservative: 120 });
   });
   it('a blank cell is unknown, never a zero rate', () => {
     expect(estimateEarnings({ status: 'active', cashBack: 'TBD', annualFee: '$0', fxFee: '0%' }, { monthlySpend: 1000, foreignSharePct: 0 }).kind).toBe('uncomputable');

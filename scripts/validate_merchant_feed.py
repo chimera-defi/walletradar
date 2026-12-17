@@ -107,10 +107,12 @@ def validate_feed(pricing: dict[str, dict[str, str]] | object) -> list[str]:
     if not items:
         return ["feed: no items"]
     ns = {"g": "http://base.google.com/ns/1.0"}
+    titles: list[str] = []
     for item in items:
         price = item.findtext("g:price", default="", namespaces=ns)
         product_type = item.findtext("g:product_type", default="", namespaces=ns)
         title = item.findtext("g:title", default="", namespaces=ns)
+        titles.append(title)
         if not price.endswith(ALLOWED_CURRENCIES):
             errors.append(f"feed: {title} price not USD/EUR: {price}")
         if product_type != "Hardware Wallet":
@@ -121,6 +123,8 @@ def validate_feed(pricing: dict[str, dict[str, str]] | object) -> list[str]:
         problem = image_error(image)
         if problem:
             errors.append(f"feed: {title} image_link {problem}: {image}")
+    for title in sorted(set(pricing) - set(titles)):
+        errors.append(f"feed: {title} has pricing but no item")
     return errors
 
 
