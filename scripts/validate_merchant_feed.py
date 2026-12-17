@@ -10,6 +10,8 @@ from datetime import date
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
+from generate_merchant_feed import slugify
+
 BASE_DIR = Path(__file__).resolve().parents[1]
 PRICING_FILE = BASE_DIR / "data" / "merchant_pricing.json"
 HARDWARE_TABLE = BASE_DIR / "data" / "tables" / "HARDWARE_WALLETS.md"
