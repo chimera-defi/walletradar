@@ -27,6 +27,7 @@ describe('build-redirects path handling', () => {
   it('refuses a from path that escapes out/', () => {
     const { result, frontend } = runRedirects([{ from: '/../escaped/', to: '/victim/' }]);
     expect(result.status).not.toBe(0);
+    expect(result.stderr).toMatch(/must be local paths/);
     expect(fs.existsSync(path.join(frontend, 'escaped', 'index.html'))).toBe(false);
     fs.rmSync(path.dirname(frontend), { recursive: true, force: true });
   });
@@ -34,6 +35,7 @@ describe('build-redirects path handling', () => {
   it('refuses a protocol-relative redirect target', () => {
     const { result, frontend } = runRedirects([{ from: '/old/', to: '//evil.example/' }]);
     expect(result.status).not.toBe(0);
+    expect(result.stderr).toMatch(/must be local paths/);
     expect(fs.existsSync(path.join(frontend, 'out', 'old', 'index.html'))).toBe(false);
     fs.rmSync(path.dirname(frontend), { recursive: true, force: true });
   });

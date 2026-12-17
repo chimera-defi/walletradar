@@ -60,6 +60,18 @@ type ResolvedLink =
   | { kind: 'internal'; href: string }
   | { kind: 'external'; href: string };
 
+/** Normalize a markdown image src and allow only same-origin paths (no scheme, //, backslash or control bytes). */
+export function safeMarkdownImageSrc(src: unknown): string | undefined {
+  if (typeof src !== 'string' || !src) return undefined;
+  const normalized = src.replace(/^(?:\.\.?\/)*frontend\/public\//, '/');
+  // A URL parser strips leading/trailing whitespace, so " //evil" would resolve protocol-relative.
+  if (normalized !== normalized.trim()) return undefined;
+  if (/[\u0000-\u001f\u007f\\]/.test(normalized)) return undefined;
+  if (normalized.startsWith('//')) return undefined;
+  if (!normalized.startsWith('/') && /^[a-z][a-z0-9+.-]*:/i.test(normalized)) return undefined;
+  return normalized;
+}
+
 /** Decide how a markdown link should render. Relative repo paths become site routes or GitHub links. */
 export function resolveMarkdownLink(href: string, anchors?: Map<string, string>): ResolvedLink {
   if (/^https?:\/\//i.test(href)) return { kind: 'external', href };
