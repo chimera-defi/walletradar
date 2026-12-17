@@ -118,14 +118,19 @@ function applyToMarkdown(text, allEntries) {
 
 if (require.main === module) {
   const write = process.argv.includes('--write');
-  for (const [json, docs] of TARGETS) {
-    const entries = loadEntries(json);
-    for (const doc of docs) {
-      const file = path.join(ROOT, doc);
-      const { text, changed } = applyToMarkdown(fs.readFileSync(file, 'utf8'), entries);
-      console.log(`${doc}: ${changed} row(s) ${write ? 'updated' : 'would change'}`);
-      if (write && changed) fs.writeFileSync(file, text);
+  try {
+    for (const [json, docs] of TARGETS) {
+      const entries = loadEntries(json);
+      for (const doc of docs) {
+        const file = path.join(ROOT, doc);
+        const { text, changed } = applyToMarkdown(fs.readFileSync(file, 'utf8'), entries);
+        console.log(`${doc}: ${changed} row(s) ${write ? 'updated' : 'would change'}`);
+        if (write && changed) fs.writeFileSync(file, text);
+      }
     }
+  } catch (error) {
+    console.error(error.message);
+    process.exitCode = 1;
   }
 }
 
