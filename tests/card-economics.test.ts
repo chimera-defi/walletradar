@@ -101,9 +101,10 @@ describe('estimateEarnings', () => {
     expect(estimateEarnings(tiered, { monthlySpend: 1000, foreignSharePct: 0 })).toMatchObject({ best: 120, conservative: -120 });
     expect(estimateEarnings(tiered, { monthlySpend: 10000, foreignSharePct: 0 })).toMatchObject({ best: 2040, conservative: 1200 });
   });
-  it('pairs an annual paid tier instead of mixing the free rate with the paid fee', () => {
-    const tiered = { ...card, cashBack: '1-3%', annualFee: '$0-$199/yr', bestFor: 'Virtual 1% free, metal 3% at $199/yr' };
-    expect(estimateEarnings(tiered, { monthlySpend: 1000, foreignSharePct: 0 })).toMatchObject({ kind: 'range', best: 161, conservative: 120 });
+  it('pairs an annual paid tier and applies its stated spend threshold', () => {
+    const tiered = { ...card, cashBack: '1-3%', annualFee: '$0-$199/yr', bestFor: 'Virtual 1% free, metal 3% at $199/yr on first $10,000/yr, then 1%' };
+    expect(estimateEarnings(tiered, { monthlySpend: 1000, foreignSharePct: 0 })).toMatchObject({ kind: 'range', best: 121, conservative: 120 });
+    expect(estimateEarnings(tiered, { monthlySpend: 2000, foreignSharePct: 0 })).toMatchObject({ kind: 'range', best: 241, conservative: 240 });
   });
   it.each([
     { cashBack: '0-4.5%', bestFor: 'CRO stakers' },
@@ -165,7 +166,7 @@ describe('real CRYPTO_CARDS.md cells', () => {
     expect(estimateEarnings(after, input)).toEqual({ kind: 'none', reason: 'Discontinued' });
     const metaMask = cards.find(c => c.id === 'metamask-card');
     expect(metaMask && estimateEarnings(metaMask, { monthlySpend: 1000, foreignSharePct: 0 }))
-      .toMatchObject({ kind: 'range', best: 161, conservative: 120 });
+      .toMatchObject({ kind: 'range', best: 121, conservative: 120 });
   });
   it('a blank cell is unknown, never a zero rate', () => {
     expect(estimateEarnings({ status: 'active', cashBack: 'TBD', annualFee: '$0', fxFee: '0%' }, { monthlySpend: 1000, foreignSharePct: 0 }).kind).toBe('uncomputable');

@@ -65,7 +65,7 @@ function validateMetric(rec, key, now, { previous } = {}) {
   const confirmed = !!(ind && indValue !== null && ind.timestamp_matched && indAt && (now - indAt[1]) / 3600000 <= T.staleHours && indAt[0] - now <= T.clockMs && rel(m.value, indValue) <= T.divWarn);
   const at = span(m.observed_at);
   if (!at) fail('UNCONFIRMED', `observed_at "${m.observed_at}" is not a date`);
-  else if (at[0] - now > T.clockMs) fail('UNCONFIRMED', `observed ${m.observed_at} is in the future`);
+  else if (at[0] - now > T.clockMs) fail('UNCONFIRMED', `observed_at "${m.observed_at}" is in the future`);
   else if ((now - at[1]) / 3600000 > T.staleHours) fail('STALE', `observed ${m.observed_at}, older than ${T.staleHours}h`);
 
   if (m.value > 0 && rec.market_count === 0 && !rec.aggregate_only) {
