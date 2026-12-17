@@ -15,9 +15,7 @@ import {
   Link as LinkIcon,
   Plus,
   Check,
-  ExternalLink,
   SearchX,
-  AlertTriangle,
 } from 'lucide-react';
 
 export const METHODOLOGY_TOOLTIP_LABEL = 'Read methodology';

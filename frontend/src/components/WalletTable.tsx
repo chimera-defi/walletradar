@@ -36,8 +36,6 @@ import {
   WalletItemCard,
 } from '@/components/WalletBadges';
 
-export type { CryptoCard, HardwareWallet, Ramp, SoftwareWallet, WalletData };
-
 type SelectableItemProps = {
   isSelected: boolean;
   isAtMax: boolean;
