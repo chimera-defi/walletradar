@@ -50,6 +50,15 @@ function classify(age) {
 }
 
 function main(argv) {
+  const allowed = new Set(['--strict', '--today']);
+  for (let i = 0; i < argv.length; i += 1) {
+    if (!allowed.has(argv[i])) {
+      console.error(`Unknown argument: ${argv[i]}`);
+      console.error('Usage: check_freshness.js [--strict] [--today YYYY-MM-DD]');
+      return 2;
+    }
+    if (argv[i] === '--today') i += 1;
+  }
   const strict = argv.includes('--strict');
   const ti = argv.indexOf('--today');
   let today = new Date();

@@ -245,6 +245,15 @@ function realCalendarDay(s) {
   return d.getUTCFullYear() === Number(m[1]) && d.getUTCMonth() === Number(m[2]) - 1 && d.getUTCDate() === Number(m[3]);
 }
 function main(argv) {
+  const known = new Set(['--json', '--now']);
+  for (let i = 0; i < argv.length; i += 1) {
+    if (!known.has(argv[i])) {
+      console.error(`Unknown argument: ${argv[i]}`);
+      console.error('Usage: validate_perp_metrics.js [--now ISO] [--json]');
+      return 2;
+    }
+    if (argv[i] === '--now') i += 1;
+  }
   const root = path.join(__dirname, '..', 'data', 'tables');
   let data;
   try {
