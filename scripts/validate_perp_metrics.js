@@ -67,6 +67,7 @@ function independentComparator(m, ind, now) {
   else if ((now - at[1]) / 3600000 > T.staleHours) problems.push(`observation is older than ${T.staleHours}h`);
   else if (at[0] - now > T.clockMs) problems.push('observation is future-dated');
   if (!ind.timestamp_matched) problems.push('timestamp is not matched');
+  else if ([span(m.observed_at), at].some((interval) => interval && interval[0] !== interval[1])) problems.push('date-only timestamp cannot establish an intraday match');
   else if (skewMinutes(m.observed_at, ind.observed_at) > T.skewMinutes) problems.push(`timestamps skew more than ${T.skewMinutes}m`);
   return problems.length ? { eligible: false, reason: problems.join('; ') } : { eligible: true, value: ind.value, source: ind.source };
 }
