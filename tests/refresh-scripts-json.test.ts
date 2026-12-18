@@ -41,6 +41,9 @@ function runRefresh(script: string, tableFile: string, table: string) {
   mkdirSync(path.join(dir, 'data', 'tables'), { recursive: true });
   mkdirSync(path.join(dir, 'bin'));
   copyFileSync(path.join(root, 'scripts', script), path.join(dir, 'scripts', script));
+  // Both refresh scripts source their shared GitHub helpers from scripts/lib.
+  mkdirSync(path.join(dir, 'scripts', 'lib'));
+  copyFileSync(path.join(root, 'scripts', 'lib', 'github-refresh.sh'), path.join(dir, 'scripts', 'lib', 'github-refresh.sh'));
   writeFileSync(path.join(dir, 'data', 'tables', tableFile), table);
   const fakeCurl = path.join(dir, 'bin', 'curl');
   writeFileSync(fakeCurl, FAKE_CURL);
