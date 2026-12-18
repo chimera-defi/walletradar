@@ -731,6 +731,9 @@ Core has no recurring fee. Added FX markup is 0.5% when applicable outside USD/E
 
 New direct signups and new IBANs are closed. Existing cards stop at 2026-12-20 23:59 UTC and the old app becomes withdrawals-only. The Safe and funds remain accessible without a withdrawal deadline. GNO cashback eligibility ended 2026-09-30. [Formal notice](https://help.gnosispay.com/articles/1452055581-formal-notice-closure-of-the-gnosis-pay-web-app-and-card-21-september-2026) · [Cashback and withdrawals](https://help.gnosispay.com/articles/3101071374).
 
+
+Before the 2026-12-20 23:59 UTC cutoff, existing holders can select **Download Card Transactions** on the web app home page. After the cutoff, request your records from Gnosis Pay support. [Issuer preparation guide](https://help.gnosispay.com/articles/9540714906).
+
 Eligible EUR users can migrate to Rebind. Picnic is the Brazil migration route, but first card orders are paused. MiniPay is a new account, not an import of the Safe, balance or card. Partner products do not inherit the legacy score or terms. [Migration guide](https://help.gnosispay.com/articles/9340240615) · [Picnic notice](https://usepicnic.com/br/help/articles/novos-pedidos-cartao-picnic-temporariamente-pausados).
 
 ---
