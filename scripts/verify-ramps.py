@@ -41,6 +41,16 @@ class CheckResult:
 
 
 ESMA_CASP_URL = "https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv"
+MAX_RESPONSE_BYTES = 10 * 1024 * 1024
+MAX_CASP_BYTES = 32 * 1024 * 1024
+
+
+def read_limited(resp, limit: int) -> bytes:
+    """Read at most limit bytes, failing rather than buffering an unbounded response."""
+    content = resp.read(limit + 1)
+    if len(content) > limit:
+        raise ValueError(f"response exceeds {limit} bytes")
+    return content
 
 
 def normalise_host(url: str) -> str:
@@ -138,7 +148,7 @@ def load_casp_index(url: str = ESMA_CASP_URL, timeout: int = 30) -> dict[str, li
     try:
         req = Request(url, headers={"User-Agent": "Mozilla/5.0"})
         with urlopen(req, timeout=timeout) as resp:
-            raw = resp.read()
+            raw = read_limited(resp, MAX_CASP_BYTES)
         index = parse_casp_csv(decode_casp_csv(raw))
         if not index:
             raise ValueError("no rows with websites parsed")
@@ -179,7 +189,7 @@ def fetch_url(url: str, timeout: int = 15) -> tuple[bool, int, str | None, str]:
     try:
         req = Request(url, headers=headers)
         with urlopen(req, timeout=timeout) as resp:
-            content = resp.read()
+            content = read_limited(resp, MAX_RESPONSE_BYTES)
         text = content.decode("utf-8", "ignore")
         return True, len(text), None, text
     except (HTTPError, URLError, TimeoutError, Exception) as exc:

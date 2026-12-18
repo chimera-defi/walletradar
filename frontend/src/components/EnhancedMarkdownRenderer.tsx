@@ -7,6 +7,7 @@ import articleImageSizes from '@/lib/article-image-sizes.json';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import rehypeRaw from 'rehype-raw';
+import rehypeSanitize from 'rehype-sanitize';
 import rehypeSlug from 'rehype-slug';
 import { cn } from '@/lib/utils';
 import { CHAIN_ICONS } from '@/lib/chain-icons';
@@ -588,7 +589,7 @@ function SearchableTable({ tableContent, title, productLinks }: { tableContent: 
   if (!parsedTable) {
     return (
       <div className="prose-wallet">
-        <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeRaw]}>
+        <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeRaw, rehypeSanitize]}>
           {tableContent}
         </ReactMarkdown>
       </div>
@@ -737,7 +738,7 @@ function SearchableTable({ tableContent, title, productLinks }: { tableContent: 
                           )}
                           <ReactMarkdown
                             remarkPlugins={[remarkGfm]}
-                            rehypePlugins={[rehypeRaw]}
+                            rehypePlugins={[rehypeRaw, rehypeSanitize]}
                             components={{
                               p: ({ children }) => <>{children}</>,
                               img: ({ src, alt, title, width, height }) => {
@@ -810,7 +811,7 @@ function MarkdownContent({ content, className, enableTableSearch = false, produc
           <div key={index}>
             <ReactMarkdown
               remarkPlugins={[remarkGfm]}
-              rehypePlugins={[rehypeRaw, rehypeSlug]}
+              rehypePlugins={[rehypeRaw, rehypeSanitize, rehypeSlug]}
               components={markdownComponents}
             >
               {part}
@@ -828,7 +829,7 @@ function MarkdownContent({ content, className, enableTableSearch = false, produc
     <div className={cn('prose-wallet', className)}>
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
-        rehypePlugins={[rehypeRaw, rehypeSlug]}
+        rehypePlugins={[rehypeRaw, rehypeSanitize, rehypeSlug]}
         components={markdownComponents}
       >
         {content}
