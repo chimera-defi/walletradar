@@ -103,6 +103,11 @@ function turnoverAllowed(rec) {
 function validateNamespaces(venues) {
   const issues = [];
   const seen = new Set();
+  const names = new Set();
+  for (const v of venues) {
+    if (names.has(v.venue)) issues.push(`FAIL duplicate venue name "${v.venue}"`);
+    names.add(v.venue);
+  }
   const platforms = new Set(venues.filter((v) => !v.namespace.parent).map((v) => v.namespace.platform));
   for (const v of venues) {
     const { platform, namespace, parent } = v.namespace;
@@ -193,14 +198,21 @@ function validateAll(data, now, history = {}) {
 function checkTable(markdown, data, results) {
   const lines = markdown.split('\n');
   const h = lines.findIndex((l, i) => l.startsWith('|') && /^\|[\s:|-]+\|$/.test((lines[i + 1] || '').trim()));
+  if (h < 0) return ['no comparison table'];
   const { header, rows } = parseTable(lines, h);
-  const col = (name) => header.findIndex((c) => stripMarkdown(c) === name);
-  const idx = { open_interest: col('Open Interest'), volume_24h: col('24h Volume') };
+  const labels = header.map(stripMarkdown);
+  const badCols = ['Open Interest', '24h Volume'].filter((name) => labels.filter((c) => c === name).length !== 1);
+  if (badCols.length) return [`missing or duplicate metric column: ${badCols.join(', ')}`];
+  const idx = { open_interest: labels.indexOf('Open Interest'), volume_24h: labels.indexOf('24h Volume') };
   const errors = [];
   const isRowFor = (row, venue) => stripMarkdown(row[0]) === venue || stripMarkdown(row[0]).startsWith(`${venue} `);
+  // A row belongs to the longest venue name it matches, so "Foo Pro" is not read as a second "Foo" row.
+  const venueFor = (row) => data.venues.filter((v) => isRowFor(row, v.venue)).sort((a, b) => b.venue.length - a.venue.length)[0];
   for (const v of data.venues) {
-    const row = rows.find((r) => isRowFor(r, v.venue));
+    const matches = rows.filter((r) => venueFor(r) === v);
+    const row = matches[0];
     if (!row) { errors.push(`${v.venue}: no table row`); continue; }
+    if (matches.length > 1) errors.push(`${v.venue}: ${matches.length} table rows, expected one`);
     const res = results.find((r) => r.venue === v.venue);
     for (const key of Object.keys(idx)) {
       const got = parseCell(row[idx[key]]);
