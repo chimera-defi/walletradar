@@ -1,0 +1,110 @@
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { createRequire } from 'node:module';
+
+const require = createRequire(import.meta.url);
+const r = require('../scripts/refresh_prediction_metrics.js');
+
+const TABLE = [
+  '# Prediction Markets Comparison',
+  '',
+  '> Facts were read on December 10, 2026.',
+  '',
+  '| Venue | Type | Chain or region | Collateral | US access | Status |',
+  '|-------|------|-----|-----|-----|--------|',
+  '| [**Polymarket**](https://polymarket.com) | On-chain | Polygon | USDC | Barred | Live |',
+  '| [**Manifold**](https://manifold.markets) | Play-money | - | Mana | Unknown | Live |',
+  '',
+].join('\n');
+
+const polymarket = {
+  vol24h: 30.2e6, vol30d: 1.81e9, volAll: 52.2e9, listedAt: 1633046400, // 2021-10-01
+  raises: [{ date: 1600000000, amount: 4 }, { date: 1772323200, amount: 600, round: 'Series D', valuation: 9000 }],
+};
+
+describe('refresh_prediction_metrics: formatting', () => {
+  it('usd rounds to K, M and B and writes a dash for missing values', () => {
+    expect(r.usd(null)).toBe('-');
+    expect(r.usd(undefined)).toBe('-');
+    expect(r.usd(Number.NaN)).toBe('-');
+    expect(r.usd(0)).toBe('$0');
+    expect(r.usd(9.4)).toBe('~$9');
+    expect(r.usd(1234)).toBe('~$1.23K');
+    expect(r.usd(30.2e6)).toBe('~$30.2M');
+    expect(r.usd(52.2e9)).toBe('~$52.2B');
+  });
+
+  it('usd moves to the next unit when rounding reaches 1000', () => {
+    expect(r.usd(999.4)).toBe('~$999');
+    expect(r.usd(999.7)).toBe('~$1K');
+    expect(r.usd(999_700)).toBe('~$1M');
+    expect(r.usd(999.7e6)).toBe('~$1B');
+    expect(r.usd(999.4e6)).toBe('~$999M');
+  });
+
+  it('raiseText shows the latest dated raise, or a dash when it has no amount', () => {
+    expect(r.raiseText(polymarket.raises)).toBe('~$600M Series D, ~$9B valuation (2026-03)');
+    expect(r.raiseText([{ date: 1600000000, amount: 4 }, { round: 'undated', amount: 99 }])).toBe('~$4M (2020-09)');
+    expect(r.raiseText([{ date: 1600000000 }])).toBe('-');
+    expect(r.raiseText(undefined)).toBe('-');
+  });
+});
+
+describe('refresh_prediction_metrics: patchTable', () => {
+  it('adds the metric columns, fills known venues, dashes the rest and inserts the note', () => {
+    const md = r.patchTable(TABLE, { Polymarket: polymarket }, '2026-12-18');
+    const lines = md.split('\n');
+    expect(lines.find((l: string) => l.startsWith('| Venue |'))).toBe(
+      '| Venue | Type | Chain or region | Collateral | US access | Status | 24h Vol | 30d Vol | All-time Vol | Listed | Latest raise |');
+    expect(lines.find((l: string) => l.startsWith('|---'))!.split('|').length).toBe(13);
+    expect(lines.find((l: string) => l.includes('Polymarket'))).toBe(
+      '| [**Polymarket**](https://polymarket.com) | On-chain | Polygon | USDC | Barred | Live | ~$30.2M | ~$1.81B | ~$52.2B | 2021-10 | ~$600M Series D, ~$9B valuation (2026-03) |');
+    expect(lines.find((l: string) => l.includes('Manifold'))).toMatch(/\| Live \| - \| - \| - \| - \| - \|$/);
+    expect(md).toMatch(/> Facts were read on December 10, 2026\.\n\n> \*\*Metrics:\*\*.* as of 2026-12-18\./);
+  });
+
+  it('is stable on a table it already patched: replaces cells and the note date only', () => {
+    const once = r.patchTable(TABLE, { Polymarket: polymarket }, '2026-12-18');
+    const twice = r.patchTable(once, { Polymarket: { ...polymarket, vol24h: 5 } }, '2026-12-19');
+    const header = (md: string) => md.split('\n').filter((l: string) => l.startsWith('| Venue |') || l.startsWith('|---'));
+    expect(header(twice)).toEqual(header(once));
+    expect(twice).toContain('| Live | ~$5 | ~$1.81B |');
+    expect(twice.match(/\*\*Metrics:\*\*/g)).toHaveLength(1);
+    expect(twice).toContain('as of 2026-12-19.');
+  });
+});
+
+describe('refresh_prediction_metrics: fetchVenue (fetch stubbed, no network)', () => {
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+  });
+
+  it('reads the dex summary and the protocol, with null for fields the API omits', async () => {
+    vi.useFakeTimers();
+    const urls: string[] = [];
+    vi.stubGlobal('fetch', vi.fn(async (url: string) => {
+      urls.push(url);
+      const body = url.includes('/summary/dexs/')
+        ? { total24h: 10, total30d: 300 }
+        : { listedAt: 1633046400, raises: [{ date: 1, round: 'Seed', amount: 2, valuation: 20, extra: 'dropped' }] };
+      return { ok: true, status: 200, json: async () => body };
+    }));
+    const pending = r.fetchVenue('kalshi');
+    await vi.runAllTimersAsync();
+    expect(await pending).toEqual({
+      slug: 'kalshi', vol24h: 10, vol30d: 300, volAll: null, listedAt: 1633046400,
+      raises: [{ date: 1, round: 'Seed', amount: 2, valuation: 20 }],
+    });
+    expect(urls).toEqual([
+      'https://api.llama.fi/summary/dexs/kalshi?excludeTotalDataChart=true&excludeTotalDataChartBreakdown=true',
+      'https://api.llama.fi/protocol/kalshi',
+    ]);
+  });
+
+  it('throws on an HTTP error before the second call', async () => {
+    const fetch = vi.fn(async () => ({ ok: false, status: 429, json: async () => ({}) }));
+    vi.stubGlobal('fetch', fetch);
+    await expect(r.fetchVenue('kalshi')).rejects.toThrow(/^429 https:\/\/api\.llama\.fi\/summary\/dexs\/kalshi/);
+    expect(fetch).toHaveBeenCalledTimes(1);
+  });
+});
