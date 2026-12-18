@@ -66,7 +66,7 @@
 | [**Phantom Cash Card**](https://phantom.com/cash) | 40 | Prepaid | 📋 CeFi | ❌ | 🇺🇸 US | TBD | TBD | TBD | TBD | ⚠️ | Phantom users in US (not New York); Visa via Lead Bank/Bridge | 🔴 |
 | [**Orbi Card**](https://orbi.mx) | 39 | Debit | 📋 CeFi | ❌ | 🇲🇽 Mexico | TBD | TBD | TBD | TBD | ⚠️ | Mexico users; Mastercard announced 2026-10-08 with SoFi Tech Solutions as BIN sponsor, no launch date; orbi.mx URL unverified | 🔴 |
 | ~~[**Spendly**](https://www.usespendly.com)~~ (@SpendlyCC) | 29 | Prepaid | 📋 CeFi | ❌ | 🌍 Global | 0% | $0 | 0% | Multi | ❌ | ~~Privacy prepaid spending~~ (domain parked) | 🔴 |
-| ~~[**1inch Card**](https://1inch.com/card)~~ | 27 | Debit | 📋 CeFi | ❌ | 🇪🇺 EU/UK | Up to 2% | $0 | 0% | 1INCH | ❌ | ~~DeFi users~~ Discontinued (new sign-ups closed; existing cards usable until 2026-12-18) | 🔴 |
+| ~~[**1inch Card**](https://1inch.com/card)~~ | 27 | Debit | 📋 CeFi | ❌ | 🇪🇺 EU/UK | Up to 2% | $0 | 0% | 1INCH | ❌ | ~~DeFi users~~ Discontinued (new sign-ups closed; contact Crypto Life for card status or remaining balances) | 🔴 |
 | ~~[**Cypher Card**](https://www.cypherhq.io/wind-down-support/what-is-happening-to-cypher)~~ | 1 | Debit | TBD | ❌ | TBD | TBD | TBD | TBD | TBD | ❌ | ~~Card~~ Discontinued (acquired by Nium; cards cancelled 2026-08-08, service ended 2026-09-06; cypherhq.io) | 🔴 |
 
 > **Scoring note:** `Score` and `Rec` are generated from the visible columns above using `scripts/sync_table_scores.js` and methodology version `2026-04-visible-columns-v3`. The table no longer relies on hand-tuned score adjustments.

@@ -1703,7 +1703,7 @@ Research covered 63 card rows (227 field checks). Of those, 23 checks across 10 
 
 | Card | Applied finding | Source |
 |------|-----------------|--------|
-| 1inch Card | Programme being discontinued. New sign-ups closed; existing cards usable until 18 December 2026. Marked inactive and retained in the table. | [1inch Card FAQ](https://help.1inch.com/en/articles/17662416-1inch-card-faq), read 2026-12-05 |
+| 1inch Card | Programme discontinued. New sign-ups are closed. Contact Crypto Life for card status or remaining balances. | [1inch Card FAQ](https://help.1inch.com/en/articles/17662416-1inch-card-faq), rechecked 2026-12-18 |
 | MetaMask Card | Sign-ups temporarily closed in the US only. The UK remains available. | [MetaMask Card](https://metamask.com/card), read 2026-12-05 |
 | Plasma One | Cashback up to 3% (1%, 2% and 3% tiers). | [Plasma Personal](https://www.plasma.org/personal), read 2026-12-05 |
 | Tuyo | 1% FX plus 1% abroad, up to 2% combined. | [Tuyo Card](https://tuyo.com/card), read 2026-12-05 |
