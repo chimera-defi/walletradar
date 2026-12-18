@@ -147,6 +147,21 @@ describe('validate_perp_metrics', () => {
     expect(v.checkTable(table('~$10M', 'N/A'), data, results).join()).toMatch(/does not match recorded/);
     expect(v.checkTable(table('~$1.2.3B', 'N/A'), data, results).join()).toMatch(/Vest open_interest: table .* does not match/);
   });
+  it('checkTable fails closed on a missing table, missing or duplicate metric columns and duplicate venue rows', () => {
+    const data = { venues: [rec({ venue: 'Foo' }), rec({ venue: 'Foo Pro' })] };
+    const { results } = v.validateAll(data, NOW);
+    expect(v.checkTable('no table here', data, results)).toEqual(['no comparison table']);
+    expect(v.checkTable('| Name | Open Interest |\n|---|---|\n| Foo | ~$72M |', data, results).join()).toMatch(/missing or duplicate metric column: 24h Volume/);
+    expect(v.checkTable('| Name | Open Interest | 24h Volume | 24h Volume |\n|---|---|---|---|\n| Foo | ~$72M | ~$100M | ~$100M |', data, results).join()).toMatch(/duplicate metric column: 24h Volume/);
+    const table = (...rows: string[]) => `| Name | Open Interest | 24h Volume |\n|---|---|---|\n${rows.join('\n')}`;
+    expect(v.checkTable(table('| Foo | ~$72M | ~$100M |', '| Foo Pro | ~$72M | ~$100M |'), data, results)).toEqual([]);
+    expect(v.checkTable(table('| Foo | ~$72M | ~$100M |', '| Foo Pro | ~$72M | ~$100M |', '| Foo | ~$1M | ~$1M |'), data, results).join()).toMatch(/Foo: 2 table rows, expected one/);
+  });
+  it('namespaces: a venue name may appear only once', () => {
+    const a = rec({ venue: 'Dup', namespace: { platform: 'a', namespace: '', parent: null } });
+    const b = rec({ venue: 'Dup', namespace: { platform: 'b', namespace: '', parent: null } });
+    expect(v.validateNamespaces([a, b])).toEqual(['FAIL duplicate venue name "Dup"']);
+  });
   it('namespaces: parent must exist; parent+child aggregation is rejected unless the parent is core-only', () => {
     const hl = rec({ venue: 'HL', namespace: { platform: 'hl', namespace: '', parent: null }, scope: 'all' });
     const xyz = rec({ venue: 'xyz', namespace: { platform: 'hl', namespace: 'xyz', parent: 'hl' } });
