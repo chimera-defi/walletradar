@@ -9,7 +9,7 @@
 
 const slug = (name) => String(name)
   .toLowerCase()
-  .replace(/\+/g, '-plus')
+  .replace(/\+/g, '-plus') // "Ledger Nano S+" must not collide with "Ledger Nano S"
   .replace(/[^a-z0-9]+/g, '-')
   .replace(/^-|-$/g, '');
 

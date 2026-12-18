@@ -267,15 +267,6 @@ function parseCardStatus(cell: string): 'active' | 'verify' | 'launching' | 'ina
   return 'verify';
 }
 
-// Generate slug from name
-function generateSlug(name: string): string {
-  return name
-    .toLowerCase()
-    .replace(/\+/g, '-plus') // "Ledger Nano S+" must not collide with "Ledger Nano S"
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '');
-}
-
 // Parse only the primary comparison table from markdown into rows (header + data rows).
 export function parseMarkdownTable(content: string): string[][] {
   const lines = content.split('\n');
@@ -422,7 +413,7 @@ export function parseSoftwareWallets(): SoftwareWallet[] {
     // 7=Chains, 8=Devices, 9=Testnets, 10=License, 11=API, 12=Audits,
     // 13=Funding, 14=TxSim, 15=Scam, 16=Account, 17=ENS, 18=HW, 19=BestFor, 20=Rec
     const wallet: SoftwareWallet = {
-      id: generateSlug(name),
+      id: cardLifecycle.slug(name),
       name,
       partialData: /\(partial data\)/i.test(cells[0] || '') || undefined,
       attributes: walletAttributesFor(name),
@@ -491,7 +482,7 @@ export function parseHardwareWallets(): HardwareWallet[] {
     const scoreInfo = computeHardwareScore(cells);
 
     const wallet: HardwareWallet = {
-      id: generateSlug(name),
+      id: cardLifecycle.slug(name),
       name,
       partialData: /\(partial data\)/i.test(cells[0] || '') || undefined,
       score: scoreInfo.score,
@@ -580,7 +571,7 @@ export function parseCryptoCards(asOf: Date = process.env.CARD_AS_OF ? new Date(
     const region = parseRegion(cells[5] || '');
 
     const card: CryptoCard = {
-      id: generateSlug(name),
+      id: cardLifecycle.slug(name),
       name,
       attributes: cardAttributesFor(name),
       score: scoreInfo.score,
@@ -666,7 +657,7 @@ export function parseRamps(): Ramp[] {
     const funding = parseFunding(cells[11] || '');
 
     const ramp: Ramp = {
-      id: generateSlug(name),
+      id: cardLifecycle.slug(name),
       name,
       score: scoreInfo.score,
       methodologyVersion: scoreInfo.methodologyVersion,
@@ -730,7 +721,7 @@ export function parseQRPayments(): QRPayment[] {
     const score = scoreMatch ? parseInt(scoreMatch[1], 10) : 0;
 
     return {
-      id: generateSlug(name),
+      id: cardLifecycle.slug(name),
       name,
       score,
       methodologyVersion: '1.0',
