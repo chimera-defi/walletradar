@@ -157,6 +157,21 @@ describe('validate_perp_metrics', () => {
     expect(v.checkTable(table('| Foo | ~$72M | ~$100M |', '| Foo Pro | ~$72M | ~$100M |'), data, results)).toEqual([]);
     expect(v.checkTable(table('| Foo | ~$72M | ~$100M |', '| Foo Pro | ~$72M | ~$100M |', '| Foo | ~$1M | ~$1M |'), data, results).join()).toMatch(/Foo: 2 table rows, expected one/);
   });
+  it('namespaces: a venue without namespace metadata is reported, not a crash', () => {
+    const ok = rec({ venue: 'A', namespace: { platform: 'a', namespace: '', parent: null } });
+    const bare = { ...rec({ venue: 'Bare' }), namespace: undefined };
+    expect(() => v.validateNamespaces([ok, bare])).not.toThrow();
+    expect(v.validateNamespaces([ok, bare])).toEqual(['FAIL Bare: missing namespace']);
+    expect(v.validateNamespaces([rec({ venue: 'P', namespace: { platform: '', namespace: '', parent: null } })]).join()).toMatch(/P: missing namespace platform/);
+  });
+  it('a null or nameless venue record is reported instead of crashing validateAll or checkTable', () => {
+    const data = { venues: [rec(), null, { ...rec(), venue: '' }], aggregates: [{ name: 'all', key: 'open_interest', total: 72e6, venues: ['X'] }] } as any;
+    expect(() => v.validateAll(data, NOW)).not.toThrow();
+    const { results, namespaceIssues } = v.validateAll(data, NOW);
+    expect(namespaceIssues.join()).toMatch(/missing namespace/);
+    const table = '| Name | Open Interest | 24h Volume |\n|---|---|---|\n| X | ~$72M | ~$100M |';
+    expect(v.checkTable(table, data, results).filter((e: string) => /malformed venue entry/.test(e)).length).toBe(2);
+  });
   it('namespaces: a venue name may appear only once', () => {
     const a = rec({ venue: 'Dup', namespace: { platform: 'a', namespace: '', parent: null } });
     const b = rec({ venue: 'Dup', namespace: { platform: 'b', namespace: '', parent: null } });
@@ -226,7 +241,7 @@ describe('validate_perp_metrics command line', () => {
 
   it('rejects missing and unparseable --now values', () => {
     const { execFileSync } = require('node:child_process') as typeof import('node:child_process');
-    for (const args of [['--now', 'bogus'], ['--now']]) {
+    for (const args of [['--now', 'bogus'], ['--now'], ['--now', '2026-02-30'], ['--now', '2026-02-30T12:00:00Z'], ['--now', '--json']]) {
       let error: any;
       try {
         execFileSync(process.execPath, ['scripts/validate_perp_metrics.js', ...args], { encoding: 'utf8', stdio: 'pipe' });

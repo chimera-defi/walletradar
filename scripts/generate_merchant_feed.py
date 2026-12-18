@@ -71,8 +71,9 @@ def parse_table(lines: List[str]) -> List[Dict[str, str]]:
 
 
 def load_pricing(path: Path = PRICING_FILE) -> Dict[str, Dict[str, Any]]:
-    if not path.exists():
-        return {}
+    # A missing pricing file is an error: an empty feed would silently delist every wallet.
+    if not path.is_file():
+        raise FileNotFoundError(f"Pricing file not found: {path}")
     data = json.loads(path.read_text(encoding="utf-8"))
     if not isinstance(data, dict):
         raise ValueError("pricing file must contain a JSON object")
@@ -159,6 +160,8 @@ def main() -> None:
         for _, path in TABLE_FILES.items():
             content = path.read_text(encoding="utf-8").splitlines()
             rows = parse_table(content)
+            if not rows:
+                raise ValueError(f"No hardware wallet rows found in {path}")
             for row in rows:
                 if not row.get("Wallet"):
                     continue

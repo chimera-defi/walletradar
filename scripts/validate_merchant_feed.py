@@ -10,6 +10,8 @@ from datetime import date
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
+from generate_merchant_feed import slugify
+
 BASE_DIR = Path(__file__).resolve().parents[1]
 PRICING_FILE = BASE_DIR / "data" / "merchant_pricing.json"
 HARDWARE_TABLE = BASE_DIR / "data" / "tables" / "HARDWARE_WALLETS.md"
@@ -72,6 +74,8 @@ def validate_pricing(pricing: dict[str, dict[str, str]] | object, names: set[str
 
 def image_error(url: str, public_dir: Path = PUBLIC_DIR) -> str | None:
     """Return why an image_link is invalid, or None if it maps to a file inside public_dir."""
+    if not isinstance(url, str):
+        return "is not a URL string"
     try:
         parts = urlsplit(url)
     except ValueError:
@@ -129,15 +133,25 @@ def validate_feed(pricing: dict[str, dict[str, str]] | object) -> list[str]:
 
 
 def main() -> None:
+    if len(sys.argv) > 1:
+        print("Usage: validate_merchant_feed.py", file=sys.stderr)
+        sys.exit(2)
     if not PRICING_FILE.exists():
         print("Missing merchant_pricing.json", file=sys.stderr)
         sys.exit(1)
     try:
         pricing = json.loads(PRICING_FILE.read_text(encoding="utf-8"))
-    except json.JSONDecodeError as exc:
+    except (json.JSONDecodeError, OSError) as exc:
         print(f"Invalid JSON in {PRICING_FILE}: {exc}", file=sys.stderr)
         sys.exit(1)
-    names = parse_hardware_wallet_names()
+    if not isinstance(pricing, dict):
+        print(f"Invalid merchant_pricing.json: expected a JSON object", file=sys.stderr)
+        sys.exit(1)
+    try:
+        names = parse_hardware_wallet_names()
+    except OSError as exc:
+        print(f"Cannot read hardware table: {exc}", file=sys.stderr)
+        sys.exit(1)
     errors = []
     errors.extend(validate_pricing(pricing, names))
     if FEED_FILE.exists():

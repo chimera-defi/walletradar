@@ -13,6 +13,8 @@ const entries = [
 it('formats ISO dates like the tables', () => {
   expect(fmtDate('2026-10-07')).toBe('Oct 7, 2026');
   expect(fmtDate('?')).toBeNull();
+  expect(fmtDate('2026-13-99')).toBeNull();
+  expect(fmtDate('2026-02-31')).toBeNull();
 });
 
 it('rewrites status cells by repo and keeps their style and notes', () => {
@@ -31,6 +33,13 @@ it('rewrites status cells by repo and keeps their style and notes', () => {
   expect(changed).toBe(1);
   expect(lines[2]).toBe('| [**Specter DIY**](https://s) | [s](https://github.com/cryptoadvance/specter-diy) | ⚠️ | ⚠️ Slow (develop branch) |');
   expect(lines.slice(3)).toEqual(doc.split('\n').slice(3)); // struck-through, bad data, KEEP_STATUS, private and non-activity labels unchanged
+});
+
+it('skips malformed entries and dates instead of crashing or writing garbage', () => {
+  const doc = '| Wallet | GitHub | Stars | Issues | Last Commit | Ratio |\n|---|---|---|---|---|---|\n| **X** | [a](https://github.com/a/b) | 1 | 1 | Oct 1, 2026 | 1.0% |';
+  const { text, changed } = applyToMarkdown(doc, [null, { wallet: 'X', repo: 'a/b', status: '✅', daysAgo: 1, stars: 5, issues: 2, lastCommit: '2026-13-99' }] as any);
+  expect(changed).toBe(1);
+  expect(text.split('\n')[2]).toBe('| **X** | [a](https://github.com/a/b) | 5 | 2 | Oct 1, 2026 | 40.0% |');
 });
 
 it('joins by bold name in a metrics table without repo links', () => {

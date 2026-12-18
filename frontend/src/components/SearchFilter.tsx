@@ -131,23 +131,16 @@ export function SearchFilter({ documents, onFilter, className }: SearchFilterPro
 interface SearchResultsCountProps {
   total: number;
   filtered: number;
-  query: string;
 }
 
-export function SearchResultsCount({ total, filtered, query }: SearchResultsCountProps) {
-  if (!query && filtered === total) {
+export function SearchResultsCount({ total, filtered }: SearchResultsCountProps) {
+  if (filtered === total) {
     return null;
   }
 
   return (
     <p className="text-sm text-muted-foreground">
-      {filtered === 0 ? (
-        <>No results found for &quot;{query}&quot;</>
-      ) : filtered === total ? (
-        <>{total} documents</>
-      ) : (
-        <>Showing {filtered} of {total} documents</>
-      )}
+      Showing {filtered} of {total} documents
     </p>
   );
 }

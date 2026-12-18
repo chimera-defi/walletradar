@@ -8,9 +8,7 @@ import { ThemeProvider } from '@/components/ThemeProvider';
 import { GoogleAnalytics } from '@/components/GoogleAnalytics';
 import { brand } from '@/lib/brand';
 import { serializeJsonLd } from '@/lib/seo';
-
-// Google Analytics Measurement ID - hardcoded for static export reliability
-const GA_MEASUREMENT_ID = 'G-L6ZV569CMN';
+import { GA_MEASUREMENT_ID } from '@/lib/analytics';
 // Self-hosted variable fonts (latin subset) so the build never contacts Google Fonts.
 const bodyFont = localFont({
   src: './fonts/ibm-plex-sans-latin-variable.woff2',

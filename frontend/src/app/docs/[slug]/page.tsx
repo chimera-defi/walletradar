@@ -57,8 +57,7 @@ export async function generateMetadata({ params: paramsPromise }: PageProps): Pr
   // Get page-specific OG image with cache-busting version parameter
   // Increment ogImageVersion when images are updated to bust Twitter/social media caches
   const ogImagePath = getOgImagePath(params.slug);
-  const ogImageVersion = 'v5';
-  const ogImageUrl = `${brand.baseUrl}${ogImagePath}?${ogImageVersion}`;
+  const ogImageUrl = `${brand.baseUrl}${ogImagePath}?${brand.ogImageVersion}`;
 
   return {
     title: document.title,

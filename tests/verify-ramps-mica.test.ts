@@ -32,6 +32,7 @@ out = {
   "miss": vr.mica_lookup("https://nope.example", idx, today)[0],
   "malformed": [vr.normalise_host("https://[bad"), vr.normalise_host("http://user@[::1")],
   "parse_bad": sorted(vr.parse_casp_csv("ae_website\\nhttps://[bad\\nhttps://good.example/\\n")),
+  "space": vr.normalise_host("http://exa mple.com"),
 }
 print(json.dumps(out))
 `;
@@ -48,5 +49,6 @@ describe('verify-ramps MiCA CASP check', () => {
     expect(out.miss).toBe('no_host_match');
     expect(out.malformed).toEqual(['', '']);
     expect(out.parse_bad).toEqual(['good.example']);
+    expect(out.space).toBe('');
   });
 });

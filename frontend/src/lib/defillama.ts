@@ -6,19 +6,13 @@
 interface ChainTVL {
   name: string;
   tvl: number;
-  chainId: string | null;
-  gecko_id: string | null;
-  tokenSymbol: string | null;
-  cmcId: string | null;
 }
 
 interface ChainData {
   name: string;
   tvl: number;
   tvlFormatted: string;
-  chainId: number | null;
   isEVM: boolean;
-  rank: number;
 }
 
 // Cache for chain data
@@ -117,13 +111,11 @@ async function fetchChainsTVL(): Promise<ChainData[]> {
     const sortedChains = data
       .filter(chain => chain.tvl > 0)
       .sort((a, b) => b.tvl - a.tvl)
-      .map((chain, index) => ({
+      .map((chain) => ({
         name: chain.name,
         tvl: chain.tvl,
         tvlFormatted: formatTVL(chain.tvl),
-        chainId: chain.chainId ? parseInt(chain.chainId, 10) : null,
         isEVM: EVM_CHAINS.has(chain.name.toLowerCase()),
-        rank: index + 1,
       }));
 
     // Update cache
@@ -146,22 +138,17 @@ async function fetchChainsTVL(): Promise<ChainData[]> {
  * This can be called at build time
  */
 export async function getChainStats(): Promise<{
-  totalChains: number;
   evmChains: number;
-  totalTVL: string;
   evmTVL: string;
   topChains: { name: string; tvl: string }[];
 }> {
   const chains = await fetchChainsTVL();
   const evmChains = chains.filter(chain => chain.isEVM);
 
-  const totalTVL = chains.reduce((sum, chain) => sum + chain.tvl, 0);
   const evmTVL = evmChains.reduce((sum, chain) => sum + chain.tvl, 0);
 
   return {
-    totalChains: chains.length,
     evmChains: evmChains.length,
-    totalTVL: formatTVL(totalTVL),
     evmTVL: formatTVL(evmTVL),
     topChains: evmChains.slice(0, 10).map(chain => ({
       name: chain.name,

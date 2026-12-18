@@ -25,7 +25,12 @@ function walk(dir, acc = []) {
 const targetCache = new Map();
 function resolveTarget(urlPath) {
   if (targetCache.has(urlPath)) return targetCache.get(urlPath);
-  const clean = decodeURIComponent(urlPath.split('?')[0]);
+  let clean;
+  try {
+    clean = decodeURIComponent(urlPath.split('?')[0]);
+  } catch {
+    return undefined; // malformed percent-encoding: reported as a missing target
+  }
   const candidates = [
     path.join(OUT, clean),
     path.join(OUT, clean, 'index.html'),
@@ -82,8 +87,15 @@ async function scanPage(page) {
       broken.push({ page: rel, ref, reason: 'missing target' });
       continue;
     }
-    if (hash && target.endsWith('.html') && !idsFor(target).has(decodeURIComponent(hash))) {
-      broken.push({ page: rel, ref, reason: 'missing anchor' });
+    if (hash && target.endsWith('.html')) {
+      let anchor;
+      try {
+        anchor = decodeURIComponent(hash);
+      } catch {
+        broken.push({ page: rel, ref, reason: 'malformed anchor' });
+        continue;
+      }
+      if (!idsFor(target).has(anchor)) broken.push({ page: rel, ref, reason: 'missing anchor' });
     }
   }
 
@@ -91,6 +103,10 @@ async function scanPage(page) {
 }
 
 async function main() {
+  if (!fs.existsSync(OUT)) {
+    console.error('check-links: out/ not found; run the build first');
+    process.exit(1);
+  }
   const pages = walk(OUT);
   const scans = new Array(pages.length);
   let next = 0;

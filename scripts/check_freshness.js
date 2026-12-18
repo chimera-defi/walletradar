@@ -38,6 +38,7 @@ function parseLastUpdated(text) {
 }
 
 function ageDays(date, today) {
+  if (!date || !today || Number.isNaN(today.getTime())) return null;
   return Math.floor((today.getTime() - date.getTime()) / 86400000);
 }
 
@@ -49,6 +50,15 @@ function classify(age) {
 }
 
 function main(argv) {
+  const allowed = new Set(['--strict', '--today']);
+  for (let i = 0; i < argv.length; i += 1) {
+    if (!allowed.has(argv[i])) {
+      console.error(`Unknown argument: ${argv[i]}`);
+      console.error('Usage: check_freshness.js [--strict] [--today YYYY-MM-DD]');
+      return 2;
+    }
+    if (argv[i] === '--today') i += 1;
+  }
   const strict = argv.includes('--strict');
   const ti = argv.indexOf('--today');
   let today = new Date();
@@ -63,7 +73,13 @@ function main(argv) {
   let fresh = 0;
   let bad = 0;
   for (const f of FILES) {
-    const d = parseLastUpdated(fs.readFileSync(path.join(root, 'data', 'tables', f), 'utf8'));
+    let text = null;
+    try {
+      text = fs.readFileSync(path.join(root, 'data', 'tables', f), 'utf8');
+    } catch (error) {
+      console.error(`Could not read ${f}: ${error.message}`);
+    }
+    const d = text === null ? null : parseLastUpdated(text);
     const age = d ? ageDays(d, today) : null;
     const status = classify(age);
     if (status === 'fresh') fresh++;

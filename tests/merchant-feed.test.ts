@@ -4,7 +4,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, writeFileSync, readFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, writeFileSync, readFileSync } from 'node:fs';
 import { spawn } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
@@ -46,6 +46,20 @@ describe('merchant feed availability', () => {
   it('skips currencies outside the validator allowlist', () => {
     const xml = run({ Bitkey: { price: '230 GBP' } });
     expect(xml).not.toContain('<g:title>Bitkey<');
+  });
+
+  it('fails on a missing pricing file instead of writing an empty feed', () => {
+    const dir = mkdtempSync(path.join(tmpdir(), 'feed-'));
+    const out = path.join(dir, 'feed.xml');
+    expect(() => execFileSync('python3', [path.join(root, 'scripts/generate_merchant_feed.py'), '--pricing', path.join(dir, 'missing.json'), '--output', out], { stdio: 'pipe' })).toThrow();
+    expect(existsSync(out)).toBe(false);
+  });
+
+  it('rejects a pricing file that is not a JSON object', () => {
+    const dir = mkdtempSync(path.join(tmpdir(), 'feed-'));
+    const pf = path.join(dir, 'pricing.json');
+    writeFileSync(pf, '[]');
+    expect(() => execFileSync('python3', [path.join(root, 'scripts/generate_merchant_feed.py'), '--pricing', pf, '--output', path.join(dir, 'feed.xml')], { stdio: 'pipe' })).toThrow();
   });
 });
 

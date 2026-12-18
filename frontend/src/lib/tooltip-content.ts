@@ -36,25 +36,10 @@ export const softwareWalletTooltips = {
     links: 'External links to GitHub and website',
   },
 
-  // Cell values
-  recommendation: {
-    recommended: 'Recommended: In the top half of active, developer-fit rows after percentile banding',
-    situational: 'Situational: In the middle quartile or marked launching/verify',
-    avoid: 'Avoid: In the bottom quartile or marked inactive',
-    'not-for-dev': 'Not for developers: Misses core developer-fit requirements',
-  },
-
   license: {
     open: 'Open source: MIT, GPL, MPL, or similar FOSS license',
     partial: 'Source-available: Code visible but restrictive license (e.g., BUSL)',
     closed: 'Proprietary: Closed source code',
-  },
-
-  active: {
-    active: 'Active: Commits within last 30 days',
-    slow: 'Slow: Last commit 1-4 months ago',
-    inactive: 'Inactive: No commits for 4+ months',
-    private: 'Private: Closed source repository',
   },
 
   devices: {
@@ -70,38 +55,6 @@ export const softwareWalletTooltips = {
     hardwareSupport: 'Hardware wallet support: Connect Ledger, Trezor, etc.',
   },
 
-  core: {
-    full: 'Core criteria met: Has both mobile app AND browser extension',
-    partial: 'Partial: Missing either mobile app or browser extension',
-    none: 'Does not meet core criteria',
-  },
-
-  apiOpenness: {
-    open: 'Open API: Backend services are open source AND self-hostable',
-    public: 'Public API: APIs accessible without auth, but code is proprietary',
-    partial: 'Partial API: Uses third-party providers (Infura, Alchemy) or limited open APIs',
-    closed: 'Closed API: Proprietary backend, no public access',
-  },
-
-  audits: {
-    recent: 'Recent audit: Security audit completed in 2023 or later',
-    old: 'Old audit: Security audit is outdated (pre-2023)',
-    bounty: 'Bug bounty: Has active bug bounty program (e.g., HackerOne)',
-    none: 'No audit: No known security audits or bounty program',
-  },
-
-  funding: {
-    sustainable: 'Sustainable: Established company or profitable business model',
-    vc: 'VC-dependent: Relies on venture capital funding',
-    risky: 'Risky: Unknown or unstable funding source',
-  },
-
-  ensNaming: {
-    full: 'Full ENS: Mainnet + subdomain support',
-    basic: 'Basic ENS: Mainnet only',
-    import: 'Import only: Can display ENS but cannot send to .eth addresses',
-    none: 'No ENS support',
-  },
 } as const;
 
 // ============================================================================
@@ -110,7 +63,6 @@ export const softwareWalletTooltips = {
 
 export const hardwareWalletTooltips = {
   headers: {
-    compare: 'Select wallets to compare side-by-side',
     wallet: 'Wallet name and price context',
     status: 'Recommendation status is percentile-based per table refresh: 🟢 top half, 🟡 middle quartile, 🔴 bottom quartile or inactive',
     github: 'Link to firmware repository. "Private" means closed source.',
@@ -142,31 +94,6 @@ export const hardwareWalletTooltips = {
     closed: 'Closed source: Proprietary firmware',
   },
 
-  connectivity: {
-    'USB-C': 'USB-C: Modern wired connection',
-    USB: 'USB: Wired connection',
-    Bluetooth: 'Bluetooth: Wireless connection',
-    QR: 'QR codes: Air-gapped communication via camera',
-    NFC: 'NFC: Near-field communication (tap to connect)',
-    MicroSD: 'MicroSD: Air-gapped data transfer via memory card',
-    WiFi: 'WiFi: Network connection',
-  },
-
-  display: {
-    'Touch Color': 'Color touchscreen display',
-    'Mono OLED': 'Monochrome OLED display with buttons',
-    'Color LCD': 'Color LCD display',
-    LCD: 'LCD display',
-    'E-Ink Touch': 'E-Ink touchscreen (like e-readers)',
-    None: 'No display (NFC card form factor)',
-  },
-
-  activity: {
-    active: 'Active: Firmware commits within last 30 days',
-    slow: 'Slow: Last commit 1-4 months ago',
-    inactive: 'Inactive: No commits for 4+ months',
-    private: 'Private: Closed source firmware repository',
-  },
 } as const;
 
 // ============================================================================
@@ -175,7 +102,6 @@ export const hardwareWalletTooltips = {
 
 export const cryptoCardTooltips = {
   headers: {
-    compare: 'Select cards to compare side-by-side',
     card: 'Card name and quick context',
     cardType: 'Card type: Credit, Debit, Prepaid, or Business',
     custody: 'Card spend-path custody: 🔐 self-custody, 🏦 exchange, 📋 CeFi/card platform',
@@ -230,7 +156,6 @@ export const cryptoCardTooltips = {
 
 export const rampTooltips = {
   headers: {
-    compare: 'Select providers to compare side-by-side',
     provider: 'Provider name and quick context',
     status: 'Recommendation is percentile-based per table refresh: 🟢 top half, 🟡 middle quartile, 🔴 bottom quartile or inactive',
     type: 'On-Ramp (fiat → crypto), Off-Ramp (crypto → fiat), or Both',
@@ -244,12 +169,6 @@ export const rampTooltips = {
     funding: 'Funding durability signal (🟢 sustainable, 🟡 VC-backed, 🔴 unknown/risky)',
     bestFor: 'Primary use case or audience',
     links: 'External links to provider website',
-  },
-
-  rampType: {
-    both: 'Both: Supports fiat → crypto (on-ramp) AND crypto → fiat (off-ramp)',
-    'on-ramp': 'On-Ramp only: Convert fiat to crypto',
-    'off-ramp': 'Off-Ramp only: Convert crypto to fiat',
   },
 
   feeModel: {
@@ -277,13 +196,6 @@ export const rampTooltips = {
     launching: 'Launching: Coming soon',
   },
 
-  // Fee structure notes
-  feeNotes: {
-    processing: 'Processing fee: Charged by the provider (typically 1-4.5%)',
-    network: 'Network fee: Gas costs paid by user',
-    spread: 'Spread: Hidden cost in quoted vs. market price (1-3%)',
-    warning: '"Zero fee" often hides costs in spread. Always check Amount Received vs. Spot Price.',
-  },
 } as const;
 
 // ============================================================================
@@ -292,12 +204,6 @@ export const rampTooltips = {
 
 export const commonTooltips = {
   score: 'Score (0-100): Auto-calculated from visible table columns. Rec bands are percentile-based: 🟢 top half, 🟡 middle quartile, 🔴 bottom quartile/inactive.',
-
-  recommendation: {
-    recommended: '🟢 Recommended: Top half after percentile banding',
-    situational: '🟡 Situational: Middle quartile or constrained status',
-    avoid: '🔴 Avoid: Bottom quartile or inactive',
-  },
 
   chains: {
     evm: 'EVM: Ethereum & all EVM-compatible chains (Polygon, Arbitrum, Base, Optimism, etc.)',

@@ -23,6 +23,12 @@ set -e
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 HARDWARE_TABLE="$SCRIPT_DIR/../data/tables/HARDWARE_WALLETS.md"
 
+if [ ! -f "$HARDWARE_TABLE" ]; then
+    echo "Error: table not found: $HARDWARE_TABLE" >&2
+    exit 1
+fi
+source "$SCRIPT_DIR/lib/github-refresh.sh"
+
 load_repos_from_table() {
     python3 - "$HARDWARE_TABLE" <<'PY'
 import pathlib
@@ -122,57 +128,21 @@ else
     echo "Attempting HTML scrape fallback for stars/issues (best effort)." >&2
 fi
 
-# gh_curl [curl args...]: silent curl with the token header (call only when AUTH_TOKEN is set).
-gh_curl() {
-    printf 'header = "Authorization: Bearer %s"\n' "$AUTH_TOKEN" | curl -s -K - "$@"
-}
-
-# Function to get activity status based on days since last commit
-get_status() {
-    local days=$1
-    if [ "$days" -le 30 ]; then
-        echo "✅ Active"
-    elif [ "$days" -le 120 ]; then
-        echo "⚠️ Slow"
-    else
-        echo "❌ Inactive"
-    fi
-}
-
-# Function to get status emoji only
-get_status_emoji() {
-    local days=$1
-    if [ "$days" -le 30 ]; then
-        echo "✅"
-    elif [ "$days" -le 120 ]; then
-        echo "⚠️"
-    else
-        echo "❌"
-    fi
-}
-
-normalize_count() {
-    local raw="$1"
-    raw="${raw//,/}"
-    if [[ "$raw" =~ ^([0-9]+(\.[0-9]+)?)([kKmM])$ ]]; then
-        local num="${BASH_REMATCH[1]}"
-        local suffix="${BASH_REMATCH[3]}"
-        if [[ "$suffix" =~ [kK] ]]; then
-            awk "BEGIN {printf \"%d\", $num*1000}"
-        else
-            awk "BEGIN {printf \"%d\", $num*1000000}"
-        fi
-    else
-        echo "$raw"
-    fi
-}
-
 # Parse arguments
 OUTPUT_FORMAT="text"
-if [ "$1" == "--json" ]; then
-    OUTPUT_FORMAT="json"
-elif [ "$1" == "--markdown" ]; then
-    OUTPUT_FORMAT="markdown"
+case "${1:-}" in
+    "" ) ;;
+    --json) OUTPUT_FORMAT="json" ;;
+    --markdown) OUTPUT_FORMAT="markdown" ;;
+    *)
+        echo "Unknown argument: $1" >&2
+        echo "Usage: $0 [--json|--markdown]" >&2
+        exit 2
+        ;;
+esac
+if [ "$#" -gt 1 ]; then
+    echo "Usage: $0 [--json|--markdown]" >&2
+    exit 2
 fi
 
 # Get current date
@@ -209,28 +179,28 @@ for i in "${!REPOS[@]}"; do
     # Get repository info (stars, issues)
     if [ -n "$AUTH_TOKEN" ]; then
         REPO_URL="https://api.github.com/repos/$REPO"
-        REPO_RESPONSE=$(gh_curl "$REPO_URL" 2>/dev/null)
+        REPO_RESPONSE=$(gh_curl "$REPO_URL" 2>/dev/null || true)
         if echo "$REPO_RESPONSE" | grep -q "API rate limit exceeded"; then
             echo "Error: GitHub API rate limit exceeded. Set GITHUB_TOKEN." >&2
             exit 1
         fi
-        STARS=$(echo "$REPO_RESPONSE" | jq -r '.stargazers_count // "?"' 2>/dev/null)
-        ISSUES=$(echo "$REPO_RESPONSE" | jq -r '.open_issues_count // "?"' 2>/dev/null)
+        STARS=$(echo "$REPO_RESPONSE" | jq -r '.stargazers_count // "?"' 2>/dev/null || true)
+        ISSUES=$(echo "$REPO_RESPONSE" | jq -r '.open_issues_count // "?"' 2>/dev/null || true)
     else
         REPO_URL="https://api.github.com/repos/$REPO"
-        REPO_RESPONSE=$(curl -s "$REPO_URL" 2>/dev/null)
+        REPO_RESPONSE=$(curl -s "$REPO_URL" 2>/dev/null || true)
         if echo "$REPO_RESPONSE" | grep -q "API rate limit exceeded"; then
-            STAR_RAW=$(curl -s "https://r.jina.ai/http://github.com/$REPO" 2>/dev/null | grep -m1 "Star " | sed -n 's/.*Star[[:space:]]\\{1,\\}\\([0-9][0-9.,kKmM]*\\).*/\\1/p')
-            ISSUE_RAW=$(curl -s "https://r.jina.ai/http://github.com/$REPO/issues?q=is%3Aissue+is%3Aopen" 2>/dev/null | grep -m1 "Open[[:space:]]\\{1,\\}[0-9]" | sed -n 's/.*Open[[:space:]]\\{1,\\}\\([0-9][0-9.,kKmM]*\\).*/\\1/p')
+            STAR_RAW=$(curl -s "https://r.jina.ai/http://github.com/$REPO" 2>/dev/null | grep -m1 "Star " | sed -n 's/.*Star[[:space:]]\\{1,\\}\\([0-9][0-9.,kKmM]*\\).*/\\1/p' || true)
+            ISSUE_RAW=$(curl -s "https://r.jina.ai/http://github.com/$REPO/issues?q=is%3Aissue+is%3Aopen" 2>/dev/null | grep -m1 "Open[[:space:]]\\{1,\\}[0-9]" | sed -n 's/.*Open[[:space:]]\\{1,\\}\\([0-9][0-9.,kKmM]*\\).*/\\1/p' || true)
             STARS=$(normalize_count "$STAR_RAW")
             ISSUES=$(normalize_count "$ISSUE_RAW")
         else
-            STARS=$(echo "$REPO_RESPONSE" | jq -r '.stargazers_count // "?"' 2>/dev/null)
-            ISSUES=$(echo "$REPO_RESPONSE" | jq -r '.open_issues_count // "?"' 2>/dev/null)
+            STARS=$(echo "$REPO_RESPONSE" | jq -r '.stargazers_count // "?"' 2>/dev/null || true)
+            ISSUES=$(echo "$REPO_RESPONSE" | jq -r '.open_issues_count // "?"' 2>/dev/null || true)
         fi
-        if [ -z "$STARS" ]; then STARS="?"; fi
-        if [ -z "$ISSUES" ]; then ISSUES="?"; fi
     fi
+    if [ -z "$STARS" ]; then STARS="?"; fi
+    if [ -z "$ISSUES" ]; then ISSUES="?"; fi
 
     # Calculate ratio (using awk for portability - bc not always available)
     if [ "$STARS" != "?" ] && [ "$ISSUES" != "?" ] && [ "$STARS" -gt 0 ] 2>/dev/null; then
@@ -241,23 +211,7 @@ for i in "${!REPOS[@]}"; do
     fi
 
     # Get the default branch commits
-    if [ -n "$AUTH_TOKEN" ]; then
-        API_URL="https://api.github.com/repos/$REPO/commits?per_page=1"
-        RESPONSE=$(gh_curl "$API_URL" 2>/dev/null)
-        if echo "$RESPONSE" | grep -q "API rate limit exceeded"; then
-            echo "Error: GitHub API rate limit exceeded. Set GITHUB_TOKEN." >&2
-            exit 1
-        fi
-        LAST_COMMIT=$(echo "$RESPONSE" | jq -r 'if type=="array" then (.[0].commit.committer.date // empty) else empty end' 2>/dev/null || true)
-    else
-        ATOM_URL="https://github.com/$REPO/commits/HEAD.atom"
-        LAST_COMMIT=$(curl -s "$ATOM_URL" 2>/dev/null | grep -m1 "<updated>" | sed -e 's/.*<updated>//' -e 's/<\/updated>.*//')
-        if [ -z "$LAST_COMMIT" ]; then
-            API_URL="https://api.github.com/repos/$REPO/commits?per_page=1"
-            RESPONSE=$(curl -s "$API_URL" 2>/dev/null)
-            LAST_COMMIT=$(echo "$RESPONSE" | jq -r 'if type=="array" then (.[0].commit.committer.date // empty) else empty end' 2>/dev/null || true)
-        fi
-    fi
+    LAST_COMMIT=$(get_last_commit "$REPO")
     
     if [ -z "$LAST_COMMIT" ]; then
         LAST_COMMIT_DATE="Unknown"
@@ -266,11 +220,18 @@ for i in "${!REPOS[@]}"; do
         STATUS_EMOJI="?"
     else
         # Convert to epoch and calculate days
-        COMMIT_EPOCH=$(date -d "$LAST_COMMIT" +%s 2>/dev/null || date -j -f "%Y-%m-%dT%H:%M:%SZ" "$LAST_COMMIT" +%s 2>/dev/null)
-        DAYS_AGO=$(( (CURRENT_DATE - COMMIT_EPOCH) / 86400 ))
-        LAST_COMMIT_DATE=$(echo "$LAST_COMMIT" | cut -d'T' -f1)
-        STATUS=$(get_status $DAYS_AGO)
-        STATUS_EMOJI=$(get_status_emoji $DAYS_AGO)
+        COMMIT_EPOCH=$(date -d "$LAST_COMMIT" +%s 2>/dev/null || date -j -f "%Y-%m-%dT%H:%M:%SZ" "$LAST_COMMIT" +%s 2>/dev/null || true)
+        if ! [[ "$COMMIT_EPOCH" =~ ^[0-9]+$ ]]; then
+            LAST_COMMIT_DATE="Unknown"
+            DAYS_AGO="?"
+            STATUS="?"
+            STATUS_EMOJI="?"
+        else
+            DAYS_AGO=$(( (CURRENT_DATE - COMMIT_EPOCH) / 86400 ))
+            LAST_COMMIT_DATE=$(echo "$LAST_COMMIT" | cut -d'T' -f1)
+            STATUS=$(get_status $DAYS_AGO)
+            STATUS_EMOJI=$(get_status_emoji $DAYS_AGO)
+        fi
     fi
     
     # Output based on format

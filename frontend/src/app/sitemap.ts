@@ -13,6 +13,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const documents = getAllDocuments();
   const articles = getAllArticles();
   const currentDate = new Date();
+  const lastModifiedFor = (date: string | undefined) => {
+    const parsed = date ? new Date(date) : currentDate;
+    return Number.isNaN(parsed.getTime()) ? currentDate : parsed;
+  };
 
   // Static pages with high priority
   const staticRoutes: MetadataRoute.Sitemap = [
@@ -68,24 +72,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // Article pages - high priority for SEO/AEO content
   const articleRoutes: MetadataRoute.Sitemap = articles.map((article) => {
-    let lastModified = currentDate;
-    if (article.lastUpdated) {
-      try {
-        const parsedDate = new Date(article.lastUpdated);
-        if (!isNaN(parsedDate.getTime())) {
-          lastModified = parsedDate;
-        }
-      } catch {
-        // Keep default date if parsing fails
-      }
-    }
-
     // Comparison articles get higher priority
     const priority = article.category === 'comparison' ? 0.9 : 0.85;
 
     return {
       url: `${baseUrl}/articles/${article.slug}/`,
-      lastModified,
+      lastModified: lastModifiedFor(article.lastUpdated),
       changeFrequency: 'monthly' as const,
       priority,
     };
@@ -93,18 +85,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // Document pages - these have substantial unique content
   const documentRoutes: MetadataRoute.Sitemap = documents.map((doc) => {
-    let lastModified = currentDate;
-    if (doc.lastUpdated) {
-      try {
-        const parsedDate = new Date(doc.lastUpdated);
-        if (!isNaN(parsedDate.getTime())) {
-          lastModified = parsedDate;
-        }
-      } catch {
-        // Keep default date if parsing fails
-      }
-    }
-
     // Higher priority for comparison tables, lower for other docs
     const isComparisonTable = ['software-wallets', 'hardware-wallets', 'crypto-cards', 'ramps', 'qr-payments', 'perp-dexes', 'lending', 'launchpads', 'prediction-markets'].includes(doc.slug);
 
@@ -113,45 +93,27 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
     return {
       url: `${baseUrl}/docs/${doc.slug}/`,
-      lastModified,
+      lastModified: lastModifiedFor(doc.lastUpdated),
       changeFrequency,
       priority: isComparisonTable ? 0.9 : 0.7,
     };
   });
 
   const { software, hardware, cards, ramps, qrPayments } = getAllWalletData();
-  const walletRoutes: MetadataRoute.Sitemap = [
-    ...software.map(wallet => ({
-      url: `${baseUrl}/wallets/software/${wallet.id}/`,
-      lastModified: currentDate,
-      changeFrequency: 'weekly' as const,
-      priority: 0.7,
-    })),
-    ...hardware.map(wallet => ({
-      url: `${baseUrl}/wallets/hardware/${wallet.id}/`,
-      lastModified: currentDate,
-      changeFrequency: 'weekly' as const,
-      priority: 0.7,
-    })),
-    ...cards.map(wallet => ({
-      url: `${baseUrl}/wallets/cards/${wallet.id}/`,
-      lastModified: currentDate,
-      changeFrequency: 'weekly' as const,
-      priority: 0.6,
-    })),
-    ...ramps.map(wallet => ({
-      url: `${baseUrl}/wallets/ramps/${wallet.id}/`,
-      lastModified: currentDate,
-      changeFrequency: 'weekly' as const,
-      priority: 0.6,
-    })),
-    ...qrPayments.map(wallet => ({
-      url: `${baseUrl}/wallets/qr-payments/${wallet.id}/`,
-      lastModified: currentDate,
-      changeFrequency: 'weekly' as const,
-      priority: 0.6,
-    })),
-  ];
+  const walletRoutes = (
+    [
+      ['software', software, 0.7],
+      ['hardware', hardware, 0.7],
+      ['cards', cards, 0.6],
+      ['ramps', ramps, 0.6],
+      ['qr-payments', qrPayments, 0.6],
+    ] as const
+  ).flatMap(([type, items, priority]) => items.map(wallet => ({
+    url: `${baseUrl}/wallets/${type}/${wallet.id}/`,
+    lastModified: currentDate,
+    changeFrequency: 'weekly' as const,
+    priority,
+  })));
 
   return [
     ...staticRoutes,

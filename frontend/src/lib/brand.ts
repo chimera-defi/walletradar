@@ -48,7 +48,6 @@ function getPreset(): BrandPreset {
 }
 
 interface BrandProfile {
-  profileId: string;
   displayName: string;
   shortName: string;
   baseUrl: string;
@@ -70,7 +69,6 @@ function resolveBrand(): BrandProfile {
   const baseUrl = normalizeBaseUrl(process.env.NEXT_PUBLIC_BASE_URL || preset.baseUrl);
 
   return {
-    profileId: (process.env.NEXT_PUBLIC_BRAND_PROFILE || DEFAULT_PRESET).toLowerCase(),
     displayName,
     shortName,
     baseUrl,

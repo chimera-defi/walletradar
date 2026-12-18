@@ -19,10 +19,6 @@ import { cn } from '@/lib/utils';
 import { SearchItem, SearchResultType, searchItems } from '@/lib/search-data';
 import { trackSearch } from '@/lib/analytics';
 
-interface SiteSearchProps {
-  searchData?: SearchItem[];
-}
-
 const typeIcons: Record<SearchResultType, React.ReactNode> = {
   wallet: <Wallet className="h-4 w-4" />,
   doc: <FileText className="h-4 w-4" />,
@@ -57,9 +53,9 @@ const categoryIcons: Record<string, React.ReactNode> = {
   ramps: <ArrowUpDown className="h-3 w-3" />,
 };
 
-export function SiteSearch({ searchData: initialData = [] }: SiteSearchProps) {
-  const [searchData, setSearchData] = useState<SearchItem[]>(initialData);
-  const [indexState, setIndexState] = useState<'idle' | 'loading' | 'ready' | 'error'>(initialData.length ? 'ready' : 'idle');
+export function SiteSearch() {
+  const [searchData, setSearchData] = useState<SearchItem[]>([]);
+  const [indexState, setIndexState] = useState<'idle' | 'loading' | 'ready' | 'error'>('idle');
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);

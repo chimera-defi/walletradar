@@ -401,7 +401,7 @@ async function main() {
     console.log('\n\n📊 VERIFICATION SUMMARY');
     console.log('========================\n');
     
-    for (const [key, result] of Object.entries(results)) {
+    for (const result of Object.values(results)) {
       if (!result) continue;
       
       console.log(`\n## ${result.name}`);

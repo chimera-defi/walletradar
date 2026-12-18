@@ -8,6 +8,7 @@ import { ProductLink } from '@/components/ProductLink';
 import { AttributeChips, cardAttributeViews, walletAttributeViews } from '@/components/AttributeBadges';
 import Link from 'next/link';
 import { Tooltip, HeaderTooltip } from '@/components/Tooltip';
+import { TABLE_METHOD_LINKS, getWalletDetailHref } from '@/lib/wallet-links';
 import {
   softwareWalletTooltips,
   hardwareWalletTooltips,
@@ -19,8 +20,6 @@ import type { CryptoCard, HardwareWallet, Ramp, SoftwareWallet, WalletData } fro
 import {
   METHODOLOGY_TOOLTIP_LABEL,
   DETAILS_TOOLTIP_LABEL,
-  TABLE_METHOD_LINKS,
-  getWalletDetailHref,
   buildScoreTooltip,
   calculateMedianScore,
   Badge,
@@ -36,8 +35,6 @@ import {
   FeatureIndicator,
   WalletItemCard,
 } from '@/components/WalletBadges';
-
-export type { CryptoCard, HardwareWallet, Ramp, SoftwareWallet, WalletData };
 
 type SelectableItemProps = {
   isSelected: boolean;

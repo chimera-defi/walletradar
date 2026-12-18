@@ -8,7 +8,6 @@ import { Github, Twitter } from './BrandIcons';
 import { cn } from '@/lib/utils';
 import { ThemeToggle } from './ThemeToggle';
 import { SiteSearch } from './SiteSearch';
-import type { SearchItem } from '@/lib/search-data';
 import { trackOutboundLink } from '@/lib/analytics';
 import { appendUtm, brand } from '@/lib/brand';
 
@@ -28,10 +27,6 @@ const navItems = [
   { href: '/docs', label: 'Docs' },
 ];
 
-interface NavigationProps {
-  searchData?: SearchItem[];
-}
-
 function isActive(pathname: string, href: string) {
   const path = pathname.replace(/\/+$/, '') || '/';
   if (href === '/') return path === '/';
@@ -39,7 +34,7 @@ function isActive(pathname: string, href: string) {
   return path === href || path.startsWith(`${href}/`);
 }
 
-export function Navigation({ searchData = [] }: NavigationProps) {
+export function Navigation() {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -76,7 +71,7 @@ export function Navigation({ searchData = [] }: NavigationProps) {
           {/* Right side actions */}
           <div className="flex items-center sm:space-x-2">
             {/* Site-wide search */}
-            <SiteSearch searchData={searchData} />
+            <SiteSearch />
 
             <ThemeToggle />
 

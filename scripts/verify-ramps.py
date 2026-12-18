@@ -56,6 +56,8 @@ def normalise_host(url: str) -> str:
         host = (urlparse(url).hostname or "").lower().rstrip(".")
     except ValueError:
         return ""
+    if any(ch.isspace() for ch in host):
+        return ""
     return host[4:] if host.startswith("www.") else host
 
 

@@ -8,7 +8,7 @@
  * Usage: bun run generate-og
  */
 
-const { createCanvas, registerFont } = require('canvas');
+const { createCanvas } = require('canvas');
 const fs = require('fs');
 const path = require('path');
 const { splitRow, parseTable, stripMarkdown } = require('../src/lib/table-parse.js');
