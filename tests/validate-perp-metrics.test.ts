@@ -224,6 +224,24 @@ describe('validate_perp_metrics', () => {
     expect(v.checkTable(fs.readFileSync('data/tables/PERP_DEXES.md', 'utf8'), data, results)).toEqual([]);
     expect(results.find((r: any) => r.venue === 'Vest Markets').volume_24h.state).toBe('UNCONFIRMED');
   });
+  // Regression: an independent comparator must be eligible before it can confirm or conflict.
+  it.each([
+    ['non-finite value', { value: null }],
+    ['negative value', { value: -50e6 }],
+    ['empty source', { source: '  ', value: 30e6 }],
+    ['same source after normalization', { source: ' S ' }],
+    ['stale observation', { observed_at: '2026-12-04T05:00:00Z', value: 30e6 }],
+    ['invalid observation date', { observed_at: '2026-12-06T~live', value: 30e6 }],
+    ['skew over 60m despite timestamp_matched', { observed_at: '2026-12-06T04:00:00Z' }],
+  ] as Array<[string, Record<string, unknown>]>)('ineligible comparator (%s) warns only, never VERIFIED or CONFLICTING', (_name, over) => {
+    const independent = { volume_24h: { value: 95e6, observed_at: '2026-12-06T05:50:00Z', source: 'i', timestamp_matched: true, ...over } };
+    const r = v.validateMetric(rec({ independent }), 'volume_24h', NOW);
+    expect(r.state).toBe('ESTIMATED');
+    expect(r.state).not.toBe('VERIFIED');
+    expect(r.state).not.toBe('CONFLICTING');
+    expect(r.issues.length).toBeGreaterThan(0);
+    expect(r.issues.every((i: string) => i.startsWith('WARN'))).toBe(true);
+  });
 });
 
 
