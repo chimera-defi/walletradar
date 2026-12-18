@@ -105,6 +105,7 @@ describe('real catalog after the 2026-12-11 audit', () => {
       'plutus-card': { score: 68, rec: 'recommended' },
       'kast': { score: 61, rec: 'situational' },
       'nummus-wallet-card': { score: 51, rec: 'avoid' },
+      'coinjar-card': { score: 58, rec: 'avoid', est: { kind: 'uncomputable', reason: 'USD value of rewards points not verified' } },
     };
     const bandMoves = new Set(['coinbase-card']);
     for (const old of baseline) {
