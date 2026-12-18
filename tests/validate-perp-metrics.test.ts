@@ -33,6 +33,18 @@ describe('validate_perp_metrics', () => {
     expect(v.validateMetric(rec({ independent: ind(30e6, true) }), 'volume_24h', NOW).state).toBe('CONFLICTING');
     expect(v.validateMetric(rec({ independent: ind(95e6, true) }), 'volume_24h', NOW).state).toBe('VERIFIED');
   });
+  it('requires time precision to confirm or contradict an intraday quote', () => {
+    const state = (primary: string, other: string, value = 95e6) => v.validateMetric(rec({
+      volume_24h: vol(100e6, primary),
+      independent: { volume_24h: { value, observed_at: other, source: 'i', timestamp_matched: true } },
+    }), 'volume_24h', NOW).state;
+    for (const value of [95e6, 30e6]) {
+      expect(state('2026-12-06', '2026-12-06T05:50:00Z', value)).toBe('ESTIMATED');
+      expect(state('2026-12-06T05:45:00Z', '2026-12-06', value)).toBe('ESTIMATED');
+    }
+    expect(state('2026-12-06T05:45:00Z', '2026-12-06T04:45:00Z')).toBe('VERIFIED');
+    expect(state('2026-12-06T05:45:00Z', '2026-12-06T04:44:59Z')).toBe('ESTIMATED');
+  });
   it('rejects non-finite and negative metric values', () => {
     for (const value of [Infinity, -Infinity, NaN, -1]) {
       expect(v.validateMetric(rec({ open_interest: oi(value) }), 'open_interest', NOW).state, String(value)).toBe('UNCONFIRMED');
