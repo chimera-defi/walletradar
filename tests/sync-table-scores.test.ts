@@ -62,3 +62,29 @@ it('rejects a header with no separator instead of silently reporting zero rows',
     expect(fs.readFileSync(file, 'utf8')).toBe(`${header}\n${badSep}\n`);
   }
 });
+// Two generated blocks share HARDWARE_WALLETS_DETAILS.md: the companies block used to be
+// built from the file on disk, so its write dropped the snapshot block written just before it.
+it('one --write pass leaves every generated block in sync, also where two share a file', () => {
+  const { execFileSync, spawnSync } = require('node:child_process');
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'sync-all-'));
+  const repo = path.resolve(__dirname, '..');
+  for (const dir of ['scripts', 'frontend/src/lib', 'data']) {
+    fs.cpSync(path.join(repo, dir), path.join(root, dir), { recursive: true });
+  }
+  // Make both generated blocks of the hardware details page stale, so one pass must rewrite both.
+  const details = path.join(root, 'data', 'tables', 'HARDWARE_WALLETS_DETAILS.md');
+  let text = fs.readFileSync(details, 'utf8');
+  for (const name of ['SNAPSHOT', 'COMPANIES']) {
+    const start = `<!-- GENERATED_HARDWARE_${name}_START -->`;
+    const end = `<!-- GENERATED_HARDWARE_${name}_END -->`;
+    expect(text).toContain(start);
+    text = text.slice(0, text.indexOf(start)) + `${start}\nstale\n${end}` + text.slice(text.indexOf(end) + end.length);
+  }
+  fs.writeFileSync(details, text);
+  const script = path.join(root, 'scripts', 'sync_table_scores.js');
+  const asOf = ['--as-of', '2026-12-18T00:00:00Z'];
+  execFileSync(process.execPath, [script, '--write', ...asOf], { encoding: 'utf8' });
+  const check = spawnSync(process.execPath, [script, ...asOf], { encoding: 'utf8' });
+  expect(check.stdout).not.toContain('drift');
+  expect(check.status).toBe(0);
+});

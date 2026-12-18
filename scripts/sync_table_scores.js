@@ -379,18 +379,20 @@ function processTable(config, { write = false, asOf = new Date() } = {}) {
   };
 }
 
-function processDetailSnapshots(tableResults, { write = false } = {}) {
+// pending: file -> content already produced this pass, so two blocks in one file build on each other.
+function processDetailSnapshots(tableResults, { write = false, pending = new Map() } = {}) {
   return Object.entries(DETAIL_SNAPSHOT_CONFIGS).map(([label, config]) => {
     const tableResult = tableResults.find((result) => result.label === label);
     if (!tableResult) {
       throw new Error(`Could not find table result for ${label}`);
     }
 
-    const original = fs.readFileSync(config.file, 'utf8');
+    const original = pending.has(config.file) ? pending.get(config.file) : fs.readFileSync(config.file, 'utf8');
     const nextBlock = config.build(tableResult.processedRows);
     const next = syncMethodologyVersionMentions(
       replaceGeneratedBlock(original, config.startMarker, config.endMarker, nextBlock)
     );
+    pending.set(config.file, next);
     const changed = next !== original;
 
     if (changed && write) {
@@ -407,16 +409,17 @@ function processDetailSnapshots(tableResults, { write = false } = {}) {
   });
 }
 
-function processDetailDerivedBlocks(tableResults, { write = false } = {}) {
+function processDetailDerivedBlocks(tableResults, { write = false, pending = new Map() } = {}) {
   return Object.entries(DETAIL_DERIVED_BLOCK_CONFIGS).map(([label, config]) => {
     const tableResult = tableResults.find((result) => result.label === label);
     if (!tableResult) {
       throw new Error(`Could not find table result for derived block ${label}`);
     }
 
-    const original = fs.readFileSync(config.file, 'utf8');
+    const original = pending.has(config.file) ? pending.get(config.file) : fs.readFileSync(config.file, 'utf8');
     const nextBlock = config.build(tableResult.processedRows);
     const next = replaceGeneratedBlock(original, config.startMarker, config.endMarker, nextBlock);
+    pending.set(config.file, next);
     const changed = next !== original;
 
     if (changed && write) {
@@ -434,15 +437,18 @@ function processDetailDerivedBlocks(tableResults, { write = false } = {}) {
 }
 
 function processAllTables(options = {}) {
-  const readOnly = { ...options, write: false };
+  const pending = new Map();
+  const readOnly = { ...options, write: false, pending };
   const tableResults = TABLE_CONFIGS.map((config) => processTable(config, readOnly));
   const detailResults = processDetailSnapshots(tableResults, readOnly);
   const detailDerivedResults = processDetailDerivedBlocks(tableResults, readOnly);
   const results = [...tableResults, ...detailResults, ...detailDerivedResults];
   if (options.write) {
-    for (const result of results) {
-      if (result.changed) fs.writeFileSync(result.file, result.content);
-    }
+    // Write each changed file once, with the last content produced for it, which holds every block.
+    const finalContent = new Map();
+    for (const result of results) finalContent.set(result.file, result.content);
+    const changedFiles = new Set(results.filter((result) => result.changed).map((result) => result.file));
+    for (const file of changedFiles) fs.writeFileSync(file, finalContent.get(file));
   }
   return results;
 }
