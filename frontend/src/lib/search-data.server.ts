@@ -78,13 +78,14 @@ const faqItems = [
  * This runs at build time via the component's data loading
  */
 function generateSearchData(): SearchItem[] {
-  const items: SearchItem[] = [];
-
-  // Add wallet data
   const { software, hardware, cards, ramps } = getAllWalletData();
+  const documents = [...getAllDocuments()];
+  const glossary = getGlossaryDocument();
+  if (glossary) documents.push(glossary);
+  const articles = getAllArticles();
 
-  software.forEach((wallet) => {
-    items.push({
+  return [
+    ...software.map((wallet): SearchItem => ({
       id: `software-${wallet.id}`,
       title: wallet.name,
       description: wallet.bestFor || 'Software wallet',
@@ -94,11 +95,8 @@ function generateSearchData(): SearchItem[] {
       url: `/wallets/software/${wallet.id}`,
       score: wallet.score,
       tags: ['software', 'wallet', ...(wallet.accountTypes || [])],
-    });
-  });
-
-  hardware.forEach((wallet) => {
-    items.push({
+    })),
+    ...hardware.map((wallet): SearchItem => ({
       id: `hardware-${wallet.id}`,
       title: wallet.name,
       description: `Hardware wallet - ${wallet.priceText || 'Price varies'}`,
@@ -108,11 +106,8 @@ function generateSearchData(): SearchItem[] {
       url: `/wallets/hardware/${wallet.id}`,
       score: wallet.score,
       tags: ['hardware', 'wallet', 'cold storage'],
-    });
-  });
-
-  cards.forEach((card) => {
-    items.push({
+    })),
+    ...cards.map((card): SearchItem => ({
       id: `card-${card.id}`,
       title: card.name,
       description: card.bestFor || `${card.cardType} crypto card`,
@@ -122,11 +117,8 @@ function generateSearchData(): SearchItem[] {
       url: `/wallets/cards/${card.id}`,
       score: card.score,
       tags: ['card', 'crypto card', card.cardType],
-    });
-  });
-
-  ramps.forEach((ramp) => {
-    items.push({
+    })),
+    ...ramps.map((ramp): SearchItem => ({
       id: `ramp-${ramp.id}`,
       title: ramp.name,
       description: ramp.bestFor || `${ramp.rampType} service`,
@@ -136,15 +128,8 @@ function generateSearchData(): SearchItem[] {
       url: `/wallets/ramps/${ramp.id}`,
       score: ramp.score,
       tags: ['ramp', ramp.rampType],
-    });
-  });
-
-  // Add documentation
-  const documents = [...getAllDocuments()];
-  const glossary = getGlossaryDocument();
-  if (glossary) documents.push(glossary);
-  documents.forEach((doc) => {
-    items.push({
+    })),
+    ...documents.map((doc): SearchItem => ({
       id: `doc-${doc.slug}`,
       title: doc.title,
       description: doc.description,
@@ -153,13 +138,8 @@ function generateSearchData(): SearchItem[] {
       category: doc.category,
       url: doc.slug === 'glossary' ? '/glossary' : `/docs/${doc.slug}`,
       tags: [doc.category, 'documentation'],
-    });
-  });
-
-  // Add articles
-  const articles = getAllArticles();
-  articles.forEach((article) => {
-    items.push({
+    })),
+    ...articles.map((article): SearchItem => ({
       id: `article-${article.slug}`,
       title: article.title,
       description: article.description,
@@ -168,12 +148,8 @@ function generateSearchData(): SearchItem[] {
       category: article.category,
       url: `/articles/${article.slug}`,
       tags: article.tags || [article.category],
-    });
-  });
-
-  // Add FAQ items
-  faqItems.forEach((faq, index) => {
-    items.push({
+    })),
+    ...faqItems.map((faq, index): SearchItem => ({
       id: `faq-${index}`,
       title: faq.question,
       description: faq.answer.slice(0, 150) + '...',
@@ -182,10 +158,8 @@ function generateSearchData(): SearchItem[] {
       category: faq.category,
       url: `/#faq`,
       tags: ['faq', faq.category],
-    });
-  });
-
-  return items;
+    })),
+  ];
 }
 
 /**
