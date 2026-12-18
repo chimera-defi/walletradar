@@ -35,9 +35,10 @@ function usd(n) {
   if (n === null || n === undefined || Number.isNaN(n)) return '-';
   const a = Math.abs(n);
   const f = (v, s) => `~$${Number(v.toFixed(v >= 100 ? 0 : v >= 10 ? 1 : 2))}${s}`;
-  if (a >= 1e9) return f(n / 1e9, 'B');
-  if (a >= 1e6) return f(n / 1e6, 'M');
-  if (a >= 1e3) return f(n / 1e3, 'K');
+  // Switch unit at 999.5 of the unit below, so a value that rounds to 1000 reads ~$1M, not ~$1000K.
+  if (a >= 999.5e6) return f(n / 1e9, 'B');
+  if (a >= 999.5e3) return f(n / 1e6, 'M');
+  if (a >= 999.5) return f(n / 1e3, 'K');
   return a === 0 ? '$0' : `~$${Math.round(n)}`;
 }
 
@@ -65,18 +66,14 @@ async function fetchVenue(slug) {
   };
 }
 
-async function main() {
-  const out = { as_of: new Date().toISOString(), source: 'https://api.llama.fi (DefiLlama)', venues: {} };
-  for (const [name, slug] of Object.entries(SLUGS)) {
-    // Any failure (including 429/403) aborts before anything is written, so a good table is never overwritten.
-    out.venues[name] = await fetchVenue(slug);
-  }
+/** Add the metric columns to the venue table and fill each venue's cells; a venue with no data gets dashes. */
+function patchTable(md, venues, day) {
   const cells = (m) =>
     m
       ? [usd(m.vol24h), usd(m.vol30d), usd(m.volAll), m.listedAt ? month(m.listedAt) : '-', raiseText(m.raises)]
       : ['-', '-', '-', '-', '-'];
 
-  const lines = fs.readFileSync(MD, 'utf8').split('\n').map((line) => {
+  const lines = md.split('\n').map((line) => {
     if (line.startsWith('| Venue |')) return line.includes(COLS[0]) ? line : `${line} ${COLS.join(' | ')} |`;
     if (line.startsWith('|---')) {
       return line.includes('|--------|--') && line.split('|').length > 8
@@ -86,16 +83,23 @@ async function main() {
     const m = line.match(/^\| \[\*\*([^*]+)\*\*\]/);
     if (!m) return line;
     const base = line.replace(/\|\s*$/, '').split(' | ').slice(0, 6).map((c) => c.trim());
-    return `${base.join(' | ')} | ${cells(out.venues[m[1]]).join(' | ')} |`;
+    return `${base.join(' | ')} | ${cells(venues[m[1]]).join(' | ')} |`;
   });
 
-  const day = out.as_of.slice(0, 10);
   const note = `> **Metrics:** Vol is trading volume and Listed is the month DefiLlama first listed the venue. Both, and the latest raise, come from [DefiLlama](https://defillama.com/protocols/prediction%20market) as of ${day}. A dash means the value is not available from DefiLlama for that venue. Volume is DefiLlama's figure and may differ from the venue's own.`;
-  let md = lines.join('\n');
-  md = /^> \*\*Metrics:\*\*/m.test(md)
-    ? md.replace(/^> \*\*Metrics:\*\*.*$/m, note)
-    : md.replace(/(\n> Facts were read[^\n]*\n)/, `$1\n${note}\n`);
+  const out = lines.join('\n');
+  return /^> \*\*Metrics:\*\*/m.test(out)
+    ? out.replace(/^> \*\*Metrics:\*\*.*$/m, note)
+    : out.replace(/(\n> Facts were read[^\n]*\n)/, `$1\n${note}\n`);
+}
 
+async function main() {
+  const out = { as_of: new Date().toISOString(), source: 'https://api.llama.fi (DefiLlama)', venues: {} };
+  for (const [name, slug] of Object.entries(SLUGS)) {
+    // Any failure (including 429/403) aborts before anything is written, so a good table is never overwritten.
+    out.venues[name] = await fetchVenue(slug);
+  }
+  const md = patchTable(fs.readFileSync(MD, 'utf8'), out.venues, out.as_of.slice(0, 10));
   if (process.argv.includes('--dry')) {
     console.log(md);
     return;
@@ -104,7 +108,10 @@ async function main() {
   fs.writeFileSync(MD, md);
 }
 
-main().catch((e) => {
-  console.error(e);
-  process.exit(1);
-});
+if (require.main === module) {
+  main().catch((e) => {
+    console.error(e);
+    process.exit(1);
+  });
+}
+module.exports = { usd, month, raiseText, get, fetchVenue, patchTable, SLUGS, COLS };
