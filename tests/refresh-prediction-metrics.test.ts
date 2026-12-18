@@ -62,6 +62,14 @@ describe('refresh_prediction_metrics: patchTable', () => {
     expect(md).toMatch(/> Facts were read on December 10, 2026\.\n\n> \*\*Metrics:\*\*.* as of 2026-12-18\./);
   });
 
+  it('preserves expanded and unrelated Markdown dividers regardless of dash widths', () => {
+    const prefix = '| A | B |\n|---|---|\n| 1 | 2 |\n\n';
+    const expanded = r.patchTable(TABLE, { Polymarket: polymarket }, '2026-12-18');
+    const divider = '|' + Array(11).fill('---').join('|') + '|';
+    const input = prefix + expanded.replace(/^\|---.*$/m, divider);
+    expect(r.patchTable(input, { Polymarket: polymarket }, '2026-12-18')).toBe(input);
+  });
+
   it('is stable on a table it already patched: replaces cells and the note date only', () => {
     const once = r.patchTable(TABLE, { Polymarket: polymarket }, '2026-12-18');
     const twice = r.patchTable(once, { Polymarket: { ...polymarket, vol24h: 5 } }, '2026-12-19');

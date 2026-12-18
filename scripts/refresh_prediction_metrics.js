@@ -73,12 +73,13 @@ function patchTable(md, venues, day) {
       ? [usd(m.vol24h), usd(m.vol30d), usd(m.volAll), m.listedAt ? month(m.listedAt) : '-', raiseText(m.raises)]
       : ['-', '-', '-', '-', '-'];
 
-  const lines = md.split('\n').map((line) => {
+  const lines = md.split('\n').map((line, i, all) => {
     if (line.startsWith('| Venue |')) return line.includes(COLS[0]) ? line : `${line} ${COLS.join(' | ')} |`;
-    if (line.startsWith('|---')) {
-      return line.includes('|--------|--') && line.split('|').length > 8
-        ? line
-        : `${line}${COLS.map((c) => '-'.repeat(c.length + 2)).join('|')}|`;
+    if (/^\|(?:\s*:?-{3,}:?\s*\|)+\s*$/.test(line)) {
+      const header = all[i - 1] || '';
+      if (!header.startsWith('| Venue |') || header.includes(COLS[0])) return line;
+      if (line.trimEnd().split('|').length !== header.trimEnd().split('|').length) return line;
+      return `${line.trimEnd()}${COLS.map((c) => '-'.repeat(c.length + 2)).join('|')}|`;
     }
     const m = line.match(/^\| \[\*\*([^*]+)\*\*\]/);
     if (!m) return line;
