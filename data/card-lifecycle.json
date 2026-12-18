@@ -22,6 +22,7 @@
     "etherfi-cash": "Tier, currency and effective date required",
     "wayex-au": "Recurring cashback not verified",
     "wayex-usd": "Recurring cashback not verified",
-    "reap": "Recurring cashback not verified; welcome offer excluded"
+    "reap": "Recurring cashback not verified; welcome offer excluded",
+    "coinjar-card": "USD value of rewards points not verified"
   }
 }

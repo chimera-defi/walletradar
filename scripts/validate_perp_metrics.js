@@ -47,6 +47,30 @@ function skewMinutes(a, b) {
 const rel = (v, ref) => Math.abs(v - ref) / ref;
 const finiteNonNegative = (v) => typeof v === 'number' && Number.isFinite(v) && v >= 0;
 
+/** Source identity for independence: trimmed, lowercased, inner whitespace collapsed. */
+const normSource = (s) => (typeof s === 'string' ? s.trim().toLowerCase().replace(/\s+/g, ' ') : '');
+
+/**
+ * The one independent comparator used by both confirmation and hard divergence.
+ * Eligible only for a finite nonnegative value from a nonempty, distinct source with a
+ * timely valid observation, an asserted timestamp match and at most 60 minutes of skew.
+ */
+function independentComparator(m, ind, now) {
+  if (!ind) return null;
+  const problems = [];
+  if (!finiteNonNegative(ind.value)) problems.push('value is not finite and nonnegative');
+  const source = normSource(ind.source);
+  if (!source) problems.push('source is empty');
+  else if (source === normSource(m.source)) problems.push(`source "${ind.source}" is not independent`);
+  const at = span(ind.observed_at);
+  if (!at) problems.push(`observed_at "${ind.observed_at}" is not a date`);
+  else if ((now - at[1]) / 3600000 > T.staleHours) problems.push(`observation is older than ${T.staleHours}h`);
+  else if (at[0] - now > T.clockMs) problems.push('observation is future-dated');
+  if (!ind.timestamp_matched) problems.push('timestamp is not matched');
+  else if (skewMinutes(m.observed_at, ind.observed_at) > T.skewMinutes) problems.push(`timestamps skew more than ${T.skewMinutes}m`);
+  return problems.length ? { eligible: false, reason: problems.join('; ') } : { eligible: true, value: ind.value, source: ind.source };
+}
+
 /** Validate one metric. rec = venue record; key = 'open_interest' | 'volume_24h'. Returns { state, issues }. */
 function validateMetric(rec, key, now, { previous } = {}) {
   if (!rec || typeof rec !== 'object') return { state: 'UNCONFIRMED', issues: ['FAIL missing venue record'] };
@@ -59,11 +83,9 @@ function validateMetric(rec, key, now, { previous } = {}) {
     return { state: 'UNCONFIRMED', issues: ['FAIL missing or invalid value, observed_at, source or window'] };
   }
   const ind = rec.independent && rec.independent[key];
-  const indInvalid = !!(ind && !finiteNonNegative(ind.value));
-  const indValue = ind && !indInvalid ? ind.value : null;
-  // Confirmed needs agreement AND a matched, fresh independent timestamp; a stale or unmatched value only warns.
-  const indAt = ind && span(ind.observed_at);
-  const confirmed = !!(ind && indValue !== null && ind.timestamp_matched && indAt && (now - indAt[1]) / 3600000 <= T.staleHours && indAt[0] - now <= T.clockMs && rel(m.value, indValue) <= T.divWarn);
+  // One eligible independent comparator gates both confirmation and hard divergence.
+  const comparator = independentComparator(m, ind, now);
+  const confirmed = !!(comparator && comparator.eligible && rel(m.value, comparator.value) <= T.divWarn);
   const at = span(m.observed_at);
   if (!at) fail('UNCONFIRMED', `observed_at "${m.observed_at}" is not a date`);
   else if (at[0] - now > T.clockMs) fail('UNCONFIRMED', `observed_at "${m.observed_at}" is in the future`);
@@ -78,13 +100,14 @@ function validateMetric(rec, key, now, { previous } = {}) {
     if (r > T.ratioFail && !confirmed) fail('UNCONFIRMED', `volume/OI ${r.toFixed(0)}x > ${T.ratioFail}x without independent confirmation`);
     else if (r > T.ratioWarn) warn(`volume/OI ${r.toFixed(0)}x > ${T.ratioWarn}x`);
   }
-  if (ind) {
-    if (indInvalid) {
-      warn('independent value is missing or not a finite non-negative number');
+  if (comparator) {
+    if (!comparator.eligible) {
+      if (!finiteNonNegative(ind.value)) warn('independent value is missing or not a finite non-negative number');
+      else warn(`independent comparator ignored: ${comparator.reason}`);
     } else {
-      const d = rel(m.value, indValue);
-      if (d > T.divFail && ind.timestamp_matched) fail('CONFLICTING', `diverges ${(d * 100).toFixed(0)}% from ${ind.source}`);
-      else if (d > T.divWarn) warn(`diverges ${(d * 100).toFixed(0)}% from ${ind.source}${ind.timestamp_matched ? '' : ' (not timestamp-matched, so warn only)'}`);
+      const d = rel(m.value, comparator.value);
+      if (d > T.divFail) fail('CONFLICTING', `diverges ${(d * 100).toFixed(0)}% from ${comparator.source}`);
+      else if (d > T.divWarn) warn(`diverges ${(d * 100).toFixed(0)}% from ${comparator.source}`);
     }
   }
   if (previous && previous.value > 0) {
