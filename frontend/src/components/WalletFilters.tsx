@@ -12,6 +12,7 @@ import {
   Check,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { applyRangeFilter, countActiveFilters } from '@/lib/wallet-filter-state';
 
 // Types matching wallet-data.ts (client-side version)
 export interface FilterState {
@@ -397,32 +398,7 @@ export function WalletFilters({
     onFiltersChange(initialFilterState);
   }, [onFiltersChange]);
 
-  const activeFilterCount = useMemo(() => {
-    let count = 0;
-    if (filters.search) count++;
-    if (filters.minScore > 0) count++;
-    if (filters.maxScore < 100) count++;
-    if (filters.recommendation.length) count++;
-    if (filters.platforms.length) count++;
-    if (filters.license.length) count++;
-    if (filters.features.length) count++;
-    if (filters.accountTypes.length) count++;
-    if (filters.active.length) count++;
-    if (filters.funding.length) count++;
-    if (filters.airGap !== null) count++;
-    if (filters.secureElement !== null) count++;
-    if (filters.openSource.length) count++;
-    if (filters.connectivity.length) count++;
-    if (filters.cardType.length) count++;
-    if (filters.custody.length) count++;
-    if (filters.cardStatus.length) count++;
-    if (filters.verification.length) count++;
-    if (filters.region.length) count++;
-    if (filters.businessSupport !== null) count++;
-    if (filters.noAnnualFee !== null) count++;
-    if (filters.cashBackMin > 0) count++;
-    return count;
-  }, [filters]);
+  const activeFilterCount = useMemo(() => countActiveFilters(filters), [filters]);
 
   const sortOptions = SORT_OPTIONS[type];
 
@@ -529,10 +505,7 @@ export function WalletFilters({
               min={0}
               max={100}
               value={[filters.minScore, filters.maxScore]}
-              onChange={([min, max]) => {
-                updateFilter('minScore', min);
-                updateFilter('maxScore', max);
-              }}
+              onChange={([min, max]) => onFiltersChange(applyRangeFilter(filters, 'score', [min, max]))}
             />
 
             {/* Recommendation */}
@@ -621,10 +594,7 @@ export function WalletFilters({
                 min={0}
                 max={500}
                 value={[filters.priceMin, filters.priceMax]}
-                onChange={([min, max]) => {
-                  updateFilter('priceMin', min);
-                  updateFilter('priceMax', max);
-                }}
+                onChange={([min, max]) => onFiltersChange(applyRangeFilter(filters, 'price', [min, max]))}
                 suffix="$"
               />
             </div>
