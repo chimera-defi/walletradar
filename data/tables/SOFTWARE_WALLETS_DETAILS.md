@@ -91,20 +91,20 @@ Scores below are the generated scores from [SOFTWARE_WALLETS.md](./SOFTWARE_WALL
 
 | Wallet | Last Commit | Stars | Issues | Ratio | Stability |
 |--------|-------------|-------|--------|-------|-----------|
-| **Rabby** | Dec 11, 2026 | 1,950 | 167 | 8.6% | ⭐⭐⭐ |
-| **Trust** | Dec 14, 2026 | 3,607 | 219 | 6.1% | ⭐⭐⭐ |
-| **Rainbow** | Dec 11, 2026 | 4,404 | 46 | 1.0% | ⭐⭐⭐ |
-| **Brave** | Dec 14, 2026 | 24,478 | 12,189 | 49.8% | ⭐⭐⭐⭐ |
-| **Coinbase** | Dec 4, 2026 | 1,779 | 97 | 5.5% | ⭐⭐⭐⭐ |
-| **MetaMask** | Dec 14, 2026 | 13,302 | 2,912 | 21.9% | ⭐⭐⭐ |
+| **Rabby** | Dec 11, 2026 | 1,950 | 171 | 8.8% | ⭐⭐⭐ |
+| **Trust** | Dec 14, 2026 | 3,608 | 221 | 6.1% | ⭐⭐⭐ |
+| **Rainbow** | Dec 15, 2026 | 4,404 | 48 | 1.1% | ⭐⭐⭐ |
+| **Brave** | Dec 15, 2026 | 24,484 | 12,188 | 49.8% | ⭐⭐⭐⭐ |
+| **Coinbase** | Dec 4, 2026 | 1,780 | 97 | 5.4% | ⭐⭐⭐⭐ |
+| **MetaMask** | Dec 14, 2026 | 13,302 | 2,916 | 21.9% | ⭐⭐⭐ |
 | **Phantom** | Private | - | - | - | ⭐⭐⭐ |
 | **OKX** | Private | - | - | - | ⭐⭐⭐⭐ |
-| **Safe** | Dec 14, 2026 | 604 | 107 | 17.7% | ⭐⭐⭐⭐ |
+| **Safe** | Dec 14, 2026 | 604 | 110 | 18.2% | ⭐⭐⭐⭐ |
 | **Enkrypt** | Nov 20, 2026 | 444 | 26 | 5.9% | ⭐⭐⭐⭐ |
 | **Ambire** | Dec 10, 2026 | 76 | 7 | 9.2% | ⭐⭐⭐⭐ |
 | **Wigwam** | Nov 20, 2026 | 86 | 0 | 0.0% | ⭐⭐⭐⭐ |
-| **Ledger Live** (now Ledger Wallet) | Dec 14, 2026 | 642 | 194 | 30.2% | ⭐⭐⭐⭐ |
-| **MEW** | Dec 1, 2026 | 1,589 | 53 | 3.3% | ⭐⭐⭐⭐ |
+| **Ledger Live** (now Ledger Wallet) | Dec 14, 2026 | 642 | 193 | 30.1% | ⭐⭐⭐⭐ |
+| **MEW** | Dec 1, 2026 | 1,590 | 53 | 3.3% | ⭐⭐⭐⭐ |
 | **Sequence** | Dec 14, 2026 | 317 | 40 | 12.6% | ⭐⭐⭐⭐ |
 | **Daimo** | Feb 18, 2026 | 405 | 227 | 56.0% | ⭐⭐⭐ |
 | **Zerion** | Private | - | - | - | ⭐⭐⭐ |
@@ -890,7 +890,7 @@ Each wallet has quirks. Test your dApp with at least 3 wallets before production
 | [RabbyHub/Rabby](https://github.com/RabbyHub/Rabby) | Dec 11, 2026 | ✅ Active |
 | [coinbase/coinbase-wallet-sdk](https://github.com/coinbase/coinbase-wallet-sdk) | Dec 4, 2026 (last release Jun 2025, superseded by Base Account SDK) | ⚠️ Slow |
 | [trustwallet/wallet-core](https://github.com/trustwallet/wallet-core) | Dec 14, 2026 | ✅ Active |
-| [rainbow-me/rainbow](https://github.com/rainbow-me/rainbow) | Dec 11, 2026 | ✅ Active |
+| [rainbow-me/rainbow](https://github.com/rainbow-me/rainbow) | Dec 15, 2026 | ✅ Active |
 | [tahowallet/extension](https://github.com/tahowallet/extension) | Dec 12, 2026 | ✅ Active |
 | [MyEtherWallet/MyEtherWallet](https://github.com/MyEtherWallet/MyEtherWallet) | Dec 1, 2026 | ✅ Active |
 | [AmbireTech/extension](https://github.com/AmbireTech/extension) | Dec 10, 2026 | ✅ Active |
@@ -899,7 +899,7 @@ Each wallet has quirks. Test your dApp with at least 3 wallets before production
 | [safe-global/safe-wallet-monorepo](https://github.com/safe-global/safe-wallet-monorepo) | Dec 14, 2026 | ✅ Active |
 | [argentlabs/argent-x](https://github.com/argentlabs/argent-x) | Mar 14, 2025 | ❌ Inactive |
 | [floating/frame](https://github.com/floating/frame) | Feb 1, 2025 | ❌ Inactive |
-| [brave/brave-browser](https://github.com/brave/brave-browser) | Dec 14, 2026 | ✅ Active |
+| [brave/brave-browser](https://github.com/brave/brave-browser) | Dec 15, 2026 | ✅ Active |
 | [enkryptcom/enKrypt](https://github.com/enkryptcom/enKrypt) | Nov 20, 2026 | ✅ Active |
 | [ethereum/kohaku-extension](https://github.com/ethereum/kohaku-extension) | Jul 3, 2026 | ❌ Inactive |
 

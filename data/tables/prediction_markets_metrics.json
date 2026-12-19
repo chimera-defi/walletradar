@@ -1,12 +1,12 @@
 {
-  "as_of": "2026-12-14T21:53:44.333Z",
+  "as_of": "2026-12-15T06:02:21.534Z",
   "source": "https://api.llama.fi (DefiLlama)",
   "venues": {
     "Polymarket": {
       "slug": "polymarket-international",
-      "vol24h": 30222794,
-      "vol30d": 1808373668,
-      "volAll": 52215987569,
+      "vol24h": 16345260,
+      "vol30d": 1733234730,
+      "volAll": 52232332829,
       "listedAt": 1635250158,
       "raises": [
         {
@@ -55,9 +55,9 @@
     },
     "Kalshi": {
       "slug": "kalshi",
-      "vol24h": 727828394,
-      "vol30d": 20328988214,
-      "volAll": 127999934763,
+      "vol24h": 831186858,
+      "vol30d": 20502139210,
+      "volAll": 128831121621,
       "listedAt": null,
       "raises": [
         {
@@ -106,9 +106,9 @@
     },
     "Limitless": {
       "slug": "limitless-exchange",
-      "vol24h": 4944,
-      "vol30d": 378361,
-      "volAll": 1468248134,
+      "vol24h": 6110,
+      "vol30d": 368548,
+      "volAll": 1468253107,
       "listedAt": 1727294687,
       "raises": [
         {
@@ -139,9 +139,9 @@
     },
     "Myriad": {
       "slug": "myriad-markets",
-      "vol24h": 9.14,
-      "vol30d": 12237.550000000001,
-      "volAll": 235097912.59000003,
+      "vol24h": 203,
+      "vol30d": 11648.550000000001,
+      "volAll": 235098115.59000003,
       "listedAt": 1756873217,
       "raises": [
         {
@@ -181,9 +181,9 @@
     },
     "Opinion": {
       "slug": "opinion",
-      "vol24h": 2407746,
-      "vol30d": 196924038,
-      "volAll": 12992219125,
+      "vol24h": 8174,
+      "vol30d": 193665721,
+      "volAll": 12992500654,
       "listedAt": 1761694223,
       "raises": [
         {
