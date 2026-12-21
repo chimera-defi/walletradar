@@ -22,10 +22,29 @@ function walk(dir, acc = []) {
   return acc;
 }
 
+function safeDecode(value) {
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    return value;
+  }
+}
+
+const outRoot = path.resolve(OUT);
+function insideOut(file) {
+  const resolved = path.resolve(file);
+  return resolved === outRoot || resolved.startsWith(outRoot + path.sep);
+}
+
+function existingFileInsideOut(file) {
+  if (!insideOut(file) || !fs.existsSync(file) || !fs.statSync(file).isFile()) return false;
+  return insideOut(fs.realpathSync(file));
+}
+
 const targetCache = new Map();
 function resolveTarget(urlPath) {
   if (targetCache.has(urlPath)) return targetCache.get(urlPath);
-  const clean = decodeURIComponent(urlPath.split('?')[0]);
+  const clean = safeDecode(urlPath.split('?')[0]);
   const candidates = [
     path.join(OUT, clean),
     path.join(OUT, clean, 'index.html'),
@@ -34,7 +53,7 @@ function resolveTarget(urlPath) {
   let target;
   for (const candidate of candidates) {
     try {
-      if (fs.statSync(candidate, { throwIfNoEntry: false })?.isFile()) {
+      if (existingFileInsideOut(candidate)) {
         target = candidate;
         break;
       }
@@ -82,7 +101,7 @@ async function scanPage(page) {
       broken.push({ page: rel, ref, reason: 'missing target' });
       continue;
     }
-    if (hash && target.endsWith('.html') && !idsFor(target).has(decodeURIComponent(hash))) {
+    if (hash && target.endsWith('.html') && !idsFor(target).has(safeDecode(hash))) {
       broken.push({ page: rel, ref, reason: 'missing anchor' });
     }
   }

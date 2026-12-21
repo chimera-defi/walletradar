@@ -50,7 +50,7 @@ def valid_iso_date(value: str) -> bool:
 
 def validate_pricing(pricing: dict[str, dict[str, str]] | object, names: set[str]) -> list[str]:
     if not isinstance(pricing, dict):
-        return ["pricing: root must be a JSON object"]
+        return ["pricing: top-level JSON value must be an object"]
     errors: list[str] = []
     for name, entry in pricing.items():
         if not isinstance(entry, dict):
@@ -140,10 +140,11 @@ def main() -> None:
     names = parse_hardware_wallet_names()
     errors = []
     errors.extend(validate_pricing(pricing, names))
-    if FEED_FILE.exists():
-        errors.extend(validate_feed(pricing))
-    else:
-        errors.append("feed: merchant-center.xml not found")
+    if isinstance(pricing, dict):
+        if FEED_FILE.exists():
+            errors.extend(validate_feed(pricing))
+        else:
+            errors.append("feed: merchant-center.xml not found")
 
     if errors:
         print("Merchant feed validation failed:")

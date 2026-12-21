@@ -14,6 +14,7 @@
 const fs = require('fs');
 const path = require('path');
 const { splitRow, isSeparatorLine } = require('../frontend/src/lib/table-parse.js');
+const { writeFileAtomic } = require('./lib/write-file-atomic.js');
 
 const ROOT = path.join(__dirname, '..');
 const TARGETS = [
@@ -51,8 +52,20 @@ const num = (v) => {
 
 function loadEntries(file) {
   const target = path.isAbsolute(file) ? file : path.join(ROOT, file);
-  const data = JSON.parse(fs.readFileSync(target, 'utf8'));
-  if (!data || !Array.isArray(data.wallets)) throw new Error(`${file}: wallets must be an array`);
+  let data;
+  try {
+    data = JSON.parse(fs.readFileSync(target, 'utf8'));
+  } catch (error) {
+    throw new Error(`${file}: invalid JSON (${error.message})`);
+  }
+  if (!data || typeof data !== 'object' || !Array.isArray(data.wallets)) {
+    throw new Error(`${file}: wallets must be an array (expected an object with a wallets array)`);
+  }
+  data.wallets.forEach((wallet, index) => {
+    if (!wallet || typeof wallet !== 'object' || Array.isArray(wallet)) {
+      throw new Error(`${file}: wallets[${index}] must be an object`);
+    }
+  });
   return data.wallets;
 }
 
@@ -116,17 +129,35 @@ function applyToMarkdown(text, allEntries) {
   return { text: lines.join('\n'), changed };
 }
 
-if (require.main === module) {
-  const write = process.argv.includes('--write');
+function collectUpdates() {
+  const updates = [];
   for (const [json, docs] of TARGETS) {
     const entries = loadEntries(json);
     for (const doc of docs) {
       const file = path.join(ROOT, doc);
       const { text, changed } = applyToMarkdown(fs.readFileSync(file, 'utf8'), entries);
-      console.log(`${doc}: ${changed} row(s) ${write ? 'updated' : 'would change'}`);
-      if (write && changed) fs.writeFileSync(file, text);
+      updates.push({ doc, file, text, changed });
     }
+  }
+  return updates;
+}
+
+if (require.main === module) {
+  const write = process.argv.includes('--write');
+  try {
+    const updates = collectUpdates();
+    if (write) {
+      for (const update of updates) {
+        if (update.changed) writeFileAtomic(update.file, update.text);
+      }
+    }
+    for (const update of updates) {
+      console.log(`${update.doc}: ${update.changed} row(s) ${write ? 'updated' : 'would change'}`);
+    }
+  } catch (error) {
+    console.error(`apply_activity: ${error.message}`);
+    process.exitCode = 1;
   }
 }
 
-module.exports = { applyToMarkdown, fmtDate, loadEntries };
+module.exports = { applyToMarkdown, fmtDate, loadEntries, collectUpdates };

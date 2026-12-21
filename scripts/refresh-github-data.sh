@@ -264,6 +264,9 @@ for i in "${!REPOS[@]}"; do
         PUSHED_AT=$(echo "$REPO_RESPONSE" | jq -r '(.pushed_at // "?") | .[0:10]' 2>/dev/null || echo "?")
         RELEASE=$(get_release "$REPO")
     fi
+    if [ -z "$LICENSE" ]; then LICENSE="?"; fi
+    if [ -z "$ARCHIVED" ]; then ARCHIVED="?"; fi
+    if [ -z "$PUSHED_AT" ]; then PUSHED_AT="?"; fi
     RELEASE_TAG="${RELEASE%%|*}"
     RELEASE_DATE="${RELEASE##*|}"
 
@@ -286,14 +289,17 @@ for i in "${!REPOS[@]}"; do
         fi
     fi
     
-    if [ -z "$LAST_COMMIT" ]; then
+    COMMIT_EPOCH=""
+    if [ -n "$LAST_COMMIT" ]; then
+        # Convert to epoch and calculate days
+        COMMIT_EPOCH=$(date -d "$LAST_COMMIT" +%s 2>/dev/null || date -j -f "%Y-%m-%dT%H:%M:%SZ" "$LAST_COMMIT" +%s 2>/dev/null || true)
+    fi
+    if [ -z "$LAST_COMMIT" ] || ! [[ "$COMMIT_EPOCH" =~ ^[0-9]+$ ]]; then
         LAST_COMMIT_DATE="Unknown"
         DAYS_AGO="?"
         STATUS="?"
         STATUS_EMOJI="?"
     else
-        # Convert to epoch and calculate days
-        COMMIT_EPOCH=$(date -d "$LAST_COMMIT" +%s 2>/dev/null || date -j -f "%Y-%m-%dT%H:%M:%SZ" "$LAST_COMMIT" +%s 2>/dev/null)
         DAYS_AGO=$(( (CURRENT_DATE - COMMIT_EPOCH) / 86400 ))
         LAST_COMMIT_DATE=$(echo "$LAST_COMMIT" | cut -d'T' -f1)
         STATUS=$(get_status $DAYS_AGO)

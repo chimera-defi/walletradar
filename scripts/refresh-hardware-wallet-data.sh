@@ -220,8 +220,8 @@ for i in "${!REPOS[@]}"; do
         REPO_URL="https://api.github.com/repos/$REPO"
         REPO_RESPONSE=$(curl -s "$REPO_URL" 2>/dev/null)
         if echo "$REPO_RESPONSE" | grep -q "API rate limit exceeded"; then
-            STAR_RAW=$(curl -s "https://r.jina.ai/http://github.com/$REPO" 2>/dev/null | grep -m1 "Star " | sed -n 's/.*Star[[:space:]]\\{1,\\}\\([0-9][0-9.,kKmM]*\\).*/\\1/p')
-            ISSUE_RAW=$(curl -s "https://r.jina.ai/http://github.com/$REPO/issues?q=is%3Aissue+is%3Aopen" 2>/dev/null | grep -m1 "Open[[:space:]]\\{1,\\}[0-9]" | sed -n 's/.*Open[[:space:]]\\{1,\\}\\([0-9][0-9.,kKmM]*\\).*/\\1/p')
+            STAR_RAW=$(curl -s "https://r.jina.ai/http://github.com/$REPO" 2>/dev/null | grep -m1 "Star " | sed -n 's/.*Star[[:space:]]\{1,\}\([0-9][0-9.,kKmM]*\).*/\1/p')
+            ISSUE_RAW=$(curl -s "https://r.jina.ai/http://github.com/$REPO/issues?q=is%3Aissue+is%3Aopen" 2>/dev/null | grep -m1 "Open[[:space:]]\{1,\}[0-9]" | sed -n 's/.*Open[[:space:]]\{1,\}\([0-9][0-9.,kKmM]*\).*/\1/p')
             STARS=$(normalize_count "$STAR_RAW")
             ISSUES=$(normalize_count "$ISSUE_RAW")
         else
@@ -259,14 +259,17 @@ for i in "${!REPOS[@]}"; do
         fi
     fi
     
-    if [ -z "$LAST_COMMIT" ]; then
+    COMMIT_EPOCH=""
+    if [ -n "$LAST_COMMIT" ]; then
+        # Convert to epoch and calculate days
+        COMMIT_EPOCH=$(date -d "$LAST_COMMIT" +%s 2>/dev/null || date -j -f "%Y-%m-%dT%H:%M:%SZ" "$LAST_COMMIT" +%s 2>/dev/null || true)
+    fi
+    if [ -z "$LAST_COMMIT" ] || ! [[ "$COMMIT_EPOCH" =~ ^[0-9]+$ ]]; then
         LAST_COMMIT_DATE="Unknown"
         DAYS_AGO="?"
         STATUS="?"
         STATUS_EMOJI="?"
     else
-        # Convert to epoch and calculate days
-        COMMIT_EPOCH=$(date -d "$LAST_COMMIT" +%s 2>/dev/null || date -j -f "%Y-%m-%dT%H:%M:%SZ" "$LAST_COMMIT" +%s 2>/dev/null)
         DAYS_AGO=$(( (CURRENT_DATE - COMMIT_EPOCH) / 86400 ))
         LAST_COMMIT_DATE=$(echo "$LAST_COMMIT" | cut -d'T' -f1)
         STATUS=$(get_status $DAYS_AGO)
