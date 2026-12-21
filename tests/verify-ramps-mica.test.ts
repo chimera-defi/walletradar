@@ -30,6 +30,8 @@ out = {
   "ended": vr.mica_lookup("https://www.old.example", idx, today)[0],
   "typo": vr.mica_lookup("https://www.coinbase.com", idx, today)[0],
   "miss": vr.mica_lookup("https://nope.example", idx, today)[0],
+  "malformed": [vr.normalise_host("https://[bad"), vr.normalise_host("http://user@[::1")],
+  "parse_bad": sorted(vr.parse_casp_csv("ae_website\\nhttps://[bad\\nhttps://good.example/\\n")),
 }
 print(json.dumps(out))
 `;
@@ -44,5 +46,7 @@ describe('verify-ramps MiCA CASP check', () => {
     expect(out.ended).toBe('authorisation_ended');
     expect(out.typo).toBe('authorised');
     expect(out.miss).toBe('no_host_match');
+    expect(out.malformed).toEqual(['', '']);
+    expect(out.parse_bad).toEqual(['good.example']);
   });
 });
