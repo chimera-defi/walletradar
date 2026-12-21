@@ -2,20 +2,20 @@
 
 Borrow against your crypto without selling it. **DeFi protocols** (Aave, Morpho, Spark and others) lend from smart contracts. You borrow from your own wallet. Your collateral sits in the contract rather than with a company. **Centralised lenders** (Coinbase, Ledn, Strike, Nexo and others) take your crypto as collateral and pay out cash or stablecoins. Either way, the loan can be liquidated and its collateral sold if the collateral falls too far in value. Each lender sets its own rules.
 
-> **How we chose these lenders:** the DeFi rows are the largest lending protocols by amount borrowed in [DefiLlama](https://defillama.com/protocols/lending)'s lending category on December 5, 2026, with versions of one brand merged. Of that top 10, Figure is listed with the centralised lenders below, since its loan is a consumer product. Fira is left out because its site did not state its collateral or terms. The centralised rows are lenders whose names appear in Google search suggestions for "crypto loans", "borrow against bitcoin" and "bitcoin backed loan" on the same day. Unless a note says otherwise, every fact below was read on December 5, 2026. Sources were the lender's own site, docs, terms, address registry or on-chain settings (links under [Sources](#sources)). This page has no scores and no paid placement.
+> **How we chose these lenders:** the DeFi rows are the largest lending protocols by amount borrowed in [DefiLlama](https://defillama.com/protocols/lending)'s lending category on December 5, 2026, with versions of one brand merged. Of that top 10, Figure is listed with the centralised lenders below, since its loan is a consumer product. Fira is left out because its site did not state its collateral or terms. The centralised rows are lenders whose names appear in Google search suggestions for "crypto loans", "borrow against bitcoin" and "bitcoin backed loan" on the same day. Unless a note says otherwise, every fact below was read on December 5, 2026. Sources were the lender's own site, docs, terms, address registry or on-chain settings (links under [Sources](#sources)). This page has no scores and no paid placement. Row order: the DeFi rows come first, by amount borrowed on DefiLlama as read on December 21, 2026; the centralised lenders follow in alphabetical order.
 
 ## Complete Lending Comparison (15 lenders)
 
 | Lender | Type | Chains / Where | Collateral | You Borrow | Rate | LTV (named market) | Collateral Held By | US Users | Token |
 |--------|------|----------------|------------|------------|------|--------------------|--------------------|----------|-------|
 | [**Aave**](https://aave.com/) | DeFi pool | Ethereum, Base, OP Mainnet, Polygon, Avalanche and others | Listed assets, per market | USDC, GHO and other listed assets | Variable | ETH, Ethereum core market: 81% max, liquidation at 84% | Smart contract | Not named * | AAVE |
-| [**Compound**](https://www.compound.xyz/) | DeFi pool | Ethereum, Base, Arbitrum, OP Mainnet, Polygon and 5 more | Listed crypto assets, per market | One base asset per market (USDC on the first Ethereum market) | ? | Varies by market | Smart contract | ? | COMP |
-| [**Fluid**](https://fluid.io/) | DeFi pool | ? | ? | ? | ? | Varies by market | ? | ? | ? |
-| [**Jupiter Lend**](https://jup.ag/lend) | DeFi pool | Solana | Listed assets, per market | ? | ? | Varies by market | Smart contract | ❌ | JUP |
-| [**Kamino**](https://kamino.com/) | DeFi pool | Solana | ? | ? | ? | Varies by market | ? | ? | ? |
-| [**Maple**](https://maple.finance/) | Institutional lender † | Ethereum, Solana and others | ? | ? | Fixed | Varies by loan | ? | ? | SYRUP |
 | [**Morpho**](https://morpho.org/) | DeFi isolated markets | Ethereum, Base, Arbitrum, OP Mainnet, Unichain and others | One collateral asset per market | One loan asset per market | Variable ‡ | WBTC/USDC on Ethereum: liquidation at 86% | Smart contract | ? | MORPHO |
 | [**Spark**](https://spark.finance/) | DeFi pool | Ethereum, Gnosis | ETH, WBTC and other listed assets | Stablecoins supplied by Sky | ? | ETH, SparkLend Ethereum: 85% max, liquidation at 86% | Smart contract | Not named * | SPK |
+| [**Jupiter Lend**](https://jup.ag/lend) | DeFi pool | Solana | Listed assets, per market | ? | ? | Varies by market | Smart contract | ❌ | JUP |
+| [**Maple**](https://maple.finance/) | Institutional lender † | Ethereum, Solana and others | ? | ? | Fixed | Varies by loan | ? | ? | SYRUP |
+| [**Kamino**](https://kamino.com/) | DeFi pool | Solana | ? | ? | ? | Varies by market | ? | ? | ? |
+| [**Fluid**](https://fluid.io/) | DeFi pool | ? | ? | ? | ? | Varies by market | ? | ? | ? |
+| [**Compound**](https://www.compound.xyz/) | DeFi pool | Ethereum, Base, Arbitrum, OP Mainnet, Polygon and 5 more | Listed crypto assets, per market | One base asset per market (USDC on the first Ethereum market) | ? | Varies by market | Smart contract | ? | COMP |
 | [**Binance Loans**](https://www.binance.com/en/loan) | Exchange loan | Binance | ? | ? | Flexible (floating) or fixed term | ? | ? | ? | BNB |
 | [**Coinbase**](https://www.coinbase.com/loans) | Exchange loan, runs on Morpho (Base) § | US (not New York) | BTC (held as cbBTC) | USDC | Variable | Liquidation at 86% | Morpho smart contract | ✅ (not NY) | None |
 | [**Figure**](https://www.figure.com/crypto-backed-loan/) | Lender | US | BTC, ETH, SOL | Cash or crypto | Fixed | Up to 75% at start | Qualified custodian, not rehypothecated | ✅ (most states) | None |
@@ -74,6 +74,6 @@ Read December 5, 2026.
 - **Nexo:** [borrow](https://nexo.com/borrow).
 - **Strike:** [bitcoin-backed loans FAQ](https://strike.me/faq/what-are-bitcoin-backed-loans-wr/), [where loans are available](https://strike.me/faq/where-are-bitcoin-backed-loans-available).
 
-**Last Updated:** December 5, 2026
+**Last Updated:** December 21, 2026
 
 **Related:** See [Software Wallet Comparison](./SOFTWARE_WALLETS.md) for a wallet to use DeFi lending, and [Crypto On/Off-Ramp Comparison](./RAMPS.md) to turn a stablecoin loan into cash.
