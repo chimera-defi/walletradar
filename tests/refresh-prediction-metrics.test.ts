@@ -116,3 +116,14 @@ describe('refresh_prediction_metrics: fetchVenue (fetch stubbed, no network)', (
     expect(fetch).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('refresh_prediction_metrics: row order', () => {
+  it('sorts by 30d volume descending, keeps zero before missing data and preserves ties', () => {
+    const row = (name: string) => `| [**${name}**](https://${name}.example) | Type | Chain | USD | Unknown | Live |`;
+    const head = TABLE.split('\n').filter((l) => l.startsWith('| Venue |') || l.startsWith('|---'));
+    const md = [...head, ...['NoData', 'Small', 'Zero', 'Big', 'Tie', 'Missing'].map(row)].join('\n');
+    const venues = { NoData: { vol30d: null }, Small: { vol30d: 5 }, Zero: { vol30d: 0 }, Big: { vol30d: 100 }, Tie: { vol30d: 5 } };
+    const order = [...r.patchTable(md, venues, '2026-12-18').matchAll(/^\| \[\*\*([^*]+)\*\*\]/gm)].map((m) => m[1]);
+    expect(order).toEqual(['Big', 'Small', 'Tie', 'Zero', 'NoData', 'Missing']);
+  });
+});
