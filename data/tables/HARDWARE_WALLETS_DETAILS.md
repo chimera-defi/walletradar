@@ -70,17 +70,17 @@ Complete explanations for all table columns:
 
 | Wallet | Repository | Last Commit | Stars | Issues | Ratio | Status |
 |--------|------------|-------------|-------|--------|-------|--------|
-| **Trezor** | [trezor/trezor-firmware](https://github.com/trezor/trezor-firmware) | Dec 14, 2026 | 1,888 | 849 | 45.0% | ✅ Active |
-| **Blockstream Jade** | [Blockstream/Jade](https://github.com/Blockstream/Jade) | Dec 11, 2026 | 518 | 109 | 21.0% | ✅ Active |
-| **SeedSigner** | [SeedSigner/seedsigner](https://github.com/SeedSigner/seedsigner) | Dec 10, 2026 | 1,348 | 327 | 24.3% | ✅ Active |
-| **Specter DIY** | [cryptoadvance/specter-diy](https://github.com/cryptoadvance/specter-diy) | Dec 6, 2026 | 604 | 126 | 20.9% | ✅ Active |
-| **Krux** | [selfcustody/krux](https://github.com/selfcustody/krux) | Dec 2, 2026 | 392 | 81 | 20.7% | ✅ Active |
-| **Keystone** | [KeystoneHQ/keystone3-firmware](https://github.com/KeystoneHQ/keystone3-firmware) | Dec 9, 2026 | 232 | 164 | 70.7% | ✅ Active |
-| **BitBox02** | [BitBoxSwiss/bitbox02-firmware](https://github.com/BitBoxSwiss/bitbox02-firmware) | Dec 14, 2026 | 397 | 70 | 17.6% | ✅ Active |
-| **ColdCard** | [Coldcard/firmware](https://github.com/Coldcard/firmware) | Dec 8, 2026 | 781 | 20 | 2.6% | ✅ Active |
-| **Foundation Passport (Core)** | [Foundation-Devices/passport2](https://github.com/Foundation-Devices/passport2) | Nov 26, 2026 | 86 | 6 | 7.0% | ✅ Active repo, device discontinued |
+| **Trezor** | [trezor/trezor-firmware](https://github.com/trezor/trezor-firmware) | Dec 21, 2026 | 1,895 | 852 | 45.0% | ✅ Active |
+| **Blockstream Jade** | [Blockstream/Jade](https://github.com/Blockstream/Jade) | Dec 18, 2026 | 521 | 122 | 23.4% | ✅ Active |
+| **SeedSigner** | [SeedSigner/seedsigner](https://github.com/SeedSigner/seedsigner) | Dec 16, 2026 | 1,351 | 323 | 23.9% | ✅ Active |
+| **Specter DIY** | [cryptoadvance/specter-diy](https://github.com/cryptoadvance/specter-diy) | Dec 6, 2026 | 606 | 126 | 20.8% | ✅ Active |
+| **Krux** | [selfcustody/krux](https://github.com/selfcustody/krux) | Dec 19, 2026 | 394 | 81 | 20.6% | ✅ Active |
+| **Keystone** | [KeystoneHQ/keystone3-firmware](https://github.com/KeystoneHQ/keystone3-firmware) | Dec 17, 2026 | 232 | 167 | 72.0% | ✅ Active |
+| **BitBox02** | [BitBoxSwiss/bitbox02-firmware](https://github.com/BitBoxSwiss/bitbox02-firmware) | Dec 21, 2026 | 398 | 72 | 18.1% | ✅ Active |
+| **ColdCard** | [Coldcard/firmware](https://github.com/Coldcard/firmware) | Dec 16, 2026 | 780 | 29 | 3.7% | ✅ Active |
+| **Foundation Passport (Core)** | [Foundation-Devices/passport2](https://github.com/Foundation-Devices/passport2) | Nov 26, 2026 | 86 | 14 | 16.3% | ✅ Active repo, device discontinued |
 | **Foundation Passport Prime** | [Foundation-Devices/KeyOS](https://github.com/Foundation-Devices/KeyOS) | Nov 13, 2026 | 38 | 18 | 47.4% | ⚠️ Slow |
-| **OneKey Pro** | [OneKeyHQ/firmware-pro](https://github.com/OneKeyHQ/firmware-pro) | Nov 12, 2026 | 33 | 23 | 69.7% | ⚠️ Slow |
+| **OneKey Pro** | [OneKeyHQ/firmware-pro](https://github.com/OneKeyHQ/firmware-pro) | Nov 12, 2026 | 33 | 24 | 72.7% | ⚠️ Slow |
 | **OneKey Classic 1S** | [OneKeyHQ/firmware](https://github.com/OneKeyHQ/firmware) | May 12, 2026 | 89 | 37 | 41.6% | ❌ Inactive |
 | **KeepKey** | [keepkey/keepkey-firmware](https://github.com/keepkey/keepkey-firmware) | Oct 16, 2026 | 168 | 25 | 14.9% | ⚠️ Slow |
 

@@ -91,31 +91,31 @@ Scores below are the generated scores from [SOFTWARE_WALLETS.md](./SOFTWARE_WALL
 
 | Wallet | Last Commit | Stars | Issues | Ratio | Stability |
 |--------|-------------|-------|--------|-------|-----------|
-| **Rabby** | Dec 11, 2026 | 1,950 | 167 | 8.6% | ⭐⭐⭐ |
-| **Trust** | Dec 14, 2026 | 3,607 | 219 | 6.1% | ⭐⭐⭐ |
-| **Rainbow** | Dec 11, 2026 | 4,404 | 46 | 1.0% | ⭐⭐⭐ |
-| **Brave** | Dec 14, 2026 | 24,478 | 12,189 | 49.8% | ⭐⭐⭐⭐ |
-| **Coinbase** | Dec 4, 2026 | 1,779 | 97 | 5.5% | ⭐⭐⭐⭐ |
-| **MetaMask** | Dec 14, 2026 | 13,302 | 2,912 | 21.9% | ⭐⭐⭐ |
+| **Rabby** | Dec 18, 2026 | 1,953 | 155 | 7.9% | ⭐⭐⭐ |
+| **Trust** | Dec 14, 2026 | 3,607 | 223 | 6.2% | ⭐⭐⭐ |
+| **Rainbow** | Dec 21, 2026 | 4,401 | 48 | 1.1% | ⭐⭐⭐ |
+| **Brave** | Dec 21, 2026 | 24,549 | 12,280 | 50.0% | ⭐⭐⭐⭐ |
+| **Coinbase** | Dec 4, 2026 | 1,780 | 96 | 5.4% | ⭐⭐⭐⭐ |
+| **MetaMask** | Dec 19, 2026 | 13,310 | 2,931 | 22.0% | ⭐⭐⭐ |
 | **Phantom** | Private | - | - | - | ⭐⭐⭐ |
 | **OKX** | Private | - | - | - | ⭐⭐⭐⭐ |
-| **Safe** | Dec 14, 2026 | 604 | 107 | 17.7% | ⭐⭐⭐⭐ |
-| **Enkrypt** | Nov 20, 2026 | 444 | 26 | 5.9% | ⭐⭐⭐⭐ |
-| **Ambire** | Dec 10, 2026 | 76 | 7 | 9.2% | ⭐⭐⭐⭐ |
+| **Safe** | Dec 21, 2026 | 605 | 118 | 19.5% | ⭐⭐⭐⭐ |
+| **Enkrypt** | Nov 20, 2026 | 445 | 27 | 6.1% | ⭐⭐⭐⭐ |
+| **Ambire** | Dec 17, 2026 | 76 | 11 | 14.5% | ⭐⭐⭐⭐ |
 | **Wigwam** | Nov 20, 2026 | 86 | 0 | 0.0% | ⭐⭐⭐⭐ |
-| **Ledger Live** (now Ledger Wallet) | Dec 14, 2026 | 642 | 194 | 30.2% | ⭐⭐⭐⭐ |
-| **MEW** | Dec 1, 2026 | 1,589 | 53 | 3.3% | ⭐⭐⭐⭐ |
-| **Sequence** | Dec 14, 2026 | 317 | 40 | 12.6% | ⭐⭐⭐⭐ |
+| **Ledger Live** (now Ledger Wallet) | Dec 21, 2026 | 644 | 177 | 27.5% | ⭐⭐⭐⭐ |
+| **MEW** | Dec 1, 2026 | 1,591 | 50 | 3.1% | ⭐⭐⭐⭐ |
+| **Sequence** | Dec 16, 2026 | 317 | 42 | 13.2% | ⭐⭐⭐⭐ |
 | **Daimo** | Feb 18, 2026 | 405 | 227 | 56.0% | ⭐⭐⭐ |
 | **Zerion** | Private | - | - | - | ⭐⭐⭐ |
-| **Uniswap** | Nov 24, 2026 | 5,543 | 841 | 15.2% | ⭐⭐⭐ |
-| **Taho** | Dec 12, 2026 | 3,202 | 337 | 10.5% | ⭐⭐⭐⭐ |
+| **Uniswap** | Nov 24, 2026 | 5,541 | 840 | 15.2% | ⭐⭐⭐ |
+| **Taho** | Dec 19, 2026 | 3,202 | 337 | 10.5% | ⭐⭐⭐⭐ |
 | **imToken** | Nov 26, 2026 | 34 | 26 | 76.5% | ⭐⭐⭐ |
 | **1inch** | Private | - | - | - | ⭐⭐⭐ |
-| **Frame** | Feb 1, 2025 | 1,206 | 99 | 8.2% | ⭐⭐⭐⭐ |
+| **Frame** | Feb 1, 2025 | 1,204 | 99 | 8.2% | ⭐⭐⭐⭐ |
 | **Argent** | Mar 14, 2025 | 640 | 96 | 15.0% | ⭐⭐⭐⭐ |
 | **Block** | Nov 27, 2024 | 95 | 45 | 47.4% | ⭐⭐⭐⭐ |
-| **Kohaku**∆ | Jul 3, 2026 | 98 | 9 | 9.2% | ⭐⭐⭐⭐ |
+| **Kohaku**∆ | Jul 3, 2026 | 97 | 9 | 9.3% | ⭐⭐⭐⭐ |
 
 **GitHub Legend:**
 - **Ratio:** Issues ÷ Stars (lower = better code quality). Rainbow 1.0% is excellent, MetaMask 21.7% indicates maintenance burden.
@@ -886,20 +886,20 @@ Each wallet has quirks. Test your dApp with at least 3 wallets before production
 
 | Repository | Last Commit | Status |
 |------------|-------------|--------|
-| [MetaMask/metamask-extension](https://github.com/MetaMask/metamask-extension) | Dec 14, 2026 | ✅ Active |
-| [RabbyHub/Rabby](https://github.com/RabbyHub/Rabby) | Dec 11, 2026 | ✅ Active |
+| [MetaMask/metamask-extension](https://github.com/MetaMask/metamask-extension) | Dec 19, 2026 | ✅ Active |
+| [RabbyHub/Rabby](https://github.com/RabbyHub/Rabby) | Dec 18, 2026 | ✅ Active |
 | [coinbase/coinbase-wallet-sdk](https://github.com/coinbase/coinbase-wallet-sdk) | Dec 4, 2026 (last release Jun 2025, superseded by Base Account SDK) | ⚠️ Slow |
 | [trustwallet/wallet-core](https://github.com/trustwallet/wallet-core) | Dec 14, 2026 | ✅ Active |
-| [rainbow-me/rainbow](https://github.com/rainbow-me/rainbow) | Dec 11, 2026 | ✅ Active |
-| [tahowallet/extension](https://github.com/tahowallet/extension) | Dec 12, 2026 | ✅ Active |
+| [rainbow-me/rainbow](https://github.com/rainbow-me/rainbow) | Dec 21, 2026 | ✅ Active |
+| [tahowallet/extension](https://github.com/tahowallet/extension) | Dec 19, 2026 | ✅ Active |
 | [MyEtherWallet/MyEtherWallet](https://github.com/MyEtherWallet/MyEtherWallet) | Dec 1, 2026 | ✅ Active |
-| [AmbireTech/extension](https://github.com/AmbireTech/extension) | Dec 10, 2026 | ✅ Active |
+| [AmbireTech/extension](https://github.com/AmbireTech/extension) | Dec 17, 2026 | ✅ Active |
 | [block-wallet/extension](https://github.com/block-wallet/extension) | Nov 27, 2024 | ❌ Inactive |
-| [jettertech/wigwam](https://github.com/jettertech/wigwam) | Nov 20, 2026 | ✅ Active |
-| [safe-global/safe-wallet-monorepo](https://github.com/safe-global/safe-wallet-monorepo) | Dec 14, 2026 | ✅ Active |
+| [jettertech/wigwam](https://github.com/jettertech/wigwam) | Nov 20, 2026 | ⚠️ Slow |
+| [safe-global/safe-wallet-monorepo](https://github.com/safe-global/safe-wallet-monorepo) | Dec 21, 2026 | ✅ Active |
 | [argentlabs/argent-x](https://github.com/argentlabs/argent-x) | Mar 14, 2025 | ❌ Inactive |
 | [floating/frame](https://github.com/floating/frame) | Feb 1, 2025 | ❌ Inactive |
-| [brave/brave-browser](https://github.com/brave/brave-browser) | Dec 14, 2026 | ✅ Active |
+| [brave/brave-browser](https://github.com/brave/brave-browser) | Dec 21, 2026 | ✅ Active |
 | [enkryptcom/enKrypt](https://github.com/enkryptcom/enKrypt) | Nov 20, 2026 | ✅ Active |
 | [ethereum/kohaku-extension](https://github.com/ethereum/kohaku-extension) | Jul 3, 2026 | ❌ Inactive |
 
