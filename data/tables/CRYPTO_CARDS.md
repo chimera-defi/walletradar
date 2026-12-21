@@ -66,7 +66,7 @@
 | [**Orbi Card**](https://orbi.mx) | 39 | Debit | 📋 CeFi | ❌ | 🇲🇽 Mexico | TBD | TBD | TBD | TBD | ⚠️ | Mexico users; Mastercard announced 2026-10-08 with SoFi Tech Solutions as BIN sponsor, no launch date; orbi.mx URL unverified | 🔴 |
 | ~~[**Spendly**](https://www.usespendly.com)~~ (@SpendlyCC) | 29 | Prepaid | 📋 CeFi | ❌ | 🌍 Global | 0% | $0 | 0% | Multi | ❌ | ~~Privacy prepaid spending~~ (domain parked) | 🔴 |
 | ~~[**1inch Card**](https://1inch.com/card)~~ | 27 | Debit | 📋 CeFi | ❌ | 🇪🇺 EU/UK | Up to 2% | $0 | 0% | 1INCH | ❌ | ~~DeFi users~~ Discontinued (new sign-ups closed; contact Crypto Life for card status or remaining balances) | 🔴 |
-| ~~[**Gnosis Pay**](https://help.gnosispay.com/articles/1452055581-formal-notice-closure-of-the-gnosis-pay-web-app-and-card-21-september-2026)~~ | 20 | Debit | 🔐 Self | ❌ | Existing holders only | 0% | €0 (legacy; secondary) | 0% (legacy markup; secondary) | None | ❌ Discontinued 2026-12-20 23:59 UTC | Legacy card only; app becomes withdrawals-only; see partner migration guide | 🔴 |
+| ~~[**Gnosis Pay**](https://help.gnosispay.com/articles/1452055581-formal-notice-closure-of-the-gnosis-pay-web-app-and-card-21-september-2026)~~ | 20 | Debit | 🔐 Self | ❌ | Existing holders only | 0% | €0 (legacy; secondary) | 0% (legacy markup; secondary) | None | ❌ Discontinued 2026-12-20 23:59 UTC | Legacy card only; app is withdrawals-only; see partner migration guide | 🔴 |
 | ~~[**Cypher Card**](https://www.cypherhq.io/wind-down-support/what-is-happening-to-cypher)~~ | 1 | Debit | TBD | ❌ | TBD | TBD | TBD | TBD | TBD | ❌ | ~~Card~~ Discontinued (acquired by Nium; cards cancelled 2026-08-08, service ended 2026-09-06; cypherhq.io) | 🔴 |
 
 > **Scoring note:** `Score` and `Rec` are generated from the visible columns above using `scripts/sync_table_scores.js` and methodology version `2026-04-visible-columns-v3`. The table no longer relies on hand-tuned score adjustments.
@@ -148,7 +148,7 @@
 - **Second-pass custody review (June 2026):** Jupiter Card changed from **🔐 Self** to **📋 CeFi** because official Jupiter docs say Spend/card balances are managed by regulated financial partners. Bitget Wallet Card changed from **🔐 Self** to **📋 CeFi** because card terms authorize program access/liquidation of wallet assets and DCS card prepayments are not held for the user. Nummus Wallet Card returned to **📋 CeFi** because the card is issued/managed by external financial providers even though Nummus can integrate a non-custodial crypto wallet.
 - **OKX custody (superseded, Oct 2026):** a June 2026 note moved OKX Card to Self. The Oct 2026 review returned it to **🏦 Exch** because OKX Pay holds the balance. OKX's own explainer is ambiguous.
 - **Wirex custody note (June 2026):** Wirex stays **📋 CeFi** in this table. The self-custody evidence found during review maps to Wirex One / Wirex BaaS, not clearly to the legacy Wirex Card row.
-- **Gnosis Pay**: The former regional listing is historical; direct signups are closed and the legacy card winds down on 2026-12-20 23:59 UTC.
+- **Gnosis Pay**: The former regional listing is historical; direct signups are closed and the legacy card stopped on 2026-12-20 23:59 UTC.
 - **MetaMask Card**: Available in EU, UK, Switzerland, Canada, select LATAM. **US signups temporarily closed**. The metal card ($199/yr) pays 3% cashback on the first $10,000/yr, then 1%; the virtual card pays 1%.
 - **Binance Card**: Region changed from Global to **🇧🇷 Brazil only** - verified via binance.com January 2026; FX fee is 1-2%
 - **RedotPay**: Region clarified to **🌍 Global\*** (US and Singapore unavailable per official issuance restrictions); annual fee corrected to **$0** with one-time card issuance fees tracked separately
@@ -195,7 +195,7 @@
 
 ### What is the best crypto credit card in 2026?
 
-**EtherFi Cash** (83) ties Bleap and follows Ethena Pay (84). The score uses Core terms, with cashback paid in ETHFI and regional restrictions. **Plasma One** (77) and **MetaMask Card** (77) are self-custody alternatives. Gnosis Pay has closed new signups; its legacy card stops on 2026-12-20 at 23:59 UTC. Eligible EUR users can migrate to Rebind; Picnic card orders in Brazil are paused; MiniPay requires a new account. [Migration guide](https://help.gnosispay.com/articles/9340240615).
+**EtherFi Cash** (83) ties Bleap and follows Ethena Pay (84). The score uses Core terms, with cashback paid in ETHFI and regional restrictions. **Plasma One** (77) and **MetaMask Card** (77) are self-custody alternatives. Gnosis Pay has closed new signups; its legacy card stopped on 2026-12-20 at 23:59 UTC. Eligible EUR users can migrate to Rebind; Picnic card orders in Brazil are paused; MiniPay requires a new account. [Migration guide](https://help.gnosispay.com/articles/9340240615).
 
 ### Which crypto cards have a self-custody spend path?
 

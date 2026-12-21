@@ -109,6 +109,18 @@ describe('refresh_prediction_metrics: fetchVenue (fetch stubbed, no network)', (
     ]);
   });
 
+  it.each([
+    ['volume', {}, {}, /^no volume fields for kalshi/],
+    ['protocol', { total30d: 1 }, { message: 'error' }, /^no protocol fields for kalshi/],
+  ])('throws on a 200 %s error payload', async (_name, summary, protocol, message) => {
+    vi.useFakeTimers();
+    vi.stubGlobal('fetch', vi.fn(async (url: string) => (
+      { ok: true, status: 200, json: async () => (url.includes('/summary/dexs/') ? summary : protocol) })));
+    const rejected = expect(r.fetchVenue('kalshi')).rejects.toThrow(message);
+    await vi.runAllTimersAsync();
+    await rejected;
+  });
+
   it('throws on an HTTP error before the second call', async () => {
     const fetch = vi.fn(async () => ({ ok: false, status: 429, json: async () => ({}) }));
     vi.stubGlobal('fetch', fetch);

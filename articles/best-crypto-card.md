@@ -2,7 +2,7 @@
 title: "Best Crypto Card in 2026"
 description: "Wallet Radar picks for crypto cards: EtherFi Cash (83), Ethena Pay (84), Plasma One (77), and MetaMask Card (77) lead the self-custody options. Business cards: Meow (68), Reap (60), Slash (63)."
 category: comparison
-lastUpdated: "2026-12-05"
+lastUpdated: "2026-12-21"
 author: "Wallet Radar"
 tags: ["comparison", "crypto-cards", "spending"]
 ---
@@ -29,19 +29,18 @@ Source: `data/tables/CRYPTO_CARDS.md`
 | **Ethena Pay** | 84 | Non-US, 4-5% in AVAX, Visa |
 | **Plasma One** | 77 | Self-custody spend path, up to 3% in XPL |
 | **MetaMask Card** | 77 | Self-custody option, US signups paused |
-| **Gnosis Pay** | 58 | Direct-to-consumer services and web app winding down; cards continue via partner apps |
 | **Coinbase Card** | 64 | US-focused, custodial |
 
 ---
 
 ## Pros & Cons
 
-**Non-custodial cards** (EtherFi, Plasma One, Gnosis Pay)  
+**Non-custodial cards** (EtherFi, Plasma One, MetaMask Card)  
 - ✅ You control funds  
 - ✅ Lower exchange risk  
 - ⚠️ Availability depends on region
 
-**Card closures and pauses in 2026:** Ready (issuer Kulipa wound down, late July), Cypher (service ended 2026-09-06), 1inch (no new sign-ups; existing cards usable until 18 December 2026), Solflare (paused as of the October check)
+**Card closures and pauses in 2026:** Ready (issuer Kulipa wound down, late July), Cypher (service ended 2026-09-06), Gnosis Pay (legacy card stopped 20 December 2026; partner apps issue their own cards), 1inch (no new sign-ups; existing cards were usable until 18 December 2026), Solflare (paused as of the October check)
 
 Check the status column before applying.
 
