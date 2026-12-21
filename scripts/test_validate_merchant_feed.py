@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from validate_merchant_feed import image_error  # noqa: E402
+from validate_merchant_feed import image_error, validate_pricing  # noqa: E402
 
 SITE = "https://walletradar.org"
 
@@ -69,6 +69,24 @@ class MalformedInputTest(unittest.TestCase):
             self.assertTrue(vm.validate_feed(None))
         finally:
             vm.FEED_FILE = original
+
+
+class PricingShapeTest(unittest.TestCase):
+    def test_top_level_json_must_be_an_object(self):
+        self.assertEqual(validate_pricing([], set()), ["pricing: top-level JSON value must be an object"])
+
+    def test_entries_and_scalar_fields_must_have_the_expected_types(self):
+        errors = validate_pricing(
+            {
+                "Trezor Safe 3": "59 USD",
+                "Ledger Flex": {"price": 249, "source": None, "last_checked": 20261015},
+            },
+            {"Trezor Safe 3", "Ledger Flex"},
+        )
+        self.assertIn("pricing: Trezor Safe 3 entry must be an object", errors)
+        self.assertTrue(any("Ledger Flex price not USD/EUR" in error for error in errors))
+        self.assertIn("pricing: Ledger Flex missing source", errors)
+        self.assertIn("pricing: Ledger Flex invalid last_checked: 20261015", errors)
 
 
 if __name__ == "__main__":

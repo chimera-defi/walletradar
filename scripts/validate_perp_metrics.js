@@ -22,13 +22,25 @@ const T = {
 };
 const FAIL_STATES = new Set(['STALE', 'CONFLICTING', 'UNCONFIRMED']);
 
+function utcDayStart(year, month, day) {
+  const date = new Date(Date.UTC(year, month, day));
+  date.setUTCFullYear(year);
+  return date.getUTCFullYear() === year && date.getUTCMonth() === month && date.getUTCDate() === day ? date.getTime() : NaN;
+}
+
+function utcDayEnd(s) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || '');
+  if (!m) return NaN;
+  const start = utcDayStart(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  return Number.isNaN(start) ? NaN : start + 86399999;
+}
+
 /** Date-only strings cover the whole UTC day; anything else is a point. Returns [startMs, endMs] or null. */
 function span(s) {
   if (!s) return null;
   if (/^\d{4}-\d{2}-\d{2}$/.test(s)) {
-    const start = Date.parse(`${s}T00:00:00Z`);
-    if (Number.isNaN(start) || new Date(start).toISOString().slice(0, 10) !== s) return null;
-    return [start, Date.parse(`${s}T23:59:59Z`)];
+    const end = utcDayEnd(s);
+    return Number.isNaN(end) ? null : [end - 86399999, end];
   }
   const t = Date.parse(s);
   if (Number.isNaN(t)) return null;
@@ -219,17 +231,15 @@ function main(argv) {
   const root = path.join(__dirname, '..', 'data', 'tables');
   const data = JSON.parse(fs.readFileSync(path.join(root, 'perp_metrics.json'), 'utf8'));
   const ni = argv.indexOf('--now');
-  let now;
+  let now = utcDayEnd(data.as_of);
+  if (ni < 0 && Number.isNaN(now)) {
+    console.error(`Invalid as_of date in perp_metrics.json: ${data.as_of || '(missing)'} (expected YYYY-MM-DD)`);
+    return 2;
+  }
   if (ni >= 0) {
     now = argv[ni + 1] ? Date.parse(argv[ni + 1]) : NaN;
     if (!Number.isFinite(now)) {
-      console.error('--now needs a valid ISO timestamp');
-      return 2;
-    }
-  } else {
-    now = Date.parse(`${data.as_of}T23:59:59Z`);
-    if (!Number.isFinite(now)) {
-      console.error('perp_metrics.json as_of is missing or not a date');
+      console.error(`Invalid --now timestamp: ${argv[ni + 1] || '(missing)'}`);
       return 2;
     }
   }
@@ -253,4 +263,4 @@ function main(argv) {
 }
 
 if (require.main === module) process.exit(main(process.argv.slice(2)));
-module.exports = { validateMetric, validateNamespaces, validateAll, aggregate, checkConstituents, turnoverAllowed, render, checkTable, skewMinutes, main, T };
+module.exports = { validateMetric, validateNamespaces, validateAll, aggregate, checkConstituents, turnoverAllowed, render, checkTable, skewMinutes, utcDayEnd, main, T };

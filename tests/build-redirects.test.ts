@@ -55,3 +55,40 @@ describe('build-redirects path handling', () => {
     fs.rmSync(path.dirname(frontend), { recursive: true, force: true });
   });
 });
+
+function fixture(entries: object[]) {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'redirects-'));
+  fs.mkdirSync(path.join(tmp, 'scripts'), { recursive: true });
+  fs.mkdirSync(path.join(tmp, 'out', 'target'), { recursive: true });
+  fs.mkdirSync(path.join(tmp, 'redirects'), { recursive: true });
+  fs.copyFileSync(path.resolve(__dirname, '../frontend/scripts/build-redirects.js'), path.join(tmp, 'scripts', 'build-redirects.js'));
+  fs.writeFileSync(path.join(tmp, 'out', 'target', 'index.html'), '<html><title>Target</title></html>');
+  fs.writeFileSync(path.join(tmp, 'redirects', 'x.json'), JSON.stringify(entries));
+  return tmp;
+}
+
+function run(tmp: string) {
+  return spawnSync(process.execPath, [path.join(tmp, 'scripts', 'build-redirects.js')], { cwd: tmp, encoding: 'utf8' });
+}
+
+it('builds a valid redirect stub', () => {
+  const tmp = fixture([{ from: '/old/', to: '/target/' }]);
+  const result = run(tmp);
+  expect(result.status).toBe(0);
+  expect(fs.readFileSync(path.join(tmp, 'out', 'old', 'index.html'), 'utf8')).toContain('data-redirect-stub');
+});
+
+it('rejects dot-segment traversal instead of writing outside out/', () => {
+  const tmp = fixture([{ from: '/../escaped/', to: '/target/' }]);
+  const result = run(tmp);
+  expect(result.status).toBe(1);
+  expect(result.stderr).toMatch(/must not contain dot segments/);
+  expect(fs.existsSync(path.join(tmp, 'escaped', 'index.html'))).toBe(false);
+});
+
+it('rejects encoded traversal in redirect targets', () => {
+  const tmp = fixture([{ from: '/old/', to: '/%2e%2e/escaped/' }]);
+  const result = run(tmp);
+  expect(result.status).toBe(1);
+  expect(result.stderr).toMatch(/must not contain dot segments/);
+});

@@ -32,6 +32,19 @@ function safeRedirectPath(value) {
 }
 const errors = [];
 
+function hasDotSegments(value) {
+  const pathOnly = value.split('#')[0].split('?')[0];
+  return pathOnly.split('/').some((segment) => {
+    let decoded = segment;
+    try {
+      decoded = decodeURIComponent(segment);
+    } catch {
+      decoded = segment;
+    }
+    return segment === '.' || segment === '..' || decoded === '.' || decoded === '..';
+  });
+}
+
 if (!fs.existsSync(out)) {
   console.error('build-redirects: out/ not found; run next build first');
   process.exit(1);
@@ -71,6 +84,7 @@ for (const e of entries) {
     errors.push(`${tag}: "from" must be a path starting and ending with "/", and "to" a path starting with "/"`);
     continue;
   }
+  if (hasDotSegments(e.from) || hasDotSegments(e.to)) { errors.push(`${tag}: redirect paths must not contain dot segments`); continue; }
   if (!safeRedirectPath(e.from) || !safeRedirectPath(e.to)) {
     errors.push(`${tag}: "from" and "to" must be local paths without dot segments, backslashes or a leading //`);
     continue;
