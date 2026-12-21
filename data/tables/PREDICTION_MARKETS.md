@@ -1,6 +1,6 @@
 # Prediction Markets Comparison
 
-Prediction markets offer contracts on events. Manifold uses play money. The entries are unscored and are not ranked.
+Prediction markets offer contracts on events. Manifold uses play money. The entries are unscored. Rows are ordered by 30-day volume, with venues that have no volume figure last.
 
 > Facts were read on December 10, 2026. Fees, access and availability can change. Check the linked sources and the terms for your location before using a venue. Unknown means the value is not verified from an official source.
 
