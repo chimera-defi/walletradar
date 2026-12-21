@@ -10,6 +10,7 @@ describe('cellNumber', () => {
 
   it('uses the first amount and ignores parenthetical fees and issuance notes', () => {
     expect(cellNumber('$0 ($10 activation)')).toBe(0);
+    expect(cellNumber('$0 ($20 issuance waived for a limited time)')).toBe(0);
     expect(cellNumber('$0 ($10-$100 issuance)')).toBe(0);
     expect(cellNumber('$0 (€9.99 issuance)')).toBe(0);
     expect(cellNumber('$0-$199/yr')).toBe(0);

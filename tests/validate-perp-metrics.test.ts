@@ -33,9 +33,15 @@ describe('validate_perp_metrics', () => {
     expect(v.validateMetric(rec({ independent: ind(30e6, true) }), 'volume_24h', NOW).state).toBe('CONFLICTING');
     expect(v.validateMetric(rec({ independent: ind(95e6, true) }), 'volume_24h', NOW).state).toBe('VERIFIED');
   });
+  it('rejects non-finite and negative metric values', () => {
+    for (const value of [Infinity, -Infinity, NaN, -1]) {
+      expect(v.validateMetric(rec({ open_interest: oi(value) }), 'open_interest', NOW).state, String(value)).toBe('UNCONFIRMED');
+    }
+  });
   it('stale after 24h; a missing field is UNCONFIRMED; >5x jump is quarantined', () => {
     expect(v.validateMetric(rec({ volume_24h: vol(1e8, '2026-12-04T05:00:00Z') }), 'volume_24h', NOW).state).toBe('STALE');
     expect(v.validateMetric(rec({ volume_24h: vol(1e8, '2026-02-31') }), 'volume_24h', NOW).state).toBe('UNCONFIRMED');
+    expect(v.validateMetric(rec({ volume_24h: vol(1e8, '2030-01-01T00:00:00Z') }), 'volume_24h', NOW).state).toBe('UNCONFIRMED');
     expect(v.validateMetric(rec({ volume_24h: undefined }), 'volume_24h', NOW).state).toBe('UNCONFIRMED');
     const prev = { value: 10e6, observed_at: '2026-12-05' };
     expect(v.validateMetric(rec(), 'volume_24h', NOW, { previous: prev }).state).toBe('UNCONFIRMED');
@@ -195,5 +201,21 @@ describe('validate_perp_metrics', () => {
     expect(data.venues.length).toBe(20);
     expect(v.checkTable(fs.readFileSync('data/tables/PERP_DEXES.md', 'utf8'), data, results)).toEqual([]);
     expect(results.find((r: any) => r.venue === 'Vest Markets').volume_24h.state).toBe('UNCONFIRMED');
+  });
+});
+
+
+describe('validate_perp_metrics command line', () => {
+  it('rejects missing and unparseable --now values', () => {
+    const { execFileSync } = require('node:child_process') as typeof import('node:child_process');
+    for (const args of [['--now', 'bogus'], ['--now']]) {
+      let error: any;
+      try {
+        execFileSync(process.execPath, ['scripts/validate_perp_metrics.js', ...args], { encoding: 'utf8', stdio: 'pipe' });
+      } catch (e) {
+        error = e;
+      }
+      expect(error?.status, args.join(' ')).toBe(2);
+    }
   });
 });
