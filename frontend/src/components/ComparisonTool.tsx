@@ -687,12 +687,13 @@ function RampComparison({
 }
 
 function toCsvCell(value: unknown): string {
-  const str = String(value ?? '');
-  if (!/[",\n]/.test(str)) return str;
+  let str = String(value ?? '');
+  if (/^\s*[=+\-@]/.test(str)) str = `'${str}`;
+  if (!/[",\r\n]/.test(str)) return str;
   return `"${str.replaceAll('"', '""')}"`;
 }
 
-function generateComparisonCsv(wallets: WalletData[], type: ComparisonToolProps['type']): string {
+export function generateComparisonCsv(wallets: WalletData[], type: ComparisonToolProps['type']): string {
   let rows: string[][] = [];
 
   if (type === 'software') {

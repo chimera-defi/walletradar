@@ -52,6 +52,7 @@ export function getArticleBySlug(slug: string): Article | null {
   try {
     if (!isSafeArticleSlug(slug)) return null;
 
+    // The slug comes from the URL: keep the read inside articles/ (no ../ or absolute paths).
     const root = path.resolve(ARTICLES_DIR);
     const filePath = path.resolve(root, `${slug}.md`);
     if (!filePath.startsWith(root + path.sep)) return null;
