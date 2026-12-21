@@ -62,6 +62,6 @@ Read December 5, 2026.
 - **Raydium LaunchLab:** [what is Raydium](https://docs.raydium.io/introduction/what-is-raydium) (Solana), [overview](https://docs.raydium.io/user-flows/launchlab-overview), [creating a token](https://docs.raydium.io/user-flows/creating-a-launchlab-token), [bonding curve](https://docs.raydium.io/products/launchlab/bonding-curve).
 - **StonkFun:** [developers](https://stonkfun.xyz/developers), [revenue](https://stonkfun.xyz/revenue).
 
-**Last Updated:** December 5, 2026
+**Last Updated:** December 21, 2026
 
 **Related:** See [Software Wallet Comparison](./SOFTWARE_WALLETS.md) for a wallet to launch from, and [Perp DEX Comparison](./PERP_DEXES.md) for trading venues.

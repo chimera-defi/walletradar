@@ -74,6 +74,6 @@ Read December 5, 2026.
 - **Nexo:** [borrow](https://nexo.com/borrow).
 - **Strike:** [bitcoin-backed loans FAQ](https://strike.me/faq/what-are-bitcoin-backed-loans-wr/), [where loans are available](https://strike.me/faq/where-are-bitcoin-backed-loans-available).
 
-**Last Updated:** December 5, 2026
+**Last Updated:** December 21, 2026
 
 **Related:** See [Software Wallet Comparison](./SOFTWARE_WALLETS.md) for a wallet to use DeFi lending, and [Crypto On/Off-Ramp Comparison](./RAMPS.md) to turn a stablecoin loan into cash.
