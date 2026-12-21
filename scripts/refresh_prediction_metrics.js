@@ -59,7 +59,7 @@ async function fetchVenue(slug) {
   if (v.total30d === undefined && v.total24h === undefined) throw new Error(`no volume fields for ${slug}`);
   await sleep(1500);
   const p = await get(`${API}/protocol/${slug}`);
-  if (p.name === undefined && p.listedAt === undefined && p.raises === undefined) throw new Error(`no protocol fields for ${slug}`);
+  if (p.id === undefined && p.listedAt === undefined && p.raises === undefined) throw new Error(`no protocol fields for ${slug}`);
   await sleep(1500);
   return {
     slug,

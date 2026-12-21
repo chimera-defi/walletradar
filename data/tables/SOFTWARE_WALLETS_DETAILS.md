@@ -70,7 +70,7 @@ Scores below are the generated scores from [SOFTWARE_WALLETS.md](./SOFTWARE_WALL
 - **Safe** (77): treasury and DAO multisig. No browser extension.
 - **Ambire** (71): smart wallet, EIP-7702 + 4337. No mobile app.
 - **Ledger Live** (66): for hardware wallet users.
-- **Enkrypt** (53): multi-chain testing, extension only.
+- **Enkrypt** (56): multi-chain testing, extension only.
 
 ### Avoid (inactive or abandoned)
 
@@ -118,7 +118,7 @@ Scores below are the generated scores from [SOFTWARE_WALLETS.md](./SOFTWARE_WALL
 | **Kohaku**∆ | Jul 3, 2026 | 97 | 9 | 9.3% | ⭐⭐⭐⭐ |
 
 **GitHub Legend:**
-- **Ratio:** Issues ÷ Stars (lower = better code quality). Rainbow 1.0% is excellent, MetaMask 21.7% indicates maintenance burden.
+- **Ratio:** Issues ÷ Stars (lower = better code quality). Rainbow 1.1% is excellent, MetaMask 22.0% indicates maintenance burden.
 - **Stability:** ⭐⭐ = High churn (>6 rel/mo) | ⭐⭐⭐ = Medium | ⭐⭐⭐⭐ = Stable (<3 rel/mo)
 - **Private:** Closed-source repos have no public metrics
 

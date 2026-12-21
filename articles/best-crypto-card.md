@@ -2,7 +2,7 @@
 title: "Best Crypto Card in 2026"
 description: "Wallet Radar picks for crypto cards: EtherFi Cash (83), Ethena Pay (84), Plasma One (77), and MetaMask Card (77) lead the self-custody options. Business cards: Meow (68), Reap (60), Slash (63)."
 category: comparison
-lastUpdated: "2026-12-05"
+lastUpdated: "2026-12-21"
 author: "Wallet Radar"
 tags: ["comparison", "crypto-cards", "spending"]
 ---
@@ -40,7 +40,7 @@ Source: `data/tables/CRYPTO_CARDS.md`
 - ✅ Lower exchange risk  
 - ⚠️ Availability depends on region
 
-**Card closures and pauses in 2026:** Ready (issuer Kulipa wound down, late July), Cypher (service ended 2026-09-06), Gnosis Pay (legacy card stopped 20 December 2026; partner apps issue their own cards), 1inch (no new sign-ups; existing cards usable until 18 December 2026), Solflare (paused as of the October check)
+**Card closures and pauses in 2026:** Ready (issuer Kulipa wound down, late July), Cypher (service ended 2026-09-06), Gnosis Pay (legacy card stopped 20 December 2026; partner apps issue their own cards), 1inch (no new sign-ups; existing cards were usable until 18 December 2026), Solflare (paused as of the October check)
 
 Check the status column before applying.
 

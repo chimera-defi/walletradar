@@ -85,12 +85,12 @@ Complete explanations for all table columns:
 | **KeepKey** | [keepkey/keepkey-firmware](https://github.com/keepkey/keepkey-firmware) | Oct 16, 2026 | 168 | 25 | 14.9% | ⚠️ Slow |
 
 **Code Quality Notes:**
-- ✅ **ColdCard (1.1%):** Few open issues relative to community size. This does not offset the July 2026 seed-generation advisory (see Security Incidents below).
-- ✅ **BitBox02 (18.5%), Blockstream Jade (20.7%), Specter DIY (21.6%), Krux (22.5%):** Moderate ratios.
-- ⚠️ **SeedSigner (22.8%):** Moderate. Large community with many feature requests.
-- ⚠️ **Trezor (41.7%):** Higher ratio reflects a large feature set and user base.
-- ⚠️ **Keystone (60.3%):** High. Many open issues relative to stars.
-- 🔴 **OneKey Pro (71.9%):** High ratio. The default branch is active again (see Last Commit in the table).
+- ✅ **ColdCard (3.7%):** Few open issues relative to community size. This does not offset the July 2026 seed-generation advisory (see Security Incidents below).
+- ✅ **BitBox02 (18.1%), Blockstream Jade (23.4%), Specter DIY (20.8%), Krux (20.6%):** Moderate ratios.
+- ⚠️ **SeedSigner (23.9%):** Moderate. Large community with many feature requests.
+- ⚠️ **Trezor (45.0%):** Higher ratio reflects a large feature set and user base.
+- ⚠️ **Keystone (72.0%):** High. Many open issues relative to stars.
+- 🔴 **OneKey Pro (72.7%):** High ratio, and the default branch is slow (see Last Commit in the table).
 - ⚠️ **KeepKey:** Activity follows the default branch (`master`), like every other row. Some work also lands on `develop`, which the refresh does not read. Firmware v7.14.1 was released Jun 5, 2026. The device is on sale at keepkey.com. It is not abandoned.
 
 **Closed Source (no public firmware repos):** Ledger, NGRAVE, Ellipal, SafePal, SecuX, Tangem, BC Vault, GridPlus (checked for a firmware repo on GitHub, 2026-10-15; Bitkey and Cypherock repos are public and listed in the main table)
