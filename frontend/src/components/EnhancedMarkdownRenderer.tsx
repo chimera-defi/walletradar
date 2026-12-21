@@ -53,6 +53,7 @@ interface EnhancedMarkdownRendererProps {
   className?: string;
   showExpandableSections?: boolean;
   skipFirstH1?: boolean;
+  wideTables?: boolean;
 }
 
 // Header to tooltip mapping for markdown tables
@@ -536,7 +537,7 @@ function parseMarkdownTable(tableContent: string): ParsedTable | null {
     : null;
 }
 
-function SearchableTable({ tableContent, title, productLinks }: { tableContent: string; title?: string; productLinks: boolean }) {
+function SearchableTable({ tableContent, title, productLinks, wideTables = false }: { tableContent: string; title?: string; productLinks: boolean; wideTables?: boolean }) {
   const [searchQuery, setSearchQuery] = useState('');
   const [sortColumn, setSortColumn] = useState<number | null>(null);
   const [sortDirection, setSortDirection] = useState<'asc' | 'desc'>('asc');
@@ -642,8 +643,8 @@ function SearchableTable({ tableContent, title, productLinks }: { tableContent: 
         </p>
       )}
 
-      <div className="table-wrapper overflow-x-auto -mx-4 px-4" role="region" aria-label="Comparison table, scrollable" tabIndex={0}>
-        <table className="w-full border-collapse text-sm">
+      <div className={cn('table-wrapper overflow-x-auto -mx-4 px-4', wideTables && 'table-scroll-wide')} role="region" aria-label="Comparison table, scrollable" tabIndex={0}>
+        <table className={cn('w-full border-collapse text-sm', wideTables && 'table-sticky-first')}>
           <thead className="bg-muted">
             <tr>
               {parsedTable.headers.map((header, index) => {
@@ -769,7 +770,7 @@ function SearchableTable({ tableContent, title, productLinks }: { tableContent: 
 }
 
 // productLinks: category pages only; article tables keep plain links (docs/AFFILIATE_LINKS.md).
-function MarkdownContent({ content, className, enableTableSearch = false, productLinks = false }: { content: string; className?: string; enableTableSearch?: boolean; productLinks?: boolean }) {
+function MarkdownContent({ content, className, enableTableSearch = false, productLinks = false, wideTables = false }: { content: string; className?: string; enableTableSearch?: boolean; productLinks?: boolean; wideTables?: boolean }) {
   const { contentWithoutMainTable, mainTable, tableTitle } = useMemo(() => {
     if (!enableTableSearch) {
       return { contentWithoutMainTable: content, mainTable: null, tableTitle: null };
@@ -817,7 +818,7 @@ function MarkdownContent({ content, className, enableTableSearch = false, produc
               {part}
             </ReactMarkdown>
             {index === 0 && mainTable && (
-              <SearchableTable tableContent={mainTable} title={tableTitle || undefined} productLinks={productLinks} />
+              <SearchableTable tableContent={mainTable} title={tableTitle || undefined} productLinks={productLinks} wideTables={wideTables} />
             )}
           </div>
         ))}
@@ -923,7 +924,8 @@ export function EnhancedMarkdownRenderer({
   content,
   className,
   showExpandableSections = true,
-  skipFirstH1 = false
+  skipFirstH1 = false,
+  wideTables = false
 }: EnhancedMarkdownRendererProps) {
   // Strip the first H1 heading if requested (to avoid repetition with page title)
   const processedContent = skipFirstH1
@@ -939,7 +941,7 @@ export function EnhancedMarkdownRenderer({
   if (!showExpandableSections) {
     return (
       <AnchorMapContext.Provider value={anchorMap}>
-        <MarkdownContent content={processedContent} className={className} enableTableSearch={isComparisonPage} />
+        <MarkdownContent content={processedContent} className={className} enableTableSearch={isComparisonPage} wideTables={wideTables} />
       </AnchorMapContext.Provider>
     );
   }
@@ -965,6 +967,7 @@ export function EnhancedMarkdownRenderer({
                 content={segment.content}
                 enableTableSearch={isComparisonPage}
                 productLinks
+                wideTables={wideTables}
               />
             </InlineCollapsibleSection>
           );
@@ -976,6 +979,7 @@ export function EnhancedMarkdownRenderer({
             content={segment.content}
             enableTableSearch={isComparisonPage}
             productLinks
+            wideTables={wideTables}
           />
         );
       })}

@@ -130,6 +130,7 @@ export default async function DocumentPage({ params: paramsPromise }: PageProps)
   const summaryText = document.description || enhancedDescription;
 
   const isTablePage = ['software-wallets', 'hardware-wallets', 'crypto-cards', 'ramps'].includes(document.slug);
+  const hasWideTable = ['prediction-markets', 'perp-dexes', 'lending', 'launchpads'].includes(document.slug);
 
   // Parse lastUpdated to ISO format
   const parseDate = (dateStr?: string): string => {
@@ -256,7 +257,7 @@ export default async function DocumentPage({ params: paramsPromise }: PageProps)
         ]}
       />
       
-      <div className="lg:grid lg:grid-cols-[1fr_250px] lg:gap-8">
+      <div className={hasWideTable ? undefined : 'lg:grid lg:grid-cols-[1fr_250px] lg:gap-8'}>
         {/* Main Content */}
         <article className="min-w-0">
           {/* Header */}
@@ -293,6 +294,7 @@ export default async function DocumentPage({ params: paramsPromise }: PageProps)
             content={document.content}
             showExpandableSections={true}
             skipFirstH1={true}
+            wideTables={hasWideTable}
           />
 
           {detailsContent && (
@@ -302,6 +304,7 @@ export default async function DocumentPage({ params: paramsPromise }: PageProps)
                 content={detailsContent}
                 showExpandableSections={true}
                 skipFirstH1={true}
+                wideTables={hasWideTable}
               />
             </section>
           )}
@@ -388,18 +391,26 @@ export default async function DocumentPage({ params: paramsPromise }: PageProps)
           </footer>
         </article>
 
-        {/* Sidebar TOC */}
-        <aside className="hidden lg:block">
-          <div className="sticky top-24">
+        {/* Sidebar TOC (wide-table docs move it below so the table spans the page) */}
+        {hasWideTable ? (
+          <aside className="mt-12 pt-8 border-t border-border grid gap-8 sm:grid-cols-2">
             <TableOfContents items={filteredToc} />
-            
-            {/* Related Documents */}
-            <div className="mt-8 pt-8 border-t border-border">
+            <div>
               <p className="font-semibold text-sm mb-3 text-foreground">Related</p>
               <RelatedDocuments currentSlug={params.slug} />
             </div>
-          </div>
-        </aside>
+          </aside>
+        ) : (
+          <aside className="hidden lg:block">
+            <div className="sticky top-24">
+              <TableOfContents items={filteredToc} />
+              <div className="mt-8 pt-8 border-t border-border">
+                <p className="font-semibold text-sm mb-3 text-foreground">Related</p>
+                <RelatedDocuments currentSlug={params.slug} />
+              </div>
+            </div>
+          </aside>
+        )}
       </div>
     </div>
     </>
