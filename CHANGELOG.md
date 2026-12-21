@@ -2,7 +2,7 @@
 
 Status changes, recommendation changes, data corrections and docs changes. Newest first within each section.
 
-## 2026-12-15
+## 2026-12-21
 
 - **Click counts from GA4.** Product and sponsor clicks send a GA4 `product_click` event with `link_domain` and `link_place` instead of requesting `/click.txt` for the Amplify access log; the site runs on GitHub Pages, which has no access logs. Removed `scripts/count_clicks.js`, its test and the now-unused `frontend/public/click.txt`, and updated `docs/AFFILIATE_LINKS.md` and About.
 
