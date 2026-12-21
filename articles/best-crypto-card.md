@@ -40,7 +40,7 @@ Source: `data/tables/CRYPTO_CARDS.md`
 - ✅ Lower exchange risk  
 - ⚠️ Availability depends on region
 
-**Card closures and pauses in 2026:** Ready (issuer Kulipa wound down, late July), Cypher (service ended 2026-09-06), Gnosis Pay (legacy card stopped 20 December 2026; partner apps issue their own cards), 1inch (no new sign-ups; existing cards were usable until 18 December 2026), Solflare (paused as of the October check)
+**Card closures and pauses in 2026:** Ready (issuer Kulipa wound down, late July), Cypher (service ended 2026-09-06), Gnosis Pay (legacy card stopped 20 December 2026; partner apps issue their own cards), 1inch (programme discontinued; contact Crypto Life about an existing card), Solflare (paused as of the October check)
 
 Check the status column before applying.
 

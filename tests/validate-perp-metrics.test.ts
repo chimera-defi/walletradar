@@ -123,7 +123,7 @@ describe('validate_perp_metrics', () => {
   });
   it('main exits 2 on a missing or invalid --now value', () => {
     const script = new URL('../scripts/validate_perp_metrics.js', import.meta.url).pathname;
-    for (const args of [['--now', 'nope'], ['--now']]) {
+    for (const args of [['--now', 'nope'], ['--now'], ['--now', '2026-02-31'], ['--now', '2026-12-06T25:00:00Z']]) {
       const r = spawnSync(process.execPath, [script, ...args], { encoding: 'utf8' });
       expect(r.status).toBe(2);
       expect(r.stderr).toMatch(/--now/);
@@ -253,6 +253,25 @@ describe('validate_perp_metrics', () => {
     expect(r.state).not.toBe('CONFLICTING');
     expect(r.issues.length).toBeGreaterThan(0);
     expect(r.issues.every((i: string) => i.startsWith('WARN'))).toBe(true);
+  });
+  it('requires the metric window that matches its key', () => {
+    expect(v.validateMetric(rec({ volume_24h: { value: 100e6, observed_at: '2026-12-06T05:45:00Z', source: 's', window: 'snapshot' } }), 'volume_24h', NOW).state).toBe('UNCONFIRMED');
+    expect(v.validateMetric(rec({ open_interest: { value: 72e6, observed_at: '2026-12-06T05:45:00Z', source: 's', window: 'rolling-24h' } }), 'open_interest', NOW).state).toBe('UNCONFIRMED');
+  });
+  it('rejects an unknown metric key and a non-finite clock', () => {
+    expect(() => v.validateMetric(rec(), 'turnover', NOW)).toThrow(/unknown metric/);
+    expect(() => v.validateMetric(rec(), 'volume_24h', undefined)).toThrow(/validation clock/);
+    expect(() => v.validateMetric(rec(), 'volume_24h', NaN)).toThrow(/validation clock/);
+  });
+  it('ignores history that is not from the prior UTC day or the same window', () => {
+    const sameDay = rec({ volume_24h: vol(100e6, '2026-12-06T05:45:00Z') });
+    expect(v.validateMetric(sameDay, 'volume_24h', NOW, { previous: { value: 10e6, observed_at: '2026-12-06' } }).state).toBe('ESTIMATED');
+    const wrongWindow = v.validateMetric(sameDay, 'volume_24h', NOW, { previous: { value: 10e6, observed_at: '2026-12-05', window: 'snapshot' } });
+    expect(wrongWindow.state).toBe('ESTIMATED');
+    expect(wrongWindow.issues.join()).toMatch(/ignored history/);
+    const tooOld = v.validateMetric(sameDay, 'volume_24h', NOW, { previous: { value: 10e6, observed_at: '2026-12-03' } });
+    expect(tooOld.state).toBe('ESTIMATED');
+    expect(tooOld.issues.join()).toMatch(/ignored history/);
   });
 });
 

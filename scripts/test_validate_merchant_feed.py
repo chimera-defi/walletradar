@@ -70,6 +70,15 @@ class MalformedInputTest(unittest.TestCase):
         finally:
             vm.FEED_FILE = original
 
+    def test_symlink_loop_is_reported_not_raised(self):
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as tmp:
+            public = Path(tmp)
+            (public / "a").symlink_to(public / "b")
+            (public / "b").symlink_to(public / "a")
+            self.assertIsNotNone(image_error(f"{SITE}/a", public))
+
 
 if __name__ == "__main__":
     unittest.main()
