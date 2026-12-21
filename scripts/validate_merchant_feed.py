@@ -85,7 +85,7 @@ def image_error(url: str, public_dir: Path = PUBLIC_DIR) -> str | None:
     root = public_dir.resolve()
     try:
         target = (root / unquote(parts.path).lstrip("/")).resolve()
-    except (OSError, ValueError):
+    except (OSError, ValueError, RuntimeError):
         return "has an invalid path in frontend/public"
     if not target.is_relative_to(root) or not target.is_file():
         return "has no file in frontend/public"

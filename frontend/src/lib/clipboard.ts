@@ -3,8 +3,12 @@ export async function copyTextToClipboard(text: string): Promise<boolean> {
 
   try {
     if (navigator.clipboard?.writeText) {
-      await navigator.clipboard.writeText(text);
-      return true;
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch {
+        // Permission denied or no focus: fall through to execCommand.
+      }
     }
 
     fallbackInput = document.createElement('textarea');

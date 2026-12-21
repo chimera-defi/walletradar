@@ -21,6 +21,9 @@ const T = {
   sumWarn: 0.05, sumFail: 0.2, // aggregate vs sum of constituents
 };
 const FAIL_STATES = new Set(['STALE', 'CONFLICTING', 'UNCONFIRMED']);
+const DAY = 86400000;
+const WINDOWS = Object.freeze({ open_interest: 'snapshot', volume_24h: 'rolling-24h' });
+const KEYS = Object.keys(WINDOWS);
 
 /** Date-only strings cover the whole UTC day; anything else is a point. Returns [startMs, endMs] or null. */
 function span(s) {
@@ -50,6 +53,11 @@ const finiteNonNegative = (v) => typeof v === 'number' && Number.isFinite(v) && 
 /** Source identity for independence: trimmed, lowercased, inner whitespace collapsed. */
 const normSource = (s) => (typeof s === 'string' ? s.trim().toLowerCase().replace(/\s+/g, ' ') : '');
 
+/** Direct API calls (tests included) must pass a real instant, not undefined or a non-finite value. */
+function requireClock(now) {
+  if (!Number.isFinite(now)) throw new Error('invalid validation clock: use a finite instant with an explicit timezone');
+}
+
 /**
  * The one independent comparator used by both confirmation and hard divergence.
  * Eligible only for a finite nonnegative value from a nonempty, distinct source with a
@@ -74,6 +82,8 @@ function independentComparator(m, ind, now) {
 
 /** Validate one metric. rec = venue record; key = 'open_interest' | 'volume_24h'. Returns { state, issues }. */
 function validateMetric(rec, key, now, { previous } = {}) {
+  requireClock(now);
+  if (!KEYS.includes(key)) throw new Error(`unknown metric "${key}"`);
   if (!rec || typeof rec !== 'object') return { state: 'UNCONFIRMED', issues: ['FAIL missing venue record'] };
   const m = rec[key];
   const issues = [];
@@ -82,6 +92,9 @@ function validateMetric(rec, key, now, { previous } = {}) {
   const warn = (msg) => issues.push(`WARN ${msg}`);
   if (!m || !finiteNonNegative(m.value) || !m.observed_at || !m.source || !m.window) {
     return { state: 'UNCONFIRMED', issues: ['FAIL missing or invalid value, observed_at, source or window'] };
+  }
+  if (m.window !== WINDOWS[key]) {
+    return { state: 'UNCONFIRMED', issues: [`FAIL expected window "${WINDOWS[key]}"`] };
   }
   const ind = rec.independent && rec.independent[key];
   // One eligible independent comparator gates both confirmation and hard divergence.
@@ -111,9 +124,17 @@ function validateMetric(rec, key, now, { previous } = {}) {
       else if (d > T.divWarn) warn(`diverges ${(d * 100).toFixed(0)}% from ${comparator.source}`);
     }
   }
-  if (previous && previous.value > 0) {
-    const j = m.value / previous.value;
-    if ((j > T.jump || j < 1 / T.jump) && !confirmed) fail('UNCONFIRMED', `${j.toFixed(1)}x jump since ${previous.observed_at}, quarantined`);
+  if (previous != null && at) {
+    const prior = span(previous.observed_at);
+    const currentDay = Math.floor(at[0] / DAY) * DAY;
+    if (!prior || prior[0] < currentDay - DAY || prior[1] >= currentDay
+        || !finiteNonNegative(previous.value)
+        || (previous.window != null && previous.window !== m.window)) {
+      warn('ignored history: expected a non-negative value for the prior UTC day and the same window');
+    } else if (previous.value > 0) {
+      const j = m.value / previous.value;
+      if ((j > T.jump || j < 1 / T.jump) && !confirmed) fail('UNCONFIRMED', `${j.toFixed(1)}x jump since ${previous.observed_at}, quarantined`);
+    }
   }
   if (state === 'ESTIMATED' && confirmed && !issues.length) state = 'VERIFIED';
   return { state, issues };

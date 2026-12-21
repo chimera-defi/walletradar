@@ -65,7 +65,7 @@ Wallet Radar is **educational research only**. We do NOT:
 - Ask for passwords, seed phrases, or private keys
 - Sell rankings or inclusion in our comparisons
 
-**What we count:** Google Analytics counts visits and outbound clicks, and sets cookies. Separately, clicks on product links are counted from our own server log, with no added identifier.
+**What we count:** Google Analytics counts visits, outbound clicks and product link clicks (`product_click` events with the link's domain and placement), and sets cookies. We send no identifier of our own.
 
 **Always verify important information directly with official sources** before making security-critical decisions with your cryptocurrency.
 
