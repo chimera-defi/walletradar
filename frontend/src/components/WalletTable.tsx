@@ -152,35 +152,37 @@ function SoftwareWalletItem({
           <span className="rounded border border-border px-1.5 py-0.5">partial data</span>
         </p>
       )}
-      <div className="mb-3"><AttributeChips views={walletAttributeViews(wallet.attributes)} /></div>
+      <AttributeChips views={walletAttributeViews(wallet.attributes)} className="mb-3 mt-0" />
 
       <div className="flex items-center gap-4 mb-3">
         <DeviceIcons devices={wallet.devices} tooltipLinkHref={detailHref} />
         <ChainIcons chains={wallet.chains} tooltipLinkHref={detailHref} />
       </div>
 
-      <div className="flex flex-wrap gap-2 mb-3">
-        {wallet.txSimulation && (
-          <Badge variant="info" tooltip={softwareWalletTooltips.features.txSimulation} tooltipLinkHref={detailHref}>
-            <Shield className="h-3 w-3 inline mr-1" />
-            Tx Sim
-          </Badge>
-        )}
-        {wallet.scamAlerts !== 'none' && (
-          <Badge variant="warning" tooltip={softwareWalletTooltips.features.scamAlerts} tooltipLinkHref={detailHref}>
-            <AlertTriangle className="h-3 w-3 inline mr-1" />
-            Scam Alerts
-          </Badge>
-        )}
-        {wallet.hardwareSupport && (
-          <Badge variant="default" tooltip={softwareWalletTooltips.features.hardwareSupport} tooltipLinkHref={detailHref}>
-            <Zap className="h-3 w-3 inline mr-1" />
-            HW
-          </Badge>
-        )}
-      </div>
+      {(wallet.txSimulation || wallet.scamAlerts !== 'none' || wallet.hardwareSupport) && (
+        <div className="flex flex-wrap gap-2 mb-3">
+          {wallet.txSimulation && (
+            <Badge variant="info" tooltip={softwareWalletTooltips.features.txSimulation} tooltipLinkHref={detailHref}>
+              <Shield className="h-3 w-3 inline mr-1" />
+              Tx Sim
+            </Badge>
+          )}
+          {wallet.scamAlerts !== 'none' && (
+            <Badge variant="warning" tooltip={softwareWalletTooltips.features.scamAlerts} tooltipLinkHref={detailHref}>
+              <AlertTriangle className="h-3 w-3 inline mr-1" />
+              Scam Alerts
+            </Badge>
+          )}
+          {wallet.hardwareSupport && (
+            <Badge variant="default" tooltip={softwareWalletTooltips.features.hardwareSupport} tooltipLinkHref={detailHref}>
+              <Zap className="h-3 w-3 inline mr-1" />
+              HW
+            </Badge>
+          )}
+        </div>
+      )}
 
-      <div className="flex items-center justify-between text-sm mb-3">
+      <div className="flex items-center justify-between text-sm">
         <Badge
           variant={wallet.license === 'open' ? 'success' : wallet.license === 'partial' ? 'warning' : 'default'}
           tooltip={softwareWalletTooltips.license[wallet.license]}
@@ -353,29 +355,31 @@ function HardwareWalletItem({
         </div>
       </Tooltip>
 
-      <div className="flex items-center gap-2 mb-3">
-        {wallet.github && (
-          <a
-            href={wallet.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 text-sm"
- aria-label="GitHub repository (opens in new tab)"
-          >
-            <Github className="h-4 w-4" />
-          </a>
-        )}
-        {wallet.url && (
-          <ProductLink
-            href={wallet.url}
-            place="table"
-            className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 text-sm"
-          >
-            <ExternalLink className="h-4 w-4" />
-            Website
-          </ProductLink>
-        )}
-      </div>
+      {(wallet.github || wallet.url) && (
+        <div className="flex items-center gap-2">
+          {wallet.github && (
+            <a
+              href={wallet.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 text-sm"
+              aria-label="GitHub repository (opens in new tab)"
+            >
+              <Github className="h-4 w-4" />
+            </a>
+          )}
+          {wallet.url && (
+            <ProductLink
+              href={wallet.url}
+              place="table"
+              className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 text-sm"
+            >
+              <ExternalLink className="h-4 w-4" />
+              Website
+            </ProductLink>
+          )}
+        </div>
+      )}
     </WalletItemCard>
   );
 }
@@ -511,7 +515,7 @@ function CryptoCardItem({
       </Tooltip>
 
       <p className="text-sm text-muted-foreground mb-3">{card.bestFor}</p>
-      <div className="mb-3"><AttributeChips views={cardAttributeViews(card.attributes)} /></div>
+      <AttributeChips views={cardAttributeViews(card.attributes)} className="mb-3 mt-0" />
 
       <div className="flex flex-wrap gap-2 mb-3">
         <Badge variant="default" tooltip={cryptoCardTooltips.region[card.regionCode as keyof typeof cryptoCardTooltips.region] || `Available in ${card.region}`} tooltipLinkHref={detailHref}>
@@ -526,7 +530,7 @@ function CryptoCardItem({
         />
       </div>
 
-      <div className="flex items-center justify-between text-sm mb-3">
+      <div className="flex items-center justify-between text-sm">
         <Tooltip content={`Annual fee: ${card.annualFee}, Foreign exchange fee: ${card.fxFee}`} linkHref={detailHref} linkLabel={DETAILS_TOOLTIP_LABEL}>
           <span className="text-muted-foreground cursor-help">
             Fee: {card.annualFee} | FX: {card.fxFee}
@@ -708,8 +712,8 @@ function RampItem({
         </div>
       </div>
 
-      <div className="flex items-center justify-between text-sm mb-3">
-        {ramp.url && (
+      {ramp.url && (
+        <div className="flex items-center justify-between text-sm">
           <ProductLink
             href={ramp.url}
             place="table"
@@ -718,8 +722,8 @@ function RampItem({
             Visit Website
             <ExternalLink className="h-3 w-3" />
           </ProductLink>
-        )}
-      </div>
+        </div>
+      )}
     </WalletItemCard>
   );
 }
@@ -920,7 +924,7 @@ export function WalletTable<T extends WalletData>({
 
   // Grid view
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+    <div className="grid grid-cols-1 items-start gap-4 md:grid-cols-2 lg:grid-cols-3">
       {type !== 'software' && <AffiliateDisclosure />}
       {wallets.map(wallet => renderItem(wallet, 'grid'))}
     </div>

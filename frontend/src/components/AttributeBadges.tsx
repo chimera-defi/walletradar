@@ -40,6 +40,29 @@ const KYC: AttributeView['display'] = {
   not_required: ['No KYC required', 'neutral'],
 };
 
+const CHIP_LABEL: Record<string, string> = {
+  bug: 'Bounty',
+  repro: 'Repro',
+  chain: 'On-chain',
+  network: 'Network',
+  kyc: 'KYC',
+};
+
+const CHIP_VALUE: Record<string, Record<string, string>> = {
+  bug: { active: 'Active', inactive: 'Inactive', none: 'None' },
+  repro: {
+    reproducible: 'Reproducible',
+    sourceavailable: 'Source available',
+    nosource: 'No source',
+    ftbfs: 'Fails',
+    nonverifiable: 'Unverifiable',
+    wip: 'In progress',
+  },
+  chain: { supported: 'Supported', none: 'None' },
+  network: { Visa: 'Visa', Mastercard: 'Mastercard', Amex: 'Amex' },
+  kyc: { required: 'Required', not_required: 'Not required' },
+};
+
 export function walletAttributeViews(a?: WalletAttributes): AttributeView[] {
   return [
     { key: 'bug', label: 'Bug bounty', attr: a?.bugBounty, display: BUG_BOUNTY },
@@ -66,11 +89,11 @@ const toneClass: Record<Tone, string> = {
 };
 
 /** Compact chips for table rows: only evaluated values (nothing is shown for unknown). */
-export function AttributeChips({ views }: { views: AttributeView[] }) {
+export function AttributeChips({ views, className }: { views: AttributeView[]; className?: string }) {
   const known = views.filter((v) => resolve(v).known);
   if (known.length === 0) return null;
   return (
-    <div className="mt-1 flex flex-wrap gap-1">
+    <div className={cn('mt-1 flex flex-wrap gap-1', className)}>
       {known.map((v) => {
         const r = resolve(v);
         return (
@@ -79,7 +102,7 @@ export function AttributeChips({ views }: { views: AttributeView[] }) {
             className={cn('rounded border px-1.5 py-0.5 text-xs font-normal', toneClass[r.tone])}
             title={`${v.label}: ${r.text} (source: ${v.attr?.sourceUrl}, retrieved ${v.attr?.retrieved})`}
           >
-            {v.label}: {r.text}
+            {CHIP_LABEL[v.key] ?? v.label}: {CHIP_VALUE[v.key]?.[v.attr?.value ?? ''] ?? r.text}
           </span>
         );
       })}
