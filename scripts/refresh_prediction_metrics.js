@@ -55,6 +55,8 @@ function raiseText(raises) {
 
 async function fetchVenue(slug) {
   const v = await get(`${API}/summary/dexs/${slug}?excludeTotalDataChart=true&excludeTotalDataChartBreakdown=true`);
+  // A 200 without volume fields is an error payload; writing it would blank good figures.
+  if (v.total30d === undefined && v.total24h === undefined) throw new Error(`no volume fields for ${slug}`);
   await sleep(1500);
   const p = await get(`${API}/protocol/${slug}`);
   await sleep(1500);
@@ -152,6 +154,8 @@ async function main() {
   const out = fromJson
     ? JSON.parse(fs.readFileSync(JSON_OUT, 'utf8'))
     : { as_of: new Date().toISOString(), source: 'https://api.llama.fi (DefiLlama)', venues: {} };
+  const missing = fromJson ? Object.keys(SLUGS).filter((name) => !out.venues?.[name]) : [];
+  if (missing.length) throw new Error(`${JSON_OUT} lacks ${missing.join(', ')}; nothing written`);
   for (const [name, slug] of fromJson ? [] : Object.entries(SLUGS)) {
     // Any failure (including 429/403) aborts before anything is written, so a good table is never overwritten.
     out.venues[name] = await fetchVenue(slug);
