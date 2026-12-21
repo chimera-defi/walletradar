@@ -6,6 +6,7 @@ import json
 import re
 import sys
 import xml.etree.ElementTree as ET
+from datetime import date
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
@@ -19,14 +20,6 @@ SITE_HOST = "walletradar.org"
 ALLOWED_CURRENCIES = ("USD", "EUR")
 
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
-
-
-def slugify(value: str) -> str:
-    value = re.sub(r"\*\*|__", "", value)
-    value = re.sub(r"\[[^\]]+\]\([^\)]+\)", lambda m: re.sub(r"\[(.*?)\]\(.*\)", r"\1", m.group(0)), value)
-    value = re.sub(r"<[^>]+>", "", value)
-    value = re.sub(r"[^a-zA-Z0-9]+", "-", value).strip("-")
-    return value.lower()
 
 
 def parse_hardware_wallet_names() -> set[str]:
@@ -45,17 +38,32 @@ def parse_hardware_wallet_names() -> set[str]:
     return names
 
 
-def validate_pricing(pricing: dict[str, dict[str, str]], names: set[str]) -> list[str]:
+def valid_iso_date(value: str) -> bool:
+    if not isinstance(value, str) or not DATE_RE.match(value):
+        return False
+    try:
+        date.fromisoformat(value)
+    except ValueError:
+        return False
+    return True
+
+
+def validate_pricing(pricing: dict[str, dict[str, str]] | object, names: set[str]) -> list[str]:
+    if not isinstance(pricing, dict):
+        return ["pricing: top-level JSON value must be an object"]
     errors: list[str] = []
     for name, entry in pricing.items():
+        if not isinstance(entry, dict):
+            errors.append(f"pricing: {name} entry must be an object")
+            continue
         price = entry.get("price", "")
         source = entry.get("source", "")
         checked = entry.get("last_checked", "")
-        if not price.endswith(ALLOWED_CURRENCIES):
+        if not isinstance(price, str) or not price.endswith(ALLOWED_CURRENCIES):
             errors.append(f"pricing: {name} price not USD/EUR: {price}")
-        if not source:
+        if not isinstance(source, str) or not source:
             errors.append(f"pricing: {name} missing source")
-        if not checked or not DATE_RE.match(checked):
+        if not valid_iso_date(checked):
             errors.append(f"pricing: {name} invalid last_checked: {checked}")
         if name not in names:
             errors.append(f"pricing: {name} not found in hardware table")
@@ -64,26 +72,43 @@ def validate_pricing(pricing: dict[str, dict[str, str]], names: set[str]) -> lis
 
 def image_error(url: str, public_dir: Path = PUBLIC_DIR) -> str | None:
     """Return why an image_link is invalid, or None if it maps to a file inside public_dir."""
-    parts = urlsplit(url)
+    try:
+        parts = urlsplit(url)
+    except ValueError:
+        return "is not a valid URL"
     if parts.scheme != "https" or parts.netloc != SITE_HOST:
         return f"not on https://{SITE_HOST}/"
     root = public_dir.resolve()
-    target = (root / unquote(parts.path).lstrip("/")).resolve()
+    try:
+        target = (root / unquote(parts.path).lstrip("/")).resolve()
+    except (OSError, ValueError):
+        return "has an invalid path in frontend/public"
     if not target.is_relative_to(root) or not target.is_file():
         return "has no file in frontend/public"
     return None
 
 
-def validate_feed(pricing: dict[str, dict[str, str]]) -> list[str]:
+def validate_feed(pricing: dict[str, dict[str, str]] | object) -> list[str]:
     errors: list[str] = []
+    pricing_map = pricing if isinstance(pricing, dict) else {}
     try:
         tree = ET.parse(FEED_FILE)
     except ET.ParseError as exc:
         return [f"feed: malformed XML -- {exc}"]
+    except OSError as exc:
+        return [f"feed: cannot read feed file -- {exc}"]
     root = tree.getroot()
+    if root.tag != "rss":
+        return [f"feed: root element must be rss, got {root.tag}"]
+    channel = root.find("channel")
+    if channel is None:
+        return ["feed: missing channel element"]
+    items = channel.findall("item")
+    if not items:
+        return ["feed: no items"]
     ns = {"g": "http://base.google.com/ns/1.0"}
     titles: list[str] = []
-    for item in root.findall("./channel/item"):
+    for item in items:
         price = item.findtext("g:price", default="", namespaces=ns)
         product_type = item.findtext("g:product_type", default="", namespaces=ns)
         title = item.findtext("g:title", default="", namespaces=ns)
@@ -92,7 +117,7 @@ def validate_feed(pricing: dict[str, dict[str, str]]) -> list[str]:
             errors.append(f"feed: {title} price not USD/EUR: {price}")
         if product_type != "Hardware Wallet":
             errors.append(f"feed: {title} unexpected product_type: {product_type}")
-        if title not in pricing:
+        if title not in pricing_map:
             errors.append(f"feed: {title} missing pricing entry")
         image = item.findtext("g:image_link", default="", namespaces=ns)
         problem = image_error(image)
@@ -115,10 +140,11 @@ def main() -> None:
     names = parse_hardware_wallet_names()
     errors = []
     errors.extend(validate_pricing(pricing, names))
-    if FEED_FILE.exists():
-        errors.extend(validate_feed(pricing))
-    else:
-        errors.append("feed: merchant-center.xml not found")
+    if isinstance(pricing, dict):
+        if FEED_FILE.exists():
+            errors.extend(validate_feed(pricing))
+        else:
+            errors.append("feed: merchant-center.xml not found")
 
     if errors:
         print("Merchant feed validation failed:")

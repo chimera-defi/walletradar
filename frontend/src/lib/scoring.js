@@ -1,3 +1,5 @@
+const { stripParentheticals } = require('./fee-text.js');
+
 const SOFTWARE_MAX_SCORE = 100;
 const HARDWARE_MAX_SCORE = 100;
 const CARD_MAX_SCORE = 100;
@@ -75,6 +77,12 @@ function assignRecommendationBands(kind, scoreInfos) {
       return;
     }
 
+    // Cards with a documented permanent signup closure and a hard end date are never recommended and never shift the pool.
+    if (signals.closedSignup === true) {
+      recommendations[index] = 'avoid';
+      return;
+    }
+
     // Software wallets that miss core developer requirements remain not-for-dev.
     if (normalizedKind === 'software') {
       const core = signals.core;
@@ -129,7 +137,8 @@ function extractPercentages(cell) {
 }
 
 function extractCurrencyAmounts(cell) {
-  return Array.from(String(cell || '').matchAll(/\$ ?(\d+(?:\.\d+)?)/g)).map((match) => parseFloat(match[1]));
+  const normalized = String(cell || '').replace(/,/g, '');
+  return Array.from(normalized.matchAll(/[$£€]\s*(\d+(?:\.\d+)?)/g)).map((match) => parseFloat(match[1]));
 }
 
 function hasMarkdownLink(cell) {
@@ -709,7 +718,7 @@ function parseCashbackScore(cell) {
 function parseAnnualFeeScore(cell) {
   const text = String(cell || '').toLowerCase();
   if (text.includes('tbd')) return 3;
-  const amounts = extractCurrencyAmounts(text);
+  const amounts = extractCurrencyAmounts(stripParentheticals(text));
   if (!amounts.length) return 8;
   const max = Math.max(...amounts);
   if (max === 0) return 12;

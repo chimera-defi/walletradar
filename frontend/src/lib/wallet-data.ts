@@ -3,6 +3,7 @@ import fs from 'fs';
 import path from 'path';
 import type { ApiOpenness, CardAttributes, CryptoCard, HardwareWallet, QRPayment, Ramp, SoftwareWallet, SourcedAttribute, WalletAttributes, WalletData } from '@/types/wallets';
 import scoring from '@/lib/scoring';
+import cardLifecycle from '@/lib/card-lifecycle';
 
 export type { ApiOpenness, CryptoCard, HardwareWallet, QRPayment, Ramp, SoftwareWallet, WalletData };
 
@@ -122,8 +123,8 @@ function parseLicense(cell: string): { status: 'open' | 'partial' | 'closed'; ty
 
 // Parse audits
 function parseAudits(cell: string): 'recent' | 'old' | 'bounty' | 'none' {
-  if (cell.includes('✅') && (cell.includes('2023') || cell.includes('2024') || cell.includes('2025'))) return 'recent';
-  if (cell.includes('🐛') || cell.toLowerCase().includes('h1')) return 'bounty';
+  if (cell.includes('✅')) return 'recent';
+  if (cell.includes('🐛') || cell.toLowerCase().includes('h1') || cell.toLowerCase().includes('bug bounty')) return 'bounty';
   if (cell.includes('⚠️')) return 'old';
   if (cell.includes('❓') || cell.includes('❌')) return 'none';
   return 'none';
@@ -258,11 +259,6 @@ function parseRegion(cell: string): { region: string; code: string; codes: strin
   };
 }
 
-// Parse cashback max percentage
-function parseCashBackMax(cell: string): number | null {
-  return parseCashbackMax(cell);
-}
-
 // Parse card status
 function parseCardStatus(cell: string): 'active' | 'verify' | 'launching' | 'inactive' {
   if (cell.includes('❌') || cell.toLowerCase().includes('inactive') || cell.toLowerCase().includes('discontinued')) return 'inactive';
@@ -312,6 +308,14 @@ export function parseMarkdownTable(content: string): string[][] {
   }
 
   return rows;
+}
+
+function readPrimaryTableRows(filePath: string, label: string): string[][] {
+  if (!fs.existsSync(filePath)) {
+    console.error(`${label} file not found:`, filePath);
+    return [];
+  }
+  return parseMarkdownTable(fs.readFileSync(filePath, 'utf-8')).slice(1);
 }
 
 interface RawAttributeEntry {
@@ -402,16 +406,7 @@ export function getUnmatchedAttributeKeys(): string[] {
 export function parseSoftwareWallets(): SoftwareWallet[] {
   const filePath = path.join(TABLES_DIR, 'SOFTWARE_WALLETS.md');
 
-  if (!fs.existsSync(filePath)) {
-    console.error('Software wallet file not found:', filePath);
-    return [];
-  }
-
-  const content = fs.readFileSync(filePath, 'utf-8');
-  const rows = parseMarkdownTable(content);
-
-  // Skip header row
-  const dataRows = rows.slice(1);
+  const dataRows = readPrimaryTableRows(filePath, 'Software wallet');
 
   const parsed = dataRows.map(cells => {
     // Extract wallet name from bold text
@@ -477,16 +472,7 @@ export function parseHardwareWallets(): HardwareWallet[] {
   const filePath = path.join(TABLES_DIR, 'HARDWARE_WALLETS.md');
   const pricing = loadMerchantPricing();
 
-  if (!fs.existsSync(filePath)) {
-    console.error('Hardware wallet file not found:', filePath);
-    return [];
-  }
-
-  const content = fs.readFileSync(filePath, 'utf-8');
-  const rows = parseMarkdownTable(content);
-
-  // Skip header row
-  const dataRows = rows.slice(1);
+  const dataRows = readPrimaryTableRows(filePath, 'Hardware wallet');
 
   const parsed = dataRows.map(cells => {
     // Extract wallet name and URL from markdown link
@@ -545,25 +531,32 @@ export function parseHardwareWallets(): HardwareWallet[] {
 }
 
 // Parse crypto cards from markdown
-export function parseCryptoCards(): CryptoCard[] {
+// Card lifecycle and estimator blocks (data/card-lifecycle.json), shared with scripts/sync_table_scores.js.
+type CardLifecycleData = { aliases?: Record<string, string>; lifecycle?: Record<string, unknown>; estimateBlocks?: Record<string, string> };
+let cardLifecycleCache: CardLifecycleData | null = null;
+export function loadCardLifecycle(): CardLifecycleData {
+  if (!cardLifecycleCache) {
+    // No catch: a missing or invalid file must fail the build, not silently drop the closure guard.
+    cardLifecycleCache = cardLifecycle.validateLifecycle(JSON.parse(fs.readFileSync(path.join(CONTENT_DIR, 'data', 'card-lifecycle.json'), 'utf-8')));
+  }
+  return cardLifecycleCache as CardLifecycleData;
+}
+
+/** `asOf` is explicit so tests can pin the clock; the static build uses the build time. */
+// CARD_AS_OF=ISO builds the site as of that time (to check the cutoff before it happens); default is now.
+export function parseCryptoCards(asOf: Date = process.env.CARD_AS_OF ? new Date(process.env.CARD_AS_OF) : new Date()): CryptoCard[] {
   const filePath = path.join(TABLES_DIR, 'CRYPTO_CARDS.md');
 
-  if (!fs.existsSync(filePath)) {
-    console.error('Crypto card file not found:', filePath);
-    return [];
-  }
-
-  const content = fs.readFileSync(filePath, 'utf-8');
-  const rows = parseMarkdownTable(content);
-
-  // Skip header row
-  const dataRows = rows.slice(1);
+  const dataRows = readPrimaryTableRows(filePath, 'Crypto card');
 
   // Table columns (CRYPTO_CARDS.md) after merging Provider into Card column (Jan 2026):
   // Card(0) Score(1) Type(2) Custody(3) Biz(4) Region(5) CashBack(6)
   // AnnualFee(7) FxFee(8) Rewards(9) Status(10) BestFor(11) Rec(12)
   // Card column now has format: [**Card Name**](url)
-  const parsed = dataRows.map(cells => {
+  const lifecycleData = loadCardLifecycle();
+  const parsed = dataRows.map(rawCells => {
+    const prepared = cardLifecycle.prepareCardRow(rawCells, asOf, lifecycleData);
+    const cells = prepared.cells;
     // Extract card name and URL from markdown link format: [**Card Name**](url)
     const linkMatch = cells[0]?.match(/\[(?:\*\*)?([^*\]]+)(?:\*\*)?\]\(([^)]+)\)/);
     const nameMatch = cells[0]?.match(/\*\*([^*]+)\*\*/);
@@ -582,6 +575,7 @@ export function parseCryptoCards(): CryptoCard[] {
 
     // Parse score (may have emoji)
     const scoreInfo = computeCardScore(cells);
+    scoreInfo.signals = { ...scoreInfo.signals, ...prepared.signals };
 
     const region = parseRegion(cells[5] || '');
 
@@ -599,10 +593,11 @@ export function parseCryptoCards(): CryptoCard[] {
       regionCode: region.code,
       regionCodes: region.codes,
       lastVerified: cardLastVerified(name),
-      cashBack: cells[6]?.trim() || '0%',
-      cashBackMax: parseCashBackMax(cells[6] || ''),
-      annualFee: cells[7]?.trim() || '$0',
-      fxFee: cells[8]?.trim() || '0%',
+      // A blank cell is unknown, never zero.
+      cashBack: cells[6]?.trim() || 'TBD',
+      cashBackMax: parseCashbackMax(cells[6] || ''),
+      annualFee: cells[7]?.trim() || 'TBD',
+      fxFee: cells[8]?.trim() || 'TBD',
       rewards: cells[9]?.trim() || 'None',
       provider: name, // Provider is now the card name itself
       providerUrl: cardUrl, // URL now comes from Card column
@@ -611,6 +606,16 @@ export function parseCryptoCards(): CryptoCard[] {
       recommendation: scoreInfo.recommendation as 'recommended' | 'situational' | 'avoid',
       type: 'card' as const,
     };
+    if (prepared.lifecycle) {
+      card.applicationStatus = prepared.lifecycle.closedSignup ? 'closed' : 'open';
+      card.lifecycleLabel = prepared.lifecycle.label ?? undefined;
+      card.lifecycleNote = prepared.lifecycle.note ?? undefined;
+      card.noticeLabel = prepared.lifecycle.noticeLabel ?? undefined;
+      card.noticeUrl = prepared.lifecycle.noticeUrl ?? undefined;
+      card.windDownEndsAt = prepared.lifecycle.windDownEndsAt ?? undefined;
+    }
+    const block = lifecycleData.estimateBlocks?.[card.id];
+    if (block) card.estimateBlock = block;
     return { card, scoreInfo };
   });
 
@@ -626,6 +631,15 @@ export function parseCryptoCards(): CryptoCard[] {
   }));
 }
 
+// Parse a linked name cell formatted as [**Name**](url), **Name**, or plain text
+function parseLinkedName(cell: string | undefined): { name: string; url: string | null } {
+  const linkMatch = cell?.match(/\[(?:\*\*)?([^*]+)(?:\*\*)?\]\(([^)]+)\)/);
+  const nameMatch = cell?.match(/\*\*([^*]+)\*\*/);
+  if (linkMatch) return { name: linkMatch[1].trim(), url: linkMatch[2].trim() };
+  if (nameMatch) return { name: nameMatch[1].trim(), url: null };
+  return { name: cell?.trim() || 'Unknown', url: null };
+}
+
 // Parse ramp type
 function parseRampType(cell: string): 'both' | 'on-ramp' | 'off-ramp' {
   const lower = cell.toLowerCase();
@@ -638,36 +652,13 @@ function parseRampType(cell: string): 'both' | 'on-ramp' | 'off-ramp' {
 export function parseRamps(): Ramp[] {
   const filePath = path.join(TABLES_DIR, 'RAMPS.md');
 
-  if (!fs.existsSync(filePath)) {
-    console.error('Ramp file not found:', filePath);
-    return [];
-  }
-
-  const content = fs.readFileSync(filePath, 'utf-8');
-  const rows = parseMarkdownTable(content);
-
-  // Skip header row
-  const dataRows = rows.slice(1);
+  const dataRows = readPrimaryTableRows(filePath, 'Ramp');
 
   // Table columns (RAMPS.md):
   // Provider(0) Score(1) Type(2) On-Ramp(3) Off-Ramp(4) Coverage(5) Fee Model(6)
   // Min Fee(7) Dev UX(8) Status(9) Founded(10) Funding(11) Best For(12) Rec(13)
   const parsed = dataRows.map(cells => {
-    // Extract provider name and URL from markdown link format: [**Name**](url)
-    const linkMatch = cells[0]?.match(/\[(?:\*\*)?([^*]+)(?:\*\*)?\]\(([^)]+)\)/);
-    const nameMatch = cells[0]?.match(/\*\*([^*]+)\*\*/);
-    
-    let name = 'Unknown';
-    let url: string | null = null;
-    
-    if (linkMatch) {
-      name = linkMatch[1].trim();
-      url = linkMatch[2].trim();
-    } else if (nameMatch) {
-      name = nameMatch[1].trim();
-    } else {
-      name = cells[0]?.trim() || 'Unknown';
-    }
+    const { name, url } = parseLinkedName(cells[0]);
 
     // Parse score (may have emoji)
     const scoreInfo = computeRampScore(cells);
@@ -729,33 +720,10 @@ export function parseQRRecommendation(cell: string): 'recommended' | 'situationa
 export function parseQRPayments(): QRPayment[] {
   const filePath = path.join(TABLES_DIR, 'QR_PAYMENTS.md');
 
-  if (!fs.existsSync(filePath)) {
-    console.error('QR payments file not found:', filePath);
-    return [];
-  }
-
-  const content = fs.readFileSync(filePath, 'utf-8');
-  const rows = parseMarkdownTable(content);
-
-  // Skip header row
-  const dataRows = rows.slice(1);
+  const dataRows = readPrimaryTableRows(filePath, 'QR payments');
 
   return dataRows.map(cells => {
-    // Extract provider name and URL from markdown link format: [**Name**](url)
-    const linkMatch = cells[0]?.match(/\[(?:\*\*)?([^*]+)(?:\*\*)?\]\(([^)]+)\)/);
-    const nameMatch = cells[0]?.match(/\*\*([^*]+)\*\*/);
-
-    let name = 'Unknown';
-    let url: string | null = null;
-
-    if (linkMatch) {
-      name = linkMatch[1].trim();
-      url = linkMatch[2].trim();
-    } else if (nameMatch) {
-      name = nameMatch[1].trim();
-    } else {
-      name = cells[0]?.trim() || 'Unknown';
-    }
+    const { name, url } = parseLinkedName(cells[0]);
 
     // Parse score (may have emoji)
     const scoreMatch = cells[1]?.match(/(\d+)/);
@@ -769,7 +737,7 @@ export function parseQRPayments(): QRPayment[] {
       scoreBreakdown: [],
       paymentType: parseQRPaymentType(cells[2] || ''),
       qrSupport: parseBoolean(cells[3] || ''),
-      merchantFiat: parseBoolean(cells[4] || '') || cells[4]?.includes('⚠️') === false,
+      merchantFiat: parseBoolean(cells[4] || ''),
       coverage: cells[5]?.trim() || 'Unknown',
       feeModel: cells[6]?.trim() || 'Unknown',
       minFee: cells[7]?.trim() || 'None',

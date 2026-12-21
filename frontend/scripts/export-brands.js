@@ -38,6 +38,9 @@ function loadProfiles() {
     if (!id || !displayName) {
       throw new Error(`Invalid profile at index ${index}: id and displayName are required.`);
     }
+    if (!/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(id) || id.includes('..')) {
+      throw new Error(`Invalid profile at index ${index}: id may contain only letters, digits, dot, underscore and hyphen.`);
+    }
 
     return {
       id,
@@ -126,8 +129,11 @@ function buildProfile(profile) {
 
   patchStaticAssets(outDir, profile);
 
-  const targetRoot = path.join(APP_DIR, 'out-brands');
-  const targetDir = path.join(targetRoot, profile.id);
+  const targetRoot = path.resolve(APP_DIR, 'out-brands');
+  const targetDir = path.resolve(targetRoot, profile.id);
+  if (!targetDir.startsWith(targetRoot + path.sep)) {
+    throw new Error(`Refusing to write outside out-brands: ${profile.id}`);
+  }
 
   fs.rmSync(targetDir, { recursive: true, force: true });
   fs.mkdirSync(targetRoot, { recursive: true });

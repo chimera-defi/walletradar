@@ -9,8 +9,10 @@ import remarkGfm from 'remark-gfm';
 import rehypeRaw from 'rehype-raw';
 import rehypeSlug from 'rehype-slug';
 import { cn } from '@/lib/utils';
+import { CHAIN_ICONS } from '@/lib/chain-icons';
 import { addReferrerTracking, isExternalLink, getExternalLinkTitle } from '@/lib/link-utils';
 import { buildAnchorMap, headingToId, resolveMarkdownLink } from '@/lib/markdown-links';
+import { cellNumber } from '@/lib/table-sort';
 import { OutboundLink } from '@/components/OutboundLink';
 import { ProductLink } from '@/components/ProductLink';
 import { Search, X, ChevronDown, ChevronUp, ChevronRight } from 'lucide-react';
@@ -717,9 +719,9 @@ function SearchableTable({ tableContent, title, productLinks }: { tableContent: 
                       ? 'bg-muted-foreground'
                       : '';
                     const scoreTextClass = row.scoreTone === 'green'
-                      ? 'text-green-600 dark:text-green-400 font-semibold'
+                      ? 'text-green-800 dark:text-green-400 font-semibold'
                       : row.scoreTone === 'yellow'
-                      ? 'text-yellow-600 dark:text-yellow-400 font-semibold'
+                      ? 'text-yellow-800 dark:text-yellow-400 font-semibold'
                       : row.scoreTone === 'red'
                       ? 'text-red-600 dark:text-red-400 font-semibold'
                       : row.scoreTone === 'neutral'
@@ -743,6 +745,14 @@ function SearchableTable({ tableContent, title, productLinks }: { tableContent: 
                             rehypePlugins={[rehypeRaw]}
                             components={{
                               p: ({ children }) => <>{children}</>,
+                              img: ({ src, alt, title, width, height }) => {
+                                if (typeof src !== 'string' || !src.startsWith('/') || src.startsWith('//')) return null;
+                                const label = alt || title || CHAIN_ICONS.find(icon => icon.src === src)?.alt
+                                  || src.split('/').pop()?.split('.')[0] || '';
+                                const size = Number(width) || 16;
+                                return <Image src={src} alt={label} title={title} width={size}
+                                  height={Number(height) || size} unoptimized className="inline-block" />;
+                              },
                               a: productLinks && cellIndex === 0 ? ProductCellAnchor : MarkdownAnchor,
                             }}
                           >
@@ -830,13 +840,6 @@ function MarkdownContent({ content, className, enableTableSearch = false, produc
       </ReactMarkdown>
     </div>
   );
-}
-
-// Sort value of a table cell: "~$651M" and "~$5.40B" compare by magnitude; "−0.0001%" is negative.
-function cellNumber(cell: string): number {
-  const money = cell.match(/\$\s*([\d.,]+)\s*([KMB])\b/i);
-  if (money) return parseFloat(money[1].replace(/,/g, '')) * { K: 1e3, M: 1e6, B: 1e9 }[money[2].toUpperCase() as 'K' | 'M' | 'B'];
-  return parseFloat(cell.replace(/\u2212/g, '-').replace(/[^0-9.-]/g, ''));
 }
 
 const AnchorMapContext = createContext<Map<string, string> | undefined>(undefined);

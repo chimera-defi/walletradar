@@ -5,6 +5,7 @@
 import { describe, expect, it } from 'vitest';
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, writeFileSync, readFileSync } from 'node:fs';
+import { spawn } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
@@ -40,5 +41,69 @@ describe('merchant feed availability', () => {
     const xml = run({ Bitkey: { price: '230 EUR' } });
     expect(xml).toContain('<g:title>Bitkey<');
     expect(xml).toContain('<g:price>230 EUR<');
+  });
+});
+
+
+describe('merchant feed edge cases', () => {
+  it('fails cleanly with exit 2 on malformed pricing or table input', () => {
+    const dir = mkdtempSync(path.join(tmpdir(), 'feed-bad-'));
+    const pf = path.join(dir, 'pricing.json');
+    writeFileSync(pf, '[]');
+    let status: number | null = null;
+    let stderr = '';
+    try {
+      execFileSync('python3', [path.join(root, 'scripts/generate_merchant_feed.py'), '--pricing', pf, '--output', path.join(dir, 'feed.xml')], { stdio: ['ignore', 'pipe', 'pipe'] });
+    } catch (e: any) {
+      status = e.status;
+      stderr = String(e.stderr);
+    }
+    expect(status).toBe(2);
+    expect(stderr).toMatch(/JSON object/);
+
+    const py = `import importlib.util, sys
+spec = importlib.util.spec_from_file_location("gm", sys.argv[1])
+gm = importlib.util.module_from_spec(spec); sys.modules["gm"] = gm; spec.loader.exec_module(gm)
+try:
+    gm.parse_table(["| Wallet | Price |", "| Trezor | 59 |"])
+    print("NO_ERROR")
+except ValueError as exc:
+    print("ERROR", exc)
+`;
+    const out = execFileSync('python3', ['-I', '-c', py, path.join(root, 'scripts/generate_merchant_feed.py')], { encoding: 'utf8' });
+    expect(out).toContain('ERROR malformed table');
+
+    const py2 = `import importlib.util, sys
+spec = importlib.util.spec_from_file_location("gm", sys.argv[1])
+gm = importlib.util.module_from_spec(spec); sys.modules["gm"] = gm; spec.loader.exec_module(gm)
+for lines in (["| Wallet | Price |", "| --- |", "| Trezor | 59 |"], ["| Wallet | Price |", "| |", "| Trezor | 59 |"]):
+    try:
+        gm.parse_table(lines)
+        print("NO_ERROR")
+    except ValueError as exc:
+        print("ERROR", exc)
+`;
+    const out2 = execFileSync('python3', ['-I', '-c', py2, path.join(root, 'scripts/generate_merchant_feed.py')], { encoding: 'utf8' });
+    expect(out2.trim().split('\n')).toEqual(['ERROR malformed table: invalid separator row', 'ERROR malformed table: invalid separator row']);
+  });
+
+  it('writes the feed atomically under concurrent generation', async () => {
+    const dir = mkdtempSync(path.join(tmpdir(), 'feed-race-'));
+    const out = path.join(dir, 'feed.xml');
+    const runs = ['59 USD', '69 USD', '79 USD', '89 USD'].map((price, i) => {
+      const pf = path.join(dir, `pricing-${i}.json`);
+      writeFileSync(pf, JSON.stringify({ 'Trezor Safe 3': { price, availability: i % 2 ? 'out of stock' : 'in stock' } }));
+      return new Promise<void>((resolve, reject) => {
+        const child = spawn('python3', [path.join(root, 'scripts/generate_merchant_feed.py'), '--pricing', pf, '--output', out]);
+        child.on('exit', (code) => (code === 0 ? resolve() : reject(new Error(`exit ${code}`))));
+        child.on('error', reject);
+      });
+    });
+    await Promise.all(runs);
+    const xml = readFileSync(out, 'utf8');
+    expect(xml.startsWith('<?xml version="1.0" encoding="UTF-8"?>')).toBe(true);
+    expect(xml.trimEnd().endsWith('</rss>')).toBe(true);
+    expect(xml.match(/<item>/g)).toHaveLength(1);
+    expect(xml).toMatch(/<g:title>Trezor Safe 3<\/g:title>/);
   });
 });

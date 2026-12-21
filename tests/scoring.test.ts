@@ -143,6 +143,35 @@ describe('computeHardwareScore price parsing', () => {
   });
 });
 
+describe('currency and comma parsing in fee cells', () => {
+  const feesScore = (annualFee: string) => {
+    const cells = [...CARD_ACTIVE];
+    cells[7] = annualFee;
+    const result = computeCardScore(cells);
+    return result.breakdown.find((entry: { key: string }) => entry.key === 'fees').score;
+  };
+  const rampPricingScore = (minFee: string) => {
+    const cells = [...RAMP_CELLS];
+    cells[7] = minFee;
+    return computeRampScore(cells).breakdown.find((entry: { key: string }) => entry.key === 'pricing').score;
+  };
+
+  it('reads thousands separators so a $10,000 fee scores below a $299 fee', () => {
+    expect(feesScore('$0-$10,000/yr')).toBeLessThan(feesScore('$0-$299/yr'));
+  });
+
+  it('reads pound and euro amounts the same as dollar amounts', () => {
+    expect(feesScore('£0')).toBe(feesScore('$0'));
+    expect(feesScore('€10')).toBe(feesScore('$10'));
+    expect(rampPricingScore('~€0.01')).toBe(rampPricingScore('~$0.01'));
+  });
+
+  it('ignores one-off issuance and activation amounts in parentheses', () => {
+    expect(feesScore('$0 (€9.99 issuance)')).toBe(feesScore('$0'));
+    expect(feesScore('$0 ($10 activation)')).toBe(feesScore('$0'));
+  });
+});
+
 describe('assignRecommendationBands', () => {
   const eligible = { core: 'full', devControl: 24, activity: 'active' };
 

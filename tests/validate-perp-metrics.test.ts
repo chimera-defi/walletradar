@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createRequire } from 'node:module';
+import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 
 const require = createRequire(import.meta.url);
@@ -34,9 +35,14 @@ describe('validate_perp_metrics', () => {
   });
   it('stale after 24h; a missing field is UNCONFIRMED; >5x jump is quarantined', () => {
     expect(v.validateMetric(rec({ volume_24h: vol(1e8, '2026-12-04T05:00:00Z') }), 'volume_24h', NOW).state).toBe('STALE');
+    expect(v.validateMetric(rec({ volume_24h: vol(1e8, '2026-02-31') }), 'volume_24h', NOW).state).toBe('UNCONFIRMED');
     expect(v.validateMetric(rec({ volume_24h: undefined }), 'volume_24h', NOW).state).toBe('UNCONFIRMED');
     const prev = { value: 10e6, observed_at: '2026-12-05' };
     expect(v.validateMetric(rec(), 'volume_24h', NOW, { previous: prev }).state).toBe('UNCONFIRMED');
+  });
+  it('rejects a future-dated primary observation beyond the clock-skew allowance', () => {
+    expect(v.validateMetric(rec({ volume_24h: vol(1e8, '2030-01-01') }), 'volume_24h', NOW).state).toBe('UNCONFIRMED');
+    expect(v.validateMetric(rec({ volume_24h: vol(1e8, '2026-12-06') }), 'volume_24h', NOW).state).toBe('ESTIMATED');
   });
   it('skew over 60 minutes (or a date-only day far away) disables turnover', () => {
     expect(v.turnoverAllowed(rec())).toBe(true);
@@ -68,12 +74,61 @@ describe('validate_perp_metrics', () => {
     expect(v.validateMetric(rec({ ...base, independent: indv('2025-01-01', true) }), 'volume_24h', NOW).state).toBe('UNCONFIRMED');
     expect(v.validateMetric(rec({ ...base, independent: indv('2026-12-06T05:50:00Z', true) }), 'volume_24h', NOW).state).toBe('ESTIMATED');
   });
+  it('a future-dated primary metric is not fresh and cannot be published', () => {
+    const future = rec({ volume_24h: vol(100e6, '2030-01-01') });
+    expect(v.validateMetric(future, 'volume_24h', NOW).state).toBe('UNCONFIRMED');
+    const ind = { volume_24h: { value: 100e6, observed_at: '2026-12-06T05:50:00Z', source: 'i', timestamp_matched: true } };
+    expect(v.validateMetric(rec({ volume_24h: vol(100e6, '2030-01-01'), independent: ind }), 'volume_24h', NOW).state).toBe('UNCONFIRMED');
+    expect(v.validateMetric(rec({ volume_24h: vol(100e6, '2026-12-06T06:03:00Z') }), 'volume_24h', NOW).state).toBe('ESTIMATED');
+    expect(v.validateMetric(rec({ volume_24h: vol(100e6, '2026-12-06T06:06:00Z') }), 'volume_24h', NOW).state).toBe('UNCONFIRMED');
+    const closeInd = { volume_24h: { value: 100e6, observed_at: '2026-12-06T05:55:00Z', source: 'i', timestamp_matched: true } };
+    expect(v.validateMetric(rec({ volume_24h: vol(100e6, '2026-12-06T06:06:00Z'), independent: closeInd }), 'volume_24h', NOW).state).toBe('UNCONFIRMED');
+  });
   it('a fresh, agreeing but unmatched independent source does not confirm; a future-dated one does not either', () => {
     const base = { market_count: 0, volume_24h: vol(8.15e9), open_interest: oi(72e6) };
     const indv = (at: string, matched: boolean) => ({ volume_24h: { value: 8e9, observed_at: at, source: 'i', timestamp_matched: matched } });
     expect(v.validateMetric(rec({ ...base, independent: indv('2026-12-06T05:50:00Z', false) }), 'volume_24h', NOW).state).toBe('UNCONFIRMED');
     expect(v.validateMetric(rec({ ...base, independent: indv('2030-01-01', true) }), 'volume_24h', NOW).state).toBe('UNCONFIRMED');
     expect(v.validateMetric(rec({ ...base, independent: indv('2026-12-06T06:03:00Z', true) }), 'volume_24h', NOW).state).toBe('ESTIMATED');
+  });
+  it('rejects malformed metric values and impossible dates instead of passing them', () => {
+    for (const value of [Infinity, -Infinity, -5, NaN]) {
+      expect(v.validateMetric(rec({ open_interest: oi(value) }), 'open_interest', NOW).state).toBe('UNCONFIRMED');
+    }
+    expect(v.validateMetric(rec({ open_interest: oi(72e6, '2026-02-30') }), 'open_interest', NOW).state).toBe('UNCONFIRMED');
+    expect(v.validateMetric(rec({ open_interest: oi(72e6, '2026-02-30T00:00:00Z') }), 'open_interest', NOW).state).toBe('UNCONFIRMED');
+    const stringInd = { volume_24h: { value: '100000000', observed_at: '2026-12-06T05:50:00Z', source: 'i', timestamp_matched: true } };
+    expect(v.validateMetric(rec({ independent: stringInd }), 'volume_24h', NOW).state).toBe('ESTIMATED');
+    expect(v.validateMetric(rec({ independent: stringInd }), 'volume_24h', NOW).issues.join()).toMatch(/^WARN independent value is missing or not a finite/);
+  });
+  it('main exits 2 on a missing or invalid --now value', () => {
+    const script = new URL('../scripts/validate_perp_metrics.js', import.meta.url).pathname;
+    for (const args of [['--now', 'nope'], ['--now']]) {
+      const r = spawnSync(process.execPath, [script, ...args], { encoding: 'utf8' });
+      expect(r.status).toBe(2);
+      expect(r.stderr).toMatch(/--now/);
+    }
+  });
+  it('reports missing aggregate constituents instead of crashing', () => {
+    const data = {
+      venues: [rec({ volume_24h: undefined })],
+      aggregates: [{ name: 'all', key: 'volume_24h', total: 1e8, venues: ['X', 'Ghost'] }],
+    };
+    expect(() => v.validateAll(data, NOW)).not.toThrow();
+    const out = v.validateAll(data, NOW);
+    expect(out.aggregateIssues.join()).toMatch(/FAIL all volume_24h: missing or invalid constituent X, Ghost/);
+    expect(out.aggregateIssues.join()).toMatch(/FAIL volume_24h: X has no valid volume_24h/);
+  });
+  it('aggregate checks reject a constituent venue that is missing from data, and table rows without recorded metrics', () => {
+    const data = {
+      venues: [rec()],
+      aggregates: [{ name: 'all', key: 'open_interest', total: 72e6, venues: ['X', 'Ghost'] }],
+    };
+    expect(v.validateAll(data, NOW).aggregateIssues.join()).toMatch(/^FAIL all open_interest:.*Ghost/);
+    const tableData = { venues: [rec({ venue: 'Vest', market_count: 0, aggregate_only: true, volume_24h: vol(8.15e9) })] };
+    const { results } = v.validateAll(tableData, NOW);
+    const table = `| Name | Open Interest | 24h Volume |\n|---|---|---|\n| Vest | ~$72M | N/A |\n| Ghost | ~$1M | ~$2M |`;
+    expect(v.checkTable(table, tableData, results).join()).toMatch(/Ghost.*no recorded metrics/);
   });
   it('checkTable rejects publishing a failed metric and a mismatched valid one', () => {
     const data = { venues: [rec({ venue: 'Vest', market_count: 0, aggregate_only: true, volume_24h: vol(8.15e9) })] };
@@ -82,6 +137,7 @@ describe('validate_perp_metrics', () => {
     expect(v.checkTable(table('~$72M', 'N/A'), data, results)).toEqual([]);
     expect(v.checkTable(table('~$72M', '~$8.15B'), data, results).join()).toMatch(/Vest volume_24h: UNCONFIRMED/);
     expect(v.checkTable(table('~$10M', 'N/A'), data, results).join()).toMatch(/does not match recorded/);
+    expect(v.checkTable(table('~$1.2.3B', 'N/A'), data, results).join()).toMatch(/Vest open_interest: table .* does not match/);
   });
   it('namespaces: parent must exist; parent+child aggregation is rejected unless the parent is core-only', () => {
     const hl = rec({ venue: 'HL', namespace: { platform: 'hl', namespace: '', parent: null }, scope: 'all' });
@@ -95,6 +151,41 @@ describe('validate_perp_metrics', () => {
     expect(v.checkConstituents(100, [60, 41])).toBe('ok');
     expect(v.checkConstituents(100, [60, 30])).toBe('warn');
     expect(v.checkConstituents(100, [60, 10])).toBe('fail');
+    expect(v.checkConstituents(0, [10])).toBe('fail');
+    expect(v.checkConstituents(0, [0])).toBe('ok');
+  });
+  it('rejects a published aggregate that names a venue not in the dataset', () => {
+    const data = { venues: [rec()], aggregates: [{ name: 'all', key: 'open_interest', total: 72e6, venues: ['missing'] }] };
+    expect(v.validateAll(data, NOW).aggregateIssues[0]).toMatch(/^FAIL all .*missing or invalid constituent missing/);
+  });
+  it('fails closed on non-finite, negative or missing aggregate totals and parts', () => {
+    expect(v.checkConstituents(NaN, [1])).toBe('fail');
+    expect(v.checkConstituents(undefined, [1])).toBe('fail');
+    expect(v.checkConstituents(-100, [100])).toBe('fail');
+    expect(v.checkConstituents(Infinity, [100])).toBe('fail');
+    expect(v.checkConstituents(100, [NaN])).toBe('fail');
+    const venues = [rec()];
+    const bad = (a: object) => v.validateAll({ venues, aggregates: [a] }, NOW).aggregateIssues;
+    expect(bad({ name: 'all', key: 'open_interest', venues: ['X'] }).join()).toMatch(/^FAIL all open_interest/);
+    expect(bad({ name: 'all', key: 'open_interest', total: NaN, venues: ['X'] }).join()).toMatch(/^FAIL all open_interest/);
+    expect(bad({ name: 'all', key: 'open_interest', total: 72e6 }).join()).toMatch(/venues must be an array|total .* vs sum of parts 0/);
+    expect(bad({ name: 'all', key: 'open_interest', total: 72e6, venues: null }).join()).toMatch(/venues must be an array|total .* vs sum of parts 0/);
+    expect(bad({ name: 'all', key: 'open_interest', total: 72e6, venues: ['X'] })).toEqual([]);
+    const missingMetric = v.validateAll({
+      venues: [rec({ open_interest: undefined })],
+      aggregates: [{ name: 'all', key: 'open_interest', total: 72e6, venues: ['X'] }],
+    }, NOW).aggregateIssues;
+    expect(missingMetric.join()).toMatch(/has no valid open_interest|missing or non-numeric open_interest for X/);
+  });
+  it('rejects a malformed as_of date in the data file', () => {
+    expect(v.utcDayEnd('2026-12-06')).not.toBeNaN();
+    expect(v.utcDayEnd('2026-02-31')).toBeNaN();
+    expect(v.utcDayEnd('not-a-date')).toBeNaN();
+  });
+  it('rejects a malformed --now timestamp with exit 2', () => {
+    const result = spawnSync(process.execPath, ['scripts/validate_perp_metrics.js', '--now', 'not-a-date'], { encoding: 'utf8' });
+    expect(result.status).toBe(2);
+    expect(result.stderr).toMatch(/Invalid --now timestamp/);
   });
   it('the published table matches the validator: failed metrics show N/A, the rest match the data', () => {
     const data = JSON.parse(fs.readFileSync('data/tables/perp_metrics.json', 'utf8'));

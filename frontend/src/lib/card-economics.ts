@@ -1,3 +1,5 @@
+import feeText from './fee-text.js';
+
 /**
  * Parsers and a yearly-earnings estimate for the free-text fee/cashback cells in CRYPTO_CARDS.md.
  *
@@ -22,13 +24,17 @@ const NUM = /\d+(?:\.\d+)?/g;
 
 /** Largest percentage in a cashback cell (1-1.5% -> 1.5, Up to 20% (1% base) -> 20). Null if none. */
 export function parseCashbackMax(cell: string): number | null {
-  const nums = [...clean(cell).matchAll(/(\d+(?:\.\d+)?)\s*%/g)].map(m => parseFloat(m[1]));
+  // A cell that mentions a one-time welcome or new-customer offer is unknown, never a sortable recurring maximum.
+  const text = clean(cell);
+  if (/\b(?:welcome|promo\w*|one-time|new[- ](?:business|user|customer|member))\b/i.test(text)) return null;
+  const nums = [...text.matchAll(/(\d+(?:\.\d+)?)\s*%/g)].map(m => parseFloat(m[1]));
   return nums.length ? Math.max(...nums) : null;
 }
 
 export function parseCashback(cell: string): CashbackRate | null {
   const text = clean(cell);
   if (!text || /tbd/i.test(text) || text.includes('*')) return null;
+  if (/\d(?:\.\d+)?\s*%\s*(?:\+|&|\/|\bor\b|\band\b)\s*\d/i.test(text)) return null;
   const max = parseCashbackMax(text);
   if (max === null) return null;
   if (/^up to/i.test(text)) {
@@ -51,10 +57,19 @@ export function parseAnnualFee(cell: string): AnnualFee | null {
   const text = clean(cell);
   if (!text || /tbd/i.test(text)) return null;
   const oneOffExcluded = /one-off|issuance|activation|setup|\bKYC\b/i.test(text);
+  const main = feeText.stripParentheticals(text);
   // A one-off phrase outside parentheses means the number is not a yearly fee.
-  if (/one-off/i.test(text.replace(/\(.*?\)/g, ' '))) return null;
-  const main = text.replace(/\(.*?\)/g, ' ');
-  if (/[£€]\s*\d*[1-9]/.test(main) || (/\$/.test(main) && /[£€]/.test(main))) return null;
+  if (/one-off/i.test(main)) return null;
+  // Prefixed dollars (A$ AU$ C$ CA$ NZ$ HK$ S$ etc.) are not USD; US$ and bare $ are.
+  const foreignDollar = /\b(?:AU|CA|NZ|NT|MX|HK|A|C|S|R)\$/i;
+  const hasUsd = /\$|\bUSD\b/i.test(main.replace(/\b(?:AU|CA|NZ|NT|MX|HK|A|C|S|R)\$/gi, ' '));
+  const hasForeign =
+    /[£€¥₹₩₽]/.test(main) ||
+    foreignDollar.test(main) ||
+    /\b(?:EUR|GBP|CAD|AUD|CHF|JPY|INR|NZD|HKD|SGD|MXN|BRL)\b/i.test(main);
+  if (hasUsd && hasForeign) return null;
+  // A non-USD symbol on a non-zero amount is not a USD fee (zero is currency-neutral).
+  if (hasForeign && [...main.matchAll(NUM)].some(m => parseFloat(m[0]) !== 0)) return null;
   const nums = [...main.matchAll(NUM)].map(m => parseFloat(m[0]));
   if (!nums.length) return null;
   const mult = /\/\s*mo/i.test(main) ? 12 : 1;
@@ -90,6 +105,10 @@ export type EarningsEstimate =
 
 interface EarningsCard {
   status: string;
+  /** 'closed': new signups are permanently closed (lifecycle data); checked before any rate is parsed */
+  applicationStatus?: string;
+  /** Reason the generic estimate cannot apply to this program; checked before any rate is parsed */
+  estimateBlock?: string;
   cashBack: string;
   annualFee: string;
   fxFee: string;
@@ -98,6 +117,8 @@ interface EarningsCard {
 
 export function estimateEarnings(card: EarningsCard, input: EarningsInput): EarningsEstimate {
   if (card.status === 'inactive') return { kind: 'none', reason: 'Discontinued' };
+  if (card.applicationStatus === 'closed') return { kind: 'none', reason: card.estimateBlock ?? 'New signups closed' };
+  if (card.estimateBlock) return { kind: 'uncomputable', reason: card.estimateBlock };
   const rate = parseCashback(card.cashBack);
   if (!rate) return { kind: 'uncomputable', reason: 'Cashback is TBD or not a plain rate' };
   const fee = parseAnnualFee(card.annualFee);
@@ -110,13 +131,13 @@ export function estimateEarnings(card: EarningsCard, input: EarningsInput): Earn
   const plans = /(?:\b[\w-]+\s+)?(\d+(?:\.\d+)?)%\s+free,\s*(?:\b[\w-]+\s+)?(\d+(?:\.\d+)?)%\s+at\s+\$(\d+(?:\.\d+)?)\s*\/\s*(mo|yr)/i.exec(terms);
   const planFeeYearly = plans ? Number(plans[3]) * (plans[4].toLowerCase() === 'mo' ? 12 : 1) : null;
   const cap = /(?:cashback|rewards?)\s+capped\s+at\s+\$(\d+(?:\.\d+)?)\s*\/\s*(mo|yr)/i.exec(terms);
+  if (/\b(?:on|per|first)\s+\$\d/i.test(terms)) {
+    return { kind: 'uncomputable', reason: 'Cashback spend conditions are incomplete' };
+  }
   const hasConditions = /\b(?:cap(?:ped|s)?|tiers?|tiered|stak\w*|M-Score|limit\w*)\b|\bmax\s+\$|\b(?:on|per|first)\s+\$\d/i.test(terms);
   if ((hasConditions && !plans && !cap) || (/\b(?:tiers?|tiered)\b/i.test(terms) && !plans) ||
       /\b(?:stak\w*|M-Score|limit\w*)\b|\bmax\s+\$/i.test(terms) || /\*/.test(card.cashBack)) {
     return { kind: 'uncomputable', reason: 'Cashback caps or tier requirements are incomplete' };
-  }
-  if (/\b(?:on|per|first)\s+\$\d/i.test(terms)) {
-    return { kind: 'uncomputable', reason: 'Cashback spend conditions are incomplete' };
   }
   if (plans && (Number(plans[1]) !== rate.min || Number(plans[2]) !== rate.max ||
       fee.min !== 0 || planFeeYearly === null || Math.abs(fee.max - planFeeYearly) > 0.001)) {

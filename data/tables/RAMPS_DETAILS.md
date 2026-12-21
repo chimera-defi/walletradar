@@ -5,16 +5,16 @@
 > **TL;DR:** The generated snapshot below mirrors the main table's order and scores. Use it for the latest rankings. The sections after it explain fee structures, geographic coverage and integration tradeoffs.
 
 <!-- GENERATED_RAMPS_SNAPSHOT_START -->
-> **Current generated snapshot:** CoinGate (90, Low fees, 🟢), BitPay (89, Bitcoin focus, 🟢), Stripe (88, Trust, 🟢), and Guardarian (86, EU focus, 🟢). Regenerated from [RAMPS.md](./RAMPS.md) by `scripts/sync_table_scores.js` using methodology `2026-04-visible-columns-v3`.
+> **Current generated snapshot:** CoinGate (93, Low fees, 🟢), BitPay (89, Bitcoin focus, 🟢), Stripe (88, Trust, 🟢), and Ramp (87, EU / Speed, 🟢). Regenerated from [RAMPS.md](./RAMPS.md) by `scripts/sync_table_scores.js` using methodology `2026-04-visible-columns-v3`.
 
 ### Current Top Rows (generated)
 | Rank | Provider | Score | Best For | Rec |
 | ---- | -------- | ----- | -------- | --- |
-| 1 | **CoinGate** | 90 | Low fees | 🟢 |
+| 1 | **CoinGate** | 93 | Low fees | 🟢 |
 | 2 | **BitPay** | 89 | Bitcoin focus | 🟢 |
 | 3 | **Stripe** | 88 | Trust | 🟢 |
-| 4 | **Guardarian** | 86 | EU focus | 🟢 |
-| 5 | **Ramp** | 86 | EU / Speed | 🟢 |
+| 4 | **Ramp** | 87 | EU / Speed | 🟢 |
+| 5 | **Changelly** | 85 | Exchange | 🟢 |
 <!-- GENERATED_RAMPS_SNAPSHOT_END -->
 
 **Data Sources:** Provider fee pages, developer docs, ESMA MiCA CASP register, company press releases. Re-checked 2026-10-15. Anything not re-checked is listed under "Verification status by provider" below.
@@ -48,7 +48,7 @@ Fees are the biggest friction point for users. They typically consist of three p
 | **CoinGate** (merchant) | 1% payment processing | n/a | Crypto payouts €0.50 + 0.5% | Source: coingate.com/pricing, 2026-10-15 |
 | **BitPay** (merchant) | 2% + $0.25 under $500k/month; 1.5% + $0.25 to $1M; 1% + $0.25 above | n/a | n/a | Source: bitpay.com/pricing, 2026-10-15 |
 
-> **Agent Insight:** "Zero Fee" promotions often hide costs in the **Spread**. Always check the final "Amount Received" vs. Spot Price.
+> **Note:** "Zero Fee" promotions often hide costs in the **Spread**. Always check the final "Amount Received" vs. Spot Price.
 
 ---
 
@@ -438,7 +438,7 @@ Research covered 22 ramp rows (110 field checks). Five checks were blocked, all 
 | Coinbase Pay | Fees 2.5% card / 0.5% ACH, countries, payment methods, rename, guest-checkout deprecation (docs.cdp.coinbase.com) | Table min fee (~$1.00 had no source, now "Not published"); limits not published |
 | CoinGate | 1% fee, 180+ payout countries, MiCA licence (coingate.com) | Min fee ~€0.01 (only crypto payout €0.50 + 0.5% found) |
 | BitPay | Merchant fee tiers, NYDFS licence mention, coins (bitpay.com/pricing) | Ramp-specific min fee and country list (not published) |
-| Stripe | Link moved from stripe.com/docs/crypto (redirects) to docs.stripe.com/stablecoins on 2026-10-17: the page covers stablecoin payouts (160+ countries) and accepting crypto payments; the fiat-to-crypto onramp (public preview, application needed; Stripe is merchant of record) is documented separately at docs.stripe.com/crypto/onramp | Fees, countries, tokens (docs publish none); the Off-Ramp ✅ cell (the stablecoins page lists wallet payouts and an onramp, no fiat off-ramp product); third-party claims not used |
+| Stripe | Link moved from stripe.com/docs/crypto (redirects) to docs.stripe.com/stablecoins on 2026-10-17: the page covers stablecoin payouts (160+ countries) and accepting crypto payments; the fiat-to-crypto onramp (public preview, application needed; Stripe is merchant of record) is documented separately at docs.stripe.com/crypto/onramp | Fees, countries, tokens (docs publish none); fiat off-ramp product (the stablecoins page lists wallet payouts and an onramp, but no fiat off-ramp product); third-party claims not used |
 | Ramp | Fees, min fee €2.49, 150+ countries, 120+ assets, payment methods (rampnetwork.com) | Founded/funding |
 | Changelly | none | FAQ page published no fees or countries |
 | Sardine | none | Site and docs published no fees, countries or limits |
@@ -470,7 +470,7 @@ New providers: none added. No candidate had primary-source figures for every col
 
 ---
 
-**Last Updated:** October 17, 2026
+**Last Updated:** December 5, 2026
 
 **Verification Notes:**
 - Re-checked 2026-10-15. Sources are cited inline and in the section below.

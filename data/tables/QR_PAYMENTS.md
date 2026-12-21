@@ -11,14 +11,14 @@
 | [**CoinGate**](https://coingate.com/) | 80 🟢 | Both | ✅ | ✅ | EU ✅ UK ✅ US ✅ CA ✅ APAC ⚠️ | Low (1%) | None | Good (API) | ✅ | EU Merchants |
 | [**YODL Pay**](https://yodl.me/) | 78 🟢 | In-Store | ✅ | ✅ | BR ✅ AR ✅ BO ✅ CO ✅ PE ✅ PH ✅ VN ✅ TH 🔄 IN 🔄 | None (FX spread only) | None | Good (App) | ✅ | Emerging Markets |
 | [**Binance Pay**](https://pay.binance.com/) | 77 🟢 | Both | ✅ | ⚠️ | EU ✅ UK ✅ APAC ✅ TH ✅ US ❌ CA ❌ | Zero (P2P); merchant fee UNVERIFIED | None | Good (API) | ✅ | Binance Users |
-| [**Alchemy Pay**](https://alchemypay.org/) | 75 🟢 | Both | ✅ | ✅ | APAC ✅ TH ✅ EU ✅ US ✅ CA ✅ | Variable | Custom | Good (SDK) | ✅ | Hybrid Fiat+Crypto |
+| [**Alchemy Pay**](https://alchemypay.org/) | 75 🟢 | Both | ✅ | ✅ | APAC ✅ TH ✅ EU ✅ US ✅ CA ✅ | Variable (UNVERIFIED) | Custom | Good (SDK) | ✅ | Hybrid Fiat+Crypto |
 
 ### Legend
 
 **Scoring & Recommendation:**
 | Symbol | Meaning |
 |--------|---------|
-| **Score** | 0-100 weighted score ([methodology](./QR_PAYMENTS_DETAILS.md#scoring-methodology)) |
+| **Score** | 0-100 weighted score estimate ([methodology](./QR_PAYMENTS_DETAILS.md#scoring-methodology)) |
 | **Rec** | 🟢 Recommended (75+) | 🟡 Situational (50-74) | 🔴 Avoid (<50) |
 
 **QR Payment Details:**
@@ -65,13 +65,12 @@
 4. Merchant receives notification and settlement (often in local fiat)
 
 **KYC & Compliance:**
-- Most providers handle merchant KYC onboarding
 - Transaction limits may vary by verification level
-- Some providers (Flexa, BitPay) offer guaranteed settlement with no chargebacks
+- Flexa describes its settlement as guaranteed with no chargebacks (flexa.co/payments)
 
 **Supported Cryptocurrencies:**
 - **Flexa:** 99+ digital assets (flexa.co, 2026-10-17); docs list 112 payment currencies across 19 network labels (docs.flexa.co/payments/currencies)
-- **NOWPayments:** 300+ cryptocurrencies (home page also says 350+ coins)
+- **NOWPayments:** 300+ cryptocurrencies (nowpayments.io, 2026-10-15)
 - **Coinbase Commerce:** Major cryptos (BTC, ETH, USDC, etc.)
 - **BitPay:** BTC, BCH, ETH, DOGE, LTC, XRP plus stablecoins and tokens (bitpay.com/pricing)
 - **CoinGate:** 10+ crypto assets accepted per coingate.com home page (2026-10-15)
@@ -91,7 +90,7 @@
 
 ## Quick Summary
 
-> **TL;DR:** Use **Flexa** (88) for retail in-store payments with guaranteed settlement. Use **NOWPayments** (85) for wide crypto support (300+ coins, from 1%), **BitPay** (82) for Bitcoin-focused merchants and **CoinGate** (80) for EU compliance. **Coinbase Commerce** (83) has brand trust and easy integration, but its portal closure was announced and its current state is not verified. **YODL Pay** (78) suits street vendors in emerging markets, **Binance Pay** (77) suits Binance users, and **Alchemy Pay** (75) suits hybrid fiat and crypto setups.
+> **TL;DR:** Use **Flexa** (88) for retail in-store payments with guaranteed settlement. Use **NOWPayments** (85) for wide crypto support (300+ coins, from 1%), **BitPay** (82) for Bitcoin-focused merchants and **CoinGate** (80) for EU compliance. **Coinbase Commerce** (83) has brand trust, but its portal closure was announced and its current state is not verified. **YODL Pay** (78) supports payments in Argentina, Bolivia, Brazil, Colombia, Peru, the Philippines and Vietnam, **Binance Pay** (77) suits Binance users, and **Alchemy Pay** (75) suits hybrid fiat and crypto setups.
 
 **Last Updated:** December 5, 2026 | [Scoring Methodology](./QR_PAYMENTS_DETAILS.md#scoring-methodology) | [Integration Guides](./QR_PAYMENTS_DETAILS.md#integration-guides)
 

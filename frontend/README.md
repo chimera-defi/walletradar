@@ -84,6 +84,9 @@ The frontend reads Markdown files from the repository root, `data/tables/` and `
 | `data/tables/RAMPS_DETAILS.md` | `/docs/ramps/#details` |
 | `data/tables/QR_PAYMENTS.md` | `/docs/qr-payments` |
 | `data/tables/QR_PAYMENTS_DETAILS.md` | `/docs/qr-payments/#details` |
+| `data/tables/PERP_DEXES.md` | `/docs/perp-dexes` |
+| `data/tables/LENDING.md` | `/docs/lending` |
+| `data/tables/LAUNCHPADS.md` | `/docs/launchpads` |
 | `docs/site/DATA_SOURCES.md` | `/docs/data-sources` |
 | `docs/site/GLOSSARY.md` | `/glossary` (not in `DOCUMENT_CONFIG`; see `src/lib/markdown.ts`) |
 | `CONTRIBUTING.md` | `/docs/contributing` |
@@ -95,7 +98,7 @@ The full list and metadata live in `DOCUMENT_CONFIG` in `src/lib/markdown.ts`. T
 
 The interactive explorer reads **markdown tables** from `data/tables/` via `src/lib/wallet-data.ts`.
 
-Scores and recommendations are generated from the visible markdown-table columns via `scripts/sync_table_scores.js` (repo root). That same script also refreshes the generated snapshot blocks near the top of the matching `*_DETAILS.md` files.
+Scores and recommendations are generated from the visible markdown-table columns via `scripts/sync_table_scores.js` (repo root) for the software, hardware, cards and ramps tables. QR payments is the exception: its Score column is maintained by hand. That same script also refreshes the generated snapshot blocks near the top of the matching `*_DETAILS.md` files.
 
 If you change a table's column order, update the parser, resync the tables and run the tests. The columns are the header row of each file; the score formula is in [CONTRIBUTING.md](../CONTRIBUTING.md), and column meanings are in "Column Definitions" in `SOFTWARE_WALLETS_DETAILS.md` and `HARDWARE_WALLETS_DETAILS.md`, and in the Legend of the cards, ramps and QR tables.
 
@@ -222,10 +225,10 @@ Google Analytics 4 (GA4) is integrated with lazy-loaded scripts and event tracki
 | Event | Trigger | Params |
 |-------|---------|--------|
 | page_view | Initial load (config) + route change | page_path |
-| referral_detected | Initial load | referrer_host, traffic_source, is_ai_referrer |
+| referral_detected | Initial load | referrer_host, referrer_path, traffic_source, traffic_medium, is_ai_referrer |
 | search | User selects search result | search_term |
-| click (outbound) | External link click | link_url, event_label |
-| share | Social share button | method, content_type |
+| click (outbound) | External link click | event_category, event_label, link_url, link_text |
+| share | Social share button | method, content_type, item_id |
 | copy_link | Copy link button | link_url |
 
 ## SEO Features
@@ -237,7 +240,7 @@ Google Analytics 4 (GA4) is integrated with lazy-loaded scripts and event tracki
 | Meta tags | ✅ | Title, description, keywords |
 | Open Graph | ✅ | Full OG tags for social sharing |
 | Twitter Cards | ✅ | Summary large image cards |
-| Structured Data | ✅ | Organization, WebSite, FAQPage, Article, BreadcrumbList, HowTo, ItemList |
+| Structured Data | ✅ | Organization, WebSite, FAQPage, Article, BreadcrumbList, ItemList, DefinedTermSet, product schemas |
 | Sitemap | ✅ | Dynamic generation via `sitemap.ts` |
 | robots.txt | ✅ | Proper crawl directives |
 | Canonical URLs | ✅ | Trailing slashes enabled |
@@ -273,15 +276,15 @@ optimizeMetaDescription(text: string, maxLength?: number): string
 generateKeywords(title: string, category: string, content: string): string[]
 ```
 
-Structured-data helpers (`generateBreadcrumbSchema`, `generateFAQSchema`, `generateHowToSchema`, `generateWalletProductSchema`) and `generateWalletKeywords` are in the same file.
+Structured-data helpers (`generateBreadcrumbSchema`, `generateFAQSchema`, `generateWalletProductSchema`) and `generateWalletKeywords` are in the same file.
 
 ## Social Sharing & Ads
 
 ### OG Images
 
-Pages share one OG image: `/og-image.svg`. Articles are the exception; each has its own image under `/og/articles/`. `getOgImagePath` in `src/lib/seo.ts` holds the map.
+Pages share one OG image: `/og-image.svg`. Articles can have their own image under `/og/articles/`; `getOgImagePath` in `src/lib/seo.ts` holds the map, and unmapped slugs fall back to `/og-image.svg`.
 
-`bun run generate-og` writes these PNGs to `public/`. Only the article PNG is page metadata. The root README embeds three (`og-image.png`, `og-software-wallets-table.png`, `og-explore.png`), and CI (`.github/workflows/frontend-ci.yml`) fails if a PNG on its list is missing (the QR table PNG is not on it):
+`bun run generate-og` writes these PNGs to `public/`, except the default `/og-image.png`, which is only written when missing or with `--force`. Only the article PNG is page metadata. The root README embeds three (`og-image.png`, `og-software-wallets-table.png`, `og-explore.png`), and CI (`.github/workflows/frontend-ci.yml`) fails if a PNG on its list is missing (the QR table PNG is not on it):
 
 | Image | File |
 |------|----------|

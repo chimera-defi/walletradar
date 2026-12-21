@@ -15,6 +15,7 @@ type ProductLinkProps = ComponentProps<'a'> & {
 export function ProductLink({ href, place, markdownTracking = false, children, 'aria-label': label, onClick, onAuxClick, ...props }: ProductLinkProps) {
   const link = resolveOutbound(href);
   const finalHref = markdownTracking && !link.sponsored ? addReferrerTracking(link.href) : link.href;
+  if (!finalHref) return <span className={props.className} aria-label={label}>{children}</span>;
   return (
     <a
       {...props}

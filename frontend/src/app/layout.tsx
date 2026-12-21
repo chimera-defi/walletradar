@@ -134,6 +134,9 @@ export default function RootLayout({
 
   // Minified theme init - runs before hydration to prevent FOUC
   const themeScript = '(function(){var t=localStorage.getItem("theme")||"dark";document.documentElement.classList.toggle("dark",t==="dark");})();';
+  // GitHub Pages cannot send X-Frame-Options or CSP frame-ancestors (a meta CSP ignores it),
+  // so break out of any frame instead.
+  const frameBustScript = 'if(window.top!==window.self){try{window.top.location.replace(window.location.href)}catch(e){document.documentElement.style.display="none"}}';
 
   return (
     <html
@@ -142,6 +145,12 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
+        <meta
+          httpEquiv="Content-Security-Policy"
+          content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://api.llama.fi https://api.rabby.io https://api.github.com; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'"
+        />
+        <meta name="referrer" content="strict-origin-when-cross-origin" />
+        <script dangerouslySetInnerHTML={{ __html: frameBustScript }} />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
         <link rel="dns-prefetch" href="https://www.google-analytics.com" />
