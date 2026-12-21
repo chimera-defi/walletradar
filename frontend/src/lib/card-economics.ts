@@ -68,6 +68,7 @@ export function parseAnnualFee(cell: string): AnnualFee | null {
     foreignDollar.test(main) ||
     /\b(?:EUR|GBP|CAD|AUD|CHF|JPY|INR|NZD|HKD|SGD|MXN|BRL)\b/i.test(main);
   if (hasUsd && hasForeign) return null;
+  // A non-USD symbol on a non-zero amount is not a USD fee (zero is currency-neutral).
   if (hasForeign && [...main.matchAll(NUM)].some(m => parseFloat(m[0]) !== 0)) return null;
   const nums = [...main.matchAll(NUM)].map(m => parseFloat(m[0]));
   if (!nums.length) return null;
