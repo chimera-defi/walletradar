@@ -66,11 +66,11 @@ const toneClass: Record<Tone, string> = {
 };
 
 /** Compact chips for table rows: only evaluated values (nothing is shown for unknown). */
-export function AttributeChips({ views }: { views: AttributeView[] }) {
+export function AttributeChips({ views, className }: { views: AttributeView[]; className?: string }) {
   const known = views.filter((v) => resolve(v).known);
   if (known.length === 0) return null;
   return (
-    <div className="mt-1 flex flex-wrap gap-1">
+    <div className={cn('mt-1 flex flex-wrap gap-1', className)}>
       {known.map((v) => {
         const r = resolve(v);
         return (

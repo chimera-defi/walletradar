@@ -2,7 +2,6 @@
 
 import { cn } from '@/lib/utils';
 import { Tooltip } from '@/components/Tooltip';
-import { ScoreBreakdownBar } from '@/components/ScoreBreakdownBar';
 import { cryptoCardTooltips, commonTooltips, softwareWalletTooltips } from '@/lib/tooltip-content';
 import type { CryptoCard, WalletData, SupportedChains, SoftwareWallet } from '@/types/wallets';
 import { CHAIN_ICONS } from '@/lib/chain-icons';
@@ -78,26 +77,6 @@ export function calculateMedianScore<T extends { score: number }>(items: T[]): n
     return (sortedScores[middleIndex - 1] + sortedScores[middleIndex]) / 2;
   }
   return sortedScores[middleIndex];
-}
-
-function ScoreBreakdownPreview({
-  breakdown,
-  tooltipLinkHref,
-}: {
-  breakdown: WalletData['scoreBreakdown'];
-  tooltipLinkHref: string;
-}) {
-  return (
-    <Tooltip
-      content="Breakdown by scoring category. Hover segments for category-level details."
-      linkHref={tooltipLinkHref}
-      linkLabel={METHODOLOGY_TOOLTIP_LABEL}
-    >
-      <div className="cursor-help">
-        <ScoreBreakdownBar breakdown={breakdown} barClassName="h-1.5" />
-      </div>
-    </Tooltip>
-  );
 }
 
 // Score badge
@@ -536,10 +515,6 @@ export function WalletItemCard({
       </div>
 
       {children}
-
-      <div className="mb-0">
-        <ScoreBreakdownPreview breakdown={item.scoreBreakdown} tooltipLinkHref={methodLink} />
-      </div>
     </div>
   );
 }

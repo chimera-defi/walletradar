@@ -8,13 +8,13 @@ Prediction markets offer contracts on events. Manifold uses play money. The entr
 
 | Venue | Type | Chain or region | Collateral | US access | Status | 24h Vol | 30d Vol | All-time Vol | Listed | Latest raise |
 |-------|------|-----------------------|------------|-----------|--------|------------|------------|-----------------|--------------------|--------------|
-| [**Polymarket**](https://polymarket.com) | On-chain order book | Polygon | pUSD (fee page says USDC) | Barred on the international site; separate US venue | Live | ~$30.2M | ~$1.81B | ~$52.2B | 2021-10 | ~$600M (2026-03) |
 | [**Kalshi**](https://kalshi.com) | CFTC-regulated exchange | US | USD | Unknown | Live | ~$728M | ~$20.3B | ~$128B | - | ~$1B Series G, ~$40B valuation (2026-10) |
-| [**Manifold**](https://manifold.markets) | Play-money | - | Mana (no cash value) | Unknown | Live | - | - | - | - | - |
+| [**Polymarket**](https://polymarket.com) | On-chain order book | Polygon | pUSD (fee page says USDC) | Barred on the international site; separate US venue | Live | ~$30.2M | ~$1.81B | ~$52.2B | 2021-10 | ~$600M (2026-03) |
+| [**Opinion**](https://opinion.trade) | On-chain | BNB Chain | Unknown | Barred | Live | ~$2.41M | ~$197M | ~$13B | 2025-10 | ~$20M Series A (2026-02) |
 | [**Limitless**](https://limitless.exchange) | On-chain | Base | USDC | Barred | Live | ~$4.94K | ~$378K | ~$1.47B | 2024-09 | ~$9M Seed (2025-10) |
 | [**Myriad**](https://myriad.markets) | On-chain book and AMM | BNB Chain; other EVM | USD1; some USDT | Unknown | Live | ~$9 | ~$12.2K | ~$235M | 2025-09 | - |
 | [**Azuro**](https://azuro.org) | On-chain protocol | EVM chains | Unknown | Unknown | Paused | $0 | $0 | ~$9.58M | 2022-07 | ~$3.5M Private (2024-04) |
+| [**Manifold**](https://manifold.markets) | Play-money | - | Mana (no cash value) | Unknown | Live | - | - | - | - | - |
 | [**PredictIt**](https://www.predictit.org) | US exchange | US | USD | Unknown | Live | - | - | - | - | - |
-| [**Opinion**](https://opinion.trade) | On-chain | BNB Chain | Unknown | Barred | Live | ~$2.41M | ~$197M | ~$13B | 2025-10 | ~$20M Series A (2026-02) |
 
 **Last Updated:** December 11, 2026
