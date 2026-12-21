@@ -1,0 +1,35 @@
+import { createRequire } from 'node:module';
+import { describe, expect, it } from 'vitest';
+import { EnhancedMarkdownRenderer } from '../frontend/src/components/EnhancedMarkdownRenderer';
+
+const frontendRequire = createRequire(new URL('../frontend/package.json', import.meta.url));
+const React = frontendRequire('react');
+const { renderToStaticMarkup } = frontendRequire('react-dom/server');
+
+function renderMarkdown(content: string): string {
+  return renderToStaticMarkup(React.createElement(EnhancedMarkdownRenderer, { content, showExpandableSections: false }));
+}
+
+describe('raw HTML in markdown', () => {
+  it.each([
+    '<script>alert(1)</script>',
+    '<iframe src="https://evil.example"></iframe>',
+    '<object data="https://evil.example"></object>',
+  ])('removes active or embedded content: %s', (content) => {
+    const html = renderMarkdown(content);
+
+    expect(html).not.toContain('<script');
+    expect(html).not.toContain('<iframe');
+    expect(html).not.toContain('<object');
+  });
+
+  it('still renders the same-origin chain icons the tables use', () => {
+    const html = renderMarkdown('<img src="/chains/ethereum.svg" width="16" height="16">');
+
+    expect(html).toContain('src="/chains/ethereum.svg"');
+  });
+
+  it('still renders ordinary markdown links', () => {
+    expect(renderMarkdown('[example](https://example.com)')).toContain('href="https://example.com/?utm_source=walletradar');
+  });
+});

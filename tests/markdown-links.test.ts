@@ -98,6 +98,19 @@ describe('resolveMarkdownLink', () => {
       const result = resolveMarkdownLink('tel:+1234567890');
       expect(result).toEqual({ kind: 'external', href: 'tel:+1234567890' });
     });
+
+    it.each([
+      ['//evil.example/x', 'https://evil.example/x'],
+      ['/\\evil.example/x', 'https://evil.example/x'],
+      ['/\t/evil.example/x', 'https://evil.example/x'],
+    ])('does not let relative URL syntax become an internal next/link: %j', (href, expected) => {
+      const result = resolveMarkdownLink(href);
+      if (expected.startsWith('/')) {
+        expect(result).toEqual({ kind: 'internal', href: expected });
+      } else {
+        expect(result).toEqual({ kind: 'external', href: expected });
+      }
+    });
   });
 
   describe('hash links', () => {

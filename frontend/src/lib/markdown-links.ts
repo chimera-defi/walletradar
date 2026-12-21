@@ -60,10 +60,39 @@ type ResolvedLink =
   | { kind: 'internal'; href: string }
   | { kind: 'external'; href: string };
 
+/** Normalize a markdown image src and allow only same-origin paths (no scheme, //, backslash or control bytes). */
+export function safeMarkdownImageSrc(src: unknown): string | undefined {
+  if (typeof src !== 'string' || !src) return undefined;
+  const normalized = src.replace(/^(?:\.\.?\/)*frontend\/public\//, '/');
+  if (/[\u0000-\u001f\u007f\\]/.test(normalized)) return undefined;
+  if (normalized !== normalized.trim()) return undefined;
+  if (normalized.startsWith('//')) return undefined;
+  if (!normalized.startsWith('/') && /^[a-z][a-z0-9+.-]*:/i.test(normalized)) return undefined;
+  return normalized;
+}
+
+/** Absolute external URL when href is relative syntax the browser would resolve offsite (//host or backslash forms). */
+function offsiteUrl(href: string): string | null {
+  if (/^[a-z][a-z0-9+.-]*:/i.test(href)) return null;
+  try {
+    const base = new URL(brand.baseUrl);
+    const resolved = new URL(href, base);
+    if ((resolved.protocol === 'https:' || resolved.protocol === 'http:') && resolved.origin !== base.origin) {
+      return resolved.href;
+    }
+  } catch {
+    /* not a URL the browser can resolve offsite */
+  }
+  return null;
+}
+
 /** Decide how a markdown link should render. Relative repo paths become site routes or GitHub links. */
 export function resolveMarkdownLink(href: string, anchors?: Map<string, string>): ResolvedLink {
   if (/^https?:\/\//i.test(href)) return { kind: 'external', href };
   if (/^(mailto:|tel:)/i.test(href)) return { kind: 'external', href };
+
+  const offsite = offsiteUrl(href);
+  if (offsite) return { kind: 'external', href: offsite };
 
   if (href.startsWith('#')) {
     const frag = href.slice(1);

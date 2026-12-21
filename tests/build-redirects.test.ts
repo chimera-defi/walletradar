@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest';
 const scriptSource = path.resolve(__dirname, '../frontend/scripts/build-redirects.js');
 
 function runRedirects(entries: unknown[]) {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'redirects-'));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'wr-redirects-'));
   const frontend = path.join(root, 'frontend');
   fs.mkdirSync(path.join(frontend, 'scripts'), { recursive: true });
   fs.mkdirSync(path.join(frontend, 'out', 'victim'), { recursive: true });
@@ -27,13 +27,15 @@ describe('build-redirects path handling', () => {
   it('refuses a from path that escapes out/', () => {
     const { result, frontend } = runRedirects([{ from: '/../escaped/', to: '/victim/' }]);
     expect(result.status).not.toBe(0);
+    expect(result.stderr).toMatch(/must not contain dot segments/);
     expect(fs.existsSync(path.join(frontend, 'escaped', 'index.html'))).toBe(false);
     fs.rmSync(path.dirname(frontend), { recursive: true, force: true });
   });
 
-  it('refuses a protocol-relative redirect target', () => {
+  it('refuses a protocol-relative redirect target even when a matching local file exists', () => {
     const { result, frontend } = runRedirects([{ from: '/old/', to: '//evil.example/' }]);
     expect(result.status).not.toBe(0);
+    expect(result.stderr).toMatch(/must be local paths/);
     expect(fs.existsSync(path.join(frontend, 'out', 'old', 'index.html'))).toBe(false);
     fs.rmSync(path.dirname(frontend), { recursive: true, force: true });
   });
@@ -46,9 +48,17 @@ describe('build-redirects path handling', () => {
     fs.rmSync(path.dirname(frontend), { recursive: true, force: true });
   });
 
+  it.each(['/%2e%2e/victim/', '/%2e%2e/escaped/'])('rejects encoded traversal in redirect targets: %j', (to) => {
+    const { result, frontend } = runRedirects([{ from: '/old/', to }]);
+    expect(result.status).not.toBe(0);
+    expect(result.stderr).toMatch(/must not contain dot segments/);
+    expect(fs.existsSync(path.join(frontend, 'out', 'old', 'index.html'))).toBe(false);
+    fs.rmSync(path.dirname(frontend), { recursive: true, force: true });
+  });
+
   it('still builds a normal stub and Amplify rule', () => {
     const { result, frontend } = runRedirects([{ from: '/old/', to: '/victim/#details' }]);
-    expect(result.status).toBe(0);
+    expect(result.status, result.stderr).toBe(0);
     const html = fs.readFileSync(path.join(frontend, 'out', 'old', 'index.html'), 'utf8');
     expect(html).toContain('data-redirect-stub');
     expect(html).toContain('location.replace("/victim/#details")');
