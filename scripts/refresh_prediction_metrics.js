@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Refresh the metric columns of data/tables/PREDICTION_MARKETS.md from DefiLlama's free API.
- *   node scripts/refresh_prediction_metrics.js [--dry]
+ *   node scripts/refresh_prediction_metrics.js [--dry] [--from-json]
  * Per venue: 24h / 30d / all-time volume (summary/dexs), first DefiLlama listing date (protocol.listedAt),
  * latest raise (protocol.raises). A value the API does not return is written as "-", never estimated.
  * Venues without a DefiLlama slug (Manifold, PredictIt) stay "-". One call at a time, 1.5 s apart.
@@ -13,6 +13,7 @@ const path = require('node:path');
 const ROOT = path.join(__dirname, '..');
 const MD = path.join(ROOT, 'data/tables/PREDICTION_MARKETS.md');
 const JSON_OUT = path.join(ROOT, 'data/tables/prediction_markets_metrics.json');
+const DETAILS = path.join(ROOT, 'data/tables/PREDICTION_MARKETS_DETAILS.md');
 const API = 'https://api.llama.fi';
 const SLUGS = {
   Polymarket: 'polymarket-international',
@@ -23,6 +24,7 @@ const SLUGS = {
   Opinion: 'opinion',
 };
 const COLS = ['24h Vol', '30d Vol', 'All-time Vol', 'Listed', 'Latest raise'];
+const ROW_RE = /^\| \[\*\*([^*]+)\*\*\]/;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function get(url) {
@@ -87,6 +89,30 @@ function patchTable(md, venues, day) {
     return `${base.join(' | ')} | ${cells(venues[m[1]]).join(' | ')} |`;
   });
 
+  const start = lines.findIndex((line) => line.startsWith('| Venue |'));
+  if (start === -1) return lines.join('\n');
+  let end = start + 2;
+  while (end < lines.length && lines[end].startsWith('|')) end++;
+  const rows = [];
+  for (let i = start + 2; i < end; i++) {
+    const m = lines[i].match(ROW_RE);
+    if (m) rows.push({ line: lines[i], venue: m[1], index: i });
+  }
+  const volume = (name) => {
+    const v = venues[name]?.vol30d;
+    return typeof v === 'number' && Number.isFinite(v) ? v : null;
+  };
+  rows.sort((a, b) => {
+    const av = volume(a.venue);
+    const bv = volume(b.venue);
+    if (av === null && bv === null) return a.index - b.index;
+    if (av === null) return 1;
+    if (bv === null) return -1;
+    return bv - av || a.index - b.index;
+  });
+  let row = 0;
+  for (let i = start + 2; i < end; i++) if (ROW_RE.test(lines[i])) lines[i] = rows[row++].line;
+
   const note = `> **Metrics:** Vol is trading volume and Listed is the month DefiLlama first listed the venue. Both, and the latest raise, come from [DefiLlama](https://defillama.com/protocols/prediction%20market) as of ${day}. A dash means the value is not available from DefiLlama for that venue. Volume is DefiLlama's figure and may differ from the venue's own.`;
   const out = lines.join('\n');
   return /^> \*\*Metrics:\*\*/m.test(out)
@@ -94,9 +120,39 @@ function patchTable(md, venues, day) {
     : out.replace(/(\n> Facts were read[^\n]*\n)/, `$1\n${note}\n`);
 }
 
+function reorderDetails(md, orderedNames) {
+  const first = md.search(/^## /m);
+  if (first === -1) return md;
+  const blocks = md.slice(first).split(/(?=^## )/m);
+  const byName = new Map();
+  for (const block of blocks) {
+    const m = block.match(/^## (.+)$/m);
+    if (m) byName.set(m[1].trim(), block);
+  }
+  const seen = new Set();
+  const ordered = [];
+  for (const name of orderedNames) {
+    const block = byName.get(name);
+    if (block !== undefined && !seen.has(name)) {
+      ordered.push(block);
+      seen.add(name);
+    }
+  }
+  for (const block of blocks) {
+    const m = block.match(/^## (.+)$/m);
+    if (m && seen.has(m[1].trim())) continue;
+    ordered.push(block);
+  }
+  return md.slice(0, first) + ordered.map((block) => block.trimEnd()).join('\n\n') + '\n';
+}
+
 async function main() {
-  const out = { as_of: new Date().toISOString(), source: 'https://api.llama.fi (DefiLlama)', venues: {} };
-  for (const [name, slug] of Object.entries(SLUGS)) {
+  // --from-json re-patches the tables from the last fetch, with no network calls.
+  const fromJson = process.argv.includes('--from-json');
+  const out = fromJson
+    ? JSON.parse(fs.readFileSync(JSON_OUT, 'utf8'))
+    : { as_of: new Date().toISOString(), source: 'https://api.llama.fi (DefiLlama)', venues: {} };
+  for (const [name, slug] of fromJson ? [] : Object.entries(SLUGS)) {
     // Any failure (including 429/403) aborts before anything is written, so a good table is never overwritten.
     out.venues[name] = await fetchVenue(slug);
   }
@@ -105,8 +161,12 @@ async function main() {
     console.log(md);
     return;
   }
-  fs.writeFileSync(JSON_OUT, `${JSON.stringify(out, null, 2)}\n`);
+  if (!fromJson) fs.writeFileSync(JSON_OUT, `${JSON.stringify(out, null, 2)}\n`);
   fs.writeFileSync(MD, md);
+  if (fs.existsSync(DETAILS)) {
+    const names = [...md.matchAll(/^\| \[\*\*([^*]+)\*\*\]/gm)].map((m) => m[1]);
+    fs.writeFileSync(DETAILS, reorderDetails(fs.readFileSync(DETAILS, 'utf8'), names));
+  }
 }
 
 if (require.main === module) {
@@ -115,4 +175,4 @@ if (require.main === module) {
     process.exit(1);
   });
 }
-module.exports = { usd, month, raiseText, get, fetchVenue, patchTable, SLUGS, COLS };
+module.exports = { usd, month, raiseText, get, fetchVenue, patchTable, reorderDetails, SLUGS, COLS };
