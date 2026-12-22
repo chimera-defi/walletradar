@@ -148,14 +148,17 @@ describe('minimum rate disclosure', () => {
 });
 
 describe('real CRYPTO_CARDS.md cells', () => {
-  it('keeps 18 estimates at the default inputs (the 22 of 7f06b22 minus EtherFi Cash, CryptoSpend, Reap and CoinJar, audit 2026-12-11)', async () => {
+  it('keeps 9 estimates at the default inputs (rows with stated caps, tiers or category rates are not computed)', async () => {
     const cwd = vi.spyOn(process, 'cwd').mockReturnValue(path.resolve(__dirname, '../frontend'));
     const { parseCryptoCards } = await import('../frontend/src/lib/wallet-data');
     cwd.mockRestore();
     const cards = parseCryptoCards(new Date('2026-12-11T00:00:00Z'));
     const input = { monthlySpend: 1000, foreignSharePct: 20 };
     const count = cards.filter(card => estimateEarnings(card, input).kind === 'range').length;
-    expect(count).toBe(18);
+    expect(count).toBe(9);
+    for (const id of ['ethena-pay', 'bleap', 'gemini-card', 'plasma-one', 'bitget-wallet-card', 'kraken-card', 'plutus-card', 'binance-card', 'lava-card']) {
+      expect(estimateEarnings(cards.find(c => c.id === id)!, input).kind, id).toBe('uncomputable');
+    }
     const reason = (id: string) => estimateEarnings(cards.find(c => c.id === id)!, input);
     expect(reason('gnosis-pay')).toEqual({ kind: 'none', reason: 'New signups closed; legacy card winds down' });
     expect(reason('etherfi-cash')).toEqual({ kind: 'uncomputable', reason: 'Tier, currency and effective date required' });

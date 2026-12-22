@@ -5,15 +5,15 @@
 > **Source of truth note:** Current `Score` values are generated from the visible columns in [CRYPTO_CARDS.md](./CRYPTO_CARDS.md) via `scripts/sync_table_scores.js` (`2026-04-visible-columns-v3`). If a long-form section below mentions older rankings or manual bonuses, trust the main comparison table.
 
 <!-- GENERATED_CARDS_SNAPSHOT_START -->
-> **Current generated snapshot:** Ethena Pay (84, Non-US AVAX-cashback spend card (47 listed jurisdictions; EU coming soon), 🟢), Bleap (83, MPC self-custodial wallet, Mastercard (custody labelled CeFi: issuing bank and card funding path not stated), 🟢), EtherFi Cash (83, Core cashback uses progressive monthly bands; business and paid-tier terms differ, 🟢), and Gemini Card (79, Credit building, 🟢). Regenerated from [CRYPTO_CARDS.md](./CRYPTO_CARDS.md) by `scripts/sync_table_scores.js` using methodology `2026-04-visible-columns-v3`.
+> **Current generated snapshot:** Ethena Pay (84, Non-US AVAX-cashback spend card (47 listed jurisdictions; EU coming soon); rate falls by monthly-spend band, 🟢), Bleap (83, MPC self-custodial wallet, Mastercard (custody labelled CeFi: issuing bank and card funding path not stated); rates above 1% apply to listed categories only, 🟢), EtherFi Cash (83, Core cashback uses progressive monthly bands; business and paid-tier terms differ, 🟢), and Gemini Card (79, Credit building; 4% is a category rate (gas, EV, transit) on the first $300 of spend/mo, then 1%, 🟢). Regenerated from [CRYPTO_CARDS.md](./CRYPTO_CARDS.md) by `scripts/sync_table_scores.js` using methodology `2026-04-visible-columns-v3`.
 
 ### Current Top Rows (generated)
 | Rank | Card | Score | Best For | Rec |
 | ---- | ---- | ----- | -------- | --- |
-| 1 | **Ethena Pay** | 84 | Non-US AVAX-cashback spend card (47 listed jurisdictions; EU coming soon) | 🟢 |
-| 2 | **Bleap** | 83 | MPC self-custodial wallet, Mastercard (custody labelled CeFi: issuing bank and card funding path not stated) | 🟢 |
+| 1 | **Ethena Pay** | 84 | Non-US AVAX-cashback spend card (47 listed jurisdictions; EU coming soon); rate falls by monthly-spend band | 🟢 |
+| 2 | **Bleap** | 83 | MPC self-custodial wallet, Mastercard (custody labelled CeFi: issuing bank and card funding path not stated); rates above 1% apply to listed categories only | 🟢 |
 | 3 | **EtherFi Cash** | 83 | Core cashback uses progressive monthly bands; business and paid-tier terms differ | 🟢 |
-| 4 | **Gemini Card** | 79 | Credit building | 🟢 |
+| 4 | **Gemini Card** | 79 | Credit building; 4% is a category rate (gas, EV, transit) on the first $300 of spend/mo, then 1% | 🟢 |
 | 5 | **OKX Card** | 78 | OKX Pay EU users | 🟡 |
 <!-- GENERATED_CARDS_SNAPSHOT_END -->
 
@@ -264,7 +264,7 @@ The Gemini Credit Card is a traditional credit card that earns crypto rewards. I
 
 **Rewards Structure:**
 - Base: 1% cash back
-- Category bonuses: Up to 4% in specific categories
+- Category bonuses: 4% on gas, EV charging and transit on up to $300 of spend per month (then 1%), 3% dining, 2% groceries ([issuer page](https://www.gemini.com/credit-card), read 2026-12-22)
 - Rewards paid in BTC or another supported crypto (user choice)
 
 **Fees:**
