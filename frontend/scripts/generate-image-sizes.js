@@ -11,6 +11,7 @@ const path = require('path');
 const root = path.join(__dirname, '..', 'public');
 const base = path.join(root, 'articles');
 const out = path.join(__dirname, '..', 'src', 'lib', 'article-image-sizes.json');
+const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 
 function walk(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
@@ -21,10 +22,19 @@ function walk(dir) {
 const sizes = {};
 if (fs.existsSync(base)) {
   for (const file of walk(base).filter((f) => f.endsWith('.png')).sort()) {
-    const head = fs.readFileSync(file).subarray(0, 24);
+    const buf = fs.readFileSync(file);
+    if (
+      buf.length < 24 ||
+      !buf.subarray(0, 8).equals(PNG_SIGNATURE) ||
+      buf.toString('latin1', 12, 16) !== 'IHDR' ||
+      !buf.readUInt32BE(16) ||
+      !buf.readUInt32BE(20)
+    ) {
+      throw new Error(`Invalid PNG: ${file}`);
+    }
     sizes['/' + path.relative(root, file).split(path.sep).join('/')] = {
-      width: head.readUInt32BE(16),
-      height: head.readUInt32BE(20),
+      width: buf.readUInt32BE(16),
+      height: buf.readUInt32BE(20),
     };
   }
 }
