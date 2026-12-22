@@ -111,6 +111,7 @@ describe('real catalog after the 2026-12-11 audit', () => {
       'nummus-wallet-card': { score: 44, rec: 'avoid' },
       'coinjar-card': { score: 58, rec: 'avoid', est: { kind: 'uncomputable', reason: 'USD value of rewards points not verified' } },
       'wirex-card': { score: 80, rec: 'recommended', est: { kind: 'uncomputable', reason: 'Cashback caps or tier requirements are incomplete' } },
+      'gemini-card': { score: 79, rec: 'recommended', est: { kind: 'range', best: 228, conservative: 120, minRateUnstated: false, oneOffExcluded: false } },
     };
     const bandMoves: Record<string, string> = { 'coinbase-card': 'recommended', 'bitpay-card': 'avoid' };
     for (const old of baseline) {
@@ -121,7 +122,6 @@ describe('real catalog after the 2026-12-11 audit', () => {
       // PR #267 pairs MetaMask's annual fee with its matching reward tier; the metal card also caps 3% at the first $10,000/yr.
       // Rows whose short cells omitted documented conditions are uncomputable.
       const blocked: Record<string, string> = Object.fromEntries(['ethena-pay', 'bleap', 'plasma-one', 'bitget-wallet-card', 'kraken-card', 'plutus-card', 'binance-card'].map(id => [id, 'Cashback caps or tier requirements are incomplete']));
-      blocked['gemini-card'] = 'Cashback spend conditions are incomplete';
       blocked['lava-card'] = 'Base rate not verified';
       const est = old.id === 'metamask-card'
         ? { ...(old.est as object), best: 121, conservative: 120 }
