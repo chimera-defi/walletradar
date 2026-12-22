@@ -40,6 +40,26 @@ afterEach(() => {
 });
 
 describe('copyTextToClipboard', () => {
+  it('uses the async Clipboard API when it succeeds', async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    vi.stubGlobal('navigator', { clipboard: { writeText } });
+    const { getAppended } = stubClipboard(false);
+    await expect(copyTextToClipboard('hello')).resolves.toBe(true);
+    expect(writeText).toHaveBeenCalledWith('hello');
+    expect(getAppended()).toBe(0);
+  });
+
+  it('falls back to execCommand when the Clipboard API is unavailable', async () => {
+    vi.stubGlobal('navigator', {});
+    const { textarea, getAppended, getRemoved } = stubClipboard(true);
+    await expect(copyTextToClipboard('hello')).resolves.toBe(true);
+    expect(getAppended()).toBe(1);
+    expect(textarea.value).toBe('hello');
+    expect(textarea.focused).toBe(true);
+    expect(textarea.selected).toBe(true);
+    expect(getRemoved()).toBe(1);
+  });
+
   it('falls back to execCommand when the Clipboard API rejects', async () => {
     vi.stubGlobal('navigator', {
       clipboard: { writeText: vi.fn().mockRejectedValue(new Error('denied')) },
@@ -48,6 +68,13 @@ describe('copyTextToClipboard', () => {
     await expect(copyTextToClipboard('hello')).resolves.toBe(true);
     expect(getAppended()).toBe(1);
     expect(textarea.value).toBe('hello');
+    expect(getRemoved()).toBe(1);
+  });
+
+  it('returns false and cleans up when every copy path fails', async () => {
+    vi.stubGlobal('navigator', {});
+    const { getRemoved } = stubClipboard(false);
+    await expect(copyTextToClipboard('hello')).resolves.toBe(false);
     expect(getRemoved()).toBe(1);
   });
 });

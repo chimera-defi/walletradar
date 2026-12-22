@@ -31,6 +31,14 @@ describe('searchItems', () => {
     expect(searchItems([items[0], items[2]], 'rabby')[0].id).toBe('score');
   });
 
+  it('returns nothing when only type or score would match, not text', () => {
+    const items = [
+      item({ id: 'doc', title: 'Alpha', description: 'Beta', content: 'Gamma' }),
+      item({ id: 'wallet', title: 'Delta', description: 'Epsilon', content: 'Zeta', type: 'wallet', score: 95 }),
+    ];
+    expect(searchItems(items, 'missing')).toEqual([]);
+  });
+
   it('caps results at 20', () => {
     const items = Array.from({ length: 25 }, (_, i) => item({ id: String(i), title: `Wallet ${i}` }));
     expect(searchItems(items, 'wallet')).toHaveLength(20);

@@ -11,7 +11,7 @@ const card = (annualFee: string, id = annualFee): CryptoCard => ({
 
 describe('filterCryptoCards noAnnualFee', () => {
   it('accepts exact zero fees with currency symbols or notes', () => {
-    const free = ['$0', '€0', '£0', '0', 'Free', '0%', '$0 (Lite)', '$0 ($10 activation)'];
+    const free = ['$0', '€0', '£0', '0', 'Free', '0%', '$0 (Lite)', '$0 ($10 activation)', '$0 annual ($12 KYC, $80 card)', '$0/yr', '$0 per year'];
     expect(filterCryptoCards(free.map((fee) => card(fee)), { noAnnualFee: true }).map((c) => c.annualFee)).toEqual(free);
   });
 
