@@ -46,7 +46,7 @@ export function compareTableCells(a: string, b: string, direction: 'asc' | 'desc
   const bNumeric = !Number.isNaN(bNum) && looksNumeric(b);
   let comparison: number;
   if (aNumeric && bNumeric) comparison = aNum - bNum;
-  else if (aNumeric !== bNumeric) comparison = aNumeric ? -1 : 1;
+  else if (aNumeric !== bNumeric) return aNumeric ? -1 : 1;
   else comparison = a.localeCompare(b);
   return direction === 'asc' ? comparison : -comparison;
 }

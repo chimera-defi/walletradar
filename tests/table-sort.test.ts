@@ -64,10 +64,10 @@ describe('compareTableCells word-prefixed counts', () => {
       'Unknown',
     ]);
     expect([...cells].sort((a, b) => compareTableCells(a, b, 'desc'))).toEqual([
-      'FR',
       '175+ countries (excl. CN, IN)',
       '🌍 Global (130+ countries; wirex.one)',
       'Over 18 countries',
+      'FR',
       'Unknown',
     ]);
   });
