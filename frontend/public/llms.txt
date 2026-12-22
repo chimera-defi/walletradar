@@ -15,7 +15,7 @@
 
 ## Articles
 
-- [Best Crypto Card in 2026](https://walletradar.org/articles/best-crypto-card/): Wallet Radar picks for crypto cards: EtherFi Cash (92), Ethena Pay (84), Plasma One (77), and MetaMask Card (77) lead the self-custody options. Business cards: Meow (68), Reap (64), Slash (63).
+- [Best Crypto Card in 2026](https://walletradar.org/articles/best-crypto-card/): Wallet Radar picks for crypto cards: EtherFi Cash (83), Ethena Pay (84), Plasma One (77), and MetaMask Card (77) lead the self-custody options. Business cards: Meow (68), Reap (60), Slash (60).
 - [Best Crypto On-Ramp and Off-Ramp in 2026](https://walletradar.org/articles/best-crypto-onramp/): Wallet Radar picks for on- and off-ramps by table score: CoinGate (90), BitPay (89), Stripe (88), Ramp (86), Guardarian (86), Coinbase Pay (84), and which ramps cash out crypto to a bank.
 - [Best Ethereum Wallet in 2026: Self-Custody Picks](https://walletradar.org/articles/best-ethereum-wallet/): Wallet Radar picks for self-custody Ethereum wallets: Rabby (86), Trust (82), Rainbow (69), and MetaMask (80) for compatibility.
 - [Best Wallet for Ethereum Developers in 2026: Top 5 Picks](https://walletradar.org/articles/best-wallet-for-ethereum-developers/): Expert guide to the best crypto wallets for Ethereum development. Compare Rabby, Rainbow, Safe, MetaMask, and Trust Wallet for smart contract development, DeFi testing, and dApp integration.

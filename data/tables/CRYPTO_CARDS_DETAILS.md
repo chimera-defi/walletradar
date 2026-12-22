@@ -100,8 +100,8 @@ Hybrid products should be classified by the actual card spend path. If a product
 - **Crypto.com Visa** - Prepaid debit card with tiered rewards
 - **Binance Card** - Debit card with BNB rewards (Brazil only)
 - **Wirex Card** - Multi-crypto debit card
-- **Uphold Card** - Multi-crypto debit card (US, UK, EU)
-- **Plutus Card** - EU/UK debit card
+- **Uphold Card** - Multi-crypto debit card (US/EU)
+- **Plutus Card** - UK debit card
 - **Swissborg Card** - EU debit card
 - **Fold Card** - Bitcoin rewards debit card
 - **CoinJar Card** - Australia Bitcoin rewards card
@@ -128,7 +128,7 @@ Hybrid products should be classified by the actual card spend path. If a product
 - EtherFi Cash (ETHFI)
 - MetaMask Card (MetaMask Rewards points + crypto cashback)
 - Tria Card (TRIA tokens - up to 6%)
-- ThorWallet Card (Multi-currency support, no cashback currently)
+- ThorWallet Card (Multi-currency support; 0.5% USDC cashback on Premium)
 - Amp Pay (Multi-crypto, no cashback)
 - Coinbase Card (BTC, ETH, others)
 - Gemini Card (BTC or 50+ cryptos)
@@ -149,7 +149,7 @@ Hybrid products should be classified by the actual card spend path. If a product
 - Binance Card (BNB)
 - Nexo Card (NEXO)
 - Plutus Card (PLU)
-- Swissborg Card (CHSB)
+- Swissborg Card (BORG)
 
 ---
 
@@ -170,13 +170,12 @@ The Coinbase Card is a debit card for spending crypto and earning crypto rewards
 - Business Support: ❌ Personal only
 
 **Rewards Structure:**
-- Base: 1% cash back in crypto
-- Coinbase One subscribers: Up to 4% cash back
+- Cash back: TBD (not stated on the retrievable issuer page)
 - Rewards paid in BTC, ETH, or other supported cryptos
 
 **Fees:**
-- Annual Fee: TBD
-- Foreign Transaction Fee: TBD
+- Annual Fee: $0
+- Foreign Transaction Fee: 0%
 - ATM Fee: Standard ATM fees may apply
 - Crypto Conversion: Spread fees apply
 
@@ -207,7 +206,7 @@ The Crypto.com Visa Card is a prepaid debit card with tiered rewards based on CR
 **Business Support:** ✅ Yes (Crypto.com Business accounts available)
 
 **Key Features:**
-- Tiered reward system (0.5% to 8%)
+- Tiered reward system (0-4.5%)
 - Additional perks at higher tiers (Netflix, Spotify, etc.)
 - Global availability (varies by region)
 - Prepaid debit card
@@ -226,8 +225,8 @@ The Crypto.com Visa Card is a prepaid debit card with tiered rewards based on CR
 - Crypto.com Exchange fee discounts
 
 **Fees:**
-- Annual Fee: TBD
-- Foreign Transaction Fee: TBD
+- Annual Fee: $0
+- Foreign Transaction Fee: 0-3%
 - Staking Lock: 6 months (for staking tiers)
 
 **Requirements:**
@@ -312,7 +311,7 @@ The Nexo Card is a crypto-backed credit card that uses your crypto holdings as c
 
 **Fees:**
 - Annual Fee: $0 ✅ Verified (No monthly/annual/inactivity card fees)
-- Foreign Transaction Fee: 0% (FX/ATM terms vary by tier and region)
+- Foreign Transaction Fee: 0.2-2.5% (FX/ATM terms vary by tier and region)
 - Interest on credit line (varies by collateral)
 
 **Requirements:**
@@ -349,12 +348,12 @@ The Binance Card is a debit card linked to your Binance account. It pays BNB rew
 - Debit card
 
 **Rewards Structure:**
-- Up to 8% cash back (varies by BNB holdings)
+- Up to 3% cash back (varies by BNB holdings)
 - Rewards paid in BNB
 
 **Fees:**
 - Annual Fee: $0
-- Foreign Transaction Fee: 0%
+- Foreign Transaction Fee: 0-2%
 - Conversion fees may apply
 
 **Requirements:**
@@ -433,13 +432,13 @@ The Fold Card is a Bitcoin rewards debit card available in the US, with rotating
 - Debit card
 
 **Rewards Structure:**
-- Base: 1% in Bitcoin
-- Rotating categories: Up to 5% in Bitcoin
+- Base: cash back TBD
+- Rotating categories: cash back TBD (not stated on the retrievable issuer page)
 - Rewards paid in BTC
 
 **Fees:**
 - Annual Fee: $0
-- Foreign Transaction Fee: 0%
+- Foreign Transaction Fee: 0-3%
 
 **Requirements:**
 - US residency
@@ -516,13 +515,13 @@ The Swissborg Card is referenced in older materials, but the official site does 
 **Business Support:** ❌ Personal only
 
 **Key Features:**
-- CHSB token rewards
+- BORG token rewards
 - EU availability
 - Debit card
 
 **Rewards Structure:**
 - 1-2% cash back
-- Rewards paid in CHSB token
+- Rewards paid in BORG token
 
 **Fees:**
 - Annual Fee: TBD
@@ -535,7 +534,7 @@ The Swissborg Card is referenced in older materials, but the official site does 
 **Best For:**
 - EU residents
 - Swissborg ecosystem users
-- Those interested in CHSB token
+- Those interested in BORG token
 
 **Limitations:**
 - EU only
@@ -647,7 +646,7 @@ The Uphold Card has been listed historically, but current card landing pages tim
 - Rewards paid in XRP, BTC, ETH, or other supported cryptos
 
 **Fees:**
-- Annual Fee: TBD
+- Annual Fee: $0-$99.99/yr
 - Foreign Transaction Fee: TBD
 
 **Requirements:**
@@ -786,7 +785,7 @@ The MetaMask Card is a self-custodial Mastercard debit card developed by MetaMas
 
 **Custody Model:** 🔐 Self-custody via smart contracts
 
-**Score: 76**
+**Score: 77**
 
 ---
 
@@ -841,7 +840,7 @@ Tria Card is a self-custodial Visa prepaid card. It spends from 1,000+ cryptocur
 
 **Custody Model:** 🔐 Self-custody
 
-**Score: 72**
+**Score: 67**
 
 ---
 
@@ -892,7 +891,7 @@ Solflare Card is the first self-custody crypto debit card on Solana. It spends U
 
 **Custody Model:** 🔐 Self-custody (2-of-3 multisig)
 
-**Score: 72**
+**Score: 62**
 
 ---
 
@@ -946,7 +945,7 @@ Kast is a stablecoin banking platform. Its Visa debit cards let users spend USDT
 
 **Custody Model:** 📋 CeFi / partner custody. June 2026 recheck moved this from self-custody. The reason: official KAST terms say user-transferred virtual assets are sold to KAST and then managed by a custodian for KAST, not held for the user.
 
-**Score: 76**
+**Score: 61**
 
 ---
 
@@ -964,22 +963,20 @@ ThorWallet offers Mastercard debit cards that spend directly from your non-custo
 **Key Features:**
 - **Non-custodial:** Full ownership of funds
 - **Swiss IBAN:** SEPA payments from crypto account
-- **Three card tiers:** Standard (free), Gold, Platinum
+- **Two card tiers:** Basic (free with invite code, else $5 one-off), Premium ($124 one-off; $99 with referral)
 - **40M+ merchants:** Mastercard acceptance
 - **Multiple payment platforms:** PayPal, Apple Pay, Google Pay, Samsung Pay
 - **New 2026 program:** Instant activation, fee-free USDC top-ups
 
 **Rewards Structure:**
-- No traditional cashback currently
+- 0.5% USDC cashback on Premium (first $5,000/mo); none on Basic
 - Tier benefits vary by card level
-- Standard tier: Free in-app access
 
-**Fees:**
-| Tier | Sign-up Fee | Crypto Top-up & FX Fee | Spending Limits |
-|------|-------------|------------------------|-----------------|
-| Standard | Free | 1% | $20K/month, $10K/day |
-| Gold | 1.5 ETH (one-time) | 0.5% | $200K/month, $100K/day |
-| Platinum | 15 ETH (one-time) | 0.25% | $200K/month, $100K/day |
+**Fees (annual $0-$124 one-off; FX 1.5%):**
+| Tier | Sign-up Fee | Top-up Fee | FX Fee |
+|------|-------------|------------|--------|
+| Basic | Free with invite code, else $5 one-off | 0% | 1.5% |
+| Premium | $124 one-off ($99 with referral) | 0% | 1.5% |
 
 **2026 Program Updates:**
 - Physical and virtual cards
@@ -998,13 +995,13 @@ ThorWallet offers Mastercard debit cards that spend directly from your non-custo
 - Multi-currency crypto holders
 
 **Limitations:**
-- No cashback rewards currently
-- Upgrade fees for Gold/Platinum
+- Cashback limited to Premium (0.5%)
+- One-off fee for Premium
 - Some features "coming soon"
 
 **Custody Model:** 🔐 Self-custody spend path
 
-**Score: 70**
+**Score: 66**
 
 ---
 
@@ -1027,13 +1024,13 @@ Amp Pay Black Card is a Solana-powered crypto debit card for instant spending of
 - **Decentralized platform:** Built on Solana blockchain
 
 **Rewards Structure:**
-- Up to 4% cashback on select purchases
+- Cashback TBD (earlier "up to 4%" claim withdrawn, status unverified)
 - Potential yield through Carrot token savings vault
 - Low fee structure on Solana network
 
-**Fees:**
-- Annual Fee: $0
-- Foreign Transaction Fee: 1% (on non-USD transactions)
+**Fees (status unverified):**
+- Annual Fee: TBD
+- Foreign Transaction Fee: TBD
 - USD transactions: $0
 - Transaction fees: Low (Solana network)
 
@@ -1048,13 +1045,13 @@ Amp Pay Black Card is a Solana-powered crypto debit card for instant spending of
 - Users prioritizing low fees over rewards
 
 **Limitations:**
-- No cashback rewards
+- Cashback TBD (not verified)
 - Limited to Solana ecosystem
 - Newer platform (less established)
 
 **Custody Model:** 🔐 Self-custody
 
-**Score: 68**
+**Score: 56**
 
 ---
 
@@ -1102,7 +1099,7 @@ Payy Card is the first non-custodial, privacy-preserving stablecoin Visa card. B
 
 **Custody Model:** 🔐 Self-custody with ZK privacy
 
-**Score: 66**
+**Score: 72**
 
 ---
 
@@ -1155,7 +1152,7 @@ Tuyo Card is a self-custodial Visa prepaid card for spending USDC on the Base bl
 
 **Custody Model:** 🔐 Self-custody on Base
 
-**Score: 65**
+**Score: 67**
 
 ---
 
@@ -1205,7 +1202,7 @@ Fuse Pay is a virtual Visa prepaid card built into the Fuse Solana smart wallet.
 
 **Custody Model:** 🔐 Self-custody (2-of-3 multisig)
 
-**Score: 64**
+**Score: 69**
 
 ---
 
@@ -1258,7 +1255,7 @@ Spendly provides instant no-KYC virtual prepaid cards funded with cryptocurrency
 
 **Custody Model:** 📋 CeFi / prepaid top-up conversion. June 2026 recheck found official Spendly terms describing crypto top-ups and card loading, but no official statement that users retain keys or self-custody through card spend.
 
-**Score: 71**
+**Score: 29**
 
 ---
 
@@ -1316,7 +1313,7 @@ Avici is a self-custodial neobank with a collateral-backed Visa credit card. Use
 
 **Custody Model:** 🔐 Self-custody (smart contract collateral)
 
-**Score: 59**
+**Score: 76**
 
 ---
 
@@ -1355,7 +1352,7 @@ Kontigo was a USDC-focused neobank that offered stablecoin cards with Bitcoin ca
 
 **Current Status:** Do not recommend - card program shut down
 
-**Score: 38** (Discontinued)
+**Score: 51** (Discontinued)
 
 ---
 
@@ -1486,11 +1483,11 @@ Headline maximums. Many require staking or tiers, and several are unverified (se
 ### Base Cash Back Rates (No Staking)
 
 1. **Plutus Card** - 3%
-2. **Coinbase Card** - 1% (up to 4% with subscription)
+2. **Coinbase Card** - TBD (not stated on issuer page)
 3. **Uphold Card** - 1% (up to 4% with higher tiers)
 4. **Gemini Card** - 1% (up to 4% categories)
 5. **Crypto.com Midnight Blue** - 0.5%
-6. **Fold Card** - 1% base (up to 5% categories)
+6. **Fold Card** - TBD (not stated on issuer page)
 7. **Shakepay Card** - Up to 1.5%
 8. **Swissborg Card** - 1-2%
 9. **CoinJar Card** - 1% (rewards points)
@@ -1550,7 +1547,7 @@ See the Foreign Fee column in [CRYPTO_CARDS.md](./CRYPTO_CARDS.md) (FX Fee).
 
 ### EU/UK
 - Nexo Card (EU, UK)
-- Plutus Card (EU, UK)
+- Plutus Card (UK)
 - Swissborg Card (EU)
 - 1inch Card (formerly EU/UK, new sign-ups closed)
 
@@ -1575,7 +1572,7 @@ See the Foreign Fee column in [CRYPTO_CARDS.md](./CRYPTO_CARDS.md) (FX Fee).
 - RedotPay
 
 ### Regional Notes
-- Uphold Card - US, UK, EU regions ⚠️ (card pages time out)
+- Uphold Card - US/EU regions ⚠️ (card pages time out)
 
 *Note: Availability within "global" regions varies - verify on official websites before applying*
 
@@ -1683,10 +1680,10 @@ See the Foreign Fee column in [CRYPTO_CARDS.md](./CRYPTO_CARDS.md) (FX Fee).
 - **Gemini Credit Card** - Traditional credit card reports to credit bureaus
 
 ### Best for High Cash Back (No Staking)
-- **Plutus Card** - 3% base (EU/UK)
+- **Plutus Card** - 3% base (UK)
 
 ### Best for Bitcoin Rewards
-- **Fold Card** - Up to 5% (US)
+- **Fold Card** - cash back TBD (US)
 - **Shakepay Card** - Up to 1.5% (Canada)
 
 ### Best for Multi-Crypto Rewards
@@ -1695,25 +1692,25 @@ See the Foreign Fee column in [CRYPTO_CARDS.md](./CRYPTO_CARDS.md) (FX Fee).
 - **Wirex Card** - Multi-crypto (Global)
 
 ### Best for No Staking Required
-- **Coinbase Card** - 1-4% (US)
+- **Coinbase Card** - cash back TBD (US; not stated on issuer page)
 - **Gemini Card** - 1-4% (US)
-- **Plutus Card** - 3% (EU/UK)
-- **Fold Card** - Up to 5% (US)
+- **Plutus Card** - 3% (UK)
+- **Fold Card** - cash back TBD (US)
 
 ### Best for Staking Rewards
-- **Crypto.com Visa** - Up to 8% with CRO stake
-- **Binance Card** - Up to 8% with BNB holdings
+- **Crypto.com Visa** - Up to 4.5% with CRO stake
+- **Binance Card** - Up to 3% with BNB holdings
 
 ### Best for EU/UK Users
 - **Nexo Card** - Crypto-backed credit (EU, UK)
-- **Plutus Card** - 3% PLU rewards (EU, UK)
-- **Swissborg Card** - 1-2% CHSB rewards (EU ⚠️ unverified)
+- **Plutus Card** - 3% PLU rewards (UK)
+- **Swissborg Card** - 1-2% BORG rewards (EU ⚠️ unverified)
 
 ### Best for Global Users
 - **Crypto.com Visa** - Tiered rewards (Global)
 - **Binance Card** - BNB rewards (Global)
 - **Wirex Card** - Multi-crypto (Global)
-- **Uphold Card** - Multi-crypto (US, UK, EU ⚠️ unverified)
+- **Uphold Card** - Multi-crypto (US/EU ⚠️ unverified)
 
 ### Best for Australia
 - **CoinJar Card** - 1% rewards points
