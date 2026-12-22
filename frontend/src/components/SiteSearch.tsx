@@ -14,6 +14,7 @@ import {
   Laptop,
   CreditCard,
   ArrowUpDown,
+  QrCode,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { SearchItem, SearchResultType, searchItems } from '@/lib/search-data';
@@ -38,6 +39,7 @@ const categoryColors: Record<string, string> = {
   hardware: 'text-sky-700 dark:text-sky-400',
   cards: 'text-violet-700 dark:text-violet-400',
   ramps: 'text-amber-700 dark:text-amber-400',
+  'qr-payments': 'text-sky-700 dark:text-sky-400',
   comparison: 'text-sky-700 dark:text-sky-400',
   guide: 'text-emerald-700 dark:text-emerald-400',
   research: 'text-violet-700 dark:text-violet-400',
@@ -51,6 +53,7 @@ const categoryIcons: Record<string, React.ReactNode> = {
   hardware: <Laptop className="h-3 w-3" />,
   cards: <CreditCard className="h-3 w-3" />,
   ramps: <ArrowUpDown className="h-3 w-3" />,
+  'qr-payments': <QrCode className="h-3 w-3" />,
 };
 
 export function SiteSearch() {
@@ -369,7 +372,7 @@ export function SiteSearch() {
                               <span className="text-muted-foreground">&middot;</span>
                               <span className={cn('text-xs flex items-center gap-1', categoryColors[item.category] || 'text-muted-foreground')}>
                                 {categoryIcons[item.category]}
-                                {item.category.charAt(0).toUpperCase() + item.category.slice(1)}
+                                {item.category === 'qr-payments' ? 'QR Payments' : item.category.charAt(0).toUpperCase() + item.category.slice(1)}
                               </span>
                             </>
                           )}

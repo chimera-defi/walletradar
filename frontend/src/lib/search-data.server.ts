@@ -78,7 +78,7 @@ const faqItems = [
  * This runs at build time via the component's data loading
  */
 function generateSearchData(): SearchItem[] {
-  const { software, hardware, cards, ramps } = getAllWalletData();
+  const { software, hardware, cards, ramps, qrPayments } = getAllWalletData();
   const documents = [...getAllDocuments()];
   const glossary = getGlossaryDocument();
   if (glossary) documents.push(glossary);
@@ -128,6 +128,17 @@ function generateSearchData(): SearchItem[] {
       url: `/wallets/ramps/${ramp.id}`,
       score: ramp.score,
       tags: ['ramp', ramp.rampType],
+    })),
+    ...qrPayments.map((qr): SearchItem => ({
+      id: `qr-${qr.id}`,
+      title: qr.name,
+      description: qr.bestFor || `${qr.paymentType} QR payment provider`,
+      content: `${qr.name} ${qr.paymentType} QR payment ${qr.coverage || ''} ${qr.feeModel || ''} ${qr.bestFor || ''}`.toLowerCase(),
+      type: 'wallet',
+      category: 'qr-payments',
+      url: `/wallets/qr-payments/${qr.id}`,
+      score: qr.score,
+      tags: ['qr', 'qr payments', qr.paymentType],
     })),
     ...documents.map((doc): SearchItem => ({
       id: `doc-${doc.slug}`,
