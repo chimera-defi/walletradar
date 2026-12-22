@@ -163,11 +163,15 @@
 }
 
 .prose-wallet th {
-  @apply px-3 py-2 text-left font-semibold border-b border-border whitespace-nowrap;
+  @apply px-3 py-2 text-left font-semibold border-b border-border whitespace-nowrap max-lg:h-11;
 }
 
 .prose-wallet td {
   @apply px-3 py-2 border-b border-border;
+}
+
+.prose-wallet td:first-child a {
+  @apply max-lg:inline-flex max-lg:min-h-11 max-lg:items-center max-lg:-my-2 align-middle;
 }
 
 .prose-wallet tbody tr:hover {
@@ -229,7 +233,7 @@
 
 /* Table of contents styles */
 .toc-link {
-  @apply block py-1 text-sm text-muted-foreground hover:text-foreground transition-colors;
+  @apply flex max-lg:min-h-11 items-center py-1 text-sm text-muted-foreground hover:text-foreground transition-colors;
 }
 
 .toc-link.level-2 {

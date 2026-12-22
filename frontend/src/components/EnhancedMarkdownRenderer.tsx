@@ -637,7 +637,7 @@ function SearchableTable({ tableContent, title, productLinks, wideTables = false
 
   return (
     <div className="searchable-table mb-8">
-      <div className="flex flex-col sm:flex-row gap-3 mb-4 p-4 bg-muted/50 rounded-lg border border-border">
+      <div className="flex flex-col sm:flex-row gap-3 mb-4 p-3 sm:p-4 bg-muted/50 rounded-lg border border-border">
         <div className="relative flex-1">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <input
@@ -645,13 +645,13 @@ function SearchableTable({ tableContent, title, productLinks, wideTables = false
             placeholder={`Search ${title || 'wallets'}... (${['perp DEXes', 'lenders', 'launchpads', 'venues'].includes(title || '') ? 'name, chain, token' : 'name, score, features'})`}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-10 pr-10 py-2 text-sm border border-border rounded-md bg-background text-foreground placeholder:text-muted-foreground focus:outline-hidden focus:ring-2 focus:ring-primary focus:border-transparent"
+            className={`w-full ${searchQuery ? 'pr-10' : 'pr-4 sm:pr-10'} pl-9 sm:pl-10 py-2 max-lg:min-h-11 text-sm border border-border rounded-md bg-background text-foreground placeholder:text-muted-foreground placeholder:text-xs sm:placeholder:text-sm focus:outline-hidden focus:ring-2 focus:ring-primary focus:border-transparent`}
             aria-label="Search table"
           />
           {searchQuery && (
             <button
               onClick={() => setSearchQuery('')}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+              className="absolute right-0 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center text-muted-foreground hover:text-foreground"
               aria-label="Clear search"
             >
               <X className="h-4 w-4" />
@@ -662,7 +662,7 @@ function SearchableTable({ tableContent, title, productLinks, wideTables = false
         {hasFilters && (
           <button
             onClick={handleClear}
-            className="px-4 py-2 text-sm text-muted-foreground hover:text-foreground border border-border rounded-md hover:bg-muted transition-colors whitespace-nowrap"
+            className="inline-flex max-lg:min-h-11 items-center px-4 py-2 text-sm text-muted-foreground hover:text-foreground border border-border rounded-md hover:bg-muted transition-colors whitespace-nowrap"
           >
             Clear Filters
           </button>
@@ -699,6 +699,7 @@ function SearchableTable({ tableContent, title, productLinks, wideTables = false
                           tooltip={tooltip}
                           linkHref={tooltipLinkHref}
                           linkLabel={TOOLTIP_LINK_LABEL}
+                          className="max-lg:min-h-11 max-lg:-my-3"
                         />
                       ) : (
                         <span>{header}</span>
