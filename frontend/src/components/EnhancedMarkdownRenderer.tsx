@@ -648,7 +648,7 @@ function extractMainTable(content: string, enableTableSearch: boolean, wideTable
       const lead = heading ? `${heading}\n\n` : '';
       const rest = lines.slice(end).join('\n').replace(/^\n+/, '');
       return {
-        contentWithoutMainTable: `${lead}<!-- TABLE_PLACEHOLDER -->\n\n${prose ? `${prose}\n\n` : ''}${rest}`,
+        contentWithoutMainTable: `${prose ? `${prose}\n\n` : ''}${lead}<!-- TABLE_PLACEHOLDER -->\n\n${rest}`,
         mainTable,
         tableTitle,
       };
