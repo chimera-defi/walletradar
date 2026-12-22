@@ -42,8 +42,8 @@ github_response_kind() {
             403) # only a rate limit aborts; a blocked repo (DMCA, IP allow list) degrades like a missing one
                 if printf '%s' "$body" | grep -qiE 'rate limit|abuse detection'; then echo rate-limit; else echo missing; fi
                 return ;;
-            000|401|408|5*) echo error; return ;;
-            *) echo missing; return ;;
+            404|409|410|451) echo missing; return ;; # this repo is gone, empty or blocked
+            *) echo error; return ;;
         esac
     fi
     if [ -z "${body//[[:space:]]/}" ]; then
