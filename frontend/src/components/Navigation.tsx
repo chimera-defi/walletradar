@@ -139,7 +139,7 @@ export function Navigation() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => trackOutboundLink(brand.twitterUrl, 'Twitter')}
-                  className="text-muted-foreground hover:text-foreground transition-colors p-2"
+                  className="inline-flex h-11 w-11 items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
                   aria-label="Twitter"
                 >
                   <Twitter className="h-5 w-5" />
@@ -149,7 +149,7 @@ export function Navigation() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => trackOutboundLink(brand.githubUrl, 'GitHub')}
-                  className="text-muted-foreground hover:text-foreground transition-colors p-2"
+                  className="inline-flex h-11 w-11 items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
                   aria-label="GitHub"
                 >
                   <Github className="h-5 w-5" />

@@ -237,7 +237,7 @@ export function SiteSearch() {
                 onChange={(e) => setQuery(e.target.value)}
                 onKeyDown={handleKeyDown}
                 placeholder="Search wallets, docs, articles..."
-                className="flex-1 bg-transparent text-foreground placeholder:text-muted-foreground focus:outline-hidden text-base"
+                className="flex-1 max-lg:min-h-11 bg-transparent text-foreground placeholder:text-muted-foreground focus:outline-hidden text-base"
                 autoComplete="off"
                 autoCorrect="off"
                 autoCapitalize="off"
@@ -245,7 +245,7 @@ export function SiteSearch() {
               />
               <button
                 onClick={() => setIsOpen(false)}
-                className="p-1 text-muted-foreground hover:text-foreground transition-colors"
+                className="p-1 max-lg:inline-flex max-lg:h-11 max-lg:w-11 max-lg:items-center max-lg:justify-center text-muted-foreground hover:text-foreground transition-colors"
                 aria-label="Close search"
               >
                 <X className="h-5 w-5" />
@@ -259,7 +259,7 @@ export function SiteSearch() {
                   key={filter.key}
                   onClick={() => setActiveFilter(filter.key)}
                   className={cn(
-                    'px-3 py-1 text-xs font-medium rounded-full whitespace-nowrap transition-colors',
+                    'px-3 py-1 max-lg:inline-flex max-lg:min-h-11 max-lg:min-w-11 max-lg:items-center max-lg:justify-center text-xs font-medium rounded-full whitespace-nowrap transition-colors',
                     activeFilter === filter.key
                       ? 'bg-sky-500/20 text-sky-700 dark:text-sky-400 border border-sky-500/50'
                       : 'bg-muted/50 text-muted-foreground border border-border hover:border-muted-foreground/50'
@@ -285,7 +285,7 @@ export function SiteSearch() {
                           <button
                             key={index}
                             onClick={() => setQuery(search)}
-                            className="w-full flex items-center gap-3 px-3 py-2 text-left text-sm text-muted-foreground hover:bg-muted/50 rounded-lg transition-colors"
+                            className="w-full flex items-center gap-3 px-3 py-2 max-lg:min-h-11 text-left text-sm text-muted-foreground hover:bg-muted/50 rounded-lg transition-colors"
                           >
                             <Search className="h-4 w-4 text-muted-foreground" />
                             {search}
@@ -323,7 +323,7 @@ export function SiteSearch() {
                             setIsOpen(false);
                             router.push(link.url);
                           }}
-                          className="flex items-center gap-2 px-3 py-2 text-sm text-muted-foreground hover:text-foreground hover:bg-muted/50 rounded-lg transition-colors"
+                          className="flex items-center gap-2 px-3 py-2 max-lg:min-h-11 text-sm text-muted-foreground hover:text-foreground hover:bg-muted/50 rounded-lg transition-colors"
                         >
                           {link.icon}
                           {link.label}

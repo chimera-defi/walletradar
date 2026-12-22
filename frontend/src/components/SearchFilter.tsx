@@ -73,7 +73,7 @@ export function SearchFilter({ documents, onFilter, className }: SearchFilterPro
           placeholder="Search documentation..."
           value={searchQuery}
           onChange={handleSearchChange}
-          className="w-full pl-10 pr-10 py-2 border border-border rounded-lg bg-background text-foreground placeholder:text-muted-foreground focus:outline-hidden focus:ring-2 focus:ring-primary focus:border-transparent"
+          className="w-full pl-10 pr-10 py-2 max-lg:min-h-11 border border-border rounded-lg bg-background text-foreground placeholder:text-muted-foreground focus:outline-hidden focus:ring-2 focus:ring-primary focus:border-transparent"
           aria-label="Search documentation"
         />
         {searchQuery && (
@@ -82,7 +82,7 @@ export function SearchFilter({ documents, onFilter, className }: SearchFilterPro
               setSearchQuery('');
               onFilter(filterDocuments('', selectedCategory));
             }}
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground max-lg:right-0 max-lg:inline-flex max-lg:h-11 max-lg:w-11 max-lg:items-center max-lg:justify-center"
             aria-label="Clear search"
           >
             <X className="h-4 w-4" />
@@ -96,7 +96,7 @@ export function SearchFilter({ documents, onFilter, className }: SearchFilterPro
         <select
           value={selectedCategory}
           onChange={handleCategoryChange}
-          className="pl-10 pr-8 py-2 border border-border rounded-lg bg-background text-foreground appearance-none cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-primary focus:border-transparent min-w-[160px]"
+          className="pl-10 pr-8 py-2 max-lg:min-h-11 border border-border rounded-lg bg-background text-foreground appearance-none cursor-pointer focus:outline-hidden focus:ring-2 focus:ring-primary focus:border-transparent min-w-[160px]"
           aria-label="Filter by category"
         >
           {CATEGORY_OPTIONS.map(option => (
@@ -116,7 +116,7 @@ export function SearchFilter({ documents, onFilter, className }: SearchFilterPro
       {hasFilters && (
         <button
           onClick={handleClear}
-          className="px-4 py-2 text-sm text-muted-foreground hover:text-foreground border border-border rounded-lg hover:bg-muted transition-colors"
+          className="px-4 py-2 max-lg:min-h-11 text-sm text-muted-foreground hover:text-foreground border border-border rounded-lg hover:bg-muted transition-colors"
         >
           Clear All
         </button>
