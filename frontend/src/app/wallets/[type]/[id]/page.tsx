@@ -16,7 +16,7 @@ import { SponsorSlot } from '@/components/SponsorSlot';
 import { STALE_AFTER_DAYS } from '@/lib/card-freshness';
 import { getCardPairs } from '@/lib/card-comparisons';
 import { WALLET_METHOD_LINKS } from '@/lib/wallet-links';
-import type { CryptoCard, HardwareWallet, Ramp, SoftwareWallet, WalletData } from '@/types/wallets';
+import type { CryptoCard, HardwareWallet, QRPayment, Ramp, SoftwareWallet, WalletData } from '@/types/wallets';
 
 const typeLabels: Record<WalletType, string> = {
   software: 'Software Wallet',
@@ -65,7 +65,13 @@ function getWalletDescription(type: WalletType, wallet: WalletData): string {
   }
   if (type === 'cards') {
     const card = wallet as CryptoCard;
-    return `${card.name} scores ${card.score}/100 with up to ${card.cashBack} cashback. ${card.bestFor || 'See coverage, custody model, and business support.'}`;
+    const cashback = card.cashBack.replace(/^up to\s+/i, '');
+    return `${card.name} scores ${card.score}/100 with up to ${cashback} cashback. ${card.bestFor || 'See coverage, custody model, and business support.'}`;
+  }
+  if (type === 'qr-payments') {
+    const qr = wallet as QRPayment;
+    const paymentType = qr.paymentType === 'both' ? 'in-store and online' : 'in-store';
+    return `${qr.name} scores ${qr.score}/100 for ${paymentType} QR payments. ${qr.bestFor || 'Review coverage, fees, and developer UX.'}`;
   }
   const ramp = wallet as Ramp;
   return `${ramp.name} scores ${ramp.score}/100 for ${ramp.rampType} coverage. ${ramp.bestFor || 'Review fees, coverage, and developer UX.'}`;
@@ -105,6 +111,19 @@ function getWalletHighlights(type: WalletType, wallet: WalletData): string[] {
       `Custody: ${card.custody}`,
       `Region: ${card.region}`,
       card.businessSupport === 'yes' ? 'Business support available' : 'Business support varies',
+    ];
+  }
+  if (type === 'qr-payments') {
+    const qr = wallet as QRPayment;
+    return [
+      `Score: ${qr.score}/100`,
+      `Payment type: ${qr.paymentType === 'both' ? 'In-store and online' : 'In-store'}`,
+      qr.qrSupport ? 'Native QR code generation and scanning' : 'No native QR support',
+      qr.merchantFiat ? 'Merchant fiat settlement' : 'Crypto-only merchant settlement',
+      `Coverage: ${qr.coverage}`,
+      `Fee model: ${qr.feeModel}`,
+      `Minimum fee: ${qr.minFee}`,
+      `Developer UX: ${qr.devUx}`,
     ];
   }
   const ramp = wallet as Ramp;

@@ -18,21 +18,32 @@ function buildOut(entry: { from: string; to: string }) {
   fs.mkdirSync(path.join(frontend, 'scripts'), { recursive: true });
   fs.mkdirSync(path.join(frontend, 'redirects'), { recursive: true });
   fs.copyFileSync(scriptSource, path.join(frontend, 'scripts', 'verify-build-output.js'));
-  write('index.html', '<title>Home</title>');
+  const origin = 'https://walletradar.org';
+  const page = (title: string, pathname: string) =>
+    `<html><head><title>${title}</title><link rel="canonical" href="${origin}${pathname}"/><meta name="description" content="${title} description"/></head><body>${title}</body></html>`;
+  const pages: [string, string, string][] = [
+    ['index.html', 'Home', '/'],
+    ['explore/index.html', 'Explore', '/explore/'],
+    ['wallets/software/a/index.html', 'Software', '/wallets/software/a/'],
+    ['wallets/hardware/bitbox02/index.html', 'Bitbox02', '/wallets/hardware/bitbox02/'],
+    ['wallets/hardware/a/index.html', 'Hardware', '/wallets/hardware/a/'],
+    ['wallets/cards/a/index.html', 'Cards', '/wallets/cards/a/'],
+    ['wallets/qr-payments/bitpay/index.html', 'BitPay', '/wallets/qr-payments/bitpay/'],
+    ['docs/a/index.html', 'Docs', '/docs/a/'],
+    ['articles/a/index.html', 'Articles', '/articles/a/'],
+    ['victim/index.html', 'Victim', '/victim/'],
+  ];
+  write('index.html', page('Home', '/').replace('<head>', '<head><meta http-equiv="Content-Security-Policy" content="default-src &#x27;self&#x27;; frame-ancestors &#x27;none&#x27;">'));
   write('404.html', 'Page Not Found');
   write('robots.txt', 'User-agent: *');
-  write('sitemap.xml', '<urlset><url><loc>https://walletradar.org/</loc></url></urlset>');
-  write('explore/index.html', '<title>Explore</title>');
-  write('wallets/software/a/index.html', '<title>Software</title>');
-  write('wallets/hardware/bitbox02/index.html', '<title>Bitbox02</title>');
-  write('wallets/hardware/a/index.html', '<title>Hardware</title>');
-  write('wallets/cards/a/index.html', '<title>Cards</title>');
-  write('wallets/qr-payments/bitpay/index.html', '<title>BitPay</title>');
-  write('docs/a/index.html', '<title>Docs</title>');
-  write('articles/a/index.html', '<title>Articles</title>');
+  write('sitemap.xml', '<urlset>' + pages.map(([, , pathname]) => `<url><loc>${origin}${pathname}</loc></url>`).join('') + '</urlset>');
+  for (const [rel, title, pathname] of pages.slice(1)) write(rel, page(title, pathname));
   write('amplify-redirects.json', '[{},{}]');
   write('old/index.html', '<html data-redirect-stub></html>');
-  write('victim/index.html', '<title>Victim</title>');
+  fs.writeFileSync(
+    path.join(root, 'customHttp.yml'),
+    "applications:\n  - appRoot: frontend\n    customHeaders:\n      - pattern: '**/*'\n        headers:\n          - key: 'Content-Security-Policy'\n            value: \"default-src 'self'; frame-ancestors 'none'\"\n",
+  );
   fs.writeFileSync(path.join(frontend, 'redirects', 'test.json'), JSON.stringify([entry]));
   return { frontend, root };
 }

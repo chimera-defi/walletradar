@@ -45,6 +45,121 @@ for (const l of locs) {
   if (fs.readFileSync(f, 'utf8').includes('data-redirect-stub')) siteProblems.push(`<loc> is a redirect stub: ${l}`);
 }
 
+// Metadata and JSON-LD checks over every built page.
+const htmlFiles = [];
+const collectHtml = (dir) => {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const file = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      if (entry.name !== '_next') collectHtml(file);
+    } else if (entry.name.endsWith('.html')) {
+      htmlFiles.push(file);
+    }
+  }
+};
+collectHtml(outRoot);
+const decodeEntities = (value) => value
+  .replace(/&#x27;|&#39;/g, "'")
+  .replace(/&quot;/g, '"')
+  .replace(/&lt;/g, '<')
+  .replace(/&gt;/g, '>')
+  .replace(/&amp;/g, '&');
+const origin = new URL(locs[0]).origin;
+const metadataProblems = [];
+const titles = new Map();
+const canonicals = new Map();
+const pageHtml = [];
+for (const file of htmlFiles) {
+  const html = fs.readFileSync(file, 'utf8');
+  if (html.includes('data-redirect-stub')) continue;
+  const rel = path.relative(outRoot, file).split(path.sep).join('/');
+  pageHtml.push({ file, html, rel });
+  if (rel === '404.html' || rel.startsWith('404/') || rel.startsWith('_not-found/')) continue;
+  const pathname = ('/' + rel).replace(/index\.html$/, '');
+  const titleMatch = html.match(/<title>([\s\S]*?)<\/title>/i);
+  const title = titleMatch ? titleMatch[1].trim() : '';
+  if (!title) metadataProblems.push(`${rel}: missing <title>`);
+  else {
+    if (titles.has(title)) metadataProblems.push(`${rel}: duplicate title "${title}" (also ${titles.get(title)})`);
+    else titles.set(title, rel);
+  }
+  const canonicalMatch = html.match(/<link\s+rel="canonical"\s+href="([^"]*)"/i);
+  const canonical = canonicalMatch ? decodeEntities(canonicalMatch[1]) : '';
+  if (!canonical) metadataProblems.push(`${rel}: missing canonical`);
+  else {
+    if (canonical !== origin + pathname) metadataProblems.push(`${rel}: canonical ${canonical} should be ${origin + pathname}`);
+    if (canonicals.has(canonical)) metadataProblems.push(`${rel}: duplicate canonical ${canonical} (also ${canonicals.get(canonical)})`);
+    else canonicals.set(canonical, rel);
+  }
+  if (rel.startsWith('wallets/')) {
+    const descMatch = html.match(/<meta\s+name="description"\s+content="([^"]*)"/i);
+    const description = descMatch ? decodeEntities(descMatch[1]) : '';
+    if (!description) metadataProblems.push(`${rel}: missing meta description`);
+    else if (/\bundefined\b|\bNaN\b|up to up to/i.test(description)) metadataProblems.push(`${rel}: bad meta description: ${description}`);
+    const visibleText = html
+      .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+      .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/\s+/g, ' ');
+    if (/\bundefined\b/.test(visibleText)) metadataProblems.push(`${rel}: rendered text contains undefined`);
+  }
+}
+const jsonLdProblems = [];
+for (const { file, html, rel } of pageHtml) {
+  for (const match of html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)) {
+    try {
+      JSON.parse(match[1]);
+    } catch (e) {
+      jsonLdProblems.push(`${rel}: invalid JSON-LD (${e.message})`);
+    }
+  }
+}
+// Meta CSP must match the customHttp.yml CSP, apart from frame-ancestors which meta CSP ignores.
+const cspProblems = [];
+const customHttpPath = path.join(__dirname, '..', '..', 'customHttp.yml');
+const indexHtml = fs.readFileSync(path.join(outRoot, 'index.html'), 'utf8');
+const metaCspMatch = indexHtml.match(/<meta\s+http-equiv="Content-Security-Policy"\s+content="([^"]*)"/i);
+const parseCsp = (value) => new Map(value.split(';').map((part) => part.trim()).filter(Boolean).map((part) => {
+  const [name, ...rest] = part.split(/\s+/);
+  return [name, rest.join(' ')];
+}));
+if (!metaCspMatch) cspProblems.push('index.html: missing meta Content-Security-Policy');
+if (!fs.existsSync(customHttpPath)) cspProblems.push('customHttp.yml: missing');
+if (metaCspMatch && fs.existsSync(customHttpPath)) {
+  const customYaml = fs.readFileSync(customHttpPath, 'utf8');
+  const customCspMatch = customYaml.match(/key:\s*'Content-Security-Policy'\s*\n\s*value:\s*"([^"]+)"/);
+  if (!customCspMatch) cspProblems.push('customHttp.yml: Content-Security-Policy not found');
+  else {
+    const metaCsp = parseCsp(decodeEntities(metaCspMatch[1]));
+    const customCsp = parseCsp(customCspMatch[1]);
+    for (const name of new Set([...metaCsp.keys(), ...customCsp.keys()])) {
+      if (name === 'frame-ancestors') continue;
+      if (metaCsp.get(name) !== customCsp.get(name)) {
+        cspProblems.push(`CSP ${name} differs: meta="${metaCsp.get(name) || ''}" customHttp="${customCsp.get(name) || ''}"`);
+      }
+    }
+  }
+}
+// Every non-stub, indexable built page must be listed in the sitemap.
+const sitemapPaths = new Set(locs.map((loc) => new URL(loc).pathname));
+for (const { rel } of pageHtml) {
+  if (rel === '404.html' || rel.startsWith('404/') || rel.startsWith('_not-found/')) continue;
+  const pathname = ('/' + rel).replace(/index\.html$/, '');
+  if (!sitemapPaths.has(pathname)) metadataProblems.push(`${rel}: built page is absent from sitemap.xml`);
+}
+if (metadataProblems.length) {
+  console.error('Metadata check failed:\n  ' + metadataProblems.join('\n  '));
+  process.exit(1);
+}
+if (jsonLdProblems.length) {
+  console.error('JSON-LD check failed:\n  ' + jsonLdProblems.join('\n  '));
+  process.exit(1);
+}
+if (cspProblems.length) {
+  console.error('CSP check failed:\n  ' + cspProblems.join('\n  '));
+  process.exit(1);
+}
+
 // Every canonical comparison image must point to an exported image file.
 for (const loc of locs.filter((l) => /^\/compare\/[^/]+\/$/.test(new URL(l).pathname))) {
   const page = pageFor(loc);
