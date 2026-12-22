@@ -323,7 +323,7 @@ The Nexo Card is a crypto-backed credit card that uses your crypto holdings as c
 - Those with crypto holdings to use as collateral
 
 **Limitations:**
-- UK only
+- EU/UK only
 - Requires crypto collateral
 - Credit line interest rates
 
@@ -1469,7 +1469,7 @@ Headline maximums. Many require staking or tiers, and several are unverified (se
 4. **Crypto.com Visa** - 0-4.5% by tier (issuer page, Oct 2026)
 5. **Ethena Pay** - 4-5% in AVAX, falling by monthly-spend band
 6. **Kast** - 1.5-3% by tier
-8. **Plutus Card** - 3% (PLU rewards)
+7. **Plutus Card** - 3% (PLU rewards)
 
 ### Base Cash Back Rates (No Staking)
 
