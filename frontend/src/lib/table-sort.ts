@@ -17,7 +17,7 @@ const UNKNOWN_CELL = /^(tbd|\?|-|—|–)?$/i;
 export function isUnknownCell(cell: string): boolean {
   const t = cell.trim().replace(/[†‡§*‖¶]/g, '').trim();
   if (!t) return true;
-  if (/^tbd\b/i.test(t)) return true;
+  if (/^(tbd|unknown)\b/i.test(t)) return true;
   if (/^\?/.test(t)) return true;
   return UNKNOWN_CELL.test(t);
 }
@@ -25,7 +25,7 @@ export function isUnknownCell(cell: string): boolean {
 // Value-like cells start with a digit or a currency/sign marker, or carry a unit (40x, 0.045%, up to 100x);
 // plain text (wallet names, repo names) stays alphabetical even when it contains digits.
 function looksNumeric(cell: string): boolean {
-  return /^[$€£¥¢₹~+\-−.<(%\d]/.test(cell.trim()) || /[$€£¥¢₹]/.test(cell) || /\d+(?:\.\d+)?\s*[xX%×]/.test(cell);
+  return /^(?:over|up to|about)\s+[$€£¥¢₹~]?\d/i.test(cell.trim()) || /^[$€£¥¢₹~+\-−.<(%\d]/.test(cell.trim()) || /[$€£¥¢₹]/.test(cell) || /\d+(?:\.\d+)?\s*[xX%×]/.test(cell);
 }
 
 /** Compare two table cells: values by magnitude, text alphabetically, unknown cells last in both directions. */

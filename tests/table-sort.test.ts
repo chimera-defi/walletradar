@@ -52,3 +52,10 @@ describe('compareTableCells', () => {
     expect(compareTableCells('2025-10', '2025-09', 'desc')).toBeLessThan(0);
   });
 });
+
+describe('compareTableCells word-prefixed counts', () => {
+  it('sorts "Over 18 countries" by its number and treats Unknown as unknown', () => {
+    const cells = ['175+ countries', 'Unknown', 'Over 18 countries'];
+    expect([...cells].sort((a, b) => compareTableCells(a, b, 'asc'))).toEqual(['Over 18 countries', '175+ countries', 'Unknown']);
+  });
+});
