@@ -2,12 +2,19 @@ import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
+
+const tmpDirs: string[] = [];
+
+afterEach(() => {
+  for (const dir of tmpDirs.splice(0)) fs.rmSync(dir, { recursive: true, force: true });
+});
 
 const scriptSource = path.resolve(__dirname, '../frontend/scripts/verify-build-output.js');
 
 function buildOut(entry: { from: string; to: string }) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'wr-verify-out-'));
+  tmpDirs.push(root);
   const frontend = path.join(root, 'frontend');
   const out = path.join(frontend, 'out');
   const write = (rel: string, text: string) => {

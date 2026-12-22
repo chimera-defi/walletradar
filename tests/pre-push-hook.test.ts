@@ -23,6 +23,15 @@ describe('pre-push hook', () => {
     expect(result.stderr).toMatch(/Direct pushes to master are blocked/);
   });
 
+  it('blocks a mixed push when any ref in the same push targets main', () => {
+    const result = runHook(
+      'refs/heads/feature 1111111 refs/heads/feature 0000000\nrefs/heads/fix 2222222 refs/heads/main 0000000\n',
+    );
+
+    expect(result.status).not.toBe(0);
+    expect(result.stderr).toMatch(/Direct pushes to main are blocked/);
+  });
+
   it('allows a push to a feature branch', () => {
     const result = runHook('refs/heads/feature 1111111 refs/heads/feature 0000000\n');
 
