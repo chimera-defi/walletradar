@@ -125,9 +125,9 @@
       "source_url": "https://tria.so"
     },
     "Wirex Card": {
-      "last_verified": "2026-12-05",
-      "source": "https://status.wirexapp.com/",
-      "source_url": "https://status.wirexapp.com/"
+      "last_verified": "2026-12-22",
+      "source": "Wirex One card page, home/FAQ and status incident fetched 2026-12-22: Wirex Card is the card inside Wirex One; 0.5-8% USD cashback by membership tier; no monthly/annual fee; 0% FX in 150+ countries; legacy app discontinued 2026-10-29 in most markets",
+      "source_url": "https://www.wirex.one/stablecoin-and-crypto-card"
     },
     "Gnosis Pay": {
       "last_verified": "2026-12-11",
@@ -309,6 +309,41 @@
       "last_verified": "2026-12-11",
       "source": "Wayex USD card availability and fees",
       "source_url": "https://help.wayex.com/global/en/articles/13008621-supported-countries-for-the-wayex-card"
+    },
+    "Kolo": {
+      "last_verified": "2026-12-22",
+      "source": "Kolo page, bitcoin-cashback page, FAQ and terms of use fetched 2026-12-22: 2% BTC cashback, free virtual card, 160+ title / 170+ hero countries, card services via Rain; FAQ: no extra conversion fee at card payment, Terms 12.2: 1% base fee on swap orders",
+      "source_url": "https://kolo.xyz"
+    },
+    "Solid": {
+      "last_verified": "2026-12-22",
+      "source": "Solid Card help article and solid.xyz/business fetched 2026-12-22: free virtual Visa, 3/4/5% cashback, 0/0.75/1.5% FX, 69 countries, non-custodial smart account; Solid Business launching-soon waitlist (Biz ⚠️)",
+      "source_url": "https://support.solid.xyz/articles/what-is-the-solid-card"
+    },
+    "Pulsar Money": {
+      "last_verified": "2026-12-22",
+      "source": "Pulsar Money page and FAQ fetched 2026-12-22: 1:1 USDT/USDC/EURC funding, virtual card, 0% same-currency and 1% cross-currency card FX, up to 5% points",
+      "source_url": "https://pulsar.money"
+    },
+    "Peanut": {
+      "last_verified": "2026-12-22",
+      "source": "Peanut Card page, International and US Card Terms fetched 2026-12-22: virtual Visa, $0 annual (US disclosures annual none), up to 1% FX + 1% cross-border, USDC smart-contract balance and secured collateral terms; intl terms exclude US citizens, Nigeria marketing (BANEX)",
+      "source_url": "https://peanut.me/peanut-card"
+    },
+    "Rizon": {
+      "last_verified": "2026-12-22",
+      "source": "Rizon card, spend and fees pages fetched 2026-12-22: non-custodial Visa Platinum, up to 2.5% cashback + RizPoints, 1.7% + $0.10 non-USD FX (1.02% Emerald), account maintenance free, issuance priced in app, no annual-fee line on fees page, 122+ countries claimed",
+      "source_url": "https://www.getrizon.com/card"
+    },
+    "WhiteBIT Nova": {
+      "last_verified": null,
+      "source": "whitebit.com/crypto-card behind a Cloudflare JS challenge; 403 on recheck 2026-12-22 (blog.whitebit.com same); search snippets only (Visa debit, up to 10% cashback, zero opening fee) and not treated as verified",
+      "source_url": "https://whitebit.com/crypto-card"
+    },
+    "Solayer Pay": {
+      "last_verified": "2026-12-22",
+      "source": "Solayer Pay product page, site search index and solayer-travel fetched 2026-12-22: crypto-native Visa card, stablecoins directly from wallet, virtual and physical cards with 45,000+ cardholders, Apple/Google Pay; zero annual fees per solayer-travel; FX, cashback rate and issuer not stated on product page",
+      "source_url": "https://solayer.org/product/solayer-pay"
     }
   }
 }
