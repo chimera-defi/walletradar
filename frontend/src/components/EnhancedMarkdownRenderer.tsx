@@ -593,7 +593,9 @@ function SearchableTable({ tableContent, title, productLinks, wideTables = false
       const aVal = a.cells[sortColumn] || '';
       const bVal = b.cells[sortColumn] || '';
 
-      const aNum = cellNumber(aVal);
+      // "2025-10" month cells compare as text; as numbers they would all be their year.
+      const isMonth = /^\d{4}-\d{2}/.test(aVal) && /^\d{4}-\d{2}/.test(bVal);
+      const aNum = isMonth ? NaN : cellNumber(aVal);
       const bNum = cellNumber(bVal);
 
       if (!isNaN(aNum) && !isNaN(bNum)) {
@@ -836,6 +838,8 @@ function extractMainTable(content: string, enableTableSearch: boolean, wideTable
       : title.includes('Launchpad') || firstHeader === 'Launchpad' ? 'launchpads'
       : firstHeader === 'Venue' && /prediction markets/i.test(content) ? 'venues'
       : 'wallets';
+    // Only the comparison table gets search and reordering; long legend tables stay plain.
+    if (!/comparison/i.test(title) && !(firstHeader === 'Venue' && /prediction markets/i.test(content))) continue;
     const mainTable = tableLines.join('\n').trim();
 
     if (wideTables) {
