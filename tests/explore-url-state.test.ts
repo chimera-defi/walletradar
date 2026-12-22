@@ -62,6 +62,7 @@ const initialFilterState = {
   cashBackMin: 0,
 };
 
+import { QUICK_PRESETS } from '../frontend/src/lib/explore-presets';
 import {
   parseSortState,
   serializeSortState,
@@ -181,6 +182,15 @@ describe('serializeFilterState', () => {
     expect(parsed!.search).toBe('ledger');
     expect(parsed!.minScore).toBe(60);
     expect(parsed!.recommendation).toEqual(['avoid']);
+  });
+});
+
+describe('US cards preset link', () => {
+  it('round-trips the US region filter through a copied URL', () => {
+    const preset = QUICK_PRESETS.cards.find(p => p.id === 'us-cards')!;
+    const serialized = serializeFilterState({ ...initialFilterState, ...preset.filters });
+    expect(serialized).toContain('"region":["US"]');
+    expect(parseFilterState(serialized)?.region).toEqual(['US']);
   });
 });
 

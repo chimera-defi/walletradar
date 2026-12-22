@@ -104,7 +104,11 @@ describe('real catalog after the 2026-12-11 audit', () => {
       'redotpay': { score: 69, rec: 'recommended' },
       'plutus-card': { score: 68, rec: 'recommended' },
       'kast': { score: 61, rec: 'situational' },
-      'nummus-wallet-card': { score: 51, rec: 'avoid' },
+      'revolut-crypto': { score: 61, rec: 'situational' },
+      'slash-platinum-card': { score: 60, rec: 'situational' },
+      'uphold-card': { score: 63, rec: 'recommended' },
+      'tangem-pay': { score: 50, rec: 'avoid' },
+      'nummus-wallet-card': { score: 44, rec: 'avoid' },
       'coinjar-card': { score: 58, rec: 'avoid', est: { kind: 'uncomputable', reason: 'USD value of rewards points not verified' } },
     };
     const bandMoves = new Set(['coinbase-card']);

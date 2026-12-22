@@ -4,7 +4,7 @@ import { filterCryptoCards } from '../frontend/src/lib/wallet-filtering';
 
 const card = (annualFee: string, id = annualFee): CryptoCard => ({
   id, name: annualFee, score: 50, methodologyVersion: 'v', scoreBreakdown: [], cardType: 'debit', custody: 'cefi',
-  businessSupport: 'no', region: 'US', regionCode: 'US', regionCodes: ['US'], lastVerified: null,
+  businessSupport: 'no', region: 'US', regionCode: 'US', regionCodes: ['US'], usAvailability: 'supported', lastVerified: null,
   cashBack: '1%', cashBackMax: 1, annualFee, fxFee: '0%', rewards: 'x', provider: 'C', providerUrl: null,
   status: 'active', bestFor: '', recommendation: 'situational', type: 'card',
 });
@@ -16,7 +16,7 @@ describe('filterCryptoCards noAnnualFee', () => {
   });
 
   it('rejects fee ranges and non-zero amounts that merely start with $0', () => {
-    const paid = ['$0-$199/yr', '$0-$199/yr (base)', '$0.50', '$0.4)', '$10', '$99', '$0-$14.99/mo'];
+    const paid = ['$0-$199/yr', '$0-$199/yr (base)', '$0.50', '$0.4)', '$10', '$99', '$0-$14.99/mo', ''];
     expect(filterCryptoCards(paid.map((fee) => card(fee)), { noAnnualFee: true })).toEqual([]);
   });
 });

@@ -716,11 +716,12 @@ function parseCashbackScore(cell) {
 }
 
 function parseAnnualFeeScore(cell) {
-  const text = String(cell || '').toLowerCase();
-  if (text.includes('tbd')) return 3;
-  const amounts = extractCurrencyAmounts(stripParentheticals(text));
+  const text = String(cell || '').trim().toLowerCase();
+  if (!text || text.includes('tbd')) return 3;
+  const main = stripParentheticals(text);
+  const amounts = extractCurrencyAmounts(main);
   if (!amounts.length) return 8;
-  const max = Math.max(...amounts);
+  const max = Math.max(...amounts) * (/\/\s*mo\b/i.test(main) ? 12 : 1);
   if (max === 0) return 12;
   if (max <= 20) return 10;
   if (max <= 100) return 7;
@@ -729,8 +730,8 @@ function parseAnnualFeeScore(cell) {
 }
 
 function parseFxFeeScore(cell) {
-  const text = String(cell || '').toLowerCase();
-  if (text.includes('tbd')) return 2;
+  const text = String(cell || '').trim().toLowerCase();
+  if (!text || text.includes('tbd')) return 2;
   if (text.includes('weekday')) return 4;
   const percentages = extractPercentages(text);
   const max = percentages.length ? Math.max(...percentages) : 0;

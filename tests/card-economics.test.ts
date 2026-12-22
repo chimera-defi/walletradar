@@ -56,6 +56,7 @@ describe('parseAnnualFee', () => {
     ['¥100', null],
     ['₹100', null],
     ['TBD', null],
+    ['', null],
   ])('%s', (cell, want) => {
     const got = parseAnnualFee(cell);
     if (want && got) {
@@ -78,6 +79,7 @@ describe('parseFxFee', () => {
     ['2.5-4% top-up', null],
     ['3% ATM', null],
     ['TBD', null],
+    ['', null],
   ])('%s', (cell, want) => expect(parseFxFee(cell)).toEqual(want));
 });
 
@@ -181,6 +183,35 @@ describe('real CRYPTO_CARDS.md cells', () => {
     expect(parseCashbackMax('One-time 10% welcome')).toBeNull();
     expect(parseCashbackMax('Up to 3% (Core)')).toBe(3);
     expect(parseCashbackMax('2-3%')).toBe(3);
+  });
+  it('a blank annual or FX cell on a real row stays unknown, never zero', async () => {
+    const os = await import('node:os');
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'walletradar-card-'));
+    const frontend = path.join(root, 'frontend');
+    fs.mkdirSync(frontend);
+    fs.mkdirSync(path.join(root, 'data', 'tables'), { recursive: true });
+    fs.copyFileSync(path.join(__dirname, '..', 'data', 'card-lifecycle.json'), path.join(root, 'data', 'card-lifecycle.json'));
+    const table = fs.readFileSync(path.join(__dirname, '..', 'data', 'tables', 'CRYPTO_CARDS.md'), 'utf8');
+    const row = table.split('\n').find((line) => line.startsWith('| [**EtherFi Cash**]'))!;
+    const cells = row.split('|');
+    cells[8] = ' ';
+    cells[9] = ' ';
+    fs.writeFileSync(
+      path.join(root, 'data', 'tables', 'CRYPTO_CARDS.md'),
+      table.replace(row, cells.join('|')),
+    );
+    const cwd = vi.spyOn(process, 'cwd').mockReturnValue(frontend);
+    vi.resetModules();
+    const { parseCryptoCards } = await import('../frontend/src/lib/wallet-data');
+    const { filterCryptoCards } = await import('../frontend/src/lib/wallet-filtering');
+    const parsed = parseCryptoCards(new Date('2026-12-11T00:00:00Z'));
+    cwd.mockRestore();
+    const etherfi = parsed.find((card) => card.name === 'EtherFi Cash')!;
+    expect(etherfi.annualFee).toBe('TBD');
+    expect(etherfi.fxFee).toBe('TBD');
+    expect(filterCryptoCards([etherfi], { noAnnualFee: true })).toEqual([]);
+    expect(estimateEarnings(etherfi, { monthlySpend: 1000, foreignSharePct: 100 }).kind).toBe('uncomputable');
+    fs.rmSync(root, { recursive: true, force: true });
   });
   it('never throw', () => {
     const lines = fs.readFileSync(path.join(__dirname, '..', 'data', 'tables', 'CRYPTO_CARDS.md'), 'utf8').split('\n');

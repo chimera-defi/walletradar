@@ -1,7 +1,7 @@
 import { parseCashbackMax } from '@/lib/card-economics';
 import fs from 'fs';
 import path from 'path';
-import type { ApiOpenness, CardAttributes, CryptoCard, HardwareWallet, QRPayment, Ramp, SoftwareWallet, SourcedAttribute, WalletAttributes, WalletData } from '@/types/wallets';
+import type { ApiOpenness, CardAttributes, CryptoCard, HardwareWallet, JurisdictionStatus, QRPayment, Ramp, SoftwareWallet, SourcedAttribute, WalletAttributes, WalletData } from '@/types/wallets';
 import scoring from '@/lib/scoring';
 import cardLifecycle from '@/lib/card-lifecycle';
 
@@ -253,7 +253,7 @@ function parseRegion(cell: string): { region: string; code: string; codes: strin
   const code = codes[0] ?? 'Unknown';
 
   return {
-    region: cell.replace(/[🇺🇸🇪🇺🇬🇧🇨🇦🇦🇺🌍*]/g, '').trim(),
+    region: cell.replace(/[🇺🇸🇪🇺🇬🇧🇨🇦🇦🇺🌍]/g, '').trim(),
     code,
     codes,
   };
@@ -533,6 +533,28 @@ export function loadCardLifecycle(): CardLifecycleData {
   return cardLifecycleCache as CardLifecycleData;
 }
 
+// Explicit per-card jurisdiction status (data/card-jurisdictions.json). Missing statuses are unknown, never eligible.
+type CardJurisdictionsData = { cards?: Record<string, { US?: JurisdictionStatus }> };
+let cardJurisdictionsCache: CardJurisdictionsData | null = null;
+export function loadCardJurisdictions(): CardJurisdictionsData {
+  if (!cardJurisdictionsCache) {
+    let loaded: CardJurisdictionsData = {};
+    try {
+      loaded = JSON.parse(fs.readFileSync(path.join(CONTENT_DIR, 'data', 'card-jurisdictions.json'), 'utf-8'));
+    } catch {
+      loaded = {};
+    }
+    cardJurisdictionsCache = loaded;
+  }
+  return cardJurisdictionsCache;
+}
+
+function usAvailabilityFor(id: string, name: string): JurisdictionStatus {
+  const entries = loadCardJurisdictions().cards ?? {};
+  const status = (entries[id] ?? entries[name])?.US;
+  return status === 'supported' || status === 'excluded' || status === 'paused' ? status : 'unknown';
+}
+
 /** `asOf` is explicit so tests can pin the clock; the static build uses the build time. */
 // CARD_AS_OF=ISO builds the site as of that time (to check the cutoff before it happens); default is now.
 export function parseCryptoCards(asOf: Date = process.env.CARD_AS_OF ? new Date(process.env.CARD_AS_OF) : new Date()): CryptoCard[] {
@@ -568,10 +590,15 @@ export function parseCryptoCards(asOf: Date = process.env.CARD_AS_OF ? new Date(
     const scoreInfo = computeCardScore(cells);
     scoreInfo.signals = { ...scoreInfo.signals, ...prepared.signals };
 
+    const cardId = cardLifecycle.slug(name);
+    const usAvailability = usAvailabilityFor(cardId, name);
     const region = parseRegion(cells[5] || '');
+    const regionCodes = usAvailability === 'supported'
+      ? (region.codes.includes('US') ? region.codes : [...region.codes, 'US'])
+      : region.codes.filter(code => code !== 'US');
 
     const card: CryptoCard = {
-      id: cardLifecycle.slug(name),
+      id: cardId,
       name,
       attributes: cardAttributesFor(name),
       score: scoreInfo.score,
@@ -581,8 +608,9 @@ export function parseCryptoCards(asOf: Date = process.env.CARD_AS_OF ? new Date(
       custody: parseCustodyType(cells[3] || ''),
       businessSupport: parseBusinessSupport(cells[4] || ''),
       region: region.region,
-      regionCode: region.code,
-      regionCodes: region.codes,
+      regionCode: regionCodes[0] ?? 'Unknown',
+      regionCodes,
+      usAvailability,
       lastVerified: cardLastVerified(name),
       // A blank cell is unknown, never zero.
       cashBack: cells[6]?.trim() || 'TBD',

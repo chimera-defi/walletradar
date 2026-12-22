@@ -44,6 +44,7 @@ function ageDays(date, today) {
 
 function classify(age) {
   if (age === null || !Number.isFinite(age)) return 'missing';
+  if (age < 0) return 'future';
   if (age > FAIL_DAYS) return 'stale';
   if (age > WARN_DAYS) return 'warn';
   return 'fresh';
@@ -83,7 +84,7 @@ function main(argv) {
     const age = d ? ageDays(d, today) : null;
     const status = classify(age);
     if (status === 'fresh') fresh++;
-    if (status === 'stale' || status === 'missing') bad++;
+    if (status === 'stale' || status === 'missing' || status === 'future') bad++;
     console.log(`${status.padEnd(7)} ${f}${age === null ? '' : ` (${age}d)`}`);
   }
   console.log(`${fresh}/${FILES.length} tables fresh (<=${WARN_DAYS}d)`);
