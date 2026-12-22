@@ -12,7 +12,7 @@ gh_curl() {
 
 # gh_curl_status [curl args...]: like gh_curl, appending a newline and HTTP status.
 gh_curl_status() {
-    gh_curl -w '\n%{http_code}' "$@"
+    gh_curl -L -w '\n%{http_code}' "$@"
 }
 
 # github_response_body RESPONSE: strip the HTTP status line gh_curl_status appends.
@@ -35,9 +35,14 @@ github_response_kind() {
     fi
     if [ -n "$code" ]; then
         case "$code" in
-            2*) echo ok; return ;;
-            403|429) echo rate-limit; return ;;
-            401|5*) echo error; return ;;
+            2*) # a truncated body is a failed fetch, not data
+                if [ -n "${body//[[:space:]]/}" ] && printf '%s' "$body" | jq -e . >/dev/null 2>&1; then echo ok; else echo error; fi
+                return ;;
+            429) echo rate-limit; return ;;
+            403) # only a rate limit aborts; a blocked repo (DMCA, IP allow list) degrades like a missing one
+                if printf '%s' "$body" | grep -qiE 'rate limit|abuse detection'; then echo rate-limit; else echo missing; fi
+                return ;;
+            000|401|5*) echo error; return ;;
             *) echo missing; return ;;
         esac
     fi
