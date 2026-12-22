@@ -1,0 +1,37 @@
+import { describe, expect, it, vi } from 'vitest';
+
+vi.mock('@/app/explore/ExploreContent', () => ({ ExploreContent: () => null }));
+vi.mock('@/components/SocialShare', () => ({ SocialShare: () => null }));
+vi.mock('@/lib/defillama', () => ({
+  getChainStats: vi.fn(async () => ({ evmChains: 0, evmTVL: '$0.00', topChains: [] })),
+}));
+vi.mock('@/lib/wallet-data', () => ({
+  parseSoftwareWallets: () => [],
+  parseHardwareWallets: () => [],
+  parseCryptoCards: () => [],
+  parseRamps: () => [],
+}));
+vi.mock('@/lib/markdown', () => ({
+  getAllDocuments: () => [],
+  getWalletStats: () => ({ lastUpdated: 'December 21, 2026' }),
+}));
+
+function textOf(node: unknown): string {
+  if (node == null || typeof node === 'boolean') return '';
+  if (typeof node === 'string' || typeof node === 'number') return String(node);
+  if (Array.isArray(node)) return node.map(textOf).join('');
+  if (typeof node === 'object' && 'props' in node) {
+    return textOf((node as { props?: { children?: unknown } }).props?.children);
+  }
+  return '';
+}
+
+describe('ExplorePage chain stats', () => {
+  it('shows the unavailable fallback when DeFiLlama returns no chains', async () => {
+    const { default: ExplorePage } = await import('../frontend/src/app/explore/page');
+    const text = textOf(await ExplorePage());
+    expect(text).toContain('Live chain stats are temporarily unavailable');
+    expect(text).not.toContain('Total EVM Chains');
+    expect(text).not.toContain('undefined');
+  });
+});

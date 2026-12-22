@@ -88,6 +88,20 @@ export function formatReadingTime(minutes: number): string {
 }
 
 /**
+ * Format an article date as a calendar date without timezone drift.
+ * `new Date('2026-01-15')` is UTC midnight, so formatting it in a negative-offset
+ * timezone (e.g. America/New_York) would show the previous day.
+ */
+export function formatArticleDate(value: string): string {
+  const dateOnly = /^(\d{4})-(\d{2})-(\d{2})/.exec(value);
+  const date = dateOnly
+    ? new Date(Number(dateOnly[1]), Number(dateOnly[2]) - 1, Number(dateOnly[3]))
+    : new Date(value);
+  if (Number.isNaN(date.getTime())) return value;
+  return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+}
+
+/**
  * Truncate text to optimal length for meta descriptions (150-160 chars)
  */
 export function optimizeMetaDescription(text: string, maxLength: number = 160): string {
