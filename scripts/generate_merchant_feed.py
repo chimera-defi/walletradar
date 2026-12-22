@@ -14,6 +14,7 @@ import html
 import os
 import re
 import sys
+import tempfile
 from pathlib import Path
 from typing import List, Dict, Any
 
@@ -126,9 +127,11 @@ def build_item(row: Dict[str, str], pricing: Dict[str, Dict[str, Any]]) -> Dict[
 
 def write_feed(items: List[Dict[str, str]], output_path: Path) -> None:
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    tmp_path = output_path.with_name(f".{output_path.name}.{os.getpid()}.tmp")
+    # A unique O_EXCL temp file (not a pid-predictable name) so a planted symlink cannot redirect the write.
+    fd, tmp_name = tempfile.mkstemp(prefix=f".{output_path.name}.", suffix=".tmp", dir=output_path.parent)
+    tmp_path = Path(tmp_name)
     try:
-        with tmp_path.open("w", encoding="utf-8") as f:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
             f.write("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n")
             f.write("<rss version=\"2.0\" xmlns:g=\"http://base.google.com/ns/1.0\">\n")
             f.write("  <channel>\n")

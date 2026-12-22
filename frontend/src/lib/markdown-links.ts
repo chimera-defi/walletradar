@@ -107,7 +107,11 @@ export function resolveMarkdownLink(href: string, anchors?: Map<string, string>)
   if (pathPart.startsWith('/')) return { kind: 'internal', href };
 
   if (pathPart.startsWith('frontend/public/')) {
-    return { kind: 'internal', href: `/${pathPart.slice('frontend/public/'.length)}` };
+    const rewritten = `/${pathPart.slice('frontend/public/'.length)}`;
+    // The prefix can hide protocol-relative syntax (frontend/public//host); judge the rewritten path.
+    const rewrittenOffsite = offsiteUrl(rewritten);
+    if (rewrittenOffsite) return { kind: 'external', href: rewrittenOffsite };
+    return { kind: 'internal', href: rewritten };
   }
 
   const articleMatch = pathPart.match(/^articles\/([^/]+)\.md$/i);
