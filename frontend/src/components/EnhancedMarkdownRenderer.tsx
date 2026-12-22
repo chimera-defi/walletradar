@@ -651,7 +651,7 @@ function SearchableTable({ tableContent, title, productLinks, wideTables = false
           {searchQuery && (
             <button
               onClick={() => setSearchQuery('')}
-              className="absolute right-0 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center text-muted-foreground hover:text-foreground"
+              className="absolute right-3 top-1/2 -translate-y-1/2 max-lg:right-0 max-lg:inline-flex max-lg:h-11 max-lg:w-11 max-lg:items-center max-lg:justify-center text-muted-foreground hover:text-foreground"
               aria-label="Clear search"
             >
               <X className="h-4 w-4" />

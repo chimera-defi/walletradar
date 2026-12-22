@@ -171,7 +171,7 @@
 }
 
 .prose-wallet td:first-child a {
-  @apply max-lg:inline-flex max-lg:min-h-11 max-lg:items-center max-lg:-my-2 align-middle;
+  @apply max-lg:inline-flex max-lg:min-h-11 max-lg:items-center max-lg:-my-2 max-lg:align-middle;
 }
 
 .prose-wallet tbody tr:hover {
@@ -233,7 +233,7 @@
 
 /* Table of contents styles */
 .toc-link {
-  @apply flex max-lg:min-h-11 items-center py-1 text-sm text-muted-foreground hover:text-foreground transition-colors;
+  @apply block max-lg:flex max-lg:min-h-11 max-lg:items-center py-1 text-sm text-muted-foreground hover:text-foreground transition-colors;
 }
 
 .toc-link.level-2 {

@@ -485,7 +485,7 @@ function RelatedDocuments({ currentSlug }: { currentSlug: string }) {
         <li key={doc.slug}>
           <Link
             href={`/docs/${doc.slug}`}
-            className="flex max-lg:min-h-11 flex-col justify-center text-sm text-muted-foreground hover:text-foreground transition-colors"
+            className="block max-lg:flex max-lg:min-h-11 max-lg:flex-col max-lg:justify-center text-sm text-muted-foreground hover:text-foreground transition-colors"
           >
             <span className="line-clamp-2">{doc.title}</span>
             <span className="text-xs text-muted-foreground capitalize">
