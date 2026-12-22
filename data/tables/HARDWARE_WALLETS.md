@@ -23,7 +23,7 @@
 | [**SeedSigner**](https://seedsigner.com/) | 70 | [seedsigner](https://github.com/SeedSigner/seedsigner) | ✅ Full | ✅ Full | ❌ None | LCD | ~$50-100* | QR | ✅ Active | 2020 | 🔴 Community | 🟢 |
 | [**Specter DIY**](https://specter.solutions/hardware/) | 70 | [specter-diy](https://github.com/cryptoadvance/specter-diy) | ✅ Full | ✅ Full | ❌ None | LCD | ~$50-150* | QR | ✅ Active | 2020 | 🔴 Community | 🟢 |
 | [**SafePal S1**](https://www.safepal.com/) | 69 | Private | ✅ Full | ⚠️ Partial | ✅ SE | LCD | ~$50 | QR | 🔒 Private | 2018 | 🟢 Binance | 🟢 |
-| [**Foundation Passport Prime**](https://foundation.xyz/passport-prime) | 67 | [KeyOS](https://github.com/Foundation-Devices/KeyOS) | ❌ | ✅ Full | ✅ SE | Touch Color | ~€381 | BT/NFC/USB-C/QR | ⚠️ Slow | 2020 | 🟡 VC | 🟡 |
+| [**Foundation Passport Prime**](https://foundation.xyz/products/passport-prime) | 67 | [KeyOS](https://github.com/Foundation-Devices/KeyOS) | ❌ | ✅ Full | ✅ SE | Touch Color | ~€381 | BT/NFC/USB-C/QR | ⚠️ Slow | 2020 | 🟡 VC | 🟡 |
 | [**Ledger Nano S+**](https://www.ledger.com/) | 67 | [ledger-live](https://github.com/LedgerHQ/ledger-live) | ❌ | ⚠️ Partial | ✅ ST33K1M5 EAL6+ | Mono OLED | ~$69 | USB | 🔒 Private | 2014 | 🟢 Ledger | 🟢 |
 | [**Keycard**](https://keycard.tech/) | 65 | [status-keycard](https://github.com/keycard-tech/status-keycard) | ❌ | ✅ Full | ✅ CC | None | ~€29 | NFC | ✅ Active | 2017 | 🟢 Status | 🟡 |
 | [**NGRAVE ZERO**](https://www.ngrave.io/) | 65 | Private | ✅ Full | ⚠️ Partial | ✅ SE | Touch Color | ~$398 | QR | 🔒 Private | 2018 | 🟡 VC | 🟡 |
