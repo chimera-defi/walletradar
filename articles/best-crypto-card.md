@@ -1,8 +1,8 @@
 ---
 title: "Best Crypto Card in 2026"
-description: "Wallet Radar picks for crypto cards: EtherFi Cash (83), Ethena Pay (84), Plasma One (77), and MetaMask Card (77) lead the self-custody options. Business cards: Meow (68), Reap (60), Slash (63)."
+description: "Wallet Radar picks for crypto cards: EtherFi Cash (83), Ethena Pay (84), Plasma One (77), and MetaMask Card (77) lead the self-custody options. Business cards: Meow (68), Reap (60), Slash (60)."
 category: comparison
-lastUpdated: "2026-12-21"
+lastUpdated: "2026-12-22"
 author: "Wallet Radar"
 tags: ["comparison", "crypto-cards", "spending"]
 ---
@@ -15,7 +15,7 @@ tags: ["comparison", "crypto-cards", "spending"]
 - **Best non-US self-custody spend card:** **Ethena Pay (84)**, AVAX cashback, collateral can be liquidated  
 - **Best self-custody alternative:** **Plasma One (77)**
 - **Self-custody, US signups paused:** **MetaMask Card (77)**
-- **For a business:** **Meow Card (68)**, global; **Slash Platinum (63)** in the US
+- **For a business:** **Meow Card (68)**, global; **Slash Platinum (60)** in the US
 
 Source: `data/tables/CRYPTO_CARDS.md`
 
@@ -57,8 +57,8 @@ Three cards in the table are issued to companies, not people. All three are cust
 | Card | Score | Region | Cash back | FX fee | Rewards |
 |------|-------|--------|-----------|--------|---------|
 | **Meow Card** | **68** | Global | Up to 1.5% | TBD | USD cash |
-| **Reap** | 60 | Hong Kong, Mexico | 0% | 2% | Stablecoins |
-| **Slash Platinum** | 63 | US | 1.5-2% | 1% (min $0.40) | USD cash |
+| **Reap** | 60 | Hong Kong, Mexico | TBD | 2% | TBD |
+| **Slash Platinum** | 60 | US | 1.5-2% | 1% (min $0.40) | USD cash |
 
 - **Meow:** no credit check, unlimited virtual and physical cards.
 - **Reap:** Hong Kong and Mexico only; Reap also runs a business off-ramp (72 in the [ramp table](/docs/ramps/)).
@@ -71,7 +71,7 @@ Source: [crypto card table](/docs/crypto-cards/), Biz column.
 ## FAQ
 
 **Is there a crypto card for businesses?**  
-Yes. Meow Card (68), Reap (60) and Slash Platinum (63) are business cards. See the section above.
+Yes. Meow Card (68), Reap (60) and Slash Platinum (60) are business cards. See the section above.
 
 **Which card is best for the US?**  
 See `data/tables/CRYPTO_CARDS.md` for US-available options.
