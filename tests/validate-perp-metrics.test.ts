@@ -277,6 +277,69 @@ describe('validate_perp_metrics', () => {
     expect(tooOld.state).toBe('ESTIMATED');
     expect(tooOld.issues.join()).toMatch(/ignored history/);
   });
+  it('rejects non-ISO or zone-less timestamps and blank sources', () => {
+    for (const at of ['2026-12-06T05:45:00', '2026-12-06 05:45:00Z', 'Dec 6, 2026']) {
+      expect(v.validateMetric(rec({ volume_24h: vol(100e6, at) }), 'volume_24h', NOW).state, at).toBe('UNCONFIRMED');
+    }
+    expect(v.validateMetric(rec({ volume_24h: vol(100e6, '2026-12-06T00:45:00-05:00') }), 'volume_24h', NOW).state).toBe('ESTIMATED');
+    expect(v.validateMetric(rec({ volume_24h: { ...vol(100e6), source: '   ' } }), 'volume_24h', NOW).state).toBe('UNCONFIRMED');
+  });
+  it('confirms zero only against a fresh matched zero independent source', () => {
+    const independent = { open_interest: { value: 0, observed_at: '2026-12-06T05:50:00Z', source: 'i', timestamp_matched: true } };
+    const r = v.validateMetric(rec({ open_interest: oi(0), independent }), 'open_interest', NOW);
+    expect(r.state).toBe('VERIFIED');
+    expect(r.issues).toEqual([]);
+    const disagree = { ...independent, open_interest: { ...independent.open_interest, value: 1 } };
+    const d = v.validateMetric(rec({ open_interest: oi(0), independent: disagree }), 'open_interest', NOW);
+    expect(d.state).toBe('ESTIMATED');
+    expect(d.issues.join()).toMatch(/WARN diverges 100%/);
+  });
+  it('rejects negative amounts and unofficial N/A cells in the published table', () => {
+    const data = { venues: [rec({ venue: 'Vest', market_count: 0, aggregate_only: true, volume_24h: vol(8.15e9) })] };
+    const { results } = v.validateAll(data, NOW);
+    const table = (oiCell: string, volCell: string) => `| Name | Open Interest | 24h Volume |\n|---|---|---|\n| Vest | ${oiCell} | ${volCell} |`;
+    expect(v.checkTable(table('~$72M', 'N/A'), data, results)).toEqual([]);
+    expect(v.checkTable(table('-$72M', 'N/A'), data, results).join()).toMatch(/does not match recorded/);
+    expect(v.checkTable(table('~$72M', 'N/A $8.15B'), data, results).join()).toMatch(/expected N\/A/);
+  });
+  it('a same-day date-only volume/OI ratio above 50x still fails: date-only timestamps do not disable the ratio gate', () => {
+    const r = v.validateMetric(rec({ open_interest: oi(72e6, '2026-12-06'), volume_24h: vol(72e6 * 60, '2026-12-06') }), 'volume_24h', NOW);
+    expect(r.state).toBe('UNCONFIRMED');
+    expect(r.issues.join()).toMatch(/volume\/OI 60x/);
+  });
+  it('ignores invalid, mis-windowed or future open interest for turnover and volume/OI ratio', () => {
+    for (const open_interest of [
+      oi(0), oi(-1), oi(Infinity),
+      { ...oi(72e6), window: 'rolling-24h' },
+      { ...oi(72e6), source: ' ' },
+      oi(1, '2026-12-06T06:03:00Z'),
+      oi(1, '2026-12-06'),
+    ]) {
+      expect(v.turnoverAllowed(rec({ open_interest }), NOW), JSON.stringify(open_interest)).toBe(false);
+    }
+    const recWithBadOi = rec({ open_interest: { ...oi(1), window: 'rolling-24h' }, volume_24h: vol(100e6) });
+    const r = v.validateMetric(recWithBadOi, 'volume_24h', NOW);
+    expect(r.state).toBe('ESTIMATED');
+    expect(r.issues).toEqual([]);
+  });
+  it('fails closed on non-array or malformed aggregate entries without throwing', () => {
+    const venues = [rec()];
+    expect(() => v.validateAll({ venues, aggregates: {} }, NOW)).not.toThrow();
+    expect(v.validateAll({ venues, aggregates: {} }, NOW).aggregateIssues.join()).toMatch(/aggregates must be an array/);
+    expect(() => v.validateAll({ venues, aggregates: [null] }, NOW)).not.toThrow();
+    expect(v.validateAll({ venues, aggregates: [null] }, NOW).aggregateIssues.join()).toMatch(/malformed aggregate/);
+    expect(v.validateAll({ venues, aggregates: [{ name: 'all', key: 'weird', total: 72e6, venues: ['X'] }] }, NOW).aggregateIssues.join()).toMatch(/unknown metric/);
+  });
+  it('rejects duplicate, empty or unpublishable aggregate constituents', () => {
+    const venues = [rec()];
+    const agg = (a: object, vs = venues) => v.validateAll({ venues: vs, aggregates: [a] }, NOW).aggregateIssues.join();
+    expect(agg({ name: 'all', key: 'open_interest', total: 144e6, venues: ['X', 'X'] })).toMatch(/duplicate constituent/);
+    expect(agg({ name: 'all', key: 'open_interest', total: 0, venues: [] })).toMatch(/non-empty/);
+    expect(v.checkConstituents(0, [])).toBe('fail');
+    expect(v.checkConstituents(100, [-50, 150])).toBe('fail');
+    const stale = rec({ open_interest: oi(72e6, '2026-12-04T05:00:00Z'), volume_24h: vol(100e6, '2026-12-04T05:00:00Z') });
+    expect(agg({ name: 'all', key: 'open_interest', total: 72e6, venues: ['X'] }, [stale])).toMatch(/not publishable/);
+  });
 });
 
 
