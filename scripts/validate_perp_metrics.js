@@ -33,9 +33,9 @@ function span(s) {
     if (Number.isNaN(start) || new Date(start).toISOString().slice(0, 10) !== s) return null;
     return [start, Date.parse(`${s}T23:59:59Z`)];
   }
-  const iso = /^(\d{4})-(\d{2})-(\d{2})T(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|[+-](?:[01]\d|2[0-3]):[0-5]\d)$/.exec(s);
+  const iso = /^(\d{4})-(\d{2})-(\d{2})[Tt](?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:[Zz]|[+-](?:[01]\d|2[0-3]):?[0-5]\d)$/.exec(s);
   if (!iso) return null;
-  const t = Date.parse(s);
+  const t = Date.parse(s.toUpperCase());
   if (Number.isNaN(t)) return null;
   const day = Date.parse(`${iso[1]}-${iso[2]}-${iso[3]}T00:00:00Z`);
   if (Number.isNaN(day) || new Date(day).toISOString().slice(0, 10) !== `${iso[1]}-${iso[2]}-${iso[3]}`) return null;

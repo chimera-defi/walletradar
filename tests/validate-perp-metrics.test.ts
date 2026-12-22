@@ -278,7 +278,7 @@ describe('validate_perp_metrics', () => {
     expect(tooOld.issues.join()).toMatch(/ignored history/);
   });
   it('rejects non-ISO or zone-less timestamps and blank sources', () => {
-    for (const at of ['2026-12-06T05:45:00', '2026-12-06 05:45:00Z', 'Dec 6, 2026', '2026-12-06T05:45Z']) {
+    for (const at of ['2026-12-06T05:45:00', '2026-12-06 05:45:00Z', 'Dec 6, 2026']) {
       expect(v.validateMetric(rec({ volume_24h: vol(100e6, at) }), 'volume_24h', NOW).state, at).toBe('UNCONFIRMED');
     }
     expect(v.validateMetric(rec({ volume_24h: vol(100e6, '2026-12-06T00:45:00-05:00') }), 'volume_24h', NOW).state).toBe('ESTIMATED');
