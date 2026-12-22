@@ -237,7 +237,7 @@ export function filterCryptoCards(
     if (filters.region?.length) {
       const matchesRegion = filters.region.some(code => (
         code === 'US'
-          ? (card.usAvailability !== undefined ? card.usAvailability === 'supported' : card.regionCodes.includes('US'))
+          ? card.usAvailability === 'supported'
           : card.regionCodes.includes(code)
       ));
       if (!matchesRegion) return false;

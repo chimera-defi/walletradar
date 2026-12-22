@@ -244,3 +244,18 @@ describe('filterCryptoCards noAnnualFee', () => {
       .toEqual(['$0', '€0', '$0 ($10 activation)']);
   });
 });
+
+describe('filterCryptoCards US eligibility', () => {
+  const card = (usAvailability: CryptoCard['usAvailability'] | undefined, regionCodes: string[] = ['US']) => ({
+    name: 'Card', provider: 'Card', bestFor: 'x', score: 70, cardType: 'debit', custody: 'self',
+    regionCodes, usAvailability, businessSupport: 'no', annualFee: '$0', cashBackMax: 2, status: 'active',
+    lastVerified: '2026-12-01',
+  } as unknown as CryptoCard);
+
+  it('never treats an unknown US status as eligible, even when the region flag lists US', () => {
+    const unknown = card(undefined);
+    const unverified = card('unknown');
+    const supported = card('supported');
+    expect(filterCryptoCards([unknown, unverified, supported], { region: ['US'] })).toEqual([supported]);
+  });
+});
