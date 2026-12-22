@@ -35,4 +35,9 @@ describe('comparison CSV export', () => {
     const row = generateComparisonCsv([cardNamed('=x,"y"\n')], 'cards').split('\n')[1];
     expect(row.startsWith(`"'=x,""y""`)).toBe(true);
   });
+
+  it('quotes carriage returns so a cell cannot break the row', () => {
+    const row = generateComparisonCsv([cardNamed('a\rb')], 'cards').split('\n')[1];
+    expect(row.startsWith('"a\rb"')).toBe(true);
+  });
 });
