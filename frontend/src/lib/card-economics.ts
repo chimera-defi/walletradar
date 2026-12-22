@@ -176,8 +176,8 @@ export function estimateEarnings(card: EarningsCard, input: EarningsInput): Earn
 
   const terms = `${card.cashBack} ${card.bestFor ?? ''}`;
   // Explicit two-tier wording pairs each rate with its actual plan fee, monthly or yearly.
-  const plans = /(?:\b[\w-]+\s+)?(\d+(?:\.\d+)?)%\s+free,\s*(?:\b[\w-]+\s+)?(\d+(?:\.\d+)?)%\s+at\s+\$(\d+(?:\.\d+)?)(?:\s*\/\s*|\s+per\s+)(mo|yr)(?:nth|ear)?\b/i.exec(terms);
-  const planFeeYearly = plans ? Number(plans[3]) * (plans[4].toLowerCase() === 'mo' ? 12 : 1) : null;
+  const plans = /(?:\b[\w-]+\s+)?(\d+(?:\.\d+)?)%\s+free,\s*(?:\b[\w-]+\s+)?(\d+(?:\.\d+)?)%\s+at\s+\$(\d+(?:\.\d+)?)(?:\s*\/\s*|\s+per\s+)(mo(?:nth)?|year|yr)\b/i.exec(terms);
+  const planFeeYearly = plans ? Number(plans[3]) * (plans[4].toLowerCase().startsWith('m') ? 12 : 1) : null;
   const threshold = parseSpendThreshold(terms);
   const cap = parseRewardCap(terms);
 
