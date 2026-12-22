@@ -25,21 +25,20 @@ const DAY = 86400000;
 const WINDOWS = Object.freeze({ open_interest: 'snapshot', volume_24h: 'rolling-24h' });
 const KEYS = Object.keys(WINDOWS);
 
-/** Date-only strings cover the whole UTC day; anything else is a point. Returns [startMs, endMs] or null. */
+/** Date-only strings cover the whole UTC day; full ISO timestamps with an offset are points. */
 function span(s) {
-  if (!s) return null;
+  if (typeof s !== 'string') return null;
   if (/^\d{4}-\d{2}-\d{2}$/.test(s)) {
     const start = Date.parse(`${s}T00:00:00Z`);
     if (Number.isNaN(start) || new Date(start).toISOString().slice(0, 10) !== s) return null;
     return [start, Date.parse(`${s}T23:59:59Z`)];
   }
+  const iso = /^(\d{4})-(\d{2})-(\d{2})T(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|[+-](?:[01]\d|2[0-3]):[0-5]\d)$/.exec(s);
+  if (!iso) return null;
   const t = Date.parse(s);
   if (Number.isNaN(t)) return null;
-  const iso = /^(\d{4})-(\d{2})-(\d{2})(?:[T ]|$)/.exec(s);
-  if (iso) {
-    const start = Date.parse(`${iso[1]}-${iso[2]}-${iso[3]}T00:00:00Z`);
-    if (Number.isNaN(start) || new Date(start).toISOString().slice(0, 10) !== `${iso[1]}-${iso[2]}-${iso[3]}`) return null;
-  }
+  const day = Date.parse(`${iso[1]}-${iso[2]}-${iso[3]}T00:00:00Z`);
+  if (Number.isNaN(day) || new Date(day).toISOString().slice(0, 10) !== `${iso[1]}-${iso[2]}-${iso[3]}`) return null;
   return [t, t];
 }
 function skewMinutes(a, b) {
@@ -47,8 +46,9 @@ function skewMinutes(a, b) {
   if (!x || !y) return Infinity;
   return Math.max(0, x[0] - y[1], y[0] - x[1]) / 60000;
 }
-const rel = (v, ref) => Math.abs(v - ref) / ref;
+const rel = (v, ref) => (ref === 0 ? (v === 0 ? 0 : Infinity) : Math.abs(v - ref) / ref);
 const finiteNonNegative = (v) => typeof v === 'number' && Number.isFinite(v) && v >= 0;
+const text = (s) => typeof s === 'string' && s.trim().length > 0;
 
 /** Source identity for independence: trimmed, lowercased, inner whitespace collapsed. */
 const normSource = (s) => (typeof s === 'string' ? s.trim().toLowerCase().replace(/\s+/g, ' ') : '');
@@ -90,7 +90,7 @@ function validateMetric(rec, key, now, { previous } = {}) {
   let state = 'ESTIMATED';
   const fail = (s, msg) => { issues.push(`FAIL ${msg}`); if (!FAIL_STATES.has(state)) state = s; };
   const warn = (msg) => issues.push(`WARN ${msg}`);
-  if (!m || !finiteNonNegative(m.value) || !m.observed_at || !m.source || !m.window) {
+  if (!m || !finiteNonNegative(m.value) || !m.observed_at || !text(m.source) || !m.window) {
     return { state: 'UNCONFIRMED', issues: ['FAIL missing or invalid value, observed_at, source or window'] };
   }
   if (m.window !== WINDOWS[key]) {
@@ -110,7 +110,7 @@ function validateMetric(rec, key, now, { previous } = {}) {
     if (confirmed) warn('0 tracked markets, but a fresh, timestamp-matched independent source agrees within 25%');
     else fail('UNCONFIRMED', 'value > 0 with 0 tracked markets and no documented aggregate-only source');
   }
-  if (key === 'volume_24h' && rec.open_interest && rec.open_interest.value > 0 && turnoverAllowed(rec)) { // skewed timestamps: no ratio check
+  if (key === 'volume_24h' && turnoverAllowed(rec)) { // skewed timestamps: no ratio check; date-only is still a valid comparison
     const r = m.value / rec.open_interest.value;
     if (r > T.ratioFail && !confirmed) fail('UNCONFIRMED', `volume/OI ${r.toFixed(0)}x > ${T.ratioFail}x without independent confirmation`);
     else if (r > T.ratioWarn) warn(`volume/OI ${r.toFixed(0)}x > ${T.ratioWarn}x`);
@@ -141,10 +141,21 @@ function validateMetric(rec, key, now, { previous } = {}) {
   return { state, issues };
 }
 
-/** Turnover and rankings only compare metrics observed close together. */
-function turnoverAllowed(rec) {
+/** Turnover and rankings only compare valid metrics observed close together. */
+function turnoverAllowed(rec, now) {
   if (!rec || typeof rec !== 'object') return false;
-  return !!(rec.open_interest && rec.volume_24h) && skewMinutes(rec.open_interest.observed_at, rec.volume_24h.observed_at) <= T.skewMinutes;
+  const oi = rec.open_interest;
+  const vol = rec.volume_24h;
+  if (!oi || !vol || !finiteNonNegative(oi.value) || oi.value <= 0 || !finiteNonNegative(vol.value)
+      || !text(oi.source) || !text(vol.source)
+      || oi.window !== WINDOWS.open_interest || vol.window !== WINDOWS.volume_24h) return false;
+  if (now !== undefined) {
+    const oiAt = span(oi.observed_at);
+    const volAt = span(vol.observed_at);
+    if (!oiAt || !volAt || oiAt[0] !== oiAt[1] || volAt[0] !== volAt[1]) return false;
+    if (oiAt[0] > now || volAt[0] > now || now - oiAt[0] > T.staleHours * 3600000 || now - volAt[0] > T.staleHours * 3600000) return false;
+  }
+  return skewMinutes(oi.observed_at, vol.observed_at) <= T.skewMinutes;
 }
 
 /** Namespace identity {platform, namespace, parent}: unique, and a parent must exist as a venue's platform. */
@@ -194,10 +205,10 @@ function aggregate(venues, key) {
 
 /** Published aggregate vs the sum of its constituents. */
 function checkConstituents(total, parts) {
+  if (!finiteNonNegative(total) || !Array.isArray(parts) || !parts.length || !parts.every(finiteNonNegative)) return 'fail';
   const sum = parts.reduce((a, b) => a + b, 0);
-  if (!Number.isFinite(total) || !Number.isFinite(sum) || total <= 0) {
-    return total === 0 && sum === 0 ? 'ok' : 'fail';
-  }
+  if (!finiteNonNegative(sum)) return 'fail';
+  if (total === 0) return sum === 0 ? 'ok' : 'fail';
   const d = rel(sum, total);
   return d > T.sumFail ? 'fail' : d > T.sumWarn ? 'warn' : 'ok';
 }
@@ -210,11 +221,11 @@ const render = (value, state) => (FAIL_STATES.has(state) ? 'N/A' : fmt(value));
 
 function parseCell(cell) {
   const s = stripMarkdown(cell).replace(/[‖†‡§¶]/g, '').trim();
-  if (/^N\/A/.test(s)) return 'N/A';
-  const m = s.match(/\$([\d.]+)([BMK])/);
+  if (s === 'N/A') return 'N/A';
+  const m = /^~?\$(\d+(?:\.\d+)?)([BMK]?)$/.exec(s);
   if (!m) return null;
-  const value = Number(m[1]) * { B: 1e9, M: 1e6, K: 1e3 }[m[2]];
-  return Number.isFinite(value) ? value : null;
+  const value = Number(m[1]) * { B: 1e9, M: 1e6, K: 1e3, '': 1 }[m[2]];
+  return finiteNonNegative(value) ? value : null;
 }
 
 /** history = { "<venue>": { open_interest|volume_24h: { value, observed_at } } } from the prior day; absent = no jump check. */
@@ -226,16 +237,37 @@ function validateAll(data, now, history = {}) {
       venue: (v && v.venue) || '<unknown>',
       open_interest: validateMetric(v, 'open_interest', now, { previous: prev.open_interest }),
       volume_24h: validateMetric(v, 'volume_24h', now, { previous: prev.volume_24h }),
-      turnover: turnoverAllowed(v),
+      turnover: turnoverAllowed(v, now),
     };
   });
   const aggregateIssues = [];
   for (const key of ['open_interest', 'volume_24h']) {
     try { aggregate(data.venues, key); } catch (e) { aggregateIssues.push(`FAIL ${key}: ${e.message}`); }
   }
+  if (Object.hasOwn(data, 'aggregates') && !Array.isArray(data.aggregates)) {
+    aggregateIssues.push('FAIL aggregates must be an array');
+  }
+  const resultsByVenue = new Map(results.map((r) => [r.venue, r]));
   // Optional published totals: data.aggregates = [{ name, key, total, venues: [venue names] }]
-  for (const a of data.aggregates || []) {
-    const names = Array.isArray(a.venues) ? a.venues : [];
+  for (const a of Array.isArray(data.aggregates) ? data.aggregates : []) {
+    if (!a || typeof a !== 'object') {
+      aggregateIssues.push('FAIL malformed aggregate entry');
+      continue;
+    }
+    const label = `${a.name} ${a.key}`;
+    if (!KEYS.includes(a.key)) {
+      aggregateIssues.push(`FAIL ${label}: unknown metric`);
+      continue;
+    }
+    if (!Array.isArray(a.venues) || !a.venues.length) {
+      aggregateIssues.push(`FAIL ${label}: ${Array.isArray(a.venues) ? 'constituent list must be non-empty' : 'venues must be an array'}`);
+      continue;
+    }
+    const names = a.venues;
+    if (new Set(names).size !== names.length) {
+      aggregateIssues.push(`FAIL ${label}: duplicate constituent`);
+      continue;
+    }
     const missing = [];
     const parts = names.map((n) => {
       const venue = data.venues.find((v) => v.venue === n);
@@ -244,11 +276,19 @@ function validateAll(data, now, history = {}) {
       return metric.value;
     });
     if (missing.length) {
-      aggregateIssues.push(`FAIL ${a.name} ${a.key}: missing or invalid constituent ${missing.join(', ')}`);
+      aggregateIssues.push(`FAIL ${label}: missing or invalid constituent ${missing.join(', ')}`);
+      continue;
+    }
+    const unpublishable = names.filter((n) => {
+      const r = resultsByVenue.get(n);
+      return !r || FAIL_STATES.has(r[a.key].state);
+    });
+    if (unpublishable.length) {
+      aggregateIssues.push(`FAIL ${label}: constituent ${unpublishable.join(', ')} is not publishable`);
       continue;
     }
     const c = checkConstituents(a.total, parts);
-    if (c !== 'ok') aggregateIssues.push(`${c === 'fail' ? 'FAIL' : 'WARN'} ${a.name} ${a.key}: total ${a.total} vs sum of parts ${parts.reduce((x, y) => x + y, 0)}`);
+    if (c !== 'ok') aggregateIssues.push(`${c === 'fail' ? 'FAIL' : 'WARN'} ${label}: total ${a.total} vs sum of parts ${parts.reduce((x, y) => x + y, 0)}`);
   }
   return { results, namespaceIssues: validateNamespaces(data.venues), aggregateIssues };
 }
