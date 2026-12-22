@@ -166,11 +166,13 @@ get_release() {
             fi
         fi
         if [ -n "$tag" ]; then
-            local commit_url
-            commit_url=$(echo "$body" | jq -r --arg t "$tag" '(if type=="array" then .[] else empty end) | select(.name==$t) | .commit.url // empty' 2>/dev/null | head -1 || true)
+            # Never fetch an API-supplied URL with the token attached: build the
+            # commits endpoint from the validated repo and commit SHA instead.
+            local commit_sha
+            commit_sha=$(echo "$body" | jq -r --arg t "$tag" '(if type=="array" then .[] else empty end) | select(.name==$t) | .commit.sha // empty' 2>/dev/null | head -1 || true)
             date=""
-            if [ -n "$commit_url" ]; then
-                raw=$(gh_curl_status "$commit_url" 2>/dev/null || true)
+            if [[ "$commit_sha" =~ ^[0-9a-fA-F]{7,64}$ ]]; then
+                raw=$(gh_curl_status "https://api.github.com/repos/$repo/commits/$commit_sha" 2>/dev/null || true)
                 kind=$(github_response_kind "$raw")
                 if [ "$kind" = "rate-limit" ] || [ "$kind" = "error" ]; then
                     if [ -n "${AUTH_TOKEN:-}" ] || [ "$kind" = "error" ]; then

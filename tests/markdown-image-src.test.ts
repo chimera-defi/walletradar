@@ -13,6 +13,7 @@ describe('safeMarkdownImageSrc', () => {
     'https://evil.example/pixel.png',
     '//evil.example/pixel.png',
     '/\\evil.example/pixel.png',
+    '/\\/evil.example/pixel.png',
     '\\\\evil.example/pixel.png',
     'data:image/svg+xml,<svg/>',
     '/articles/\t.png',

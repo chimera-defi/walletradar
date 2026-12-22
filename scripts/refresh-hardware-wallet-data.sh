@@ -208,9 +208,10 @@ for i in "${!REPOS[@]}"; do
     if [ -z "$STARS" ]; then STARS="?"; fi
     if [ -z "$ISSUES" ]; then ISSUES="?"; fi
 
-    # Calculate ratio (using awk for portability - bc not always available)
-    if [ "$STARS" != "?" ] && [ "$ISSUES" != "?" ] && [ "$STARS" -gt 0 ] 2>/dev/null; then
-        RATIO=$(awk "BEGIN {printf \"%.1f\", $ISSUES * 100 / $STARS}" 2>/dev/null || echo "?")
+    # Calculate ratio (using awk for portability - bc not always available).
+    # Counts come from network responses, so pass them as data, never as awk code.
+    if [[ "$STARS" =~ ^[0-9]+$ ]] && [[ "$ISSUES" =~ ^[0-9]+$ ]] && [ "$STARS" -gt 0 ]; then
+        RATIO=$(awk -v stars="$STARS" -v issues="$ISSUES" 'BEGIN {printf "%.1f", issues * 100 / stars}' 2>/dev/null || echo "?")
         RATIO="${RATIO}%"
     else
         RATIO="?"

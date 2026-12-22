@@ -42,6 +42,17 @@ it('skips malformed entries and dates instead of crashing or writing garbage', (
   expect(text.split('\n')[2]).toBe('| **X** | [a](https://github.com/a/b) | 5 | 2 | Oct 1, 2026 | 40.0% |');
 });
 
+it('ignores entries whose status is not an own emoji key', () => {
+  const doc = '| Wallet | GitHub | Active |\n|---|---|---|\n| **X** | [x](https://github.com/x/y) | ✅ Active |';
+  for (const status of ['constructor', 'toString', '__proto__']) {
+    const { text, changed } = applyToMarkdown(doc, [
+      { wallet: 'X', repo: 'x/y', lastCommit: '2026-12-01', daysAgo: 1, stars: 1, issues: 1, status },
+    ]);
+    expect(changed, status).toBe(0);
+    expect(text).toBe(doc);
+  }
+});
+
 it('joins by bold name in a metrics table without repo links', () => {
   const doc = '| Wallet | Last Commit | Stars | Issues | Ratio |\n|---|---|---|---|---|\n| **Rabby** | Oct 15, 2026 | 1,914 | 140 | 7.3% |\n| **Phantom** | Private | - | - | - |';
   const { text } = applyToMarkdown(doc, entries);

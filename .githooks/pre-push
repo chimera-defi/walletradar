@@ -1,8 +1,21 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-branch="$(git symbolic-ref --quiet --short HEAD || true)"
-if [ "$branch" = "main" ] || [ "$branch" = "master" ]; then
-  echo "ERROR: Direct pushes to $branch are blocked. Use a PR branch." >&2
-  exit 1
+checked=0
+while read -r _local_ref _local_sha remote_ref _remote_sha; do
+  checked=1
+  case "$remote_ref" in
+    refs/heads/main|refs/heads/master)
+      echo "ERROR: Direct pushes to ${remote_ref#refs/heads/} are blocked. Use a PR branch." >&2
+      exit 1
+      ;;
+  esac
+done
+
+if [ "$checked" -eq 0 ]; then
+  branch="$(git symbolic-ref --quiet --short HEAD || true)"
+  if [ "$branch" = "main" ] || [ "$branch" = "master" ]; then
+    echo "ERROR: Direct pushes to $branch are blocked. Use a PR branch." >&2
+    exit 1
+  fi
 fi

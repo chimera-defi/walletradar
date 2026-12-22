@@ -1,0 +1,41 @@
+import { spawnSync } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { describe, expect, it } from 'vitest';
+
+const scriptSource = path.resolve(__dirname, '../frontend/scripts/check-links.js');
+
+function runCheckLinks(href: string) {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'wr-check-links-'));
+  const frontend = path.join(root, 'frontend');
+  fs.mkdirSync(path.join(frontend, 'scripts'), { recursive: true });
+  fs.mkdirSync(path.join(frontend, 'out'), { recursive: true });
+  fs.copyFileSync(scriptSource, path.join(frontend, 'scripts', 'check-links.js'));
+  fs.writeFileSync(path.join(frontend, 'secret.html'), '<span id="ok">outside</span>');
+  fs.writeFileSync(path.join(frontend, 'out', 'index.html'), `<a href="${href}">link</a>`);
+  const result = spawnSync(process.execPath, [path.join(frontend, 'scripts', 'check-links.js')], {
+    cwd: frontend,
+    encoding: 'utf8',
+  });
+  return result;
+}
+
+describe('check-links path handling', () => {
+  it.each(['/../secret.html#ok', '/%2e%2e/secret.html#ok', '../secret.html#ok'])(
+    'does not resolve a link outside out/: %s',
+    (href) => {
+      const result = runCheckLinks(href);
+
+      expect(result.status).not.toBe(0);
+      expect(result.stdout).toMatch(/missing target/);
+    },
+  );
+
+  it('still resolves a normal internal link', () => {
+    const result = runCheckLinks('/');
+
+    expect(result.status, result.stdout).toBe(0);
+    expect(result.stdout).toMatch(/no broken internal links/);
+  });
+});
