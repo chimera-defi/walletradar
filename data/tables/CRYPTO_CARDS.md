@@ -128,7 +128,7 @@
 | 🌍 | Global (200+ countries) |
 | **\*** | Not available in US |
 
-**🇺🇸 US-Available Cards:** Ledger CL (per Ledger page), Coinbase, Fold, Gemini, Uphold, Kraken (Krak US card, 2026-08-18), BitPay, Crypto.com, Wirex, Revolut, Hi Card, EtherFi (select states), Wayex (USD) (per issuer), Slash Platinum, Meow Card, Tuyo, Fuse Wallet Card, Jupiter Card (31 states), Phantom Cash Card (not New York)
+**🇺🇸 US-Available Cards:** Ledger CL (per Ledger page), Coinbase, Rizon, Peanut, Fold, Gemini, Uphold, Kraken (Krak US card, 2026-08-18), BitPay, Crypto.com, Wirex, Revolut, Hi Card, EtherFi (select states), Wayex (USD) (per issuer), Slash Platinum, Meow Card, Tuyo, Fuse Wallet Card, Jupiter Card (31 states), Phantom Cash Card (not New York)
 
 **Methodology Update (April 2026):**
 - Scores are generated directly from the table columns, not from manual bonus / penalty overrides.
