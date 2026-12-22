@@ -127,7 +127,7 @@ def validate_feed(pricing: dict[str, dict[str, str]] | object) -> list[str]:
         problem = image_error(image)
         if problem:
             errors.append(f"feed: {title} image_link {problem}: {image}")
-    for title in sorted(set(pricing) - set(titles)):
+    for title in sorted(set(pricing_map) - set(titles)):
         errors.append(f"feed: {title} has pricing but no item")
     return errors
 

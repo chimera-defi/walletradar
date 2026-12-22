@@ -21,15 +21,26 @@ const nameOf = (cell) => {
 const ISO_UTC = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/;
 const REQUIRED_FOR_CLOSED = ['windDownEndsAt', 'label', 'noticeLabel', 'noticeUrl', 'activeStatus', 'discontinuedStatus', 'discontinuedLabel', 'discontinuedNote'];
 
+function isRealIsoUtc(s) {
+  if (typeof s !== 'string' || !ISO_UTC.test(s)) return false;
+  const [year, month, day, hour, minute, second] = s.match(/\d+/g).map(Number);
+  if (month < 1 || month > 12 || hour > 23 || minute > 59 || second > 59) return false;
+  const d = new Date(0);
+  d.setUTCHours(0, 0, 0, 0);
+  d.setUTCFullYear(year, month - 1, day);
+  return d.getUTCFullYear() === year && d.getUTCMonth() === month - 1 && d.getUTCDate() === day;
+}
+
 /** Throws on lifecycle metadata that would silently drop the closure guard. Returns the data. */
 function validateLifecycle(data) {
-  if (!data || typeof data !== 'object' || typeof data.lifecycle !== 'object' || data.lifecycle === null) {
+  if (!data || typeof data !== 'object' || typeof data.lifecycle !== 'object' || data.lifecycle === null || Array.isArray(data.lifecycle)) {
     throw new Error('card-lifecycle.json: missing "lifecycle" object');
   }
   for (const [id, e] of Object.entries(data.lifecycle)) {
     const fail = (msg) => { throw new Error(`card-lifecycle.json: ${id}: ${msg}`); };
+    if (!e || typeof e !== 'object') fail('entry must be an object');
     if (e.applicationStatus !== 'open' && e.applicationStatus !== 'closed') fail(`applicationStatus must be "open" or "closed", got ${JSON.stringify(e.applicationStatus)}`);
-    if (e.windDownEndsAt !== undefined && (!ISO_UTC.test(e.windDownEndsAt) || Number.isNaN(Date.parse(e.windDownEndsAt)))) fail(`windDownEndsAt must be an ISO UTC time like 2026-12-20T23:59:00Z, got ${JSON.stringify(e.windDownEndsAt)}`);
+    if (e.windDownEndsAt !== undefined && !isRealIsoUtc(e.windDownEndsAt)) fail(`windDownEndsAt must be an ISO UTC time like 2026-12-20T23:59:00Z, got ${JSON.stringify(e.windDownEndsAt)}`);
     if (e.applicationStatus === 'closed') {
       for (const k of REQUIRED_FOR_CLOSED) if (typeof e[k] !== 'string' || !e[k].trim()) fail(`closed cards need "${k}"`);
       if (!/^https:\/\//.test(e.noticeUrl)) fail('noticeUrl must be https');
@@ -48,6 +59,9 @@ function validateLifecycle(data) {
 function resolveLifecycle(id, asOf, data) {
   const entry = data && data.lifecycle && data.lifecycle[id];
   if (!entry) return null;
+  if (entry.windDownEndsAt !== undefined && !isRealIsoUtc(entry.windDownEndsAt)) {
+    throw new Error(`card-lifecycle.json: ${id}: windDownEndsAt must be an ISO UTC time like 2026-12-20T23:59:00Z, got ${JSON.stringify(entry.windDownEndsAt)}`);
+  }
   const end = entry.windDownEndsAt ? Date.parse(entry.windDownEndsAt) : null;
   const t = asOf instanceof Date ? asOf.getTime() : Date.parse(asOf);
   if (!Number.isFinite(t)) throw new Error('resolveLifecycle needs an explicit asOf date');

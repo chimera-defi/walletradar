@@ -8,11 +8,24 @@ export type CardFreshness = {
 
 const MS_PER_DAY = 86_400_000;
 
-/** Classify an ISO date (YYYY-MM-DD) against `now`. Missing or invalid dates are "unknown". */
+function parseVerificationDate(value: string | null | undefined): number | null {
+  if (!value || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
+  const t = Date.parse(`${value}T00:00:00Z`);
+  if (Number.isNaN(t) || new Date(t).toISOString().slice(0, 10) !== value) return null;
+  return t;
+}
+
+/** Deterministic syntax/calendar validation, independent of the current clock. */
+export function isValidVerificationDate(value: string | null | undefined): value is string {
+  return parseVerificationDate(value) !== null;
+}
+
+/** Classify an ISO date (YYYY-MM-DD) against the UTC date of `now`. Missing, invalid or future dates are "unknown". */
 export function cardFreshness(lastVerified: string | null | undefined, now: Date = new Date()): CardFreshness {
-  if (!lastVerified || !/^\d{4}-\d{2}-\d{2}$/.test(lastVerified)) return { state: 'unknown', days: null };
-  const t = Date.parse(`${lastVerified}T00:00:00Z`);
-  if (Number.isNaN(t) || new Date(t).toISOString().slice(0, 10) !== lastVerified) return { state: 'unknown', days: null };
-  const days = Math.max(0, Math.floor((now.getTime() - t) / MS_PER_DAY));
+  const t = parseVerificationDate(lastVerified);
+  if (t === null) return { state: 'unknown', days: null };
+  const today = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+  if (t > today) return { state: 'unknown', days: null };
+  const days = Math.floor((today - t) / MS_PER_DAY);
   return { state: days > STALE_AFTER_DAYS ? 'stale' : 'fresh', days };
 }

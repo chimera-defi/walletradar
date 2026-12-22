@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { cn } from '@/lib/utils';
-import { cardFreshness, STALE_AFTER_DAYS, type CardFreshness } from '@/lib/card-freshness';
+import { cardFreshness, isValidVerificationDate, STALE_AFTER_DAYS, type CardFreshness } from '@/lib/card-freshness';
 
 /**
  * Last primary-source check for a card. The static HTML is rendered neutral (no clock-dependent state);
@@ -10,10 +10,10 @@ import { cardFreshness, STALE_AFTER_DAYS, type CardFreshness } from '@/lib/card-
  * flags cards older than STALE_AFTER_DAYS.
  */
 export function FreshnessBadge({ lastVerified, className }: { lastVerified: string | null; className?: string }) {
-  // Missing or invalid dates are deterministic, so they can render the same on server and client.
-  const initial: CardFreshness = cardFreshness(lastVerified, new Date(0)).state === 'unknown'
-    ? { state: 'unknown', days: null }
-    : { state: 'fresh', days: null };
+  // Syntax validation is clock-independent, so valid historical dates render the same on server and client.
+  const initial: CardFreshness = isValidVerificationDate(lastVerified)
+    ? { state: 'fresh', days: null }
+    : { state: 'unknown', days: null };
   const [fresh, setFresh] = useState<CardFreshness>(initial);
   useEffect(() => {
     setFresh(cardFreshness(lastVerified));

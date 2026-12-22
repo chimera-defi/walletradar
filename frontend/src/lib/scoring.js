@@ -716,9 +716,12 @@ function parseCashbackScore(cell) {
 }
 
 function parseAnnualFeeScore(cell) {
-  const text = String(cell || '').toLowerCase();
-  if (text.includes('tbd')) return 3;
-  const amounts = extractCurrencyAmounts(stripParentheticals(text));
+  const text = String(cell || '').trim().toLowerCase();
+  if (!text || text.includes('tbd')) return 3;
+  // "$0-25/mo" has one symbol for both ends; "$5/mo or $50/yr" annualises only the monthly part.
+  const main = stripParentheticals(text).replace(/([$£€])(\s*[\d.,]+\s*-\s*)(?=\d)/g, '$1$2$1');
+  const amounts = main.split(/\bor\b|;|\+|,\s/).flatMap((part) =>
+    extractCurrencyAmounts(part).map((n) => (/\/\s*mo\b/.test(part) ? n * 12 : n)));
   if (!amounts.length) return 8;
   const max = Math.max(...amounts);
   if (max === 0) return 12;
@@ -729,8 +732,8 @@ function parseAnnualFeeScore(cell) {
 }
 
 function parseFxFeeScore(cell) {
-  const text = String(cell || '').toLowerCase();
-  if (text.includes('tbd')) return 2;
+  const text = String(cell || '').trim().toLowerCase();
+  if (!text || text.includes('tbd')) return 2;
   if (text.includes('weekday')) return 4;
   const percentages = extractPercentages(text);
   const max = percentages.length ? Math.max(...percentages) : 0;

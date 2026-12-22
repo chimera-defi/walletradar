@@ -235,7 +235,7 @@ describe('sortWallets', () => {
 describe('filterCryptoCards noAnnualFee', () => {
   const card = (annualFee: string) => ({
     name: 'Card', provider: 'Card', bestFor: 'x', score: 70, cardType: 'debit', custody: 'self',
-    regionCodes: ['US'], businessSupport: 'no', annualFee, cashBackMax: 2, status: 'active',
+    regionCodes: ['US'], usAvailability: 'supported', businessSupport: 'no', annualFee, cashBackMax: 2, status: 'active',
     lastVerified: '2026-12-01',
   } as unknown as CryptoCard);
   it('keeps only cards whose maximum annual fee is zero', () => {

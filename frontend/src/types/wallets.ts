@@ -132,6 +132,8 @@ export interface HardwareWallet {
  */
 export type CustodyType = 'self' | 'exchange' | 'cefi';
 
+export type JurisdictionStatus = 'supported' | 'excluded' | 'paused' | 'unknown';
+
 export interface CryptoCard {
   id: string;
   name: string;
@@ -147,6 +149,8 @@ export interface CryptoCard {
   regionCode: string;
   /** All region codes found in the Region cell (flags), e.g. US and EU for a US/EU card */
   regionCodes: string[];
+  /** Explicit US jurisdiction status from data/card-jurisdictions.json; not inferred from a flag. */
+  usAvailability: JurisdictionStatus;
   /** ISO date of the last primary-source check recorded in data/card-verification.json, or null */
   lastVerified: string | null;
   cashBack: string;
