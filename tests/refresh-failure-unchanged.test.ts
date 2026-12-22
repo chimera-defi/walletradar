@@ -3,9 +3,9 @@
  * A 403/429/5xx must abort instead of writing unknown/blank data or a partial run.
  * Run with: bunx vitest run tests/refresh-failure-unchanged.test.ts
  */
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import { spawnSync } from 'node:child_process';
-import { chmodSync, copyFileSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { chmodSync, copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { createRequire } from 'node:module';
@@ -35,8 +35,15 @@ case "$url" in
 esac
 `;
 
+const tmpDirs: string[] = [];
+
+afterEach(() => {
+  for (const dir of tmpDirs.splice(0)) rmSync(dir, { recursive: true, force: true });
+});
+
 function runSandbox(script: string, tableFile: string, table: string, fakeCurl: string) {
   const dir = mkdtempSync(path.join(tmpdir(), 'refresh-fail-'));
+  tmpDirs.push(dir);
   mkdirSync(path.join(dir, 'scripts', 'lib'), { recursive: true });
   mkdirSync(path.join(dir, 'data', 'tables'), { recursive: true });
   const dataFile = path.join(dir, 'data', 'activity.json');
@@ -71,6 +78,23 @@ describe('refresh scripts: failed fetch leaves data unchanged', () => {
     if (result.status === 0) writeFileSync(dataFile, result.stdout);
     expect(readFileSync(dataFile, 'utf8')).toBe(previous);
     expect(readFileSync(tablePath, 'utf8')).toBe(table);
+  });
+
+  it('refresh-github-data.sh aborts when only the commits endpoint returns 500', () => {
+    const commitsDown = `#!/bin/sh
+for a in "$@"; do url="$a"; done
+case "$url" in
+  *"/commits?"*) printf '{"message":"Server Error"}\\n500' ;;
+  *"/releases/latest"*) printf '{"tag_name":"v1.0.0","published_at":"2026-12-01T00:00:00Z"}\\n200' ;;
+  *"api.github.com/repos/"*) printf '{"stargazers_count":1,"open_issues_count":0,"license":{"spdx_id":"MIT"},"archived":false,"pushed_at":"2026-12-01T00:00:00Z"}\\n200' ;;
+  *) printf '' ;;
+esac
+`;
+    const { result, tablePath, dataFile, previous } = runSandbox('refresh-github-data.sh', 'SOFTWARE_WALLETS.md', SOFTWARE_TABLE, commitsDown);
+    expect(result.status).not.toBe(0);
+    expect(result.stderr).toMatch(/GitHub API request failed for RabbyHub\/Rabby/);
+    expect(readFileSync(dataFile, 'utf8')).toBe(previous);
+    expect(readFileSync(tablePath, 'utf8')).toBe(SOFTWARE_TABLE);
   });
 
   it('a disappeared repo still degrades to unknown without changing the table', () => {

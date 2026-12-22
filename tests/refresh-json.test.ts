@@ -2,7 +2,7 @@ import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 
 const softwareScript = path.resolve(__dirname, '../scripts/refresh-github-data.sh');
 const hardwareScript = path.resolve(__dirname, '../scripts/refresh-hardware-wallet-data.sh');
@@ -12,9 +12,20 @@ function writeExecutable(file: string, content: string) {
   fs.chmodSync(file, 0o755);
 }
 
+const tmpDirs: string[] = [];
+
+function tmpDir(prefix: string) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), prefix));
+  tmpDirs.push(dir);
+  return dir;
+}
+
+afterEach(() => {
+  for (const dir of tmpDirs.splice(0)) fs.rmSync(dir, { recursive: true, force: true });
+});
+
 function fixtureBin(name: string) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), name));
-  const bin = path.join(dir, 'bin');
+  const bin = path.join(tmpDir(name), 'bin');
   fs.mkdirSync(bin);
   writeExecutable(path.join(bin, 'sleep'), '#!/bin/sh\nexit 0\n');
   return bin;
@@ -110,7 +121,7 @@ process.stdout.write(body);
   });
 
   it('does not execute shell commands from hardware issue counts', () => {
-    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'wr-refresh-ratio-'));
+    const dir = tmpDir('wr-refresh-ratio-');
     const bin = path.join(dir, 'bin');
     fs.mkdirSync(bin);
     writeExecutable(path.join(bin, 'sleep'), '#!/bin/sh\nexit 0\n');

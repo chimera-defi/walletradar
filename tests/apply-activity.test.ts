@@ -78,9 +78,14 @@ it('rejects impossible ISO dates and malformed activity JSON roots', () => {
   const os = require('node:os') as typeof import('node:os');
   const path = require('node:path') as typeof import('node:path');
   const { loadEntries } = require('../scripts/apply_activity.js');
-  const f = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'act-')), 'bad.json');
-  fs.writeFileSync(f, '{"wallets":{}}');
-  expect(() => loadEntries(f)).toThrow(/wallets must be an array/);
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'act-'));
+  try {
+    const f = path.join(dir, 'bad.json');
+    fs.writeFileSync(f, '{"wallets":{}}');
+    expect(() => loadEntries(f)).toThrow(/wallets must be an array/);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
 });
 
 it('does not write Infinity or imprecise numbers for huge star/issue counts', () => {
