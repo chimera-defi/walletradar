@@ -52,7 +52,8 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          scripts/refresh-github-data.sh --json > data/activity.json
+          scripts/refresh-github-data.sh --json > "$RUNNER_TEMP/activity.json"
+          mv "$RUNNER_TEMP/activity.json" data/activity.json
           echo "Generated software wallet JSON data file"
       
       - name: Run refresh script - Hardware Wallets (Markdown report, job summary only)
@@ -67,7 +68,8 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          scripts/refresh-hardware-wallet-data.sh --json > data/hardware-activity.json
+          scripts/refresh-hardware-wallet-data.sh --json > "$RUNNER_TEMP/hardware-activity.json"
+          mv "$RUNNER_TEMP/hardware-activity.json" data/hardware-activity.json
           echo "Generated hardware wallet JSON data file"
       
       - name: Apply activity to the tables and re-score

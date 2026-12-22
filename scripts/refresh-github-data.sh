@@ -116,23 +116,45 @@ fi
 # release; if /releases/latest is 404 (no GitHub Releases, e.g. trezor-firmware)
 # fall back to the newest tag (and its commit date). Prints "?|?" on failure.
 get_release() {
-    local repo="$1" body code tag date
-    body=$(gh_curl -w '\n%{http_code}' "https://api.github.com/repos/$repo/releases/latest" 2>/dev/null || true)
-    code=${body##*$'\n'}
-    body=${body%$'\n'*}
-    if [ "$code" = "200" ]; then
+    local repo="$1" raw body code kind tag date q
+    raw=$(gh_curl_status "https://api.github.com/repos/$repo/releases/latest" 2>/dev/null || true)
+    code=""
+    if [[ "$raw" == *$'\n'[0-9][0-9][0-9] ]]; then
+        code="${raw##*$'\n'}"
+    fi
+    body=$(github_response_body "$raw")
+    kind=$(github_response_kind "$raw")
+    if [ "$kind" = "rate-limit" ] || [ "$kind" = "error" ]; then
+        if [ -n "${AUTH_TOKEN:-}" ] || [ "$kind" = "error" ]; then
+            echo "Error: GitHub API request failed for $repo." >&2
+            exit 1
+        fi
+        echo "?|?"
+        return
+    fi
+    if [ "$code" = "200" ] || { [ -z "$code" ] && [ "$kind" = "ok" ]; }; then
         tag=$(echo "$body" | jq -r '.tag_name // .name // empty' 2>/dev/null || true)
         date=$(echo "$body" | jq -r '(.published_at // .created_at // empty) | .[0:10]' 2>/dev/null || true)
         echo "${tag:-?}|${date:-?}"
         return
     fi
-    if [ "$code" = "404" ]; then
+    if [ "$code" = "404" ] || { [ -z "$code" ] && [ "$kind" = "missing" ]; }; then
         # /tags is returned in reverse-lexical ref order (not by date). Only trust
         # the fallback when the list is complete (fewer than 100 tags, one page)
         # and every version-looking tag shares one prefix; otherwise (e.g.
         # trezor-firmware: 100+ tags, core/ and secmon/ prefixes) a "highest tag"
         # would be wrong, so report unknown ("?|?") instead of a misleading tag.
-        body=$(gh_curl "https://api.github.com/repos/$repo/tags?per_page=100" 2>/dev/null || true)
+        raw=$(gh_curl_status "https://api.github.com/repos/$repo/tags?per_page=100" 2>/dev/null || true)
+        kind=$(github_response_kind "$raw")
+        body=$(github_response_body "$raw")
+        if [ "$kind" = "rate-limit" ] || [ "$kind" = "error" ]; then
+            if [ -n "${AUTH_TOKEN:-}" ] || [ "$kind" = "error" ]; then
+                echo "Error: GitHub API request failed for $repo." >&2
+                exit 1
+            fi
+            echo "?|?"
+            return
+        fi
         tag=""
         if [ "$(echo "$body" | jq -r 'if type=="array" then length else 100 end' 2>/dev/null)" -lt 100 ] 2>/dev/null; then
             local vtags
@@ -148,7 +170,17 @@ get_release() {
             commit_url=$(echo "$body" | jq -r --arg t "$tag" '(if type=="array" then .[] else empty end) | select(.name==$t) | .commit.url // empty' 2>/dev/null | head -1 || true)
             date=""
             if [ -n "$commit_url" ]; then
-                date=$(gh_curl "$commit_url" 2>/dev/null | jq -r '(.commit.committer.date // empty) | .[0:10]' 2>/dev/null || true)
+                raw=$(gh_curl_status "$commit_url" 2>/dev/null || true)
+                kind=$(github_response_kind "$raw")
+                if [ "$kind" = "rate-limit" ] || [ "$kind" = "error" ]; then
+                    if [ -n "${AUTH_TOKEN:-}" ] || [ "$kind" = "error" ]; then
+                        echo "Error: GitHub API request failed for $repo." >&2
+                        exit 1
+                    fi
+                else
+                    q=$(github_response_body "$raw")
+                    date=$(printf '%s' "$q" | jq -r '(.commit.committer.date // empty) | .[0:10]' 2>/dev/null || true)
+                fi
             fi
             echo "${tag}|${date:-?}"
             return
@@ -204,30 +236,41 @@ for i in "${!REPOS[@]}"; do
     LICENSE="?"; ARCHIVED="?"; PUSHED_AT="?"; RELEASE="?|?"
     API_OK=true
     REPO_URL="https://api.github.com/repos/$REPO"
-    REPO_RESPONSE=$(gh_curl "$REPO_URL" 2>/dev/null || true)
-    if echo "$REPO_RESPONSE" | grep -q "API rate limit exceeded"; then
-        API_OK=false
-        if [ -n "$AUTH_TOKEN" ]; then
-            echo "Error: GitHub API rate limit exceeded. Set GITHUB_TOKEN." >&2
+    REPO_RESPONSE=$(gh_curl_status "$REPO_URL" 2>/dev/null || true)
+    RESPONSE_KIND=$(github_response_kind "$REPO_RESPONSE")
+    REPO_BODY=$(github_response_body "$REPO_RESPONSE")
+    case "$RESPONSE_KIND" in
+        rate-limit)
+            API_OK=false
+            if [ -n "$AUTH_TOKEN" ]; then
+                echo "Error: GitHub API rate limit exceeded. Set GITHUB_TOKEN." >&2
+                exit 1
+            fi
+            STAR_RAW=$(curl -s "https://r.jina.ai/http://github.com/$REPO" 2>/dev/null | grep -m1 "Star " | sed -n 's/.*Star[[:space:]]\{1,\}\([0-9][0-9.,kKmM]*\).*/\1/p' || true)
+            ISSUE_RAW=$(curl -s "https://r.jina.ai/http://github.com/$REPO/issues?q=is%3Aissue+is%3Aopen" 2>/dev/null | grep -m1 "Open[[:space:]]\{1,\}[0-9]" | sed -n 's/.*Open[[:space:]]\{1,\}\([0-9][0-9.,kKmM]*\).*/\1/p' || true)
+            STARS=$(normalize_count "$STAR_RAW")
+            ISSUES=$(normalize_count "$ISSUE_RAW")
+            ;;
+        missing)
+            API_OK=false
+            STARS="?"
+            ISSUES="?"
+            ;;
+        error)
+            echo "Error: GitHub API request failed for $REPO." >&2
             exit 1
-        fi
-        STAR_RAW=$(curl -s "https://r.jina.ai/http://github.com/$REPO" 2>/dev/null | grep -m1 "Star " | sed -n 's/.*Star[[:space:]]\{1,\}\([0-9][0-9.,kKmM]*\).*/\1/p' || true)
-        ISSUE_RAW=$(curl -s "https://r.jina.ai/http://github.com/$REPO/issues?q=is%3Aissue+is%3Aopen" 2>/dev/null | grep -m1 "Open[[:space:]]\{1,\}[0-9]" | sed -n 's/.*Open[[:space:]]\{1,\}\([0-9][0-9.,kKmM]*\).*/\1/p' || true)
-        STARS=$(normalize_count "$STAR_RAW")
-        ISSUES=$(normalize_count "$ISSUE_RAW")
-    elif [ -n "$AUTH_TOKEN" ]; then
-        STARS=$(echo "$REPO_RESPONSE" | jq -r '.stargazers_count // "?"' 2>/dev/null || true)
-        ISSUES=$(echo "$REPO_RESPONSE" | jq -r '.open_issues_count // "?"' 2>/dev/null || true)
-    else
-        STARS=$(echo "$REPO_RESPONSE" | jq -r '.stargazers_count // "?"' 2>/dev/null || true)
-        ISSUES=$(echo "$REPO_RESPONSE" | jq -r '.open_issues_count // "?"' 2>/dev/null || true)
-    fi
+            ;;
+        *)
+            STARS=$(printf '%s' "$REPO_BODY" | jq -r '.stargazers_count // "?"' 2>/dev/null || true)
+            ISSUES=$(printf '%s' "$REPO_BODY" | jq -r '.open_issues_count // "?"' 2>/dev/null || true)
+            ;;
+    esac
     if [ -z "$STARS" ]; then STARS="?"; fi
     if [ -z "$ISSUES" ]; then ISSUES="?"; fi
     if [ "$API_OK" = "true" ]; then
-        LICENSE=$(echo "$REPO_RESPONSE" | jq -r '.license.spdx_id // "NONE"' 2>/dev/null || echo "?")
-        ARCHIVED=$(echo "$REPO_RESPONSE" | jq -r '(.archived | if . == null then "?" else tostring end)' 2>/dev/null || echo "?")
-        PUSHED_AT=$(echo "$REPO_RESPONSE" | jq -r '(.pushed_at // "?") | .[0:10]' 2>/dev/null || echo "?")
+        LICENSE=$(printf '%s' "$REPO_BODY" | jq -r '.license.spdx_id // "NONE"' 2>/dev/null || echo "?")
+        ARCHIVED=$(printf '%s' "$REPO_BODY" | jq -r '(.archived | if . == null then "?" else tostring end)' 2>/dev/null || echo "?")
+        PUSHED_AT=$(printf '%s' "$REPO_BODY" | jq -r '(.pushed_at // "?") | .[0:10]' 2>/dev/null || echo "?")
         if [ -z "$LICENSE" ]; then LICENSE="?"; fi
         if [ -z "$ARCHIVED" ]; then ARCHIVED="?"; fi
         if [ -z "$PUSHED_AT" ]; then PUSHED_AT="?"; fi
