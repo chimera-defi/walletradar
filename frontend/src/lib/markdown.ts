@@ -240,6 +240,34 @@ export function extractTableOfContents(content: string): { id: string; title: st
   return toc;
 }
 
+/** A glossary entry: a bold term line followed by its definition paragraph. */
+export interface DefinedTerm {
+  name: string;
+  description: string;
+}
+
+/** Extract bold-lead glossary entries so structured data always matches the rendered page. */
+export function extractDefinedTerms(content: string): DefinedTerm[] {
+  const terms: DefinedTerm[] = [];
+  const entries = Array.from(content.matchAll(/^\*\*(.+?)\*\*[ \t]*$/gm));
+
+  entries.forEach((match, index) => {
+    const name = match[1].trim();
+    const start = (match.index ?? 0) + match[0].length;
+    const end = entries[index + 1]?.index ?? content.length;
+    // Stop at the next heading so a term never swallows the following section.
+    const body = content.slice(start, end).split(/^#{1,6}\s/m)[0];
+    const description = body
+      .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+      .replace(/[*_`]/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (name && description) terms.push({ name, description });
+  });
+
+  return terms;
+}
+
 // Get statistics from the markdown content
 export function getWalletStats(documents: MarkdownDocument[]): {
   softwareWallets: number;

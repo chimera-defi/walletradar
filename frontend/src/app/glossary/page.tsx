@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
-import { getGlossaryDocument } from '@/lib/markdown';
+import { extractDefinedTerms, getGlossaryDocument } from '@/lib/markdown';
 import { EnhancedMarkdownRenderer } from '@/components/EnhancedMarkdownRenderer';
 import { optimizeMetaDescription, generateBreadcrumbSchema, serializeJsonLd } from '@/lib/seo';
 import { brand } from '@/lib/brand';
@@ -13,7 +13,17 @@ export const metadata: Metadata = {
 
 export default function GlossaryPage() {
   const doc = getGlossaryDocument();
-  const description = optimizeMetaDescription(doc?.description || 'Definitions of key wallet and crypto terms.');
+
+  if (!doc) {
+    return (
+      <div className="container mx-auto px-4 py-10">
+        <h1 className="text-3xl font-bold text-foreground">Glossary</h1>
+        <p className="text-muted-foreground mt-4">Glossary not found.</p>
+      </div>
+    );
+  }
+
+  const description = optimizeMetaDescription(doc.description || 'Definitions of key wallet and crypto terms.');
 
   const breadcrumbSchema = generateBreadcrumbSchema([
     { label: 'Home', href: '/' },
@@ -26,30 +36,12 @@ export default function GlossaryPage() {
     name: `${brand.displayName} Glossary`,
     description,
     url: `${brand.baseUrl}/glossary/`,
-    hasDefinedTerm: [
-      { '@type': 'DefinedTerm', name: 'EOA', description: 'Externally Owned Account controlled by a private key.' },
-      { '@type': 'DefinedTerm', name: 'Account Abstraction', description: 'Smart contract wallets enabling batch transactions and gas sponsorship.' },
-      { '@type': 'DefinedTerm', name: 'EIP-7702', description: 'Allows EOAs to temporarily act like smart contract accounts for batched actions.' },
-      { '@type': 'DefinedTerm', name: 'Multi-sig', description: 'Wallets that require multiple approvals to move funds.' },
-      { '@type': 'DefinedTerm', name: 'Transaction Simulation', description: 'Preview of transaction effects before signing.' },
-      { '@type': 'DefinedTerm', name: 'Scam/Phishing Detection', description: 'Warnings about suspicious contracts or approvals.' },
-      { '@type': 'DefinedTerm', name: 'Hardware Wallet', description: 'Dedicated device that stores keys offline.' },
-      { '@type': 'DefinedTerm', name: 'Software Wallet', description: 'Wallet that stores keys in software (mobile/browser).' },
-      { '@type': 'DefinedTerm', name: 'On-ramp', description: 'Service converting fiat to crypto.' },
-      { '@type': 'DefinedTerm', name: 'Off-ramp', description: 'Service converting crypto to fiat.' },
-      { '@type': 'DefinedTerm', name: 'Canonical URL', description: 'Primary URL search engines should index.' },
-      { '@type': 'DefinedTerm', name: 'JSON-LD', description: 'Structured data format used for SEO schemas.' },
-    ],
+    hasDefinedTerm: extractDefinedTerms(doc.content).map(({ name, description: termDescription }) => ({
+      '@type': 'DefinedTerm',
+      name,
+      description: termDescription,
+    })),
   };
-
-  if (!doc) {
-    return (
-      <div className="container mx-auto px-4 py-10">
-        <h1 className="text-3xl font-bold text-foreground">Glossary</h1>
-        <p className="text-muted-foreground mt-4">Glossary not found.</p>
-      </div>
-    );
-  }
 
   return (
     <>

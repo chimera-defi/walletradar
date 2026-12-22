@@ -8,6 +8,7 @@ import {
   getSocialShareUrls,
   calculateReadingTime,
   formatReadingTime,
+  formatArticleDate,
   optimizeMetaDescription,
   extractFAQsFromMarkdown,
   generateBreadcrumbSchema,
@@ -50,6 +51,14 @@ describe('calculateReadingTime / formatReadingTime', () => {
   it('formats minutes as "N min read"', () => {
     expect(formatReadingTime(1)).toBe('1 min read');
     expect(formatReadingTime(5)).toBe('5 min read');
+  });
+});
+
+describe('formatArticleDate', () => {
+  it('keeps the calendar day for date-only strings and returns unparseable values unchanged', () => {
+    expect(formatArticleDate('2026-01-15')).toBe('Jan 15, 2026');
+    expect(formatArticleDate('2026-12-05')).toBe('Dec 5, 2026');
+    expect(formatArticleDate('not-a-date')).toBe('not-a-date');
   });
 });
 

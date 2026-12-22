@@ -39,6 +39,28 @@ describe('extractTableOfContents', () => {
   });
 });
 
+describe('extractDefinedTerms', () => {
+  it('reads bold-lead entries, strips inline markdown and stops at the next heading', () => {
+    const content = [
+      '# Glossary',
+      'Intro line.',
+      '## Terms',
+      '**EOA (Externally Owned Account)**  ',
+      'Standard address controlled by a [private key](https://example.com).',
+      '',
+      '**Multi-sig**  ',
+      'Requires `several` approvals.',
+      '## Notes',
+      'Trailing section.',
+    ].join('\n');
+
+    expect(md.extractDefinedTerms(content)).toEqual([
+      { name: 'EOA (Externally Owned Account)', description: 'Standard address controlled by a private key.' },
+      { name: 'Multi-sig', description: 'Requires several approvals.' },
+    ]);
+  });
+});
+
 describe('document lookups', () => {
   it('loads configured docs with slugs in order and finds them by slug', () => {
     const docs = md.getAllDocuments();

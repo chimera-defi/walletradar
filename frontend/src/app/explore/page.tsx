@@ -100,7 +100,7 @@ export default async function ExplorePage() {
           />
         </div>
         <div className="mt-4">
-          {chainStats ? (
+          {chainStats && chainStats.topChains.length > 0 ? (
             <div className="flex flex-wrap gap-4 text-sm">
               <div className="px-3 py-1.5 bg-card/70 border border-border rounded-lg">
                 <span className="text-muted-foreground">Data Updated:</span>{' '}
