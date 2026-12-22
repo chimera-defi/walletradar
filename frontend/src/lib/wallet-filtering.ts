@@ -233,9 +233,14 @@ export function filterCryptoCards(
       return false;
     }
 
-    // Region filter
-    if (filters.region?.length && !card.regionCodes.some(code => filters.region!.includes(code))) {
-      return false;
+    // Region filter: US eligibility is explicit, never inferred from a region flag.
+    if (filters.region?.length) {
+      const matchesRegion = filters.region.some(code => (
+        code === 'US'
+          ? (card.usAvailability !== undefined ? card.usAvailability === 'supported' : card.regionCodes.includes('US'))
+          : card.regionCodes.includes(code)
+      ));
+      if (!matchesRegion) return false;
     }
 
     // Business support filter

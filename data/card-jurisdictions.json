@@ -1,0 +1,198 @@
+{
+  "schema_version": 1,
+  "note": "Explicit US jurisdiction status per card id, from the CRYPTO_CARDS.md Region column, US-Available Cards note and card details. statuses: supported (new US applicants), excluded (explicitly not offered to US), paused (US signups explicitly paused), unknown (not confirmed; never eligible). Absent or unknown is not eligible.",
+  "cards": {
+    "ethena-pay": {
+      "US": "excluded"
+    },
+    "bleap": {
+      "US": "excluded"
+    },
+    "etherfi-cash": {
+      "US": "supported"
+    },
+    "gemini-card": {
+      "US": "supported"
+    },
+    "okx-card": {
+      "US": "excluded"
+    },
+    "toonpay-card": {
+      "US": "unknown"
+    },
+    "metamask-card": {
+      "US": "paused"
+    },
+    "plasma-one": {
+      "US": "excluded"
+    },
+    "avici-money": {
+      "US": "unknown"
+    },
+    "bitget-wallet-card": {
+      "US": "excluded"
+    },
+    "kraken-card": {
+      "US": "supported"
+    },
+    "payy": {
+      "US": "unknown"
+    },
+    "crypto-com-visa": {
+      "US": "supported"
+    },
+    "bitpanda-card": {
+      "US": "excluded"
+    },
+    "lava-card": {
+      "US": "unknown"
+    },
+    "mexc-global-card": {
+      "US": "excluded"
+    },
+    "fuse-wallet-card": {
+      "US": "supported"
+    },
+    "redotpay": {
+      "US": "excluded"
+    },
+    "meow-card": {
+      "US": "supported"
+    },
+    "plutus-card": {
+      "US": "excluded"
+    },
+    "revolut-crypto": {
+      "US": "supported"
+    },
+    "jupiter-card": {
+      "US": "supported"
+    },
+    "nexo-card": {
+      "US": "excluded"
+    },
+    "tria": {
+      "US": "unknown"
+    },
+    "tuyo": {
+      "US": "supported"
+    },
+    "wirex-card": {
+      "US": "supported"
+    },
+    "coca": {
+      "US": "excluded"
+    },
+    "thorwallet": {
+      "US": "unknown"
+    },
+    "coinbase-card": {
+      "US": "supported"
+    },
+    "bybit-card": {
+      "US": "unknown"
+    },
+    "shakepay-card": {
+      "US": "excluded"
+    },
+    "slash-platinum-card": {
+      "US": "supported"
+    },
+    "uphold-card": {
+      "US": "supported"
+    },
+    "hi-card": {
+      "US": "supported"
+    },
+    "solflare-card": {
+      "US": "excluded"
+    },
+    "kast": {
+      "US": "unknown"
+    },
+    "kucard": {
+      "US": "excluded"
+    },
+    "wayex-au": {
+      "US": "excluded"
+    },
+    "binance-card": {
+      "US": "excluded"
+    },
+    "fold-card": {
+      "US": "supported"
+    },
+    "reap": {
+      "US": "unknown"
+    },
+    "square-credit-card-bitcoin-rewards": {
+      "US": "unknown"
+    },
+    "bitpay-card": {
+      "US": "unknown"
+    },
+    "wayex-usd": {
+      "US": "supported"
+    },
+    "coinjar-card": {
+      "US": "excluded"
+    },
+    "ledger-cl-card": {
+      "US": "supported"
+    },
+    "swissborg-card": {
+      "US": "excluded"
+    },
+    "tangem-pay": {
+      "US": "supported"
+    },
+    "amp-pay-black-card": {
+      "US": "unknown"
+    },
+    "gate-card-visa-intl": {
+      "US": "unknown"
+    },
+    "oobit": {
+      "US": "unknown"
+    },
+    "pionex-card": {
+      "US": "unknown"
+    },
+    "gate-us-card": {
+      "US": "supported"
+    },
+    "xplace-platinum": {
+      "US": "unknown"
+    },
+    "kontigo": {
+      "US": "unknown"
+    },
+    "nummus-wallet-card": {
+      "US": "unknown"
+    },
+    "deblock": {
+      "US": "excluded"
+    },
+    "ready-card": {
+      "US": "excluded"
+    },
+    "phantom-cash-card": {
+      "US": "supported"
+    },
+    "orbi-card": {
+      "US": "excluded"
+    },
+    "spendly": {
+      "US": "unknown"
+    },
+    "1inch-card": {
+      "US": "excluded"
+    },
+    "gnosis-pay": {
+      "US": "excluded"
+    },
+    "cypher-card": {
+      "US": "unknown"
+    }
+  }
+}

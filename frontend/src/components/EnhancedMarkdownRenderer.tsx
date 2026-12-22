@@ -780,11 +780,12 @@ function SearchableTable({ tableContent, title, productLinks, wideTables = false
                               components={{
                                 p: ({ children }) => <>{children}</>,
                                 img: ({ src, alt, title, width, height }) => {
-                                  if (typeof src !== 'string' || !src.startsWith('/') || src.startsWith('//')) return null;
-                                  const label = alt || title || CHAIN_ICONS.find(icon => icon.src === src)?.alt
-                                    || src.split('/').pop()?.split('.')[0] || '';
+                                  const safeSrc = safeMarkdownImageSrc(src);
+                                  if (!safeSrc) return null;
+                                  const label = alt || title || CHAIN_ICONS.find(icon => icon.src === safeSrc)?.alt
+                                    || safeSrc.split('/').pop()?.split('.')[0] || '';
                                   const size = Number(width) || 16;
-                                  return <Image src={src} alt={label} title={title} width={size}
+                                  return <Image src={safeSrc} alt={label} title={title} width={size}
                                     height={Number(height) || size} unoptimized className="inline-block" />;
                                 },
                                 a: productLinks && cellIndex === 0 ? ProductCellAnchor : MarkdownAnchor,
