@@ -103,6 +103,13 @@ describe('estimateEarnings', () => {
     expect(estimateEarnings(tiered, { monthlySpend: 1000, foreignSharePct: 0 })).toMatchObject({ best: 120, conservative: -120 });
     expect(estimateEarnings(tiered, { monthlySpend: 10000, foreignSharePct: 0 })).toMatchObject({ best: 2040, conservative: 1200 });
   });
+  it('applies stated first-spend thresholds and monthly caps to best and conservative figures', () => {
+    const first = { ...card, bestFor: '2% on first $500/mo' };
+    expect(estimateEarnings(first, { monthlySpend: 1000, foreignSharePct: 0 })).toMatchObject({ kind: 'range', best: 120, conservative: 120 });
+    expect(estimateEarnings(first, { monthlySpend: 200, foreignSharePct: 0 })).toMatchObject({ kind: 'range', best: 48, conservative: 48 });
+    const capped = { ...card, cashBack: 'Up to 5% (1% base)', bestFor: 'monthly caps $50-$100' };
+    expect(estimateEarnings(capped, { monthlySpend: 10000, foreignSharePct: 0 })).toMatchObject({ kind: 'range', best: 1200, conservative: 600 });
+  });
   it('pairs an annual paid tier and applies its stated spend threshold', () => {
     const tiered = { ...card, cashBack: '1-3%', annualFee: '$0-$199/yr', bestFor: 'Virtual 1% free, metal 3% at $199/yr on first $10,000/yr, then 1%' };
     expect(estimateEarnings(tiered, { monthlySpend: 1000, foreignSharePct: 0 })).toMatchObject({ kind: 'range', best: 121, conservative: 120 });
@@ -148,15 +155,15 @@ describe('minimum rate disclosure', () => {
 });
 
 describe('real CRYPTO_CARDS.md cells', () => {
-  it('keeps 9 estimates at the default inputs (rows with stated caps, tiers or category rates are not computed)', async () => {
+  it('keeps 10 estimates at the default inputs (incomplete caps, tiers or category rates are not computed)', async () => {
     const cwd = vi.spyOn(process, 'cwd').mockReturnValue(path.resolve(__dirname, '../frontend'));
     const { parseCryptoCards } = await import('../frontend/src/lib/wallet-data');
     cwd.mockRestore();
     const cards = parseCryptoCards(new Date('2026-12-11T00:00:00Z'));
     const input = { monthlySpend: 1000, foreignSharePct: 20 };
     const count = cards.filter(card => estimateEarnings(card, input).kind === 'range').length;
-    expect(count).toBe(9);
-    for (const id of ['ethena-pay', 'bleap', 'gemini-card', 'plasma-one', 'bitget-wallet-card', 'kraken-card', 'plutus-card', 'binance-card', 'lava-card']) {
+    expect(count).toBe(10);
+    for (const id of ['ethena-pay', 'bleap', 'plasma-one', 'bitget-wallet-card', 'kraken-card', 'plutus-card', 'binance-card', 'lava-card']) {
       expect(estimateEarnings(cards.find(c => c.id === id)!, input).kind, id).toBe('uncomputable');
     }
     const reason = (id: string) => estimateEarnings(cards.find(c => c.id === id)!, input);
@@ -176,6 +183,8 @@ describe('real CRYPTO_CARDS.md cells', () => {
     const metaMask = cards.find(c => c.id === 'metamask-card');
     expect(metaMask && estimateEarnings(metaMask, { monthlySpend: 1000, foreignSharePct: 0 }))
       .toMatchObject({ kind: 'range', best: 121, conservative: 120 });
+    expect(estimateEarnings(cards.find(c => c.id === 'gemini-card')!, input))
+      .toMatchObject({ kind: 'range', best: 228, conservative: 120 });
   });
   it('a blank cell is unknown, never a zero rate', () => {
     expect(estimateEarnings({ status: 'active', cashBack: 'TBD', annualFee: '$0', fxFee: '0%' }, { monthlySpend: 1000, foreignSharePct: 0 }).kind).toBe('uncomputable');

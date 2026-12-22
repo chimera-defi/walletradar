@@ -114,6 +114,55 @@ interface EarningsCard {
   bestFor?: string;
 }
 
+interface SpendThreshold {
+  text: string;
+  minYearly: number;
+  maxYearly: number;
+  fallback: number | null;
+}
+
+interface RewardCap {
+  text: string;
+  minYearly: number;
+  maxYearly: number;
+}
+
+const parseAmount = (s: string) => Number(s.replace(/,/g, ''));
+const periodMonths = (p?: string) => (p && /^y/i.test(p) ? 1 : 12);
+
+function parseSpendThreshold(text: string): SpendThreshold | null {
+  const m = /\b(?:on\s+(?:the\s+)?)?first\s+\$([\d,]+(?:\.\d+)?)(?:\s*-\s*\$?([\d,]+(?:\.\d+)?))?(?:\s+of\s+spend)?\s*\/\s*(mo|month|yr|year)\b(?:\s*,?\s*(?:and\s+)?then\s+(\d+(?:\.\d+)?)%)?/i.exec(text);
+  if (!m) return null;
+  const mult = periodMonths(m[3]);
+  const low = parseAmount(m[1]);
+  const high = m[2] ? parseAmount(m[2]) : low;
+  return {
+    text: m[0],
+    minYearly: Math.min(low, high) * mult,
+    maxYearly: Math.max(low, high) * mult,
+    fallback: m[4] ? Number(m[4]) : null,
+  };
+}
+
+function parseRewardCap(text: string): RewardCap | null {
+  let m = /(?:cashback|rewards?)\s+capped\s+at\s+\$([\d,]+(?:\.\d+)?)(?:\s*-\s*\$?([\d,]+(?:\.\d+)?))?\s*\/\s*(mo|month|yr|year)\b/i.exec(text);
+  if (!m) {
+    m = /monthly\s+caps?\s*(?:of|is|at)?\s*\$([\d,]+(?:\.\d+)?)(?:\s*-\s*\$?([\d,]+(?:\.\d+)?))?(?:\s*\/\s*(mo|month|yr|year)|\s+per\s+(mo|month|yr|year))?/i.exec(text);
+  }
+  if (!m) {
+    m = /\$([\d,]+(?:\.\d+)?)(?:\s*-\s*\$?([\d,]+(?:\.\d+)?))?\s*(?:\/\s*(mo|month|yr|year)|per\s+(mo|month|yr|year))?\s+monthly\s+cap\b/i.exec(text);
+  }
+  if (!m) return null;
+  const mult = periodMonths(m[3] ?? m[4]);
+  const low = parseAmount(m[1]);
+  const high = m[2] ? parseAmount(m[2]) : low;
+  return {
+    text: m[0],
+    minYearly: Math.min(low, high) * mult,
+    maxYearly: Math.max(low, high) * mult,
+  };
+}
+
 export function estimateEarnings(card: EarningsCard, input: EarningsInput): EarningsEstimate {
   if (card.status === 'inactive') return { kind: 'none', reason: 'Discontinued' };
   if (card.applicationStatus === 'closed') return { kind: 'none', reason: card.estimateBlock ?? 'New signups closed' };
@@ -129,50 +178,58 @@ export function estimateEarnings(card: EarningsCard, input: EarningsInput): Earn
   // Explicit two-tier wording pairs each rate with its actual plan fee, monthly or yearly.
   const plans = /(?:\b[\w-]+\s+)?(\d+(?:\.\d+)?)%\s+free,\s*(?:\b[\w-]+\s+)?(\d+(?:\.\d+)?)%\s+at\s+\$(\d+(?:\.\d+)?)\s*\/\s*(mo|yr)/i.exec(terms);
   const planFeeYearly = plans ? Number(plans[3]) * (plans[4].toLowerCase() === 'mo' ? 12 : 1) : null;
-  const afterPlans = plans ? terms.slice(plans.index + plans[0].length) : '';
-  const spendTier = plans
-    ? /^\s*(?:,|;)?\s*on\s+first\s+\$([\d,]+(?:\.\d+)?)\s*\/\s*(mo|yr)\s*,?\s+then\s+(\d+(?:\.\d+)?)%/i.exec(afterPlans)
-    : null;
-  const termsWithoutSpendTier = spendTier ? terms.replace(spendTier[0], '') : terms;
-  const cap = /(?:cashback|rewards?)\s+capped\s+at\s+\$(\d+(?:\.\d+)?)\s*\/\s*(mo|yr)/i.exec(terms);
-  if (/\b(?:on|per|first)\s+\$\d/i.test(termsWithoutSpendTier)) {
+  const threshold = parseSpendThreshold(terms);
+  const cap = parseRewardCap(terms);
+
+  let rest = terms;
+  for (const matched of [plans?.[0], threshold?.text, cap?.text]) {
+    if (matched) rest = rest.replace(matched, ' ');
+  }
+  if (/\b(?:on|per|first)\s+\$\d/i.test(rest)) {
     return { kind: 'uncomputable', reason: 'Cashback spend conditions are incomplete' };
   }
-  const hasConditions = /\b(?:cap(?:ped|s)?|tiers?|tiered|stak\w*|M-Score|limit\w*|categor\w*|bands?|holdings?|upgrade)\b|\bmax\s+\$|\b(?:on|per|first)\s+\$\d/i.test(terms);
-  if ((hasConditions && !plans && !cap) || (/\b(?:tiers?|tiered)\b/i.test(terms) && !plans) ||
-      /\b(?:stak\w*|M-Score|limit\w*)\b|\bmax\s+\$/i.test(terms) || /\*/.test(card.cashBack)) {
+  if (cap && /\bcap(?:ped|s)?\b/i.test(rest)) {
+    return { kind: 'uncomputable', reason: 'Cashback cap is incomplete' };
+  }
+  const categorySatisfied = /\bcategor\w*/i.test(rest) && threshold !== null &&
+    threshold.fallback !== null && rate.min !== null && rate.min === threshold.fallback;
+  const conditionText = categorySatisfied ? rest.replace(/\bcategor\w*/gi, ' ') : rest;
+  const hasConditions = /\b(?:cap(?:ped|s)?|tiers?|tiered|stak\w*|M-Score|limit\w*|categor\w*|bands?|holdings?|upgrade)\b|\bmax\s+\$|\b(?:on|per|first)\s+\$\d/i.test(conditionText);
+  if (hasConditions || (/\b(?:tiers?|tiered)\b/i.test(conditionText) && !plans) ||
+      /\b(?:stak\w*|M-Score|limit\w*)\b|\bmax\s+\$/i.test(conditionText) || /\*/.test(card.cashBack)) {
     return { kind: 'uncomputable', reason: 'Cashback caps or tier requirements are incomplete' };
   }
   if (plans && (Number(plans[1]) !== rate.min || Number(plans[2]) !== rate.max ||
       fee.min !== 0 || planFeeYearly === null || Math.abs(fee.max - planFeeYearly) > 0.001 ||
-      (spendTier && Number(spendTier[3]) >= Number(plans[2])))) {
+      (threshold && (threshold.fallback === null || threshold.fallback >= Number(plans[2]))))) {
     return { kind: 'uncomputable', reason: 'Cashback and fee tiers do not match' };
-  }
-  // A cap must be a USD reward cap with an explicit period. Other cap wording is ambiguous.
-  if (/\bcap(?:ped|s)?\b/i.test(terms) && (!cap || (terms.match(/\bcap(?:ped|s)?\b/gi) || []).length !== 1)) {
-    return { kind: 'uncomputable', reason: 'Cashback cap is incomplete' };
   }
   const yearly = Math.max(0, input.monthlySpend) * 12;
   const foreign = yearly * Math.min(100, Math.max(0, input.foreignSharePct)) / 100;
-  const capReward = (gross: number) =>
-    cap ? Math.min(gross, Number(cap[1]) * (cap[2].toLowerCase() === 'mo' ? 12 : 1)) : gross;
-  const reward = (pct: number) => capReward(yearly * pct / 100);
-  const paidPlanReward = (pct: number) => {
-    if (!spendTier) return reward(pct);
-    const fallbackPct = Number(spendTier[3]);
-    const spendCapYearly = Number(spendTier[1].replace(/,/g, '')) * (spendTier[2].toLowerCase() === 'mo' ? 12 : 1);
-    return capReward(yearly * fallbackPct / 100 + Math.min(yearly, spendCapYearly) * (pct - fallbackPct) / 100);
+  const rewardFor = (pct: number, bestCase: boolean) => {
+    let gross = yearly * pct / 100;
+    if (threshold) {
+      const limit = bestCase ? threshold.maxYearly : threshold.minYearly;
+      const eligible = Math.min(yearly, limit);
+      gross = eligible * pct / 100 + Math.max(0, yearly - eligible) * (threshold.fallback ?? 0) / 100;
+    }
+    if (cap) gross = Math.min(gross, bestCase ? cap.maxYearly : cap.minYearly);
+    return gross;
   };
-  const tierValues = plans && planFeeYearly !== null
-    ? [reward(Number(plans[1])), paidPlanReward(Number(plans[2])) - planFeeYearly]
-    : [reward(rate.max) - fee.min, reward(rate.min ?? 0) - fee.max];
-  const best = Math.max(...tierValues) - foreign * fx.min / 100;
-  const conservative = Math.min(...tierValues) - foreign * fx.max / 100;
+  const minRate = rate.min ?? threshold?.fallback ?? 0;
+  const bestValues = plans && planFeeYearly !== null
+    ? [rewardFor(Number(plans[1]), true), rewardFor(Number(plans[2]), true) - planFeeYearly]
+    : [rewardFor(rate.max, true) - fee.min];
+  const conservativeValues = plans && planFeeYearly !== null
+    ? [rewardFor(Number(plans[1]), false), rewardFor(Number(plans[2]), false) - planFeeYearly]
+    : [rewardFor(minRate, false) - fee.max];
+  const best = Math.max(...bestValues) - foreign * fx.min / 100;
+  const conservative = Math.min(...conservativeValues) - foreign * fx.max / 100;
   return {
     kind: 'range',
     best: Math.round(best),
     conservative: Math.round(conservative),
-    minRateUnstated: !plans && rate.min === null,
+    minRateUnstated: !plans && rate.min === null && threshold?.fallback == null,
     oneOffExcluded: fee.oneOffExcluded,
   };
 }
