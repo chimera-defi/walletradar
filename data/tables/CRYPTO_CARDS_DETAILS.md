@@ -5,7 +5,7 @@
 > **Source of truth note:** Current `Score` values are generated from the visible columns in [CRYPTO_CARDS.md](./CRYPTO_CARDS.md) via `scripts/sync_table_scores.js` (`2026-04-visible-columns-v3`). If a long-form section below mentions older rankings or manual bonuses, trust the main comparison table.
 
 <!-- GENERATED_CARDS_SNAPSHOT_START -->
-> **Current generated snapshot:** Ethena Pay (84, Non-US AVAX-cashback spend card (47 listed jurisdictions; EU coming soon); rate falls by monthly-spend band, 🟢), Bleap (83, MPC self-custodial wallet, Mastercard (custody labelled CeFi: issuing bank and card funding path not stated); rates above 1% apply to listed categories only, 🟢), EtherFi Cash (83, Core cashback uses progressive monthly bands; business and paid-tier terms differ, 🟢), and Gemini Card (79, Credit building; 4% is a category rate (gas, EV, transit) on the first $300 of spend/mo, then 1%, 🟢). Regenerated from [CRYPTO_CARDS.md](./CRYPTO_CARDS.md) by `scripts/sync_table_scores.js` using methodology `2026-04-visible-columns-v3`.
+> **Current generated snapshot:** Ethena Pay (84, Non-US AVAX-cashback spend card (47 listed jurisdictions; EU coming soon); rate falls by monthly-spend band, 🟢), Bleap (83, MPC self-custodial wallet, Mastercard (custody labelled CeFi: issuing bank and card funding path not stated); rates above 1% apply to listed categories only, 🟢), EtherFi Cash (83, Core cashback uses progressive monthly bands; business and paid-tier terms differ, 🟢), and Wirex Card (80, Wirex One card (official FAQ: "What is the Wirex Card?"); 0.5-8% USD cashback by portfolio-size + WPAY membership tier; no annual/monthly fee or subscription; 0% FX in 150+ countries; Visa/Mastercard virtual/physical and Visa Signature Metal; legacy Wirex app discontinued 2026-10-29 in most markets outside UK/El Salvador (status.wirexapp.com), 🟢). Regenerated from [CRYPTO_CARDS.md](./CRYPTO_CARDS.md) by `scripts/sync_table_scores.js` using methodology `2026-04-visible-columns-v3`.
 
 ### Current Top Rows (generated)
 | Rank | Card | Score | Best For | Rec |
@@ -13,11 +13,11 @@
 | 1 | **Ethena Pay** | 84 | Non-US AVAX-cashback spend card (47 listed jurisdictions; EU coming soon); rate falls by monthly-spend band | 🟢 |
 | 2 | **Bleap** | 83 | MPC self-custodial wallet, Mastercard (custody labelled CeFi: issuing bank and card funding path not stated); rates above 1% apply to listed categories only | 🟢 |
 | 3 | **EtherFi Cash** | 83 | Core cashback uses progressive monthly bands; business and paid-tier terms differ | 🟢 |
-| 4 | **Gemini Card** | 79 | Credit building; 4% is a category rate (gas, EV, transit) on the first $300 of spend/mo, then 1% | 🟢 |
-| 5 | **OKX Card** | 78 | OKX Pay EU users | 🟡 |
+| 4 | **Wirex Card** | 80 | Wirex One card (official FAQ: "What is the Wirex Card?"); 0.5-8% USD cashback by portfolio-size + WPAY membership tier; no annual/monthly fee or subscription; 0% FX in 150+ countries; Visa/Mastercard virtual/physical and Visa Signature Metal; legacy Wirex app discontinued 2026-10-29 in most markets outside UK/El Salvador (status.wirexapp.com) | 🟢 |
+| 5 | **Gemini Card** | 79 | Credit building; 4% is a category rate (gas, EV, transit) on the first $300 of spend/mo, then 1% | 🟢 |
 <!-- GENERATED_CARDS_SNAPSHOT_END -->
 
-**Last Updated:** 2026-12-12 ([ZePay provider submission](#market-sweep-2026-12-12); earlier market sweep: see [sweep log](#market-sweep-2026-10-17); re-check of issuer pages on 2026-10-15, see [Recheck log](#recheck-2026-10-15); earlier Oct 2026 issuer-source verification: see [Verification Log](#verification-log-october-2026). Custody: KAST, 1inch, Jupiter, CryptoSpend/Wayex, CoinJar, Spendly, Bitget Wallet Card, and Nummus Wallet Card are CeFi/card-platform; OKX Card is Exch because OKX Pay holds the balance.)
+**Last Updated:** 2026-12-22 ([market sweep 2026-12-22](#market-sweep-2026-12-22); earlier: [ZePay provider submission](#market-sweep-2026-12-12); [sweep log](#market-sweep-2026-10-17); re-check of issuer pages on 2026-10-15, see [Recheck log](#recheck-2026-10-15); earlier Oct 2026 issuer-source verification: see [Verification Log](#verification-log-october-2026). Custody: KAST, 1inch, Jupiter, CryptoSpend/Wayex, CoinJar, Spendly, Bitget Wallet Card, and Nummus Wallet Card are CeFi/card-platform; OKX Card is Exch because OKX Pay holds the balance.)
 
 ---
 
@@ -376,42 +376,44 @@ The Binance Card is a debit card linked to your Binance account. It pays BNB rew
 
 ### Wirex Card
 
-**Website:** [wirexapp.com](https://www.wirexapp.com/)
+**Website:** [Wirex One card](https://www.wirex.one/stablecoin-and-crypto-card); [Wirex One home](https://www.wirex.one); [Status](https://status.wirexapp.com/)
 
-**Overview:**
-The Wirex Card is a multi-crypto debit card. As of 2026-10-15 the issuer's page (wirex.one) advertises Wirex One: "up to 8% cashback in USD on every purchase", "Zero-fee FX and ATM worldwide" and availability in "130+ countries". Secondary reports (SpendNode, June 2026) say the older WXT rewards and paid subscription tiers were replaced by a WPAY-based membership. The wirex.one page did not state this, so the annual/monthly fee is shown as TBD.
+**Overview:** Fetched 2026-12-22. Wirex One is the current app and product; the official FAQ defines "the Wirex Card" as the card inside Wirex One. There is no separate current Wirex Card programme on wirex.one: the card is virtual or physical (Visa or Mastercard) and Visa Signature Metal, unlocked as membership grows. Wirex One is available in 130+ countries (home page) / card page says zero FX fees in 150+ countries. The legacy Wirex app was discontinued in most markets on 2026-10-29 11:00 UTC (status.wirexapp.com: affected regions are most markets worldwide excluding the UK and El Salvador, and Private service customers are excluded); legacy deposits, withdrawals, exchanges and card payments are disabled for affected customers, who should upgrade to Wirex One with the same email. The earlier EEA 2026-09-30 date was the prior status entry and is superseded.
 
-**Business Support:** ✅ Yes (Wirex Business accounts available)
+**Business Support:** ✅ Yes (Wirex Business accounts and corporate cards are linked from wirex.one).
 
 **Key Features:**
-- Multi-crypto support
-- Cryptoback™ rewards (up to 8%)
-- Global availability (varies by region)
-- Debit card
+- One current product: Wirex One, with the Wirex Card inside it (virtual/physical Visa or Mastercard, Visa Signature Metal)
+- Membership tiers: Base, Premium, Elite, Private, Bespoke; portfolio size and share held in WPAY both must meet thresholds, recalculated daily, no subscription fee or lock-up
+- Zero FX fees and fee-free ATM withdrawals worldwide (wirex.one home/card pages)
+- Apple Pay and Google Pay, 50% subscription rebates capped at the standard plan price
 
 **Rewards Structure:**
-- Up to 8% cashback, paid in USD (wirex.one, 2026-10-15). Older "Cryptoback" in WXT: superseded per secondary reports.
+- 0.5%-8% cashback in USD depending on membership tier; every eligible purchase earns between 0.5% and 8%, credited to the Rewards Balance on transaction clearance and redeemable (wirex.one card FAQ, 2026-12-22). Older "Cryptoback" in WXT and paid subscription tiers are superseded.
+- Subscription rebates: 50% refunded in USD monthly for eligible subscriptions (Uber One, ChatGPT Plus, Claude Pro, Perplexity Pro, Whoop, Bloomberg, Financial Times), capped at the standard plan price and tier-gated.
 
 **Fees:**
-- Annual / monthly fee: TBD (older table said €0-€29.99/mo; not stated on wirex.one)
-- Foreign Transaction Fee: 0% ("Zero-fee FX", wirex.one)
-- ATM: "fee-free ATM withdrawals worldwide" (wirex.one; limits not stated)
-- Cardano Card (issued by Wirex): was due to end 2026-10-31 as Wirex drops custody, per Altcoin Buzz 2026-10-13 quoting the card's official X account (secondary; X post not fetched)
+- Annual / monthly fee: $0 (no monthly fee, no annual charge, no subscription fee — wirex.one card page and FAQ)
+- Foreign Transaction Fee: 0% ("Zero FX Fees", wirex.one card page)
+- ATM: "fee-free ATM withdrawals worldwide" (wirex.one home page; limits not stated)
+- Legacy Cardano Card (issued by Wirex): was due to end 2026-10-31 as Wirex drops custody, per Altcoin Buzz 2026-10-13 quoting the card's official X account (secondary; X post not fetched)
+
+**Custody Model:** 📋 CeFi. wirex.one markets "Your money, your rules" but does not state that card-spend funds remain user-controlled until authorization; balances and card spend sit in the Wirex One account. The June 2026 self-custody evidence maps to Wirex One / Wirex BaaS marketing, not to a self-custodial card spend path.
 
 **Requirements:**
-- Wirex account
+- Wirex One account
 - KYC verification
-- Availability varies by region
+- Availability varies by jurisdiction; legacy app excluded UK, El Salvador and Private customers from the discontinuation
 
 **Best For:**
-- Multi-crypto users
-- Global users (where available)
-- Those wanting USD-denominated cashback
+- Wirex One users and those migrating from the discontinued legacy Wirex app
+- USD-denominated cashback by portfolio/WPAY membership tier
+- Global spending with 0% FX
 
 **Limitations:**
-- Availability varies by region
-- Requires Wirex account
-- Debit card (no credit building)
+- Availability varies by jurisdiction
+- Legacy Wirex app discontinued 2026-10-29 in most markets; upgrade to Wirex One required
+- Card annual/monthly fee and membership tiers depend on the Wirex One programme, not the legacy card
 
 ---
 
@@ -1427,13 +1429,52 @@ A one-time offer pays 10% of the first $5,000 qualifying spend, up to $500 once 
 
 ---
 
+### Kolo
+
+**Website:** [kolo.xyz](https://kolo.xyz); [Terms of Use](https://kolo.xyz/docs/terms-of-use) (updated 2026-07-01); [Bitcoin cashback page](https://promo.kolo.xyz/bitcoin-cashback/bitcoin-main/)
+
+Fetched 2026-12-22. Kolo is a crypto-funded card from Hardline Holding Limited (Kazakhstan), with Card Services provided in collaboration with Signify Holdings Inc (Rain). The Terms describe a non-custodial MPC wallet, but card services and card funding run through the Rain program; this row labels card-spend custody **📋 CeFi**. The main page says 160+/170+ countries, top up with crypto (BTC, ETH, USDC, and others), automatic conversion at payment, and Apple Pay / Google Pay support. The cashback page states 2% back in BTC on every card purchase, a free virtual Kolo Visa, no monthly fees, and low swap fees; the Terms set a 1% base fee for exchange/swap orders and say cashback rates, limits and the program itself may change or stop. Card annual fee and FX fee are not stated, so **TBD**.
+
+### Solid
+
+**Website:** [solid.xyz](https://www.solid.xyz); [What is the Solid Card](https://support.solid.xyz/articles/what-is-the-solid-card) (updated 2026-11-30)
+
+Fetched 2026-12-22. Free virtual Visa issued by Wirex, spending the Solid Wallet from a non-custodial smart account; available in 69 countries including the UK, every EU member state, and countries across Latin America, Africa, Asia, the Middle East and Australia. Cash is the default debit-like spend mode; Credit mode is live and borrows against Earn collateral; Smart is coming soon. Tiers: Core 3% back (first $500/mo, $50 monthly cap, free); Prime 4% (first $2,000/mo, $100 cap, $299/yr or 250K FUSE locked / $15,000 in Earn); Ultra 5% (first $4,000/mo, $200 cap, $1,199/yr or 1M FUSE / $75,000 in Earn); 1% applies above each monthly band, and Prime/Ultra add category boosts up to 10%/20%. Cashback is held 14 days and paid into Earn as soUSD or soEURC. No issuance or monthly fee; non-USD purchases from the dollar balance cost 1.5% (Core), 0.75% (Prime), 0% (Ultra); USD purchases and euro-balance euro purchases are free. Business support is not stated on the fetched card page (**⚠️**).
+
+### Pulsar Money
+
+**Website:** [pulsar.money](https://pulsar.money); [Help Centre](https://help.pulsar.money); [Cards & Payments](https://help.pulsar.money/en/collections/19824578-cards-payments)
+
+Fetched 2026-12-22. USD and EUR accounts funded 1:1 with USDT/USDC (USD) or EURC (EUR), no Pulsar funding fee; virtual Visa card with Apple Pay / Google Pay. The card spends the available USD or EUR balance (**📋 CeFi**), with 0% Pulsar FX fees for same-currency spending and 1% for cross-currency; direct ETH funding and ETH card spending are not supported yet. Up to 5% cashback is awarded as points at select merchants and redeemable into the USD balance; plans are Free, Pro and Ultra, but prices are not on the fetched page so annual fee is **TBD**. Crypto deposits are supported on EVM networks, Solana and TRON (including USDT on TRON). The page is Europe-focused and says global spending, but the full country list is not stated (**TBD**); the page markets a non-custodial wallet while card balances sit in the funded account, and states regulated services are provided by authorised providers under their own terms.
+
+### Peanut
+
+**Website:** [peanut.me/peanut-card](https://peanut.me/peanut-card); [Card Terms — International](https://peanut.me/en/card-terms-international) (effective 2026-07-14)
+
+Fetched 2026-12-22. Virtual Visa only (no physical card), spending the Peanut balance; no monthly or annual fees. Dollar purchases do not convert; other currencies convert at the Visa rate plus 1%, with no Peanut fee on top. The card page says card spending uses USDC held in a dedicated smart contract and funds can be added from the Peanut wallet; the International Card Terms name Third National as Issuer and Signify Holdings (Rain) as program sponsor, and describe a secured Account with collateral in a linked wallet, a security interest and liquidation on default. Peanut and the Issuer do not hold custody but can liquidate collateral, so the row is **🔐 Self** with that caveat; the Terms call it a secured credit Account (Type Credit). The International Terms exclude US citizens (US terms are separate) and limit use to personal, family or household use; country availability is not listed. Cashback and reward currency are not stated (**TBD**). Card applications require verification, at least $10 in Peanut balance, and approval.
+
+### Rizon
+
+**Website:** [getrizon.com/card](https://www.getrizon.com/card); [Spend page](https://www.getrizon.com/spend); [Fees and limits](https://www.getrizon.com/fees-and-limits)
+
+Fetched 2026-12-22. Rizon offers virtual, physical and (coming soon) metal Visa Platinum cards, with Apple Pay / Google Pay and ATM withdrawals. The card page says 2.5% cashback on every eligible dollar spent plus RizPoints on every swipe; the Spend page also says "up to 2.5% cashback". Rizon markets the wallet as non-custodial and says wallets are controlled solely by users (Privy infrastructure); card, smart-contract wallet and transfer services are provided by Signify Holdings Inc and Nimbus LLC (Rain), so the row is **🔐 Self** with Rain as the licensed service provider. Fees page: account maintenance free; card issuance/replacement price is "Check app for price" (no annual fee shown, so the annual fee and the issuance price stay **TBD**); USD card spend free; non-USD card spend 1.7% + $0.10 (1.02% with the Rizon Emerald subscription, advertised from $5.59/month); deposits, Rizon-user sends and limits free/no limit. The site footer restricts services to US and LATAM residents, while the card page claims 122+ countries supported and spending in 147+ countries; the country list is not published, so the row records both claims. Business support is linked in navigation but not stated on the card page (**⚠️**).
+
+
+### Solayer Pay
+
+**Website:** [solayer.org/product/solayer-pay](https://solayer.org/product/solayer-pay)
+
+Fetched 2026-12-22. Solayer Pay is a crypto-native Visa card that spends stablecoins directly from the wallet with on-chain settlement, available as virtual and physical cards, with Apple Pay / Google Pay and P2P transfers at 0% fees; the site says 45,000+ cardholders. The product page says it works globally at Visa merchants and mentions yield on eligible balances and a points system, but does not state card cashback or FX fee (the travel page states zero annual fees), issuer, supported-region list or business support; those stay **TBD** rather than using secondary snippets. An official @Solayer_Pay X post indexed in search says 2% cashback for everyone and 3% for new cardholders on the first $1,000, but the post was not fetched, so it is not applied.
+
+---
+
 ## Rewards Comparison
 
 ### Highest Cash Back Rates
 
 Headline maximums. Many require staking or tiers, and several are unverified (see [CRYPTO_CARDS.md](./CRYPTO_CARDS.md) for current figures).
 
-1. **Wirex Card** - Up to 8% (USD cashback; per wirex.one)
+1. **Wirex Card** - 0.5-8% (USD cashback by membership tier; per wirex.one)
 2. **Plasma One** - Up to 3% in XPL (1%, 2% and 3% tiers)
 3. **Gemini Card** - Up to 4%
 4. **Crypto.com Visa** - 0-4.5% by tier (issuer page, Oct 2026)
@@ -1603,9 +1644,9 @@ See the Foreign Fee column in [CRYPTO_CARDS.md](./CRYPTO_CARDS.md) (FX Fee).
 - **Notes:** Binance Business accounts available
 
 **Wirex Card**
-- **Website:** [wirexapp.com](https://www.wirexapp.com/)
+- **Website:** [wirex.one/stablecoin-and-crypto-card](https://www.wirex.one/stablecoin-and-crypto-card)
 - **Business Support:** ✅ Yes
-- **Notes:** Wirex Business accounts available
+- **Notes:** Wirex Business accounts and corporate cards available (Wirex One card inside Wirex One)
 
 **BitPay Card**
 - **Website:** [bitpay.com/card](https://bitpay.com/card)
@@ -1679,6 +1720,29 @@ See the Foreign Fee column in [CRYPTO_CARDS.md](./CRYPTO_CARDS.md) (FX Fee).
 - **Wayex (AU)** - prepaid Visa; recurring rewards TBD
 
 ---
+
+## Market sweep (2026-12-22)
+
+Issuer-page sweep for the new card rows; all access dates 2026-12-22 unless noted.
+
+**Added rows**
+
+| Card | What the issuer page says | Not stated / unverified | Source |
+|------|---------------------------|-------------------------|--------|
+| Kolo | Crypto-funded card via Rain; 160+/170+ countries claimed; top up with BTC/ETH/USDC/etc, auto-convert at payment, Apple/Google Pay; 2% BTC cashback, free virtual Visa, no monthly fees; Terms: 1% base exchange/swap fee, non-custodial MPC wallet | Card annual fee, FX fee, business support, country list | [kolo.xyz](https://kolo.xyz), [terms](https://kolo.xyz/docs/terms-of-use), [cashback](https://promo.kolo.xyz/bitcoin-cashback/bitcoin-main/) |
+| Solid | Free virtual Visa issued by Wirex; non-custodial smart account; 69 countries; Cash (default) and Credit modes; Core/Prime/Ultra 3/4/5% cashback with monthly caps $50/$100/$200 and first $500/$2,000/$4,000 then 1%; annual fees $0/$299/$1,199 (or FUSE lock / Earn); FX 1.5/0.75/0%; no issuance or monthly fee | Business support | [solid.xyz](https://www.solid.xyz), [Solid Card help](https://support.solid.xyz/articles/what-is-the-solid-card) |
+| Pulsar Money | USD/EUR accounts funded 1:1 with USDT/USDC/EURC; virtual Visa; card spends balance; 0% same-currency, 1% cross-currency FX; up to 5% cashback as points at select merchants, redeemable USD; Free/Pro/Ultra plans; Apple/Google Pay; EVM/Solana/TRON deposits | Annual fee/plans pricing, full country list, business support | [pulsar.money](https://pulsar.money), [help centre](https://help.pulsar.money) |
+| Peanut | Virtual Visa only; $0 monthly/annual; USD purchases no conversion, other currencies Visa rate +1%, international terms add 1% cross-border (up to 2%); USDC smart-contract balance; International Terms: Issuer Third National, sponsor Rain, secured Account with collateral, non-custodial with security interest/liquidation, personal use, excludes US citizens (US terms separate) | Cashback/reward currency, country list, business support | [peanut.me/peanut-card](https://peanut.me/peanut-card), [International Card Terms](https://peanut.me/en/card-terms-international) |
+| Rizon | Virtual/physical Visa Platinum cards (metal coming soon); non-custodial wallet, card services via Rain; 2.5% cashback + RizPoints; account maintenance free, issuance priced in app; USD spend free, non-USD 1.7% + $0.10 (1.02% with Emerald); 122+ countries supported claimed; site footer says US/LATAM | Issuance price, full country list, business support, annual fee confirmation | [getrizon.com/card](https://www.getrizon.com/card), [fees](https://www.getrizon.com/fees-and-limits), [spend](https://www.getrizon.com/spend) |
+| Solayer Pay | Crypto-native Visa card; spend stablecoins directly from wallet with on-chain settlement; virtual and physical cards; Apple/Google Pay; 0% P2P fees; 45,000+ cardholders; global Visa acceptance claimed | Cashback, FX fee, issuer, region list, business support ($0 annual fee per solayer.org/solayer-travel); official X post snippet (2%/3% intro) not fetched | [solayer.org/product/solayer-pay](https://solayer.org/product/solayer-pay) |
+
+**Changed rows**
+
+| Card | Change | Source |
+|------|--------|--------|
+| Wirex Card | Settled Wirex Card vs Wirex One: wirex.one has one current product, Wirex One; "the Wirex Card" is the card inside Wirex One. Status ⚠️ to ✅; annual fee TBD to $0; cashback to 0.5-8% USD by membership tier; Biz ⚠️ to ✅; region 130+ countries (card page claims 0% FX in 150+). Legacy Wirex app discontinued 2026-10-29 in most markets outside UK and El Salvador (Private excluded) | [Wirex One card](https://www.wirex.one/stablecoin-and-crypto-card), [home/FAQ](https://www.wirex.one), [status](https://status.wirexapp.com/) |
+
+
 
 ## Market sweep (2026-12-12)
 
