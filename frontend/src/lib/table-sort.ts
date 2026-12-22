@@ -23,9 +23,11 @@ export function isUnknownCell(cell: string): boolean {
 }
 
 // Value-like cells start with a digit or a currency/sign marker, or carry a unit (40x, 0.045%, up to 100x);
-// plain text (wallet names, repo names) stays alphabetical even when it contains digits.
+// cells with a country count ("Over 18 countries", "Global (130+ countries)") compare by that count.
+// Plain text (wallet names, repo names) stays alphabetical even when it contains digits.
 function looksNumeric(cell: string): boolean {
-  return /^(?:over|up to|about)\s+[$€£¥¢₹~]?\d/i.test(cell.trim()) || /^[$€£¥¢₹~+\-−.<(%\d]/.test(cell.trim()) || /[$€£¥¢₹]/.test(cell) || /\d+(?:\.\d+)?\s*[xX%×]/.test(cell);
+  if (/^\d+[a-z]{2,}/i.test(cell.trim())) return false; // names such as "1inch"
+  return /^(?:over|up to|about)\s+[$€£¥¢₹~]?\d/i.test(cell.trim()) || /^[$€£¥¢₹~+\-−.<(%\d]/.test(cell.trim()) || /[$€£¥¢₹]/.test(cell) || /\d+(?:\.\d+)?\s*[xX%×]/.test(cell) || (/\bcountries\b/i.test(cell) && /\d/.test(cell));
 }
 
 /** Compare two table cells: values by magnitude, text alphabetically, unknown cells last in both directions. */
@@ -43,9 +45,9 @@ export function compareTableCells(a: string, b: string, direction: 'asc' | 'desc
   const bNum = bothMonths ? NaN : cellNumber(b);
   const aNumeric = !Number.isNaN(aNum) && looksNumeric(a);
   const bNumeric = !Number.isNaN(bNum) && looksNumeric(b);
-  if (aNumeric && bNumeric) {
-    return direction === 'asc' ? aNum - bNum : bNum - aNum;
-  }
-  const comparison = a.localeCompare(b);
+  let comparison: number;
+  if (aNumeric && bNumeric) comparison = aNum - bNum;
+  else if (aNumeric !== bNumeric) return aNumeric ? -1 : 1;
+  else comparison = a.localeCompare(b);
   return direction === 'asc' ? comparison : -comparison;
 }
