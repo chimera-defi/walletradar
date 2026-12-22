@@ -265,7 +265,7 @@ Additional Coverage: Rainbow or Trust
 ---
 
 **Related Comparisons:**
-- [Software Wallet Comparison](/docs/software-wallets) - Full comparison of 33 software wallets
+- [Software Wallet Comparison](/docs/software-wallets) - Full comparison of 34 software wallets
 - [Best Wallet for Ethereum Developers](/articles/best-wallet-for-ethereum-developers) - Top picks by use case
 - [Trust Wallet vs Rabby](/articles/trust-wallet-vs-rabby) - Multi-chain vs developer-first
 

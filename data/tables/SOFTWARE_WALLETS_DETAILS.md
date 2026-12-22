@@ -216,6 +216,7 @@ START HERE
 | **Phantom** | Private | - | - | Proprietary |
 | **Zerion** | Private | - | - | Proprietary |
 | **OKX** | Private | - | - | Proprietary |
+| **Ownbit** | None (no paid third-party audit; MultiSig contracts AI-reviewed Oct 2026) | - | - | - | [Audits and code](https://ownbit.io/en/security/audits-and-code/) |
 
 **Audit Quality Notes:**
 - ✅ **Rabby Extension**: audits every year 2021-2026 in the repo `audits/` folder; the Oct 2026 Least Authority report lists one Medium unresolved and one partially resolved
@@ -793,6 +794,7 @@ What data each wallet collects affects user privacy and regulatory compliance:
 | **Zerion** | Proprietary | Proprietary | - | ❌ Closed | WalletBeat |
 | **imToken** | N/A | Proprietary | Apache-2.0 | ⚠️ Partial | WalletBeat |
 | **Daimo** | N/A | GPL-3.0 | - | ✅ FOSS (repo archived Feb 18, 2026; app discontinued) | ✅ GitHub |
+| **Ownbit** | N/A | Proprietary (paid app; 7-day trial) | iOS key-handling core + shared JS signing bundles MIT; Android core not yet public; UI/server closed | ❌ Proprietary (limited MIT components) | ✅ [Official](https://ownbit.io/en/security/audits-and-code/) |
 
 **License Types:**
 - **FOSS:** MIT, GPL-3.0, Apache-2.0, MPL-2.0, BSD-3-Clause (OSI approved)
