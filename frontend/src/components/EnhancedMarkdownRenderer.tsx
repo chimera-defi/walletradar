@@ -422,7 +422,7 @@ function SearchableTable({ tableContent, title, productLinks, wideTables = false
   if (!parsedTable) {
     return (
       <div className="prose-wallet">
-        <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeRaw, rehypeSanitize]}>
+        <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeRaw, rehypeSanitize]} components={markdownComponents}>
           {tableContent}
         </ReactMarkdown>
       </div>
@@ -768,6 +768,13 @@ function getMarkdownComponents() {
           className="max-w-full h-auto rounded-lg"
         />
       );
+    },
+    source: ({ src, srcSet }: React.ComponentProps<'source'>) => {
+      // <picture><source srcset> is fetched too; apply the same-origin rule to every candidate.
+      const safe = (value: string) => safeMarkdownImageSrc(value.trim().split(/\s+/)[0]) !== undefined;
+      if (src && !safe(src)) return null;
+      if (srcSet && !String(srcSet).split(',').every(safe)) return null;
+      return <source src={src} srcSet={srcSet} />;
     },
     table: ({ children }: { children?: React.ReactNode }) => (
       <div className="table-wrapper" role="region" aria-label="Table, scrollable" tabIndex={0}>

@@ -106,6 +106,7 @@ describe('resolveMarkdownLink', () => {
       ['/\\evil.example/x', 'https://evil.example/x'],
       ['\\\\evil.example/x', 'https://evil.example/x'],
       ['/\t/evil.example/x', 'https://evil.example/x'],
+      ['frontend/public//evil.example/x', 'https://evil.example/x'],
     ])('does not let relative URL syntax become an internal next/link: %j', (href, expected) => {
       const result = resolveMarkdownLink(href);
       if (expected.startsWith('/')) {
