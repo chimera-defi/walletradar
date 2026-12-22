@@ -29,6 +29,19 @@ describe('raw HTML in markdown', () => {
     expect(html).toContain('src="/chains/ethereum.svg"');
   });
 
+  it('strips event handlers from allowed elements', () => {
+    const html = renderMarkdown('<img src="/chains/ethereum.svg" onerror="alert(1)">');
+
+    expect(html).toContain('src="/chains/ethereum.svg"');
+    expect(html).not.toContain('onerror');
+  });
+
+  it('strips javascript: URLs from raw HTML', () => {
+    const html = renderMarkdown('<a href="javascript:alert(1)">click</a>');
+
+    expect(html).not.toContain('javascript:');
+  });
+
   it('blocks external images inside the searchable comparison table', () => {
     const content = [
       '## Complete Comparison Table',

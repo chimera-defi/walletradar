@@ -73,7 +73,17 @@ server = HTTPServer(("127.0.0.1", 0), Handler)
 threading.Thread(target=server.serve_forever, daemon=True).start()
 ok, length, error, text = vr.fetch_url(f"http://127.0.0.1:{server.server_port}/")
 server.shutdown()
-print(json.dumps({"ok": ok, "length": length, "error": error, "buffered": len(text)}))
+
+class Fake:
+    def __init__(self, data): self.data = data
+    def read(self, n=-1): return self.data if n < 0 else self.data[:n]
+
+exact = vr.read_limited(Fake(b"12345"), 5)
+try:
+    vr.read_limited(Fake(b"123456"), 5); over = None
+except ValueError as exc:
+    over = str(exc)
+print(json.dumps({"ok": ok, "length": length, "error": error, "buffered": len(text), "exact": exact.decode(), "over": over}))
 `;
 
 describe('verify-ramps response size limit', () => {
@@ -83,5 +93,7 @@ describe('verify-ramps response size limit', () => {
     expect(out.length).toBe(0);
     expect(out.error).toContain('response exceeds');
     expect(out.buffered).toBe(0);
+    expect(out.exact).toBe('12345');
+    expect(out.over).toContain('response exceeds 5 bytes');
   });
 });
