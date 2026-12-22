@@ -12,6 +12,7 @@ const fsp = require('fs/promises');
 const path = require('path');
 
 const OUT = path.join(__dirname, '..', 'out');
+const OUT_ROOT = path.resolve(OUT);
 
 function walk(dir, acc = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -31,13 +32,16 @@ function resolveTarget(urlPath) {
   } catch {
     return undefined; // malformed percent-encoding: reported as a missing target
   }
+  if (clean.includes('\0')) return undefined;
+  const relative = clean.replace(/^\/+/, '');
   const candidates = [
-    path.join(OUT, clean),
-    path.join(OUT, clean, 'index.html'),
-    path.join(OUT, `${clean}.html`),
+    path.resolve(OUT_ROOT, relative),
+    path.resolve(OUT_ROOT, relative, 'index.html'),
+    path.resolve(OUT_ROOT, `${relative}.html`),
   ];
   let target;
   for (const candidate of candidates) {
+    if (candidate !== OUT_ROOT && !candidate.startsWith(OUT_ROOT + path.sep)) continue;
     try {
       if (fs.statSync(candidate, { throwIfNoEntry: false })?.isFile()) {
         target = candidate;

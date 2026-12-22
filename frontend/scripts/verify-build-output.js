@@ -4,6 +4,11 @@ const fs = require('fs');
 const path = require('path');
 
 const out = path.join(__dirname, '..', 'out');
+const outRoot = path.resolve(out);
+const resolveInOut = (relativePath) => {
+  const target = path.resolve(outRoot, String(relativePath).replace(/^\/+/, ''));
+  return target === outRoot || target.startsWith(outRoot + path.sep) ? target : null;
+};
 const required = [
   'index.html',
   '404.html',
@@ -27,7 +32,7 @@ if (!sitemap.includes('<loc>')) {
 // Sitemap integrity: unique <loc>s, every HTML <loc> is a built page, no redirect stub is listed.
 const pageFor = (u) => {
   const p = new URL(u).pathname.replace(/^\/+|\/+$/g, '');
-  return path.join(out, p, 'index.html');
+  return resolveInOut(path.join(p, 'index.html'));
 };
 const locs = [...sitemap.matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => m[1].trim());
 const siteProblems = [];
@@ -36,19 +41,22 @@ if (dupes.length) siteProblems.push('duplicate <loc>: ' + [...new Set(dupes)].jo
 for (const l of locs) {
   if (/\.(xml|txt)$/.test(new URL(l).pathname)) continue; // non-HTML entries (merchant feed, llms.txt)
   const f = pageFor(l);
-  if (!fs.existsSync(f)) { siteProblems.push(`<loc> has no built page: ${l}`); continue; }
+  if (!f || !fs.existsSync(f)) { siteProblems.push(`<loc> has no built page: ${l}`); continue; }
   if (fs.readFileSync(f, 'utf8').includes('data-redirect-stub')) siteProblems.push(`<loc> is a redirect stub: ${l}`);
 }
 
 // Every canonical comparison image must point to an exported image file.
 for (const loc of locs.filter((l) => /^\/compare\/[^/]+\/$/.test(new URL(l).pathname))) {
-  const html = fs.readFileSync(pageFor(loc), 'utf8');
+  const page = pageFor(loc);
+  if (!page) { siteProblems.push(`${loc}: page path escapes out/`); continue; }
+  const html = fs.readFileSync(page, 'utf8');
   const images = [...html.matchAll(/<meta\s+property="og:image"\s+content="([^"]+)"/gi)];
   if (!images.length) { siteProblems.push(`${loc}: missing og:image`); continue; }
   for (const [, value] of images) {
     try {
       const image = new URL(value, loc);
-      if (image.origin !== new URL(loc).origin || !/\.(png|jpe?g|webp|gif|avif)$/i.test(image.pathname) || !fs.existsSync(path.join(out, decodeURIComponent(image.pathname)))) {
+      const imageFile = resolveInOut(decodeURIComponent(image.pathname));
+      if (image.origin !== new URL(loc).origin || !/\.(png|jpe?g|webp|gif|avif)$/i.test(image.pathname) || !imageFile || !fs.existsSync(imageFile)) {
         siteProblems.push(`${loc}: og:image does not resolve to an exported image file: ${value}`);
       }
     } catch { siteProblems.push(`${loc}: invalid og:image: ${value}`); }
@@ -65,10 +73,12 @@ for (const loc of locs) {
   if (match) entries.push({ from: `/compare/${match[2]}-vs-${match[1]}/`, to: `/compare/${match[1]}-vs-${match[2]}/` });
 }
 for (const e of entries) {
-  const stub = path.join(out, e.from.replace(/^\/+|\/+$/g, ''), 'index.html');
+  const stub = resolveInOut(path.join(String(e.from).replace(/^\/+|\/+$/g, ''), 'index.html'));
+  if (!stub) { siteProblems.push(`redirect stub path escapes out/ for ${e.from}`); continue; }
   if (!fs.existsSync(stub)) { siteProblems.push(`redirect stub missing for ${e.from}`); continue; }
   if (!fs.readFileSync(stub, 'utf8').includes('data-redirect-stub')) siteProblems.push(`${e.from} exists but is not a redirect stub`);
-  const target = path.join(out, e.to.split('#')[0].split('?')[0].replace(/^\/+|\/+$/g, ''), 'index.html');
+  const target = resolveInOut(path.join(String(e.to).split('#')[0].split('?')[0].replace(/^\/+|\/+$/g, ''), 'index.html'));
+  if (!target) { siteProblems.push(`redirect target path escapes out/ for ${e.from} -> ${e.to}`); continue; }
   if (!fs.existsSync(target)) siteProblems.push(`redirect target missing for ${e.from} -> ${e.to}`);
 }
 try {

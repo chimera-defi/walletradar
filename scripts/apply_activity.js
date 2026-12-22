@@ -92,9 +92,9 @@ function updateRow(cells, header, byRepo, byName) {
 
 /** Rewrite every table in `text`; returns { text, changed }. */
 function applyToMarkdown(text, allEntries) {
-  // Valid entries only: an object with a known status emoji and a numeric daysAgo.
+  // Valid entries only: an object with a known own status emoji and a numeric daysAgo.
   const entries = (Array.isArray(allEntries) ? allEntries : [])
-    .filter((w) => w && typeof w === 'object' && LABEL[w.status] && Number.isFinite(w.daysAgo) && typeof w.repo === 'string' && typeof w.wallet === 'string');
+    .filter((w) => w && typeof w === 'object' && Object.hasOwn(LABEL, w.status) && Number.isFinite(w.daysAgo) && typeof w.repo === 'string' && typeof w.wallet === 'string');
   const byRepo = new Map(entries.map((w) => [String(w.repo).toLowerCase(), w]));
   const names = entries.map((w) => w.wallet);
   // Name join only for names that occur once (the hardware JSON repeats e.g. "Foundation Passport").

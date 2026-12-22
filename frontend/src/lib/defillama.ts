@@ -19,6 +19,43 @@ interface ChainData {
 let cachedChainData: ChainData[] | null = null;
 let cacheTimestamp: number = 0;
 const CACHE_DURATION = 1000 * 60 * 60; // 1 hour
+const MAX_RESPONSE_BYTES = 10 * 1024 * 1024;
+
+async function readJsonLimited(response: Response): Promise<unknown> {
+  if (!response.body) {
+    const text = await response.text();
+    if (new TextEncoder().encode(text).byteLength > MAX_RESPONSE_BYTES) {
+      throw new Error(`DeFiLlama response exceeds ${MAX_RESPONSE_BYTES} bytes`);
+    }
+    return JSON.parse(text);
+  }
+
+  const reader = response.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  try {
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      total += value.byteLength;
+      if (total > MAX_RESPONSE_BYTES) {
+        await reader.cancel().catch(() => {});
+        throw new Error(`DeFiLlama response exceeds ${MAX_RESPONSE_BYTES} bytes`);
+      }
+      chunks.push(value);
+    }
+  } finally {
+    reader.releaseLock();
+  }
+
+  const body = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) {
+    body.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return JSON.parse(new TextDecoder().decode(body));
+}
 
 /**
  * Format TVL as human-readable string
@@ -105,7 +142,10 @@ async function fetchChainsTVL(): Promise<ChainData[]> {
       throw new Error(`DeFiLlama API error: ${response.status}`);
     }
 
-    const data: ChainTVL[] = await response.json();
+    const data = await readJsonLimited(response) as ChainTVL[];
+    if (!Array.isArray(data)) {
+      throw new Error('DeFiLlama API returned a non-array response');
+    }
 
     // Sort by TVL and add rank
     const sortedChains = data

@@ -29,6 +29,25 @@ describe('raw HTML in markdown', () => {
     expect(html).toContain('src="/chains/ethereum.svg"');
   });
 
+  it('blocks external images inside the searchable comparison table', () => {
+    const content = [
+      '## Complete Comparison Table',
+      '',
+      '| Wallet | Chains |',
+      '| --- | --- |',
+      '| A | <img src="https://evil.example/pixel.png"> |',
+      '| B | <img src="/chains/eth.svg"> |',
+      '| C | x |',
+      '| D | x |',
+      '',
+    ].join('\n');
+    const html = renderMarkdown(content);
+
+    expect(html).toContain('searchable-table');
+    expect(html).not.toContain('evil.example');
+    expect(html).toContain('src="/chains/eth.svg"');
+  });
+
   it('still renders ordinary markdown links', () => {
     expect(renderMarkdown('[example](https://example.com)')).toContain('href="https://example.com/?utm_source=walletradar');
   });
