@@ -26,6 +26,7 @@ export function isUnknownCell(cell: string): boolean {
 // cells with a country count ("Over 18 countries", "Global (130+ countries)") compare by that count.
 // Plain text (wallet names, repo names) stays alphabetical even when it contains digits.
 function looksNumeric(cell: string): boolean {
+  if (/^\d+[a-z]{2,}/i.test(cell.trim())) return false; // names such as "1inch"
   return /^(?:over|up to|about)\s+[$€£¥¢₹~]?\d/i.test(cell.trim()) || /^[$€£¥¢₹~+\-−.<(%\d]/.test(cell.trim()) || /[$€£¥¢₹]/.test(cell) || /\d+(?:\.\d+)?\s*[xX%×]/.test(cell) || (/\bcountries\b/i.test(cell) && /\d/.test(cell));
 }
 

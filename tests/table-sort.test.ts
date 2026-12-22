@@ -54,6 +54,11 @@ describe('compareTableCells', () => {
 });
 
 describe('compareTableCells word-prefixed counts', () => {
+  it('keeps a name that starts with a digit alphabetical', () => {
+    const names = ['Zerion', '1inch', 'Rabby'];
+    expect([...names].sort((a, b) => compareTableCells(a, b, 'desc'))).toEqual(['Zerion', 'Rabby', '1inch']);
+  });
+
   it('sorts country counts in both directions with unknown cells last', () => {
     const cells = ['175+ countries (excl. CN, IN)', 'Unknown', 'Over 18 countries', '🌍 Global (130+ countries; wirex.one)', 'FR'];
     expect([...cells].sort((a, b) => compareTableCells(a, b, 'asc'))).toEqual([
