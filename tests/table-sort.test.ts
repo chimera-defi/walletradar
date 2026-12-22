@@ -54,8 +54,21 @@ describe('compareTableCells', () => {
 });
 
 describe('compareTableCells word-prefixed counts', () => {
-  it('sorts "Over 18 countries" by its number and treats Unknown as unknown', () => {
-    const cells = ['175+ countries', 'Unknown', 'Over 18 countries'];
-    expect([...cells].sort((a, b) => compareTableCells(a, b, 'asc'))).toEqual(['Over 18 countries', '175+ countries', 'Unknown']);
+  it('sorts country counts in both directions with unknown cells last', () => {
+    const cells = ['175+ countries (excl. CN, IN)', 'Unknown', 'Over 18 countries', '🌍 Global (130+ countries; wirex.one)', 'FR'];
+    expect([...cells].sort((a, b) => compareTableCells(a, b, 'asc'))).toEqual([
+      'Over 18 countries',
+      '🌍 Global (130+ countries; wirex.one)',
+      '175+ countries (excl. CN, IN)',
+      'FR',
+      'Unknown',
+    ]);
+    expect([...cells].sort((a, b) => compareTableCells(a, b, 'desc'))).toEqual([
+      'FR',
+      '175+ countries (excl. CN, IN)',
+      '🌍 Global (130+ countries; wirex.one)',
+      'Over 18 countries',
+      'Unknown',
+    ]);
   });
 });
