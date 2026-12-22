@@ -64,6 +64,10 @@ describe('validate_perp_metrics', () => {
     expect(v.validateMetric(rec({ volume_24h: vol(1e8, '2026-12-06T06:06:00Z') }), 'volume_24h', NOW).state).toBe('UNCONFIRMED');
     expect(v.validateMetric(rec({ volume_24h: vol(1e8, '2026-12-07') }), 'volume_24h', NOW).state).toBe('UNCONFIRMED');
   });
+  it('never marks a future-dated primary observation VERIFIED, even inside the clock skew', () => {
+    const independent = { volume_24h: { value: 95e6, observed_at: '2026-12-06T05:50:00Z', source: 'i', timestamp_matched: true } };
+    expect(v.validateMetric(rec({ volume_24h: vol(1e8, '2026-12-06T06:03:00Z'), independent }), 'volume_24h', NOW).state).toBe('ESTIMATED');
+  });
   it('skew over 60 minutes (or a date-only day far away) disables turnover', () => {
     expect(v.turnoverAllowed(rec())).toBe(true);
     expect(v.turnoverAllowed(rec({ open_interest: oi(72e6, '2026-12-05') }))).toBe(false);
