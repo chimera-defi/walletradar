@@ -157,8 +157,8 @@ export function ExploreContent({
   const router = useRouter();
   const searchParams = useSearchParams();
   const topAnchorRef = useRef<HTMLDivElement | null>(null);
-  const firstUrlSyncSkippedRef = useRef(false);
-  const hydratedFromUrlRef = useRef(false);
+  // Query string the filter/sort state was last read from; state is stale while it differs from the URL.
+  const [hydratedQuery, setHydratedQuery] = useState<string | null>(null);
   const [showBackToTop, setShowBackToTop] = useState(false);
 
   const updateUrlParams = useCallback((mutate: (params: URLSearchParams) => void, mode: 'push' | 'replace' = 'push') => {
@@ -168,8 +168,13 @@ export function ExploreContent({
     const currentQuery = searchParams.toString();
     if (nextQuery === currentQuery) return;
     const href = nextQuery ? `${pathname}?${nextQuery}` : pathname;
-    if (mode === 'replace') router.replace(href, { scroll: false });
-    else router.push(href, { scroll: false });
+    if (mode === 'replace') {
+      router.replace(href, { scroll: false });
+      return;
+    }
+    // Hold the URL sync until this entry lands, or its replace would swallow the new history entry.
+    setHydratedQuery(null);
+    router.push(href, { scroll: false });
   }, [pathname, router, searchParams]);
 
   // Filter and sort states for each tab
@@ -271,23 +276,22 @@ export function ExploreContent({
   useEffect(() => {
     const searchParam = parseSearchParam(searchParams.get('search'));
 
-    const parsedSoftwareFilters = parseFilterState(searchParams.get(FILTER_PARAM_KEYS.software));
-    const parsedHardwareFilters = parseFilterState(searchParams.get(FILTER_PARAM_KEYS.hardware));
-    const parsedCardFilters = parseFilterState(searchParams.get(FILTER_PARAM_KEYS.cards));
-    const parsedRampFilters = parseFilterState(searchParams.get(FILTER_PARAM_KEYS.ramps));
+    // A tab with no filter param has no filters, so reset it; otherwise back/forward cannot clear them.
+    // The shared search goes to the active tab only when no tab carries its own filter param.
+    const parsed = {
+      software: parseFilterState(searchParams.get(FILTER_PARAM_KEYS.software)),
+      hardware: parseFilterState(searchParams.get(FILTER_PARAM_KEYS.hardware)),
+      cards: parseFilterState(searchParams.get(FILTER_PARAM_KEYS.cards)),
+      ramps: parseFilterState(searchParams.get(FILTER_PARAM_KEYS.ramps)),
+    };
+    const sharedSearch = Object.values(parsed).some(Boolean) ? '' : searchParam;
+    const nextFilters = (tab: TabType) =>
+      parsed[tab] ?? (tab === activeTab && sharedSearch ? { ...initialFilterState, search: sharedSearch } : initialFilterState);
 
-    if (parsedSoftwareFilters) {
-      setSoftwareFilters((prev) => (equalFilterStates(prev, parsedSoftwareFilters) ? prev : parsedSoftwareFilters));
-    }
-    if (parsedHardwareFilters) {
-      setHardwareFilters((prev) => (equalFilterStates(prev, parsedHardwareFilters) ? prev : parsedHardwareFilters));
-    }
-    if (parsedCardFilters) {
-      setCardFilters((prev) => (equalFilterStates(prev, parsedCardFilters) ? prev : parsedCardFilters));
-    }
-    if (parsedRampFilters) {
-      setRampFilters((prev) => (equalFilterStates(prev, parsedRampFilters) ? prev : parsedRampFilters));
-    }
+    setSoftwareFilters((prev) => (equalFilterStates(prev, nextFilters('software')) ? prev : nextFilters('software')));
+    setHardwareFilters((prev) => (equalFilterStates(prev, nextFilters('hardware')) ? prev : nextFilters('hardware')));
+    setCardFilters((prev) => (equalFilterStates(prev, nextFilters('cards')) ? prev : nextFilters('cards')));
+    setRampFilters((prev) => (equalFilterStates(prev, nextFilters('ramps')) ? prev : nextFilters('ramps')));
 
     const parsedSoftwareSort = parseSortState(searchParams.get(SORT_PARAM_KEYS.software), 'software');
     const parsedHardwareSort = parseSortState(searchParams.get(SORT_PARAM_KEYS.hardware), 'hardware');
@@ -299,35 +303,12 @@ export function ExploreContent({
     setCardSort((prev) => (equalSortStates(prev, parsedCardSort) ? prev : parsedCardSort));
     setRampSort((prev) => (equalSortStates(prev, parsedRampSort) ? prev : parsedRampSort));
 
-    const hasSerializedFilterState =
-      !!parsedSoftwareFilters || !!parsedHardwareFilters || !!parsedCardFilters || !!parsedRampFilters;
-
-    if (!hasSerializedFilterState) {
-      if (activeTab === 'software') {
-        setSoftwareFilters((prev) => (prev.search === searchParam ? prev : { ...prev, search: searchParam }));
-      }
-      if (activeTab === 'hardware') {
-        setHardwareFilters((prev) => (prev.search === searchParam ? prev : { ...prev, search: searchParam }));
-      }
-      if (activeTab === 'cards') {
-        setCardFilters((prev) => (prev.search === searchParam ? prev : { ...prev, search: searchParam }));
-      }
-      if (activeTab === 'ramps') {
-        setRampFilters((prev) => (prev.search === searchParam ? prev : { ...prev, search: searchParam }));
-      }
-    }
-
-    hydratedFromUrlRef.current = true;
+    setHydratedQuery(searchParams.toString());
   }, [activeTab, searchParams]);
 
   useEffect(() => {
-    if (!hydratedFromUrlRef.current) return;
-    // The hydrate effect above runs in the same commit with state that is still default.
-    // Writing the URL now would erase the filters/sort the visitor arrived with, so skip the first pass.
-    if (!firstUrlSyncSkippedRef.current) {
-      firstUrlSyncSkippedRef.current = true;
-      return;
-    }
+    // On load and on back/forward the URL changes before the state does; writing now would overwrite it.
+    if (hydratedQuery !== searchParams.toString()) return;
 
     const canonicalSoftwareFilters = normalizeFilterState(softwareFilters);
     const canonicalHardwareFilters = normalizeFilterState(hardwareFilters);
@@ -411,6 +392,7 @@ export function ExploreContent({
     pathname,
     router,
     searchParams,
+    hydratedQuery,
   ]);
 
   // Filtered and sorted wallets
