@@ -366,7 +366,7 @@ export default async function DocumentPage({ params: paramsPromise }: PageProps)
             <div className="flex flex-wrap items-center justify-between gap-4">
               <Link
                 href="/"
-                className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
+                className="inline-flex max-lg:min-h-11 items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
               >
                 <ArrowLeft className="h-4 w-4" />
                 Back to Home
@@ -376,7 +376,7 @@ export default async function DocumentPage({ params: paramsPromise }: PageProps)
                   href="https://walletbeat.fyi?utm_source=walletradar&utm_medium=comparison"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-muted-foreground hover:text-foreground transition-colors"
+                  className="inline-flex max-lg:min-h-11 items-center gap-1 text-muted-foreground hover:text-foreground transition-colors"
                 >
                   WalletBeat
                   <ExternalLink className="h-3 w-3" />
@@ -385,7 +385,7 @@ export default async function DocumentPage({ params: paramsPromise }: PageProps)
                   href="https://ethereum.org/en/wallets/find-wallet/?utm_source=walletradar&utm_medium=comparison"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-muted-foreground hover:text-foreground transition-colors"
+                  className="inline-flex max-lg:min-h-11 items-center gap-1 text-muted-foreground hover:text-foreground transition-colors"
                 >
                   Ethereum.org
                   <ExternalLink className="h-3 w-3" />
@@ -485,7 +485,7 @@ function RelatedDocuments({ currentSlug }: { currentSlug: string }) {
         <li key={doc.slug}>
           <Link
             href={`/docs/${doc.slug}`}
-            className="text-sm text-muted-foreground hover:text-foreground transition-colors block"
+            className="block max-lg:flex max-lg:min-h-11 max-lg:flex-col max-lg:justify-center text-sm text-muted-foreground hover:text-foreground transition-colors"
           >
             <span className="line-clamp-2">{doc.title}</span>
             <span className="text-xs text-muted-foreground capitalize">

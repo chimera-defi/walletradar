@@ -13,7 +13,7 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           {/* Brand */}
           <div className="md:col-span-1">
-            <Link href="/" className="flex items-center space-x-2 mb-4">
+            <Link href="/" className="flex max-lg:min-h-11 items-center space-x-2 mb-4">
               <Wallet className="h-6 w-6 text-sky-700 dark:text-sky-400" />
               <span className="font-bold text-lg text-foreground">{brand.displayName}</span>
             </Link>
@@ -156,13 +156,13 @@ export function Footer() {
           </p>
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
             <div className="text-sm text-muted-foreground">
-              <p><strong className="text-muted-foreground">Source available:</strong> <a href={appendUtm(brand.githubUrl)} target="_blank" rel="noopener noreferrer" onClick={() => trackOutboundLink(brand.githubUrl, 'View on GitHub')} className="text-sky-700 dark:text-sky-400 hover:text-sky-300 transition-colors">View on GitHub</a></p>
-              <p><strong className="text-muted-foreground">Found an issue?</strong> <a href={appendUtm(brand.issuesUrl)} target="_blank" rel="noopener noreferrer" onClick={() => trackOutboundLink(brand.issuesUrl, 'Report on GitHub Issues')} className="text-sky-700 dark:text-sky-400 hover:text-sky-300 transition-colors">Report on GitHub Issues</a></p>
+              <p><strong className="text-muted-foreground">Source available:</strong> <a href={appendUtm(brand.githubUrl)} target="_blank" rel="noopener noreferrer" onClick={() => trackOutboundLink(brand.githubUrl, 'View on GitHub')} className="max-lg:inline-flex max-lg:min-h-11 max-lg:items-center text-sky-700 dark:text-sky-400 hover:text-sky-300 transition-colors">View on GitHub</a></p>
+              <p><strong className="text-muted-foreground">Found an issue?</strong> <a href={appendUtm(brand.issuesUrl)} target="_blank" rel="noopener noreferrer" onClick={() => trackOutboundLink(brand.issuesUrl, 'Report on GitHub Issues')} className="max-lg:inline-flex max-lg:min-h-11 max-lg:items-center text-sky-700 dark:text-sky-400 hover:text-sky-300 transition-colors">Report on GitHub Issues</a></p>
             </div>
             <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
               <a
                 href={`mailto:${brand.contactEmail}`}
-                className="flex items-center gap-2 text-sm text-muted-foreground hover:text-sky-400 transition-colors"
+                className="flex max-lg:min-h-11 items-center gap-2 text-sm text-muted-foreground hover:text-sky-400 transition-colors"
               >
                 <Mail className="h-4 w-4" />
                 Contact Us
@@ -172,7 +172,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackOutboundLink(brand.twitterUrl, 'Twitter')}
-                className="flex items-center gap-2 text-sm text-muted-foreground hover:text-sky-400 transition-colors"
+                className="flex max-lg:min-h-11 items-center gap-2 text-sm text-muted-foreground hover:text-sky-400 transition-colors"
               >
                 <Twitter className="h-4 w-4" />
                 Twitter
@@ -182,7 +182,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackOutboundLink(brand.githubUrl, 'Source Code')}
-                className="flex items-center gap-2 text-sm text-muted-foreground hover:text-sky-400 transition-colors"
+                className="flex max-lg:min-h-11 items-center gap-2 text-sm text-muted-foreground hover:text-sky-400 transition-colors"
               >
                 <Github className="h-4 w-4" />
                 Source Code

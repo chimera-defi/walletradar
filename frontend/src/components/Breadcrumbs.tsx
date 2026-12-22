@@ -17,7 +17,7 @@ export function Breadcrumbs({ items }: BreadcrumbsProps) {
         <li>
           <Link
             href="/"
-            className="inline-flex items-center gap-1 hover:text-sky-400 transition-colors"
+            className="inline-flex max-lg:min-h-11 max-lg:-my-3 items-center gap-1 hover:text-sky-400 transition-colors"
             aria-label="Home"
           >
             <Home className="h-4 w-4" aria-hidden="true" />
@@ -34,7 +34,7 @@ export function Breadcrumbs({ items }: BreadcrumbsProps) {
             ) : (
               <Link
                 href={item.href}
-                className="hover:text-sky-400 transition-colors"
+                className="max-lg:inline-flex max-lg:min-h-11 max-lg:-my-3 max-lg:items-center hover:text-sky-400 transition-colors"
               >
                 {item.label}
               </Link>
