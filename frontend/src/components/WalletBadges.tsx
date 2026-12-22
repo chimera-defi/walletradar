@@ -307,7 +307,7 @@ export function SelectionButton({
       aria-label={isSelected ? `Remove ${itemName} from comparison` : `Add ${itemName} to comparison`}
       title={isSelected ? 'Remove from comparison' : disabled ? 'Max 4 selected' : 'Add to comparison'}
       className={cn(
-        'border transition-colors',
+        'inline-flex items-center justify-center min-h-11 min-w-11 shrink-0 border transition-colors',
         size === 'sm' ? 'p-1 rounded-sm' : 'p-2 rounded-lg',
         isSelected
           ? 'bg-primary text-primary-foreground border-primary'

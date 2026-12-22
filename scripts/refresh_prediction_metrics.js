@@ -24,6 +24,7 @@ const SLUGS = {
   Opinion: 'opinion',
 };
 const COLS = ['24h Vol', '30d Vol', 'All-time Vol', 'Listed', 'Latest raise'];
+const DROP_THRESHOLD = 0.05;
 const ROW_RE = /^\| \[\*\*([^*]+)\*\*\]/;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -45,6 +46,24 @@ function usd(n) {
 }
 
 const month = (sec) => new Date(sec * 1000).toISOString().slice(0, 7);
+
+/** Venues whose all-time volume fell by more than DROP_THRESHOLD against the previous snapshot. */
+function volumeDrops(venues, previousVenues) {
+  const drops = [];
+  for (const [venue, m] of Object.entries(venues || {})) {
+    const old = previousVenues?.[venue]?.volAll;
+    const now = m?.volAll;
+    if (typeof old === 'number' && old > 0 && typeof now === 'number' && (old - now) / old > DROP_THRESHOLD) {
+      drops.push({ venue, old, new: now });
+    }
+  }
+  return drops;
+}
+
+function volumeWarning({ venue, old, new: now }) {
+  const pct = ((old - now) / old) * 100;
+  return `WARNING: ${venue} all-time volume fell from ${usd(old)} to ${usd(now)} (-${pct.toFixed(1)}%)`;
+}
 
 function raiseText(raises) {
   const r = (raises || []).filter((x) => x.date).sort((a, b) => a.date - b.date).pop();
@@ -155,12 +174,21 @@ async function main() {
   const out = fromJson
     ? JSON.parse(fs.readFileSync(JSON_OUT, 'utf8'))
     : { as_of: new Date().toISOString(), source: 'https://api.llama.fi (DefiLlama)', venues: {} };
+  let previousVenues = {};
+  if (!fromJson && fs.existsSync(JSON_OUT)) {
+    try {
+      previousVenues = JSON.parse(fs.readFileSync(JSON_OUT, 'utf8')).venues || {};
+    } catch {
+      previousVenues = {};
+    }
+  }
   const missing = fromJson ? Object.keys(SLUGS).filter((name) => !out.venues?.[name]) : [];
   if (missing.length) throw new Error(`${JSON_OUT} lacks ${missing.join(', ')}; nothing written`);
   for (const [name, slug] of fromJson ? [] : Object.entries(SLUGS)) {
     // Any failure (including 429/403) aborts before anything is written, so a good table is never overwritten.
     out.venues[name] = await fetchVenue(slug);
   }
+  for (const drop of volumeDrops(out.venues, previousVenues)) console.log(volumeWarning(drop));
   const md = patchTable(fs.readFileSync(MD, 'utf8'), out.venues, out.as_of.slice(0, 10));
   if (process.argv.includes('--dry')) {
     console.log(md);
@@ -180,4 +208,4 @@ if (require.main === module) {
     process.exit(1);
   });
 }
-module.exports = { usd, month, raiseText, get, fetchVenue, patchTable, reorderDetails, SLUGS, COLS };
+module.exports = { usd, month, raiseText, volumeDrops, volumeWarning, get, fetchVenue, patchTable, reorderDetails, SLUGS, COLS };

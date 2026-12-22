@@ -49,6 +49,18 @@ describe('refresh_prediction_metrics: formatting', () => {
   });
 });
 
+describe('refresh_prediction_metrics: volume anomaly warnings', () => {
+  it('flags all-time volume drops over 5% and reports venue, old and new', () => {
+    const drops = r.volumeDrops(
+      { Opinion: { volAll: 6.34e9 }, Polymarket: { volAll: 50e9 }, Stable: { volAll: 9.5e9 }, Missing: { volAll: null } },
+      { Opinion: { volAll: 13e9 }, Polymarket: { volAll: 52e9 }, Stable: { volAll: 10e9 }, Missing: { volAll: 10e9 } },
+    );
+    expect(drops).toEqual([{ venue: 'Opinion', old: 13e9, new: 6.34e9 }]);
+    expect(r.volumeWarning(drops[0])).toBe(
+      'WARNING: Opinion all-time volume fell from ~$13B to ~$6.34B (-51.2%)');
+  });
+});
+
 describe('refresh_prediction_metrics: patchTable', () => {
   it('adds the metric columns, fills known venues, dashes the rest and inserts the note', () => {
     const md = r.patchTable(TABLE, { Polymarket: polymarket }, '2026-12-18');
