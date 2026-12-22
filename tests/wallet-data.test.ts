@@ -95,3 +95,20 @@ describe('parseQRPayments merchant fiat', () => {
     expect(rows.map((r) => [r.name, r.merchantFiat])).toEqual([['Yes', true], ['Warn', false], ['No', false]]);
   });
 });
+
+describe('real tables are not silently truncated', () => {
+  const dataRows = (file: string) => {
+    const lines = fs.readFileSync(path.resolve(__dirname, '../data/tables', file), 'utf-8').split('\n');
+    const header = lines.findIndex((line, i) => line.startsWith('|') && /^\|[\s:|-]+\|$/.test((lines[i + 1] || '').trim()));
+    let end = header + 2;
+    while (end < lines.length && lines[end].startsWith('|')) end += 1;
+    return end - header - 2;
+  };
+
+  it('keeps every data row for software, hardware, cards and ramps', () => {
+    expect(wd.parseSoftwareWallets()).toHaveLength(dataRows('SOFTWARE_WALLETS.md'));
+    expect(wd.parseHardwareWallets()).toHaveLength(dataRows('HARDWARE_WALLETS.md'));
+    expect(wd.parseCryptoCards()).toHaveLength(dataRows('CRYPTO_CARDS.md'));
+    expect(wd.parseRamps()).toHaveLength(dataRows('RAMPS.md'));
+  });
+});
