@@ -12,7 +12,7 @@ gh_curl() {
 
 # gh_curl_status [curl args...]: like gh_curl, appending a newline and HTTP status.
 gh_curl_status() {
-    gh_curl -L -w '\n%{http_code}' "$@"
+    gh_curl -L -w '\n%{http_code}' "$@" || printf '\n000' # a partial transfer is a failure too
 }
 
 # github_response_body RESPONSE: strip the HTTP status line gh_curl_status appends.
@@ -42,7 +42,7 @@ github_response_kind() {
             403) # only a rate limit aborts; a blocked repo (DMCA, IP allow list) degrades like a missing one
                 if printf '%s' "$body" | grep -qiE 'rate limit|abuse detection'; then echo rate-limit; else echo missing; fi
                 return ;;
-            000|401|5*) echo error; return ;;
+            000|401|408|5*) echo error; return ;;
             *) echo missing; return ;;
         esac
     fi
