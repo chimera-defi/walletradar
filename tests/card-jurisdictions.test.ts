@@ -14,6 +14,9 @@ describe('US Available cards preset', () => {
     const us = filterCryptoCards(cards, QUICK_PRESETS.cards.find(p => p.id === 'us-cards')!.filters).map(c => c.name);
     expect(us).toContain('EtherFi Cash');
     expect(us).toContain('Crypto.com Visa');
+    const usRegionOnly = filterCryptoCards(cards, { region: ['US'] }).map(c => c.name);
+    expect(usRegionOnly).toContain('Rizon');
+    expect(usRegionOnly).toContain('Peanut');
     expect(us).not.toContain('Ethena Pay');
     expect(us).not.toContain('MetaMask Card');
     expect(us).not.toContain('BitPay Card');

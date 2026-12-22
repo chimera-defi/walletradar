@@ -89,8 +89,14 @@
     "coinbase-card": {
       "US": "supported"
     },
+    "rizon": {
+      "US": "supported"
+    },
     "bybit-card": {
       "US": "unknown"
+    },
+    "peanut": {
+      "US": "supported"
     },
     "shakepay-card": {
       "US": "excluded"
