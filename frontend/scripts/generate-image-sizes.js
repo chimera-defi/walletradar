@@ -24,7 +24,7 @@ if (fs.existsSync(base)) {
   for (const file of walk(base).filter((f) => f.endsWith('.png')).sort()) {
     const buf = fs.readFileSync(file);
     if (
-      buf.length < 24 ||
+      buf.length < 33 ||
       !buf.subarray(0, 8).equals(PNG_SIGNATURE) ||
       buf.toString('latin1', 12, 16) !== 'IHDR' ||
       !buf.readUInt32BE(16) ||
