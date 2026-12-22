@@ -125,7 +125,7 @@ function SoftwareWalletItem({
               href={wallet.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-foreground"
+              className="inline-flex min-h-11 min-w-11 items-center justify-center -my-2 text-muted-foreground hover:text-foreground"
  aria-label="GitHub repository (opens in new tab)"
             >
               <Github className="h-4 w-4" />
@@ -195,7 +195,7 @@ function SoftwareWalletItem({
             href={wallet.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1"
+            className="-my-2.5 inline-flex min-h-11 min-w-11 items-center justify-center gap-1 text-muted-foreground hover:text-foreground"
           >
             <Github className="h-4 w-4" />
             GitHub
@@ -289,7 +289,7 @@ function HardwareWalletItem({
                 href={wallet.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-foreground"
+                className="inline-flex min-h-11 min-w-11 items-center justify-center -my-2 text-muted-foreground hover:text-foreground"
  aria-label="GitHub repository (opens in new tab)"
               >
                 <Github className="h-4 w-4" />
@@ -362,7 +362,7 @@ function HardwareWalletItem({
               href={wallet.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 text-sm"
+              className="-my-3 inline-flex min-h-11 min-w-11 items-center justify-center gap-1 text-sm text-muted-foreground hover:text-foreground"
               aria-label="GitHub repository (opens in new tab)"
             >
               <Github className="h-4 w-4" />

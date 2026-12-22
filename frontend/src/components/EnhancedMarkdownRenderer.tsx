@@ -537,12 +537,44 @@ function parseMarkdownTable(tableContent: string): ParsedTable | null {
     : null;
 }
 
+const KEY_COLUMNS: Record<string, string[]> = {
+  lenders: ['LTV (named market)', 'Rate'],
+  launchpads: ['Trading Fee', 'Creator Gets'],
+  venues: ['24h Vol', '30d Vol'],
+};
+
+function prioritizeColumns(table: ParsedTable, title?: string): ParsedTable {
+  const keyHeaders = title ? KEY_COLUMNS[title] : undefined;
+  if (!keyHeaders || table.headers.length === 0) return table;
+  const keyIndices = keyHeaders
+    .map(header => table.headers.findIndex(h => h.trim().toLowerCase() === header.toLowerCase()))
+    .filter(index => index > 0);
+  if (keyIndices.length === 0) return table;
+  const order = [
+    0,
+    ...keyIndices,
+    ...table.headers.map((_, index) => index).filter(index => index !== 0 && !keyIndices.includes(index)),
+  ];
+  return {
+    headers: order.map(index => table.headers[index]),
+    rows: table.rows.map(row => ({
+      cells: order.map(index => row.cells[index]),
+      rawCells: order.map(index => row.rawCells[index]),
+      scoreTone: row.scoreTone,
+    })),
+    scoreColumnIndex: table.scoreColumnIndex === null ? null : order.indexOf(table.scoreColumnIndex),
+  };
+}
+
 function SearchableTable({ tableContent, title, productLinks, wideTables = false }: { tableContent: string; title?: string; productLinks: boolean; wideTables?: boolean }) {
   const [searchQuery, setSearchQuery] = useState('');
   const [sortColumn, setSortColumn] = useState<number | null>(null);
   const [sortDirection, setSortDirection] = useState<'asc' | 'desc'>('asc');
 
-  const parsedTable = useMemo(() => parseMarkdownTable(tableContent), [tableContent]);
+  const parsedTable = useMemo(() => {
+    const parsed = parseMarkdownTable(tableContent);
+    return parsed ? prioritizeColumns(parsed, title) : null;
+  }, [tableContent, title]);
 
   const filteredRows = useMemo(() => {
     if (!parsedTable) return [];
@@ -561,7 +593,9 @@ function SearchableTable({ tableContent, title, productLinks, wideTables = false
       const aVal = a.cells[sortColumn] || '';
       const bVal = b.cells[sortColumn] || '';
 
-      const aNum = cellNumber(aVal);
+      // "2025-10" month cells compare as text; as numbers they would all be their year.
+      const isMonth = /^\d{4}-\d{2}/.test(aVal) && /^\d{4}-\d{2}/.test(bVal);
+      const aNum = isMonth ? NaN : cellNumber(aVal);
       const bNum = cellNumber(bVal);
 
       if (!isNaN(aNum) && !isNaN(bNum)) {
@@ -608,7 +642,7 @@ function SearchableTable({ tableContent, title, productLinks, wideTables = false
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <input
             type="search"
-            placeholder={`Search ${title || 'wallets'}... (${title === 'perp DEXes' || title === 'lenders' || title === 'launchpads' ? 'name, chain, token' : 'name, score, features'})`}
+            placeholder={`Search ${title || 'wallets'}... (${['perp DEXes', 'lenders', 'launchpads', 'venues'].includes(title || '') ? 'name, chain, token' : 'name, score, features'})`}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="w-full pl-10 pr-10 py-2 text-sm border border-border rounded-md bg-background text-foreground placeholder:text-muted-foreground focus:outline-hidden focus:ring-2 focus:ring-primary focus:border-transparent"
@@ -737,25 +771,29 @@ function SearchableTable({ tableContent, title, productLinks, wideTables = false
                               aria-hidden="true"
                             />
                           )}
-                          <ReactMarkdown
-                            remarkPlugins={[remarkGfm]}
-                            rehypePlugins={[rehypeRaw, rehypeSanitize]}
-                            components={{
-                              p: ({ children }) => <>{children}</>,
-                              img: ({ src, alt, title, width, height }) => {
-                                const safeSrc = safeMarkdownImageSrc(src);
-                                if (!safeSrc) return null;
-                                const label = alt || title || CHAIN_ICONS.find(icon => icon.src === safeSrc)?.alt
-                                  || safeSrc.split('/').pop()?.split('.')[0] || '';
-                                const size = Number(width) || 16;
-                                return <Image src={safeSrc} alt={label} title={title} width={size}
-                                  height={Number(height) || size} unoptimized className="inline-block" />;
-                              },
-                              a: productLinks && cellIndex === 0 ? ProductCellAnchor : MarkdownAnchor,
-                            }}
-                          >
-                            {cell}
-                          </ReactMarkdown>
+                          {cell.trim() === '-' ? (
+                            <span>-</span>
+                          ) : (
+                            <ReactMarkdown
+                              remarkPlugins={[remarkGfm]}
+                              rehypePlugins={[rehypeRaw, rehypeSanitize]}
+                              components={{
+                                p: ({ children }) => <>{children}</>,
+                                img: ({ src, alt, title, width, height }) => {
+                                  const safeSrc = safeMarkdownImageSrc(src);
+                                  if (!safeSrc) return null;
+                                  const label = alt || title || CHAIN_ICONS.find(icon => icon.src === safeSrc)?.alt
+                                    || safeSrc.split('/').pop()?.split('.')[0] || '';
+                                  const size = Number(width) || 16;
+                                  return <Image src={safeSrc} alt={label} title={title} width={size}
+                                    height={Number(height) || size} unoptimized className="inline-block" />;
+                                },
+                                a: productLinks && cellIndex === 0 ? ProductCellAnchor : MarkdownAnchor,
+                              }}
+                            >
+                              {cell}
+                            </ReactMarkdown>
+                          )}
                         </div>
                       </td>
                     );
@@ -770,39 +808,68 @@ function SearchableTable({ tableContent, title, productLinks, wideTables = false
   );
 }
 
+function extractMainTable(content: string, enableTableSearch: boolean, wideTables: boolean) {
+  if (!enableTableSearch) {
+    return { contentWithoutMainTable: content, mainTable: null, tableTitle: null };
+  }
+
+  const lines = content.split('\n');
+  for (let headerIndex = 0; headerIndex < lines.length - 1; headerIndex++) {
+    const isTableHeader = lines[headerIndex].trim().startsWith('|')
+      && /^\|[\s:|-]+\|$/.test(lines[headerIndex + 1].trim());
+    if (!isTableHeader) continue;
+    let end = headerIndex + 2;
+    while (end < lines.length && lines[end].trim().startsWith('|')) end++;
+    const tableLines = lines.slice(headerIndex, end);
+    if (tableLines.length <= 5) continue;
+
+    const before = lines.slice(0, headerIndex);
+    let headingIndex = -1;
+    for (let i = before.length - 1; i >= 0; i--) {
+      if (before[i].trim() === '') continue;
+      if (/^#{1,3}\s+/.test(before[i])) headingIndex = i;
+      break;
+    }
+    const heading = headingIndex >= 0 ? before[headingIndex] : '';
+    const title = heading ? heading.replace(/^#{1,3}\s+/, '').trim() : '';
+    const firstHeader = tableLines[0].split('|').map(cell => cell.trim()).filter(Boolean)[0] || '';
+    const tableTitle = title.includes('Hardware') ? 'hardware wallets'
+      : title.includes('Perp') ? 'perp DEXes'
+      : title.includes('Lending') || firstHeader === 'Lender' ? 'lenders'
+      : title.includes('Launchpad') || firstHeader === 'Launchpad' ? 'launchpads'
+      : firstHeader === 'Venue' && /prediction markets/i.test(content) ? 'venues'
+      : 'wallets';
+    // Only the comparison table gets search and reordering; long legend tables stay plain.
+    if (!/comparison/i.test(title) && !(firstHeader === 'Venue' && /prediction markets/i.test(content))) continue;
+    const mainTable = tableLines.join('\n').trim();
+
+    if (wideTables) {
+      const prose = before.slice(0, headingIndex >= 0 ? headingIndex : before.length).join('\n').trim();
+      const lead = heading ? `${heading}\n\n` : '';
+      const rest = lines.slice(end).join('\n').replace(/^\n+/, '');
+      return {
+        contentWithoutMainTable: `${lead}<!-- TABLE_PLACEHOLDER -->\n\n${prose ? `${prose}\n\n` : ''}${rest}`,
+        mainTable,
+        tableTitle,
+      };
+    }
+
+    return {
+      contentWithoutMainTable: [...before, '<!-- TABLE_PLACEHOLDER -->', ...lines.slice(end)].join('\n'),
+      mainTable,
+      tableTitle,
+    };
+  }
+
+  return { contentWithoutMainTable: content, mainTable: null, tableTitle: null };
+}
+
 // productLinks: category pages only; article tables keep plain links (docs/AFFILIATE_LINKS.md).
 function MarkdownContent({ content, className, enableTableSearch = false, productLinks = false, wideTables = false }: { content: string; className?: string; enableTableSearch?: boolean; productLinks?: boolean; wideTables?: boolean }) {
-  const { contentWithoutMainTable, mainTable, tableTitle } = useMemo(() => {
-    if (!enableTableSearch) {
-      return { contentWithoutMainTable: content, mainTable: null, tableTitle: null };
-    }
-
-    const tablePatterns = [
-      /^(#{1,3}\s+Complete[^\n]*Comparison[^\n]*Table[^\n]*)\n+((?:\|[^\n]+\n)+)/im,
-      /^(#{1,3}\s+Complete[^\n]*Hardware[^\n]*Wallet[^\n]*)\n+((?:\|[^\n]+\n)+)/im,
-      /^(#{1,3}\s+[^\n]*Comparison[^\n]*)\n+((?:\|[^\n]+\n)+)/im,
-    ];
-
-    for (const pattern of tablePatterns) {
-      const match = content.match(pattern);
-      if (match) {
-        const heading = match[1];
-        const table = match[2];
-        const rowCount = (table.match(/^\|/gm) || []).length;
-        if (rowCount > 5) {
-          const title = heading.replace(/^#{1,3}\s+/, '').trim();
-          const contentWithoutTable = content.replace(match[2], '<!-- TABLE_PLACEHOLDER -->');
-          return {
-            contentWithoutMainTable: contentWithoutTable,
-            mainTable: table.trim(),
-            tableTitle: title.includes('Hardware') ? 'hardware wallets' : title.includes('Perp') ? 'perp DEXes' : title.includes('Lending') ? 'lenders' : title.includes('Launchpad') ? 'launchpads' : 'wallets'
-          };
-        }
-      }
-    }
-
-    return { contentWithoutMainTable: content, mainTable: null, tableTitle: null };
-  }, [content, enableTableSearch]);
+  const { contentWithoutMainTable, mainTable, tableTitle } = useMemo(
+    () => extractMainTable(content, enableTableSearch, wideTables),
+    [content, enableTableSearch, wideTables]
+  );
 
   if (mainTable) {
     const parts = contentWithoutMainTable.split('<!-- TABLE_PLACEHOLDER -->');
@@ -934,8 +1001,8 @@ export function EnhancedMarkdownRenderer({
     : content;
 
   // Detect if this is a comparison page (enable table search)
-  const isComparisonPage = processedContent.includes('Complete') &&
-    (processedContent.includes('Comparison') || processedContent.includes('Hardware Wallet'));
+  const isComparisonPage = wideTables || (processedContent.includes('Complete') &&
+    (processedContent.includes('Comparison') || processedContent.includes('Hardware Wallet')));
 
   const anchorMap = buildAnchorMap(content);
 

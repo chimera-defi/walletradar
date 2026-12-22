@@ -277,16 +277,20 @@ export default async function DocumentPage({ params: paramsPromise }: PageProps)
             </div>
             <h1 id={titleHeadingId} className="text-3xl md:text-4xl font-bold mb-4 text-foreground">{document.title}</h1>
             <p className="text-lg text-muted-foreground mb-3 speakable-summary">{summaryText}</p>
-            <p className="text-sm text-muted-foreground mb-4">
-              Summary: {enhancedDescription}
-            </p>
-            {/* Social Sharing - Header */}
-            <SocialShare
-              url={pageUrl}
-              title={document.title}
-              description={enhancedDescription}
-              size="large"
-            />
+            {enhancedDescription.trim() !== summaryText.trim() && (
+              <p className="text-sm text-muted-foreground mb-4">
+                Summary: {enhancedDescription}
+              </p>
+            )}
+            {/* Social Sharing - Header (hidden on phones for wide tables; the footer keeps it) */}
+            <div className={hasWideTable ? 'hidden sm:block' : undefined}>
+              <SocialShare
+                url={pageUrl}
+                title={document.title}
+                description={enhancedDescription}
+                size="large"
+              />
+            </div>
           </header>
 
           {/* Content */}

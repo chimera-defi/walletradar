@@ -758,7 +758,7 @@ export function ExploreContent({
               tabIndex={activeTab === id ? 0 : -1}
               onClick={() => setActiveTab(id)}
               className={cn(
-                'inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-sm font-medium border transition-colors sm:px-4 sm:justify-start',
+                'inline-flex min-h-11 items-center justify-center gap-2 px-3 py-2 rounded-lg text-sm font-medium border transition-colors sm:px-4 sm:justify-start',
                 activeTab === id ? active : idle
               )}
             >
