@@ -292,7 +292,7 @@ The Gemini Credit Card is a traditional credit card that earns crypto rewards. I
 
 ### Nexo Card
 
-**Website:** [nexo.com/card](https://nexo.com/card)
+**Website:** [nexo.com/crypto-card](https://nexo.com/crypto-card)
 
 **Overview:**
 The Nexo Card is a crypto-backed credit card that uses your crypto holdings as collateral for a credit line. Available in EU and UK.
@@ -396,7 +396,7 @@ The Wirex Card is a multi-crypto debit card. As of 2026-10-15 the issuer's page 
 - Annual / monthly fee: TBD (older table said €0-€29.99/mo; not stated on wirex.one)
 - Foreign Transaction Fee: 0% ("Zero-fee FX", wirex.one)
 - ATM: "fee-free ATM withdrawals worldwide" (wirex.one; limits not stated)
-- Cardano Card (issued by Wirex): ends 2026-10-31 as Wirex drops custody, per Altcoin Buzz 2026-10-13 quoting the card's official X account (secondary; X post not fetched)
+- Cardano Card (issued by Wirex): was due to end 2026-10-31 as Wirex drops custody, per Altcoin Buzz 2026-10-13 quoting the card's official X account (secondary; X post not fetched)
 
 **Requirements:**
 - Wirex account
@@ -1111,7 +1111,7 @@ Payy Card is the first non-custodial, privacy-preserving stablecoin Visa card. B
 **Status:** ✅ Active (41 countries, TUYO rewards program)
 
 **Overview:**
-Tuyo Card is a self-custodial Visa prepaid card for spending USDC on the Base blockchain. It has a TUYO token rewards program, with a TGE planned for early 2026.
+Tuyo Card is a self-custodial Visa prepaid card for spending USDC on the Base blockchain. It has a TUYO token rewards program, with a TGE that was planned for early 2026.
 
 **Business Support:** ❌ Personal only
 
@@ -1125,7 +1125,7 @@ Tuyo Card is a self-custodial Visa prepaid card for spending USDC on the Base bl
 **Rewards Structure:**
 - TUYO tokens for every dollar spent
 - Seasonal multipliers available
-- TGE planned early 2026
+- TGE was planned for early 2026
 - Not traditional cashback
 
 **Fees:**
@@ -1410,7 +1410,7 @@ Mastercard debit card on an MPC wallet. Issuer entity: Bleap SIA (Latvia), MiCA 
 
 ### Kraken Card (Krak)
 
-**Website:** [kraken.com/features/crypto-card](https://www.kraken.com/features/crypto-card); US launch post [blog.kraken.com/product/krak/us-launch](https://blog.kraken.com/product/krak/us-launch) (fetched 2026-10-15)
+**Website:** [kraken.com/app/crypto-card](https://www.kraken.com/app/crypto-card); US launch post [blog.kraken.com/product/krak/us-launch](https://blog.kraken.com/product/krak/us-launch) (fetched 2026-10-15)
 
 - **UK/EEA:** virtual Mastercard debit card issued by Monavate; up to 2% back in BTC or EUR (0.5% from EUR 200, 1% from EUR 1,000, 1.5% from EUR 10,000, 2% from EUR 50,000 average balance); "no transaction, FX or ATM withdrawal fees" (a variable spread applies when spending across assets).
 - **US:** Visa debit card issued by Lead Bank (Stripe technology), launched 2026-08-18; up to 2% in USD or BTC; "No hidden fees, monthly fees, or annual fees"; FX fee not stated. Support page (support.krak.app/articles/us-krak-card-cashback-overview) lists 0.5% / 1% / 1.5% / 2% at USD 200 / 1,000 / 10,000 / 50,000, but the US cashback terms (krak.app/legal/us-card-cashback-terms) list 1% / 1.5% / 1.75% / 2% at USD 1,000 / 10,000 / 75,000 / 150,000 and say tiers may change. The two Kraken pages conflict; only "up to 2%" is consistent.
@@ -1593,7 +1593,7 @@ See the Foreign Fee column in [CRYPTO_CARDS.md](./CRYPTO_CARDS.md) (FX Fee).
 - **Notes:** Crypto.com offers business accounts with card access
 
 **Nexo Card**
-- **Website:** [nexo.com/card](https://nexo.com/card)
+- **Website:** [nexo.com/crypto-card](https://nexo.com/crypto-card)
 - **Business Support:** ✅ Yes
 - **Notes:** Nexo Business accounts available with card access
 

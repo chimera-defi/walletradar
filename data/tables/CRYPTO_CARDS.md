@@ -13,8 +13,8 @@
 | [**MetaMask Card**](https://metamask.com/card) (@MetaMask) | 77 | Debit | 🔐 Self | ❌ | 🌍 Global* | 1-3% | $0-$199/yr | 0% | Multi | ⚠️ | Self-custodial spending (US signups paused); virtual 1% free, metal 3% at $199/yr on first $10,000/yr, then 1% | 🟢 |
 | [**Plasma One**](https://www.plasma.org/personal) | 77 | Debit | 🔐 Self | ❌ | 🌍 Global* | Up to 3% | $0 (Lite) | 0-1% | XPL | ✅ | USDT spend card | 🟢 |
 | [**Avici Money**](https://avici.money) (@AviciMoney) | 76 | Credit | 🔐 Self | ⚠️ | 🌍 Global | 0% | $0 | 1-3% | Multi | ✅ | Collateral-backed | 🟢 |
-| [**Bitget Wallet Card**](https://web3.bitget.com/en/card) | 74 | Debit | 📋 CeFi | ❌ | 🌍 Global* | 2-3% | $0 ($10 activation) | 0-1.7% | Multi (BTC, gold, stocks, USDC) | ⚠️ | Bitget Wallet users | 🟢 |
-| [**Kraken Card**](https://www.kraken.com/features/crypto-card) | 74 | Debit | 🏦 Exch | ⚠️ | 🇺🇸🇪🇺 US/EU | 0.5-2% | $0 | 0-1% | Multi | ✅ | Krak/Kraken card: UK/EEA Mastercard (Monavate); US Visa (Lead Bank), launched 2026-08-18 | 🟢 |
+| [**Bitget Wallet Card**](https://web3.bitget.com/card) | 74 | Debit | 📋 CeFi | ❌ | 🌍 Global* | 2-3% | $0 ($10 activation) | 0-1.7% | Multi (BTC, gold, stocks, USDC) | ⚠️ | Bitget Wallet users | 🟢 |
+| [**Kraken Card**](https://www.kraken.com/app/crypto-card) | 74 | Debit | 🏦 Exch | ⚠️ | 🇺🇸🇪🇺 US/EU | 0.5-2% | $0 | 0-1% | Multi | ✅ | Krak/Kraken card: UK/EEA Mastercard (Monavate); US Visa (Lead Bank), launched 2026-08-18 | 🟢 |
 | [**Payy**](https://payy.network) (@payy_link) | 72 | Debit | 🔐 Self | ❌ | 🌍 Global | 0% | $0 | 0% | USDC | ⚠️ | Privacy-focused | 🟢 |
 | [**Crypto.com Visa**](https://crypto.com/us/cards) | 71 | Debit | 🏦 Exch | ✅ | 🌍 Global | 0-4.5% | $0 | 0-3% | CRO | ✅ | CRO stakers ⚠️ | 🟢 |
 | [**Bitpanda Card**](https://www.bitpanda.com/en/card) | 70 | Debit | 🏦 Exch | ❌ | 🇪🇺 Euro area | 1% | $0 | 0% | Crypto | ✅ | Bitpanda users (euro-area residents) | 🟢 |
@@ -25,10 +25,10 @@
 | [**Meow Card**](https://www.meow.com/cards) (@meow) | 68 | Business | 📋 CeFi | ✅ | 🌍 Global | Up to 1.5% | $0 | TBD (avg ~2% savings) | USD cash | ✅ | Global startup finance ops | 🟢 |
 | [**Plutus Card**](https://plutus.it) | 68 | Debit | 📋 CeFi | ❌ | 🇬🇧 UK | 3-9% | £0 | 2.5% | PLU | ⚠️ | EU/UK perks; plutus.it links a '2026 Transition Update' we could not read; one review site claims a Modulr banking-partner collapse in Jan 2026 (unconfirmed) | 🟢 |
 | [**Jupiter Card**](https://jup.ag/rewards) | 67 | Debit | 📋 CeFi | ❌ | 🌍 Global | 2% | $0 | 1-1.8% | USDC | ⚠️ | Solana/Jupiter users | 🟢 |
-| [**Nexo Card**](https://nexo.com/card) | 67 | Credit | 📋 CeFi | ✅ | 🇪🇺 EU/UK | 0.5-2% | $0 | 0.2-2.5% | NEXO | ✅ | Crypto credit | 🟢 |
+| [**Nexo Card**](https://nexo.com/crypto-card) | 67 | Credit | 📋 CeFi | ✅ | 🇪🇺 EU/UK | 0.5-2% | $0 | 0.2-2.5% | NEXO | ✅ | Crypto credit | 🟢 |
 | [**Tria**](https://tria.so) (@useTria) | 67 | Prepaid | 🔐 Self | ❌ | 🌍 Global | Up to 6% | TBD | TBD | Stables | ⚠️ | Token rewards | 🟢 |
 | [**Tuyo**](https://tuyo.com/card) (@itstuyo) | 67 | Prepaid | 🔐 Self | ❌ | 🌍 Global | 0% | $0 | 1% FX + 1% abroad (up to 2% combined) | TUYO | ✅ | USDC on Base | 🟢 |
-| [**Wirex Card**](https://wirex.one) | 67 | Debit | 📋 CeFi | ⚠️ | 🌍 Global | Up to 8% | TBD | 0% | USD cash | ⚠️ | Multi-crypto; relaunched as Wirex One (USD cashback); legacy Wirex app discontinued for EEA 2026-09-30 (status.wirexapp.com); Cardano Card ends 2026-10-31 (secondary) | 🟢 |
+| [**Wirex Card**](https://wirex.one) | 67 | Debit | 📋 CeFi | ⚠️ | 🌍 Global | Up to 8% | TBD | 0% | USD cash | ⚠️ | Multi-crypto; relaunched as Wirex One (USD cashback); legacy Wirex app discontinued for EEA 2026-09-30 (status.wirexapp.com); Cardano Card was due to end 2026-10-31 (secondary) | 🟢 |
 | [**COCA**](https://coca.xyz) | 66 | Debit | 📋 CeFi | ❌ | 🇬🇧🇪🇺 UK, EEA, Asia, South America, Middle East, Africa | Up to 8% | $0 | TBD | TBD | ⚠️ | Page claims non-custodial Visa card; issuer, funding path, fees and FX not stated, so custody labelled CeFi | 🟢 |
 | [**ThorWallet**](https://thorwallet.org) (@THORWalletORG) | 66 | Debit | 🔐 Self | ❌ | 175+ countries (excl. CN, IN) | 0.5% | $0-$124 one-off | 1.5% | Multi | ✅ | Cross-chain DeFi | 🟢 |
 | [**Coinbase Card**](https://www.coinbase.com/card) | 64 | Debit | 🏦 Exch | ❌ | 🇺🇸 US | TBD | $0 | 0% | BTC, ETH | ✅ | Coinbase users | 🟢 |

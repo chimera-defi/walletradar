@@ -19,7 +19,7 @@ Borrow against your crypto without selling it. **DeFi protocols** (Aave, Morpho,
 | [**Binance Loans**](https://www.binance.com/en/loan) | Exchange loan | Binance | ? | ? | Flexible (floating) or fixed term | ? | ? | ? | BNB |
 | [**Coinbase**](https://www.coinbase.com/loans) | Exchange loan, runs on Morpho (Base) § | US (not New York) | BTC (held as cbBTC) | USDC | Variable | Liquidation at 86% | Morpho smart contract | ✅ (not NY) | None |
 | [**Figure**](https://www.figure.com/crypto-backed-loan/) | Lender | US | BTC, ETH, SOL | Cash or crypto | Fixed | Up to 75% at start | Qualified custodian, not rehypothecated | ✅ (most states) | None |
-| [**Kraken Borrow**](https://www.kraken.com/features/borrow) | Exchange loan | Kraken | BTC, ETH and other assets held on Kraken | ? | ? | ? | Kraken | ? | None |
+| [**Kraken Borrow**](https://www.kraken.com/app/borrow) | Exchange loan | Kraken | BTC, ETH and other assets held on Kraken | ? | ? | ? | Kraken | ? | None |
 | [**Ledn**](https://ledn.io/bitcoin-backed-loans) | Lender | Depends on country, state or province | BTC | USD, USDC, USDT or local currency | ? | Typically 50% at start, liquidation at 80% | Ledn or partners ¶ | ✅ (some states) | None |
 | [**Nexo**](https://nexo.com/borrow) | Lender | Not in some jurisdictions | 100+ assets | ? | ? | BTC and ETH 50% max; USDT and USDC 90% | ? | ? | NEXO |
 | [**Strike**](https://strike.me/) | Lender | US (some states), EEA | BTC | Cash | ? | 50% at start, margin call at 70% (Strike's example) | The lender | ✅ (some states) | None |
