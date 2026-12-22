@@ -224,6 +224,21 @@ describe('sortWallets', () => {
     expect(sortWallets(hw, 'price', 'asc').map(w => (w as HardwareWallet).price)).toEqual([79, 120, 200]);
   });
 
+  it('keeps null price, releases and cashback last in both directions', () => {
+    const hw = [HW({ id: 'a', price: 200 }), HW({ id: 'b', price: null }), HW({ id: 'c', price: 79 })];
+    expect(sortWallets(hw, 'price', 'asc').map(w => (w as HardwareWallet).price)).toEqual([79, 200, null]);
+    expect(sortWallets(hw, 'price', 'desc').map(w => (w as HardwareWallet).price)).toEqual([200, 79, null]);
+
+    const sw = [SW({ id: 'a', releasesPerMonth: 1 }), SW({ id: 'b', releasesPerMonth: null }), SW({ id: 'c', releasesPerMonth: 5 })];
+    expect(sortWallets(sw, 'releasesPerMonth', 'asc').map(w => (w as SoftwareWallet).releasesPerMonth)).toEqual([1, 5, null]);
+    expect(sortWallets(sw, 'releasesPerMonth', 'desc').map(w => (w as SoftwareWallet).releasesPerMonth)).toEqual([5, 1, null]);
+
+    const card = (id: string, cashBackMax: number | null) => ({ id, name: id, type: 'card', cashBackMax, lastVerified: null, score: 1 } as unknown as CryptoCard);
+    const cards = [card('a', 2), card('b', null), card('c', 5)];
+    expect(sortWallets(cards, 'cashBackMax', 'asc').map(c => c.cashBackMax)).toEqual([2, 5, null]);
+    expect(sortWallets(cards, 'cashBackMax', 'desc').map(c => c.cashBackMax)).toEqual([5, 2, null]);
+  });
+
   it('does not mutate the input array', () => {
     const wallets = [SW({ score: 90 }), SW({ score: 40 })];
     const original = [...wallets];

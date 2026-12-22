@@ -14,7 +14,7 @@ import { CHAIN_ICONS } from '@/lib/chain-icons';
 import { addReferrerTracking, isExternalLink, getExternalLinkTitle } from '@/lib/link-utils';
 import { buildAnchorMap, headingToId, resolveMarkdownLink, safeMarkdownImageSrc } from '@/lib/markdown-links';
 import { detectTableType, getHeaderTooltip, getHeaderTooltipLink, normalizeHeaderKey, TOOLTIP_LINK_LABEL } from '@/lib/table-header-tooltips';
-import { cellNumber } from '@/lib/table-sort';
+import { compareTableCells } from '@/lib/table-sort';
 import { OutboundLink } from '@/components/OutboundLink';
 import { AffiliateDisclosure } from '@/components/AffiliateDisclosure';
 import { ProductLink } from '@/components/ProductLink';
@@ -400,22 +400,9 @@ function SearchableTable({ tableContent, title, productLinks, wideTables = false
   const sortedRows = useMemo(() => {
     if (sortColumn === null) return filteredRows;
 
-    return [...filteredRows].sort((a, b) => {
-      const aVal = a.cells[sortColumn] || '';
-      const bVal = b.cells[sortColumn] || '';
-
-      // "2025-10" month cells compare as text; as numbers they would all be their year.
-      const isMonth = /^\d{4}-\d{2}/.test(aVal) && /^\d{4}-\d{2}/.test(bVal);
-      const aNum = isMonth ? NaN : cellNumber(aVal);
-      const bNum = cellNumber(bVal);
-
-      if (!isNaN(aNum) && !isNaN(bNum)) {
-        return sortDirection === 'asc' ? aNum - bNum : bNum - aNum;
-      }
-
-      const comparison = aVal.localeCompare(bVal);
-      return sortDirection === 'asc' ? comparison : -comparison;
-    });
+    return [...filteredRows].sort((a, b) =>
+      compareTableCells(a.cells[sortColumn] || '', b.cells[sortColumn] || '', sortDirection)
+    );
   }, [filteredRows, sortColumn, sortDirection]);
 
   const handleSort = (columnIndex: number) => {
