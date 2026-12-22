@@ -12,7 +12,7 @@ tags: ["comparison", "crypto-cards", "spending"]
 ## Quick Answer
 
 - **Best overall:** **Ethena Pay (84)**, non-US, AVAX cashback, collateral can be liquidated
-- **Best self-custody card (tied #2):** **EtherFi Cash (83)**, tied with Bleap (83), Core cashback in ETHFI
+- **Second-best self-custody card:** **EtherFi Cash (83)**, Core cashback in ETHFI
 - **Best self-custody alternative:** **Plasma One (77)**
 - **Self-custody, US signups paused:** **MetaMask Card (77)**
 - **For a business:** **Meow Card (68)**, global; **Slash Platinum (60)** in the US
