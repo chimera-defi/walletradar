@@ -1,6 +1,6 @@
 ---
 title: "Best Crypto Card in 2026"
-description: "Wallet Radar picks for crypto cards: EtherFi Cash (83), Ethena Pay (84), Plasma One (77), and MetaMask Card (77) lead the self-custody options. Business cards: Meow (68), Reap (60), Slash (60)."
+description: "Wallet Radar picks for crypto cards: Ethena Pay (84), EtherFi Cash (83), Plasma One (77), and MetaMask Card (77) lead the self-custody options. Business cards: Meow (68), Reap (60), Slash (60)."
 category: comparison
 lastUpdated: "2026-12-22"
 author: "Wallet Radar"
@@ -11,8 +11,8 @@ tags: ["comparison", "crypto-cards", "spending"]
 
 ## Quick Answer
 
-- **Best overall:** **EtherFi Cash (83)**  
-- **Best non-US self-custody spend card:** **Ethena Pay (84)**, AVAX cashback, collateral can be liquidated  
+- **Best overall:** **Ethena Pay (84)**, non-US, AVAX cashback, collateral can be liquidated
+- **Second-best self-custody card:** **EtherFi Cash (83)**, Core cashback in ETHFI
 - **Best self-custody alternative:** **Plasma One (77)**
 - **Self-custody, US signups paused:** **MetaMask Card (77)**
 - **For a business:** **Meow Card (68)**, global; **Slash Platinum (60)** in the US
@@ -25,8 +25,8 @@ Source: `data/tables/CRYPTO_CARDS.md`
 
 | Card | Score | Notes |
 |------|-------|------|
-| **EtherFi Cash** | **83** | Non-custodial, strong rewards |
-| **Ethena Pay** | 84 | Non-US, 4-5% in AVAX, Visa |
+| **Ethena Pay** | **84** | Non-US, 4-5% in AVAX, Visa |
+| **EtherFi Cash** | 83 | Non-custodial, strong rewards |
 | **Plasma One** | 77 | Self-custody spend path, up to 3% in XPL |
 | **MetaMask Card** | 77 | Self-custody option, US signups paused |
 | **Coinbase Card** | 64 | US-focused, custodial |

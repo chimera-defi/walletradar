@@ -112,7 +112,7 @@ Hybrid products should be classified by the actual card spend path. If a product
 - **Wayex (USD)** - Lead Bank prepaid Visa funded through a USD balance
 - **Tuyo Card** - Self-custodial Visa prepaid (USDC on Base)
 - **Fuse Wallet Card** - Virtual Visa prepaid (Solana smart wallet)
-- **Spendly Card** - Privacy-focused virtual prepaid cards
+- ~~**Spendly Card**~~ - Privacy-focused virtual prepaid cards (Discontinued; domain parked)
 - **BitPay Card** - Bitcoin prepaid card
 - **Shakepay Card** - Canada Bitcoin rewards prepaid card
 
@@ -141,7 +141,7 @@ Hybrid products should be classified by the actual card spend path. If a product
 - Fuse Wallet Card (No rewards)
 - Payy Card (No rewards - privacy-focused)
 - Tuyo Card (TUYO tokens)
-- Spendly Card (No rewards)
+- ~~Spendly Card~~ (No rewards; discontinued)
 - Avici Money (No rewards - collateral model)
 
 #### Token-Specific Rewards
@@ -740,7 +740,7 @@ Eligible EUR users can migrate to Rebind. Picnic is the Brazil migration route, 
 
 **Website:** [metamask.com/card](https://metamask.com/card)
 
-**Status:** ✅ Active (Launched April 2025, global rollout Q2 2025)
+**Status:** ⚠️ Active; US signups temporarily paused (UK remains available)
 
 **Overview:**
 The MetaMask Card is a self-custodial Mastercard debit card developed by MetaMask in partnership with Baanx and Mastercard. Users spend cryptocurrency directly from their MetaMask wallet, without pre-loading funds or using custodial wallets.
@@ -768,7 +768,7 @@ The MetaMask Card is a self-custodial Mastercard debit card developed by MetaMas
 **Requirements:**
 - MetaMask wallet
 - KYC verification
-- Available regions: US (excl. NY, VT), Canada, Mexico, Brazil, Colombia, Argentina, EU, UK, Switzerland
+- Available regions: EU, UK, Switzerland, Canada, select LATAM; US signups temporarily paused
 
 **Best For:**
 - MetaMask users wanting self-custodial spending
@@ -776,7 +776,7 @@ The MetaMask Card is a self-custodial Mastercard debit card developed by MetaMas
 - International travelers (0% FX fees)
 
 **Limitations:**
-- Not available in NY and Vermont
+- US signups temporarily paused (UK remains available)
 - Metal card has $199 annual fee
 - Apple Pay not yet available (coming soon)
 
@@ -1209,11 +1209,11 @@ Fuse Pay is a virtual Visa prepaid card built into the Fuse Solana smart wallet.
 **Status:** ❌ Discontinued (domain parked)
 
 **Overview:**
-Spendly provides instant no-KYC virtual prepaid cards funded with cryptocurrency. It supports multiple cryptocurrencies and turns crypto into usable cards in seconds.
+Spendly was a service offering instant no-KYC virtual prepaid cards funded with cryptocurrency. It supported multiple cryptocurrencies and converted crypto into usable cards in seconds. The service is discontinued and the domain is parked.
 
 **Business Support:** ❌ Personal only
 
-**Key Features:**
+**Previous Features (When Active):**
 - **No KYC:** Minimal info required
 - **Instant cards:** Available within minutes
 - **Apple Pay & Google Pay:** Mobile wallet support
@@ -1221,33 +1221,36 @@ Spendly provides instant no-KYC virtual prepaid cards funded with cryptocurrency
 - **Multiple cryptos:** BTC, ETH, SOL, BNB, XRP, LTC, USDC, USDT
 - **Flexible balances:** $25 to $10,000 per card
 
-**Rewards Structure:**
+**Rewards Structure (when active):**
 - No cashback
 - No subscriptions
-- Focus on convenience and privacy
+- Focused on convenience and privacy
 
-**Fees:**
+**Fees (when active):**
 - Annual Fee: $0
 - Subscription: None
 - Card creation: Per-card pricing (one-time)
 - Funded with crypto: 1:1 conversion minus fees
 
-**Requirements:**
+**Requirements (when active):**
 - Minimal KYC
 - Cryptocurrency holdings
 - Supported: USDC (SOL, ERC20, BEP20), USDT (TRC20, ERC20, SOL, BEP20), BTC, ETH, SOL, BNB, XRP, LTC
 
-**Best For:**
+**Previous Best For:**
 - Privacy-focused users
 - No-KYC spending needs
 - Travelers needing quick cards
 - Small to medium transactions
 
 **Limitations:**
+- Service discontinued; domain parked
 - No cashback
 - Prepaid only (reload required)
 - Per-card fees
 - Virtual only (no physical)
+
+**Current Status:** Do not recommend - service discontinued; domain parked
 
 **Custody Model:** 📋 CeFi / prepaid top-up conversion. June 2026 recheck found official Spendly terms describing crypto top-ups and card loading, but no official statement that users retain keys or self-custody through card spend.
 
@@ -1515,7 +1518,7 @@ See the Foreign Fee column in [CRYPTO_CARDS.md](./CRYPTO_CARDS.md) (FX Fee).
 
 ### Staking Requirements
 
-- **Crypto.com Visa** - Optional ($0 to $400k+ CRO)
+- **Crypto.com Visa** - Optional (no stake = 0% cash back; rewards require $400+ CRO stake; higher-tier amounts TBD)
 - **Binance Card** - Optional (BNB holdings affect rates)
 - **Plutus Card** - Optional (for additional perks)
 - **Other cards** - None required
@@ -1788,7 +1791,7 @@ Retrieved 2026-10-10 from issuer pages unless marked *(secondary)*. Page text wa
 | Crypto.com Visa | FX / Cashback | 0% / 0-8% | 0-3% / 0-4.5% | US FX 3% on mid tiers; caps and stake lock apply |
 | Tria | Type / Annual / FX / Rewards | Credit / $0 / 1% / TRIA | Prepaid / TBD / TBD / Stables | Prepaid type and $25-$250 / 3% figures are not stated on tria.so and terms are unretrievable; annual and FX set to TBD |
 | KuCard | Region / Cashback / Annual | Global / up to 4% / $0 | EEA / up to 1% / €9.99 issuance | Issuer Wallester AS |
-| MetaMask Card | Status | ✅ | ⚠️ | US/UK signups paused; 1% virtual, 3% on first $10k Metal |
+| MetaMask Card | Status | ✅ | ⚠️ | US signups paused (UK remains available); 1% virtual, 3% on first $10k Metal |
 | ThorWallet | Cashback / Annual / FX | 0% / $0+ / 0.25-1% | 0.5% / $0-$124 one-off / 1.5% | Premium capped $25/mo |
 | 1inch Card | Custody | 🔐 Self | 📋 CeFi | Prepaid Mastercard, Monavate/Baanx |
 | Plutus | Region / FX | EU/UK / 0% | UK / 2.5% | ATM 2.5%, card £9.99; fees page is EUR-denominated, so region remains ambiguous |
@@ -1880,7 +1883,7 @@ Second pass on 2026-10-15 using WebFetch/WebSearch and `scripts/verify-crypto-ca
 | Swissborg Card | Best For | Card page 404 | card advertised on swissborg.com | swissborg.com: "Pay worldwide wherever Mastercard is accepted", BORG cashback; fee schedule not on page |
 | Bleap, Tangem Pay, Phantom Cash Card | New rows | n/a | see sections above | bleap.finance, tangem.com/en/tangem-pay, phantom.com/cash |
 
-**Checked and unchanged (primary page matched the table):** EtherFi network Visa (gitbook), Ethena Pay (4-5% AVAX, ~1% FX, $0 fees, ATM $1 + 0.65%), Plasma One (2/3/4% tiers, Visa/Rain), MetaMask (1% virtual, 3% on first $10,000 Metal, $199/yr, US/UK signups closed), Kast (1.5/2/3%, $0/$1,000/$10,000 per year, Visa), Nexo (0.5-2%, FX 0.2-2.5%, issuer DiPocket), Bitpanda (1% crypto spend, FX 0%), Shakepay (up to 1.5%, no annual fee, Visa), CoinJar (1% points, 2.99% FX, Mastercard/EML), Meow (1.5% base rate, no annual fee), Slash (Free 1.5% / Pro 2%, 1% FX min $0.40, Visa/Column), ThorWallet (0.5% Premium, $124 one-off, 1.5% FX, Mastercard), ToonPay (Starter 1%, 2% FX, $12 KYC, $80 card), Plutus (FX 2.5%, ATM 2.5%, card EUR/GBP 9.99), KuCard terms (EEA, Visa, Wallester), Binance Brazil (Pomelo, Mastercard, no physical issuance fee), Reap (Visa principal, live HK and Mexico), RedotPay (issuance $10 virtual / $100 physical), Fold (Visa, Sutton Bank), Gnosis Pay network (Visa Europe, Monavate).
+**Checked and unchanged (primary page matched the table):** EtherFi network Visa (gitbook), Ethena Pay (4-5% AVAX, ~1% FX, $0 fees, ATM $1 + 0.65%), Plasma One (2/3/4% tiers, Visa/Rain), MetaMask (1% virtual, 3% on first $10,000 Metal, $199/yr, US signups paused; UK remains available), Kast (1.5/2/3%, $0/$1,000/$10,000 per year, Visa), Nexo (0.5-2%, FX 0.2-2.5%, issuer DiPocket), Bitpanda (1% crypto spend, FX 0%), Shakepay (up to 1.5%, no annual fee, Visa), CoinJar (1% points, 2.99% FX, Mastercard/EML), Meow (1.5% base rate, no annual fee), Slash (Free 1.5% / Pro 2%, 1% FX min $0.40, Visa/Column), ThorWallet (0.5% Premium, $124 one-off, 1.5% FX, Mastercard), ToonPay (Starter 1%, 2% FX, $12 KYC, $80 card), Plutus (FX 2.5%, ATM 2.5%, card EUR/GBP 9.99), KuCard terms (EEA, Visa, Wallester), Binance Brazil (Pomelo, Mastercard, no physical issuance fee), Reap (Visa principal, live HK and Mexico), RedotPay (issuance $10 virtual / $100 physical), Fold (Visa, Sutton Bank), Gnosis Pay network (Visa Europe, Monavate).
 
 **Unverified (2026-10-15):** EtherFi cashback/fees (ether.fi/cash HTTP 429; Playwright got a Vercel security checkpoint; gitbook page gives no rates). Coinbase (HTTP 403; the Coinbase One Card, Amex, is described only by search snippets), Revolut (403), Uphold (403), Bybit (fetch timeout; a January 2026 press release says Bybit EU added BTC cashback at 2-10%, which conflicts with the "Non-EEA" row, secondary), 1inch cashback/regions (page states neither), Wayex/CryptoSpend 1% cashback and BTC/ETH rewards (page states neither), Reap 0% cashback and 2% FX (page lists no amounts), Hi Card (hi.com mentions no card), BitPay (page has no status; reports conflict), Amp Pay (TLS certificate expired), Payy and Tria card terms, Kontigo, Spendly, Bitget activation fee and FX range, Plutus annual fee and region, Kraken US FX fee and US cashback tiers (two Kraken pages disagree), Binance CIS relaunch (Mastercard/Immersve, February 2026, secondary only), Crypto.com US Visa Signature credit card (1.5-6% CRO per Crypto.com event page via search snippet, not fetched), Fold Bitcoin Credit Card ("up to 5% back in bitcoin" on foldapp.com, no terms), Moonwell Card (shut 2026-08 with Cypher, secondary).
 
