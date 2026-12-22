@@ -67,7 +67,7 @@ Scores below are the generated scores from [SOFTWARE_WALLETS.md](./SOFTWARE_WALL
 
 ### Good wallets that miss the core criteria
 
-- **Safe** (77): treasury and DAO multisig. No browser extension.
+- **Safe** (77): treasury and DAO multisig. Mobile and web apps, no browser extension.
 - **Ambire** (71): smart wallet, EIP-7702 + 4337. No mobile app.
 - **Ledger Live** (66): for hardware wallet users.
 - **Enkrypt** (56): multi-chain testing, extension only.
@@ -240,7 +240,7 @@ Every wallet has quirks. Know them before you integrate:
 | **MetaMask** | 21.7% issue/star ratio (highest) | Many open bugs | Check GitHub issues before debugging |
 | **Rabby** | ENS only works for importing addresses, not sending | Can't send to .eth directly | Use resolved address |
 | **Rabby** | Mobile app has unpatched security issues | Security risk on mobile | Use browser extension instead |
-| **Safe** | No browser extension, web app only | Extra click for users | Use WalletConnect |
+| **Safe** | No browser extension (mobile + web app) | Extra click for users | Use WalletConnect |
 | **Safe** | Transactions require gas from signers | UX friction | Use paymaster/relayer |
 | **Rainbow** | Limited custom RPC support | Can't use private RPC easily | Use default RPCs |
 | **Coinbase** | SDK last released Jun 2025; superseded by Base Account SDK | May have stale bugs | Consider alternatives |
@@ -314,7 +314,7 @@ Complete explanations for all table columns:
 | **Rec** | 🟢 / 🟡 / 🔴 / ⚪ | 🟢 = Top half of active developer-fit rows | 🟡 = Middle quartile | 🔴 = Bottom quartile or inactive | ⚪ = Not for developers |
 
 **Special Notes:**
-- † Safe is web app only and requires WalletConnect
+- † Safe is a mobile app (iOS/Android) and web app, with no browser extension; dApp connections use WalletConnect. Safe Mobile: [safe.global/mobile](https://safe.global/mobile) (read 2026-12-22)
 - § Brave Wallet is built into Brave browser
 - ‡ Ledger Live is hardware wallet companion
 - ⁂ Argent desktop extension is Starknet-only
@@ -443,7 +443,7 @@ See [Hardware Wallet Comparison](./HARDWARE_WALLETS.md) for detailed hardware wa
 | **Wigwam** | ✅ | ✅ | ✅ | ✅ | ✅ | Standard wallet injection |
 | **Frame** | ✅ | ✅ | ❌ | ❌ | ❌ | Desktop-only |
 | **Block** | ✅ | ✅ | ✅ | ✅ | ✅ | Standard wallet injection |
-| **Safe** | N/A | N/A | N/A | ✅ | ❌ | Web app only (WalletConnect) |
+| **Safe** | N/A | N/A | N/A | ✅ | ❌ | Mobile + web app (WalletConnect) |
 | **Ledger Live** | N/A | N/A | N/A | ✅ | ❌ | Mobile/desktop app (WalletConnect) |
 | **MEW** | N/A | N/A | N/A | ✅ | ✅ (mobile) | Web + mobile (WalletConnect) |
 | **Uniswap** | N/A | N/A | N/A | ✅ | ✅ | Web + mobile (WalletConnect) |
@@ -606,7 +606,7 @@ For dApps with mobile support, deep-linking matters for UX:
 | **Rainbow** | ✅ rnbwapp.com | ✅ rainbow:// | ✅ Yes | ✅ Yes |
 | **Phantom** | ✅ phantom.app | ✅ phantom:// | ✅ Yes | ✅ Yes |
 | **Uniswap** | ✅ uniswap.org | ✅ uniswap:// | ✅ Yes | ✅ Yes |
-| **Safe** | ⚠️ Web only | ❌ N/A | ✅ Yes | ❌ N/A |
+| **Safe** | TBD | TBD | ✅ Yes | TBD |
 | **Rabby** | ⚠️ Limited | ⚠️ Desktop | ✅ Yes | ⚠️ Limited |
 | **Ledger Live** | ✅ ledger.com | ✅ ledgerlive:// | ✅ Yes | ✅ Yes |
 | **Zerion** | ✅ zerion.io | ✅ zerion:// | ✅ Yes | ✅ Yes |

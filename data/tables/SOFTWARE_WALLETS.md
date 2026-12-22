@@ -60,7 +60,7 @@
 **Safe (77)**
 - ✅ Best fit for treasury, DAO, and multi-sig flows
 - ✅ Open services and strong account-abstraction support
-- ❌ Does not meet the mobile + extension core requirement
+- ❌ No browser extension, so it misses the mobile + extension core requirement
 
 **Trust (82)**
 - ✅ Broad multi-chain coverage
@@ -138,7 +138,7 @@
 
 **ENS/Naming:** ✅ Full = mainnet + subdomains | ✅ Basic = mainnet only | ⚠️ Import only = can't send to .eth | ❌ None
 
-**Special Notes:** † Safe = web app only | § Brave = built into browser | ‡ Ledger Live = HW companion (app now branded Ledger Wallet) | ⁂ Argent = Starknet-only | ∆ Kohaku = Ethereum-maintained Ambire-derived experimental wallet
+**Special Notes:** † Safe = mobile app (iOS/Android) + web app, no browser extension | § Brave = built into browser | ‡ Ledger Live = HW companion (app now branded Ledger Wallet) | ⁂ Argent = Starknet-only | ∆ Kohaku = Ethereum-maintained Ambire-derived experimental wallet
 
 **⚠️ Core Criteria:** Wallets need BOTH mobile app AND browser extension. Wallets marked ❌ in "Core" don't meet this.
 
