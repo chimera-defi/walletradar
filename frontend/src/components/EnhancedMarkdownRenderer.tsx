@@ -16,6 +16,7 @@ import { buildAnchorMap, headingToId, resolveMarkdownLink, safeMarkdownImageSrc 
 import { cellNumber } from '@/lib/table-sort';
 import { TABLE_METHOD_LINKS } from '@/lib/wallet-links';
 import { OutboundLink } from '@/components/OutboundLink';
+import { AffiliateDisclosure } from '@/components/AffiliateDisclosure';
 import { ProductLink } from '@/components/ProductLink';
 import { Search, X, ChevronDown, ChevronUp, ChevronRight } from 'lucide-react';
 import { HeaderTooltip } from '@/components/Tooltip';
@@ -677,6 +678,7 @@ function SearchableTable({ tableContent, title, productLinks, wideTables = false
         </p>
       )}
 
+      {productLinks && <AffiliateDisclosure />}
       <div className={cn('table-wrapper overflow-x-auto -mx-4 px-4', wideTables && 'table-scroll-wide')} role="region" aria-label="Comparison table, scrollable" tabIndex={0}>
         <table className={cn('w-full border-collapse text-sm', wideTables && 'table-sticky-first')}>
           <thead className="bg-muted">
