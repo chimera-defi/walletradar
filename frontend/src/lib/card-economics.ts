@@ -138,7 +138,7 @@ export function estimateEarnings(card: EarningsCard, input: EarningsInput): Earn
   if (/\b(?:on|per|first)\s+\$\d/i.test(termsWithoutSpendTier)) {
     return { kind: 'uncomputable', reason: 'Cashback spend conditions are incomplete' };
   }
-  const hasConditions = /\b(?:cap(?:ped|s)?|tiers?|tiered|stak\w*|M-Score|limit\w*)\b|\bmax\s+\$|\b(?:on|per|first)\s+\$\d/i.test(terms);
+  const hasConditions = /\b(?:cap(?:ped|s)?|tiers?|tiered|stak\w*|M-Score|limit\w*|categor\w*|bands?|holdings?|upgrade)\b|\bmax\s+\$|\b(?:on|per|first)\s+\$\d/i.test(terms);
   if ((hasConditions && !plans && !cap) || (/\b(?:tiers?|tiered)\b/i.test(terms) && !plans) ||
       /\b(?:stak\w*|M-Score|limit\w*)\b|\bmax\s+\$/i.test(terms) || /\*/.test(card.cashBack)) {
     return { kind: 'uncomputable', reason: 'Cashback caps or tier requirements are incomplete' };

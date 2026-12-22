@@ -118,7 +118,15 @@ describe('real catalog after the 2026-12-11 audit', () => {
       const expected = scoringUpdates[old.id];
       expect(now.score, old.id).toBe(expected?.score ?? old.score);
       // PR #267 pairs MetaMask's annual fee with its matching reward tier; the metal card also caps 3% at the first $10,000/yr.
-      const est = old.id === 'metamask-card' ? { ...(old.est as object), best: 121, conservative: 120 } : expected?.est ?? old.est;
+      // Rows whose short cells omitted documented conditions are uncomputable.
+      const blocked: Record<string, string> = Object.fromEntries(['ethena-pay', 'bleap', 'plasma-one', 'bitget-wallet-card', 'kraken-card', 'plutus-card', 'binance-card'].map(id => [id, 'Cashback caps or tier requirements are incomplete']));
+      blocked['gemini-card'] = 'Cashback spend conditions are incomplete';
+      blocked['lava-card'] = 'Base rate not verified';
+      const est = old.id === 'metamask-card'
+        ? { ...(old.est as object), best: 121, conservative: 120 }
+        : blocked[old.id]
+          ? { kind: 'uncomputable', reason: blocked[old.id] }
+          : expected?.est ?? old.est;
       expect(estimateEarnings(now, { monthlySpend: 1000, foreignSharePct: 20 }), old.id).toEqual(est);
       if (bandMoves.has(old.id)) expect([old.rec, now.recommendation]).toEqual(['situational', 'recommended']);
       else expect(now.recommendation, old.id).toBe(expected?.rec ?? old.rec);
