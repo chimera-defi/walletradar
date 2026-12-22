@@ -17,7 +17,7 @@ const UNKNOWN_CELL = /^(tbd|\?|-|—|–)?$/i;
 export function isUnknownCell(cell: string): boolean {
   const t = cell.trim().replace(/[†‡§*‖¶]/g, '').trim();
   if (!t) return true;
-  if (/^(tbd|unknown)\b/i.test(t)) return true;
+  if (/^(tbd|unknown|n\/a)(?![a-z])/i.test(t)) return true;
   if (/^\?/.test(t)) return true;
   return UNKNOWN_CELL.test(t);
 }
