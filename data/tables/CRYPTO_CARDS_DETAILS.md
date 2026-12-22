@@ -129,7 +129,7 @@ Hybrid products should be classified by the actual card spend path. If a product
 - MetaMask Card (MetaMask Rewards points + crypto cashback)
 - Tria Card (TRIA tokens - up to 6%)
 - ThorWallet Card (Multi-currency support; 0.5% USDC cashback on Premium)
-- Amp Pay (Multi-crypto, no cashback)
+- Amp Pay (Multi-crypto, cashback TBD)
 - Coinbase Card (BTC, ETH, others)
 - Gemini Card (BTC or 50+ cryptos)
 - Wirex Card (USD cashback)
@@ -212,11 +212,8 @@ The Crypto.com Visa Card is a prepaid debit card with tiered rewards based on CR
 - Prepaid debit card
 
 **Rewards Structure:**
-- **Midnight Blue:** 0.5% cash back (no stake required)
-- **Ruby Steel:** 2% cash back ($400 CRO stake)
-- **Royal Indigo/Jade Green:** 3% cash back ($4,000 CRO stake)
-- **Frosted Rose Gold/Icy White:** 5% cash back ($40,000 CRO stake)
-- **Obsidian:** 8% cash back ($400,000 CRO stake)
+- 0-4.5% cash back by card tier and CRO stake; 0% base
+- Per-tier rates: TBD
 
 **Additional Perks (Higher Tiers):**
 - Netflix/Spotify rebates
@@ -326,7 +323,7 @@ The Nexo Card is a crypto-backed credit card that uses your crypto holdings as c
 - Those with crypto holdings to use as collateral
 
 **Limitations:**
-- EU/UK only
+- UK only
 - Requires crypto collateral
 - Credit line interest rates
 
@@ -339,12 +336,12 @@ The Nexo Card is a crypto-backed credit card that uses your crypto holdings as c
 **Overview:**
 The Binance Card is a debit card linked to your Binance account. It pays BNB rewards and converts crypto to fiat instantly.
 
-**Business Support:** ✅ Yes (Binance Business accounts available)
+**Business Support:** ⚠️ Partial (Binance Business accounts available)
 
 **Key Features:**
 - Instant crypto-to-fiat conversion
 - BNB rewards
-- Global availability (varies by region)
+- Brazil only
 - Debit card
 
 **Rewards Structure:**
@@ -363,7 +360,7 @@ The Binance Card is a debit card linked to your Binance account. It pays BNB rew
 
 **Best For:**
 - Binance exchange users
-- Global users (where available)
+- Users in Brazil
 - Those holding BNB
 
 **Limitations:**
@@ -492,12 +489,12 @@ The Plutus Card is a debit card available in the UK that pays PLU token rewards.
 - KYC verification
 
 **Best For:**
-- EU/UK residents
+- UK residents
 - Those interested in PLU token
 - Debit card users
 
 **Limitations:**
-- EU/UK only
+- UK only
 - Requires Plutus account
 - Debit card (no credit building)
 
@@ -592,7 +589,7 @@ The Shakepay Card is a Bitcoin rewards debit card available in Canada.
 **Overview:**
 The BitPay Card is a prepaid debit card for spending Bitcoin, available in the US.
 
-**Business Support:** ✅ Yes (BitPay Business accounts available)
+**Business Support:** ⚠️ Partial (BitPay Business accounts available)
 
 **Key Features:**
 - Bitcoin spending
@@ -632,12 +629,12 @@ The BitPay Card is a prepaid debit card for spending Bitcoin, available in the U
 **Overview:**
 The Uphold Card has been listed historically, but current card landing pages time out in headless Chromium. Treat all card details as unverified until Uphold publishes an active card page.
 
-**Business Support:** ✅ Yes (Uphold Business accounts available)
+**Business Support:** ⚠️ Partial (Uphold Business accounts available)
 
 **Key Features:**
 - Multi-crypto rewards (XRP, BTC, ETH, others)
 - Tiered rewards (1-4%)
-- Global availability (varies by region)
+- US and EU availability
 - Debit card
 
 **Rewards Structure:**
@@ -651,13 +648,13 @@ The Uphold Card has been listed historically, but current card landing pages tim
 
 **Requirements:**
 - Uphold account
-- US, UK, or EU residency (varies)
+- US or EU residency (varies)
 - KYC verification
 
 **Best For:**
 - Multi-crypto users
 - XRP holders
-- Global users (where available)
+- US and EU users
 
 **Limitations:**
 - Availability varies by region
@@ -885,9 +882,8 @@ Solflare Card is the first self-custody crypto debit card on Solana. It spends U
 
 **Limitations:**
 - UK/EEA only (not global)
-- No traditional cashback
+- Cashback capped at $50 per month; cards paused
 - Apple Pay not yet available
-- Temporary raffle rewards only
 
 **Custody Model:** 🔐 Self-custody (2-of-3 multisig)
 
@@ -904,7 +900,7 @@ Solflare Card is the first self-custody crypto debit card on Solana. It spends U
 **Overview:**
 Kast is a stablecoin banking platform. Its Visa debit cards let users spend USDT, USDC, and USDe across 100M+ merchants worldwide. It has a tiered cashback system with Kast Points.
 
-**Business Support:** ❌ Personal only (virtual USD bank accounts available)
+**Business Support:** ✅ Yes (virtual USD bank accounts available)
 
 **Key Features:**
 - **Card tiers:** Standard, Premium, Private
@@ -987,7 +983,7 @@ ThorWallet offers Mastercard debit cards that spend directly from your non-custo
 **Requirements:**
 - THORWallet app
 - KYC verification
-- Available in 100+ countries
+- Available in 175+ countries (excludes China and India)
 
 **Best For:**
 - Cross-chain DeFi users
@@ -1009,7 +1005,7 @@ ThorWallet offers Mastercard debit cards that spend directly from your non-custo
 
 **Website:** getamp.pay (domain dead as of 2026-10-17; link removed)
 
-**Status:** ✅ Active (Solana-powered payments)
+**Status:** ⚠️ Unverified (Solana-powered payments)
 
 **Overview:**
 Amp Pay Black Card is a Solana-powered crypto debit card for instant spending of USDC and SOL with low transaction fees. It is part of the Amp Pay decentralized payment platform.
@@ -1195,7 +1191,7 @@ Fuse Pay is a virtual Visa prepaid card built into the Fuse Solana smart wallet.
 - Users preferring no seed phrase model
 
 **Limitations:**
-- US-only (excludes 4 states: NY, LA, FL, AK)
+- Over 18 countries; excluded US states include NY and AK
 - Virtual card only (no physical)
 - No cashback/rewards
 - iOS only currently
@@ -1210,7 +1206,7 @@ Fuse Pay is a virtual Visa prepaid card built into the Fuse Solana smart wallet.
 
 **Website:** [usespendly.com](https://www.usespendly.com)
 
-**Status:** ✅ Active (180+ countries, instant virtual cards)
+**Status:** ❌ Discontinued (domain parked)
 
 **Overview:**
 Spendly provides instant no-KYC virtual prepaid cards funded with cryptocurrency. It supports multiple cryptocurrencies and turns crypto into usable cards in seconds.
@@ -1341,11 +1337,7 @@ Kontigo was a USDC-focused neobank that offered stablecoin cards with Bitcoin ca
 
 **Business Support:** ⚠️ Was available
 
-**Why Score is Low (38):**
-- -20 points: Card program discontinued
-- -10 points: Security breach ($340K hack)
-- -5 points: Banking access terminated
-- Remaining points: Previous features when operational
+**Score note:** the score is generated from the table columns; the card program is discontinued.
 
 **Best For:**
 - ~~Latino market users~~ (Service discontinued)
@@ -1477,7 +1469,6 @@ Headline maximums. Many require staking or tiers, and several are unverified (se
 4. **Crypto.com Visa** - 0-4.5% by tier (issuer page, Oct 2026)
 5. **Ethena Pay** - 4-5% in AVAX, falling by monthly-spend band
 6. **Kast** - 1.5-3% by tier
-7. **Crypto.com Royal Indigo/Jade Green** - 3% (with $4k CRO stake)
 8. **Plutus Card** - 3% (PLU rewards)
 
 ### Base Cash Back Rates (No Staking)
@@ -1486,7 +1477,7 @@ Headline maximums. Many require staking or tiers, and several are unverified (se
 2. **Coinbase Card** - TBD (not stated on issuer page)
 3. **Uphold Card** - 1% (up to 4% with higher tiers)
 4. **Gemini Card** - 1% (up to 4% categories)
-5. **Crypto.com Midnight Blue** - 0.5%
+5. **Crypto.com Midnight Blue** - 0%
 6. **Fold Card** - TBD (not stated on issuer page)
 7. **Shakepay Card** - Up to 1.5%
 8. **Swissborg Card** - 1-2%
@@ -1708,7 +1699,6 @@ See the Foreign Fee column in [CRYPTO_CARDS.md](./CRYPTO_CARDS.md) (FX Fee).
 
 ### Best for Global Users
 - **Crypto.com Visa** - Tiered rewards (Global)
-- **Binance Card** - BNB rewards (Global)
 - **Wirex Card** - Multi-crypto (Global)
 - **Uphold Card** - Multi-crypto (US/EU ⚠️ unverified)
 

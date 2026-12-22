@@ -57,7 +57,7 @@ Three cards in the table are issued to companies, not people. All three are cust
 | Card | Score | Region | Cash back | FX fee | Rewards |
 |------|-------|--------|-----------|--------|---------|
 | **Meow Card** | **68** | Global | Up to 1.5% | TBD | USD cash |
-| **Reap** | 60 | Hong Kong, Mexico | TBD | 2% | Stablecoins |
+| **Reap** | 60 | Hong Kong, Mexico | TBD | 2% | TBD |
 | **Slash Platinum** | 60 | US | 1.5-2% | 1% (min $0.40) | USD cash |
 
 - **Meow:** no credit check, unlimited virtual and physical cards.
