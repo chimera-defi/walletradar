@@ -37,9 +37,11 @@
 | [**Daimo**](https://daimo.com/) | 29 | ❌ | ~2 | ❌ | [daimo](https://github.com/daimo-eth/daimo) | ❌ | <img src="/chains/eth.svg" width="16" title="EVM"> | 📱 | ❌ | ✅ GPL-3 | ❌ Closed | ✅ 2023 | 🟡 VC | ❌ | ⚠️ | 4337 | ✅ Basic | ❌ | ~~Payments~~ (discontinued) | 🔴 |
 | [**Block**](https://github.com/block-wallet/extension) | 27 | ❌ | ~2 | ✅ | [extension](https://github.com/block-wallet/extension) | ❌ | <img src="/chains/eth.svg" width="16" title="EVM"> | 🌐 | ✅ | ⚠️ Src-Avail | ❌ Closed | ❓ None | 🔴 Unknown | ❌ | ⚠️ | EOA | ❌ None | ✅ | ~~Stability~~ | 🔴 |
 | [**NuFi**](https://nu.fi/) *(partial data)* | 20 | ❌ | ? | TBD | [nufi](https://github.com/nufi-official/nufi) | ❌ | <img src="/chains/eth.svg" width="16" title="EVM"> | 🌐 | TBD | ❌ Prop | TBD | ❓ None | 🟢 Self | TBD | TBD | EOA+7702 | TBD | ✅ | Unverified: WalletBeat-sourced fields only | 🔴 |
+| [**Ownbit**](https://ownbit.io/en/) *(partial data)* | 20 | ❌ | ? | TBD | Private | 🔒 | Multi-chain | 📱 | TBD | ❌ Prop | ❌ Closed | ❓ None | 🔴 Unknown | TBD | TBD | TBD | TBD | ✅ | Mobile cold storage / MultiSig | ⚪ |
 
 > **Scoring note:** `Score` and `Rec` are generated from the visible columns above using `scripts/sync_table_scores.js` and methodology version `2026-04-visible-columns-v3`. They should not be hand-edited.
 > **Coinbase Active is hand-set (❌):** the GitHub link is the `coinbase-wallet-sdk` repo, not the wallet app (closed source). Its last release was Jun 2025 and Coinbase now points integrators to `@base-org/account` ([base/account-sdk](https://github.com/base/account-sdk)) as the current SDK, so repo commits do not show the wallet is maintained. `scripts/apply_activity.js` skips this status cell (`KEEP_STATUS`); the other columns still refresh.
+> **Ownbit licence/source (read 2026-12-22):** the paid iOS/Android app is proprietary (7-day trial; membership plans), not open source. Only the iOS key-handling core and shared JavaScript signing bundles are MIT at [bitbill/ownbit-app-50](https://github.com/bitbill/ownbit-app-50); the Android core is not yet published and the UI/server code stays closed. Ownbit reports no paid third-party audit; AI reviews of the MultiSig contracts are published on its trust page. Sources: [product and pricing](https://ownbit.io/en/), [audits and code](https://ownbit.io/en/security/audits-and-code/).
 
 ## Pros & Cons (Top Picks)
 
