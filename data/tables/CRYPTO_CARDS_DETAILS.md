@@ -1740,7 +1740,7 @@ Issuer-page sweep for the new card rows; all access dates 2026-12-22 unless note
 
 | Card | Change | Source |
 |------|--------|--------|
-| Wirex Card | Settled Wirex Card vs Wirex One: wirex.one has one current product, Wirex One; "the Wirex Card" is the card inside Wirex One. Status ⚠️ to ✅; annual fee TBD to $0; cashback to 0.5-8% USD by membership tier; Biz ⚠️ to ✅; region notes 150+ countries. Legacy Wirex app discontinued 2026-10-29 in most markets outside UK and El Salvador (Private excluded) | [Wirex One card](https://www.wirex.one/stablecoin-and-crypto-card), [home/FAQ](https://www.wirex.one), [status](https://status.wirexapp.com/) |
+| Wirex Card | Settled Wirex Card vs Wirex One: wirex.one has one current product, Wirex One; "the Wirex Card" is the card inside Wirex One. Status ⚠️ to ✅; annual fee TBD to $0; cashback to 0.5-8% USD by membership tier; Biz ⚠️ to ✅; region 130+ countries (card page claims 0% FX in 150+). Legacy Wirex app discontinued 2026-10-29 in most markets outside UK and El Salvador (Private excluded) | [Wirex One card](https://www.wirex.one/stablecoin-and-crypto-card), [home/FAQ](https://www.wirex.one), [status](https://status.wirexapp.com/) |
 
 
 
