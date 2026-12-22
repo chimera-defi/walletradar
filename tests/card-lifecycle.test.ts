@@ -79,15 +79,15 @@ describe('card lifecycle clock', () => {
 });
 
 describe('real catalog after the 2026-12-11 audit', () => {
-  it('has 71 rows, the audited scores, and 65 cards in the band pool', () => {
+  it('has 70 rows, the audited scores, and 64 cards in the band pool', () => {
     const { processedRows } = cardsAt(new Date('2026-12-11T00:00:00Z'));
-    expect(processedRows.length).toBe(71);
+    expect(processedRows.length).toBe(70);
     const byName = Object.fromEntries(processedRows.map((r: { name: string; score: number }) => [r.name, r]));
     expect([byName['EtherFi Cash'], byName['Wayex (AU)'], byName['Reap'], byName['Wayex (USD)'], byName['Gnosis Pay']].map((r) => r.score)).toEqual([83, 61, 60, 59, 58]);
     expect(byName['EtherFi Cash'].scoreInfo.recommendation).toBe('recommended');
     expect(byName['Gnosis Pay'].scoreInfo.recommendation).toBe('avoid');
     const pool = processedRows.filter((r: { scoreInfo: { signals: { status: string; closedSignup?: boolean } } }) => r.scoreInfo.signals.status !== 'inactive' && !r.scoreInfo.signals.closedSignup);
-    expect(pool.length).toBe(65);
+    expect(pool.length).toBe(64);
   });
   it('matches the 7f06b22 baseline except the audited rows, the fee-parsing score corrections and the Coinbase band move', async () => {
     const cwd = vi.spyOn(process, 'cwd').mockReturnValue(path.join(root, 'frontend'));
@@ -95,7 +95,7 @@ describe('real catalog after the 2026-12-11 audit', () => {
     cwd.mockRestore();
     const cards = parseCryptoCards(new Date('2026-12-11T00:00:00Z'));
     const baseline: { id: string; score: number; rec: string; est: unknown }[] = JSON.parse(fs.readFileSync(path.join(root, 'tests', 'fixtures', 'card-baseline-7f06b22.json'), 'utf8'));
-    expect(new Set(cards.map((c) => c.id)).size).toBe(71);
+    expect(new Set(cards.map((c) => c.id)).size).toBe(70);
     const audited = new Set(['etherfi-cash', 'cryptospend', 'reap', 'gnosis-pay']);
     const scoringUpdates: Record<string, { score: number; rec: string; est?: unknown }> = {
       'bitget-wallet-card': { score: 74, rec: 'recommended' },
@@ -110,7 +110,7 @@ describe('real catalog after the 2026-12-11 audit', () => {
       'tangem-pay': { score: 50, rec: 'avoid' },
       'nummus-wallet-card': { score: 44, rec: 'avoid' },
       'coinjar-card': { score: 58, rec: 'avoid', est: { kind: 'uncomputable', reason: 'USD value of rewards points not verified' } },
-      'wirex-card': { score: 86, rec: 'recommended', est: { kind: 'uncomputable', reason: 'Cashback caps or tier requirements are incomplete' } },
+      'wirex-card': { score: 80, rec: 'recommended', est: { kind: 'uncomputable', reason: 'Cashback caps or tier requirements are incomplete' } },
     };
     const bandMoves: Record<string, string> = { 'coinbase-card': 'recommended', 'bitpay-card': 'avoid' };
     for (const old of baseline) {

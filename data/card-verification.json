@@ -335,11 +335,6 @@
       "source": "Rizon card, spend and fees pages fetched 2026-12-22: non-custodial Visa Platinum, up to 2.5% cashback + RizPoints, 1.7% + $0.10 non-USD FX (1.02% Emerald), account maintenance free, issuance priced in app, no annual-fee line on fees page, 122+ countries claimed",
       "source_url": "https://www.getrizon.com/card"
     },
-    "WhiteBIT Nova": {
-      "last_verified": null,
-      "source": "whitebit.com/crypto-card behind a Cloudflare JS challenge; 403 on recheck 2026-12-22 (blog.whitebit.com same); search snippets only (Visa debit, up to 10% cashback, zero opening fee) and not treated as verified",
-      "source_url": "https://whitebit.com/crypto-card"
-    },
     "Solayer Pay": {
       "last_verified": "2026-12-22",
       "source": "Solayer Pay product page, site search index and solayer-travel fetched 2026-12-22: crypto-native Visa card, stablecoins directly from wallet, virtual and physical cards with 45,000+ cardholders, Apple/Google Pay; zero annual fees per solayer-travel; FX, cashback rate and issuer not stated on product page",
