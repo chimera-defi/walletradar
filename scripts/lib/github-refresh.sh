@@ -10,6 +10,58 @@ gh_curl() {
     fi
 }
 
+# gh_curl_status [curl args...]: like gh_curl, appending a newline and HTTP status.
+gh_curl_status() {
+    gh_curl -w '\n%{http_code}' "$@"
+}
+
+# github_response_body RESPONSE: strip the HTTP status line gh_curl_status appends.
+github_response_body() {
+    local response="$1"
+    if [[ "$response" == *$'\n'[0-9][0-9][0-9] ]]; then
+        printf '%s' "${response%$'\n'*}"
+    else
+        printf '%s' "$response"
+    fi
+}
+
+# github_response_kind RESPONSE: ok, missing (repo gone/private/empty), rate-limit, or error.
+# A body-only response (no status line) is still classified from its JSON message.
+github_response_kind() {
+    local response="$1" body="$1" code="" message lower
+    if [[ "$response" == *$'\n'[0-9][0-9][0-9] ]]; then
+        code="${response##*$'\n'}"
+        body="${response%$'\n'*}"
+    fi
+    if [ -n "$code" ]; then
+        case "$code" in
+            2*) echo ok; return ;;
+            403|429) echo rate-limit; return ;;
+            401|5*) echo error; return ;;
+            *) echo missing; return ;;
+        esac
+    fi
+    if [ -z "${body//[[:space:]]/}" ]; then
+        echo error
+        return
+    fi
+    if ! printf '%s' "$body" | jq -e . >/dev/null 2>&1; then
+        echo error
+        return
+    fi
+    message=$(printf '%s' "$body" | jq -r 'if type=="object" and (.message|type)=="string" then .message else empty end' 2>/dev/null || true)
+    if [ -z "$message" ]; then
+        echo ok
+        return
+    fi
+    lower=$(printf '%s' "$message" | tr '[:upper:]' '[:lower:]')
+    case "$lower" in
+        *"not found"*|*"repository is empty"*|*"moved permanently"*) echo missing ;;
+        *"rate limit"*|*"secondary rate"*|*"abuse detection"*) echo rate-limit ;;
+        *) echo error ;;
+    esac
+}
+
 # Function to get activity status based on days since last commit
 get_status() {
     local days=$1
@@ -52,24 +104,33 @@ normalize_count() {
 
 # get_last_commit REPO: print the latest default-branch commit timestamp.
 # Uses the API with a token, else the Atom feed, falling back to the API.
+# Aborts on API errors/rate limits so a failed fetch never becomes "Unknown"/inactive data.
 get_last_commit() {
-    local repo="$1" api_url response last_commit atom_url
+    local repo="$1" api_url response kind body last_commit atom_url
     if [ -n "${AUTH_TOKEN:-}" ]; then
         api_url="https://api.github.com/repos/$repo/commits?per_page=1"
-        response=$(gh_curl "$api_url" 2>/dev/null || true)
-        if echo "$response" | grep -q "API rate limit exceeded"; then
-            echo "Error: GitHub API rate limit exceeded. Set GITHUB_TOKEN." >&2
-            exit 1
-        fi
-        last_commit=$(echo "$response" | jq -r 'if type=="array" then (.[0].commit.committer.date // empty) else empty end' 2>/dev/null || true)
+        response=$(gh_curl_status "$api_url" 2>/dev/null || true)
     else
         atom_url="https://github.com/$repo/commits/HEAD.atom"
         last_commit=$(curl -s "$atom_url" 2>/dev/null | grep -m1 "<updated>" | sed -e 's/.*<updated>//' -e 's/<\/updated>.*//' || true)
-        if [ -z "$last_commit" ]; then
-            api_url="https://api.github.com/repos/$repo/commits?per_page=1"
-            response=$(curl -s "$api_url" 2>/dev/null || true)
-            last_commit=$(echo "$response" | jq -r 'if type=="array" then (.[0].commit.committer.date // empty) else empty end' 2>/dev/null || true)
+        if [ -n "$last_commit" ]; then
+            printf '%s\n' "$last_commit"
+            return
         fi
+        api_url="https://api.github.com/repos/$repo/commits?per_page=1"
+        response=$(gh_curl_status "$api_url" 2>/dev/null || true)
     fi
+    kind=$(github_response_kind "$response")
+    case "$kind" in
+        rate-limit|error)
+            echo "Error: GitHub API request failed for $repo." >&2
+            exit 1
+            ;;
+        missing) last_commit="" ;;
+        *)
+            body=$(github_response_body "$response")
+            last_commit=$(printf '%s' "$body" | jq -r 'if type=="array" then (.[0].commit.committer.date // empty) else empty end' 2>/dev/null || true)
+            ;;
+    esac
     printf '%s\n' "$last_commit"
 }

@@ -177,28 +177,34 @@ for i in "${!REPOS[@]}"; do
     WALLET="${WALLET_NAMES[$i]}"
     
     # Get repository info (stars, issues)
-    if [ -n "$AUTH_TOKEN" ]; then
-        REPO_URL="https://api.github.com/repos/$REPO"
-        REPO_RESPONSE=$(gh_curl "$REPO_URL" 2>/dev/null || true)
-        if echo "$REPO_RESPONSE" | grep -q "API rate limit exceeded"; then
-            echo "Error: GitHub API rate limit exceeded. Set GITHUB_TOKEN." >&2
-            exit 1
-        fi
-        STARS=$(echo "$REPO_RESPONSE" | jq -r '.stargazers_count // "?"' 2>/dev/null || true)
-        ISSUES=$(echo "$REPO_RESPONSE" | jq -r '.open_issues_count // "?"' 2>/dev/null || true)
-    else
-        REPO_URL="https://api.github.com/repos/$REPO"
-        REPO_RESPONSE=$(curl -s "$REPO_URL" 2>/dev/null || true)
-        if echo "$REPO_RESPONSE" | grep -q "API rate limit exceeded"; then
+    REPO_URL="https://api.github.com/repos/$REPO"
+    REPO_RESPONSE=$(gh_curl_status "$REPO_URL" 2>/dev/null || true)
+    RESPONSE_KIND=$(github_response_kind "$REPO_RESPONSE")
+    REPO_BODY=$(github_response_body "$REPO_RESPONSE")
+    case "$RESPONSE_KIND" in
+        rate-limit)
+            if [ -n "$AUTH_TOKEN" ]; then
+                echo "Error: GitHub API rate limit exceeded. Set GITHUB_TOKEN." >&2
+                exit 1
+            fi
             STAR_RAW=$(curl -s "https://r.jina.ai/http://github.com/$REPO" 2>/dev/null | grep -m1 "Star " | sed -n 's/.*Star[[:space:]]\{1,\}\([0-9][0-9.,kKmM]*\).*/\1/p' || true)
             ISSUE_RAW=$(curl -s "https://r.jina.ai/http://github.com/$REPO/issues?q=is%3Aissue+is%3Aopen" 2>/dev/null | grep -m1 "Open[[:space:]]\{1,\}[0-9]" | sed -n 's/.*Open[[:space:]]\{1,\}\([0-9][0-9.,kKmM]*\).*/\1/p' || true)
             STARS=$(normalize_count "$STAR_RAW")
             ISSUES=$(normalize_count "$ISSUE_RAW")
-        else
-            STARS=$(echo "$REPO_RESPONSE" | jq -r '.stargazers_count // "?"' 2>/dev/null || true)
-            ISSUES=$(echo "$REPO_RESPONSE" | jq -r '.open_issues_count // "?"' 2>/dev/null || true)
-        fi
-    fi
+            ;;
+        missing)
+            STARS="?"
+            ISSUES="?"
+            ;;
+        error)
+            echo "Error: GitHub API request failed for $REPO." >&2
+            exit 1
+            ;;
+        *)
+            STARS=$(printf '%s' "$REPO_BODY" | jq -r '.stargazers_count // "?"' 2>/dev/null || true)
+            ISSUES=$(printf '%s' "$REPO_BODY" | jq -r '.open_issues_count // "?"' 2>/dev/null || true)
+            ;;
+    esac
     if [ -z "$STARS" ]; then STARS="?"; fi
     if [ -z "$ISSUES" ]; then ISSUES="?"; fi
 
