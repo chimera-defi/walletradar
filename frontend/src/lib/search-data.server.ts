@@ -133,7 +133,7 @@ function generateSearchData(): SearchItem[] {
       id: `qr-${qr.id}`,
       title: qr.name,
       description: qr.bestFor || `${qr.paymentType} QR payment provider`,
-      content: `${qr.name} ${qr.paymentType} QR payment in-store online ${qr.coverage || ''} ${qr.feeModel || ''} ${qr.bestFor || ''}`.toLowerCase(),
+      content: `${qr.name} ${qr.paymentType} QR payment ${qr.coverage || ''} ${qr.feeModel || ''} ${qr.bestFor || ''}`.toLowerCase(),
       type: 'wallet',
       category: 'qr-payments',
       url: `/wallets/qr-payments/${qr.id}`,
