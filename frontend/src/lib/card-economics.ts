@@ -131,7 +131,7 @@ const parseAmount = (s: string) => Number(s.replace(/,/g, ''));
 const periodMonths = (p?: string) => (p && /^y/i.test(p) ? 1 : 12);
 
 function parseSpendThreshold(text: string): SpendThreshold | null {
-  const m = /\b(?:on\s+(?:the\s+)?)?first\s+\$([\d,]+(?:\.\d+)?)(?:\s*-\s*\$?([\d,]+(?:\.\d+)?))?(?:\s+of\s+spend)?\s*\/\s*(mo|month|yr|year)\b(?:\s*,?\s*(?:and\s+)?then\s+(\d+(?:\.\d+)?)%)?/i.exec(text);
+  const m = /\b(?:on\s+(?:the\s+)?)?first\s+\$([\d,]+(?:\.\d+)?)(?:\s*-\s*\$?([\d,]+(?:\.\d+)?))?(?:\s+of\s+spend)?(?:\s*\/\s*|\s+per\s+)(mo|month|yr|year)\b(?:\s*[,;]?\s*(?:and\s+)?then\s+(\d+(?:\.\d+)?)%)?/i.exec(text);
   if (!m) return null;
   const mult = periodMonths(m[3]);
   const low = parseAmount(m[1]);
@@ -145,9 +145,9 @@ function parseSpendThreshold(text: string): SpendThreshold | null {
 }
 
 function parseRewardCap(text: string): RewardCap | null {
-  let m = /(?:cashback|rewards?)\s+capped\s+at\s+\$([\d,]+(?:\.\d+)?)(?:\s*-\s*\$?([\d,]+(?:\.\d+)?))?\s*\/\s*(mo|month|yr|year)\b/i.exec(text);
+  let m = /(?:cashback|rewards?)\s+capped\s+at\s+\$([\d,]+(?:\.\d+)?)(?:\s*-\s*\$?([\d,]+(?:\.\d+)?))?(?:\s*\/\s*|\s+per\s+)(mo|month|yr|year)\b/i.exec(text);
   if (!m) {
-    m = /monthly\s+caps?\s*(?:of|is|at)?\s*\$([\d,]+(?:\.\d+)?)(?:\s*-\s*\$?([\d,]+(?:\.\d+)?))?(?:\s*\/\s*(mo|month|yr|year)|\s+per\s+(mo|month|yr|year))?/i.exec(text);
+    m = /monthly\s+caps?\s*(?:of|is|at|:)?\s*\$([\d,]+(?:\.\d+)?)(?:\s*-\s*\$?([\d,]+(?:\.\d+)?))?(?:\s*\/\s*(mo|month|yr|year)|\s+per\s+(mo|month|yr|year))?/i.exec(text);
   }
   if (!m) {
     m = /\$([\d,]+(?:\.\d+)?)(?:\s*-\s*\$?([\d,]+(?:\.\d+)?))?\s*(?:\/\s*(mo|month|yr|year)|per\s+(mo|month|yr|year))?\s+monthly\s+cap\b/i.exec(text);
@@ -194,7 +194,7 @@ export function estimateEarnings(card: EarningsCard, input: EarningsInput): Earn
   const categorySatisfied = /\bcategor\w*/i.test(rest) && threshold !== null &&
     threshold.fallback !== null && rate.min !== null && rate.min === threshold.fallback;
   const conditionText = categorySatisfied ? rest.replace(/\bcategor\w*/gi, ' ') : rest;
-  const hasConditions = /\b(?:cap(?:ped|s)?|tiers?|tiered|stak\w*|M-Score|limit\w*|categor\w*|bands?|holdings?|upgrade)\b|\bmax\s+\$|\b(?:on|per|first)\s+\$\d/i.test(conditionText);
+  const hasConditions = /\b(?:cap(?:ped|s)?|tiers?|tiered|stak\w*|M-Score|limit\w*|categor\w*|bands?|holdings?|upgrade|ATM|withdraw\w*)\b|\bmax\s+\$|\b(?:on|per|first)\s+\$\d/i.test(conditionText);
   if (hasConditions || (/\b(?:tiers?|tiered)\b/i.test(conditionText) && !plans) ||
       /\b(?:stak\w*|M-Score|limit\w*)\b|\bmax\s+\$/i.test(conditionText) || /\*/.test(card.cashBack)) {
     return { kind: 'uncomputable', reason: 'Cashback caps or tier requirements are incomplete' };

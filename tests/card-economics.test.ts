@@ -110,6 +110,12 @@ describe('estimateEarnings', () => {
     const capped = { ...card, cashBack: 'Up to 5% (1% base)', bestFor: 'monthly caps $50-$100' };
     expect(estimateEarnings(capped, { monthlySpend: 10000, foreignSharePct: 0 })).toMatchObject({ kind: 'range', best: 1200, conservative: 600 });
   });
+  it('reads "per month" wording and blocks ATM conditions', () => {
+    const per = { ...card, bestFor: '2% on first $500 per month' };
+    expect(estimateEarnings(per, { monthlySpend: 200, foreignSharePct: 0 })).toMatchObject({ kind: 'range', best: 48 });
+    const atm = { ...card, bestFor: 'ATM free on first $500/mo' };
+    expect(estimateEarnings(atm, { monthlySpend: 1000, foreignSharePct: 0 }).kind).toBe('uncomputable');
+  });
   it('pairs an annual paid tier and applies its stated spend threshold', () => {
     const tiered = { ...card, cashBack: '1-3%', annualFee: '$0-$199/yr', bestFor: 'Virtual 1% free, metal 3% at $199/yr on first $10,000/yr, then 1%' };
     expect(estimateEarnings(tiered, { monthlySpend: 1000, foreignSharePct: 0 })).toMatchObject({ kind: 'range', best: 121, conservative: 120 });
