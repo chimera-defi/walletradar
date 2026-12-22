@@ -71,7 +71,7 @@ tags: ["ethereum", "developer-tools", "web3", "smart-contracts"]
 - Shared testing environments
 
 **Limitations:**
-- ⚠️ Web app, no browser extension. The table's mobile column and its note disagree, so mobile support is unresolved.
+- ⚠️ No browser extension. Use the web app or the Safe Mobile app (iOS/Android); dApp connections use WalletConnect. [safe.global/mobile](https://safe.global/mobile), read 2026-12-22.
 - Slower UX (requires multiple signatures)
 - Higher gas costs (multi-sig overhead)
 
@@ -174,7 +174,7 @@ tags: ["ethereum", "developer-tools", "web3", "smart-contracts"]
 | **Trust** | 82 | ⚠️ Supported networks | ❌ | ✅ | Multi-chain | Multi-chain mobile |
 | **Rainbow** | 69 | ⚠️ Basic | ❌ | ✅ | Ethereum + L2s | Ethereum-only mobile |
 | **MetaMask** | 80 | ⚠️ Limited | ❌ | ✅ | EVM and other chains | Compatibility testing |
-| **Safe** | 77 | ✅ Full | ✅ | ⚠️ Unresolved | EVM | Team/DAO treasuries |
+| **Safe** | 77 | ✅ Full | ✅ | ✅ iOS/Android | EVM | Team/DAO treasuries |
 
 ---
 
