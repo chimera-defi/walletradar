@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cellNumber } from '../frontend/src/lib/table-sort';
+import { cellNumber, compareTableCells } from '../frontend/src/lib/table-sort';
 
 describe('cellNumber', () => {
   it('compares money by magnitude', () => {
@@ -35,5 +35,20 @@ describe('cellNumber', () => {
     expect(cellNumber('2-3%')).toBe(2);
     expect(cellNumber('40x')).toBe(40);
     expect(cellNumber('No BTC market')).toBeNaN();
+  });
+});
+
+describe('compareTableCells', () => {
+  it('puts unknown cells last in both directions and keeps digit names alphabetical', () => {
+    const money = ['TBD', '?', '-', '~$651M', '~$5.40B', '$0'];
+    expect([...money].sort((a, b) => compareTableCells(a, b, 'desc'))).toEqual(['~$5.40B', '~$651M', '$0', 'TBD', '?', '-']);
+    expect([...money].sort((a, b) => compareTableCells(a, b, 'asc'))).toEqual(['$0', '~$651M', '~$5.40B', '-', '?', 'TBD']);
+
+    const names = ['Trezor Safe 3', 'Ledger Nano X', 'Blockstream Jade'];
+    expect([...names].sort((a, b) => compareTableCells(a, b, 'asc'))).toEqual(['Blockstream Jade', 'Ledger Nano X', 'Trezor Safe 3']);
+    expect([...names].sort((a, b) => compareTableCells(a, b, 'desc'))).toEqual(['Trezor Safe 3', 'Ledger Nano X', 'Blockstream Jade']);
+
+    expect(compareTableCells('2025-10', '2025-09', 'asc')).toBeGreaterThan(0);
+    expect(compareTableCells('2025-10', '2025-09', 'desc')).toBeLessThan(0);
   });
 });
