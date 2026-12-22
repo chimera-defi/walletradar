@@ -2,8 +2,10 @@
  * Structural tests for explore-presets.ts.
  * Verifies that QUICK_PRESETS has the expected shape, required fields, and no duplicates.
  */
-import { describe, expect, it } from 'vitest';
+import path from 'path';
+import { describe, expect, it, vi } from 'vitest';
 import { QUICK_PRESETS, type PresetConfig } from '../frontend/src/lib/explore-presets';
+import { filterRamps } from '../frontend/src/lib/wallet-filtering';
 
 const EXPECTED_TABS = ['software', 'hardware', 'cards', 'ramps'] as const;
 
@@ -43,5 +45,22 @@ describe('QUICK_PRESETS', () => {
   it('preset IDs are unique across all tabs', () => {
     const allIds = EXPECTED_TABS.flatMap((tab) => QUICK_PRESETS[tab].map((p) => p.id));
     expect(new Set(allIds).size).toBe(allIds.length);
+  });
+
+  it('US Focus preset matches standalone US language, not substrings like focus or Business', async () => {
+    const cwd = vi.spyOn(process, 'cwd').mockReturnValue(path.resolve(__dirname, '../frontend'));
+    vi.resetModules();
+    try {
+      const { parseRamps } = await import('../frontend/src/lib/wallet-data');
+      const preset = QUICK_PRESETS.ramps.find((p) => p.id === 'us-focus')!;
+      const result = filterRamps(parseRamps(), preset.filters);
+      expect(result.map((ramp) => ramp.name)).toEqual(expect.arrayContaining(['Sardine', 'Modern Treasury']));
+      for (const ramp of result) {
+        const text = [ramp.name, ramp.bestFor, ramp.coverage, ramp.feeModel, ramp.fundingSource].join(' ');
+        expect(text, ramp.name).toMatch(/(^|[^a-z])us([^a-z]|$)/i);
+      }
+    } finally {
+      cwd.mockRestore();
+    }
   });
 });

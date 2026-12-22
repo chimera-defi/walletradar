@@ -30,7 +30,8 @@ function parseIsoDate(value) {
 
 function parseLastUpdated(text) {
   if (typeof text !== 'string') return null;
-  const m = text.match(/\*\*Last Updated:\*\*\s*([A-Za-z]+)\s+(\d{1,2}),\s*(\d{4})(?!\d)/);
+  // Line-start only: prose that mentions the field must not supply the table's date.
+  const m = text.match(/^ {0,3}\*\*Last Updated:\*\*\s*([A-Za-z]+)\s+(\d{1,2}),\s*(\d{4})(?!\d)/m);
   if (!m) return null;
   const month = MONTHS.indexOf(m[1].toLowerCase());
   if (month < 0) return null;

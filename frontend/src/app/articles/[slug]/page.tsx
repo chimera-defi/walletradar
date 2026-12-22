@@ -169,7 +169,7 @@ export default async function ArticlePage({ params: paramsPromise }: PageProps) 
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <Calendar className="h-4 w-4" />
-                  <time dateTime={article.lastUpdated}>{new Date(article.lastUpdated).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</time>
+                  <time dateTime={article.lastUpdated}>{new Date(article.lastUpdated).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}</time>
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <Clock className="h-4 w-4" />

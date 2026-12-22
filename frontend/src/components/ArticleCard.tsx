@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { ArrowRight, Calendar, Clock, Tag } from 'lucide-react';
-import { calculateReadingTime, formatReadingTime } from '@/lib/seo';
+import { calculateReadingTime, formatReadingTime, formatArticleDate } from '@/lib/seo';
 
 interface ArticleCardProps {
   slug: string;
@@ -75,7 +75,7 @@ export function ArticleCard({
       <div className="flex items-center gap-4 text-xs text-muted-foreground mb-4">
         <span className="inline-flex items-center gap-1">
           <Calendar className="h-3 w-3" />
-          {new Date(lastUpdated).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+          {formatArticleDate(lastUpdated)}
         </span>
         {wallets && wallets.length > 0 && (
           <span className="inline-flex items-center gap-1">
