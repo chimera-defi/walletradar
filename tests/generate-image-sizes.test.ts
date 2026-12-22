@@ -8,7 +8,7 @@ const script = path.resolve(__dirname, '../frontend/scripts/generate-image-sizes
 
 describe('generate-image-sizes validation', () => {
   it('rejects a non-PNG or truncated .png without writing sizes', () => {
-    for (const content of [Buffer.from('not a png file but longer than 24 bytes'), Buffer.from([0x89, 0x50, 0x4e, 0x47]), Buffer.from('89504e470d0a1a0a0000000d49484452' + '00'.repeat(17), 'hex'), Buffer.from('89504e470d0a1a0a0000000d494844520000000100000001', 'hex')]) {
+    for (const content of [Buffer.from('not a png file but longer than 24 bytes'), Buffer.from([0x89, 0x50, 0x4e, 0x47]), Buffer.from('89504e470d0a1a0a0000000d49484452' + '00'.repeat(17), 'hex'), Buffer.from('89504e470d0a1a0a0000000d494844520000000100000001', 'hex'), Buffer.from('89504e470d0a1a0a0000000d49484452000000010000000108060000001f15c489', 'hex')]) {
       const root = fs.mkdtempSync(path.join(os.tmpdir(), 'wr-sizes-'));
       const frontend = path.join(root, 'frontend');
       fs.mkdirSync(path.join(frontend, 'scripts'), { recursive: true });

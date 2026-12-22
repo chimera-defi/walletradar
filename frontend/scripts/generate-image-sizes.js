@@ -25,6 +25,7 @@ if (fs.existsSync(base)) {
     const buf = fs.readFileSync(file);
     if (
       buf.length < 33 ||
+      buf.toString('latin1', buf.length - 8, buf.length - 4) !== 'IEND' ||
       !buf.subarray(0, 8).equals(PNG_SIGNATURE) ||
       buf.toString('latin1', 12, 16) !== 'IHDR' ||
       !buf.readUInt32BE(16) ||
