@@ -693,6 +693,18 @@ function toCsvCell(value: unknown): string {
   return `"${str.replaceAll('"', '""')}"`;
 }
 
+/** Keep one column per product: duplicate selected ids would render duplicate comparison columns. */
+export function uniqueWalletsById<T extends { id: string }>(wallets: T[]): T[] {
+  const seen = new Set<string>();
+  const unique: T[] = [];
+  for (const wallet of wallets) {
+    if (seen.has(wallet.id)) continue;
+    seen.add(wallet.id);
+    unique.push(wallet);
+  }
+  return unique;
+}
+
 export function generateComparisonCsv(wallets: WalletData[], type: ComparisonToolProps['type']): string {
   let rows: string[][] = [];
 
@@ -793,6 +805,8 @@ export function ComparisonTool({
 
   const selectedIds = selectedWallets.map(w => w.id);
   const availableWallets = allWallets.filter(w => !selectedIds.includes(w.id));
+  // Duplicate selected ids (hand-edited compare URLs) must not render duplicate columns.
+  const uniqueSelected = useMemo(() => uniqueWalletsById(selectedWallets), [selectedWallets]);
 
   // Auto-hide copied notification
   useEffect(() => {
@@ -802,7 +816,7 @@ export function ComparisonTool({
   }, [copyStatus]);
 
   const handleExport = () => {
-    const csv = generateComparisonCsv(selectedWallets, type);
+    const csv = generateComparisonCsv(uniqueSelected, type);
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -850,7 +864,7 @@ export function ComparisonTool({
     event.preventDefault();
   }, [onClose, showAddModal]);
 
-  if (selectedWallets.length === 0) {
+  if (uniqueSelected.length === 0) {
     return (
       <div className="text-center py-12 border border-dashed border-border rounded-lg">
         <p className="text-lg text-muted-foreground mb-2">
@@ -869,9 +883,9 @@ export function ComparisonTool({
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-sm text-muted-foreground">
-            Comparing {selectedWallets.length} {type === 'cards' ? 'cards' : type === 'ramps' ? 'ramps' : 'wallets'}
+            Comparing {uniqueSelected.length} {type === 'cards' ? 'cards' : type === 'ramps' ? 'ramps' : 'wallets'}
           </span>
-          {selectedWallets.length < 4 && availableWallets.length > 0 && (
+          {uniqueSelected.length < 4 && availableWallets.length > 0 && (
             <button
               onClick={() => setShowAddModal(true)}
               className="text-sm text-primary hover:underline"
@@ -926,25 +940,25 @@ export function ComparisonTool({
       <div className="max-h-[70vh] overflow-x-auto overflow-y-auto overscroll-contain [WebkitOverflowScrolling:touch] border border-border rounded-lg sm:max-h-none sm:overflow-visible">
         {type === 'software' && (
           <SoftwareWalletComparison
-            wallets={selectedWallets as SoftwareWallet[]}
+            wallets={uniqueSelected as SoftwareWallet[]}
             onRemove={onRemove}
           />
         )}
         {type === 'hardware' && (
           <HardwareWalletComparison
-            wallets={selectedWallets as HardwareWallet[]}
+            wallets={uniqueSelected as HardwareWallet[]}
             onRemove={onRemove}
           />
         )}
         {type === 'cards' && (
           <CryptoCardComparison
-            cards={selectedWallets as CryptoCard[]}
+            cards={uniqueSelected as CryptoCard[]}
             onRemove={onRemove}
           />
         )}
         {type === 'ramps' && (
           <RampComparison
-            ramps={selectedWallets as Ramp[]}
+            ramps={uniqueSelected as Ramp[]}
             onRemove={onRemove}
           />
         )}
@@ -969,7 +983,7 @@ export function ComparisonTool({
                   key={wallet.id}
                   onClick={() => {
                     onAdd(wallet.id);
-                    if (selectedWallets.length >= 3) {
+                    if (uniqueSelected.length >= 3) {
                       setShowAddModal(false);
                     }
                   }}

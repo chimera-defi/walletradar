@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { generateComparisonCsv } from '../frontend/src/components/ComparisonTool';
+import { generateComparisonCsv, uniqueWalletsById } from '../frontend/src/components/ComparisonTool';
 
 function cardNamed(name: string) {
   return {
@@ -34,5 +34,17 @@ describe('comparison CSV export', () => {
   it('still quotes commas, quotes and line breaks after formula escaping', () => {
     const row = generateComparisonCsv([cardNamed('=x,"y"\n')], 'cards').split('\n')[1];
     expect(row.startsWith(`"'=x,""y""`)).toBe(true);
+  });
+});
+
+describe('uniqueWalletsById', () => {
+  it('keeps the first wallet per id so duplicate selected ids cannot duplicate comparison columns', () => {
+    const wallets = [
+      { id: 'a', name: 'Alpha' },
+      { id: 'b', name: 'Beta' },
+      { id: 'a', name: 'Alpha again' },
+    ];
+    expect(uniqueWalletsById(wallets).map(w => w.id)).toEqual(['a', 'b']);
+    expect(uniqueWalletsById(wallets).map(w => w.name)).toEqual(['Alpha', 'Beta']);
   });
 });

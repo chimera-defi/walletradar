@@ -319,8 +319,8 @@ export function sortWallets<T extends WalletData>(
   direction: SortDirection
 ): T[] {
   return [...wallets].sort((a, b) => {
-    let aValue: number | string = 0;
-    let bValue: number | string = 0;
+    let aValue: number | string | null = 0;
+    let bValue: number | string | null = 0;
 
     switch (field) {
       case 'score':
@@ -344,14 +344,14 @@ export function sortWallets<T extends WalletData>(
         break;
       case 'releasesPerMonth':
         if (a.type === 'software' && b.type === 'software') {
-          aValue = (a as SoftwareWallet).releasesPerMonth ?? 0;
-          bValue = (b as SoftwareWallet).releasesPerMonth ?? 0;
+          aValue = (a as SoftwareWallet).releasesPerMonth;
+          bValue = (b as SoftwareWallet).releasesPerMonth;
         }
         break;
       case 'price':
         if (a.type === 'hardware' && b.type === 'hardware') {
-          aValue = (a as HardwareWallet).price ?? 999;
-          bValue = (b as HardwareWallet).price ?? 999;
+          aValue = (a as HardwareWallet).price;
+          bValue = (b as HardwareWallet).price;
         }
         break;
       case 'lastVerified':
@@ -363,10 +363,16 @@ export function sortWallets<T extends WalletData>(
         break;
       case 'cashBackMax':
         if (a.type === 'card' && b.type === 'card') {
-          aValue = (a as CryptoCard).cashBackMax ?? 0;
-          bValue = (b as CryptoCard).cashBackMax ?? 0;
+          aValue = (a as CryptoCard).cashBackMax;
+          bValue = (b as CryptoCard).cashBackMax;
         }
         break;
+    }
+
+    // Unknown values (null price, releases/cashback) sort last in both directions.
+    if (aValue === null || bValue === null) {
+      if (aValue === bValue) return 0;
+      return aValue === null ? 1 : -1;
     }
 
     if (typeof aValue === 'string' && typeof bValue === 'string') {

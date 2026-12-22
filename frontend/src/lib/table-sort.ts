@@ -10,3 +10,42 @@ export function cellNumber(cell: string): number {
   const number = text.match(/-?\d+(?:,\d{3})*(?:\.\d+)?/);
   return number ? parseFloat(number[0].replace(/,/g, '')) : NaN;
 }
+
+// Unknown cells ("TBD", "?", "-", empty) carry no value and sort last in both directions.
+const UNKNOWN_CELL = /^(tbd|\?|-|—|–)?$/i;
+
+export function isUnknownCell(cell: string): boolean {
+  const t = cell.trim().replace(/[†‡§*‖¶]/g, '').trim();
+  if (!t) return true;
+  if (/^(tbd|unknown|n\/a)(?![a-z])/i.test(t)) return true;
+  if (/^\?/.test(t)) return true;
+  return UNKNOWN_CELL.test(t);
+}
+
+// Value-like cells start with a digit or a currency/sign marker, or carry a unit (40x, 0.045%, up to 100x);
+// plain text (wallet names, repo names) stays alphabetical even when it contains digits.
+function looksNumeric(cell: string): boolean {
+  return /^(?:over|up to|about)\s+[$€£¥¢₹~]?\d/i.test(cell.trim()) || /^[$€£¥¢₹~+\-−.<(%\d]/.test(cell.trim()) || /[$€£¥¢₹]/.test(cell) || /\d+(?:\.\d+)?\s*[xX%×]/.test(cell);
+}
+
+/** Compare two table cells: values by magnitude, text alphabetically, unknown cells last in both directions. */
+export function compareTableCells(a: string, b: string, direction: 'asc' | 'desc'): number {
+  const aUnknown = isUnknownCell(a);
+  const bUnknown = isUnknownCell(b);
+  if (aUnknown !== bUnknown) return aUnknown ? 1 : -1;
+  if (aUnknown) {
+    const comparison = a.localeCompare(b);
+    return direction === 'asc' ? comparison : -comparison;
+  }
+  // "2025-10" month cells compare as text; as numbers they would all be their year.
+  const bothMonths = /^\d{4}-\d{2}/.test(a) && /^\d{4}-\d{2}/.test(b);
+  const aNum = bothMonths ? NaN : cellNumber(a);
+  const bNum = bothMonths ? NaN : cellNumber(b);
+  const aNumeric = !Number.isNaN(aNum) && looksNumeric(a);
+  const bNumeric = !Number.isNaN(bNum) && looksNumeric(b);
+  if (aNumeric && bNumeric) {
+    return direction === 'asc' ? aNum - bNum : bNum - aNum;
+  }
+  const comparison = a.localeCompare(b);
+  return direction === 'asc' ? comparison : -comparison;
+}
