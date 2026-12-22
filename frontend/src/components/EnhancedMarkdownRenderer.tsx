@@ -662,7 +662,7 @@ function SearchableTable({ tableContent, title, productLinks, wideTables = false
         {hasFilters && (
           <button
             onClick={handleClear}
-            className="inline-flex max-lg:min-h-11 items-center px-4 py-2 text-sm text-muted-foreground hover:text-foreground border border-border rounded-md hover:bg-muted transition-colors whitespace-nowrap"
+            className="max-lg:inline-flex max-lg:min-h-11 max-lg:items-center px-4 py-2 text-sm text-muted-foreground hover:text-foreground border border-border rounded-md hover:bg-muted transition-colors whitespace-nowrap"
           >
             Clear Filters
           </button>
