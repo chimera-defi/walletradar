@@ -13,7 +13,7 @@ A perp DEX lets you trade perpetual futures from your own wallet, without a cent
 | [**Aster**](https://www.asterdex.com/en) | Aster Chain; BNB, Ethereum, Solana, Arbitrum | Hybrid | 0.04% | 0% | ? | ? | ? | ASTER | Token live (staged airdrops) | ~$1.66B | ~$2.28B |
 | [**Variational**](https://variational.io/) | Arbitrum | RFQ | 0% | 0% | 50x | USDC | ❌ | VAR (announced) | Announced (TGE Q4 2026) | ~$1.01B | ~$989M |
 | [**Lighter**](https://lighter.xyz/) | Ethereum ZK rollup | Order book | 0% ‡ | 0% ‡ | 50x | USDC | ❌ | LIT | Token live (airdrop done) | ~$651M | ~$3.12B |
-| [**edgeX**](https://edgex.exchange/) | StarkEx (Ethereum) | Order book | ? | ? | ? | ? | ? | EDGE | Token live (airdrop done) | ~$269M | ~$3.71B |
+| [**edgeX**](https://pro.edgex.exchange/en-US/home) | StarkEx (Ethereum) | Order book | ? | ? | ? | ? | ? | EDGE | Token live (airdrop done) | ~$269M | ~$3.71B |
 | [**GRVT**](https://grvt.io/) | Deposits: Ethereum, Arbitrum, BNB Chain | Order book + RFQ | 0.045% | −0.0001% (rebate) | ? | USDT | ❌ | GRVT | Token live (airdrop Jul 2026) | ~$240M | ~$368M |
 | [**ApeX Omni**](https://www.apex.exchange/) | ? | ? | ? | ? | 100x | USDT; USDC, ETH, WBTC as cross-collateral | ? | APEX | Token live | ~$75M | ~$481M |
 | [**Vest Markets**](https://www.vestmarkets.com/) | Deposits: Base, Arbitrum | ? | 0.01% | 0% | ? | USDC | ? | ? | ? | N/A ‖ | N/A ‖ |
@@ -24,7 +24,7 @@ A perp DEX lets you trade perpetual futures from your own wallet, without a cent
 | [**Nado**](https://nado.xyz/) | Ink | Order book + vault | 0.035% | 0.01% | 20x | USDT0 + other assets | ❌ (view only) | Points | Points ended | ~$48M | ~$549M |
 | [**Phoenix**](https://www.phoenix.trade/) | Solana | Order book | 0.035% | 0.005% | 40x | USDC (SOL, cbBTC count) | ❌ | None | None stated | ~$45M | ~$45M |
 | [**GMX**](https://gmx.io/) | Arbitrum, Avalanche, MegaETH | Pool | 0.04–0.06% | 0.04–0.06% | Up to 100x | Multi-asset | ? | GMX | Token live | ~$23M | ~$203M |
-| [**dYdX**](https://dydx.exchange/) | Cosmos appchain | Order book | 0.05% | 0.01% | 50x | USDC | ❌ | DYDX | Token live | ~$16M | ~$29M |
+| [**dYdX**](https://www.dydx.xyz/) | Cosmos appchain | Order book | 0.05% | 0.01% | 50x | USDC | ❌ | DYDX | Token live | ~$16M | ~$29M |
 | [**Paradex**](https://paradex.trade/) | Starknet appchain | Order book + RFQ | 0% (Retail) | 0% (Retail) | 50x | ? | ? | DIME | Token live (airdrop Mar 2026) | ~$14M | ~$7.1M |
 | [**Gains Network**](https://gains.trade/) (gTrade) | Arbitrum, Base, Polygon, MegaETH | Pool | 0.035% + spread | 0.035% + spread | 200x | USDC + other assets | ❌ | GNS | Token live | ~$2.1M | ~$49.6M |
 | [**Hibachi**](https://hibachi.xyz/) | Deposits: Arbitrum, Base, Arc | Order book | 0.045% | 0% | ? ¶ | USDT, USDC | ? | Points | Points live | ~$0.6M | ~$0.96M |
