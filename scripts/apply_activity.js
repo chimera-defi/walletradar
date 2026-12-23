@@ -51,7 +51,13 @@ const num = (v) => {
 
 function loadEntries(file) {
   const target = path.isAbsolute(file) ? file : path.join(ROOT, file);
-  const data = JSON.parse(fs.readFileSync(target, 'utf8'));
+  let data;
+  try {
+    data = JSON.parse(fs.readFileSync(target, 'utf8'));
+  } catch (error) {
+    // Two files are read in one run, so say which one is broken.
+    throw new Error(`${file}: ${error.message}`);
+  }
   if (!data || !Array.isArray(data.wallets)) throw new Error(`${file}: wallets must be an array`);
   return data.wallets;
 }

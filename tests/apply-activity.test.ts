@@ -83,6 +83,8 @@ it('rejects impossible ISO dates and malformed activity JSON roots', () => {
     const f = path.join(dir, 'bad.json');
     fs.writeFileSync(f, '{"wallets":{}}');
     expect(() => loadEntries(f)).toThrow(/wallets must be an array/);
+    fs.writeFileSync(f, '{bad json');
+    expect(() => loadEntries(f)).toThrow(/bad\.json: .*JSON/);
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
