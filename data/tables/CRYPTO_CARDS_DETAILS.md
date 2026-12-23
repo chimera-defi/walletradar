@@ -1106,7 +1106,7 @@ Payy Card is the first non-custodial, privacy-preserving stablecoin Visa card. B
 **Status:** ✅ Active (41 countries, TUYO rewards program)
 
 **Overview:**
-Tuyo Card is a self-custodial Visa prepaid card for spending USDC on the Base blockchain. It has a TUYO token rewards program, with a TGE that was planned for early 2026.
+Tuyo Card is a self-custodial Visa prepaid card for spending USDC on the Base blockchain. It has a TUYO token rewards program, with an announced TGE window of early 2026 that has passed.
 
 **Business Support:** ❌ Personal only
 
@@ -1120,7 +1120,7 @@ Tuyo Card is a self-custodial Visa prepaid card for spending USDC on the Base bl
 **Rewards Structure:**
 - TUYO tokens for every dollar spent
 - Seasonal multipliers available
-- TGE was planned for early 2026
+- Announced TGE window early 2026 has passed
 - Not traditional cashback
 
 **Fees:**
@@ -1749,7 +1749,7 @@ Maintainer re-check, 2026-12-14: the issue fees, the $0 monthly fee, the 3% top-
 
 ## Re-check 2026-12-11
 
-EtherFi Core, Wayex AU and USD, Reap and Gnosis Pay were rechecked against the linked issuer sources in their sections above. Gnosis legacy fees remain secondary inputs; the card stops 2026-12-20 23:59 UTC.
+EtherFi Core, Wayex AU and USD, Reap and Gnosis Pay were rechecked against the linked issuer sources in their sections above. Gnosis legacy fees remain secondary inputs; the announced end date 2026-12-20 23:59 UTC has passed.
 
 ## Re-check 2026-12-05
 
@@ -1835,8 +1835,8 @@ Web sweep for cards launched, changed or discontinued since about 2026-07-15. Al
 
 | Card | Change | Confidence | Source |
 |------|--------|------------|--------|
-| Wirex | Legacy Wirex app discontinued for EEA customers 2026-09-30; balances not viewable from 2026-10-01; migrate to Wirex One. Cardano Card (Emurgo x Wirex) ends 2026-10-31 | Primary for the app; secondary for Cardano Card | [status.wirexapp.com](https://status.wirexapp.com/) |
-| Gnosis Pay | Notice 2026-09-21; card and web app stop 2026-12-20 23:59 UTC; cashback eligibility ends 2026-09-30; final distribution 2026-10-07 | Secondary (help article returned 404) | press summaries (Crypto Briefing, The Defiant; article URLs not retained) |
+| Wirex | Legacy Wirex app discontinued for EEA customers 2026-09-30; balances not viewable from 2026-10-01; migrate to Wirex One. Cardano Card (Emurgo x Wirex) announced end date 2026-10-31 has passed | Primary for the app; secondary for Cardano Card | [status.wirexapp.com](https://status.wirexapp.com/) |
+| Gnosis Pay | Notice 2026-09-21; card and web app announced end date 2026-12-20 23:59 UTC has passed; cashback eligibility ends 2026-09-30; final distribution 2026-10-07 | Secondary (help article returned 404) | press summaries (Crypto Briefing, The Defiant; article URLs not retained) |
 | Plutus | Status set to Verify: site links a "2026 Transition Update" (not retrievable); a Modulr banking-partner collapse in Jan 2026 is claimed by one review site only | Unverified | [plutus.it](https://plutus.it), cryptocards.so (secondary) |
 
 **Dead or paused, context for existing rows**
@@ -1867,7 +1867,7 @@ Second pass on 2026-10-15 using WebFetch/WebSearch and `scripts/verify-crypto-ca
 
 | Card | Field | Old | New | Source |
 |------|-------|-----|-----|--------|
-| Gnosis Pay | Status / Best For | ✅, DeFi-native | ⚠️, consumer card winding down | Issuer blog [gnosispay.com/blog/gnosis-pay-the-next-era](https://gnosispay.com/blog/gnosis-pay-the-next-era): "Over the coming months the Gnosis Pay card will be wound up in favour of partner cards" and the web app will close. The date 2026-12-20 23:59 UTC (card and web app stop; GNO cashback ended 2026-09-30) is from [Crypto Briefing](https://cryptobriefing.com/gnosis-pay-shutdown-consumer-cards-b2b/) and The Defiant (secondary; help.gnosispay.com FAQ returned 404 to fetch) |
+| Gnosis Pay | Status / Best For | ✅, DeFi-native | ⚠️, consumer card winding down | Issuer blog [gnosispay.com/blog/gnosis-pay-the-next-era](https://gnosispay.com/blog/gnosis-pay-the-next-era): "Over the coming months the Gnosis Pay card will be wound up in favour of partner cards" and the web app will close. The date 2026-12-20 23:59 UTC (card and web app announced end date has passed; GNO cashback ended 2026-09-30) is from [Crypto Briefing](https://cryptobriefing.com/gnosis-pay-shutdown-consumer-cards-b2b/) and The Defiant (secondary; help.gnosispay.com FAQ returned 404 to fetch) |
 | Kraken | Link / Best For | kraken.com/kraken-card (404), "Cloudflare-protected" | kraken.com/features/crypto-card, network and issuer by region | See Kraken Card (Krak) section; FX "no FX fees" confirmed for UK/EEA only |
 | OKX Card | FX | TBD | 0% | [my.okx.com/pay](https://my.okx.com/pay): "We charge no transaction fees or FX fees. Worldwide." (0.1% market spread when converting to fiat) |
 | Wirex Card | Annual / Rewards | €0-€29.99/mo, WXT (old) | TBD, USD cash | [wirex.one](https://wirex.one): "up to 8% cashback in USD", zero-fee FX and ATM; old subscription not stated |

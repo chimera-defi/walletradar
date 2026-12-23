@@ -136,17 +136,17 @@
 - To change a score, update the data columns and rerun `scripts/sync_table_scores.js --write`.
 - Custody labels classify the **card spend path**, not the provider's broader wallet marketing. If a product offers a non-custodial wallet but requires loading, converting, or transferring funds into a card/issuer/partner balance before spend, it belongs in **📋 CeFi**. The exception is when official card docs say funds remain user-controlled until authorization or purchase.
 
-**Update (2026-12-11):** EtherFi is scored on Core; Wayex AU and USD are separate programs; Reap’s one-time offer is excluded from recurring rewards; Gnosis Pay is closed to new signups and winds down on 2026-12-20 23:59 UTC. [Evidence](./CRYPTO_CARDS_DETAILS.md#re-check-2026-12-11).
+**Update (2026-12-11):** EtherFi is scored on Core; Wayex AU and USD are separate programs; Reap’s one-time offer is excluded from recurring rewards; Gnosis Pay is closed to new signups and its announced end date of 2026-12-20 23:59 UTC has passed. [Evidence](./CRYPTO_CARDS_DETAILS.md#re-check-2026-12-11).
 
 **Market sweep (October 17, 2026):** web research for launches, changes and shutdowns since about 2026-07-15. Sources and open items are in [CRYPTO_CARDS_DETAILS.md](./CRYPTO_CARDS_DETAILS.md#market-sweep-2026-10-17).
 - **Added** (new to the table; fields the issuer page does not state are TBD or marked secondary): Ledger CL Card, Xplace Platinum, COCA, Oobit, Deblock, Lava Card.
 - **Updated**: Wirex (legacy app discontinued for EEA 2026-09-30), Gnosis Pay (cashback ended 2026-09-30, secondary), Plutus (status set to Verify), link fixes for Payy, Amp Pay and CryptoSpend.
 
 **Recheck (October 15, 2026):** issuer pages re-fetched. The full log with sources is in [CRYPTO_CARDS_DETAILS.md](./CRYPTO_CARDS_DETAILS.md#recheck-2026-10-15).
-- **Gnosis Pay**: consumer card and web app are being wound down in favour of partner cards (issuer blog 2026-09-03). Press gives 2026-12-20 as the end date. Status set to ⚠️.
+- **Gnosis Pay**: consumer card and web app are being wound down in favour of partner cards (issuer blog 2026-09-03). Press gave 2026-12-20 as the end date, which has passed. Status set to ⚠️.
 - **Ready Card** and **Solflare Card**: issuer Kulipa wound down in late July 2026. Ready is marked Discontinued. Solflare cards are still paused on 2026-10-15 (return "expected in August" not met).
 - **Cypher Card**: marked Discontinued (cards cancelled 2026-08-08, service ended 2026-09-06).
-- **Wirex Card**: issuer page now advertises Wirex One with up to 8% cashback in USD. The old monthly fee range is no longer stated and is TBD. The Wirex-issued Cardano Card ends 2026-10-31 (secondary).
+- **Wirex Card**: issuer page now advertises Wirex One with up to 8% cashback in USD. The old monthly fee range is no longer stated and is TBD. The Wirex-issued Cardano Card's announced end date 2026-10-31 has passed (secondary).
 - **Added**: Bleap, Tangem Pay, Phantom Cash Card. **Updated**: Kraken (Krak US Visa card launched 2026-08-18; UK/EEA Mastercard), OKX FX 0%, Nummus annual fee, Gemini and Bitget reward assets, region asterisks removed for Tuyo, Fuse and Jupiter (US availability stated on their pages).
 
 **Key corrections:**
