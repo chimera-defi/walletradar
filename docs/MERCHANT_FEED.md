@@ -4,13 +4,13 @@ Last updated: 2026-10-18
 
 ## Scope
 
-- **Included:** hardware wallets with verified USD pricing.
+- **Included:** hardware wallets with a verified USD or EUR price.
 - **Excluded:** software wallets, ramps, and most cards (free or fee-based; not suitable for Merchant Center pricing).
-- **Currency:** USD only.
+- **Currency:** USD, or EUR when the store sells only in euros (Bitkey, since 2026-12-16).
 
-## Pricing sources (USD)
+## Pricing sources
 
-| Item | Price (USD) | Source |
+| Item | Price (USD unless noted) | Source |
 | --- | --- | --- |
 | Ledger Nano X | 99 | https://shop.ledger.com/products/ledger-nano-x |
 | Ledger Nano S+ | 69 | https://shop.ledger.com/products/ledger-nano-s-plus |
@@ -22,6 +22,7 @@ Last updated: 2026-10-18
 | OneKey Classic 1S Pure | 79 | https://onekey.so/products/onekey-classic-1s-hardware-wallet/#pure |
 | Blockstream Jade | 67 | https://store.blockstream.com/product/blockstream-jade/ |
 | Arculus | 59.76 (sale; list 99) | https://www.getarculus.com/products/arculus-cold-storage-wallet.html |
+| Bitkey | 230 EUR | https://bitkey.world/ |
 
 ## Price checks on 2026-10-15
 
@@ -46,18 +47,17 @@ Last updated: 2026-10-18
 
 - Arculus Cold Storage Wallet added on 2026-10-18: `product:price:amount` 59.76 (sale; list price 99) read from the product page in headless Chromium.
 
-## Excluded from feed (no verified USD price or out of scope)
+## Excluded from feed (no entry in `data/merchant_pricing.json`)
 
-- Bitkey (EUR 230 only on bitkey.world)
-- BitBox02 (EUR pricing; feed limited to USD)
-- BitBox02 Nova (EUR pricing; feed limited to USD)
+- BitBox02 (sold in EUR; not added yet)
+- BitBox02 Nova (sold in EUR; not added yet)
 - ColdCard Mk4 (replaced by the Mk5 per coldcard.com/mk4; no current price)
 - Ellipal Titan 2.0 (no product page found)
 - Foundation Passport (no price on marketing page)
 - GridPlus Lattice1 (store hostname not resolvable)
 - Keystone 3 Pro (no price in page HTML)
-- Keycard (EUR pricing; feed limited to USD)
-- Keycard Shell (EUR pricing; feed limited to USD)
+- Keycard (sold in EUR; not added yet)
+- Keycard Shell (sold in EUR; not added yet)
 - Krux (DIY, no fixed retail price)
 - Ledger Stax (bundle pricing only; base device price not verified)
 - NGRAVE ZERO (no structured price in HTML)
@@ -86,10 +86,10 @@ They are free to download and not appropriate for Merchant Center product pricin
 Ramps are fee-based services (not a fixed-price product).
 
 **Why are some hardware wallets excluded?**  
-We only include items with verifiable USD pricing and a direct product page.
+We only include items with a verifiable USD or EUR price and a direct product page.
 
 **How do I add a new priced item?**  
-Add a USD price, source URL, and `last_checked` date (plus `availability` if not in stock) in `data/merchant_pricing.json`, then rerun the feed generator.
+Add a price ending in `USD` or `EUR`, a source URL, and `last_checked` date (plus `availability` if not in stock) in `data/merchant_pricing.json`, then rerun the feed generator.
 
 ## Playwright verification (crypto card checks)
 

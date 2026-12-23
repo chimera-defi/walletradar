@@ -70,7 +70,7 @@ export const hardwareWalletTooltips = {
     secureElement: 'Secure Element (SE) chip for key storage',
     openSource: 'Firmware and bootloader source code availability',
     display: 'Display type: Touch Color, Mono OLED, Color LCD, E-Ink, or None (NFC card)',
-    price: 'Approximate price in USD (verify on official website)',
+    price: 'Approximate price in USD, or EUR where the store sells only in euros (verify on official website)',
     connectivity: 'Connection methods: USB, Bluetooth, QR, NFC, MicroSD',
     activity: 'Activity: ✅ Active (≤30 days), ⚠️ Slow (1-4 mo), ❌ Inactive (4+ mo), 🔒 Private repo',
     founded: 'Company founding year used for hardware track-record scoring',

@@ -184,6 +184,8 @@ describe('numeric filters on catalog rows', () => {
       const rows = wallets.filter(w => ['BitBox02', 'Bitkey'].includes(w.name));
       expect(rows.map(w => w.name)).toEqual(expect.arrayContaining(['BitBox02', 'Bitkey']));
       expect(rows.map(w => w.price)).toEqual([null, null]);
+      for (const w of rows) expect(w.priceText).toBe(`€${w.priceEur}`);
+      expect(wallets.filter(w => w.price !== null && w.priceEur != null)).toEqual([]);
       expect(rows.every(w => w.priceText.includes('€'))).toBe(true);
       expect(filterHardwareWallets(rows, {})).toEqual(rows);
       expect(filterHardwareWallets(rows, { priceRange: { min: 0, max: 100 } })).toEqual([]);

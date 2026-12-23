@@ -185,6 +185,7 @@ function getStructuredData(type: WalletType, wallet: WalletData, pageUrl: string
     return generateWalletProductSchema({
       ...schemaData,
       price: hardware.price ?? undefined,
+      priceEur: hardware.priceEur ?? undefined,
       openSource: hardware.openSource,
       secureElement: hardware.secureElement,
       secureElementType: hardware.secureElementType ?? undefined,

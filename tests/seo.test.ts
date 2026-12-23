@@ -177,6 +177,15 @@ describe('schema generators', () => {
     expect(schema).toMatchObject({ '@type': 'Service', serviceType: 'Crypto QR payment provider' });
   });
 
+  it('offers a hardware wallet in the currency it is sold in', () => {
+    const offer = (prices: { price?: number; priceEur?: number }) => {
+      const schema = generateWalletProductSchema({ name: 'Example Key', score: 80, ...prices }, 'hardware', 'https://walletradar.org/wallets/hardware/example-key/');
+      return (schema as { offers: object }).offers;
+    };
+    expect(offer({ price: 99 })).toMatchObject({ price: '99', priceCurrency: 'USD' });
+    expect(offer({ priceEur: 149 })).toMatchObject({ price: '149', priceCurrency: 'EUR' });
+  });
+
   it('omits software-only features from the card schema', () => {
     const schema = generateWalletProductSchema({ name: 'Example Card', score: 80, features: ['Cashback'] }, 'cards', 'https://walletradar.org/wallets/cards/example-card/');
     expect(schema['@type']).toBe('FinancialProduct');

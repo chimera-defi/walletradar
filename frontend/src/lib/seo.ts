@@ -429,6 +429,8 @@ interface WalletSchemaData {
   description?: string;
   company?: string;
   price?: number;
+  /** Used in the hardware offer when there is no USD price. */
+  priceEur?: number;
   platforms?: string[];
   features?: string[];
   releaseFrequency?: number;
@@ -512,8 +514,8 @@ export function generateWalletProductSchema(
       },
       offers: {
         '@type': 'Offer',
-        price: wallet.price?.toString() || undefined,
-        priceCurrency: 'USD',
+        price: (wallet.price ?? wallet.priceEur)?.toString() || undefined,
+        priceCurrency: wallet.price === undefined && wallet.priceEur !== undefined ? 'EUR' : 'USD',
         availability: 'https://schema.org/InStock',
       },
       additionalProperty: [
