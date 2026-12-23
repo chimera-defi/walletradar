@@ -302,7 +302,7 @@ The Nexo Card is a crypto-backed credit card that uses your crypto holdings as c
 - EU/UK availability
 
 **Rewards Structure:**
-- Up to 2% cashback ✅ Verified
+- 0.5-2% cashback by loyalty tier ✅ Verified
 - Additional rewards in NEXO tokens (for NEXO holders)
 - Dual-mode: Debit Mode (spend digital assets) and Credit Mode (borrow against crypto)
 
