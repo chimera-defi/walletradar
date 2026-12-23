@@ -50,6 +50,7 @@ function isSafeArticleSlug(slug: string): boolean {
 export function getArticleBySlug(slug: string): Article | null {
   if (articleCache.has(slug)) return articleCache.get(slug) ?? null;
   try {
+    // The slug comes from the URL: keep the read inside articles/ (no ../ or absolute paths).
     if (!isSafeArticleSlug(slug)) return null;
 
     const root = path.resolve(ARTICLES_DIR);

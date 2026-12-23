@@ -208,6 +208,23 @@ export function parseSortState(value: string | null, tab: ExploreTab): SortState
   return { field, direction };
 }
 
+export function resolveFilterState(
+  tab: ExploreTab,
+  value: string | null,
+  activeTab: ExploreTab,
+  search: string,
+  hasAnyFilterParam = false
+): FilterState {
+  const parsed = parseFilterState(value);
+  if (parsed) return parsed;
+  // No filter param for this tab: reset it instead of keeping state from a previous
+  // URL. The shared search only belongs to the active tab, and only when no tab
+  // carries a filter param (otherwise it belongs to that tab's filters).
+  return tab === activeTab && !hasAnyFilterParam
+    ? normalizeFilterState({ ...initialFilterState, search })
+    : initialFilterState;
+}
+
 export function parseSearchParam(value: string | null) {
   if (!value) return '';
   return value.trim().slice(0, 120);
