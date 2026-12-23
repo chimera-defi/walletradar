@@ -372,11 +372,12 @@ function main(argv) {
   let now;
   if (ni >= 0) {
     const rawNow = argv[ni + 1];
-    // A date-only --now covers that whole day, like the as_of default; otherwise metrics observed later that day look future-dated.
-    now = rawNow && !rawNow.startsWith('--') && realCalendarDay(rawNow)
-      ? Date.parse(/^\d{4}-\d{2}-\d{2}$/.test(rawNow) ? `${rawNow}T23:59:59Z` : rawNow) : NaN;
+    // span() covers a date-only --now as that whole UTC day and requires a zone on full timestamps
+    // (zone-less Date.parse would read host-local time), so the clock is the same on every machine.
+    const at = rawNow && !rawNow.startsWith('--') ? span(rawNow) : null;
+    now = at ? at[1] : NaN;
     if (!Number.isFinite(now)) {
-      console.error('--now needs a valid ISO timestamp');
+      console.error('--now needs a valid ISO timestamp with a timezone (e.g. 2026-12-06T05:50:00Z) or a date');
       return 2;
     }
   } else {
