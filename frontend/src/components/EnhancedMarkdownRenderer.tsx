@@ -588,6 +588,7 @@ function SearchableTable({ tableContent, title, productLinks, wideTables = false
                                   return <Image src={safeSrc} alt={label} title={title} width={size}
                                     height={Number(height) || size} unoptimized className="inline-block" />;
                                 },
+                                source: MarkdownSource,
                                 a: productLinks && cellIndex === 0 ? ProductCellAnchor : MarkdownAnchor,
                               }}
                             >
@@ -746,20 +747,45 @@ function MarkdownAnchor({ href, children }: { href?: string; children?: React.Re
   );
 }
 
+// <picture><source srcset> is fetched too; apply the same-origin rule to every candidate.
+function MarkdownSource({ src, srcSet }: React.ComponentProps<'source'>) {
+  const safe = (value: string) => safeMarkdownImageSrc(value.trim().split(/\s+/)[0]) !== undefined;
+  if (src && !safe(src)) return null;
+  if (srcSet && !String(srcSet).split(',').every(safe)) return null;
+  return <source src={src} srcSet={srcSet} />;
+}
+
 // Shared markdown components
 function getMarkdownComponents() {
   return {
-    img: ({ src, alt }: { src?: string | Blob; alt?: string }) => {
+    img: ({ src, alt, title, width, height }: React.ComponentProps<'img'>) => {
       // Restrict to same-origin: only / or relative paths (blocks external URLs from markdown)
       const safeSrc = safeMarkdownImageSrc(src);
       if (!safeSrc) return null;
       // Same-origin PNGs under /articles/ have known dimensions (article-image-sizes.json),
       // so next/image can reserve space. Anything else gets a 16:9 placeholder box with auto height.
       const known = (articleImageSizes as Record<string, { width: number; height: number }>)[safeSrc];
+      // An explicit size marks a small inline icon (chain logos in tables): keep it in the text line.
+      const size = Number(width) || Number(height);
+      if (size > 0) {
+        return (
+          <Image
+            src={safeSrc}
+            alt={alt || title || ''}
+            title={title}
+            width={size}
+            height={Number(height) || size}
+            unoptimized
+            loading="lazy"
+            className="inline-block max-w-full h-auto"
+          />
+        );
+      }
       return (
         <Image
           src={safeSrc}
           alt={alt || 'Image'}
+          title={title}
           width={known?.width ?? 1200}
           height={known?.height ?? 675}
           unoptimized
@@ -769,13 +795,7 @@ function getMarkdownComponents() {
         />
       );
     },
-    source: ({ src, srcSet }: React.ComponentProps<'source'>) => {
-      // <picture><source srcset> is fetched too; apply the same-origin rule to every candidate.
-      const safe = (value: string) => safeMarkdownImageSrc(value.trim().split(/\s+/)[0]) !== undefined;
-      if (src && !safe(src)) return null;
-      if (srcSet && !String(srcSet).split(',').every(safe)) return null;
-      return <source src={src} srcSet={srcSet} />;
-    },
+    source: MarkdownSource,
     table: ({ children }: { children?: React.ReactNode }) => (
       <div className="table-wrapper" role="region" aria-label="Table, scrollable" tabIndex={0}>
         <table>{children}</table>

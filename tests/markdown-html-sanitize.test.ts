@@ -29,6 +29,20 @@ describe('raw HTML in markdown', () => {
     expect(html).toContain('src="/chains/ethereum.svg"');
   });
 
+  it('keeps the explicit size of an inline icon', () => {
+    const html = renderMarkdown('<img src="/chains/cosmos.svg" width="20" title="Cosmos">');
+
+    expect(html).toContain('width="20"');
+    expect(html).toContain('height="20"');
+    expect(html).toContain('title="Cosmos"');
+    expect(html).toContain('inline-block');
+    expect(html).not.toContain('width="1200"');
+  });
+
+  it('keeps the placeholder size for an image without one', () => {
+    expect(renderMarkdown('![Chart](/articles/unlisted.png)')).toContain('width="1200"');
+  });
+
   it('strips event handlers from allowed elements', () => {
     const html = renderMarkdown('<img src="/chains/ethereum.svg" onerror="alert(1)">');
 
@@ -59,6 +73,24 @@ describe('raw HTML in markdown', () => {
     expect(html).toContain('searchable-table');
     expect(html).not.toContain('evil.example');
     expect(html).toContain('src="/chains/eth.svg"');
+  });
+
+  it('blocks external picture sources inside the searchable comparison table', () => {
+    const html = renderMarkdown([
+      '## Complete Comparison Table',
+      '',
+      '| Wallet | Chains |',
+      '| --- | --- |',
+      '| A | <picture><source srcset="https://evil.example/x.png"><img src="/chains/eth.svg"></picture> |',
+      '| B | <picture><source srcset="/chains/btc.svg"><img src="/chains/eth.svg"></picture> |',
+      '| C | x |',
+      '| D | x |',
+      '',
+    ].join('\n'));
+
+    expect(html).toContain('searchable-table');
+    expect(html).not.toContain('evil.example');
+    expect(html).toContain('/chains/btc.svg');
   });
 
   it('still renders ordinary markdown links', () => {
