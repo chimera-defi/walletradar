@@ -377,6 +377,54 @@ function prioritizeColumns(table: ParsedTable, title?: string): ParsedTable {
   };
 }
 
+const PLAIN_TEXT_CELL = /^[^\\`*_\[\]<>~&@#\n\r]*$/;
+const CELL_AUTOLINK = /(https?:\/\/|www\.)/;
+const tableCellCache = new Map<string, React.ReactNode>();
+const tableCellParagraph = ({ children }: { children?: React.ReactNode }) => <>{children}</>;
+
+function tableCellImage({ src, alt, title, width, height }: React.ComponentProps<'img'>) {
+  const safeSrc = safeMarkdownImageSrc(src);
+  if (!safeSrc) return null;
+  const label = alt || title || CHAIN_ICONS.find(icon => icon.src === safeSrc)?.alt
+    || safeSrc.split('/').pop()?.split('.')[0] || '';
+  const size = pixelSize(width) ?? 16;
+  return <Image src={safeSrc} alt={label} title={title} width={size}
+    height={pixelSize(height) ?? size} unoptimized className="inline-block" />;
+}
+
+const tableCellMarkdownComponents = {
+  p: tableCellParagraph,
+  img: tableCellImage,
+  source: MarkdownSource,
+  a: MarkdownAnchor,
+};
+const tableCellProductComponents = {
+  p: tableCellParagraph,
+  img: tableCellImage,
+  source: MarkdownSource,
+  a: ProductCellAnchor,
+};
+
+function renderTableCell(cell: string, productLink: boolean): React.ReactNode {
+  if (cell && PLAIN_TEXT_CELL.test(cell) && !CELL_AUTOLINK.test(cell) && !/^[-+>]/.test(cell)) {
+    return cell;
+  }
+  const key = `${productLink ? 'p' : 'm'}\0${cell}`;
+  const cached = tableCellCache.get(key);
+  if (cached !== undefined) return cached;
+  const node = (
+    <ReactMarkdown
+      remarkPlugins={[remarkGfm]}
+      rehypePlugins={[rehypeRaw, rehypeSanitize]}
+      components={productLink ? tableCellProductComponents : tableCellMarkdownComponents}
+    >
+      {cell}
+    </ReactMarkdown>
+  );
+  tableCellCache.set(key, node);
+  return node;
+}
+
 function SearchableTable({ tableContent, title, productLinks, wideTables = false }: { tableContent: string; title?: string; productLinks: boolean; wideTables?: boolean }) {
   const [searchQuery, setSearchQuery] = useState('');
   const [sortColumn, setSortColumn] = useState<number | null>(null);
@@ -574,26 +622,7 @@ function SearchableTable({ tableContent, title, productLinks, wideTables = false
                           {cell.trim() === '-' ? (
                             <span>-</span>
                           ) : (
-                            <ReactMarkdown
-                              remarkPlugins={[remarkGfm]}
-                              rehypePlugins={[rehypeRaw, rehypeSanitize]}
-                              components={{
-                                p: ({ children }) => <>{children}</>,
-                                img: ({ src, alt, title, width, height }) => {
-                                  const safeSrc = safeMarkdownImageSrc(src);
-                                  if (!safeSrc) return null;
-                                  const label = alt || title || CHAIN_ICONS.find(icon => icon.src === safeSrc)?.alt
-                                    || safeSrc.split('/').pop()?.split('.')[0] || '';
-                                  const size = pixelSize(width) ?? 16;
-                                  return <Image src={safeSrc} alt={label} title={title} width={size}
-                                    height={pixelSize(height) ?? size} unoptimized className="inline-block" />;
-                                },
-                                source: MarkdownSource,
-                                a: productLinks && cellIndex === 0 ? ProductCellAnchor : MarkdownAnchor,
-                              }}
-                            >
-                              {cell}
-                            </ReactMarkdown>
+                            renderTableCell(cell, productLinks && cellIndex === 0)
                           )}
                         </div>
                       </td>
