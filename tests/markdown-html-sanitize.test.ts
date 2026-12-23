@@ -39,6 +39,10 @@ describe('raw HTML in markdown', () => {
     expect(html).not.toContain('width="1200"');
   });
 
+  it.each(['Infinity', '-5', '100%', '0'])('ignores an unusable size: %s', (width) => {
+    expect(renderMarkdown(`<img src="/chains/cosmos.svg" width="${width}">`)).toContain('width="1200"');
+  });
+
   it('keeps the placeholder size for an image without one', () => {
     expect(renderMarkdown('![Chart](/articles/unlisted.png)')).toContain('width="1200"');
   });
