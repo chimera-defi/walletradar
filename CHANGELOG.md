@@ -2,6 +2,10 @@
 
 Status changes, recommendation changes, data corrections and docs changes. Newest first within each section.
 
+## 2026-12-23
+
+- 1inch Card and Kraken lending links now go to the pages their old addresses permanently redirect to; the Extended airdrop note uses the past tense for its 2026-11-29 date. README counts re-counted from the tables: 34 software wallets, 44 hardware wallets, 70 cards, 22 ramps (170 products).
+
 ## 2026-12-22
 
 - Rizon and Peanut marked US-available in the card table and US filter (getrizon.com/card: residents of the US or Latin America; peanut.me publishes US card terms).
