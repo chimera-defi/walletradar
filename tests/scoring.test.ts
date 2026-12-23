@@ -166,6 +166,10 @@ describe('currency and comma parsing in fee cells', () => {
     expect(rampPricingScore('~€0.01')).toBe(rampPricingScore('~$0.01'));
   });
 
+  it('annualizes monthly card fees before applying annual-fee bands', () => {
+    expect(feesScore('$0-$17/mo')).toBe(feesScore('$0-$204/yr'));
+  });
+
   it('ignores one-off issuance and activation amounts in parentheses', () => {
     expect(feesScore('$0 (€9.99 issuance)')).toBe(feesScore('$0'));
     expect(feesScore('$0 ($10 activation)')).toBe(feesScore('$0'));

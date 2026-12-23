@@ -71,6 +71,7 @@ import {
   serializeFilterState,
   normalizeFilterState,
   clearControlledQueryParams,
+  resolveFilterState,
   type ExploreTab,
 } from '../frontend/src/lib/explore-url-state';
 
@@ -182,6 +183,46 @@ describe('serializeFilterState', () => {
     expect(parsed!.search).toBe('ledger');
     expect(parsed!.minScore).toBe(60);
     expect(parsed!.recommendation).toEqual(['avoid']);
+  });
+});
+
+describe('every preset round-trips through the URL', () => {
+  for (const tab of ['software', 'hardware', 'cards', 'ramps'] as const) {
+    for (const preset of QUICK_PRESETS[tab]) {
+      it(`${tab}/${preset.id}`, () => {
+        const filters = normalizeFilterState({ ...initialFilterState, ...preset.filters });
+        const serialized = serializeFilterState(filters);
+        const parsed = parseFilterState(serialized) ?? initialFilterState;
+        expect(parsed).toEqual(filters);
+        expect(serializeFilterState(parsed)).toBe(serialized);
+
+        const sort = preset.sort ?? { field: 'score', direction: 'desc' as const };
+        expect(parseSortState(serializeSortState(sort, tab), tab)).toEqual(sort);
+      });
+    }
+  }
+});
+
+describe('resolveFilterState', () => {
+  it('resets a tab to its defaults when its filter param is absent', () => {
+    expect(resolveFilterState('cards', null, 'cards', '')).toEqual(initialFilterState);
+    expect(resolveFilterState('cards', '', 'cards', '')).toEqual(initialFilterState);
+  });
+
+  it('uses the shared search only for the active tab', () => {
+    expect(resolveFilterState('cards', null, 'cards', 'visa').search).toBe('visa');
+    expect(resolveFilterState('cards', null, 'software', 'visa')).toEqual(initialFilterState);
+  });
+
+  it('does not import the shared search when another tab has a filter param', () => {
+    expect(resolveFilterState('cards', null, 'cards', 'visa', true)).toEqual(initialFilterState);
+    const serialized = serializeFilterState({ ...initialFilterState, region: ['US'] });
+    expect(resolveFilterState('cards', serialized, 'cards', 'visa', true).region).toEqual(['US']);
+  });
+
+  it('keeps the serialized filters when the param is present', () => {
+    const serialized = serializeFilterState({ ...initialFilterState, region: ['US'] });
+    expect(resolveFilterState('cards', serialized, 'software', '').region).toEqual(['US']);
   });
 });
 

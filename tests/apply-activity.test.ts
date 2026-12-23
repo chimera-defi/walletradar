@@ -1,7 +1,12 @@
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { expect, it } from 'vitest';
 
 const { applyToMarkdown, fmtDate } = createRequire(import.meta.url)('../scripts/apply_activity.js');
+const root = path.resolve(__dirname, '..');
 
 const entries = [
   { wallet: 'Specter DIY', repo: 'cryptoadvance/specter-diy', lastCommit: '2026-10-07', daysAgo: 33, stars: 592, issues: 128, status: '⚠️' },
@@ -96,4 +101,40 @@ it('does not write Infinity or imprecise numbers for huge star/issue counts', ()
   const out = applyToMarkdown(doc, huge as any);
   expect(out.changed).toBe(0);
   expect(out.text).toBe(doc);
+});
+
+function cliFixture() {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'apply-activity-'));
+  fs.cpSync(path.join(root, 'scripts'), path.join(tmp, 'scripts'), { recursive: true });
+  fs.cpSync(path.join(root, 'data'), path.join(tmp, 'data'), { recursive: true });
+  fs.mkdirSync(path.join(tmp, 'frontend', 'src'), { recursive: true });
+  fs.cpSync(path.join(root, 'frontend', 'src', 'lib'), path.join(tmp, 'frontend', 'src', 'lib'), { recursive: true });
+  return tmp;
+}
+
+it('validates every activity file before writing any table', () => {
+  const tmp = cliFixture();
+  const softwarePath = path.join(tmp, 'data', 'tables', 'SOFTWARE_WALLETS.md');
+  const lines = fs.readFileSync(softwarePath, 'utf8').split('\n');
+  const rowIndex = lines.findIndex((line) => line.startsWith('| [**Rabby'));
+  const cells = lines[rowIndex].split('|').slice(1, -1).map((cell) => cell.trim());
+  cells[6] = '❌';
+  lines[rowIndex] = `| ${cells.join(' | ')} |`;
+  fs.writeFileSync(softwarePath, lines.join('\n'));
+  const drifted = fs.readFileSync(softwarePath, 'utf8');
+  fs.writeFileSync(path.join(tmp, 'data', 'hardware-activity.json'), '{bad json\n');
+
+  const result = spawnSync(process.execPath, [path.join(tmp, 'scripts', 'apply_activity.js'), '--write'], { cwd: tmp, encoding: 'utf8' });
+  expect(result.status).toBe(1);
+  expect(result.stderr).toMatch(/hardware-activity\.json: invalid JSON/);
+  expect(fs.readFileSync(softwarePath, 'utf8')).toBe(drifted);
+});
+
+it('reports malformed wallet entries without a stack trace', () => {
+  const tmp = cliFixture();
+  fs.writeFileSync(path.join(tmp, 'data', 'activity.json'), '{"wallets":[null]}\n');
+  const result = spawnSync(process.execPath, [path.join(tmp, 'scripts', 'apply_activity.js'), '--write'], { cwd: tmp, encoding: 'utf8' });
+  expect(result.status).toBe(1);
+  expect(result.stderr).toMatch(/wallets\[0\] must be an object/);
+  expect(result.stderr).not.toMatch(/TypeError|at loadEntries/);
 });

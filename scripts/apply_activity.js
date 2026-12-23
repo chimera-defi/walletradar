@@ -56,9 +56,14 @@ function loadEntries(file) {
     data = JSON.parse(fs.readFileSync(target, 'utf8'));
   } catch (error) {
     // Two files are read in one run, so say which one is broken.
-    throw new Error(`${file}: ${error.message}`);
+    throw new Error(`${file}: invalid JSON (${error.message})`);
   }
-  if (!data || !Array.isArray(data.wallets)) throw new Error(`${file}: wallets must be an array`);
+  if (!data || typeof data !== 'object' || !Array.isArray(data.wallets)) throw new Error(`${file}: wallets must be an array (expected an object with a wallets array)`);
+  data.wallets.forEach((wallet, index) => {
+    if (!wallet || typeof wallet !== 'object' || Array.isArray(wallet)) {
+      throw new Error(`${file}: wallets[${index}] must be an object`);
+    }
+  });
   return data.wallets;
 }
 

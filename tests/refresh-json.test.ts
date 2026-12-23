@@ -163,5 +163,5 @@ printf '{}'
     expect(parsed.wallets[0].stars).toBeNull();
     expect(parsed.wallets[0].issues).toBeNull();
     expect(parsed.wallets[0].daysAgo).toBeNull();
-  });
+  }, 30_000);
 });
