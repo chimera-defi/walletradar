@@ -224,7 +224,7 @@ The Crypto.com Visa Card is a prepaid debit card with tiered rewards based on CR
 **Fees:**
 - Annual Fee: $0
 - Foreign Transaction Fee: 0-3%
-- Staking Lock: 6 months (for staking tiers)
+- Staking Lock: 12 months (US, for staking tiers)
 
 **Requirements:**
 - Crypto.com account
@@ -237,7 +237,7 @@ The Crypto.com Visa Card is a prepaid debit card with tiered rewards based on CR
 - Global users (availability varies)
 
 **Limitations:**
-- 6-month staking lock for tier benefits
+- 12-month staking lock for tier benefits (US)
 - CRO token value volatility risk
 - Prepaid card (no credit building)
 
@@ -1504,7 +1504,7 @@ See the Foreign Fee column in [CRYPTO_CARDS.md](./CRYPTO_CARDS.md) (FX Fee).
 
 - **ATM Fees:** Vary by card (check individual terms)
 - **Crypto Conversion Fees:** Spread fees may apply (check individual terms)
-- **Staking Lock Fees:** Crypto.com requires 6-month lock for tier benefits
+- **Staking Lock Fees:** Crypto.com requires 12-month lock for tier benefits (US)
 - **Credit Card Interest:** Gemini and Nexo charge interest if balance carried
 
 ---
@@ -1518,7 +1518,7 @@ See the Foreign Fee column in [CRYPTO_CARDS.md](./CRYPTO_CARDS.md) (FX Fee).
 
 ### Staking Requirements
 
-- **Crypto.com Visa** - Optional (no stake = 0% cash back; rewards require $400+ CRO stake; higher-tier amounts TBD)
+- **Crypto.com Visa** - Optional (no stake or subscription = 0% cash back; per the US issuer page, checked 2026-12-23, rewards need a 12-month CRO stake: Ruby $500, Jade/Indigo $5,000, Icy/Rose $50,000, Obsidian $500,000; Ruby and Jade/Indigo can use a Level Up subscription instead)
 - **Binance Card** - Optional (BNB holdings affect rates)
 - **Plutus Card** - Optional (for additional perks)
 - **Other cards** - None required
@@ -1580,7 +1580,7 @@ See the Foreign Fee column in [CRYPTO_CARDS.md](./CRYPTO_CARDS.md) (FX Fee).
 2. **Insurance:** Check if funds are insured (FDIC, etc.)
 3. **Company Track Record:** Research company history and security incidents
 4. **Token Volatility:** Staking requirements expose you to token price risk
-5. **Lock-up Periods:** Crypto.com requires 6-month staking lock
+5. **Lock-up Periods:** Crypto.com requires 12-month staking lock (US)
 
 ### Trust Indicators
 
