@@ -1631,8 +1631,8 @@ See the Foreign Fee column in [CRYPTO_CARDS.md](./CRYPTO_CARDS.md) (FX Fee).
 
 **Binance Card**
 - **Website:** [binance.com/en/cards](https://www.binance.com/en/cards)
-- **Business Support:** ✅ Yes
-- **Notes:** Binance Business accounts available
+- **Business Support:** ⚠️ Verify
+- **Notes:** Binance Business accounts exist; business use of the card is not verified
 
 **Wirex Card**
 - **Website:** [wirex.one/stablecoin-and-crypto-card](https://www.wirex.one/stablecoin-and-crypto-card)
@@ -1641,13 +1641,13 @@ See the Foreign Fee column in [CRYPTO_CARDS.md](./CRYPTO_CARDS.md) (FX Fee).
 
 **BitPay Card**
 - **Website:** [bitpay.com/card](https://bitpay.com/card)
-- **Business Support:** ✅ Yes
-- **Notes:** BitPay Business accounts available
+- **Business Support:** ⚠️ Verify
+- **Notes:** BitPay Business accounts exist; business use of the card is not verified
 
 **Uphold Card**
 - **Website:** [uphold.com](https://uphold.com)
-- **Business Support:** ✅ Yes
-- **Notes:** Uphold Business accounts available
+- **Business Support:** ⚠️ Verify
+- **Notes:** Uphold Business accounts exist; business use of the card is not verified
 
 **Reap**
 - **Website:** [reap.global](https://reap.global)
