@@ -69,7 +69,7 @@ Read December 5, 2026.
 - **Binance:** [loans](https://www.binance.com/en/loan).
 - **Coinbase:** [loans](https://www.coinbase.com/loans), [collateral help](https://help.coinbase.com/en/coinbase/trading-and-funding/loan/collateral).
 - **Figure:** [crypto-backed loan](https://www.figure.com/crypto-backed-loan/).
-- **Kraken:** [borrow](https://www.kraken.com/features/borrow).
+- **Kraken:** [borrow](https://www.kraken.com/app/borrow).
 - **Ledn:** [bitcoin-backed loans](https://ledn.io/bitcoin-backed-loans).
 - **Nexo:** [borrow](https://nexo.com/borrow).
 - **Strike:** [bitcoin-backed loans FAQ](https://strike.me/faq/what-are-bitcoin-backed-loans-wr/), [where loans are available](https://strike.me/faq/where-are-bitcoin-backed-loans-available).

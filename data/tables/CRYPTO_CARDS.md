@@ -71,7 +71,7 @@
 | [**Phantom Cash Card**](https://phantom.com/cash) | 40 | Prepaid | 📋 CeFi | ❌ | 🇺🇸 US | TBD | TBD | TBD | TBD | ⚠️ | Phantom users in US (not New York); Visa via Lead Bank/Bridge | 🔴 |
 | [**Orbi Card**](https://orbi.mx) | 39 | Debit | 📋 CeFi | ❌ | 🇲🇽 Mexico | TBD | TBD | TBD | TBD | ⚠️ | Mexico users; Mastercard announced 2026-10-08 with SoFi Tech Solutions as BIN sponsor, no launch date; orbi.mx URL unverified | 🔴 |
 | ~~[**Spendly**](https://www.usespendly.com)~~ (@SpendlyCC) | 29 | Prepaid | 📋 CeFi | ❌ | 🌍 Global | 0% | $0 | 0% | Multi | ❌ | ~~Privacy prepaid spending~~ (domain parked) | 🔴 |
-| ~~[**1inch Card**](https://1inch.com/card)~~ | 27 | Debit | 📋 CeFi | ❌ | 🇪🇺 EU/UK | Up to 2% | $0 | 0% | 1INCH | ❌ | ~~DeFi users~~ Discontinued (new sign-ups closed; contact Crypto Life for card status or remaining balances) | 🔴 |
+| ~~[**1inch Card**](https://help.1inch.com/en/articles/17662416-1inch-card-faq)~~ | 27 | Debit | 📋 CeFi | ❌ | 🇪🇺 EU/UK | Up to 2% | $0 | 0% | 1INCH | ❌ | ~~DeFi users~~ Discontinued (new sign-ups closed; contact Crypto Life for card status or remaining balances) | 🔴 |
 | ~~[**Gnosis Pay**](https://help.gnosispay.com/articles/1452055581-formal-notice-closure-of-the-gnosis-pay-web-app-and-card-21-september-2026)~~ | 20 | Debit | 🔐 Self | ❌ | Existing holders only | 0% | €0 (legacy; secondary) | 0% (legacy markup; secondary) | None | ❌ Discontinued 2026-12-20 23:59 UTC | Legacy card only; app is withdrawals-only; see partner migration guide | 🔴 |
 | ~~[**Cypher Card**](https://www.cypherhq.io/wind-down-support/what-is-happening-to-cypher)~~ | 1 | Debit | TBD | ❌ | TBD | TBD | TBD | TBD | TBD | ❌ | ~~Card~~ Discontinued (acquired by Nium; cards cancelled 2026-08-08, service ended 2026-09-06; cypherhq.io) | 🔴 |
 
