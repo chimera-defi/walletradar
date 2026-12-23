@@ -4,6 +4,7 @@ Status changes, recommendation changes, data corrections and docs changes. Newes
 
 ## 2026-12-23
 
+- Chain icons in the notes and legend tables show at their set size (14 or 20 px) instead of filling the column, and the TON, Sui and Aptos icons load again; the same-origin rule for `<source srcset>` now also covers comparison-table cells.
 - 1inch Card and Kraken lending links now go to the pages their old addresses permanently redirect to; the Extended airdrop note uses the past tense for its 2026-11-29 date. README counts re-counted from the tables: 34 software wallets, 44 hardware wallets, 70 cards, 22 ramps (170 products).
 
 ## 2026-12-22
