@@ -110,7 +110,10 @@ export interface HardwareWallet {
   secureElement: boolean;
   secureElementType: string | null;
   display: string;
+  /** USD price; null when unknown or when the store only sells in euros (see priceEur). */
   price: number | null;
+  /** Euro price for wallets with no USD price; not used by the USD filters or sorting. */
+  priceEur?: number | null;
   priceText: string;
   priceLastChecked: string | null;
   connectivity: string[];

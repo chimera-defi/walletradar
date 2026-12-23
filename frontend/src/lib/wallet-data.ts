@@ -175,11 +175,12 @@ function parseEnsNaming(cell: string): 'full' | 'basic' | 'import' | 'none' {
 }
 
 // Parse price from string
-function parsePrice(cell: string): { value: number | null; text: string } {
+function parsePrice(cell: string): { value: number | null; euro: number | null; text: string } {
   // Examples:
   // - "~$169"
   // - "~$50-150*" (DIY range)
   // - "$0-$17/mo"
+  // - "~€149" (sold in euros only: `value` stays null so USD filters and sorting skip it)
   // - "TBD"
   const normalized = cell.replace(/[~*]/g, '').trim();
   const matches = Array.from(normalized.matchAll(/\$(\d+)/g)).map(m => parseInt(m[1], 10));
@@ -189,8 +190,10 @@ function parsePrice(cell: string): { value: number | null; text: string } {
     : matches.length === 1
       ? match
       : Math.round((Math.min(...matches) + Math.max(...matches)) / 2);
+  const euro = value === null ? normalized.match(/€(\d+(?:\.\d+)?)/) : null;
   return {
     value,
+    euro: euro ? parseFloat(euro[1]) : null,
     text: normalized,
   };
 }
@@ -501,6 +504,7 @@ export function parseHardwareWallets(): HardwareWallet[] {
       secureElementType: cells[5]?.includes('✅') ? cells[5].replace(/✅\s*/, '').trim() || null : null,
       display: cells[6]?.trim() || 'Unknown',
       price: price.value,
+      priceEur: price.euro,
       priceText: price.text,
       priceLastChecked,
       connectivity: parseConnectivity(cells[8] || ''),
