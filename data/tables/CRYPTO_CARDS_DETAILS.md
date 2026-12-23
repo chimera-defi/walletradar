@@ -1518,7 +1518,7 @@ See the Foreign Fee column in [CRYPTO_CARDS.md](./CRYPTO_CARDS.md) (FX Fee).
 
 ### Staking Requirements
 
-- **Crypto.com Visa** - Optional (no stake = 0% cash back; rewards require $400+ CRO stake; higher-tier amounts TBD)
+- **Crypto.com Visa** - Optional (no stake or subscription = 0% cash back; per the US issuer page, checked 2026-12-23, rewards need a 12-month CRO stake: Ruby $500, Jade/Indigo $5,000, Icy/Rose $50,000, Obsidian $500,000; Ruby and Jade/Indigo can use a Level Up subscription instead)
 - **Binance Card** - Optional (BNB holdings affect rates)
 - **Plutus Card** - Optional (for additional perks)
 - **Other cards** - None required
