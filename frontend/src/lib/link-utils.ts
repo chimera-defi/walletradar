@@ -7,7 +7,7 @@
  * Adds utm_source=walletradar and utm_medium=comparison for tracking
  */
 export function addReferrerTracking(href: string, source: string = 'walletradar', medium: string = 'comparison'): string {
-  if (!href || !href.startsWith('http')) {
+  if (!isExternalLink(href)) {
     return href;
   }
 

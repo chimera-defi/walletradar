@@ -43,7 +43,7 @@
 | [**Pulsar Money**](https://pulsar.money) | 62 | Debit | 📋 CeFi | ⚠️ | 🇪🇺 Europe-focused; full list TBD | Up to 5% (points at select merchants) | TBD | 0% same-currency; 1% cross-currency | Points | ✅ | USD/EUR accounts funded 1:1 with USDT/USDC/EURC; virtual Visa; direct ETH spend and full country list not stated | 🟡 |
 | [**Solflare Card**](https://solflare.com/card) (@solflare_wallet) | 62 | Debit | 🔐 Self | ❌ | 🇪🇺 EU/UK | Up to 1.5% (cashback capped at $50/mo) | $0 | USD: 1% Visa cross-border; other currencies: 2% | None | ⚠️ | Cards paused since 2026-07-28 (issuer Kulipa wound down); issuer return "expected August" not met as of 2026-10-15 | 🟡 |
 | [**Kast**](https://kast.xyz) (@kastxyz) | 61 | Debit | 📋 CeFi | ✅ | 🌍 Global | 1.5-3% | $0-$10,000/yr | Up to 2-3% | Kast Points | ✅ | Stablecoin banking (custodial terms) | 🟡 |
-| [**KuCard**](https://www.kucoin.com/kucard) | 61 | Debit | 🏦 Exch | ❌ | 🇪🇺 EEA | Up to 1% | $0 (€9.99 issuance) | TBD | Multi | ✅ | KuCoin users | 🟡 |
+| [**KuCard**](https://www.kucoin.com/kucard/home/eea) | 61 | Debit | 🏦 Exch | ❌ | 🇪🇺 EEA | Up to 1% | $0 (€9.99 issuance) | TBD | Multi | ✅ | KuCoin users | 🟡 |
 | [**Revolut Crypto**](https://www.revolut.com/crypto/crypto-card/) | 61 | Debit | 📋 CeFi | ⚠️ | 🌍 Global | TBD | $0-$17/mo | 0-2% | Multi | ✅ | Fiat+Crypto | 🟡 |
 | [**Wayex (AU)**](https://www.wayex.com/au/card/) | 61 | Prepaid | 📋 CeFi | ❌ | 🇦🇺 Australia | TBD | A$0 | 0% | TBD | ✅ | AUD Visa prepaid (Flexewallet); 0-0.40% crypto conversion separate from FX | 🟡 |
 | [**Binance Card**](https://www.binance.com/en/cards) | 60 | Debit | 🏦 Exch | ⚠️ | 🇧🇷 Brazil | Up to 3% | $0 | 0-2% | BNB | ✅ | Binance users; BNB holdings affect rate | 🟡 |

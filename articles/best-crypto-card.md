@@ -61,7 +61,7 @@ Three cards in the table are issued to companies, not people. All three are cust
 | **Slash Platinum** | 60 | US | 1.5-2% | 1% (min $0.40) | USD cash |
 
 - **Meow:** no credit check, unlimited virtual and physical cards.
-- **Reap:** Hong Kong and Mexico only; Reap also runs a business off-ramp (72 in the [ramp table](/docs/ramps/)).
+- **Reap:** Hong Kong and Mexico issuance, with KYB eligibility varying; Reap also runs a business off-ramp (72 in the [ramp table](/docs/ramps/)).
 - **Slash Platinum:** free or $25 a month; issued by Column N.A.
 
 Source: [crypto card table](/docs/crypto-cards/), Biz column.
