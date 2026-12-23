@@ -357,7 +357,7 @@ describe('validate_perp_metrics command line', () => {
 
   it('rejects missing and unparseable --now values', () => {
     const { execFileSync } = require('node:child_process') as typeof import('node:child_process');
-    for (const args of [['--now', 'bogus'], ['--now'], ['--now', '2026-02-30'], ['--now', '2026-02-30T12:00:00Z'], ['--now', '--json']]) {
+    for (const args of [['--now', 'bogus'], ['--now'], ['--now', '2026-02-30'], ['--now', '2026-02-30T12:00:00Z'], ['--now', '2026-12-06T05:50:00'], ['--now', '--json']]) {
       let error: any;
       try {
         execFileSync(process.execPath, ['scripts/validate_perp_metrics.js', ...args], { encoding: 'utf8', stdio: 'pipe' });
