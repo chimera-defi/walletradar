@@ -40,7 +40,7 @@ Source: `data/tables/CRYPTO_CARDS.md`
 - ✅ Lower exchange risk  
 - ⚠️ Availability depends on region
 
-**Card closures and pauses in 2026:** Ready (the Kulipa-issued EU/UK card ended in late July; community cards relaunched from 2026-11-03), BitPay (discontinued, per secondary news), Cypher (service ended 2026-09-06), Gnosis Pay (legacy card stopped 20 December 2026; partner apps issue their own cards), 1inch (programme discontinued; contact Crypto Life about an existing card)
+**Card closures and pauses in 2026:** Ready (the Kulipa-issued EU/UK card ended in late July; community cards relaunched on Base), BitPay (discontinued, per secondary news), Cypher (service ended 2026-09-06), Gnosis Pay (legacy card stopped 20 December 2026; partner apps issue their own cards), 1inch (programme discontinued; contact Crypto Life about an existing card)
 Check the status column before applying.
 
 **Custodial cards** (Coinbase, Gemini)  
