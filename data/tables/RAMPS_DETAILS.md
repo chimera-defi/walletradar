@@ -44,7 +44,7 @@ Fees are the biggest friction point for users. They typically consist of three p
 | **Transak** | Varies by method | UNVERIFIED | €1 SEPA on-ramp; €3 SEPA off-ramp; €3.49 EUR card off-ramp; €5.99 non-EUR card off-ramp | Minimum fees, not minimum amounts: "Where the calculated percentage-based fee is lower than the applicable minimum fee, the minimum fee will apply instead." Quoted rows: SEPA on-ramp "0.99% of transaction amount, minimum 1 EUR"; SEPA off-ramp "0.6% of transaction amount, minimum 3 EUR"; EUR card off-ramp "0.99% of transaction amount, minimum 3.49 EUR"; non-EUR card off-ramp "4.99% of transaction amount, minimum 5.99 EUR". [Transak fee schedule](https://support.transak.com/en/articles/7845942-how-does-transak-calculate-prices-and-fees) (page dated 2026-10-22), read 2026-12-05. Use the quote endpoint for live fees. |
 | **MoonPay** | Up to 4.5% (card) | UNVERIFIED | Up to $3.99 direct, up to $4.50 for partner referrals | Source: moonpay.com/legal/pricing_disclosure, 2026-10-15. Non-USD orders add 0.25% to 10% to the minimum. Virtual accounts typically about 1%. Cash App Pay 2.9% + $0.30 |
 | **Stripe** | Custom | Custom | Custom | Usage-based pricing for businesses. Stripe docs (2026-10-15) publish no fee figures; hosted onramp is in public preview and needs an application |
-| **Coinbase Pay (Onramp)** | 2.5% credit card, 0.5% ACH, plus spread | UNVERIFIED | n/a (not a fee; Apple Pay / Google Pay minimum purchase about $5) | Source: docs.cdp.coinbase.com FAQ, 2026-10-15. Free for developers. Guest checkout in the hosted widget deprecated 2026-06-30 |
+| **Coinbase Pay (Onramp)** | 2.5% debit card, 1% ACH, plus spread | UNVERIFIED | n/a (not a fee; Apple Pay / Google Pay minimum purchase about $5) | Source: docs.cdp.coinbase.com FAQ, 2026-12-24. Free for developers. Guest checkout in the hosted widget deprecated 2026-06-30 |
 | **CoinGate** (merchant) | 1% payment processing | n/a | Crypto payouts €0.50 + 0.5% | Source: coingate.com/pricing, 2026-10-15 |
 | **BitPay** (merchant) | 2% + $0.25 under $500k/month; 1.5% + $0.25 to $1M; 1% + $0.25 above | n/a | n/a | Source: bitpay.com/pricing, 2026-10-15 |
 
@@ -61,10 +61,8 @@ Fees are the biggest friction point for users. They typically consist of three p
     *   *Supported by:* Sardine, Stripe, MoonPay (Enterprise), Transak (Enterprise).
 
 ### 2. KYC & Compliance
-*   **Merchant of Record (MoR):** All listed providers act as the MoR. They handle chargebacks, fraud, and KYC.
-*   **Tiered KYC:**
-    *   **Low Tier (<$150):** Often just Name + Address + DOB (Simplified).
-    *   **High Tier (>$150):** ID Scan + Selfie required.
+*   **Merchant of Record (MoR)** varies by provider, so check who handles chargebacks, fraud and KYC. Coinmama and CoinGate's consumer buy/sell pass orders to third-party providers (coinmama.com/fees, coingate.com, 2026-12-24)
+*   **KYC tiers vary by provider:** Ramp, for example, asks for an identification document on all purchases and proof of address above $5,000 or €5,000 (rampnetwork.com/pricing-policy, 2026-12-24)
 *   **Friction:** **Sardine** and **Stripe** are noted for better fraud detection, which reduces false declines. False declines are a major issue with crypto purchases.
 
 ### 3. Supported Chains
@@ -214,8 +212,8 @@ Why this model:
 - **Support:** Merchant support
 
 ### Changelly Integration
-- **Widget:** No widget (API-only)
-- **API:** Full API
+- **Widget:** No-code exchange widget (changelly.com/business, 2026-12-24)
+- **API:** Full API, including a Fiat API
 - **Documentation:** Good API documentation
 - **Support:** Email support
 
@@ -333,7 +331,7 @@ Why this model:
 
 ### CoinSwitch
 - **Website:** [coinswitch.co](https://coinswitch.co/)
-- Strong India/APAC presence
+- India only: users must be Indian citizens resident in India (coinswitch.co terms, read 2026-12-24)
 - Good API integration
 - Local payment methods (UPI, etc.)
 - Medium fees
@@ -435,13 +433,13 @@ Research covered 22 ramp rows (110 field checks). Five checks were blocked, all 
 
 | Provider | Checked and updated | UNVERIFIED (reason) |
 |----------|--------------------|---------------------|
-| Coinbase Pay | Fees 2.5% card / 0.5% ACH, countries, payment methods, rename, guest-checkout deprecation (docs.cdp.coinbase.com) | Table min fee (~$1.00 had no source, now "Not published"); limits not published |
+| Coinbase Pay | Fees 2.5% debit card / 1% ACH (2026-12-24), countries, payment methods, rename, guest-checkout deprecation (docs.cdp.coinbase.com) | Table min fee (~$1.00 had no source, now "Not published"); limits not published |
 | CoinGate | 1% fee, 180+ payout countries, MiCA licence (coingate.com) | Min fee ~€0.01 (only crypto payout €0.50 + 0.5% found) |
 | BitPay | Merchant fee tiers, NYDFS licence mention, coins (bitpay.com/pricing) | Ramp-specific min fee and country list (not published) |
 | Stripe | Link moved from stripe.com/docs/crypto (redirects) to docs.stripe.com/stablecoins on 2026-10-17: the page covers stablecoin payouts (160+ countries) and accepting crypto payments; the fiat-to-crypto onramp (public preview, application needed; Stripe is merchant of record) is documented separately at docs.stripe.com/crypto/onramp | Fees, countries, tokens (docs publish none); fiat off-ramp product (the stablecoins page lists wallet payouts and an onramp, but no fiat off-ramp product); third-party claims not used |
 | Ramp | Fees, min fee €2.49, 150+ countries, 120+ assets, payment methods (rampnetwork.com) | Founded/funding |
 | Changelly | none | FAQ page published no fees or countries |
-| Sardine | none | Site and docs published no fees, countries or limits |
+| Sardine | 80+ countries for on-ramp and off-ramp; US except New York and Alaska (docs.payments.sardine.ai, 2026-12-24) | Fees and limits not published |
 | Guardarian | 170+ countries, 1000+ coins, 20+ payment methods | Min fee ~€5.00 (site says "zero extra costs") |
 | Alchemy Pay | 173 countries for fiat-crypto purchases (alchemypay.org, 2026-10-17) | Fees (no figures published) |
 | Mercuryo | Homepage says 150+ countries, 70+ coins, 10+ payment methods | Fees not published; table says Global |
@@ -455,10 +453,24 @@ Research covered 22 ramp rows (110 field checks). Five checks were blocked, all 
 | Coinify | 170+ countries, MiCA authorisation (register) | Fees, payment methods |
 | Modern Treasury | Stablecoin on/off-ramp orchestration product exists | Fees, countries |
 | Reap | Card issuing, payments in 200+ countries, licensed in Hong Kong and Mexico | Off-ramp-only label; "ramps" listed as a module; no fees |
-| Robinhood Connect | No fee charged to Robinhood customers for transfers | Non-customer fees, state list |
+| Robinhood Connect | Debit card and bank account 0.0-1.5%, no fee from Robinhood buying power or for crypto transfers; the participating platform may add its own fee; all US states except New York, plus DC, Puerto Rico and the US Virgin Islands; a Robinhood account is required (robinhood.com support, read 2026-12-24) | none |
 | Coinmama | 190+ countries (buying), payouts in 180 countries, $50 minimum | Off-ramp availability, ~$30 min fee |
 
 New providers: none added. No candidate had primary-source figures for every column this run.
+
+---
+
+## Fact check 2026-12-24
+
+Read 2026-12-24:
+
+- Robinhood Connect buys and sells: [support page](https://robinhood.com/us/en/support/articles/robinhood-connect/)
+- Coinbase Onramp fees: [FAQ](https://docs.cdp.coinbase.com/onramp/additional-resources/faq)
+- CoinSwitch eligibility: [terms](https://coinswitch.co/bc/terms-of-use)
+- Sardine coverage: [supported geos](https://docs.payments.sardine.ai/coverage/supported_geos)
+- KYC tiers: [Ramp pricing policy](https://rampnetwork.com/pricing-policy)
+- Merchant of Record: [Coinmama fees](https://www.coinmama.com/fees), [CoinGate](https://coingate.com/)
+- Changelly widget and Fiat API: [Changelly business](https://changelly.com/business)
 
 ---
 

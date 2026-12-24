@@ -6,7 +6,7 @@ Sources below were read December 10, 2026. Unknown means the value is not verifi
 
 CFTC oversight is stated by Kalshi. State-level availability is Unknown. Fees apply to expected earnings; makers pay on some markets. Fee coefficients are in Kalshi's [fee schedule](https://kalshi.com/docs/kalshi-fee-schedule.pdf). Resolution follows contract terms and settlement sources. Custody and open source status are Unknown. REST, WebSocket and FIX APIs are available.
 
-Sources: [fees](https://help.kalshi.com/en/articles/13823805-fees), [rounding](https://docs.kalshi.com/getting_started/fee_rounding.md), [series](https://api.elections.kalshi.com/trade-api/v2/series?limit=2), [API](https://docs.kalshi.com/welcome).
+Sources: [fees](https://help.kalshi.com/en/articles/13823805-fees), [rounding](https://docs.kalshi.com/getting_started/fee_rounding.md), [series](https://api.elections.kalshi.com/trade-api/v2/series?limit=2), [API](https://docs.kalshi.com/welcome), [trading from outside the US](https://help.kalshi.com/en/articles/14026044-can-i-trade-on-kalshi-from-outside-the-united-states) (read 2026-12-24).
 
 ## Polymarket
 
@@ -46,6 +46,6 @@ Sources: [FAQ](https://docs.manifold.markets/faq), [code](https://github.com/man
 
 ## PredictIt
 
-Official regulatory status, fees, custody and open source status are Unknown. The public API supplies market data. Political and event contracts are listed; resolution details are Unknown.
+Current regulatory status, fees, custody and open source status are Unknown. The CFTC's industry filings list a designated contract market application from PredictIT Exchange DCM, Inc. as Pending, dated October 5, 2026 (read December 24, 2026). The public API supplies market data. Political and event contracts are listed; resolution details are Unknown.
 
-Sources: [market data API](https://www.predictit.org/api/marketdata/all/), [terms](https://www.predictit.org/terms-and-conditions).
+Sources: [market data API](https://www.predictit.org/api/marketdata/all/), [terms](https://www.predictit.org/terms-and-conditions), [CFTC filings](https://www.cftc.gov/IndustryOversight/IndustryFilings/TradingOrganizations) (read 2026-12-24).
