@@ -39,10 +39,17 @@
 | [**NuFi**](https://nu.fi/) *(partial data)* | 23 | ❌ | ? | TBD | [nufi](https://github.com/nufi-official/nufi) | ❌ | <img src="/chains/eth.svg" width="16" title="EVM"><img src="/chains/btc.svg" width="16" title="Bitcoin"><img src="/chains/sol.svg" width="16" title="Solana">¹⁰ | 🌐 | TBD | ❌ Prop | TBD | ❓ None | 🟢 Self | TBD | TBD | EOA+7702 | TBD | ✅ | Unverified: WalletBeat-sourced fields only | 🔴 |
 | [**Ownbit**](https://ownbit.io/en/) *(partial data)* | 20 | ❌ | ? | TBD | Private | 🔒 | Multi-chain | 📱 | TBD | ❌ Prop | ❌ Closed | ❓ None | 🔴 Unknown | TBD | TBD | TBD | TBD | ✅ | Mobile cold storage / MultiSig | ⚪ |
 
-> **Scoring note:** `Score` and `Rec` are generated from the visible columns above using `scripts/sync_table_scores.js` and methodology version `2026-04-visible-columns-v3`. They should not be hand-edited.
-> **Coinbase Active is hand-set (❌):** the GitHub link is the `coinbase-wallet-sdk` repo, not the wallet app (closed source). Its last release was Jun 2025 and Coinbase now points integrators to `@base-org/account` ([base/account-sdk](https://github.com/base/account-sdk)) as the current SDK, so repo commits do not show the wallet is maintained. `scripts/apply_activity.js` skips this status cell (`KEEP_STATUS`); the other columns still refresh.
+> **Scoring note:** `Score` and `Rec` come from the columns above (methodology `2026-04-visible-columns-v3`). One exception is Coinbase's status, set by hand.
+
+<details>
+<summary>Why Coinbase is marked ❌, the Ownbit licence and the Trust repository</summary>
+
+> **Coinbase Active is hand-set (❌):** the GitHub link is the `coinbase-wallet-sdk` repo, not the wallet app (closed source). Its last release was Jun 2025 and Coinbase now points integrators to `@base-org/account` ([base/account-sdk](https://github.com/base/account-sdk)) as the current SDK, so repo commits do not show the wallet is maintained.
+>
 > **Ownbit licence/source (read 2026-12-22):** the paid iOS/Android app is proprietary (7-day trial; membership plans), not open source. Only the iOS key-handling core and shared JavaScript signing bundles are MIT at [bitbill/ownbit-app-50](https://github.com/bitbill/ownbit-app-50); the Android core is not yet published and the UI/server code stays closed. Ownbit reports no paid third-party audit; AI reviews of the MultiSig contracts are published on its trust page. Sources: [product and pricing](https://ownbit.io/en/), [audits and code](https://ownbit.io/en/security/audits-and-code/).
 > **Trust GitHub:** [trustwallet/wallet-core](https://github.com/trustwallet/wallet-core) was archived (read-only) by its owner on Dec 21, 2026 (read 2026-12-24); no successor repo is named. Its Active mark reflects the last commit (Dec 14, 2026), not ongoing public development.
+
+</details>
 
 ## Pros & Cons (Top Picks)
 
@@ -93,7 +100,7 @@
 |--------|---------|
 | **Score** | 0-100 weighted score ([methodology](../../CONTRIBUTING.md#score-sync-workflow)) |
 | **Core** | ✅ Has mobile + browser ext | ⚠️ Partial | ❌ Missing one or both |
-| **Rec** | 🟢 Top half of active developer-fit rows | 🟡 Middle quartile | 🔴 Bottom quartile / inactive | ⚪ Not for dev |
+| **Rec** | 🟢 Top half of active developer-fit rows · 🟡 Middle quartile · 🔴 Bottom quartile or inactive · ⚪ Not for dev |
 
 **Supported Chain Networks:**
 | Logo | Network | Description |

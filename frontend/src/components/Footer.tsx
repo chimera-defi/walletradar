@@ -53,7 +53,7 @@ export function Footer() {
               </li>
               <li>
                 <Link href="/docs/perp-dexes" className="text-muted-foreground hover:text-foreground">
-                  Perp List
+                  Perp DEXes
                 </Link>
               </li>
               <li>
@@ -152,7 +152,7 @@ export function Footer() {
 
         <div className="mt-8 pt-8 border-t border-border">
           <p className="text-sm text-muted-foreground mb-4">
-            Data from GitHub API, WalletBeat, and community research.
+            Data from GitHub API, WalletBeat, DefiLlama, PerpDexList and vendor pages.
           </p>
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
             <div className="text-sm text-muted-foreground">

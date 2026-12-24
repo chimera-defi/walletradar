@@ -1,6 +1,8 @@
 # Data sources and external links
 
-Wallet Radar links to outside sites.
+Where our data comes from, and how to check a link is safe.
+
+**Contents:** [Link types](#types-of-external-links) · [Link tracking](#link-attribution-utm_source) · [Data checks](#data-accuracy) · [Phishing](#phishing-sites-vs-wallet-radar) · [Safe link checklist](#safe-link-checklist) · [Badges](#extra-wallet-and-card-facts) · [Questions](#questions)
 
 ## Types of external links
 
@@ -26,7 +28,10 @@ Examples: Etherscan, WalletBeat, chainlist.org, ethereum.org, walletconnect.com.
 
 #### WalletBeat data attribution
 
-Some wallet rows (added 2026-10-10: Bitget Wallet, Gem Wallet, Mt Pelerin / Bridge Wallet, NuFi, PillarX, Zeus, imKey Pro) use facts from [WalletBeat](https://github.com/walletbeat/walletbeat) `data/` files: account types, platform variants, licence, audits, bug-bounty platform, funding flags and hardware-wallet support. WalletBeat is MIT licensed:
+Some wallet rows (added 2026-10-10: Bitget Wallet, Gem Wallet, Mt Pelerin / Bridge Wallet, NuFi, PillarX, Zeus, imKey Pro) use facts from [WalletBeat](https://github.com/walletbeat/walletbeat) `data/` files: account types, platform variants, licence, audits, bug-bounty platform, funding flags and hardware-wallet support. WalletBeat is MIT licensed.
+
+<details>
+<summary>WalletBeat MIT licence text</summary>
 
 > MIT License
 >
@@ -50,6 +55,8 @@ Some wallet rows (added 2026-10-10: Bitget Wallet, Gem Wallet, Mt Pelerin / Brid
 > OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 > SOFTWARE.
 
+</details>
+
 Snapshot used: commit `82e3036aba53d8dd13a55f42089ba09c44afa8c5` (2026-10-10). Licence text: https://github.com/walletbeat/walletbeat/blob/82e3036aba53d8dd13a55f42089ba09c44afa8c5/LICENSE. WalletBeat's bundled `data/coinspect/` is CC BY 4.0 and is not used here. Per-wallet source URLs are in the [verification log](https://github.com/chimera-defi/walletradar/blob/main/docs/VERIFICATION.md).
 
 ### Social and community
@@ -71,15 +78,22 @@ If a link ever has a commercial relationship, we disclose it on the page. It nev
 
 ### How we check
 
-1. **GitHub activity:** repository scripts against the GitHub API. A weekly GitHub Action opens a PR with fresh activity data.
-2. **Official sites:** prices, fees, licences and features are checked by hand against the vendor's own pages.
-3. **Audits:** taken from published reports.
-4. **Feature claims:** cross-checked with official docs.
+| Data | Where it comes from |
+|---|---|
+| GitHub activity | GitHub API, run by repository scripts |
+| Prediction-market volume, month first listed on DefiLlama, latest raise | DefiLlama |
+| EVM chain count and chain TVL (Explore page) | DefiLlama |
+| Perp DEX volume and open interest | PerpDexList; read dates are on the Perp DEX page |
+| Prices, fees, licences, features | Checked by hand on the vendor's own pages |
+| Audits | Published reports |
+| Feature claims | Cross-checked with official docs |
+
+A weekly GitHub Action opens a PR with fresh GitHub activity and prediction-market data.
 
 ### How often
 
-- **Comparison tables:** rechecked in reviewed passes. The last full pass was 2026-10-17. Each table shows its own "Last Updated" date.
-- **Activity data:** weekly (Action PR, reviewed before merge).
+- **Comparison tables:** each shows its own "Last Updated" date. We recheck them in reviewed passes. The last full pass was 2026-10-17.
+- **Activity and prediction-market data:** weekly, reviewed before it goes live.
 - **Security information:** updated when we learn of it.
 
 What we could not confirm is marked UNVERIFIED in the data. The reasons are in the [verification log](https://github.com/chimera-defi/walletradar/blob/main/docs/VERIFICATION.md).
@@ -87,7 +101,7 @@ What we could not confirm is marked UNVERIFIED in the data. The reasons are in t
 ### Status icons
 
 - ✅ Active or verified
-- ⚠️ Verify: needs manual confirmation, or activity is slow
+- ⚠️ Verify: needs manual confirmation, paused, or slow activity
 - 🔄 Launching: not released yet
 - ❌ Inactive, defunct or not available
 - 🔒 Private repository: no public activity to check
@@ -115,19 +129,29 @@ Before you click any external link:
 
 Warning signs: "click here" links to unrelated sites, requests for passwords or seed phrases, shortened URLs, look-alike domains (`trezor-official.com` instead of `trezor.io`), sites that copy a wallet's setup screen.
 
-Our practice: official domains only, no shortened URLs or redirects (a link marked "paid link" may pass through the vendor's own tracking service), no credential collection, no copies of wallet login or setup pages, source code you can read and audit (source available, not open source).
+Our practice:
 
-## Sidecar attributes (`data/attributes.json`)
+- Official domains only. No shortened URLs or redirects. A link marked "paid link" may pass through the vendor's own tracking service.
+- No credential collection.
+- No copies of wallet login or setup pages.
+- Source code you can read and audit (source available, not open source).
 
-Unscored, per-value-sourced attributes live outside the scored tables, so score columns and `sync_table_scores.js` are untouched. Wallets get `bug_bounty`, `reproducible_build` and `chain_verification`. Cards get `card_network` and `kyc_requirement`. `data/attributes.schema.json` defines each attribute: what it applies to, allowed values (including `unknown`) and the required source fields.
+## Extra wallet and card facts
 
-Every value carries `source_url`, `retrieved` and `source_kind`. Unsourced values are left out. Sources:
+<details>
+<summary>Extra wallet and card facts (badges)</summary>
 
-- WalletBeat data, pinned at the commit above.
-- WalletScrutiny verdict string and link only. Its review text has a separate licence, so none is copied.
-- Issuer pages, for cards.
+The site shows these as badges. They do not affect scores. Each value has a source link, the date we read it and the source type. Facts without a source are left out.
 
-Competitor and blog sites are not sources. `tests/attributes.test.ts` validates the data and that every key matches a table row. The site shows these values as badges.
+| Product | Fact | Source |
+|---|---|---|
+| Software wallets | Bug bounty, chain verification | [WalletBeat](https://github.com/walletbeat/walletbeat), same snapshot as above |
+| Software wallets | Reproducible build | WalletScrutiny verdict and link only; its review text has a separate licence, so none is copied |
+| Crypto cards | Card network, KYC requirement | Issuer pages |
+
+Competitor and blog sites are not sources. Full data: [attributes.json](https://github.com/chimera-defi/walletradar/blob/main/data/attributes.json).
+
+</details>
 
 ## Questions
 

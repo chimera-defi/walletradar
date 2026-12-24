@@ -63,7 +63,7 @@ const faqItems = [
   },
   {
     question: 'What is EIP-7702 and why does it matter?',
-    answer: 'EIP-7702 lets a regular account temporarily act like a smart contract wallet. That enables gas sponsorship, batched transactions and social recovery.',
+    answer: 'EIP-7702 lets a regular account act like a smart contract wallet. That enables gas sponsorship, batched transactions and social recovery.',
     category: 'technical',
   },
   {

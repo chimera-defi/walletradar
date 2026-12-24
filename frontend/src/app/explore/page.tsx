@@ -89,7 +89,7 @@ export default async function ExplorePage() {
           <div>
             <h1 className="text-3xl font-bold mb-2 text-foreground">Explore &amp; Compare</h1>
             <p className="text-muted-foreground">
-              Filter and sort wallets, cards and ramps. Select products to compare them side by side.
+              Software wallets, hardware wallets, cards and ramps. Compare up to four.
             </p>
           </div>
           <SocialShare

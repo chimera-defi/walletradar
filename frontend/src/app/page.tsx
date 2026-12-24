@@ -20,7 +20,7 @@ const comparisons = [
   ['hardware-wallets', 'Hardware Wallets', 'Cold storage', Shield],
   ['crypto-cards', 'Crypto Cards', 'Spend crypto', CreditCard],
   ['ramps', 'On/Off Ramps', 'Fiat ↔ Crypto', ArrowLeftRight],
-  ['perp-dexes', 'Perp DEXes', 'Crypto perp DEX list', TrendingUp],
+  ['perp-dexes', 'Perp DEXes', 'Perpetual futures exchanges', TrendingUp],
   ['lending', 'Lending', 'Crypto lenders', Landmark],
   ['prediction-markets', 'Prediction Markets', 'Event contracts', ChartNoAxesColumn],
   ['launchpads', 'Launchpads', 'Token launch platforms', Rocket],
@@ -44,7 +44,7 @@ function walletSummary(wallet: WalletData): string {
       return wallet.bestFor;
     case 'hardware':
       return wallet.airGap
-        ? `Air-gapped ${wallet.display.toLowerCase()} device`
+        ? `Air-gapped. Display: ${wallet.display}`
         : `${wallet.display} with ${wallet.connectivity.join('/')}`;
     case 'card':
       return wallet.bestFor;
@@ -291,7 +291,7 @@ export default function HomePage() {
               <span className="text-primary">Source-linked</span> crypto product comparisons for developers
             </h1>
             <p className="text-lg text-muted-foreground max-w-xl speakable-summary">
-              {brand.displayName} compares crypto wallets, cards, ramps, perp DEXes, lending, launchpads and prediction markets for developers. The scoring method is published and the sources are linked.
+              {brand.displayName} compares wallets, cards, ramps, perp DEXes, lenders, prediction markets, launchpads and QR payments. The sources are linked.
             </p>
             <Link
               href="/explore"
@@ -302,7 +302,7 @@ export default function HomePage() {
             </Link>
             <dl className="grid w-full grid-cols-2 sm:grid-cols-4 gap-4 pt-5 mt-2 border-t border-border">
               {[
-                ['Products Tracked', allTracked.length],
+                ['Wallets, Cards & Ramps', allTracked.length],
                 ['Recommended Now', recommendedCount],
                 ['Table Columns', totalVisibleColumns],
                 ['Scoring Version', scoreEngineVersion],
@@ -336,7 +336,7 @@ export default function HomePage() {
         </div>
         <div className="flex flex-wrap justify-between gap-2 mt-7 text-sm text-muted-foreground">
           <p>A script computes each wallet, card and ramp score from the columns shown in its table.</p>
-          <p>Methodology: <span className="text-foreground">{methodologyVersion}</span> · independent research · synced from markdown tables</p>
+          <p>Independent research.</p>
         </div>
       </section>
 
@@ -358,7 +358,7 @@ export default function HomePage() {
             </span>
             <span className="flex items-center gap-2">
               <CheckCircle className="h-4 w-4 text-muted-foreground/70" />
-              Verified sources
+              Linked sources
             </span>
             <span className="flex items-center gap-2">
               <Database className="h-4 w-4 text-muted-foreground/70" />
@@ -397,7 +397,7 @@ export default function HomePage() {
           <div>
             <h2 className="text-2xl md:text-3xl font-medium text-foreground">Current Top Scores</h2>
             <p className="mt-2 text-sm text-muted-foreground">
-              Read from the comparison tables at each build.
+              One product each from software, hardware, cards and ramps.
             </p>
           </div>
           <Link

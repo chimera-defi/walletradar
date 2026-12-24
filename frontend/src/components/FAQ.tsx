@@ -74,7 +74,7 @@ const faqData: FAQItem[] = [
   // Technical
   {
     question: 'What is EIP-7702 and why does it matter?',
-    answer: 'EIP-7702 lets a regular account (EOA) temporarily act like a smart contract wallet. That enables gas sponsorship, batched transactions and social recovery without moving to a new address.',
+    answer: 'EIP-7702 lets a regular account (EOA) act like a smart contract wallet. That enables gas sponsorship, batched transactions and social recovery without moving to a new address.',
     category: 'technical',
   },
   {

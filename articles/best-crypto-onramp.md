@@ -16,7 +16,7 @@ tags: ["comparison", "ramps", "payments"]
 - **Best Coinbase integration:** **Coinbase Pay (84)**, now branded Coinbase Onramp, 2.5% debit card and 1% ACH
 - **Card fees to compare:** **MoonPay (79)** up to 4.5%; **Ramp (87)** up to 3.9% for USD/EUR/GBP cards and up to 5.45% for other currencies
 
-Source: `data/tables/RAMPS.md`, last updated 2026-12-05. Scores are generated from the table columns, so a fee or coverage change can move them.
+Source: [ramp table](/docs/ramps/), last updated 2026-12-05. Scores are generated from the table columns, so a fee or coverage change can move them.
 
 ---
 
@@ -29,7 +29,7 @@ Source: `data/tables/RAMPS.md`, last updated 2026-12-05. Scores are generated fr
 | **Stripe** | **88** | Mainstream brand, fees not published in docs |
 | **Ramp** | **87** | Up to 1.40% bank transfer, up to 3.9% card (USD/EUR/GBP) |
 | **Guardarian** | 85 | 170+ countries, 1000+ coins per its site (2026-10-15) |
-| **Transak** | 85 | SDK; published minimums vary by method, from €1 for SEPA on-ramp. ~64 countries (unverified). |
+| **Transak** | 85 | SDK; published minimums vary by method, from €1 for SEPA on-ramp. ~64 countries (sources conflict). |
 | **Coinbase Pay** | 84 | Coinbase ecosystem, all Coinbase countries except Japan |
 | **MoonPay** | 79 | Card fee up to 4.5%, minimum up to $3.99 |
 | **Sardine** | 75 | Card and bank-transfer purchases; 80+ countries; fees not published |
@@ -62,5 +62,5 @@ Use an off-ramp: you send crypto to the provider, it sells it and pays your bank
 Yes, reputable ramps require identity verification.
 
 **Which is best for developers?**  
-Transak and Ramp have strong SDKs.
+Stripe, Coinbase Pay and Transak have SDKs rated Excellent in the [ramp table](/docs/ramps/). Modern Treasury's API is also rated Excellent. Stripe's onramp needs an application.
 

@@ -41,7 +41,7 @@ export function EducationalDisclaimerBanner() {
           <p className="text-muted-foreground">
             No login pages, no wallet connections, no seed phrases. All data is public and verifiable.{' '}
             <Link href="/docs/about" className="whitespace-nowrap underline text-foreground hover:text-primary">
-              Why we&apos;re not phishing
+              About this site
             </Link>
             . Full disclosure in the{' '}
             <Link href="/#faq" className="underline text-foreground hover:text-primary">

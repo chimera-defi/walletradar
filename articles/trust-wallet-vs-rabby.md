@@ -12,8 +12,10 @@ tags: ["comparison", "software-wallets", "multi-chain"]
 
 ## Quick Answer
 
-**Rabby (86/100)** is best for developers due to transaction simulation and stability.  
-**Trust Wallet (82/100)** is better for multi-chain coverage and mainstream users.
+For anyone choosing between Trust Wallet and Rabby.
+
+- **Developers: Rabby (86/100).** Transaction simulation and stability.
+- **Many chains, mainstream use: Trust Wallet (82/100).**
 
 ---
 
@@ -24,7 +26,7 @@ tags: ["comparison", "software-wallets", "multi-chain"]
 | **Rabby** | **86** | Development + security |
 | **Trust** | 82 | Multi-chain + mainstream |
 
-Source: `data/tables/SOFTWARE_WALLETS.md`
+Source: [software wallet comparison](/docs/software-wallets/)
 
 ---
 
@@ -44,11 +46,11 @@ Source: `data/tables/SOFTWARE_WALLETS.md`
 
 ### 1) Developer Tooling
 - **Rabby:** Transaction simulation + scam detection.
-- **Trust:** Built-in security scanner (simulation plus scam screening) on supported networks only, per the software wallets table.
+- **Trust:** Built-in scanner (simulation and scam screening), supported networks only ([software wallet table](/docs/software-wallets/)).
 
 ### 2) Multi-Chain Coverage
 - **Trust:** Broad chain support (EVM + non-EVM).
-- **Rabby:** EVM-focused with transaction simulation and scam detection.
+- **Rabby:** EVM-focused.
 
 ### 3) Stability
 - **Trust:** Lower release churn (~3/mo per Wallet Radar notes).
@@ -87,4 +89,4 @@ Trust Wallet.
 
 ---
 
-**Related:** `data/tables/SOFTWARE_WALLETS_DETAILS.md`
+**Related:** [software wallet details](/docs/software-wallets/#details)

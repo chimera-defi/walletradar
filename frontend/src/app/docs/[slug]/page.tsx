@@ -277,11 +277,6 @@ export default async function DocumentPage({ params: paramsPromise }: PageProps)
             </div>
             <h1 id={titleHeadingId} className="text-3xl md:text-4xl font-bold mb-4 text-foreground">{document.title}</h1>
             <p className="text-lg text-muted-foreground mb-3 speakable-summary">{summaryText}</p>
-            {enhancedDescription.trim() !== summaryText.trim() && (
-              <p className="text-sm text-muted-foreground mb-4">
-                Summary: {enhancedDescription}
-              </p>
-            )}
             {/* Social Sharing - Header (hidden on phones for wide tables; the footer keeps it) */}
             <div className={hasWideTable ? 'hidden sm:block' : undefined}>
               <SocialShare
@@ -313,12 +308,12 @@ export default async function DocumentPage({ params: paramsPromise }: PageProps)
             </section>
           )}
 
-          {/* Merchant Feed (collapsible, for SEO agents - near footer) */}
+          {/* Merchant Feed (collapsible, near footer) */}
           {isTablePage && (
             <details className="mt-8 rounded-lg border border-border bg-card/50 overflow-hidden" id="merchant-feed">
               <summary className="flex items-center gap-3 p-3 cursor-pointer list-none bg-muted/30 hover:bg-muted/50 transition-colors [&::-webkit-details-marker]:hidden">
                 <Rss className="h-5 w-5 text-muted-foreground flex-shrink-0" aria-hidden />
-                <span className="font-semibold text-foreground">Merchant Feed (SEO agents)</span>
+                <span className="font-semibold text-foreground">Product feed (hardware prices, XML)</span>
                 <span className="text-xs text-muted-foreground ml-auto">Click to expand</span>
               </summary>
               <div className="p-4 border-t border-border text-sm text-muted-foreground space-y-2">
