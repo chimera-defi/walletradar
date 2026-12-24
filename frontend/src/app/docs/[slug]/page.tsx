@@ -272,8 +272,13 @@ export default async function DocumentPage({ params: paramsPromise }: PageProps)
                   <time dateTime={parseDate(document.lastUpdated)}>{document.lastUpdated}</time>
                 </>
               )}
-              <span aria-hidden="true">•</span>
-              <span>{formatReadingTime(calculateReadingTime(fullContent))}</span>
+              {/* A comparison table is scanned, not read, so it gets no reading time. */}
+              {!isTablePage && !hasWideTable && document.slug !== 'qr-payments' && (
+                <>
+                  <span aria-hidden="true">•</span>
+                  <span>{formatReadingTime(calculateReadingTime(fullContent))}</span>
+                </>
+              )}
             </div>
             <h1 id={titleHeadingId} className="text-3xl md:text-4xl font-bold mb-4 text-foreground">{document.title}</h1>
             <p className="text-lg text-muted-foreground mb-3 speakable-summary">{summaryText}</p>
@@ -304,17 +309,17 @@ export default async function DocumentPage({ params: paramsPromise }: PageProps)
                 showExpandableSections={true}
                 skipFirstH1={true}
                 wideTables={hasWideTable}
+                detailsPart
               />
             </section>
           )}
 
           {/* Merchant Feed (collapsible, near footer) */}
           {isTablePage && (
-            <details className="mt-8 rounded-lg border border-border bg-card/50 overflow-hidden" id="merchant-feed">
-              <summary className="flex items-center gap-3 p-3 cursor-pointer list-none bg-muted/30 hover:bg-muted/50 transition-colors [&::-webkit-details-marker]:hidden">
+            <details className="md-section mt-8 rounded-lg border border-border bg-card/50 overflow-hidden" id="merchant-feed">
+              <summary className="flex items-center gap-3 p-3 cursor-pointer bg-muted/30 hover:bg-muted/50 transition-colors md-section-summary">
                 <Rss className="h-5 w-5 text-muted-foreground flex-shrink-0" aria-hidden />
                 <span className="font-semibold text-foreground">Product feed (hardware prices, XML)</span>
-                <span className="text-xs text-muted-foreground ml-auto">Click to expand</span>
               </summary>
               <div className="p-4 border-t border-border text-sm text-muted-foreground space-y-2">
                 {document.slug === 'hardware-wallets' ? (

@@ -4,6 +4,7 @@ Status changes, recommendation changes, data corrections and docs changes. Newes
 
 ## 2026-12-24
 
+- **Collapsible sections.** Long sections on the comparison pages are now closed by default and open on click or from a contents link; long table cells show three lines with a Show more button. The hardware company table stacks on phones, score colours pass contrast in the light theme, and card and ramp tables search "cards" and "providers".
 - **New article: four newer comparisons.** Introduces the Perp DEX, Lending, Launchpad and Prediction Market tables. Added to `llms.txt`.
 
 ## 2026-12-23
