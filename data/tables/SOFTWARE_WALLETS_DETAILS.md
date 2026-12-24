@@ -7,16 +7,16 @@
 > **TL;DR:** The generated snapshot below mirrors the main table's order and scores. Use it for the latest rankings. The sections after it explain audits, integration tradeoffs and developer workflow.
 
 <!-- GENERATED_SOFTWARE_SNAPSHOT_START -->
-> **Current generated snapshot:** Rabby (86, Development, 🟢), Trust (82, Multi-chain, 🟢), MetaMask (80, Compatibility, 🟢), and Safe (77, Treasury/DAO, ⚪). Regenerated from [SOFTWARE_WALLETS.md](./SOFTWARE_WALLETS.md) by `scripts/sync_table_scores.js` using methodology `2026-04-visible-columns-v3`.
+> **Current generated snapshot:** Ambire (88, Smart wallet, 🟢), MetaMask (87, Compatibility, 🟢), Rabby (86, Development, 🟢), and Trust (82, Multi-chain, 🟢). Regenerated from [SOFTWARE_WALLETS.md](./SOFTWARE_WALLETS.md) by `scripts/sync_table_scores.js` using methodology `2026-04-visible-columns-v3`.
 
 ### Current Top Rows (generated)
 | Rank | Wallet | Score | Best For | Rec |
 | ---- | ------ | ----- | -------- | --- |
-| 1 | **Rabby** | 86 | Development | 🟢 |
-| 2 | **Trust** | 82 | Multi-chain | 🟢 |
-| 3 | **MetaMask** | 80 | Compatibility | 🟢 |
-| 4 | **Safe** | 77 | Treasury/DAO | ⚪ |
-| 5 | **Brave** | 75 | Brave users | 🟢 |
+| 1 | **Ambire** | 88 | Smart wallet | 🟢 |
+| 2 | **MetaMask** | 87 | Compatibility | 🟢 |
+| 3 | **Rabby** | 86 | Development | 🟢 |
+| 4 | **Trust** | 82 | Multi-chain | 🟢 |
+| 5 | **Brave** | 77 | Brave users | 🟢 |
 <!-- GENERATED_SOFTWARE_SNAPSHOT_END -->
 
 **Data Sources:** GitHub REST API (stars, issues, last commit; refreshed weekly), [WalletBeat](https://walletbeat.fyi)
@@ -50,7 +50,7 @@
 ---
 ## 🎯 Quick Recommendations
 
-Scores below are the generated scores from [SOFTWARE_WALLETS.md](./SOFTWARE_WALLETS.md). Best for development: **Rabby** (86). Most stable: **Brave** (~2 releases/month). Compatibility testing: **MetaMask** (80, ~5 releases/month, test last). See the [full comparison table](./SOFTWARE_WALLETS.md#complete-wallet-comparison).
+Scores below are the generated scores from [SOFTWARE_WALLETS.md](./SOFTWARE_WALLETS.md). Best for development: **Rabby** (86). Most stable: **Brave** (~2 releases/month). Compatibility testing: **MetaMask** (87, ~5 releases/month, test last). See the [full comparison table](./SOFTWARE_WALLETS.md#complete-wallet-comparison).
 
 **Jump to:** [Comparison Table](./SOFTWARE_WALLETS.md#complete-wallet-comparison) | [Scoring Methodology](../../CONTRIBUTING.md#score-sync-workflow) | [Features Matrix](#wallet-features-matrix) | [EIP Support](#-eip-support-matrix) | [Developer Experience](#-developer-experience-benchmarks)
 
@@ -59,27 +59,26 @@ Scores below are the generated scores from [SOFTWARE_WALLETS.md](./SOFTWARE_WALL
 | Wallet | Score | Rel/Mo | Rec | Best For |
 |--------|-------|--------|-----|----------|
 | **Rabby** | 86 | ~4 | 🟢 | Development: tx simulation catches bugs before mainnet |
-| **MetaMask** | 80 | ~5 | 🟢 | Compatibility testing: widest support, highest churn |
-| **Brave** | 75 | ~2 | 🟢 | Stability: built into the browser |
+| **MetaMask** | 87 | ~5 | 🟢 | Compatibility testing: widest support, highest churn |
+| **Brave** | 77 | ~2 | 🟢 | Stability: built into the browser |
 | **Trust** | 82 | ~3 | 🟢 | Multi-chain production use |
 | **Coinbase** | 67 | ~2 | 🔴 | Account abstraction (EIP-4337) |
-| **Rainbow** | 69 | ~4 | 🟢 | NFT and Ethereum use |
+| **Rainbow** | 69 | ~4 | 🟡 | NFT and Ethereum use |
+| **Ambire** | 88 | ~2 | 🟢 | Smart wallet: EIP-7702 + 4337 |
 
 ### Good wallets that miss the core criteria
 
 - **Safe** (77): treasury and DAO multisig. Mobile and web apps, no browser extension.
-- **Ambire** (71): smart wallet, EIP-7702 + 4337. No mobile app.
 - **Ledger Live** (66): for hardware wallet users.
 - **Enkrypt** (56): multi-chain testing, extension only.
 
 ### Avoid (inactive or abandoned)
 
-- **Block**: abandoned; source-available, non-commercial licence.
+- **Block**: shut down per [ethereum.org](https://github.com/ethereum/ethereum-org-website/pull/19495) (Oct 15, 2026), and blockwallet.io no longer resolves; source-available, non-commercial licence.
 - **Frame**: deprecated per [Frame](https://frame.sh/) and the [floating/frame repository](https://github.com/floating/frame) is archived and read-only (both read 2026-12-05).
-- **Argent** (now Ready): inactive repo, Starknet-only desktop.
-- **imToken**: inactive (see Last Commit in the GitHub Metrics table).
+- **Argent** (now Ready): public argent-x repo inactive since Mar 2025, but the Starknet-only Ready X extension is still updated (Dec 9, 2026). The main Ready app is now a community spending app.
 
-### MetaMask: why it sits below Rabby
+### MetaMask: why it is not the daily development pick
 
 - ~5 releases/month (15 GitHub releases in the last 90 days): the highest churn in the table.
 - Frequent breaking changes need constant retesting.
@@ -157,7 +156,7 @@ START HERE
                            YES ◄──┴──► NO
                             │           │
                             ▼           ▼
-                      ┌─────────┐   Need 100+ chains?
+                      ┌─────────┐   Need 80+ chains? 
                       │ AMBIRE  │       │
                       │ (7702)  │ YES ◄─┴──► NO
                       │   or    │  │          │
@@ -186,9 +185,9 @@ START HERE
 | **Enterprise / Treasury** | Safe | Multi-sig, audited, battle-tested |
 | **EIP-7702 / Cutting Edge** | MetaMask, Ambire, Trust, OKX | [4 wallets support 7702](https://github.com/fireblocks-labs/awesome-eip-7702#wallets-support-updates) |
 | **Simple & Reliable** | Rainbow | Excellent code quality (1.0% issue ratio) |
-| **Maximum Chains** | Trust Wallet | 163 chains supported |
+| **Maximum Chains** | Trust Wallet | 80+ blockchains supported |
 | **Privacy Focused** | Taho | Community-owned, open source |
-| **Stablecoin Payments** | Daimo | Pure EIP-4337, low fees on Base |
+| **Stablecoin Payments** | No current pick | The [Daimo app is shutting down](https://github.com/daimo-eth/daimo#readme) |
 | **Just Works™** | Enkrypt | Low issue ratio, actively maintained |
 | **Compatibility Testing** | MetaMask | Most widely supported (test last) |
 
@@ -212,7 +211,7 @@ START HERE
 | **Enkrypt** | None | - | - | No public audit |
 | **Taho** | None | - | - | No public audit |
 | **Coinbase** | Private (app); smart-wallet contracts audited 2023-2024 | Cantina, Certora, Code4rena | Not re-checked | App: not public. Contracts: [coinbase/smart-wallet audits](https://github.com/coinbase/smart-wallet/tree/main/audits) |
-| **Gem Wallet** | Apr 2026 | CertiK | Not re-checked | [Report](https://static.gemwallet.com/audits/Gem-Wallet-CertiK-Security-Audit-April-2026.pdf) |
+| **Gem Wallet** | Oct 2026 (Cure53); Apr 2026 (CertiK) | Cure53, CertiK | Not re-checked | [Cure53](https://static.gemwallet.com/audits/Gem-Wallet-Cure53-Audit-Report-October-2026.pdf), [CertiK](https://static.gemwallet.com/audits/Gem-Wallet-CertiK-Security-Audit-April-2026.pdf) |
 | **Phantom** | Private | - | - | Proprietary |
 | **Zerion** | Private | - | - | Proprietary |
 | **OKX** | Private | - | - | Proprietary |
@@ -244,12 +243,12 @@ Every wallet has quirks. Know them before you integrate:
 | **Safe** | Transactions require gas from signers | UX friction | Use paymaster/relayer |
 | **Rainbow** | Limited custom RPC support | Can't use private RPC easily | Use default RPCs |
 | **Coinbase** | SDK last released Jun 2025; superseded by Base Account SDK | May have stale bugs | Consider alternatives |
-| **Phantom** | No testnet support | Can't test with Phantom | Use different wallet for testing |
+| **Phantom** | Testnet mode is off by default | Testing needs a setting change | Enable it in Developer Settings |
 | **Phantom** | Solana-first, EVM secondary | EVM features may lag | Verify EVM support |
-| **Daimo** | Base chain only | Limited chain support | Only for Base L2 apps |
-| **Daimo** | No hardware wallet support | Less secure for large amounts | Use for small payments only |
+| **Daimo** | Base chain only | Limited chain support | App discontinued; withdraw funds |
+| **Daimo** | No hardware wallet support | Less secure for large amounts | App discontinued; withdraw funds |
 | **imToken** | Mobile only, no browser extension | Desktop users need WalletConnect | Provide mobile-first UX |
-| **Ambire** | Browser extension only (no mobile yet) | Mobile users excluded | Wait for mobile release |
+| **Ambire** | Keystone accounts can pay gas only in the native token ([help](https://help.ambire.com/en/articles/14612715-how-to-connect-ambire-wallet-to-keystone)) | No other gas token | Keep native token for gas |
 | **Trust Wallet** | Core is Apache-2.0 but app is partial | Can't fully audit app | Trust Binance's implementation |
 | **Brave** | Built into Brave browser only | Non-Brave users excluded | Detect and suggest alternatives |
 | **Enkrypt** | Browser extension only | No mobile support | Suggest mobile alternatives |
@@ -257,7 +256,7 @@ Every wallet has quirks. Know them before you integrate:
 ### Common Integration Pitfalls
 
 1. **Don't assume MetaMask behavior is standard**: Other wallets may handle edge cases differently
-2. **Test transaction simulation**: Only Rabby and Frame have this; don't rely on it everywhere
+2. **Test transaction simulation**: Only some wallets have it built in (Rabby, MetaMask, Safe, Ambire, Coinbase, Phantom, Kohaku and Zeus are marked ✅ in the main table); don't rely on it everywhere
 3. **EIP-6963 adoption is incomplete**: Always fall back to `window.ethereum`
 4. **Mobile ≠ Desktop**: Same wallet can behave differently across platforms
 5. **Hardware wallet connection varies**: WebUSB vs Bluetooth vs QR vs WalletConnect
@@ -299,7 +298,7 @@ Complete explanations for all table columns:
 | **Core** | ✅ / ⚠️ / ❌ | ✅ = Has BOTH mobile + browser extension (core criteria) | ⚠️ = Partial (e.g., Starknet-only desktop) | ❌ = Missing one or both |
 | **Rel/Mo** | Number or ? | Releases per month (lower = more stable; MetaMask ~8/mo is high churn) | ? = Unknown (private repo) |
 | **RPC** | ✅ / ⚠️ / ❌ | ✅ = Custom RPC support | ⚠️ = Limited | ❌ = No custom RPC |
-| **Chains** | Number, 10+, Any, EVM, ETH+ | Built-in chain count. Exact numbers (94, 163) = verified count. 10+, 20+ = at least X. Any = unrestricted custom RPC. EVM = any EVM chain. ETH+ = Ethereum + L2s. Sources: [Rabby API](https://api.rabby.io/v1/chain/list), [Trust registry](https://github.com/trustwallet/wallet-core/blob/master/registry.json) |
+| **Chains** | Number, 10+, Any, EVM, ETH+ | Built-in chain count. Exact numbers (e.g. 94) = verified count. 10+, 20+ = at least X. Any = unrestricted custom RPC. EVM = any EVM chain. ETH+ = Ethereum + L2s. Sources: [Rabby API](https://api.rabby.io/v1/chain/list), [Trust registry](https://github.com/trustwallet/wallet-core/blob/master/registry.json) |
 | **Devices** | 📱🌐💻🔗⚡ | 📱 = Mobile app | 🌐 = Browser Extension | 💻 = Desktop app | 🔗 = Web App | ⚡ = Browser Proxy (desktop app injects into browser via localhost, like Frame). See [Browser Integration section](#browser-integration) for details |
 | **Testnets** | ✅ / ❌ | ✅ = Custom chain/testnet support | ❌ = No testnet support |
 | **License** | ✅ / ⚠️ / ❌ | ✅ = FOSS (MIT, GPL, MPL, Apache) | ⚠️ = Source-Available/Partial | ❌ = Proprietary |
@@ -338,7 +337,7 @@ Feature comparison across account types, hardware wallet support, ENS, and brows
 | **Safe** | Safe | ❌ | ✅ | ✅ | ❌ | ❌ | Native multi-sig wallet |
 | **Coinbase** | EOA | ✅ | ❌ | ✅ | ❌ | ❌ | Smart wallet option |
 | **Rainbow** | EOA | ✅ | ❌ | ❌ | ❌ | ❌ | Standard EOA |
-| **Ambire** | 7702 | ✅ | ❌ | ✅ | ✅ | ❌ | [Hybrid AA + EIP-7702](https://blog.ambire.com/eip-7702-wallet/) |
+| **Ambire** | 7702 | ✅ | ✅ | ✅ | ✅ | ❌ | [Hybrid AA + EIP-7702](https://blog.ambire.com/eip-7702-wallet/); imports and manages existing Safes |
 | **OKX** | EOA | ✅ | ❌ | ❌ | ✅ | ❌ | [7702 support](https://web3.okx.com/help/okx-wallet-to-support-eip-7702) |
 | **Sequence** | 4337 | ❌ | ❌ | ✅ | ❌ | ❌ | Native smart wallet |
 | **Daimo** | 4337 | ❌ | ❌ | ✅ | ❌ | ❌ | Payments-focused |
@@ -372,7 +371,7 @@ See [Hardware Wallet Comparison](./HARDWARE_WALLETS.md) for detailed hardware wa
 | **Coinbase** | ✅ | ✅ | - | - | - | Full HW wallet support |
 | **Safe** | ✅ WebUSB | ✅ WebUSB | ✅ WalletConnect | ✅ WalletConnect | - | Multi-sig + HW wallets |
 | **Enkrypt** | ✅ WebUSB | ✅ WebUSB | ✅ QR | ✅ WebUSB | ✅ Others | Excellent HW wallet support |
-| **Ambire** | ✅ WebUSB | ✅ WebUSB | ❌ | ✅ WebUSB | - | Good HW wallet support |
+| **Ambire** | ✅ WebUSB | ✅ WebUSB | ✅ QR | ✅ WebUSB | Keycard, other QR wallets | Good HW wallet support |
 | **Brave** | ✅ WebUSB | ✅ WebUSB | ✅ QR | ✅ WebUSB | ✅ Others | Built-in HW wallet support |
 | **Ledger Live** | ✅ | ❌ | ❌ | ❌ | ❌ | Ledger-only (companion app) |
 | **MEW** | ✅ WebUSB | ✅ WebUSB | ✅ QR | ✅ WebUSB | ✅ Others | Classic HW wallet support |
@@ -386,9 +385,9 @@ See [Hardware Wallet Comparison](./HARDWARE_WALLETS.md) for detailed hardware wa
 | **Wigwam** | ✅ WebUSB | ✅ WebUSB | ✅ QR | ✅ WebUSB | ✅ Others | Good HW wallet support |
 | **Argent** | ✅ WebUSB | ✅ WebUSB | ✅ WalletConnect | ✅ WalletConnect | - | HW wallet support |
 | **Frame** | ✅ WebUSB | ✅ WebUSB | ✅ QR | ✅ WebUSB | ✅ Others | Desktop HW wallet support |
-| **1inch** | ❌ | ❌ | ❌ | ❌ | ❌ | Mobile-only, no HW wallets |
+| **1inch** | ✅ | ❌ | ❌ | ❌ | ❌ | Mobile-only; Ledger supported |
 | **imToken** | ❌ | ❌ | ✅ QR | ❌ | imKey (BT) | Mobile-only, limited HW support |
-| **Block** | ✅ WebUSB | ✅ WebUSB | ✅ QR | ✅ WebUSB | ✅ Others | Good HW wallet support |
+| **Block** | ✅ WebUSB | ✅ WebUSB | ✅ QR | ✅ WebUSB | ✅ Others | Discontinued; HW support is historical |
 
 **Connection Types:** WebUSB, Bluetooth (BT), QR code, WalletConnect (WC). See [Hardware Wallet Comparison](./HARDWARE_WALLETS.md) for hardware wallet recommendations.
 
@@ -411,12 +410,12 @@ See [Hardware Wallet Comparison](./HARDWARE_WALLETS.md) for detailed hardware wa
 | **Phantom** | ❌ | ❌ | ❌ | ❌ | ❌ | No ENS support |
 | **OKX** | ❌ | ❌ | ❌ | ❌ | ❌ | No ENS support |
 | **Sequence** | ❌ | ❌ | ❌ | ❌ | ❌ | No ENS support |
-| **Uniswap** | ❌ | ❌ | ❌ | ❌ | ❌ | No ENS support |
-| **Taho** | ❌ | ❌ | ❌ | ❌ | ❌ | No ENS support |
+| **Uniswap** | ✅ | ❌ | ❌ | ❌ | ❌ | Basic ENS; issues uni.eth usernames |
+| **Taho** | ✅ | ❌ | ❌ | ❌ | ❌ | Basic ENS |
 | **Wigwam** | ❌ | ❌ | ❌ | ❌ | ❌ | No ENS support |
 | **Argent** | ❌ | ❌ | ❌ | ❌ | ❌ | No ENS support |
 | **Frame** | ❌ | ❌ | ❌ | ❌ | ❌ | No ENS support |
-| **Brave** | ❌ | ❌ | ❌ | ❌ | ❌ | No ENS support |
+| **Brave** | ✅ | ❌ | ✅ | ❌ | ❌ | Basic ENS (ETH sends; offchain lookup asks first by default) |
 | **Ledger Live** | ❌ | ❌ | ❌ | ❌ | ❌ | No ENS support |
 | **1inch** | ❌ | ❌ | ❌ | ❌ | ❌ | No ENS support |
 | **Block** | ❌ | ❌ | ❌ | ❌ | ❌ | No ENS support |
@@ -434,7 +433,7 @@ See [Hardware Wallet Comparison](./HARDWARE_WALLETS.md) for detailed hardware wa
 | **Coinbase** | ✅ | ✅ | ✅ | ✅ | ✅ | Standard wallet injection |
 | **Brave** | ✅ | ✅ | ✅ | ❌ | ❌ | Built into browser |
 | **Enkrypt** | ✅ | ✅ | ✅ | ❌ | ❌ | Browser extension only |
-| **Ambire** | ✅ | ✅ | ✅ | ✅ | ❌ | Browser extension only |
+| **Ambire** | ✅ | ✅ | ✅ | ✅ | ✅ (mobile) | Extension and mobile app |
 | **Phantom** | ✅ | ✅ | ✅ | ✅ | ✅ | Standard wallet injection |
 | **OKX** | ✅ | ✅ | ✅ | ✅ | ✅ | Standard wallet injection |
 | **Sequence** | ✅ | ✅ | ✅ | ✅ | ❌ | Web SDK only |
@@ -446,7 +445,7 @@ See [Hardware Wallet Comparison](./HARDWARE_WALLETS.md) for detailed hardware wa
 | **Safe** | N/A | N/A | N/A | ✅ | ❌ | Mobile + web app (WalletConnect) |
 | **Ledger Live** | N/A | N/A | N/A | ✅ | ❌ | Mobile/desktop app (WalletConnect) |
 | **MEW** | N/A | N/A | N/A | ✅ | ✅ (mobile) | Web + mobile (WalletConnect) |
-| **Uniswap** | N/A | N/A | N/A | ✅ | ✅ | Web + mobile (WalletConnect) |
+| **Uniswap** | TBD | TBD | TBD | ✅ | ✅ | Extension + mobile + web |
 | **Daimo** | N/A | N/A | N/A | ✅ | ❌ | Mobile-only (WalletConnect) |
 | **1inch** | N/A | N/A | N/A | ✅ | ✅ | Mobile-only (WalletConnect) |
 | **imToken** | N/A | N/A | N/A | ✅ | ✅ | Mobile-only (WalletConnect) |
@@ -502,7 +501,7 @@ Detailed EIP support for developers building dApps:
 - **EIP-712** is the foundational standard for human-readable message signing. All modern wallets support it
 - **EIP-7730** builds on EIP-712 by adding formatting metadata for better display (especially important for hardware wallets like Ledger)
 - **Enhanced clear signing:** Rabby adds domain verification and address highlighting (via EIP-712)
-- **Safety features:** All wallets include phishing protection; Rabby adds transaction simulation and risk checks
+- **Safety features:** All wallets include phishing protection; Rabby and several others also have transaction simulation (see [Security Features](#-security-features-tx-simulation--scam-protection))
 
 **EIP Support Status:**
 - ✅ **Full Support:** Wallet implements the complete EIP specification
@@ -580,7 +579,7 @@ How accurately do wallets estimate gas and preview transaction effects?
 | **Ambire** | ✅ Excellent | ✅ Full | ✅ Warnings | ✅ Yes | Built-in |
 | **Coinbase** | ✅ Good | ✅ Full | ✅ Warnings | ✅ Yes | Built-in |
 | **Phantom** | ✅ Good | ✅ Full | ✅ Warnings | ✅ Yes | Built-in |
-| **MetaMask** | ⚠️ Variable | ⚠️ Snaps only | ⚠️ Basic | ❌ No | eth_estimateGas |
+| **MetaMask** | ⚠️ Variable | ✅ Estimated balance changes | ⚠️ Basic | ❌ No | Built-in (alerts from several providers, incl. Blockaid) |
 | **Frame** | ✅ Good | ✅ Full | ⚠️ Basic | ❌ No | Built-in |
 | **Trust** | ⚠️ Basic | ⚠️ Supported networks (not listed) | ⚠️ Basic | ❌ External | Built-in Security Scanner (trustwallet.com, 2026-08-13) |
 | **Rainbow** | ⚠️ Basic | ❌ None | ⚠️ Basic | ❌ External | eth_estimateGas |
@@ -610,7 +609,7 @@ For dApps with mobile support, deep-linking matters for UX:
 | **Rabby** | ⚠️ Limited | ⚠️ Desktop | ✅ Yes | ⚠️ Limited |
 | **Ledger Live** | ✅ ledger.com | ✅ ledgerlive:// | ✅ Yes | ✅ Yes |
 | **Zerion** | ✅ zerion.io | ✅ zerion:// | ✅ Yes | ✅ Yes |
-| **imToken** | ✅ imtoken.io | ✅ imtokenv2:// | ✅ Yes | ✅ Yes |
+| **imToken** | ✅ connect.token.im | ✅ imtokenv2:// | ✅ Yes | ✅ Yes |
 
 **Deep-linking Best Practices:**
 1. Always provide WalletConnect as fallback
@@ -634,7 +633,7 @@ Qualitative assessment based on common developer tasks:
 | **Sequence** | ✅ Excellent | ✅ Excellent | ✅ Clear | ✅ Good | ✅ Active |
 | **Trust** | ⚠️ Basic | ⚠️ Limited | ⚠️ Generic | ✅ Good | ⚠️ Small |
 | **Ledger Live** | ✅ Good | ✅ Good | ✅ Clear | ⚠️ Limited | ✅ Active |
-| **Phantom** | ✅ Good | ✅ Good | ✅ Clear | ❌ None | ✅ Active |
+| **Phantom** | ✅ Good | ✅ Good | ✅ Clear | ✅ Testnet mode | ✅ Active |
 
 **Best for Developers:**
 1. **Safe**: Best documentation, SDK, and AA support
@@ -658,16 +657,16 @@ How a wallet makes money affects its long-term viability and its potential confl
 | **Safe** | Enterprise fees | Grants + VC | 🟢 Low | Strong ecosystem funding |
 | **Ambire** | Gas abstraction fees | VC | 🟡 Medium | Smaller funding, niche market |
 | **MEW** | Swap fees | Self-funded | 🟢 Low | Sustainable since 2015 |
-| **Taho** | None (community) | Grants | 🔴 High | Donation-dependent |
+| **Taho** | Swap fees (community) | Grants | 🔴 High | Grants plus swap fees |
 | **Frame** | None | Donations | 🔴 High | ❌ INACTIVE - funding unclear |
 | **Brave** | BAT ecosystem | Brave Software | 🟢 Low | Browser business model |
 | **Enkrypt** | None visible | MEW | 🟡 Medium | Part of MEW ecosystem |
 | **imToken** | Swap fees | VC (China) | 🟡 Medium | Regional focus |
-| **Daimo** | None (early) | VC | 🟡 Medium | Pre-revenue, VC-funded |
+| **Daimo** | None (app discontinued) | VC | 🔴 High | Wallet app discontinued; company now sells a stablecoin ramp |
 | **Phantom** | Swap fees | VC (~$268M: $9M Series A 2021 + $109M Series B 2022 + $150M Series C Jan 2025) | 🟢 Low | Well-funded unicorn |
 | **Zerion** | Premium features | VC ($12M) | 🟡 Medium | Freemium model |
 | **OKX** | Exchange integration | OKX Exchange | 🟢 Low | Backed by major exchange |
-| **Argent** | None visible | VC | 🔴 High | ❌ INACTIVE - funding concerns |
+| **Argent** | None visible | VC | 🔴 High | Public argent-x repo inactive since Mar 2025; Ready X extension still updated (Dec 9, 2026) |
 | **1inch** | DEX aggregation | VC + token | 🟢 Low | 1INCH token ecosystem |
 
 **Risk Levels:**
@@ -690,7 +689,7 @@ Security features that protect users from malicious transactions:
 
 | Wallet | Tx Simulation | Scam Alerts | Approval Mgmt | Contract Verify | Spending Limits |
 |--------|---------------|-------------|---------------|-----------------|-----------------|
-| **MetaMask** | ⚠️ Snaps only | ⚠️ Blockaid | ✅ Yes | ⚠️ Basic | ❌ No |
+| **MetaMask** | ✅ Built-in | ✅ Blockaid + others | ✅ Yes | ⚠️ Basic | ❌ No |
 | **Rabby** | ✅ Built-in | ✅ Built-in | ✅ Yes | ✅ Yes | ❌ No |
 | **Coinbase** | ✅ Built-in | ✅ Built-in | ✅ Yes | ⚠️ Basic | ❌ No |
 | **Trust** | ⚠️ Supported networks | ✅ Built-in scanner | ✅ Yes | ⚠️ Basic | ❌ No |
@@ -704,7 +703,7 @@ Security features that protect users from malicious transactions:
 | **Enkrypt** | ❌ No | ⚠️ Basic | ✅ Yes | ⚠️ Basic | ❌ No |
 | **imToken** | ❌ No | ⚠️ Basic | ⚠️ Basic | ⚠️ Basic | ❌ No |
 | **Phantom** | ✅ Built-in | ✅ Built-in | ✅ Yes | ⚠️ Basic | ❌ No |
-| **Zerion** | ❌ No | ⚠️ Basic | ✅ Yes | ⚠️ Basic | ❌ No |
+| **Zerion** | ⚠️ Supported networks | ✅ Built-in (Blockaid) | ✅ Yes | ⚠️ Basic | ❌ No |
 | **OKX** | ⚠️ Limited | ⚠️ Basic | ✅ Yes | ⚠️ Basic | ❌ No |
 
 **Feature Definitions:**
@@ -724,11 +723,11 @@ Security features that protect users from malicious transactions:
 **Transaction Simulation Comparison:**
 | Feature | Rabby | Safe | MetaMask | Phantom |
 |---------|-------|------|----------|---------|
-| Asset changes preview | ✅ | ✅ | ⚠️ Snap | ✅ |
+| Asset changes preview | ✅ | ✅ | ✅ | ✅ |
 | Gas estimation | ✅ | ✅ | ✅ | ✅ |
 | Approval warnings | ✅ | ✅ | ⚠️ Snap | ✅ |
 | Revoke suggestions | ✅ | ✅ | ❌ | ❌ |
-| Pre-sign simulation | ✅ | ✅ | ❌ | ✅ |
+| Pre-sign simulation | ✅ | ✅ | ✅ | ✅ |
 
 ---
 
@@ -756,7 +755,7 @@ What data each wallet collects affects user privacy and regulatory compliance:
 | **OKX** | OKX RPCs | ⚠️ Yes | ⚠️ Yes | ⚠️ Yes | [Link](https://web3.okx.com/help/okx-web3-ecosystem-privacy-policy) |
 
 **Privacy Ratings:**
-- ✅ **Best:** Frame, Brave (proxy), Rabby (custom RPCs)
+- ✅ **Best:** Brave (proxy), Rabby (custom RPCs)
 - ⚠️ **Moderate:** MEW, Enkrypt, Safe, Taho
 - ❌ **Most Data:** MetaMask, Coinbase, Trust, Phantom, OKX
 
@@ -891,7 +890,7 @@ Each wallet has quirks. Test your dApp with at least 3 wallets before production
 | [MetaMask/metamask-extension](https://github.com/MetaMask/metamask-extension) | Dec 19, 2026 | ✅ Active |
 | [RabbyHub/Rabby](https://github.com/RabbyHub/Rabby) | Dec 18, 2026 | ✅ Active |
 | [coinbase/coinbase-wallet-sdk](https://github.com/coinbase/coinbase-wallet-sdk) | Dec 4, 2026 (last release Jun 2025, superseded by Base Account SDK) | ⚠️ Slow |
-| [trustwallet/wallet-core](https://github.com/trustwallet/wallet-core) | Dec 14, 2026 | ✅ Active |
+| [trustwallet/wallet-core](https://github.com/trustwallet/wallet-core) | Dec 14, 2026 | ✅ Active (repo archived Dec 21, 2026) |
 | [rainbow-me/rainbow](https://github.com/rainbow-me/rainbow) | Dec 21, 2026 | ✅ Active |
 | [tahowallet/extension](https://github.com/tahowallet/extension) | Dec 19, 2026 | ✅ Active |
 | [MyEtherWallet/MyEtherWallet](https://github.com/MyEtherWallet/MyEtherWallet) | Dec 1, 2026 | ✅ Active |
@@ -934,6 +933,34 @@ Research recorded 10 checks across 10 software-wallet rows. Two checks were bloc
 - **Frame** says the wallet is deprecated, and its repository is archived and read-only. The row stays inactive. [Frame](https://frame.sh/) and [floating/frame](https://github.com/floating/frame), read 2026-12-05.
 - **Gem Wallet** reports support for 100+ blockchains. The cell now reads Multi-chain and retains the partial-data label. [Gem Wallet](https://gemwallet.com/), read 2026-12-05.
 - **Lead not applied:** The [Mt Pelerin](https://www.mtpelerin.com/) site check returned HTTP 404. No Bridge Wallet change was verified.
+
+## Fact check 2026-12-24
+
+Changes to the tables in this pass, each with its source (read 2026-12-24 unless noted).
+
+- **Ambire:** mobile app for iOS and Android ([blog](https://blog.ambire.com/ambire-turns-5/), [app post](https://blog.ambire.com/ambire-mobile-app-v2/)); Safe accounts ([help](https://help.ambire.com/en/articles/13714187-what-is-ambire-wallet)); Keystone by QR ([help](https://help.ambire.com/en/articles/14612715-how-to-connect-ambire-wallet-to-keystone)).
+- **MetaMask:** MetaMask says simulations and security alerts are on by default ([simulations](https://support.metamask.io/manage-crypto/transactions/simulations/), [alerts](https://support.metamask.io/configure/wallet/security-alerts/)). This replaces the 2026-10-17 "unverified" note on MetaMask Tx Sim.
+- **Trust:** the homepage says 80+ blockchains ([trustwallet.com](https://trustwallet.com/)); wallet-core was archived on Dec 21, 2026 ([repo](https://github.com/trustwallet/wallet-core)).
+- **Brave:** ENS resolution ([wiki](https://github.com/brave/brave-browser/wiki/ENS-offchain-lookup)); Cardano on desktop, Zcash and Filecoin ([blog](https://brave.com/blog/cardano-in-brave-wallet/)).
+- **Phantom:** testnet mode ([help](https://help.phantom.com/articles/5997313271699)).
+- **Uniswap:** iOS, Android and Chrome ([wallet.uniswap.org](https://wallet.uniswap.org/)); ENS ([ENS case study](https://ens.domains/ecosystem/uniswap)).
+- **Taho:** ENS names in the send page ([source](https://raw.githubusercontent.com/tahowallet/extension/main/ui/pages/Send.tsx)); swap fees go to the community ([blog](https://blog.taho.xyz/introducing-tally-swaps/)).
+- **Zerion:** pre-signing simulation, not on every network ([help](https://help.zerion.io/en/articles/8245364-transaction-simulation)); Blockaid phishing checks ([help](https://help.zerion.io/en/articles/8361035-phishing-protection)).
+- **Status:** desktop downloads ([status.app](https://status.app/)).
+- **Exodus:** support for the Web3 Wallet browser extension ended on 1 October 2026 ([Exodus support](https://www.exodus.com/support/en/articles/8598807-support-for-exodus-web3-wallet-browser-extension-has-ended)).
+- **Sequence:** part of Polygon's Open Money Stack ([sequence.xyz](https://sequence.xyz/), [acquisition announcement](https://polygon.technology/blog/polygon-labs-to-acquire-coinme-and-sequence-to-offer-regulated-stablecoin-payments-in-the-u-s)).
+- **imToken:** app release on 2026-12-23, naming TRON and TON ([App Store data](https://itunes.apple.com/lookup?id=1384798940)); universal link domain connect.token.im ([docs](https://imtoken.gitbook.io/developers/products/universal-links)).
+- **PillarX:** the vendor says the wallet remains available until February 8, 2027, at 12:00 UTC; move assets out before then ([announcement](https://blog.pillarx.app/pillarx-wallet-closes-on-8-february-2027-what-you-need-to-know/), 2026-12-08).
+- **NuFi:** Bitcoin, Solana, Cardano and Flow ([store listing](https://chromewebstore.google.com/detail/nufi/gpnihlnnodeiiaakbikldcihojploeca)).
+- **Bitget Wallet:** Bitcoin and 130+ blockchains ([store listing](https://chromewebstore.google.com/detail/bitget-wallet-formerly-bi/jiidiaalihmmhddjgbnbgdfflelocpak)); phishing alerts, per the vendor ([security page](https://web3.bitget.com/en/about/security-technology)).
+- **1inch:** Ledger, Solana and scam protection, per the vendor ([wallet page](https://1inch.com/wallet/), [App Store](https://apps.apple.com/us/app/1inch-defi-crypto-wallet/id1546049391)).
+- **Mt Pelerin:** Bitcoin, Lightning, Tezos, ENS and a preview before approval ([App Store](https://apps.apple.com/us/app/bridge-wallet-bitcoin-crypto/id1481859680)).
+- **Gem Wallet:** scam checks before transactions ([post](https://gemwallet.com/learn/gem-wallet-integrates-hashdit-and-goplus-scam-protection-before-every-transaction/)); Cure53 audit October 2026, hardware wallets "coming soon" ([security page](https://gemwallet.com/security/)).
+- **Argent:** link moved to the Ready X page ([ready.co/ready-x](https://www.ready.co/ready-x)); extension updated Dec 9, 2026 ([store](https://chromewebstore.google.com/detail/ready-x-starknet-wallet/dlcobpjiigpikoobohmabehhmhfoodbb)).
+- **Daimo:** the old app is shutting down ([README](https://github.com/daimo-eth/daimo#readme)); the company sells a stablecoin ramp ([daimo.com](https://daimo.com/)).
+- **Frame:** no longer maintained ([frame.sh](https://frame.sh/)), so it left the privacy "Best" list.
+- **Zeus:** local simulation per its [README](https://github.com/greekfetacheese/zeus#readme).
+- **Block:** ethereum.org reports that it has shut down ([pull request](https://github.com/ethereum/ethereum-org-website/pull/19495), 2026-10-15).
 
 ## Recheck log (2026-10-17)
 

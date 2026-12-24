@@ -10,19 +10,19 @@ Borrow against your crypto without selling it. **DeFi protocols** (Aave, Morpho,
 |--------|------|----------------|------------|------------|------|--------------------|--------------------|----------|-------|
 | [**Aave**](https://aave.com/) | DeFi pool | Ethereum, Base, OP Mainnet, Polygon, Avalanche and others | Listed assets, per market | USDC, GHO and other listed assets | Variable | ETH, Ethereum core market: 81% max, liquidation at 84% | Smart contract | Not named * | AAVE |
 | [**Morpho**](https://morpho.org/) | DeFi isolated markets | Ethereum, Base, Arbitrum, OP Mainnet, Unichain and others | One collateral asset per market | One loan asset per market | Variable ‡ | WBTC/USDC on Ethereum: liquidation at 86% | Smart contract | ? | MORPHO |
-| [**Spark**](https://spark.finance/) | DeFi pool | Ethereum, Gnosis | ETH, WBTC and other listed assets | Stablecoins supplied by Sky | ? | ETH, SparkLend Ethereum: 85% max, liquidation at 86% | Smart contract | Not named * | SPK |
-| [**Jupiter Lend**](https://jup.ag/lend) | DeFi pool | Solana | Listed assets, per market | ? | ? | Varies by market | Smart contract | ❌ | JUP |
+| [**Spark**](https://spark.finance/) | DeFi pool | Ethereum | ETH, WBTC and other listed assets | Stablecoins supplied by Sky | ? | ETH, SparkLend Ethereum: 85% max, liquidation at 86% | Smart contract | Not named * | SPK |
+| [**Jupiter Lend**](https://jup.ag/lend) | DeFi pool | Solana | SOL, liquid staking tokens, JLP, tokenized stocks, Bitcoin | Stablecoins and other assets | ? | Varies by market | Smart contract | ❌ | JUP |
 | [**Maple**](https://maple.finance/) | Institutional lender † | Ethereum, Solana and others | ? | ? | Fixed | Varies by loan | ? | ? | SYRUP |
-| [**Kamino**](https://kamino.com/) | DeFi pool | Solana | ? | ? | ? | Varies by market | ? | ? | ? |
+| [**Kamino**](https://kamino.com/) | DeFi pool | Solana | ? | ? | Variable, or fixed for a set term | Varies by market | ? | ? | KMNO |
 | [**Fluid**](https://fluid.io/) | DeFi pool | ? | ? | ? | ? | Varies by market | ? | ? | ? |
 | [**Compound**](https://www.compound.xyz/) | DeFi pool | Ethereum, Base, Arbitrum, OP Mainnet, Polygon and 5 more | Listed crypto assets, per market | One base asset per market (USDC on the first Ethereum market) | ? | Varies by market | Smart contract | ? | COMP |
 | [**Binance Loans**](https://www.binance.com/en/loan) | Exchange loan | Binance | ? | ? | Flexible (floating) or fixed term | ? | ? | ? | BNB |
-| [**Coinbase**](https://www.coinbase.com/loans) | Exchange loan, runs on Morpho (Base) § | US (not New York) | BTC (held as cbBTC) | USDC | Variable | Liquidation at 86% | Morpho smart contract | ✅ (not NY) | None |
+| [**Coinbase**](https://www.coinbase.com/loans) | Exchange loan, runs on Morpho (Base) § | US (all 50 states) | BTC (held as cbBTC), ETH, SOL and others (New York: BTC, ETH, SOL) | USDC | Variable, or fixed for a set term (fixed not yet in New York) | BTC market: liquidation at 86% | Morpho smart contract | ✅ (all 50 states; fewer options in New York) | None |
 | [**Figure**](https://www.figure.com/crypto-backed-loan/) | Lender | US | BTC, ETH, SOL | Cash or crypto | Fixed | Up to 75% at start | Qualified custodian, not rehypothecated | ✅ (most states) | None |
 | [**Kraken Borrow**](https://www.kraken.com/app/borrow) | Exchange loan | Kraken | BTC, ETH and other assets held on Kraken | ? | ? | ? | Kraken | ? | None |
 | [**Ledn**](https://ledn.io/bitcoin-backed-loans) | Lender | Depends on country, state or province | BTC | USD, USDC, USDT or local currency | ? | Typically 50% at start, liquidation at 80% | Ledn or partners ¶ | ✅ (some states) | None |
-| [**Nexo**](https://nexo.com/borrow) | Lender | Not in some jurisdictions | 100+ assets | ? | ? | BTC and ETH 50% max; USDT and USDC 90% | ? | ? | NEXO |
-| [**Strike**](https://strike.me/) | Lender | US (some states), EEA | BTC | Cash | ? | 50% at start, margin call at 70% (Strike's example) | The lender | ✅ (some states) | None |
+| [**Nexo**](https://nexo.com/borrow) | Lender | Not in some jurisdictions | 100+ assets | Cash in several currencies to a bank account, or USDT/USDC | ? | BTC and ETH 50% max; USDT and USDC 90% | ? | ? | NEXO |
+| [**Strike**](https://strike.me/) | Lender | US (some states), EEA | BTC | Cash | Fixed for the loan term; variable on the line of credit | 50% at start, margin call at 70% (Strike's example) | The lender | ✅ (some states) | None |
 
 ### Legend
 
@@ -39,7 +39,7 @@ Borrow against your crypto without selling it. **DeFi protocols** (Aave, Morpho,
 - \* Aave's terms bar sanctioned jurisdictions, and Spark's bar any place where using it is illegal or prohibited. Neither names the US. Check the app's own notices for where you live.
 - † Maple makes fixed-rate, overcollateralised loans to vetted institutional borrowers. Individuals use it to lend (supply), not to borrow.
 - ‡ Morpho markets use a variable rate. Morpho Midnight markets offer fixed-rate lending and borrowing.
-- § Coinbase converts your BTC to cbBTC and posts it to a Morpho market on Base. Coinbase's help pages could not be fetched directly on December 5, 2026; these values are from a search snippet and are unverified.
+- § Coinbase converts your BTC to cbBTC and posts it to a Morpho market on Base. Coinbase's help pages could not be fetched directly (403), so the conversion, loan asset and liquidation level are from a search snippet and unverified. State coverage and collateral are from [The Block](https://www.theblock.co/news/business/2026-11-17-coinbase-borrow-new-york-morpho-442842) (2026-11-17) and the fixed-rate option from [Morpho](https://morpho.org/blog/coinbase-launches-fixed-rate-crypto-backed-loans-powered-by-morpho-midnight), read 2026-12-24.
 - ¶ Ledn says collateral is never lent out but may be re-posted to an institutional USD funding partner or a Ledn-sponsored financing vehicle.
 - Ledn's minimum loan is $500. Strike's minimum in the EEA is €5,000.
 - Kraken's borrow page was not in English; terms not confirmed.
@@ -48,7 +48,7 @@ Borrow against your crypto without selling it. **DeFi protocols** (Aave, Morpho,
 
 - **Keep your keys:** a DeFi protocol (Aave, Morpho, Spark, Compound, Fluid, or Jupiter Lend and Kamino on Solana). You need a [self-custody wallet](./SOFTWARE_WALLETS.md), and you manage the loan yourself.
 - **Borrow against bitcoin for cash:** Ledn, Strike or Figure pay out cash; Coinbase pays out USDC. Each sets its own country and state rules.
-- **A fixed rate:** Figure, or Morpho Midnight in DeFi.
+- **A fixed rate:** Figure, Strike term loans or Coinbase (not yet in New York); Kamino or Morpho Midnight in DeFi.
 - **More room before liquidation:** borrow well under the maximum.
 
 The LTV column shows each lender's liquidation level where we could read it. On Aave, Morpho and Spark, a position past its liquidation threshold can be liquidated through the smart contract.
@@ -56,6 +56,8 @@ The LTV column shows each lender's liquidation level where we could read it. On 
 ## Sources
 
 Read December 5, 2026.
+
+**Fact check 2026-12-24** (read that day): [SparkLend Gnosis deprecation](https://docs.spark.finance/products/sparklend/gnosis-deprecation); [The Block on Coinbase in New York](https://www.theblock.co/news/business/2026-11-17-coinbase-borrow-new-york-morpho-442842); [Morpho on Coinbase fixed rates](https://morpho.org/blog/coinbase-launches-fixed-rate-crypto-backed-loans-powered-by-morpho-midnight); [Jupiter Lend](https://jup.ag/lend); Kamino [rates](https://docs.kamino.com/products/borrow/concepts.md) and [KMNO](https://docs.kamino.com/kmno.md); [Nexo borrow](https://nexo.com/borrow); [Strike loan terms](https://strike.me/faq/what-are-the-loan-rates-fees-and-terms/).
 
 - **Selection:** [DefiLlama lending category](https://defillama.com/protocols/lending) (ranked by amount borrowed; no DefiLlama figures are reproduced here); Google search suggestions (US, English).
 - **Aave:** [V3 overview](https://aave.com/docs/aave-v3/overview), [deployed addresses](https://aave.com/docs/resources/addresses), [terms](https://aave.com/terms-of-service); ETH market settings from the Aave V3 Ethereum data provider contract ([address book](https://github.com/bgd-labs/aave-address-book)).
