@@ -227,7 +227,7 @@ If no token is set, the script falls back to Atom feeds for last-commit dates an
 
 The tracked repos are discovered from `data/tables/HARDWARE_WALLETS.md`. The script only follows rows with a public GitHub firmware repo and dedupes shared repos such as the Trezor and BitBox product lines.
 
-**Closed Source / not firmware-tracked:** Ledger, NGRAVE, Ellipal, SafePal, SecuX, Tangem, BC Vault, GridPlus
+**Closed Source / not firmware-tracked:** Ledger, NGRAVE, Ellipal, SecuX, Tangem, BC Vault, GridPlus. SafePal and ERA publish partial firmware source and are not tracked either.
 
 ### `apply_activity.js` (Activity into the tables)
 

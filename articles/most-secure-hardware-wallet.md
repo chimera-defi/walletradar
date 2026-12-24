@@ -12,13 +12,13 @@ tags: ["hardware-wallet", "security", "cold-storage", "bitcoin"]
 
 ## Quick Answer
 
-**Keystone 3 Pro (92/100)** tops the Wallet Radar table. For Bitcoin-only buyers, the current ColdCard pick is the **Mk5 (86/100)**. It replaces the discontinued Mk4 (88/100). Keystone and ColdCard can sign offline via QR and MicroSD, respectively. **Trezor Safe 7 (78/100)** adds the Tropic01 + Optiga secure elements and fully open source firmware.
+**Keystone 3 Pro (92/100)** tops the Wallet Radar table. For Bitcoin-only buyers, the current ColdCard pick is the **Mk5 (85/100)**. It replaces the discontinued Mk4 (86/100). Keystone and ColdCard can sign offline via QR and MicroSD, respectively. **Trezor Safe 7 (78/100)** adds the Tropic01 + Optiga secure elements and fully open source firmware.
 
 **Security notice (2026-07-30):** ColdCard disclosed that Mk4/Mk5 firmware before 5.6.0 (Q before 1.5.0Q) used a software PRNG instead of the hardware TRNG during seed generation. Check your firmware version and seed origin (coinkite.com/historical-disclosures). The Mk4 is no longer listed at the Coinkite store.
 
 **Top 3 Most Secure:**
 1. **Keystone 3 Pro** (92) - Air-gap, multi-chain, QR code signing
-2. **ColdCard Mk5** (86) - Current Bitcoin-only buy, with air-gapped MicroSD signing (see July 2026 advisory)
+2. **ColdCard Mk5** (85) - Current Bitcoin-only buy, with air-gapped MicroSD signing (see July 2026 advisory)
 3. **Trezor Safe 7** (78) - Tropic01 + Optiga secure elements, full open source
 
 ---
@@ -68,14 +68,14 @@ tags: ["hardware-wallet", "security", "cold-storage", "bitcoin"]
 
 ---
 
-## #2: ColdCard Mk5 (86/100) for buyers, with Mk4 (88/100) as the legacy comparison
+## #2: ColdCard Mk5 (85/100) for buyers, with Mk4 (86/100) as the legacy comparison
 
 ### 🏆 ColdCard Isolation Features
 
-The feature breakdown below describes the older Mk4. For a new purchase, choose the [ColdCard Mk5](/wallets/hardware/coldcard-mk5) (86/100).
+The feature breakdown below describes the older Mk4. For a new purchase, choose the [ColdCard Mk5](/wallets/hardware/coldcard-mk5) (85/100).
 
 **Security Features:**
-- ✈️ **Full Air-Gap** - Never connects to computer/phone
+- ✈️ **Full Air-Gap** - Can sign without connecting to a computer or phone
 - 📎 **MicroSD Card Signing** - PSBT transactions
 - 💾 **Secure Element** - ATECC608A + Microchip SAM
 - 📖 **Fully Open Source** - Complete firmware transparency
@@ -85,7 +85,7 @@ The feature breakdown below describes the older Mk4. For a new purchase, choose 
 **Security Features in Detail:**
 
 1. **Air-Gap Isolation**
-   - NEVER connects via USB or Bluetooth
+   - Can sign with no USB or Bluetooth connection (the device also has USB-C and NFC)
    - Transactions signed via MicroSD card
 
 2. **Bitcoin-Only Focus**
@@ -114,7 +114,7 @@ The feature breakdown below describes the older Mk4. For a new purchase, choose 
 - Requires MicroSD card workflow
 - Steep learning curve
 
-**Verdict:** The Mk4 is no longer sold. For Bitcoin-only buyers who want offline signing and don't mind a slower workflow, choose the Mk5 (86/100).
+**Verdict:** The Mk4 is no longer sold. For Bitcoin-only buyers who want offline signing and don't mind a slower workflow, choose the Mk5 (85/100).
 
 [View ColdCard Mk4 Details →](/wallets/hardware/coldcard-mk4)
 
@@ -168,13 +168,13 @@ The feature breakdown below describes the older Mk4. For a new purchase, choose 
 
 ## Security Feature Comparison
 
-| Feature | Trezor Safe 7 (78) | ColdCard Mk5 (86) | Keystone 3 Pro (92) |
+| Feature | Trezor Safe 7 (78) | ColdCard Mk5 (85) | Keystone 3 Pro (92) |
 |---------|-------------------|-------------------|---------------------|
 | **Secure Element** | ✅ Tropic01 + Optiga | ✅ Dual SE | ✅ 3× SE (ATECC608B, DS28S60, MAX32520) |
 | **Open Source** | ✅ Fully | ✅ Fully | ✅ Fully |
 | **Air-Gap** | ❌ USB/Bluetooth | ✅ MicroSD | ✅ QR Code |
 | **Multi-Chain** | ✅ Multi-asset | ❌ Bitcoin only | ✅ BTC, ETH, SOL, etc. |
-| **Display** | ✅ Touch Color | LCD | ✅ Touch Color |
+| **Display** | ✅ Touch Color | OLED | ✅ Touch Color |
 | **Active Development** | ✅ Very active | ✅ Active | ✅ Active |
 | **Price** | ~$249 | ~$219 | ~$149 |
 
@@ -189,7 +189,7 @@ No single wallet wins for every threat model. Keystone 3 Pro leads the table at 
 **Different Security Models:**
 
 - **Trezor Safe 7:** Tropic01 + Optiga secure elements (post-quantum boot and updates)
-- **ColdCard Mk5 (86):** Current Bitcoin-only pick for air-gapped signing. The Mk4 is no longer sold.
+- **ColdCard Mk5 (85):** Current Bitcoin-only pick for air-gapped signing. The Mk4 is no longer sold.
 - **Keystone 3 Pro:** Best *balanced* security (air-gap + multi-chain)
 
 **Choose Based on Threat Model:**
@@ -204,7 +204,7 @@ No single wallet wins for every threat model. Keystone 3 Pro leads the table at 
 - Complete air-gap isolation
 
 ### Threat: Physical Theft
-**Option:** ColdCard Mk5 (86)
+**Option:** ColdCard Mk5 (85)
 - Dual secure elements
 
 ### Threat: Supply Chain Attack
@@ -218,11 +218,11 @@ No single wallet wins for every threat model. Keystone 3 Pro leads the table at 
 
 ### What is the most secure hardware wallet?
 
-Keystone 3 Pro (92/100) leads the Wallet Radar table. For a new Bitcoin-only device, choose the ColdCard Mk5 (86/100). The older Mk4 (88/100) is no longer sold. Trezor Safe 7 scores 78/100. Keystone has air-gap security with multi-chain support. ColdCard is Bitcoin-only and air-gapped (update to firmware 5.6.0 or later first). Trezor Safe 7 has the Tropic01 + Optiga secure elements.
+Keystone 3 Pro (92/100) leads the Wallet Radar table. For a new Bitcoin-only device, choose the ColdCard Mk5 (85/100). The older Mk4 (86/100) is no longer sold. Trezor Safe 7 scores 78/100. Keystone has air-gap security with multi-chain support. ColdCard is Bitcoin-only and air-gapped (update to firmware 5.6.0 or later first). Trezor Safe 7 has the Tropic01 + Optiga secure elements.
 
 ### Do I need air-gap for maximum security?
 
-Air-gap (ColdCard, Keystone) provides maximum security against malware by never connecting to internet-connected devices. Trezor Safe 7 has a Secure Element and open-source firmware. Air-gap is the most paranoid option, with slower UX.
+Air-gap (ColdCard, Keystone) provides maximum security against malware by signing without a connection to an internet-connected device. Trezor Safe 7 has a Secure Element and open-source firmware. Air-gap is the most paranoid option, with slower UX.
 
 ### What is a Secure Element and why does it matter?
 
@@ -250,7 +250,7 @@ Consider your holdings and how you use them when choosing a storage setup.
 
 ### Do I need multiple hardware wallets?
 
-Yes, for large holdings. Best practice: (1) Primary wallet for regular access, (2) Backup wallet for emergency recovery, (3) Different brand for supply chain diversification. Example: Trezor Safe 7 (primary) + ColdCard Mk5 (86, Bitcoin-only backup).
+Yes, for large holdings. Best practice: (1) Primary wallet for regular access, (2) Backup wallet for emergency recovery, (3) Different brand for supply chain diversification. Example: Trezor Safe 7 (primary) + ColdCard Mk5 (85, Bitcoin-only backup).
 
 ### What about DIY hardware wallets like SeedSigner?
 
@@ -263,7 +263,7 @@ DIY wallets (SeedSigner, Krux) lack Secure Elements, making them vulnerable to p
 ### 🔐 Maximum Paranoid Security (Bitcoin-only)
 
 ```
-Primary: ColdCard Mk5 (86, air-gap, Bitcoin-only)
+Primary: ColdCard Mk5 (85, air-gap, Bitcoin-only)
 Backup: Keystone 3 Pro (different vendor; multi-asset, not Bitcoin-only)
 Seed Storage: Steel plates (fireproof, waterproof)
 ```
@@ -290,7 +290,7 @@ The Safe 5 scores 78, the same as the Safe 7. For how it compares with OneKey's 
 
 ```
 Multi-Sig: 2-of-3 or 3-of-5
-Wallets: Trezor Safe 7 + ColdCard Mk5 (86) + Keystone 3 Pro
+Wallets: Trezor Safe 7 + ColdCard Mk5 (85) + Keystone 3 Pro
 Storage: Geographic distribution + fireproof safes
 ```
 
@@ -304,7 +304,7 @@ Storage: Geographic distribution + fireproof safes
 - Active development
 - Best for long-term security
 
-**Current Bitcoin-only pick:** ColdCard Mk5 (86/100)
+**Current Bitcoin-only pick:** ColdCard Mk5 (85/100)
 - Full air-gap isolation
 - Paranoid security features
 - Bitcoin-focused simplicity

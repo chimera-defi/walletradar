@@ -58,7 +58,7 @@ Each item below keeps its old value and carries a mark or a note in the data.
 ### Known blockers (cannot be verified from an agent)
 
 - Bot-protected pages: bitbox.swiss, getarculus.com, transak.com, coinbase.com, uphold.com, revolut.com and EtherFi return 403, 429 or a browser check. A headless Chromium pass resolves some; the rest need a human browser session.
-- Secondary-only facts: Gnosis Pay end date (the 2026-09-03 Gnosis Pay blog announces the consumer web app sunset with no date), Ready shutdown (ready.co does not mention it), Solflare pause detail, Ledger Global-e incident and BitBox Dixence update (not added).
+- Secondary-only facts: Gnosis Pay end date (the 2026-09-03 Gnosis Pay blog announces the consumer web app sunset with no date), Ready shutdown (ready.co does not mention it), Solflare pause detail, Ledger Global-e incident (added to the hardware incident table 2026-12-24, marked news) and BitBox Dixence update (not added).
 - Legacy score narratives in `data/tables/SOFTWARE_WALLETS_DETAILS.md` were removed in the docs cleanup. Table scores are the only scores.
 - Out-of-slice drift reported by the hardware pass: `data/merchant_pricing.json` (Ledger Nano S+ 59 vs 69, Jade 79 vs 67 list/sale, Bitkey 150 vs €230; resolved: `data/merchant_pricing.json` and `frontend/public/merchant-center.xml` now match) and `frontend/scripts/generate-og-images.js` hardware prices (resolved: the script now reads prices from `data/tables/HARDWARE_WALLETS.md`); OG PNGs need regenerating after the UI pass.
 

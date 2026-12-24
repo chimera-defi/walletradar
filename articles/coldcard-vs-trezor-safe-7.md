@@ -1,6 +1,6 @@
 ---
 title: "ColdCard Mk4 vs Trezor Safe 7: Bitcoin Air-Gap vs Multi-Chain"
-description: "Compare ColdCard Mk4 (88) and Trezor Safe 7 (78) for security, transparency, and use case fit. For new ColdCard purchases, choose the Mk5 (86). Includes the July 2026 seed-generation advisory."
+description: "Compare ColdCard Mk4 (86) and Trezor Safe 7 (78) for security, transparency, and use case fit. For new ColdCard purchases, choose the Mk5 (85). Includes the July 2026 seed-generation advisory."
 category: comparison
 lastUpdated: "2026-10-15"
 author: "Wallet Radar"
@@ -12,7 +12,7 @@ tags: ["comparison", "hardware-wallets", "bitcoin"]
 
 ## Quick Answer
 
-For a new Bitcoin-only air-gapped device, choose the **ColdCard Mk5 (86/100)**. The **Mk4 (88/100)** is no longer sold and is retained below for comparison. **Trezor Safe 7 (78/100)** suits users who want multi-chain support over USB-C/Bluetooth.
+For a new Bitcoin-only air-gapped device, choose the **ColdCard Mk5 (85/100)**. The **Mk4 (86/100)** is no longer sold and is retained below for comparison. **Trezor Safe 7 (78/100)** suits users who want multi-chain support over USB-C/Bluetooth.
 
 **Security notice (2026-07-30):** ColdCard published a seed-generation advisory. Mk4/Mk5 firmware before 5.6.0 and Q firmware before 1.5.0Q used a software PRNG instead of the hardware TRNG for seed generation. Updating firmware does not repair a weak seed. Check whether your seed was generated on an affected version. If it was, create a new seed on updated firmware and migrate your funds to it. Source: coinkite.com/historical-disclosures. The Mk4 is no longer listed at the Coinkite store. The Mk5 and Q replaced it.
 
@@ -23,8 +23,8 @@ For a new Bitcoin-only air-gapped device, choose the **ColdCard Mk5 (86/100)**. 
 | Wallet | Score | Best For |
 |--------|-------|----------|
 | **Trezor Safe 7** | 78 | Multi-chain, secure element |
-| **ColdCard Mk4** | **88** | Bitcoin-only, air-gap (no longer sold) |
-| **ColdCard Mk5** | **86** | Current Bitcoin-only, air-gap model |
+| **ColdCard Mk4** | **86** | Bitcoin-only, air-gap (no longer sold) |
+| **ColdCard Mk5** | **85** | Current Bitcoin-only, air-gap model |
 
 Source: `data/tables/HARDWARE_WALLETS.md`
 
@@ -73,7 +73,7 @@ Source: `data/tables/HARDWARE_WALLETS.md`
 
 ## Recommendations
 
-- **Bitcoin maximalists:** ColdCard Mk5 (86), the current model to buy
+- **Bitcoin maximalists:** ColdCard Mk5 (85), the current model to buy
 - **Most users:** Trezor Safe 7
 
 ---
