@@ -64,6 +64,32 @@ A perp DEX lets you trade perpetual futures from your own wallet, without a cent
 
 Perpetual futures use leverage. A position is closed automatically (liquidated) when its margin runs out.
 
+## Frequently Asked Questions
+
+### Which perp DEX has the most open interest?
+
+**Hyperliquid Core** has the most open interest in the table, at about **$5.40B** of the **$14.70B** tracked across 47 venues on December 5, 2026. **tradeXYZ** is second at about **$3.88B**.
+
+### Which perp DEXes charge 0% taker and maker fees?
+
+**Variational** charges 0% taker and maker. **Lighter** charges 0% on regular orders on its standard account, and **Paradex** charges 0% for Retail on both sides. Advanced orders and RFQ trades on Lighter pay 0.01%.
+
+### Which perp DEXes list stock or index perps?
+
+**tradeXYZ** and **Ondo Perps** list stock and index perps. tradeXYZ lists stocks, indices and commodities, not BTC.
+
+### Which perp DEXes run on Solana?
+
+**Pacifica** and **Phoenix** run on Solana. **Aster** and **GMX** also list Solana among other chains.
+
+### Can US users use these perp DEXes?
+
+**15 of the 20** venues bar US persons in their terms. None of the rest confirmed US access on the pages read.
+
+### Which perp DEXes have a live points programme?
+
+**Ondo Perps**, **Pacifica** and **Hibachi** have points live, with no token announced. Points programmes do not guarantee a token.
+
 ## Sources
 
 Read December 5, 2026 (fees, leverage, access, open interest) and December 6, 2026 (24h volume, airdrop). Open interest and 24h volume: [PerpDexList exchange board](https://perpdexlist.com/exchanges) and each venue page there.
