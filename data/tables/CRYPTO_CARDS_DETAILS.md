@@ -86,7 +86,6 @@ Hybrid products should be classified by the actual card spend path. If a product
 - **EtherFi Cash** - Non-custodial DeFi credit card
 - **Gemini Credit Card** - Traditional credit card with crypto rewards
 - **Nexo Card** - Crypto-backed credit line
-- **Tria Card** - Self-custodial Visa credit card (1,000+ cryptos)
 - **Avici Money** - Collateral-backed Visa credit card
 
 #### Debit Cards
@@ -104,7 +103,7 @@ Hybrid products should be classified by the actual card spend path. If a product
 - **Plutus Card** - UK debit card
 - **Swissborg Card** - EEA/UK/CH debit card
 - **Fold Card** - Bitcoin rewards debit card
-- **CoinJar Card** - Australia Bitcoin rewards card
+- **CoinJar Card** - Australia rewards points card
 - ~~**Kontigo Card**~~ - USDC neobank card (Discontinued Jan 2026)
 
 #### Prepaid Cards
@@ -115,6 +114,7 @@ Hybrid products should be classified by the actual card spend path. If a product
 - ~~**Spendly Card**~~ - Privacy-focused virtual prepaid cards (Discontinued; domain parked)
 - ~~**BitPay Card**~~ - Bitcoin prepaid card (Discontinued)
 - **Shakepay Card** - Canada Bitcoin rewards prepaid card
+- **Tria Card** - Self-custodial Visa prepaid card (1,000+ cryptos)
 
 ### By Reward Currency
 
@@ -665,7 +665,7 @@ The Uphold Card has been listed historically, but current card landing pages tim
 
 **Website:** [coinjar.com/au/card](https://www.coinjar.com/au/card)
 
-**Status:** ✅ Active (✅ Verified February 2026)
+**Status:** ⚠️ Verify
 
 **Overview:**
 The CoinJar Card is a crypto debit card for Australia. The official AU card page confirms no monthly fees and rewards points on spend.
@@ -693,12 +693,12 @@ The CoinJar Card is a crypto debit card for Australia. The official AU card page
 
 **Best For:**
 - Australian residents
-- Bitcoin-focused users
+- CoinJar account holders
 - Debit card users
 
 **Limitations:**
 - Australia only
-- Bitcoin rewards only
+- Rewards paid in points only
 - Debit card (no credit building)
 
 ---
@@ -779,7 +779,7 @@ The MetaMask Card is a self-custodial Mastercard debit card developed by MetaMas
 
 **Custody Model:** 🔐 Self-custody via smart contracts
 
-**Score: 77**
+**Score: 81**
 
 ---
 
@@ -881,7 +881,7 @@ Solflare Card is a virtual Visa card issued by Rain that spends USDC from your o
 
 **Custody Model:** 🔐 Self-custody (2-of-3 multisig)
 
-**Score: 62**
+**Score: 77**
 
 ---
 
@@ -1049,7 +1049,7 @@ Amp Pay Black Card is a Solana-powered crypto debit card for instant spending of
 
 **Website:** [payy.network](https://payy.network) or [docs.payy.network](https://docs.payy.network)
 
-**Status:** ✅ Active (Launched August 2025 by Polybase Labs)
+**Status:** ⚠️ Verify (launched August 2025 by Polybase Labs)
 
 **Overview:**
 Payy Card is the first non-custodial, privacy-preserving stablecoin Visa card. Built by a former Apple engineer, it uses zero-knowledge proofs so that spending does not reveal transaction data on public blockchains.
@@ -1138,7 +1138,7 @@ Tuyo Card is a self-custodial Visa prepaid card for spending USDC on the Base bl
 
 **Custody Model:** 🔐 Self-custody on Base
 
-**Score: 67**
+**Score: 72**
 
 ---
 
@@ -1302,7 +1302,7 @@ Avici is a self-custodial neobank with a collateral-backed Visa credit card. Use
 
 **Custody Model:** 🔐 Self-custody (smart contract collateral)
 
-**Score: 76**
+**Score: 71**
 
 ---
 
@@ -1469,7 +1469,7 @@ Active (✅) cards only, highest headline first.
 
 ### Base Cash Back Rates (No Staking)
 
-1. **Plutus Card** - 3%
+1. **Plutus Card** - 3% (card spending off since late 2025; relaunch not confirmed)
 2. **Coinbase Card** - TBD (not stated on issuer page)
 3. **Uphold Card** - 1% (up to 4% with higher tiers)
 4. **Gemini Card** - 1% (up to 4% categories)
@@ -1553,7 +1553,7 @@ See the Foreign Fee column in [CRYPTO_CARDS.md](./CRYPTO_CARDS.md) (FX Fee).
 - Wirex Card
 - Bleap (EEA, Mexico, Brazil, Colombia; listed for completeness)
 - Hi Card
-- KuCard (excludes US)
+- KuCard (EEA only; listed for completeness)
 - Revolut Crypto
 - RedotPay
 
@@ -1666,7 +1666,7 @@ See the Foreign Fee column in [CRYPTO_CARDS.md](./CRYPTO_CARDS.md) (FX Fee).
 - **Gemini Credit Card** - Traditional credit card reports to credit bureaus
 
 ### Best for High Cash Back (No Staking)
-- **Plutus Card** - 3% base (UK)
+- **Plutus Card** - 3% base (UK; card spending off, relaunch not confirmed)
 
 ### Best for Bitcoin Rewards
 - **Fold Card** - 0.25% base, up to 3% with Fold Reserve (US)
@@ -1675,12 +1675,11 @@ See the Foreign Fee column in [CRYPTO_CARDS.md](./CRYPTO_CARDS.md) (FX Fee).
 ### Best for Multi-Crypto Rewards
 - **Coinbase Card** - BTC, ETH, others (US)
 - **Gemini Card** - BTC or 50+ cryptos (US)
-- **Wirex Card** - Multi-crypto (Global)
 
 ### Best for No Staking Required
 - **Coinbase Card** - cash back TBD (US; not stated on issuer page)
 - **Gemini Card** - 1-4% (US)
-- **Plutus Card** - 3% (UK)
+- **Plutus Card** - 3% (UK; card spending off, relaunch not confirmed)
 - **Fold Card** - 0.25% base, up to 3% with Fold Reserve (US)
 
 ### Best for Staking Rewards
@@ -1689,16 +1688,16 @@ See the Foreign Fee column in [CRYPTO_CARDS.md](./CRYPTO_CARDS.md) (FX Fee).
 
 ### Best for EU/UK Users
 - **Nexo Card** - Crypto-backed credit (EU, UK)
-- **Plutus Card** - 3% PLU rewards (UK)
+- **Plutus Card** - 3% PLU rewards (UK; card spending off, relaunch not confirmed)
 - **Swissborg Card** - BORG rebate on exchange fees (EEA, UK, CH)
 
 ### Best for Global Users
 - **Crypto.com Visa** - Tiered rewards (Global)
-- **Wirex Card** - Multi-crypto (Global)
+- **Wirex Card** - USD cash rewards (Global)
 - **Uphold Card** - Multi-crypto (US/EU ⚠️ unverified)
 
 ### Best for Australia
-- **CoinJar Card** - 1% rewards points
+- **CoinJar Card** - 1% rewards points (current status not verified)
 - **Wayex (AU)** - prepaid Visa; recurring rewards TBD
 
 ---
@@ -1955,4 +1954,4 @@ Not added after primary-page check (2026-10-10), reason:
 
 ---
 
-*Key corrections: Ready Card 3% (not 10%), Binance 3% (not 8%), Crypto.com base 0%. Clarified card spend-path custody scoring.*
+*Key corrections: Ready Card 0% cash back, points only, Binance 3% (not 8%), Crypto.com base 0%. Clarified card spend-path custody scoring.*

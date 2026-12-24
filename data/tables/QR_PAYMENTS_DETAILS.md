@@ -15,7 +15,7 @@ Fees matter for merchant adoption.
 | Provider | Est. Processing Fee | Spread | Settlement | Notes |
 |----------|---------------------|--------|------------|-------|
 | **Flexa** | 1% | Low | Guaranteed | No chargebacks. [Flexa Payments](https://flexa.co/payments), read 2026-12-05 |
-| **NOWPayments** | 1% starting fee, "even smaller" at higher volume (nowpayments.io, 2026-10-15). Third-party reviews cite 0.5% for same-coin payments; not on the official pages fetched | Low | Same crypto | Non-custodial option |
+| **NOWPayments** | 1% starting fee, "even smaller" at higher volume (nowpayments.io, 2026-10-15). Third-party reviews cite 0.5% for same-coin payments; not on the official pages fetched | Low | Crypto or Fiat | Non-custodial option |
 | **Coinbase Commerce** | 1% UNVERIFIED (third-party only) | Low | Fiat or Crypto | Portal closure announced; current state not verified |
 | **BitPay** | 2% + 25¢ under $500k/month; 1.5% + 25¢ to $1M; 1% + 25¢ above (bitpay.com/pricing, 2026-10-15) | Low | Fiat (daily) or Crypto | Higher rates for high-risk industries |
 | **CoinGate** | 1% | Low | Fiat or Crypto | EU compliant. Verify on coingate.com |
@@ -94,7 +94,7 @@ Fees matter for merchant adoption.
 * **...to accept crypto at my retail store:**
     * 👉 **Flexa**. Integrates with existing POS systems, guaranteed settlement, no chargebacks.
 
-* **...the lowest fees and widest crypto support:**
+* **...the widest crypto support:**
     * 👉 **NOWPayments**. from 1%, 300+ cryptocurrencies, non-custodial option.
 
 * **...brand recognition and easy integration:**
@@ -266,7 +266,7 @@ The scoring system evaluates QR payment providers across multiple dimensions:
 
 ### Binance Pay
 - **Website:** [pay.binance.com](https://pay.binance.com/)
-- No gas fees on peer-to-peer transfers; merchant fee UNVERIFIED
+- No gas fees on peer-to-peer transfers; Mini Program merchants pay 1%; the ordinary checkout fee is not published
 - 100+ cryptocurrencies for merchant payments, 400+ for P2P
 - Binance ecosystem integration
 - QR code and customized checkout
@@ -291,7 +291,7 @@ The scoring system evaluates QR payment providers across multiple dimensions:
 - Instant local fiat settlement
 
 ### E-Commerce
-- **Recommended:** NOWPayments or Coinbase Commerce
+- **Recommended:** NOWPayments. Coinbase said the Commerce portal would close after March 31, 2026, so check its status first
 - Easy plugin integration
 - Wide crypto support
 - Good documentation
@@ -347,7 +347,7 @@ Read 2026-12-24:
 
 ---
 
-**Last Updated:** December 5, 2026
+**Last Updated:** December 24, 2026
 
 **Verification Notes:**
 - Re-checked 2026-10-15 from provider pages. UNVERIFIED items are listed in QR_PAYMENTS.md and below

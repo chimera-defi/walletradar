@@ -78,7 +78,7 @@ The table lists a smart contract for **Aave**, **Morpho**, **Spark**, **Jupiter 
 
 ### Which lenders accept BTC as collateral?
 
-**Coinbase** (held as cbBTC), **Figure**, **Kraken**, **Ledn** and **Strike** list BTC. In DeFi, **Jupiter Lend** lists Bitcoin, **Spark** lists WBTC and **Morpho** has a WBTC/USDC market.
+**Coinbase** (held as cbBTC), **Figure**, **Kraken**, **Ledn**, **Nexo** and **Strike** list BTC. In DeFi, **Jupiter Lend** lists Bitcoin, **Spark** lists WBTC and **Morpho** has a WBTC/USDC market.
 
 ### What are the loan-to-value (LTV) limits for Aave, Morpho and Spark?
 
@@ -107,6 +107,6 @@ Read December 5, 2026.
 - **Nexo:** [borrow](https://nexo.com/borrow).
 - **Strike:** [bitcoin-backed loans FAQ](https://strike.me/faq/what-are-bitcoin-backed-loans-wr/), [where loans are available](https://strike.me/faq/where-are-bitcoin-backed-loans-available).
 
-**Last Updated:** December 21, 2026
+**Last Updated:** December 24, 2026
 
 **Related:** See [Software Wallet Comparison](./SOFTWARE_WALLETS.md) for a wallet to use DeFi lending, and [Crypto On/Off-Ramp Comparison](./RAMPS.md) to turn a stablecoin loan into cash.

@@ -97,6 +97,6 @@ describe('getWalletStats', () => {
 describe('Last Updated extraction', () => {
   it('only reads it from a line of its own, not prose that mentions it', () => {
     expect(md.getDocumentBySlug('data-sources')?.lastUpdated).toBeUndefined();
-    expect(md.getDocumentBySlug('software-wallets')?.lastUpdated).toBe('December 5, 2026');
+    expect(md.getDocumentBySlug('software-wallets')?.lastUpdated).toBe('December 24, 2026');
   });
 });

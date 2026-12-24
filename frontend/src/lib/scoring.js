@@ -844,12 +844,12 @@ function computeCardScore(cells) {
 function parseRampCoverageScore(cell) {
   const text = String(cell || '').toLowerCase();
   const countries = extractInteger(text);
+  if (includesAny(text, ['us + select', 'select global'])) return 12;
   if (text.includes('global')) return 25;
   if ((countries || 0) >= 150) return 23;
   if ((countries || 0) >= 100) return 20;
   if ((countries || 0) >= 50) return 16;
   if ((countries || 0) >= 20) return 12;
-  if (includesAny(text, ['us + select', 'select global'])) return 12;
   return 8;
 }
 

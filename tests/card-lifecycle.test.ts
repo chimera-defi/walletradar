@@ -116,8 +116,12 @@ describe('real catalog after the 2026-12-11 audit', () => {
     // Fact check 2026-12-24: cells corrected against issuer pages, so these rows score from new inputs.
     const factCheck1224: Record<string, { score: number; rec: string; est?: unknown }> = {
       'ethena-pay': { score: 86, rec: 'recommended' },
+      'thorwallet': { score: 74, rec: 'recommended', est: { kind: 'uncomputable', reason: 'Cashback applies to a card tier that has not launched' } },
       'okx-card': { score: 84, rec: 'recommended' },
       'metamask-card': { score: 81, rec: 'recommended' },
+      'square-credit-card-bitcoin-rewards': { score: 58, rec: 'avoid' },
+      'gate-card-visa-intl': { score: 53, rec: 'avoid' },
+      'orbi-card': { score: 37, rec: 'avoid' },
       'plasma-one': { score: 62, rec: 'situational' },
       'avici-money': { score: 71, rec: 'recommended', est: { kind: 'range',  best: -24,  conservative: -102,  minRateUnstated: false,  oneOffExcluded: true } },
       'kraken-card': { score: 73, rec: 'recommended' },
