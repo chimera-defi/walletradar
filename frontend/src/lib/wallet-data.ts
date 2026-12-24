@@ -909,5 +909,6 @@ export function getHardwareWalletCompanies(): WalletCompany[] {
       walletCount: companyWallets.length,
       wallets: companyWallets
     };
-  }).sort((a, b) => b.aggregatedScore - a.aggregatedScore);
+  // Same tie order as scripts/sync_table_scores.js.
+  }).sort((a, b) => b.aggregatedScore - a.aggregatedScore || a.name.localeCompare(b.name));
 }
