@@ -28,4 +28,16 @@ describe('getArticleBySlug', () => {
     const { getArticleBySlug } = await loadArticles();
     expect(getArticleBySlug('/etc/passwd')).toBeNull();
   });
+
+  it('does not follow an articles/ symlink out of the tree', async () => {
+    const link = path.join(root, 'articles', 'sec-link-check.md');
+    const fs = await import('node:fs');
+    try {
+      fs.symlinkSync('/etc/passwd', link);
+      const { getArticleBySlug } = await loadArticles();
+      expect(getArticleBySlug('sec-link-check')).toBeNull();
+    } finally {
+      fs.rmSync(link, { force: true });
+    }
+  });
 });
