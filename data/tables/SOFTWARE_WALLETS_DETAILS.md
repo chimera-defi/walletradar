@@ -947,7 +947,7 @@ Changes to the tables in this pass, each with its source (read 2026-12-24 unless
 - **Taho:** ENS names in the send page ([source](https://raw.githubusercontent.com/tahowallet/extension/main/ui/pages/Send.tsx)); swap fees go to the community ([blog](https://blog.taho.xyz/introducing-tally-swaps/)).
 - **Zerion:** pre-signing simulation, not on every network ([help](https://help.zerion.io/en/articles/8245364-transaction-simulation)); Blockaid phishing checks ([help](https://help.zerion.io/en/articles/8361035-phishing-protection)).
 - **Status:** desktop downloads ([status.app](https://status.app/)).
-- **Exodus:** a third-party review reports that the browser extension stopped working on 1 October 2026 ([review](https://skrumble.com/crypto-wallets/exodus-review/), 2026-10-16).
+- **Exodus:** support for the Web3 Wallet browser extension ended on 1 October 2026 ([Exodus support](https://www.exodus.com/support/en/articles/8598807-support-for-exodus-web3-wallet-browser-extension-has-ended)).
 - **Sequence:** part of Polygon's Open Money Stack ([sequence.xyz](https://sequence.xyz/), [acquisition announcement](https://polygon.technology/blog/polygon-labs-to-acquire-coinme-and-sequence-to-offer-regulated-stablecoin-payments-in-the-u-s)).
 - **imToken:** app release on 2026-12-23, naming TRON and TON ([App Store data](https://itunes.apple.com/lookup?id=1384798940)); universal link domain connect.token.im ([docs](https://imtoken.gitbook.io/developers/products/universal-links)).
 - **PillarX:** the vendor says the wallet remains available until February 8, 2027, at 12:00 UTC; move assets out before then ([announcement](https://blog.pillarx.app/pillarx-wallet-closes-on-8-february-2027-what-you-need-to-know/), 2026-12-08).
