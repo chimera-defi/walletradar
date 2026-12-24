@@ -26,7 +26,7 @@ A perp DEX lets you trade perpetual futures from your own wallet, without a cent
 | [**GMX**](https://gmx.io/) | Arbitrum, Avalanche, MegaETH, Solana | Pool | 0.04–0.06% | 0.04–0.06% | Up to 100x | Multi-asset | ? | GMX | Token live | ~$23M | ~$203M |
 | [**dYdX**](https://www.dydx.xyz/) | Cosmos appchain | Order book | 0.05% | 0.01% | 50x | USDC | ❌ | DYDX | Token live | ~$16M | ~$29M |
 | [**Paradex**](https://paradex.trade/) | Starknet appchain | Order book + RFQ | 0% (Retail) | 0% (Retail) | 50x | USDC | ❌ | DIME | Token live (airdrop Mar 2026) | ~$14M | ~$7.1M |
-| [**Gains Network**](https://gains.trade/) (gTrade) | Arbitrum, Base, Polygon, MegaETH | Pool | 0.035% + spread | 0.035% + spread | 200x | USDC + other assets | ❌ | GNS | Token live | ~$2.1M | ~$49.6M |
+| [**Gains Network**](https://gains.trade/) (gTrade) | Arbitrum, Base, Polygon, MegaETH | Pool | 0.035% + spread | 0.035% + spread | 200x | USDC + other assets | ❌ | GAINS | Token live | ~$2.1M | ~$49.6M |
 | [**Hibachi**](https://hibachi.xyz/) | Deposits: Arbitrum, Base, Arc | Order book | 0.045% | 0% | ? ¶ | USDT, USDC | ❌ | Points | Points live | ~$0.6M | ~$0.96M |
 
 ### Legend
@@ -112,7 +112,7 @@ Read December 5, 2026 (fees, leverage, access, open interest) and December 6, 20
 - **GMX:** [fees](https://docs.gmx.io/docs/trading/fees). **Airdrop:** [docs](https://docs.gmx.io/) (GMX token live). **Chains:** [gmx.io](https://gmx.io/) (read 2026-12-24).
 - **dYdX:** [docs](https://docs.dydx.xyz/), [v4 terms](https://dydx.exchange/v4-terms); leverage from the indexer API. **Airdrop:** [rewards](https://docs.dydx.xyz/concepts/trading/rewards) (DYDX live).
 - **Paradex:** [trading fees](https://docs.paradex.trade/trading/trading-fees); leverage from the markets API; [terms](https://paradex.trade/terms-of-service), [collateral](https://docs.paradex.trade/risk/margin-system.md) (read 2026-12-24). **Airdrop:** [Chainwire, Jan 30, 2026](https://chainwire.org/2026/01/30/paradex-confirms-dime-tge-timeline-and-expands-airdrop-allocation-following-xp-season-2-conclusion/) (25% of DIME to XP holders; genesis airdrop reported for Mar 5, 2026).
-- **Gains Network:** [fees and spread](https://docs.gains.trade/gtrade-leveraged-trading/fees-and-spread), [restricted regions](https://docs.gains.trade/help/eligibility-and-restricted-regions). **Airdrop:** [docs](https://docs.gains.trade/) (GNS token live).
+- **Gains Network:** [fees and spread](https://docs.gains.trade/gtrade-leveraged-trading/fees-and-spread), [restricted regions](https://docs.gains.trade/help/eligibility-and-restricted-regions), [Gains overview](https://docs.gains.trade/what-is-gains-network/summary) (read 2026-12-24; $GAINS token live). **Airdrop:** [docs](https://docs.gains.trade/) ($GAINS token live).
 - **Hibachi:** [fees](https://docs.hibachi.xyz/hibachi-docs/trading/fees), [terms](https://hibachi.xyz/terms) (read 2026-12-24); leverage from the exchange-info API. **Airdrop:** [Perp DEX List](https://perpdexlist.xyz/) (pre-TGE, leaderboard active); ticker reports conflict.
 
 Thanks to [PerpDexList](https://perpdexlist.com/) for the venue list and live market data. For points and airdrop programs, see [Perp DEX List](https://perpdexlist.xyz/).
