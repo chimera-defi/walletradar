@@ -17,11 +17,10 @@ Last updated: 2026-10-18
 | Ledger Nano Gen5 | 179 | https://shop.ledger.com/products/ledger-nano-gen5 |
 | Ledger Flex | 249 | https://shop.ledger.com/products/ledger-flex |
 | Trezor Safe 3 | 59 | https://trezor.io/trezor-safe-3 |
-| OneKey Pro | 278 | https://onekey.so/products/onekey-pro-hardware-wallet/ |
 | OneKey Classic 1S | 99 | https://onekey.so/products/onekey-classic-1s-hardware-wallet/ |
 | OneKey Classic 1S Pure | 79 | https://onekey.so/products/onekey-classic-1s-hardware-wallet/#pure |
 | Blockstream Jade | 67 | https://store.blockstream.com/product/blockstream-jade/ |
-| Arculus | 59.76 (sale; list 99) | https://www.getarculus.com/products/arculus-cold-storage-wallet.html |
+| Arculus | 99 | https://www.getarculus.com/products/arculus-cold-storage-wallet.html |
 | Bitkey | 230 EUR | https://bitkey.world/ |
 
 ## Price checks on 2026-10-15
@@ -46,6 +45,11 @@ Last updated: 2026-10-18
 ## Price checks on 2026-10-18
 
 - Arculus Cold Storage Wallet added on 2026-10-18: `product:price:amount` 59.76 (sale; list price 99) read from the product page in headless Chromium.
+
+## Price checks on 2026-12-24
+
+- Arculus back to its list price of 99 USD (the 59.76 sale price is no longer used).
+- OneKey Pro removed: the table marks it discontinued, so it has no feed entry.
 
 ## Excluded from feed (no entry in `data/merchant_pricing.json`)
 
