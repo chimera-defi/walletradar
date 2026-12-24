@@ -66,7 +66,7 @@ A DeFi protocol lends from smart contracts, and you borrow from your own wallet 
 
 ### Which lenders hold collateral in a smart contract?
 
-**Aave**, **Morpho**, **Spark**, **Jupiter Lend** and **Compound** hold collateral in a smart contract. **Coinbase** runs its loan on a Morpho smart contract on Base.
+The table lists a smart contract for **Aave**, **Morpho**, **Spark**, **Jupiter Lend** and **Compound**. **Coinbase** runs its loan on a Morpho smart contract on Base. **Kamino** and **Fluid** are DeFi pools too, but we could not confirm where their collateral sits.
 
 ### Which crypto lenders are open to US users?
 
@@ -78,7 +78,7 @@ A DeFi protocol lends from smart contracts, and you borrow from your own wallet 
 
 ### Which lenders accept BTC as collateral?
 
-**Coinbase** accepts BTC held as cbBTC, and **Figure**, **Kraken**, **Ledn** and **Strike** list BTC as collateral.
+**Coinbase** (held as cbBTC), **Figure**, **Kraken**, **Ledn** and **Strike** list BTC. In DeFi, **Jupiter Lend** lists Bitcoin, **Spark** lists WBTC and **Morpho** has a WBTC/USDC market.
 
 ### What are the LTV limits for Aave, Morpho and Spark?
 

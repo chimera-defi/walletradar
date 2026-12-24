@@ -80,7 +80,7 @@ Perpetual futures use leverage. A position is closed automatically (liquidated) 
 
 ### Which perp DEXes run on Solana?
 
-**Pacifica**, **Phoenix** and **GMX** list Solana. GMX also lists Arbitrum, Avalanche and MegaETH.
+**Pacifica** and **Phoenix** run on Solana. **Aster** and **GMX** also list Solana among other chains.
 
 ### Can US users use these perp DEXes?
 
