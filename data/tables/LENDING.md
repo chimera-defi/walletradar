@@ -74,7 +74,7 @@ The table lists a smart contract for **Aave**, **Morpho**, **Spark**, **Jupiter 
 
 ### Which lenders offer a fixed rate?
 
-**Maple** and **Figure** list a fixed rate. **Kamino** and **Coinbase** list a fixed term option, though Coinbase's fixed option is not yet in New York. **Strike** term loans are fixed, while its line of credit is variable. **Morpho Midnight** markets offer fixed-rate lending and borrowing.
+**Maple** and **Figure** list a fixed rate. **Kamino**, **Binance Loans** and **Coinbase** list a fixed term option, though Coinbase's fixed option is not yet in New York. **Strike** term loans are fixed, while its line of credit is variable. **Morpho Midnight** markets offer fixed-rate lending and borrowing.
 
 ### Which lenders accept BTC as collateral?
 
