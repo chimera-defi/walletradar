@@ -490,7 +490,6 @@ export function WalletItemCard({
     <div
       className={cn(
         'p-3 sm:p-4 border rounded-lg transition-all animate-slide-up',
-        'max-lg:[&_[role=button]]:min-h-11 max-lg:[&_[role=button]]:items-center',
         isSelected ? 'border-primary bg-primary/5' : 'border-border hover:border-primary/50'
       )}
     >
