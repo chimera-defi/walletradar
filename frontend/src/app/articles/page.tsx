@@ -3,6 +3,7 @@ import { getAllArticles } from '@/lib/articles';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { ArticleCard } from '@/components/ArticleCard';
 import { brand, withBrand } from '@/lib/brand';
+import { generateBreadcrumbSchema, generateItemListSchema, serializeJsonLd } from '@/lib/seo';
 
 export const metadata: Metadata = {
   title: 'Articles',
@@ -63,8 +64,22 @@ export default function ArticlesPage() {
     </section>
   );
 
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { label: 'Home', href: '/' },
+    { label: 'Articles', href: '/articles' },
+  ], brand.baseUrl);
+  const itemListSchema = generateItemListSchema('Articles', [...comparisonArticles, ...guideArticles].map((a) => ({ name: a.title, href: `/articles/${a.slug}` })), brand.baseUrl);
+
   return (
     <div className="container mx-auto px-4 py-8 max-w-7xl">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(itemListSchema) }}
+      />
       <Breadcrumbs
         items={[
           { label: 'Home', href: '/' },
@@ -82,10 +97,10 @@ export default function ArticlesPage() {
       </div>
 
       {/* Comparison Articles */}
-      {comparisonArticles.length > 0 && renderArticleSection('Wallet Comparisons', comparisonArticles, 'mb-16')}
+      {comparisonArticles.length > 0 && renderArticleSection('Comparisons', comparisonArticles, 'mb-16')}
 
       {/* Guide Articles */}
-      {guideArticles.length > 0 && renderArticleSection('Wallet Guides', guideArticles)}
+      {guideArticles.length > 0 && renderArticleSection('Guides', guideArticles)}
 
       {/* No articles fallback */}
       {articles.length === 0 && (

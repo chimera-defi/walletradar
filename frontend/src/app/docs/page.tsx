@@ -3,6 +3,7 @@ import { getAllDocuments } from '@/lib/markdown';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { DocsContent } from './DocsContent';
 import { brand, withBrand } from '@/lib/brand';
+import { generateBreadcrumbSchema, generateItemListSchema, serializeJsonLd } from '@/lib/seo';
 
 export const metadata: Metadata = {
   title: 'Documentation',
@@ -45,8 +46,22 @@ export const metadata: Metadata = {
 export default function DocsPage() {
   const documents = getAllDocuments();
 
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { label: 'Home', href: '/' },
+    { label: 'Docs', href: '/docs' },
+  ], brand.baseUrl);
+  const itemListSchema = generateItemListSchema('Documentation', documents.map((d) => ({ name: d.title, href: `/docs/${d.slug}` })), brand.baseUrl);
+
   return (
     <div className="container mx-auto px-4 py-8 max-w-7xl">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(itemListSchema) }}
+      />
       <Breadcrumbs items={[{ label: 'Docs', href: '/docs' }]} />
 
       <header className="mb-8">

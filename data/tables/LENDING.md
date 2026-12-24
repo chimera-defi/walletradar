@@ -2,7 +2,12 @@
 
 Borrow against your crypto without selling it. **DeFi protocols** (Aave, Morpho, Spark and others) lend from smart contracts. You borrow from your own wallet. Your collateral sits in the contract rather than with a company. **Centralised lenders** (Coinbase, Ledn, Strike, Nexo and others) take your crypto as collateral and pay out cash or stablecoins. Either way, the loan can be liquidated and its collateral sold if the collateral falls too far in value. Each lender sets its own rules.
 
-> **How we chose these lenders:** the DeFi rows are the largest lending protocols by amount borrowed in [DefiLlama](https://defillama.com/protocols/lending)'s lending category on December 5, 2026, with versions of one brand merged. Of that top 10, Figure is listed with the centralised lenders below, since its loan is a consumer product. Fira is left out because its site did not state its collateral or terms. The centralised rows are lenders whose names appear in Google search suggestions for "crypto loans", "borrow against bitcoin" and "bitcoin backed loan" on the same day. Unless a note says otherwise, every fact below was read on December 5, 2026. Sources were the lender's own site, docs, terms, address registry or on-chain settings (links under [Sources](#sources)). This page has no scores and no paid placement. Row order: the DeFi rows come first, by amount borrowed on DefiLlama as read on December 21, 2026; the centralised lenders follow in alphabetical order.
+<details>
+<summary>How we chose these lenders (no scores, no paid placement)</summary>
+
+The DeFi rows are the largest lending protocols by amount borrowed in [DefiLlama](https://defillama.com/protocols/lending)'s lending category on December 5, 2026, with versions of one brand merged. Of that top 10, Figure is listed with the centralised lenders below, since its loan is a consumer product. Fira is left out because its site did not state its collateral or terms. The centralised rows are lenders whose names appear in Google search suggestions for "crypto loans", "borrow against bitcoin" and "bitcoin backed loan" on the same day. Unless a note says otherwise, every fact below was read on December 5, 2026. Sources were the lender's own site, docs, terms, address registry or on-chain settings (links under [Sources](#sources)). This page has no scores and no paid placement. Row order: the DeFi rows come first, by amount borrowed on DefiLlama as read on December 21, 2026; the centralised lenders follow in alphabetical order.
+
+</details>
 
 ## Complete Lending Comparison (15 lenders)
 

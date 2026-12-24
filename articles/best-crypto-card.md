@@ -17,7 +17,7 @@ tags: ["comparison", "crypto-cards", "spending"]
 - **Also self-custody:** **Solflare Card (77)**, not available in the US
 - **For a business:** **Meow Card (68)**, global; **Slash Platinum (60)** in the US
 
-Source: `data/tables/CRYPTO_CARDS.md`
+Source: [crypto card table](/docs/crypto-cards/)
 
 ---
 
@@ -35,7 +35,7 @@ Source: `data/tables/CRYPTO_CARDS.md`
 
 ## Pros & Cons
 
-**Non-custodial cards** (EtherFi, Plasma One, MetaMask Card)  
+**Non-custodial cards** (Ethena Pay, EtherFi, Plasma One, MetaMask Card)  
 - ✅ You control funds  
 - ✅ Lower exchange risk  
 - ⚠️ Availability depends on region
@@ -51,7 +51,7 @@ Check the status column before applying.
 
 ## Business Crypto Cards
 
-Three cards in the table are issued to companies, not people. All three are custodial (📋 CeFi) and charge no annual fee on the base plan.
+These three cards are issued to companies, not people. All three are custodial (📋 CeFi) and charge no annual fee on the base plan. Other cards in the table also support business accounts.
 
 | Card | Score | Region | Cash back | FX fee | Rewards |
 |------|-------|--------|-----------|--------|---------|
@@ -73,7 +73,7 @@ Source: [crypto card table](/docs/crypto-cards/), Biz column.
 Yes. Meow Card (68), Reap (60) and Slash Platinum (60) are business cards. See the section above.
 
 **Which card is best for the US?**  
-See `data/tables/CRYPTO_CARDS.md` for US-available options.
+See the Region column in the [crypto card table](/docs/crypto-cards/).
 
 **Is self-custody safer?**  
 Yes, you retain control of funds.

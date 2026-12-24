@@ -210,8 +210,9 @@ export default async function ArticlePage({ params: paramsPromise }: PageProps) 
 
             {/* Content */}
             <EnhancedMarkdownRenderer
-              content={article.content}
+              content={article.content.trimStart()}
               showExpandableSections={false}
+              skipFirstH1={true}
             />
 
             {/* Footer */}

@@ -1,5 +1,7 @@
 # About Wallet Radar
 
+[Mission](#our-mission) · [What we do](#what-we-do) · [Sources](#data-sources) · [Independence](#why-independence-matters) · [Status](#project-status) · [How to use](#how-to-use-wallet-radar) · [Disclaimer](#important-disclaimer) · [Questions](#common-questions)
+
 ## Our Mission
 
 Wallet Radar is an **independent, educational research platform**. It compares crypto access products, payment rails and blockchain tools.
@@ -12,7 +14,7 @@ No product provider, exchange or financial institution owns or controls us. We p
 - **Track development activity** - Monitor GitHub commits, releases, and maintenance frequency
 - **Review security** - Document audit status, security features, and architectural choices
 - **Evaluate user experience** - Assess developer tools, transaction simulation, and platform support
-- **Publish methodology** - Show all our scoring logic and data sources
+- **Publish methodology** - Show the scoring method and data sources. Perp DEXes, lenders, launchpads and prediction markets are unscored; QR payment scores are set by hand
 
 ## Data Sources
 
@@ -21,19 +23,18 @@ Our research draws from:
 - **GitHub API** - Repository activity, release frequency, open source status
 - **WalletBeat** - Wallet technical specifications and features
 - **Security audits** - Published audit reports from reputable firms
-- **Community research** - Verified data from wallet documentation
-- **Public sources and scripts** - Data is compiled from the sources above and checked with the scripts in `scripts/`
+- **Official vendor pages** - Prices, fees, licences and features, checked by hand
+- **DefiLlama** - Chain TVL; prediction market volumes, listing dates and latest raises
+- **PerpDexList** - Perp DEX venue list, open interest and 24h volume
+- **Our scripts** - Refresh GitHub activity and compute the software, hardware, card and ramp scores (`scripts/`)
 
 ## Why Independence Matters
-
-Our independence and disclosures:
 
 - **Independent scoring** - No provider can pay for rank, inclusion, or methodology changes
 - **Clear disclosures** - A link that can earn us a commission is marked "paid link" next to the link, and a paid placement is labelled "Sponsor"
 - **No pay-to-rank** - Commercial considerations must stay separate from research conclusions
 - **Source-available code** - View and audit our methodology on GitHub. Licensed under the [Business Source License 1.1](https://github.com/chimera-defi/walletradar/blob/main/LICENSE); not open source.
 - **Contributions** - Contribute corrections and improvements via public GitHub Issues
-- **Scoring** - All comparison metrics are documented, reproducible, and auditable
 - **Educational focus** - We explain *why* features matter as well as *what* is available
 - **No credential collection** - We never ask for passwords, seed phrases, or personal information
 
@@ -50,7 +51,7 @@ Wallet Radar is an active research project maintained by [Chimera DeFi](https://
 
 1. **Start with comparisons** - Browse [software wallets](/docs/software-wallets/), [hardware wallets](/docs/hardware-wallets/), or [crypto cards](/docs/crypto-cards/)
 2. **Use the explorer** - [Filter and compare side-by-side](/explore/) across wallets, cards, and ramps
-3. **Read the research** - Understand the methodology behind our scores
+3. **Read the method** - [How scores work](/docs/contributing)
 4. **Verify yourself** - All data sources are linked, so you can check them yourself
 
 ## Important Disclaimer
@@ -65,7 +66,7 @@ Wallet Radar is **educational research only**. We do NOT:
 - Ask for passwords, seed phrases, or private keys
 - Sell rankings or inclusion in our comparisons
 
-**What we count:** Google Analytics counts visits, outbound clicks and product link clicks (`product_click` events with the link's domain and placement), and sets cookies. We send no identifier of our own.
+**What we count:** Google Analytics counts visits, the page that sent you here, outbound clicks, shares and copied links. When you open a search result, it also gets your search words. Product link clicks are `product_click` events with the link's domain and placement. Google Analytics sets cookies. We send no identifier of our own.
 
 **Always verify important information directly with official sources** before making security-critical decisions with your cryptocurrency.
 
@@ -75,10 +76,10 @@ Wallet Radar is **educational research only**. We do NOT:
 A: No provider can pay for ranking or inclusion. Some "visit site" links may be affiliate links. If you buy or sign up through one, Wallet Radar may earn a commission at no extra cost to you. Each one is marked "paid link". Scores never use which links pay, and an automated test checks it.
 
 **Q: Why was I warned about phishing?**
-A: This is a false positive. Chrome's Safe Browsing uses heuristics that sometimes flag new educational sites about wallets and cryptocurrencies by mistake. It is NOT a security issue with our site. We do NOT phish for passwords, collect wallets or have login pages. See our [security information](/.well-known/security.txt) to verify.
+A: It is a false positive. Chrome's Safe Browsing sometimes flags new sites about crypto wallets by mistake. We have no login pages, wallet connections or password fields. Security contact: [security.txt](/.well-known/security.txt).
 
 **Q: Can I trust this data?**
-A: Our linked sources include official repositories, published research and community research. This is educational research, not financial advice. Verify critical information yourself.
+A: Our linked sources include official repositories, vendor pages and published research. This is educational research, not financial advice. Verify critical information yourself.
 
 **Q: How do I report an error?**
 A: [Open an issue on GitHub](https://github.com/chimera-defi/walletradar/issues) or [email us](mailto:chimera_deFi@protonmail.com).
