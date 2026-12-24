@@ -2,6 +2,10 @@
 
 Status changes, recommendation changes, data corrections and docs changes. Newest first within each section.
 
+## 2026-12-24
+
+- **New article: four newer comparisons.** Introduces the Perp DEX, Lending, Launchpad and Prediction Market tables. Added to `llms.txt`.
+
 ## 2026-12-23
 
 - Chain icons in the notes and legend tables show at their set size (14 or 20 px) instead of filling the column, and the TON, Sui and Aptos icons load again; the same-origin rule for `<source srcset>` now also covers comparison-table cells.
