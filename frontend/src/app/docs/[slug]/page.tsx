@@ -273,7 +273,7 @@ export default async function DocumentPage({ params: paramsPromise }: PageProps)
                 </>
               )}
               {/* A comparison table is scanned, not read, so it gets no reading time. */}
-              {!isTablePage && !hasWideTable && (
+              {!isTablePage && !hasWideTable && document.slug !== 'qr-payments' && (
                 <>
                   <span aria-hidden="true">•</span>
                   <span>{formatReadingTime(calculateReadingTime(fullContent))}</span>

@@ -130,7 +130,7 @@ function buildScoreDeltaVsNext(values: { score: number; name: string }[]) {
     }
 
     const delta = wallet.score - next.score;
-    const tone = delta > 0 ? 'text-green-700 dark:text-green-400' : delta < 0 ? 'text-red-500' : 'text-muted-foreground';
+    const tone = delta > 0 ? 'text-green-700 dark:text-green-400' : delta < 0 ? 'text-red-600 dark:text-red-400' : 'text-muted-foreground';
     const prefix = delta > 0 ? '+' : '';
 
     return (
@@ -187,13 +187,13 @@ function ComparisonRow({
               value === true ? (
                 <Check className="h-5 w-5 text-green-600 mx-auto" />
               ) : value === false ? (
-                <X className="h-5 w-5 text-red-500 mx-auto" />
+                <X className="h-5 w-5 text-red-600 dark:text-red-400 mx-auto" />
               ) : (
                 <Minus className="h-5 w-5 text-muted-foreground mx-auto" />
               )
             ) : typeof value === 'number' ? (
               <div>
-                <span className={cn('font-semibold', isMax && 'text-green-700 dark:text-green-400', isMin && 'text-red-500')}>
+                <span className={cn('font-semibold', isMax && 'text-green-700 dark:text-green-400', isMin && 'text-red-600 dark:text-red-400')}>
                   {value}
                 </span>
                 {isMax && <span className="block text-[10px] uppercase tracking-wide text-green-700 dark:text-green-400">★ Best</span>}
@@ -210,7 +210,7 @@ function ComparisonRow({
                 {value}
               </span>
             ) : value === 'avoid' || value === 'closed' || value === 'none' || value === 'inactive' ? (
-              <span className="inline-flex items-center gap-1 text-red-500">
+              <span className="inline-flex items-center gap-1 text-red-600 dark:text-red-400">
                 <X className="h-4 w-4" />
                 {value}
               </span>

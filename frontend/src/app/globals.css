@@ -205,7 +205,7 @@
 /* Status indicators */
 .prose-wallet td:has(✅),
 .prose-wallet td:has(🟢) {
-  @apply text-green-600 dark:text-green-400;
+  @apply text-green-700 dark:text-green-400;
 }
 
 .prose-wallet td:has(❌),
@@ -215,16 +215,16 @@
 
 .prose-wallet td:has(⚠️),
 .prose-wallet td:has(🟡) {
-  @apply text-yellow-600 dark:text-yellow-400;
+  @apply text-yellow-700 dark:text-yellow-400;
 }
 
 /* Keep Score column visually color-coded on markdown comparison pages. */
 .prose-wallet tbody tr:has(td:last-child:has(🟢)) td:nth-child(2) {
-  @apply text-green-600 dark:text-green-400 font-semibold;
+  @apply text-green-700 dark:text-green-400 font-semibold;
 }
 
 .prose-wallet tbody tr:has(td:last-child:has(🟡)) td:nth-child(2) {
-  @apply text-yellow-600 dark:text-yellow-400 font-semibold;
+  @apply text-yellow-700 dark:text-yellow-400 font-semibold;
 }
 
 .prose-wallet tbody tr:has(td:last-child:has(🔴)) td:nth-child(2) {
