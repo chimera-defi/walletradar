@@ -11,12 +11,16 @@ tags: ["guide", "hardware-wallets", "software-wallets", "setup"]
 
 ## Quick Answer
 
+For anyone setting up their first crypto wallet.
+
 1. Get the wallet from its official site or app store listing, or buy a hardware wallet from the maker.
 2. Create a new wallet and back up its recovery method. For a seed phrase, write it on paper, offline. Some wallets use a passkey or social login instead. Set that up before you deposit.
 3. Lock it with a PIN or biometrics.
 4. Send a small amount in, then out, before you move more.
 
 A hardware wallet keeps the keys on the device and suits savings. A software wallet is an app or browser extension and suits daily use. Many people use both. To pick one, see the [software wallet comparison](/docs/software-wallets/) and the [hardware wallet comparison](/docs/hardware-wallets/).
+
+**Contents:** [Hardware wallet](#hardware-wallet-setup) · [Software wallet](#software-wallet-setup) · [FAQ](#faq)
 
 ## Hardware Wallet Setup
 
@@ -59,8 +63,8 @@ A hardware wallet keeps the keys on the device and suits savings. A software wal
 - Use vendor website or verified app store listing.
 
 #### Step 2: Create a New Wallet
-- Generate a new seed.
-- Store it offline (no screenshots or cloud notes).
+- Seed phrase: generate a new one and store it offline (no screenshots or cloud notes).
+- Passkey or social login: set it up before you deposit.
 
 #### Step 3: Lock Down Access
 - Enable biometric lock or strong PIN.
@@ -72,7 +76,7 @@ A hardware wallet keeps the keys on the device and suits savings. A software wal
 
 #### Step 5: Test First
 - Send a small test transaction.
-- Confirm you can recover using the seed.
+- Confirm your recovery method works.
 
 ---
 
@@ -89,4 +93,4 @@ Yes, separate daily funds from long-term storage.
 
 **Can I set up a crypto wallet on Coinbase or Revolut?**
 
-A balance on the Coinbase exchange, or crypto in a Revolut account, is held for you, and you get no seed phrase. Coinbase Wallet is a separate self-custody wallet. To hold your own keys, set up a self-custody wallet as above and withdraw to its address. Send a small test withdrawal first.
+Not with a Coinbase exchange or Revolut account. That crypto is held for you, and you get no seed phrase. Coinbase Wallet is a separate self-custody wallet. To hold your own keys, set up a self-custody wallet as above and withdraw to its address. Send a small test withdrawal first.

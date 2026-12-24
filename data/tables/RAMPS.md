@@ -1,5 +1,12 @@
 # Crypto On/Off-Ramp Comparison (Crypto-Only)
 
+> **Pick by need**
+> - **Top score, buy and sell:** CoinGate (93), then BitPay (89).
+> - **Enterprise trust:** Stripe (88).
+> - **EU and L2-heavy consumer apps:** Ramp (87).
+> - **Users already on Coinbase:** Coinbase Pay (84).
+> - **US fraud controls over widest coverage:** Sardine (84).
+
 ## Complete Ramp Comparison
 
 | Provider | Score | Type | On-Ramp | Off-Ramp | Coverage | Fee Model | Min Fee | Dev UX | Status | Founded | Funding | Best For | Rec |
@@ -29,7 +36,7 @@
 
 > **‡ UNVERIFIED:** the cell was not confirmed from a primary source on 2026-10-15 (see [RAMPS_DETAILS.md](./RAMPS_DETAILS.md#verification-status-by-provider-2026-10-15)). It still feeds the generated score.
 
-> **Scoring note:** `Score` and `Rec` are generated from the visible columns above using `scripts/sync_table_scores.js` and methodology version `2026-04-visible-columns-v3`. Update the table inputs first, then resync the scores.
+> **Scoring:** `Score` and `Rec` come only from the columns above, with no manual adjustments (methodology `2026-04-visible-columns-v3`).
 
 ## Pros & Cons (Top Picks)
 
@@ -60,7 +67,7 @@
 | Symbol | Meaning |
 |--------|---------|
 | **Score** | 0-100 weighted score ([methodology](./RAMPS_DETAILS.md#scoring-methodology)) |
-| **Rec** | 🟢 Top half of active rows | 🟡 Middle quartile | 🔴 Bottom quartile / inactive |
+| **Rec** | 🟢 Top half of active rows · 🟡 Middle quartile · 🔴 Bottom quartile or inactive |
 
 **Ramp Details:**
 | Column | Values |
@@ -111,8 +118,6 @@
 ---
 
 ## Quick Summary
-
-> **TL;DR:** Use **Coinbase Pay** (84) when your users already have Coinbase accounts. Use **CoinGate** (93) or **BitPay** (89) for low-friction two-way coverage, and **Ramp** (87) for EU and L2-heavy consumer flows. Use **Stripe** (88) for enterprise trust, and **Sardine** (84) when US fraud controls matter more than the widest coverage.
 
 **Last Updated:** December 5, 2026 | [Scoring Methodology](./RAMPS_DETAILS.md#scoring-methodology) | [Integration Guides](./RAMPS_DETAILS.md#integration-guides)
 

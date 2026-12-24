@@ -77,7 +77,6 @@ Scores below are the generated scores from [SOFTWARE_WALLETS.md](./SOFTWARE_WALL
 - **Block**: abandoned; source-available, non-commercial licence.
 - **Frame**: deprecated per [Frame](https://frame.sh/) and the [floating/frame repository](https://github.com/floating/frame) is archived and read-only (both read 2026-12-05).
 - **Argent** (now Ready): inactive repo, Starknet-only desktop.
-- **imToken**: inactive (see Last Commit in the GitHub Metrics table).
 
 ### MetaMask: why it sits below Rabby
 
@@ -493,7 +492,7 @@ Detailed EIP support for developers building dApps:
 - **EIP-2612:** Permit extension for ERC-20 (gasless approvals)
 - **EIP-4337:** Account Abstraction (smart contract wallets, paymasters)
 - **EIP-5792:** Wallet Call API (`wallet_sendCalls` method for batch transactions, atomic operations)
-- **EIP-7702:** Set EOA account code (upgrade EOA to smart account temporarily)
+- **EIP-7702:** Set EOA account code (upgrade EOA to smart account)
 - **EIP-7730:** Structured Data Clear Signing Format. Proposed by Ledger, currently Draft status. Standardizes JSON format for clear-signing smart contract calls and typed messages. Designed for hardware wallets with limited screen space. **Wallet support status unknown**: too new for widespread adoption (as of Dec 2025)
 - **Typed Data:** eth_signTypedData version support (v4 is current standard)
 
@@ -528,7 +527,7 @@ Detailed EIP support for developers building dApps:
 
 ## 🔧 EIP-7702 Wallet Support (Pectra Upgrade)
 
-EIP-7702 lets an EOA (Externally Owned Account) temporarily delegate to smart contract code. That enables features such as batching, gas sponsorship and session keys without converting to a full smart contract wallet.
+EIP-7702 lets an EOA (Externally Owned Account) delegate to smart contract code. That enables features such as batching, gas sponsorship and session keys without converting to a full smart contract wallet.
 
 ### Wallets with EIP-7702 Support
 

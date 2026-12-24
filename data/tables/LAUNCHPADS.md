@@ -2,7 +2,12 @@
 
 Token launchpads provide tools to create and trade tokens. A **bonding curve** launchpad (pump.fun, Raydium LaunchLab, Flap) sells the token along a price curve. Once enough is sold it moves the liquidity to a DEX pool, which is called graduation. Newer launchpads (Pons v3, Montra, clanker) skip the curve and put the token in its own pool from the first block. All eight below can pay the creator a share of trading fees or a creator tax.
 
-> **How we chose these launchpads:** we started from the 12 largest protocols by fees earned over 30 days in [DefiLlama](https://defillama.com/protocols/launchpad)'s Launchpad category on December 5, 2026, with versions of one brand merged. Four are left out. For Ascend and Graphite we found no official site or docs we could read. BONK.fun's site and terms could not be read on December 5, 2026. We could not read Binance Alpha's official pages. Every fact below, chains included, was read from the launchpad's own docs, site or terms on December 5, 2026 (links under [Sources](#sources)). This page has no scores and no paid placement. Row order: 30-day fees on DefiLlama, highest first, as read on December 21, 2026.
+<details>
+<summary>How we chose these launchpads (no scores, no paid placement)</summary>
+
+We started from the 12 largest protocols by fees earned over 30 days in [DefiLlama](https://defillama.com/protocols/launchpad)'s Launchpad category on December 5, 2026, with versions of one brand merged. Four are left out. For Ascend and Graphite we found no official site or docs we could read. BONK.fun's site and terms could not be read on December 5, 2026. We could not read Binance Alpha's official pages. Every fact below, chains included, was read from the launchpad's own docs, site or terms on December 5, 2026 (links under [Sources](#sources)). This page has no scores and no paid placement. Row order: 30-day fees on DefiLlama, highest first, as read on December 21, 2026.
+
+</details>
 
 ## Complete Launchpad Comparison (8 launchpads)
 

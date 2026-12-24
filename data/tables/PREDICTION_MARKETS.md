@@ -1,6 +1,8 @@
 # Prediction Markets Comparison
 
-Prediction markets offer contracts on events. Manifold uses play money. The entries are unscored. Rows are ordered by 30-day volume, with venues that have no volume figure last.
+**Kalshi** leads on 30-day volume, at about $20.6B. **Polymarket** follows at about $2.25B (DefiLlama, 2026-12-21). Polymarket's international site bars US persons; polymarket.us is separate.
+
+Prediction markets offer contracts on events. Manifold uses play money. Venues are unscored and sorted by 30-day volume. Those without a figure come last.
 
 > Facts were read on December 10, 2026. Fees, access and availability can change. Check the linked sources and the terms for your location before using a venue. Unknown means the value is not verified from an official source.
 

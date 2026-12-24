@@ -49,6 +49,9 @@
 | [**Arculus**](https://www.getarculus.com/) | 39 | Private | ❌ | ❌ Closed | ✅ SE | None | ~$99 | NFC | 🔒 Private | 2000 | 🟢 CompoSecure | 🔴 |
 | [**BC Vault**](https://bc-vault.com/) | 30 | Private | ❌ | ❌ Closed | ❌ None | OLED | ~€160 | USB | 🔒 Private | 2014 | 🔴 Unknown | 🔴 |
 
+<details>
+<summary>Table footnotes: prices, sale prices, firmware activity and ERA Wallet checks</summary>
+
 *\* DIY wallets: the price varies with the components bought. Self-assembly required.*
 *‡ Price UNVERIFIED on 2026-10-17: ColdCard Mk4 is not sold any more (coldcard.com/mk4: "replaced by Mk5") and has no current price, so ~$160 is the previous value.*
 *Prices re-checked 2026-12-05 during Black Friday sales; list prices kept.*
@@ -58,6 +61,8 @@
 *Activity follows the linked firmware repo (default-branch commits; the weekly refresh sets the Activity and Last Commit cells). OneKey Classic 1S rows link the `firmware` repo, so they read Inactive even though the device is still sold. Discontinued devices (Passport Core, Ledger Nano S) are set to Inactive. OneKey Pro is labelled discontinued ([OneKey help](https://help.onekey.so/en/articles/17673493-onekey-product-lineup-what-s-currently-available), read 2026-12-24) but its Activity still follows the repo. SafePal firmware is partly open and not refresh-tracked, so its Activity was set by hand from the last commits (2026-10-12).*
 *† Bitkey publishes app, server, schematics and firmware code under MIT. Outside parties cannot build every firmware component, because the fingerprint matching library is proprietary.*
 *ERA Wallet was submitted by the vendor (HWLT FZE, Dubai) in PR #168. Maintainers checked each cell on 2026-11-19 against era-wallet.com, the [ERAWLT](https://github.com/ERAWLT) GitHub org and the [Keylabs audit](https://github.com/keylabsio/audits/blob/main/2024-12-ERA-WLT.pdf) (Dec 2024, retest notes updated Aug 2026). Store price $226, in stock. Signing is QR only (EIP-4527). NFC is used for the encrypted backup card and firmware updates. The site lists no USB, Bluetooth or Wi-Fi. Secure element: ATECC608C. The ERAWLT org README describes the e-ink display as having "simple touch controls". Open Source reads Partial: the firmware repos are source-available (Business Source License 1.1), and the README says some components are private and the code cannot be built independently. The weekly refresh tracks only fully open firmware, so Activity was set by hand from the last firmware commits (Nov 30 to Dec 1, 2025). Funding: the team (HWLT) received a $2M 1inch DAO grant in 2023 to build the 1inch Hardware Wallet ([forum](https://gov.1inch.network/t/1inch-hardware-wallet-production-completion/458)). In Oct 2024, the DAO voted to end the relationship and asked for the funds back ([1IP-62](https://gov.1inch.network/t/1ip-62-termination-of-relationship-with-hardware-wallet/578)). HWLT's [settlement proposal](https://gov.1inch.network/t/dispute-resolution-proposal-1inch-dao-and-hwlt/897) called for a phased code release. It passed a DAO vote on Mar 29, 2026 ([1IP-95](https://snapshot.org/#/1inch.eth/proposal/0x77e0951d6fd744306c8200786e73c656df358f842ae4e27554653e5d0c8ddee8)). The vendor also cites private investment, which has no public source.*
+
+</details>
 
 **Note:** ~~Strikethrough~~ marks discontinued or inactive wallets. Ledger Nano S was discontinued in 2022 ([end of life June 2022](https://shop.ledger.com/pages/ledger-os-and-device-apps-policy)). It has limited storage (2-3 apps max) compared to Nano S+. Foundation Passport Core (the original Passport) is discontinued, per a Foundation staff reply dated 2026-07-16. Passport Prime is its successor.
 
@@ -94,7 +99,7 @@
 | Symbol | Meaning |
 |--------|---------|
 | **Score** | 0-100 weighted score ([methodology](./HARDWARE_WALLETS_DETAILS.md#-scoring-methodology)) |
-| **Rec** | 🟢 Top half of active rows | 🟡 Middle quartile | 🔴 Bottom quartile / inactive |
+| **Rec** | 🟢 Top half of active rows · 🟡 Middle quartile · 🔴 Bottom quartile or inactive |
 
 **Security Features:**
 | Column | Values |
@@ -122,7 +127,7 @@
 
 > ⚠️ **Data Accuracy Note:** Prices, supported networks, and features change. Always verify on official manufacturer websites before purchasing.
 
-> **Scoring note:** `Score` and `Rec` are generated from the visible columns above using `scripts/sync_table_scores.js` and methodology version `2026-04-visible-columns-v3`. They should not be hand-edited.
+> **Scoring:** `Score` and `Rec` come only from the columns above, with no manual adjustments (methodology `2026-04-visible-columns-v3`).
 
 ---
 
@@ -147,7 +152,7 @@
 
 ### What is the best hardware wallet in 2026?
 
-**Keystone 3 Pro** (92) has the top overall score, but no one wallet wins for every use. It combines air-gapped signing, active firmware and wide multi-asset support. **ColdCard Mk4** (86), **Mk5** (85) and **Q** (82) are Bitcoin-first options. Coinkite disclosed on 2026-07-30 that seeds made on older firmware were exposed by a weak random generator, so check the security notice above. **Keycard Shell** (83), **Trezor Safe 7** (78) and **Blockstream Jade** (74) are strong alternatives for different threat models.
+**Keystone 3 Pro** (92) has the top overall score, but no one wallet wins for every use. It combines air-gapped signing, active firmware and wide multi-asset support. **ColdCard Mk5** (85) and **Q** (82) are Bitcoin-first options. The older **Mk4** (86) is no longer sold. Coinkite disclosed on 2026-07-30 that seeds made on older firmware were exposed by a weak random generator, so check the security notice above. **Keycard Shell** (83), **Trezor Safe 7** (78) and **Blockstream Jade** (74) are strong alternatives for different threat models.
 
 ### Why should I choose Trezor over Ledger?
 

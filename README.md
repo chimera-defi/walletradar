@@ -4,7 +4,7 @@
 
 # Wallet Radar
 
-**Independent research on wallets, cards, ramps, perp DEXes, crypto loans and token launchpads, for developers**
+**Independent research on wallets, cards, ramps, QR payments, perp DEXes, crypto loans, token launchpads and prediction markets, for developers**
 
 [![Commit Message Check](https://github.com/chimera-defi/walletradar/actions/workflows/commit-message-check.yml/badge.svg)](https://github.com/chimera-defi/walletradar/actions/workflows/commit-message-check.yml)
 [![PR Attribution Check](https://github.com/chimera-defi/walletradar/actions/workflows/pr-attribution-check.yml/badge.svg)](https://github.com/chimera-defi/walletradar/actions/workflows/pr-attribution-check.yml)
@@ -17,11 +17,13 @@
 
 ---
 
+[Categories](#what-we-compare) · [Features](#features) · [Get started](#get-started) · [Data sources](#data-sources) · [Docs](#documentation) · [License](#license)
+
 ## What is Wallet Radar?
 
 Wallet Radar compares crypto access products so a developer can pick one fast. It tracks **170 products** (software wallets, hardware wallets, crypto cards, on/off-ramps; the home page counts the same four tables) and scores each from columns you can see in the tables. QR payment providers are listed separately and are not in that count.
 
-The goal: find a MetaMask alternative with a mobile app and a browser extension, stable enough for daily development. Fewer releases per month means fewer surprise breaking changes.
+For software wallets, the goal is a MetaMask alternative with a mobile app and a browser extension, stable enough for daily development. Fewer releases per month means fewer surprise breaking changes.
 
 What you get:
 - **Scores you can reproduce.** The method is in [CONTRIBUTING.md](./CONTRIBUTING.md); `scripts/sync_table_scores.js` computes the software, hardware, cards and ramps tables (QR payments scores are hand-maintained).
@@ -46,7 +48,12 @@ What you get:
 
 Counts are table rows as of 2026-12-23, including discontinued and partial-data rows. QR payment providers are in [QR_PAYMENTS.md](./data/tables/QR_PAYMENTS.md).
 
-Note: the dataset files moved to `data/tables/` and ABOUT, DATA_SOURCES and GLOSSARY to `docs/site/` (MERCHANT_FEED to `docs/`), so GitHub deep links to their old root paths no longer resolve.
+<details>
+<summary>Old file links</summary>
+
+The dataset files moved to `data/tables/` and ABOUT, DATA_SOURCES and GLOSSARY to `docs/site/` (MERCHANT_FEED to `docs/`), so GitHub deep links to their old root paths no longer resolve.
+
+</details>
 
 ## Bot-protected sites
 

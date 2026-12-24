@@ -12,11 +12,15 @@ tags: ["comparison", "ethereum", "developer-tools", "web3"]
 
 ## Quick Answer
 
+For Ethereum developers choosing between Rabby and MetaMask.
+
 **Rabby Wallet (86/100) is better for developers** who prioritize security and stability. It has transaction simulation, scam detection, and a lower release cadence (~4 releases/month vs MetaMask's ~5/month). **MetaMask (80/100) is needed** for compatibility testing because of its dominant market share.
 
 **TL;DR:** Use Rabby for daily development. Keep MetaMask for compatibility testing.
 
 ---
+
+**Contents:** [Features](#feature-by-feature-comparison) · [When to use Rabby](#when-to-use-rabby-wallet) · [When to use MetaMask](#when-to-use-metamask) · [Using both](#the-hybrid-approach-recommended) · [Details](#detailed-comparison) · [FAQ](#frequently-asked-questions) · [Verdict](#conclusion-the-verdict)
 
 ## Feature-by-Feature Comparison
 
@@ -145,6 +149,9 @@ Daily Development:
 
 ## Detailed Comparison
 
+<details>
+<summary><b>Security and developer experience, row by row</b></summary>
+
 ### Security Features
 
 **Rabby Wins on Security:**
@@ -190,6 +197,8 @@ Daily Development:
 
 ---
 
+</details>
+
 ## Frequently Asked Questions
 
 ### Can I use both Rabby and MetaMask at the same time?
@@ -198,7 +207,7 @@ Yes. Both are browser extensions and can coexist. You select which wallet to use
 
 ### Will Rabby replace MetaMask?
 
-Unlikely in the near term. MetaMask has the widest ecosystem integration. Rabby is better for developers, but MetaMask is needed for compatibility testing. Use both.
+Unlikely soon. MetaMask has the widest ecosystem integration. Use both.
 
 ### Is Rabby compatible with MetaMask seed phrases?
 
@@ -222,7 +231,7 @@ Yes! Both implement the EIP-1193 Ethereum Provider API standard. Code that works
 
 ### Is transaction simulation really that important?
 
-Yes, extremely important. Transaction simulation prevents costly mistakes by showing you the exact outcome BEFORE you sign. In DeFi development, a single mistake can cost thousands of dollars.
+Yes. Transaction simulation shows the outcome before you sign, which prevents costly mistakes. In DeFi development, a single mistake can cost thousands of dollars.
 
 ### How often does Rabby break dApp compatibility?
 

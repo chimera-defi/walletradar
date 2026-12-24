@@ -1466,13 +1466,14 @@ Fetched 2026-12-22. Solayer Pay is a crypto-native Visa card that spends stablec
 
 Headline maximums. Many require staking or tiers, and several are unverified (see [CRYPTO_CARDS.md](./CRYPTO_CARDS.md) for current figures).
 
-1. **Wirex Card** - 0.5-8% (USD cashback by membership tier; per wirex.one)
-2. **Plasma One** - Up to 3% in XPL (1%, 2% and 3% tiers)
-3. **Gemini Card** - Up to 4%
-4. **Crypto.com Visa** - 0-4.5% by tier (issuer page, Oct 2026)
-5. **Ethena Pay** - 4-5% in AVAX, falling by monthly-spend band
-6. **Kast** - 1.5-3% by tier
-7. **Plutus Card** - 3% (PLU rewards)
+Active (✅) cards only, highest headline first.
+
+1. **Bleap** - up to 20% in listed categories, 1% base
+2. **ToonPay** - 1-15%, conditions apply
+3. **MEXC Global Card** - up to 10% in USDT, by tier
+4. **Wirex Card** - 0.5-8% in USD, by tier
+5. **Ethena Pay** - 4-5% in AVAX, falling by spend band
+6. **Solid** - up to 5%, by plan
 
 ### Base Cash Back Rates (No Staking)
 
