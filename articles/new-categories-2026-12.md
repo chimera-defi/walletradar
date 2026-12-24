@@ -12,12 +12,12 @@ tags: ["guide", "perp-dexes", "lending", "launchpads", "prediction-markets"]
 
 Wallet Radar now compares more than wallets, cards and ramps. These four tables link to their sources and have no scores.
 
-| Category | What it compares | Rows | Link |
-|----------|------------------|------|------|
-| Perp DEXes | Fees, BTC max leverage, chain, collateral, US access, token, open interest, 24h volume | 20 | [Perp DEX table](/docs/perp-dexes/) |
-| Crypto loans | Collateral, borrowed asset, rate type, LTV, custody, US access | 15 | [Lending table](/docs/lending/) |
-| Token launchpads | Chain, launch model, cost to create, trading fee, creator share, graduation | 8 | [Launchpad table](/docs/launchpads/) |
-| Prediction markets | Type, chain, collateral, US access, status, volume, latest raise | 8 | [Prediction market table](/docs/prediction-markets/) |
+| Category | What it compares | Rows |
+|----------|------------------|------|
+| [Perp DEXes](/docs/perp-dexes/) | Fees, BTC max leverage, chain, collateral, US access, token, open interest, 24h volume | 20 |
+| [Crypto loans](/docs/lending/) | Collateral, borrowed asset, rate type, LTV, custody, US access | 15 |
+| [Token launchpads](/docs/launchpads/) | Chain, launch model, cost to create, trading fee, creator share, graduation | 8 |
+| [Prediction markets](/docs/prediction-markets/) | Type, chain, collateral, US access, status, volume, latest raise | 8 |
 
 ---
 
