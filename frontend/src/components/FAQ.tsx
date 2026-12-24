@@ -225,7 +225,7 @@ export function FAQ() {
       </div>
 
       {/* Quick Links */}
-      <div className="mt-6 flex flex-wrap gap-4 text-sm">
+      <div className="mt-6 flex flex-wrap items-center gap-4 text-sm">
         <span className="text-muted-foreground">Still have questions?</span>
         <a
           href={appendUtm(brand.issuesUrl, 'faq')}

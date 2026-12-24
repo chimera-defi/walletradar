@@ -561,7 +561,7 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-wrap items-center gap-3">
               <Link
                 href="/docs/software-wallets"
                 className="inline-flex max-lg:min-h-11 items-center gap-2 text-sm font-medium text-sky-700 dark:text-sky-400 hover:text-primary hover:underline transition-colors"
