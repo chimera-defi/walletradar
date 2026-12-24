@@ -7,7 +7,7 @@
 > **TL;DR:** The generated snapshot below mirrors the main table's order and scores. Use it for the latest rankings. The sections after it explain security architecture, firmware transparency and tradeoffs.
 
 <!-- GENERATED_HARDWARE_SNAPSHOT_START -->
-> **Current generated snapshot:** Keystone 3 Pro (92, ✅ Active, 🟢), ColdCard Mk4 (86, ✅ Active, 🟢), ColdCard Mk5 (85, ✅ Active, 🟢), and Keycard Shell (83, ✅ Active, 🟢). Regenerated from [HARDWARE_WALLETS.md](./HARDWARE_WALLETS.md) by `scripts/sync_table_scores.js` using methodology `2026-04-visible-columns-v3`.
+> **Current generated snapshot:** Keystone 3 Pro (92, ✅ Active, 🟢), ColdCard Mk4 (86, ✅ Active, 🟢), ColdCard Mk5 (85, ✅ Active, 🟢), and Keycard Shell (84, ✅ Active, 🟢). Regenerated from [HARDWARE_WALLETS.md](./HARDWARE_WALLETS.md) by `scripts/sync_table_scores.js` using methodology `2026-04-visible-columns-v3`.
 
 ### Current Top Rows (generated)
 | Rank | Wallet | Score | Activity | Rec |
@@ -15,7 +15,7 @@
 | 1 | **Keystone 3 Pro** | 92 | ✅ Active | 🟢 |
 | 2 | **ColdCard Mk4** | 86 | ✅ Active | 🟢 |
 | 3 | **ColdCard Mk5** | 85 | ✅ Active | 🟢 |
-| 4 | **Keycard Shell** | 83 | ✅ Active | 🟢 |
+| 4 | **Keycard Shell** | 84 | ✅ Active | 🟢 |
 | 5 | **ColdCard Q** | 82 | ✅ Active | 🟢 |
 <!-- GENERATED_HARDWARE_SNAPSHOT_END -->
 
@@ -344,7 +344,7 @@ Derived from [HARDWARE_WALLETS.md](./HARDWARE_WALLETS.md) by `scripts/sync_table
 | **Keystone** | 92.0 | 1 | Keystone 3 Pro |
 | **Coldcard** | 84.3 | 3 | ColdCard Mk4, ColdCard Mk5, ColdCard Q |
 | **Trezor** | 77.7 | 3 | Trezor Safe 5, Trezor Safe 7, Trezor Safe 3 |
-| **Keycard** | 74.0 | 2 | Keycard Shell, Keycard |
+| **Keycard** | 74.5 | 2 | Keycard Shell, Keycard |
 | **BitBox** | 72.0 | 2 | BitBox02, BitBox02 Nova |
 | **Foundation** | 71.5 | 2 | Foundation Passport (Core), Foundation Passport Prime |
 | **SafePal** | 70.5 | 2 | SafePal S1, SafePal X1 |
