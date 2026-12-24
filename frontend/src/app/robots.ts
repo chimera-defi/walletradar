@@ -11,10 +11,7 @@ export default function robots(): MetadataRoute.Robots {
         allow: '/',
       },
     ],
-    sitemap: [
-      `${brand.baseUrl}/sitemap.xml`,
-      `${brand.baseUrl}/merchant-center.xml`,
-    ],
+    sitemap: `${brand.baseUrl}/sitemap.xml`,
     host: brand.baseUrl,
   };
 }

@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { ArrowRight, Shield } from 'lucide-react';
 import { getHardwareWalletCompanies } from '@/lib/wallet-data';
 import { brand, withBrand } from '@/lib/brand';
+import { generateBreadcrumbSchema, generateItemListSchema, serializeJsonLd } from '@/lib/seo';
 
 export const metadata: Metadata = {
   title: 'Hardware Wallet Companies',
@@ -37,8 +38,22 @@ export const metadata: Metadata = {
 export default function CompaniesPage() {
   const companies = getHardwareWalletCompanies();
 
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { label: 'Home', href: '/' },
+    { label: 'Hardware Wallet Companies', href: '/companies' },
+  ], brand.baseUrl);
+  const itemListSchema = generateItemListSchema('Hardware Wallet Companies', companies.map((c) => ({ name: c.name })), brand.baseUrl);
+
   return (
     <div className="container mx-auto px-4 py-8">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(itemListSchema) }}
+      />
       <div className="mb-8">
         <h1 className="text-3xl font-bold mb-2">Hardware Wallet Companies</h1>
         <p className="text-muted-foreground">

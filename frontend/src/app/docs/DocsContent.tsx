@@ -62,7 +62,7 @@ export function DocsContent({ documents }: DocsContentProps) {
           {groupedDocs.comparisons.length > 0 && (
             <section className="mb-12">
               <h2 className="text-2xl font-bold mb-6">
-                Wallet Comparisons
+                Comparisons
                 <span className="ml-2 text-sm font-normal text-muted-foreground">
                   ({groupedDocs.comparisons.length})
                 </span>

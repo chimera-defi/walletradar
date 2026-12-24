@@ -17,7 +17,7 @@ const BRAND_PRESETS: Record<string, BrandPreset> = {
     shortName: 'Wallet Radar',
     baseUrl: 'https://walletradar.org',
     defaultDescription:
-      'Independent comparison of crypto wallets, hardware wallets, cards and ramps for developers, with scoring, security audits, GitHub activity and developer experience data.',
+      'Compare crypto wallets, cards, ramps, perp DEXes, lending, launchpads and prediction markets, with linked sources and a published scoring method.',
     githubUrl: 'https://github.com/chimera-defi/walletradar',
     issuesUrl: 'https://github.com/chimera-defi/walletradar/issues',
     twitterUrl: 'https://x.com/chimeradefi',

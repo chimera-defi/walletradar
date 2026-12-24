@@ -50,8 +50,8 @@ const DOCUMENT_CONFIG: Record<string, Omit<MarkdownDocument, 'slug' | 'content'>
     order: 5,
   },
   'data/tables/PERP_DEXES.md': {
-    title: 'Crypto Perp List: 20 Perp DEXes Compared (Hyperliquid, Lighter, Aster, dYdX)',
-    description: 'Perpetual futures DEXes compared by taker and maker fees, open interest, 24h volume, airdrop status, max leverage, chain and US access: Hyperliquid, Lighter, Aster, dYdX and more.',
+    title: 'Crypto Perp List: 20 Perp DEXes (Hyperliquid, Lighter, Aster)',
+    description: 'Perp DEXes compared by taker and maker fees, open interest, 24h volume, airdrops, leverage, chain and US access: Hyperliquid, Lighter, Aster, dYdX and more.',
     category: 'comparison',
     order: 5.5,
   },
@@ -69,7 +69,7 @@ const DOCUMENT_CONFIG: Record<string, Omit<MarkdownDocument, 'slug' | 'content'>
   },
   'data/tables/PREDICTION_MARKETS.md': {
     title: 'Prediction Markets Comparison',
-    description: 'Prediction markets compared by type, chain, collateral, US access and status.',
+    description: 'Prediction markets compared by type, chain, collateral, US access and status: Kalshi, Polymarket, Opinion, Limitless and more.',
     category: 'comparison',
     order: 5.8,
   },
