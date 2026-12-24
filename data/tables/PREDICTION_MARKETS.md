@@ -23,4 +23,26 @@ Prediction markets offer contracts on events. Manifold uses play money. Venues a
 
 **Fact check 2026-12-24:** Kalshi says you can trade from many countries, subject to its member agreement ([help page](https://help.kalshi.com/en/articles/14026044-can-i-trade-on-kalshi-from-outside-the-united-states)).
 
+## Frequently Asked Questions
+
+### Which prediction market has the highest 30-day volume?
+
+**Kalshi** leads at about **$20.6B** in 30-day volume. **Polymarket** follows at about **$2.25B**, from DefiLlama as of 2026-12-21.
+
+### Which prediction markets run on-chain?
+
+**Polymarket** runs an on-chain order book on Polygon. **Opinion** is on-chain on BNB Chain, **Limitless** on Base, **Myriad** is an on-chain book and AMM, and **Azuro** is an on-chain protocol on EVM chains.
+
+### Can US users access Polymarket?
+
+The international Polymarket site bars US persons. polymarket.us is a separate US venue.
+
+### Which prediction market uses play money?
+
+**Manifold** uses Mana, which has no cash value.
+
+### What is the status of Azuro?
+
+**Azuro** is paused. Its 24h and 30d volume are both **$0**, and its all-time volume is about **$9.58M**.
+
 **Last Updated:** December 24, 2026

@@ -53,6 +53,32 @@ We started from the 12 largest protocols by fees earned over 30 days in [DefiLla
 
 Launching needs a self-custody wallet on that chain (see the [software wallet comparison](/docs/software-wallets/)). The launch steps are in each launchpad's own guide: [Raydium LaunchLab](https://docs.raydium.io/user-flows/creating-a-launchlab-token), [Montra](https://montramarkets.xyz/docs/launching), [Meteora DBC](https://docs.meteora.ag/core-products/dbc/launch-configurations), and the docs linked under Sources for the rest.
 
+## Frequently Asked Questions
+
+### What is a bonding curve launchpad?
+
+A bonding curve launchpad sells the token along a price curve until graduation. Graduation moves the liquidity to a DEX pool.
+
+### Which launchpads run on Solana?
+
+**Meteora DBC**, **pump.fun**, **Raydium LaunchLab** and **StonkFun** run on Solana.
+
+### Which launchpads put the token in its own pool from the first block?
+
+**Pons** in v3, **Montra** and **clanker** launch straight into their own pool from the first block. **Flap** offers a bonding curve or a straight-to-pool launch.
+
+### What is pump.fun's trading fee?
+
+pump.fun charges **1.25%** on the curve, plus app and launch-block fees. The creator gets **0.30%** of each curve trade.
+
+### Which launchpads have no graduation step?
+
+**Montra**, **Pons** in v3 and **clanker** list no graduation step.
+
+### How much does it cost to create a token on pump.fun?
+
+pump.fun charges no platform fee. You pay the Solana network fee and the deposit.
+
 ## Sources
 
 Read December 5, 2026.
