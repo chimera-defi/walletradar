@@ -1796,7 +1796,7 @@ Retrieved 2026-10-10 from issuer pages unless marked *(secondary)*. Page text wa
 | Meow | Cashback | up to 2% | up to 1.5% | Issuer is Lead Bank (not CFSB) |
 | Solflare | Status | ✅ | ⚠️ | Cards paused pending new issuer |
 | OKX Card | Custody / Cashback | 🔐 Self / TBD | 🏦 Exch / 2-10% | OKX Pay holds the balance per the card page; OKX's explainer is ambiguous (also says funds stay in wallet), operator ruling: Exch |
-| Slash | Cashback | up to 2% | Up to 2% | Pricing page shows Up to 2% for both Free and Pro (read 2026-12-24) |
+| Slash | Cashback | 1.5-2% | Up to 2% | Pricing page shows Up to 2% for both Free and Pro (read 2026-12-24); Slash Rewards Terms (effective 2025-10-13) still list Free 1.5% / Pro 2% tier rates |
 | CoinJar | Custody / Rewards | 🏦 Exch / BTC | 📋 CeFi / Points | Prepaid Mastercard via EML |
 | Kraken | Status / Cashback / FX | ⚠️ TBD / TBD | ✅ / 0.5-2% / 0-1% | Tiered by balance; Lead Bank (US) |
 | Swissborg | Rewards / Status | CHSB, ⚠️ | BORG, ⚠️ | Card exists; only /card 404s |
