@@ -3,7 +3,7 @@
   "note": "Explicit US jurisdiction status per card id, from the CRYPTO_CARDS.md Region column, US-Available Cards note and card details. statuses: supported (new US applicants), excluded (explicitly not offered to US), paused (US signups explicitly paused), unknown (not confirmed; never eligible). Absent or unknown is not eligible.",
   "cards": {
     "ethena-pay": {
-      "US": "excluded"
+      "US": "supported"
     },
     "bleap": {
       "US": "excluded"
@@ -27,7 +27,7 @@
       "US": "excluded"
     },
     "avici-money": {
-      "US": "unknown"
+      "US": "supported"
     },
     "bitget-wallet-card": {
       "US": "excluded"
@@ -135,7 +135,7 @@
       "US": "unknown"
     },
     "bitpay-card": {
-      "US": "unknown"
+      "US": "excluded"
     },
     "wayex-usd": {
       "US": "supported"
@@ -159,7 +159,7 @@
       "US": "unknown"
     },
     "oobit": {
-      "US": "unknown"
+      "US": "supported"
     },
     "pionex-card": {
       "US": "unknown"
@@ -180,7 +180,7 @@
       "US": "excluded"
     },
     "ready-card": {
-      "US": "excluded"
+      "US": "supported"
     },
     "phantom-cash-card": {
       "US": "supported"

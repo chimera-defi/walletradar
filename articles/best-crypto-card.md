@@ -1,6 +1,6 @@
 ---
 title: "Best Crypto Card in 2026"
-description: "Wallet Radar picks for crypto cards: Ethena Pay (84), EtherFi Cash (83), Plasma One (77), and MetaMask Card (77) lead the self-custody options. Business cards: Meow (68), Reap (60), Slash (60)."
+description: "Wallet Radar picks for crypto cards: Ethena Pay (86), EtherFi Cash (83), MetaMask Card (81), and Solflare Card (77) lead the self-custody options. Business cards: Meow (68), Reap (60), Slash (60)."
 category: comparison
 lastUpdated: "2026-12-22"
 author: "Wallet Radar"
@@ -11,10 +11,10 @@ tags: ["comparison", "crypto-cards", "spending"]
 
 ## Quick Answer
 
-- **Best overall:** **Ethena Pay (84)**, non-US, AVAX cashback, collateral can be liquidated
+- **Best overall:** **Ethena Pay (86)**, listed jurisdictions plus 31 US states, AVAX cashback, collateral can be liquidated
 - **Second-best self-custody card:** **EtherFi Cash (83)**, Core cashback in ETHFI
-- **Best self-custody alternative:** **Plasma One (77)**
-- **Self-custody, US signups paused:** **MetaMask Card (77)**
+- **Best self-custody alternative:** **MetaMask Card (81)**, US signups paused
+- **Also self-custody:** **Solflare Card (77)**, not available in the US
 - **For a business:** **Meow Card (68)**, global; **Slash Platinum (60)** in the US
 
 Source: `data/tables/CRYPTO_CARDS.md`
@@ -25,10 +25,10 @@ Source: `data/tables/CRYPTO_CARDS.md`
 
 | Card | Score | Notes |
 |------|-------|------|
-| **Ethena Pay** | **84** | Non-US, 4-5% in AVAX, Visa |
+| **Ethena Pay** | **86** | 4-5% in AVAX, Visa; 31 US states among listed regions |
 | **EtherFi Cash** | 83 | Non-custodial, strong rewards |
-| **Plasma One** | 77 | Self-custody spend path, up to 3% in XPL |
-| **MetaMask Card** | 77 | Self-custody option, US signups paused |
+| **MetaMask Card** | 81 | Self-custody option, US signups paused |
+| **Solflare Card** | 77 | Self-custody USDC spending, not in the US |
 | **Coinbase Card** | 64 | US-focused, custodial |
 
 ---
@@ -40,8 +40,7 @@ Source: `data/tables/CRYPTO_CARDS.md`
 - ✅ Lower exchange risk  
 - ⚠️ Availability depends on region
 
-**Card closures and pauses in 2026:** Ready (issuer Kulipa wound down, late July), Cypher (service ended 2026-09-06), Gnosis Pay (legacy card stopped 20 December 2026; partner apps issue their own cards), 1inch (programme discontinued; contact Crypto Life about an existing card), Solflare (paused as of the October check)
-
+**Card closures and pauses in 2026:** Ready (the Kulipa-issued EU/UK card ended in late July; community cards relaunched on Base), BitPay (discontinued, per secondary news), Cypher (service ended 2026-09-06), Gnosis Pay (legacy card stopped 20 December 2026; partner apps issue their own cards), 1inch (programme discontinued; contact Crypto Life about an existing card)
 Check the status column before applying.
 
 **Custodial cards** (Coinbase, Gemini)  

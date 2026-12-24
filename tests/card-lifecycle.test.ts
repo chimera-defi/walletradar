@@ -113,18 +113,45 @@ describe('real catalog after the 2026-12-11 audit', () => {
       'wirex-card': { score: 80, rec: 'recommended', est: { kind: 'uncomputable', reason: 'Cashback caps or tier requirements are incomplete' } },
       'gemini-card': { score: 79, rec: 'recommended', est: { kind: 'range', best: 228, conservative: 120, minRateUnstated: false, oneOffExcluded: false } },
     };
-    const bandMoves: Record<string, string> = { 'coinbase-card': 'recommended', 'bitpay-card': 'avoid' };
+    // Fact check 2026-12-24: cells corrected against issuer pages, so these rows score from new inputs.
+    const factCheck1224: Record<string, { score: number; rec: string; est?: unknown }> = {
+      'ethena-pay': { score: 86, rec: 'recommended' },
+      'okx-card': { score: 84, rec: 'recommended' },
+      'metamask-card': { score: 81, rec: 'recommended' },
+      'plasma-one': { score: 62, rec: 'situational' },
+      'avici-money': { score: 71, rec: 'recommended', est: { kind: 'range',  best: -24,  conservative: -102,  minRateUnstated: false,  oneOffExcluded: true } },
+      'kraken-card': { score: 73, rec: 'recommended' },
+      'crypto-com-visa': { score: 69, rec: 'recommended' },
+      'tuyo': { score: 72, rec: 'recommended' },
+      'coca': { score: 68, rec: 'recommended', est: { kind: 'uncomputable',  reason: 'Cashback caps or tier requirements are incomplete' } },
+      'coinbase-card': { score: 64, rec: 'situational' },
+      'bybit-card': { score: 79, rec: 'recommended', est: { kind: 'uncomputable',  reason: 'FX fee is TBD or not a plain rate' } },
+      'plutus-card': { score: 59, rec: 'avoid' },
+      'shakepay-card': { score: 63, rec: 'situational', est: { kind: 'range',  best: 180,  conservative: -12,  minRateUnstated: false,  oneOffExcluded: false } },
+      'uphold-card': { score: 63, rec: 'situational' },
+      'solflare-card': { score: 77, rec: 'recommended' },
+      'binance-card': { score: 60, rec: 'avoid' },
+      'fold-card': { score: 66, rec: 'recommended', est: { kind: 'uncomputable',  reason: 'Cashback caps or tier requirements are incomplete' } },
+      'bitpay-card': { score: 21, rec: 'avoid', est: { kind: 'none',  reason: 'Discontinued' } },
+      'swissborg-card': { score: 63, rec: 'situational' },
+      'oobit': { score: 76, rec: 'recommended', est: { kind: 'uncomputable',  reason: 'FX fee is TBD or not a plain rate' } },
+      'xplace-platinum': { score: 57, rec: 'avoid', est: { kind: 'range',  best: -759,  conservative: -759,  minRateUnstated: false,  oneOffExcluded: false } },
+      'deblock': { score: 47, rec: 'avoid', est: { kind: 'uncomputable',  reason: 'Annual fee is TBD or not in USD' } },
+      'ready-card': { score: 70, rec: 'recommended', est: { kind: 'range',  best: 0,  conservative: 0,  minRateUnstated: false,  oneOffExcluded: false } },
+    };
+    const bandMoves: Record<string, string> = { 'coinbase-card': 'situational', 'bitpay-card': 'avoid' };
     for (const old of baseline) {
       if (audited.has(old.id)) continue;
       const now = cards.find((c) => c.id === old.id)!;
-      const expected = scoringUpdates[old.id];
+      const expected = factCheck1224[old.id] ?? scoringUpdates[old.id];
       expect(now.score, old.id).toBe(expected?.score ?? old.score);
-      // PR #267 pairs MetaMask's annual fee with its matching reward tier; the metal card also caps 3% at the first $10,000/yr.
+      // PR #267 pairs MetaMask's annual fee with its matching reward tier; new users now only get the free 1% virtual card.
       // Rows whose short cells omitted documented conditions are uncomputable.
       const blocked: Record<string, string> = Object.fromEntries(['ethena-pay', 'bleap', 'plasma-one', 'bitget-wallet-card', 'kraken-card', 'plutus-card', 'binance-card'].map(id => [id, 'Cashback caps or tier requirements are incomplete']));
-      blocked['lava-card'] = 'Base rate not verified';
+      blocked['lava-card'] = 'Base rate differs for US and non-US users';
+      blocked['plutus-card'] = 'Annual fee is TBD or not in USD';
       const est = old.id === 'metamask-card'
-        ? { ...(old.est as object), best: 121, conservative: 120 }
+        ? { ...(old.est as object), best: 120, conservative: 120 }
         : blocked[old.id]
           ? { kind: 'uncomputable', reason: blocked[old.id] }
           : expected?.est ?? old.est;
