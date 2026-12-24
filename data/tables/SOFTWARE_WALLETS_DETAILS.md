@@ -76,7 +76,7 @@ Scores below are the generated scores from [SOFTWARE_WALLETS.md](./SOFTWARE_WALL
 
 - **Block**: shut down per [ethereum.org](https://github.com/ethereum/ethereum-org-website/pull/19495) (Oct 15, 2026), and blockwallet.io no longer resolves; source-available, non-commercial licence.
 - **Frame**: deprecated per [Frame](https://frame.sh/) and the [floating/frame repository](https://github.com/floating/frame) is archived and read-only (both read 2026-12-05).
-- **Argent** (now Ready): public argent-x repo inactive since Mar 2025, but the Starknet-only Ready X extension is still updated (Dec 9, 2026). The main Ready app is now a community spending app on Base.
+- **Argent** (now Ready): public argent-x repo inactive since Mar 2025, but the Starknet-only Ready X extension is still updated (Dec 9, 2026). The main Ready app is now a community spending app.
 
 ### MetaMask: why it is not the daily development pick
 
@@ -445,7 +445,7 @@ See [Hardware Wallet Comparison](./HARDWARE_WALLETS.md) for detailed hardware wa
 | **Safe** | N/A | N/A | N/A | ✅ | ❌ | Mobile + web app (WalletConnect) |
 | **Ledger Live** | N/A | N/A | N/A | ✅ | ❌ | Mobile/desktop app (WalletConnect) |
 | **MEW** | N/A | N/A | N/A | ✅ | ✅ (mobile) | Web + mobile (WalletConnect) |
-| **Uniswap** | ✅ | TBD | ✅ | ✅ | ✅ | Extension + mobile + web |
+| **Uniswap** | TBD | TBD | TBD | ✅ | ✅ | Extension + mobile + web |
 | **Daimo** | N/A | N/A | N/A | ✅ | ❌ | Mobile-only (WalletConnect) |
 | **1inch** | N/A | N/A | N/A | ✅ | ✅ | Mobile-only (WalletConnect) |
 | **imToken** | N/A | N/A | N/A | ✅ | ✅ | Mobile-only (WalletConnect) |
@@ -579,7 +579,7 @@ How accurately do wallets estimate gas and preview transaction effects?
 | **Ambire** | ✅ Excellent | ✅ Full | ✅ Warnings | ✅ Yes | Built-in |
 | **Coinbase** | ✅ Good | ✅ Full | ✅ Warnings | ✅ Yes | Built-in |
 | **Phantom** | ✅ Good | ✅ Full | ✅ Warnings | ✅ Yes | Built-in |
-| **MetaMask** | ⚠️ Variable | ✅ Estimated balance changes | ⚠️ Basic | ❌ No | Built-in (security alerts by Blockaid) |
+| **MetaMask** | ⚠️ Variable | ✅ Estimated balance changes | ⚠️ Basic | ❌ No | Built-in (alerts from several providers, incl. Blockaid) |
 | **Frame** | ✅ Good | ✅ Full | ⚠️ Basic | ❌ No | Built-in |
 | **Trust** | ⚠️ Basic | ⚠️ Supported networks (not listed) | ⚠️ Basic | ❌ External | Built-in Security Scanner (trustwallet.com, 2026-08-13) |
 | **Rainbow** | ⚠️ Basic | ❌ None | ⚠️ Basic | ❌ External | eth_estimateGas |
@@ -689,7 +689,7 @@ Security features that protect users from malicious transactions:
 
 | Wallet | Tx Simulation | Scam Alerts | Approval Mgmt | Contract Verify | Spending Limits |
 |--------|---------------|-------------|---------------|-----------------|-----------------|
-| **MetaMask** | ✅ Built-in | ✅ Blockaid | ✅ Yes | ⚠️ Basic | ❌ No |
+| **MetaMask** | ✅ Built-in | ✅ Blockaid + others | ✅ Yes | ⚠️ Basic | ❌ No |
 | **Rabby** | ✅ Built-in | ✅ Built-in | ✅ Yes | ✅ Yes | ❌ No |
 | **Coinbase** | ✅ Built-in | ✅ Built-in | ✅ Yes | ⚠️ Basic | ❌ No |
 | **Trust** | ⚠️ Supported networks | ✅ Built-in scanner | ✅ Yes | ⚠️ Basic | ❌ No |
