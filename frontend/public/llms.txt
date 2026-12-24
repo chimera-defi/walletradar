@@ -1,6 +1,6 @@
 # Wallet Radar
 
-> Wallet Radar independently compares crypto wallets, cards, fiat ramps, and QR payment providers for developers and crypto users. The site publishes source-linked comparisons and a reproducible scoring method. Canonical data lives in this repository, linked below.
+> Wallet Radar independently compares crypto wallets, cards, fiat ramps, QR payment providers, perp DEXes, crypto lenders, token launchpads and prediction markets for developers and crypto users. The site publishes source-linked comparisons and a reproducible scoring method. Canonical data lives in this repository, linked below.
 
 ## Comparison tables
 
@@ -12,6 +12,7 @@
 - [Crypto Perp List: 20 Perp DEXes Compared (Hyperliquid, Lighter, Aster, dYdX)](https://walletradar.org/docs/perp-dexes/): 20 perpetual futures DEXes compared by chain, trading fees, max leverage, collateral, US access and open interest.
 - [Crypto Loans Compared: Borrow Against Bitcoin, DeFi and CeFi](https://walletradar.org/docs/lending/): 15 crypto lenders, DeFi and centralised, compared by collateral, what you borrow, rate type, LTV, who holds the collateral and US access.
 - [Token Launchpad Comparison: pump.fun, Raydium LaunchLab, Pons](https://walletradar.org/docs/launchpads/): 8 token launchpads compared by chain, launch model, cost to create, trading fee, creator share and graduation.
+- [Prediction Markets Comparison](https://walletradar.org/docs/prediction-markets/): 8 prediction markets compared by type, chain, collateral, US access, status, trading volume and latest raise.
 
 ## Articles
 

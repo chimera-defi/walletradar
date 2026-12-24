@@ -201,7 +201,7 @@ export default async function DocumentPage({ params: paramsPromise }: PageProps)
   const itemListSchema = itemType ? {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    name: `${document.title} - ${document.slug.includes('ramp') ? 'Ramp Provider' : 'Wallet'} Comparison`,
+    name: document.title,
     description: enhancedDescription,
     numberOfItems: comparisonRows.length,
     itemListElement: comparisonRows.map(([nameCell], index) => ({
