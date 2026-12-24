@@ -145,6 +145,7 @@ def write_feed(items: List[Dict[str, str]], output_path: Path) -> None:
                 f.write("    </item>\n")
             f.write("  </channel>\n")
             f.write("</rss>\n")
+        os.chmod(tmp_path, 0o644)
         os.replace(tmp_path, output_path)
     finally:
         if tmp_path.exists():
