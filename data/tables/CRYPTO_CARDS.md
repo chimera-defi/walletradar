@@ -1,6 +1,6 @@
 # Crypto Credit Card Comparison
 
-**Top score: Ethena Pay (86, beta; collateral can be liquidated). Next: OKX Card (84), then EtherFi Cash and Bleap (83).**
+**Top score: Ethena Pay (86, beta; collateral can be liquidated). Next: OKX Card (84), then Bleap and EtherFi Cash (83).**
 
 - **Self-custody:** also MetaMask Card (81, US signups paused) and Solflare Card (77).
 - **Custodial, if you accept it:** Gemini Card (79), Crypto.com Visa (69), Kast (61).

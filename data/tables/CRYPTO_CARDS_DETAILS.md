@@ -1465,6 +1465,7 @@ Active (✅) cards only, highest headline first.
 5. **Wirex Card** - 0.5-8% in USD, by tier
 6. **Ethena Pay** - 4-5% in AVAX, falling by spend band
 7. **Solid** - up to 5%, by plan
+8. **Pulsar Money** - up to 5% in points, by tier and spend band
 
 ### Base Cash Back Rates (No Staking)
 

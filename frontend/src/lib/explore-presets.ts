@@ -136,7 +136,7 @@ export const QUICK_PRESETS: Record<ExploreTab, PresetConfig[]> = {
       id: 'us-focus',
       label: 'US Focus',
       icon: '🌎',
-      description: 'Listed US coverage, scored 70 or higher.',
+      description: 'Providers with explicit US coverage language.',
       filters: { search: 'US +', minScore: 70 },
     },
   ],
