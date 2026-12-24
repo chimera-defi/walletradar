@@ -57,7 +57,7 @@ Launching needs a self-custody wallet on that chain (see the [software wallet co
 
 ### What is a bonding curve launchpad?
 
-A bonding curve launchpad sells the token along a price curve until graduation. Graduation moves the liquidity to a DEX pool.
+It sells the token along a price curve. At graduation, when the curve ends, liquidity moves to a DEX pool.
 
 ### Which launchpads run on Solana?
 
