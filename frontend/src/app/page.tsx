@@ -402,7 +402,7 @@ export default function HomePage() {
           </div>
           <Link
             href="/explore"
-            className="inline-flex items-center gap-2 border border-border hover:border-primary text-foreground hover:text-primary text-sm font-medium px-4 py-2 rounded-lg transition-colors"
+            className="inline-flex max-lg:min-h-11 items-center gap-2 border border-border hover:border-primary text-foreground hover:text-primary text-sm font-medium px-4 py-2 rounded-lg transition-colors"
           >
             Open Explorer
             <ArrowRight className="h-4 w-4" />
@@ -449,7 +449,7 @@ export default function HomePage() {
           <h2 className="text-2xl md:text-3xl font-medium text-foreground">Latest Articles</h2>
           <Link
             href="/articles"
-            className="inline-flex items-center gap-1 text-sm text-sky-700 dark:text-sky-400 hover:text-primary hover:underline transition-colors"
+            className="inline-flex max-lg:min-h-11 items-center gap-1 text-sm text-sky-700 dark:text-sky-400 hover:text-primary hover:underline transition-colors"
           >
             View all
             <ArrowRight className="h-4 w-4" />
@@ -477,7 +477,7 @@ export default function HomePage() {
           <h2 className="text-2xl md:text-3xl font-medium text-foreground">Resources &amp; Guides</h2>
           <Link
             href="/docs"
-            className="inline-flex items-center gap-1 text-sm text-sky-700 dark:text-sky-400 hover:text-primary hover:underline transition-colors"
+            className="inline-flex max-lg:min-h-11 items-center gap-1 text-sm text-sky-700 dark:text-sky-400 hover:text-primary hover:underline transition-colors"
           >
             View all
             <ArrowRight className="h-4 w-4" />
@@ -561,10 +561,10 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-wrap items-center gap-3">
               <Link
                 href="/docs/software-wallets"
-                className="inline-flex items-center gap-2 text-sm font-medium text-sky-700 dark:text-sky-400 hover:text-primary hover:underline transition-colors"
+                className="inline-flex max-lg:min-h-11 items-center gap-2 text-sm font-medium text-sky-700 dark:text-sky-400 hover:text-primary hover:underline transition-colors"
               >
                 Compare wallets
                 <ArrowRight className="h-4 w-4" />
@@ -572,7 +572,7 @@ export default function HomePage() {
               <span className="text-muted-foreground/50">•</span>
               <a
                 href="#faq"
-                className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-muted-foreground transition-colors"
+                className="inline-flex max-lg:min-h-11 items-center gap-2 text-sm font-medium text-muted-foreground hover:text-muted-foreground transition-colors"
               >
                 Read the FAQ below
                 <ArrowRight className="h-4 w-4" />

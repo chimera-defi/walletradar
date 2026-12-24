@@ -504,7 +504,7 @@ export function WalletItemCard({
           />
           <div>
             {nameSlot ?? (
-              <Link href={detailHref} className="font-semibold hover:underline">
+              <Link href={detailHref} className="font-semibold hover:underline max-lg:inline-flex max-lg:min-h-11 max-lg:items-center">
                 {item.name}
               </Link>
             )}

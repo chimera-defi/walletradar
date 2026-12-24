@@ -372,7 +372,7 @@ function HardwareWalletItem({
             <ProductLink
               href={wallet.url}
               place="table"
-              className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 text-sm"
+              className="text-muted-foreground hover:text-foreground inline-flex max-lg:min-h-11 items-center gap-1 text-sm"
             >
               <ExternalLink className="h-4 w-4" />
               Website
@@ -485,14 +485,14 @@ function CryptoCardItem({
       scoreMedian={scoreMedian}
       nameSlot={
         <div className="flex items-center gap-2">
-          <Link href={detailHref} className="font-semibold hover:underline">
+          <Link href={detailHref} className="font-semibold hover:underline max-lg:inline-flex max-lg:min-h-11 max-lg:items-center">
             {card.name}
           </Link>
           {card.providerUrl && (
             <ProductLink
               href={card.providerUrl}
               place="table"
-              className="text-muted-foreground hover:text-foreground"
+              className="text-muted-foreground hover:text-foreground max-lg:inline-flex max-lg:min-h-11 max-lg:min-w-11 max-lg:items-center max-lg:justify-center"
  aria-label="Official website (opens in new tab)"
             >
               <ExternalLink className="h-3 w-3" />
@@ -540,7 +540,7 @@ function CryptoCardItem({
           <ProductLink
             href={(card.applicationStatus === 'closed' ? card.noticeUrl : card.providerUrl) as string}
             place="table"
-            className="text-primary hover:underline inline-flex items-center gap-1"
+            className="text-primary hover:underline inline-flex max-lg:min-h-11 items-center gap-1"
           >
             {card.applicationStatus === 'closed' ? (card.noticeLabel ?? 'Migration notice') : 'Apply'}
             <ExternalLink className="h-3 w-3" />
@@ -717,7 +717,7 @@ function RampItem({
           <ProductLink
             href={ramp.url}
             place="table"
-            className="text-primary hover:underline inline-flex items-center gap-1"
+            className="text-primary hover:underline inline-flex max-lg:min-h-11 items-center gap-1"
           >
             Visit Website
             <ExternalLink className="h-3 w-3" />

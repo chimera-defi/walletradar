@@ -216,7 +216,7 @@ export function FAQ() {
                 setSearchQuery('');
                 setActiveCategory('all');
               }}
-              className="mt-2 text-sky-700 dark:text-sky-400 hover:text-sky-300 text-sm"
+              className="mt-2 max-lg:inline-flex max-lg:min-h-11 max-lg:items-center text-sky-700 dark:text-sky-400 hover:text-sky-300 text-sm"
             >
               Clear filters
             </button>
@@ -225,13 +225,13 @@ export function FAQ() {
       </div>
 
       {/* Quick Links */}
-      <div className="mt-6 flex flex-wrap gap-4 text-sm">
+      <div className="mt-6 flex flex-wrap items-center gap-4 text-sm">
         <span className="text-muted-foreground">Still have questions?</span>
         <a
           href={appendUtm(brand.issuesUrl, 'faq')}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-sky-700 dark:text-sky-400 hover:text-sky-300 transition-colors"
+          className="max-lg:inline-flex max-lg:min-h-11 max-lg:items-center text-sky-700 dark:text-sky-400 hover:text-sky-300 transition-colors"
         >
           Open an issue on GitHub
         </a>
