@@ -58,6 +58,32 @@ The DeFi rows are the largest lending protocols by amount borrowed in [DefiLlama
 
 The LTV column shows each lender's liquidation level where we could read it. On Aave, Morpho and Spark, a position past its liquidation threshold can be liquidated through the smart contract.
 
+## Frequently Asked Questions
+
+### What is the difference between DeFi and centralised crypto lending?
+
+A DeFi protocol lends from smart contracts, and you borrow from your own wallet with collateral in the contract. A centralised lender takes your crypto as collateral and pays out cash or stablecoins.
+
+### Which lenders hold collateral in a smart contract?
+
+**Aave**, **Morpho**, **Spark**, **Jupiter Lend** and **Compound** hold collateral in a smart contract. **Coinbase** runs its loan on a Morpho smart contract on Base.
+
+### Which crypto lenders are open to US users?
+
+**Coinbase** is offered in all 50 states, with fewer options in New York. **Figure** is offered in most states, and **Ledn** and **Strike** in some states. **Jupiter Lend** bars US users.
+
+### Which lenders offer a fixed rate?
+
+**Maple** and **Figure** list a fixed rate. **Kamino** and **Coinbase** list a fixed term option, though Coinbase's fixed option is not yet in New York. **Strike** term loans are fixed, while its line of credit is variable. **Morpho Midnight** markets offer fixed-rate lending and borrowing.
+
+### Which lenders accept BTC as collateral?
+
+**Coinbase** accepts BTC held as cbBTC, and **Figure**, **Kraken**, **Ledn** and **Strike** list BTC as collateral.
+
+### What are the LTV limits for Aave, Morpho and Spark?
+
+On Aave's ETH Ethereum core market, the maximum is **81%** and liquidation is at **84%**. On Morpho's WBTC/USDC Ethereum market, liquidation is at **86%**. On Spark's ETH SparkLend Ethereum market, the maximum is **85%** and liquidation is at **86%**.
+
 ## Sources
 
 Read December 5, 2026.
