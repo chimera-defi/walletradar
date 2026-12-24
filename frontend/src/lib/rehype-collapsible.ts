@@ -1,0 +1,46 @@
+import type { Element, ElementContent, Root, RootContent } from 'hast';
+
+export interface CollapsibleOptions {
+  /** Whether the section under this heading starts collapsed; `parent` is the text of the enclosing H2. */
+  collapse: (level: number, text: string, parent: string) => boolean;
+  /** Whether a section keeps its subsections; if not, it ends at the next heading of any level. */
+  absorbs: (text: string) => boolean;
+}
+
+const headingLevel = (node: RootContent): number =>
+  node.type === 'element' && /^h[1-6]$/.test(node.tagName) ? Number(node.tagName[1]) : 0;
+
+const textOf = (node: RootContent): string =>
+  node.type === 'text' ? node.value : node.type === 'element' ? node.children.map(textOf).join('') : '';
+
+const element = (tagName: string, className: string, children: ElementContent[]): Element =>
+  ({ type: 'element', tagName, properties: { className: [className] }, children });
+
+/**
+ * Wrap a heading and its section in a native
+ * <details>, so the text stays in the static HTML. Run after rehype-slug: heading ids are untouched.
+ */
+export function rehypeCollapsible({ collapse, absorbs }: CollapsibleOptions) {
+  return (tree: Root) => {
+    const root: RootContent[] = [];
+    const open: { level: number; absorbs: boolean; children: ElementContent[] }[] = [];
+    let parent = '';
+    for (const node of tree.children) {
+      const level = headingLevel(node);
+      const text = level ? textOf(node).trim() : '';
+      if (level) {
+        while (open.length && (open[open.length - 1].level >= level || !open[open.length - 1].absorbs)) open.pop();
+        if (level <= 2) parent = level === 2 ? text : '';
+      }
+      const target: RootContent[] = open.length ? open[open.length - 1].children : root;
+      if (level && collapse(level, text, parent)) {
+        const body = element('div', 'md-section-body', []);
+        target.push(element('details', 'md-section', [element('summary', 'md-section-summary', [node as Element]), body]));
+        open.push({ level, absorbs: absorbs(text), children: body.children });
+      } else {
+        target.push(node);
+      }
+    }
+    tree.children = root;
+  };
+}

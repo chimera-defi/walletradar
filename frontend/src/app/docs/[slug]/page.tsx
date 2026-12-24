@@ -309,18 +309,17 @@ export default async function DocumentPage({ params: paramsPromise }: PageProps)
                 showExpandableSections={true}
                 skipFirstH1={true}
                 wideTables={hasWideTable}
+                detailsPart
               />
             </section>
           )}
 
           {/* Merchant Feed (collapsible, for SEO agents - near footer) */}
           {isTablePage && (
-            <details className="mt-8 rounded-lg border border-border bg-card/50 overflow-hidden" id="merchant-feed">
-              <summary className="flex items-center gap-3 p-3 cursor-pointer list-none bg-muted/30 hover:bg-muted/50 transition-colors [&::-webkit-details-marker]:hidden">
+            <details className="md-section mt-8 rounded-lg border border-border bg-card/50 overflow-hidden" id="merchant-feed">
+              <summary className="flex items-center gap-3 p-3 cursor-pointer bg-muted/30 hover:bg-muted/50 transition-colors md-section-summary">
                 <Rss className="h-5 w-5 text-muted-foreground flex-shrink-0" aria-hidden />
-                <span className="font-semibold text-foreground">Merchant Feed (SEO agents)</span>
-                <span className="text-xs text-muted-foreground ml-auto">Click to expand</span>
-              </summary>
+                <span className="font-semibold text-foreground">Merchant Feed (SEO agents)</span>              </summary>
               <div className="p-4 border-t border-border text-sm text-muted-foreground space-y-2">
                 {document.slug === 'hardware-wallets' ? (
                   <>

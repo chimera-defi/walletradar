@@ -1,6 +1,6 @@
 'use client';
 
-import { createContext, useContext, useState, useMemo } from 'react';
+import { createContext, useContext, useEffect, useState, useMemo } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import articleImageSizes from '@/lib/article-image-sizes.json';
@@ -15,32 +15,12 @@ import { addReferrerTracking, isExternalLink, getExternalLinkTitle } from '@/lib
 import { buildAnchorMap, headingToId, resolveMarkdownLink, safeMarkdownImageSrc } from '@/lib/markdown-links';
 import { detectTableType, getHeaderTooltip, getHeaderTooltipLink, normalizeHeaderKey, TOOLTIP_LINK_LABEL } from '@/lib/table-header-tooltips';
 import { compareTableCells } from '@/lib/table-sort';
+import { rehypeCollapsible, type CollapsibleOptions } from '@/lib/rehype-collapsible';
 import { OutboundLink } from '@/components/OutboundLink';
 import { AffiliateDisclosure } from '@/components/AffiliateDisclosure';
 import { ProductLink } from '@/components/ProductLink';
-import { Search, X, ChevronDown, ChevronUp, ChevronRight } from 'lucide-react';
+import { Search, X, ChevronDown, ChevronUp } from 'lucide-react';
 import { HeaderTooltip } from '@/components/Tooltip';
-import {
-  Trophy,
-  Calculator,
-  Shield,
-  AlertTriangle,
-  Layers,
-  Key,
-  Smartphone,
-  Code,
-  DollarSign,
-  Lock,
-  FileText,
-  ExternalLink,
-  Info,
-  Zap,
-  BookOpen,
-  Target,
-  HelpCircle,
-  ListChecks,
-  type LucideIcon
-} from 'lucide-react';
 
 interface EnhancedMarkdownRendererProps {
   content: string;
@@ -48,218 +28,113 @@ interface EnhancedMarkdownRendererProps {
   showExpandableSections?: boolean;
   skipFirstH1?: boolean;
   wideTables?: boolean;
+  /** The Details half of a docs page: every H2 starts collapsed. */
+  detailsPart?: boolean;
 }
 
-// Section definitions - which sections should be collapsible with clickable headings
-// Using #{1,3} to match h1, h2, and h3 headers
-const COLLAPSIBLE_SECTIONS: { pattern: RegExp; icon: LucideIcon }[] = [
-  { pattern: /^#{1,3}\s+.*Recommendations.*$/im, icon: Trophy },
-  { pattern: /^#{1,3}\s+.*Scoring.*Methodology.*$/im, icon: Calculator },
-  { pattern: /^#{1,3}\s+.*Security.*Deep.*Dive.*$/im, icon: Shield },
-  { pattern: /^#{1,3}\s+.*Security.*Audits.*$/im, icon: Shield },
-  { pattern: /^#{1,3}\s+.*Security.*Features.*$/im, icon: Lock },
-  { pattern: /^#{1,3}\s+.*Known.*Quirks.*$/im, icon: AlertTriangle },
-  { pattern: /^#{1,3}\s+.*EIP.*Support.*$/im, icon: Layers },
-  { pattern: /^#{1,3}\s+.*EIP-7702.*$/im, icon: Zap },
-  { pattern: /^#{1,3}\s+.*Account.*Type.*$/im, icon: Key },
-  { pattern: /^#{1,3}\s+.*Hardware.*Wallet.*Support.*$/im, icon: Key },
-  { pattern: /^#{1,3}\s+.*ENS.*Address.*$/im, icon: Target },
-  { pattern: /^#{1,3}\s+.*Browser.*Integration.*$/im, icon: Code },
-  { pattern: /^#{1,3}\s+.*Mobile.*Deep.*$/im, icon: Smartphone },
-  { pattern: /^#{1,3}\s+.*Developer.*Experience.*$/im, icon: Code },
-  { pattern: /^#{1,3}\s+.*Monetization.*Business.*$/im, icon: DollarSign },
-  { pattern: /^#{1,3}\s+.*Gas.*Estimation.*$/im, icon: Zap },
-  { pattern: /^#{1,3}\s+.*Privacy.*Data.*$/im, icon: Lock },
-  { pattern: /^#{1,3}\s+.*License.*Information.*$/im, icon: FileText },
-  { pattern: /^#{1,3}\s+.*Other.*Wallet.*Comparison.*$/im, icon: ExternalLink },
-  { pattern: /^#{1,3}\s+.*Integration.*Advice.*$/im, icon: BookOpen },
-  { pattern: /^#{1,3}\s+.*Data.*Sources.*Verification.*$/im, icon: FileText },
-  { pattern: /^#{1,3}\s+.*Activity.*Status.*Details.*$/im, icon: Info },
-  { pattern: /^#{1,3}\s+.*Changelog.*$/im, icon: FileText },
-  { pattern: /^#{1,3}\s+.*Contributing.*$/im, icon: BookOpen },
-  { pattern: /^#{1,3}\s+.*Wallets.*to.*Avoid.*$/im, icon: AlertTriangle },
-  { pattern: /^#{1,3}\s+.*Why.*Look.*Beyond.*$/im, icon: AlertTriangle },
-  { pattern: /^#{1,3}\s+.*Ledger.*Migration.*$/im, icon: Target },
-  { pattern: /^#{1,3}\s+.*Resources.*$/im, icon: ExternalLink },
-  // Table-specific sections (often h3 headers)
-  { pattern: /^#{1,3}\s+.*Additional.*Chains.*$/im, icon: Layers },
-  { pattern: /^#{1,3}\s+.*Legend.*$/im, icon: BookOpen },
-  // Pros & Cons (Top Picks) - collapsible for consistency with Legend
-  { pattern: /^#{1,3}\s+.*Pros.*Cons.*$/im, icon: ListChecks },
-  // Quick Summary should be collapsible
-  { pattern: /^#{1,3}\s+.*Quick.*Summary.*$/im, icon: Info },
-  // GitHub Metrics
-  { pattern: /^#{1,3}\s+.*GitHub.*Metrics.*$/im, icon: Code },
-  // Table of Contents
-  { pattern: /^#{1,3}\s+.*Table.*of.*Contents.*$/im, icon: FileText },
-  // Frequently Asked Questions
-  { pattern: /^#{1,3}\s+.*Frequently.*Asked.*Questions.*$/im, icon: HelpCircle },
-  { pattern: /^#{1,3}\s+.*FAQ.*$/im, icon: HelpCircle },
+// Sections that start collapsed on docs pages and articles, matched against the heading text.
+const COLLAPSIBLE_HEADINGS: RegExp[] = [
+  /Recommendations/i,
+  /Scoring.*Methodology/i,
+  /Security.*(Deep.*Dive|Audits|Features)/i,
+  /Known.*Quirks/i,
+  /EIP.*Support/i,
+  /EIP-7702/i,
+  /Account.*Type/i,
+  /Hardware.*Wallet.*Support/i,
+  /ENS.*Address/i,
+  /Browser.*Integration/i,
+  /Mobile.*Deep/i,
+  /Developer.*Experience/i,
+  /Monetization.*Business/i,
+  /Gas.*Estimation/i,
+  /Privacy.*Data/i,
+  /License.*Information/i,
+  /Other.*Wallet.*Comparison/i,
+  /Integration.*Advice/i,
+  /Data.*Sources.*Verification/i,
+  /Activity.*Status.*Details/i,
+  /Changelog/i,
+  /Contributing/i,
+  /Wallets.*to.*Avoid/i,
+  /Why.*Look.*Beyond/i,
+  /Ledger.*Migration/i,
+  /Resources/i,
+  /Additional.*Chains/i,
+  /Legend/i,
+  /Pros.*Cons/i,
+  /Quick.*Summary/i,
+  /GitHub.*Metrics/i,
+  /Table.*of.*Contents/i,
+  /Frequently.*Asked.*Questions|FAQ/i,
 ];
 
-// Patterns for primary content that should NEVER be collapsed
-const PRIMARY_SECTIONS = [
-  /^#{1,2}\s+Complete.*Comparison.*$/im,
-  /^#{1,2}\s+Complete.*Hardware.*$/im,
-  /^#{1,2}\s+.*Which.*Wallet.*Should.*$/im,
-];
+// Primary content that is never collapsed.
+const PRIMARY_HEADINGS = [/^Complete.*(Comparison|Hardware)/i, /Which.*Wallet.*Should/i];
 
-interface ContentSegment {
-  type: 'regular' | 'collapsible';
-  content: string;
-  heading?: string;
-  headingLevel?: number;
-  icon?: LucideIcon;
-  id?: string;
-}
+const collapseByPattern: CollapsibleOptions['collapse'] = (level, text) =>
+  level <= 3 && COLLAPSIBLE_HEADINGS.some(p => p.test(text)) && !(level <= 2 && PRIMARY_HEADINGS.some(p => p.test(text)));
 
-// Sections that should contain child headings (e.g., FAQ contains question h3 headers)
-const CONTAINER_SECTIONS = [
-  /^#{1,3}\s+.*Frequently.*Asked.*Questions.*$/im,
-  /^#{1,3}\s+.*FAQ.*$/im,
-];
+// Details part: every H2 is a section; each review under "Detailed ... Reviews" is its own.
+const collapseDetails: CollapsibleOptions['collapse'] = (level, _text, parent) =>
+  level === 2 || (level === 3 && /Detailed.*Reviews?/i.test(parent));
 
-/**
- * Parse markdown into segments, keeping collapsible sections inline
- */
-function parseInlineCollapsibleSections(content: string): ContentSegment[] {
-  const lines = content.split('\n');
-  const segments: ContentSegment[] = [];
+// A pattern section ends at the next heading (Legend stays a sibling); only the FAQ keeps its questions.
+const BY_PATTERN: CollapsibleOptions = { collapse: collapseByPattern, absorbs: text => /Frequently.*Asked.*Questions|FAQ/i.test(text) };
+const DETAILS_PART: CollapsibleOptions = { collapse: collapseDetails, absorbs: () => true };
 
-  let currentSegment: ContentSegment = { type: 'regular', content: '' };
-  let isInContainerSection = false;
-  let containerLevel = 0;
-
-  for (let i = 0; i < lines.length; i++) {
-    const line = lines[i];
-    const headingMatch = line.match(/^(#{1,3})\s+(.+)$/);
-
-    if (headingMatch) {
-      const level = headingMatch[1].length;
-      const headingText = headingMatch[2];
-
-      const collapsibleMatch = COLLAPSIBLE_SECTIONS.find(s => s.pattern.test(line));
-      const isPrimary = PRIMARY_SECTIONS.some(p => p.test(line));
-      const isContainer = CONTAINER_SECTIONS.some(p => p.test(line));
-
-      // If we're in a container section (like FAQ), include child headings in the content
-      if (isInContainerSection && currentSegment.type === 'collapsible') {
-        // Check if this heading is a child (deeper level) or sibling/parent (same or shallower level)
-        if (level > containerLevel) {
-          // This is a child heading (e.g., h3 inside h2 FAQ) - include it in the content
-          currentSegment.content += line + '\n';
-          continue;
-        } else {
-          // Same or higher level heading - end the container section
-          isInContainerSection = false;
-          containerLevel = 0;
-        }
-      }
-
-      if (collapsibleMatch && !isPrimary) {
-        // Save previous segment if it has content
-        if (currentSegment.content.trim() || (currentSegment.type === 'collapsible' && currentSegment.heading)) {
-          segments.push(currentSegment);
-        }
-
-        // Start a new collapsible segment
-        currentSegment = {
-          type: 'collapsible',
-          content: '',
-          heading: headingText,
-          headingLevel: level,
-          icon: collapsibleMatch.icon,
-          id: headingToId(headingText),
-        };
-
-        // Mark if this is a container section
-        if (isContainer) {
-          isInContainerSection = true;
-          containerLevel = level;
-        }
-      } else {
-        // This is a non-collapsible heading
-        // If we were in a collapsible section, end it
-        if (currentSegment.type === 'collapsible') {
-          if (currentSegment.content.trim() || currentSegment.heading) {
-            segments.push(currentSegment);
-          }
-          currentSegment = { type: 'regular', content: line + '\n' };
-          isInContainerSection = false;
-          containerLevel = 0;
-        } else {
-          currentSegment.content += line + '\n';
-        }
-      }
-    } else {
-      // Regular content line
-      currentSegment.content += line + '\n';
-    }
+/** Open every <details> around the #hash target and scroll to it. */
+function revealHash(hash: string) {
+  let id = hash.slice(1);
+  try {
+    id = decodeURIComponent(id);
+  } catch {
+    /* keep raw value */
   }
-
-  // Don't forget the last segment
-  if (currentSegment.content.trim() || (currentSegment.type === 'collapsible' && currentSegment.heading)) {
-    segments.push(currentSegment);
+  const target = id ? document.getElementById(id) : null;
+  if (!target) return;
+  let opened = false;
+  for (let node = target.closest('details'); node; node = node.parentElement?.closest('details') ?? null) {
+    opened ||= !node.open;
+    node.open = true;
   }
-
-  return segments;
+  if (opened) requestAnimationFrame(() => target.scrollIntoView());
 }
 
-// Inline Collapsible Section Component
-function InlineCollapsibleSection({
-  heading,
-  headingLevel = 2,
-  icon: Icon,
-  children,
-  id,
-  defaultOpen = false,
-}: {
-  heading: string;
-  headingLevel?: number;
-  icon?: LucideIcon;
-  children: React.ReactNode;
-  id?: string;
-  defaultOpen?: boolean;
-}) {
-  const [isOpen, setIsOpen] = useState(defaultOpen);
+function useRevealHash() {
+  useEffect(() => {
+    const onHash = () => revealHash(window.location.hash);
+    // Next <Link> and a repeated click on the current hash fire no hashchange.
+    const onClick = (event: MouseEvent) => {
+      const anchor = (event.target as Element).closest?.('a[href*="#"]') as HTMLAnchorElement | null;
+      if (!anchor || anchor.origin !== window.location.origin) return;
+      const path = (p: string) => p.replace(/\/$/, '');
+      if (path(anchor.pathname) === path(window.location.pathname)) setTimeout(() => revealHash(anchor.hash));
+    };
+    onHash();
+    window.addEventListener('hashchange', onHash);
+    document.addEventListener('click', onClick, true);
+    return () => {
+      window.removeEventListener('hashchange', onHash);
+      document.removeEventListener('click', onClick, true);
+    };
+  }, []);
+}
 
-  // Determine heading tag styling based on level
-  const headingSizeClasses = {
-    1: 'text-2xl',
-    2: 'text-xl',
-    3: 'text-lg',
-  }[headingLevel] || 'text-lg';
-
+// Long table text is clamped to three lines; the full text stays in the DOM.
+function ClampedCell({ children }: { children: React.ReactNode }) {
+  const [isOpen, setIsOpen] = useState(false);
   return (
-    <div className="my-6" id={id}>
+    <div className="w-56">
+      <div className={cn('wrap-break-word', !isOpen && 'line-clamp-3')} onFocus={() => setIsOpen(true)}>{children}</div>
       <button
+        type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className={cn(
-          'w-full flex items-center gap-3 p-3 rounded-lg',
-          'bg-muted/50 hover:bg-muted border border-border',
-          'text-left font-semibold transition-colors',
-          headingSizeClasses
-        )}
         aria-expanded={isOpen}
+        className="max-lg:min-h-11 min-w-11 text-xs font-medium text-primary underline"
       >
-        <span className={cn(
-          'flex-shrink-0 transition-transform duration-200',
-          isOpen && 'rotate-90'
-        )}>
-          <ChevronRight className="h-5 w-5" />
-        </span>
-        {Icon && <Icon className="h-5 w-5 text-primary flex-shrink-0" />}
-        <span className="flex-1">{heading}</span>
-        <span className="text-xs text-muted-foreground font-normal">
-          {isOpen ? 'Click to collapse' : 'Click to expand'}
-        </span>
+        {isOpen ? 'Show less' : 'Show more'}
       </button>
-
-      {isOpen && (
-        <div className="mt-4 pl-4 border-l-2 border-primary/20">
-          {children}
-        </div>
-      )}
     </div>
   );
 }
@@ -584,8 +459,8 @@ function SearchableTable({ tableContent, title, productLinks, wideTables = false
                 </td>
               </tr>
             ) : (
-              sortedRows.map((row, rowIndex) => (
-                <tr key={rowIndex} className="border-b border-border hover:bg-muted/50">
+              sortedRows.map((row) => (
+                <tr key={parsedTable.rows.indexOf(row)} className="border-b border-border hover:bg-muted/50">
                   {row.rawCells.map((cell, cellIndex) => {
                     const isScoreCell = parsedTable.scoreColumnIndex === cellIndex;
                     const scoreToneClass = row.scoreTone === 'green'
@@ -607,6 +482,15 @@ function SearchableTable({ tableContent, title, productLinks, wideTables = false
                       ? 'text-muted-foreground font-semibold'
                       : '';
 
+                    const content = cell.trim() === '-' ? (
+                      <span>-</span>
+                    ) : (
+                      renderTableCell(cell, productLinks && cellIndex === 0)
+                    );
+                    const length = cellIndex > 0 && !isScoreCell
+                      ? row.cells[cellIndex].replace(/<[^>]*>/g, '').length
+                      : 0;
+
                     return (
                       <td key={cellIndex} className="px-3 py-2">
                         <div className={cn(isScoreCell && 'flex items-center gap-2', isScoreCell && scoreTextClass)}>
@@ -619,11 +503,9 @@ function SearchableTable({ tableContent, title, productLinks, wideTables = false
                               aria-hidden="true"
                             />
                           )}
-                          {cell.trim() === '-' ? (
-                            <span>-</span>
-                          ) : (
-                            renderTableCell(cell, productLinks && cellIndex === 0)
-                          )}
+                          {length > 90 ? <ClampedCell>{content}</ClampedCell>
+                            // A floor for mid-length text, so a narrow column cannot stack it ten lines high.
+                            : length > 35 ? <div className="min-w-40">{content}</div> : content}
                         </div>
                       </td>
                     );
@@ -670,6 +552,8 @@ function extractMainTable(content: string, enableTableSearch: boolean, wideTable
       : firstHeader === 'Venue' && /prediction markets/i.test(content) ? 'venues'
       : 'wallets';
     // Only the comparison table gets search and reordering; long legend tables stay plain.
+    // A table heading a collapsed section stays inside it, as a plain table.
+    if (collapseByPattern(2, title, '')) continue;
     if (!/comparison/i.test(title) && !(firstHeader === 'Venue' && /prediction markets/i.test(content))) continue;
     const mainTable = tableLines.join('\n').trim();
 
@@ -695,11 +579,20 @@ function extractMainTable(content: string, enableTableSearch: boolean, wideTable
 }
 
 // productLinks: category pages only; article tables keep plain links (docs/AFFILIATE_LINKS.md).
-function MarkdownContent({ content, className, enableTableSearch = false, productLinks = false, wideTables = false }: { content: string; className?: string; enableTableSearch?: boolean; productLinks?: boolean; wideTables?: boolean }) {
+function MarkdownContent({ content, className, enableTableSearch = false, productLinks = false, wideTables = false, collapsible }: { content: string; className?: string; enableTableSearch?: boolean; productLinks?: boolean; wideTables?: boolean; collapsible?: CollapsibleOptions }) {
   const { contentWithoutMainTable, mainTable, tableTitle } = useMemo(
     () => extractMainTable(content, enableTableSearch, wideTables),
     [content, enableTableSearch, wideTables]
   );
+
+  const rehypePlugins: React.ComponentProps<typeof ReactMarkdown>['rehypePlugins'] = [
+    rehypeRaw,
+    rehypeSanitize,
+    rehypeSlug,
+    ...(collapsible ? [[rehypeCollapsible, collapsible] as [typeof rehypeCollapsible, CollapsibleOptions]] : []),
+  ];
+
+  const components = collapsible === DETAILS_PART ? detailsComponents : markdownComponents;
 
   if (mainTable) {
     const parts = contentWithoutMainTable.split('<!-- TABLE_PLACEHOLDER -->');
@@ -710,8 +603,8 @@ function MarkdownContent({ content, className, enableTableSearch = false, produc
           <div key={index}>
             <ReactMarkdown
               remarkPlugins={[remarkGfm]}
-              rehypePlugins={[rehypeRaw, rehypeSanitize, rehypeSlug]}
-              components={markdownComponents}
+              rehypePlugins={rehypePlugins}
+              components={components}
             >
               {part}
             </ReactMarkdown>
@@ -728,8 +621,8 @@ function MarkdownContent({ content, className, enableTableSearch = false, produc
     <div className={cn('prose-wallet', className)}>
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
-        rehypePlugins={[rehypeRaw, rehypeSanitize, rehypeSlug]}
-        components={markdownComponents}
+        rehypePlugins={rehypePlugins}
+        components={components}
       >
         {content}
       </ReactMarkdown>
@@ -850,13 +743,32 @@ function getMarkdownComponents() {
 
 const markdownComponents = getMarkdownComponents();
 
+// Tables in the Details part get the comparison table's treatment of long text.
+const hastText = (node: { value?: string; children?: unknown[] }): string =>
+  node.value ?? node.children?.map(child => hastText(child as typeof node)).join('') ?? '';
+const detailsComponents = {
+  ...markdownComponents,
+  td: ({ node, children, ...props }: React.ComponentProps<'td'> & { node?: Parameters<typeof hastText>[0] }) => {
+    const length = node ? hastText(node).length : 0;
+    return (
+      <td {...props}>
+        {length > 90 ? <ClampedCell>{children}</ClampedCell>
+          : length > 35 ? <div className="min-w-40">{children}</div> : children}
+      </td>
+    );
+  },
+};
+
 export function EnhancedMarkdownRenderer({
   content,
   className,
   showExpandableSections = true,
   skipFirstH1 = false,
-  wideTables = false
+  wideTables = false,
+  detailsPart = false
 }: EnhancedMarkdownRendererProps) {
+  useRevealHash();
+
   // Strip the first H1 heading if requested (to avoid repetition with page title)
   const processedContent = skipFirstH1
     ? content.replace(/^#\s+[^\n]+\n+/, '')
@@ -868,52 +780,16 @@ export function EnhancedMarkdownRenderer({
 
   const anchorMap = buildAnchorMap(content);
 
-  if (!showExpandableSections) {
-    return (
-      <AnchorMapContext.Provider value={anchorMap}>
-        <MarkdownContent content={processedContent} className={className} enableTableSearch={isComparisonPage} wideTables={wideTables} />
-      </AnchorMapContext.Provider>
-    );
-  }
-
-  // Parse content into inline collapsible segments
-  const segments = parseInlineCollapsibleSections(processedContent);
-
   return (
     <AnchorMapContext.Provider value={anchorMap}>
-    <div className={className}>
-      {segments.map((segment, index) => {
-        if (segment.type === 'collapsible') {
-          return (
-            <InlineCollapsibleSection
-              key={`${segment.id}-${index}`}
-              heading={segment.heading || ''}
-              headingLevel={segment.headingLevel}
-              icon={segment.icon}
-              id={segment.id}
-              defaultOpen={false}
-            >
-              <MarkdownContent
-                content={segment.content}
-                enableTableSearch={isComparisonPage}
-                productLinks
-                wideTables={wideTables}
-              />
-            </InlineCollapsibleSection>
-          );
-        }
-
-        return (
-          <MarkdownContent
-            key={index}
-            content={segment.content}
-            enableTableSearch={isComparisonPage}
-            productLinks
-            wideTables={wideTables}
-          />
-        );
-      })}
-    </div>
+      <MarkdownContent
+        content={processedContent}
+        className={className}
+        enableTableSearch={isComparisonPage && !detailsPart}
+        productLinks={showExpandableSections}
+        wideTables={wideTables}
+        collapsible={showExpandableSections ? (detailsPart ? DETAILS_PART : BY_PATTERN) : undefined}
+      />
     </AnchorMapContext.Provider>
   );
 }
