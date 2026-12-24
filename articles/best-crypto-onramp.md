@@ -13,7 +13,7 @@ tags: ["comparison", "ramps", "payments"]
 
 - **Highest score:** **CoinGate (93)** and **BitPay (89)**, both aimed at merchant payments with two-way support. **Stripe (88)** is the highest-scoring developer ramp, but its onramp is in public preview and needs an application (2026-10-15)
 - **Best documented EU bank-transfer fees:** **Ramp (87)**, up to 1.40% for manual bank transfer, minimum 2.49 EUR
-- **Best Coinbase integration:** **Coinbase Pay (84)**, now branded Coinbase Onramp, 2.5% credit card and 0.5% ACH
+- **Best Coinbase integration:** **Coinbase Pay (84)**, now branded Coinbase Onramp, 2.5% debit card and 1% ACH
 - **Card fees to compare:** **MoonPay (79)** up to 4.5%; **Ramp (87)** up to 3.9% for USD/EUR/GBP cards and up to 5.45% for other currencies
 
 Source: `data/tables/RAMPS.md`, last updated 2026-12-05. Scores are generated from the table columns, so a fee or coverage change can move them.
@@ -31,16 +31,15 @@ Source: `data/tables/RAMPS.md`, last updated 2026-12-05. Scores are generated fr
 | **Guardarian** | 85 | 170+ countries, 1000+ coins per its site (2026-10-15) |
 | **Transak** | 85 | SDK; published minimums vary by method, from €1 for SEPA on-ramp. ~64 countries (unverified). |
 | **Coinbase Pay** | 84 | Coinbase ecosystem, all Coinbase countries except Japan |
-| **Sardine** | 84 | Card and bank-transfer purchases; fees not published |
 | **MoonPay** | 79 | Card fee up to 4.5%, minimum up to $3.99 |
+| **Sardine** | 75 | Card and bank-transfer purchases; 80+ countries; fees not published |
 
 ---
 
 ## Off-Ramps: Cashing Out to a Bank
 
-An off-ramp sells your crypto and pays the money to your bank account or card. 19 of the 22 providers in the [ramp table](/docs/ramps/) do both directions in full. The other three:
+An off-ramp sells your crypto and pays the money to your bank account or card. 20 of the 22 providers in the [ramp table](/docs/ramps/) do both directions in full (Robinhood Connect needs a Robinhood investing account to sell, and proceeds land there; [support](https://robinhood.com/us/en/support/articles/robinhood-connect/), read 2026-12-24). The other two:
 
-- **Robinhood Connect (66):** on-ramp only, no cash-out.
 - **Coinmama (62):** buying is available in ~190+ countries; selling is available only through European banks that support SEPA transfers.
 - **Reap (72):** the reverse, a business off-ramp. Buying is limited to Mexico (SPEI to USDC).
 
@@ -57,7 +56,7 @@ For a personal cash-out, the consumer ramps with the highest scores are **Ramp (
 ## FAQ
 
 **How do I cash out crypto to my bank account?**  
-Use an off-ramp: you send crypto to the provider, it sells it and pays your bank. Most ramps in the [table](/docs/ramps/) do this. Robinhood Connect does not. Exchanges such as Coinbase also let you sell and withdraw to a bank.
+Use an off-ramp: you send crypto to the provider, it sells it and pays your bank. Most ramps in the [table](/docs/ramps/) do this. Robinhood Connect sells too, with the proceeds landing in a Robinhood investing account. Exchanges such as Coinbase also let you sell and withdraw to a bank.
 
 **Do ramps require KYC?**  
 Yes, reputable ramps require identity verification.

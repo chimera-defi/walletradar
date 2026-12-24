@@ -8,7 +8,7 @@ Prediction markets offer contracts on events. Manifold uses play money. The entr
 
 | Venue | Type | Chain or region | Collateral | US access | Status | 24h Vol | 30d Vol | All-time Vol | Listed | Latest raise |
 |-------|------|-----------------------|------------|-----------|--------|------------|------------|-----------------|--------------------|--------------|
-| [**Kalshi**](https://kalshi.com) | CFTC-regulated exchange | US | USD | Unknown | Live | ~$825M | ~$20.6B | ~$134B | - | ~$1B Series G, ~$40B valuation (2026-10) |
+| [**Kalshi**](https://kalshi.com) | CFTC-regulated exchange | US; open to many other countries | USD | Unknown | Live | ~$825M | ~$20.6B | ~$134B | - | ~$1B Series G, ~$40B valuation (2026-10) |
 | [**Polymarket**](https://polymarket.com) | On-chain order book | Polygon | pUSD (fee page says USDC) | Barred on the international site; separate US venue | Live | ~$66.6M | ~$2.25B | ~$53.1B | 2021-10 | ~$600M (2026-03) |
 | [**Opinion**](https://opinion.trade) | On-chain | BNB Chain | Unknown | Barred | Live | ~$38.3K | ~$880K | ~$6.34B | 2025-10 | ~$20M Series A (2026-02) |
 | [**Limitless**](https://limitless.exchange) | On-chain | Base | USDC | Barred | Live | ~$1.4K | ~$329K | ~$1.47B | 2024-09 | ~$9M Seed (2025-10) |
@@ -16,5 +16,7 @@ Prediction markets offer contracts on events. Manifold uses play money. The entr
 | [**Azuro**](https://azuro.org) | On-chain protocol | EVM chains | Unknown | Unknown | Paused | $0 | $0 | ~$9.58M | 2022-07 | ~$3.5M Private (2024-04) |
 | [**Manifold**](https://manifold.markets) | Play-money | - | Mana (no cash value) | Unknown | Live | - | - | - | - | - |
 | [**PredictIt**](https://www.predictit.org) | US exchange | US | USD | Unknown | Live | - | - | - | - | - |
+
+**Fact check 2026-12-24:** Kalshi says you can trade from many countries, subject to its member agreement ([help page](https://help.kalshi.com/en/articles/14026044-can-i-trade-on-kalshi-from-outside-the-united-states)).
 
 **Last Updated:** December 11, 2026

@@ -17,10 +17,10 @@ Fees matter for merchant adoption.
 | **Flexa** | 1% | Low | Guaranteed | No chargebacks. [Flexa Payments](https://flexa.co/payments), read 2026-12-05 |
 | **NOWPayments** | 1% starting fee, "even smaller" at higher volume (nowpayments.io, 2026-10-15). Third-party reviews cite 0.5% for same-coin payments; not on the official pages fetched | Low | Same crypto | Non-custodial option |
 | **Coinbase Commerce** | 1% UNVERIFIED (third-party only) | Low | Fiat or Crypto | Portal closure announced; current state not verified |
-| **BitPay** | 2% + 25¢ under $500k/month; 1.5% + 25¢ to $1M; 1% + 25¢ above (bitpay.com/pricing, 2026-10-15) | Low | Fiat, daily | Higher rates for high-risk industries |
+| **BitPay** | 2% + 25¢ under $500k/month; 1.5% + 25¢ to $1M; 1% + 25¢ above (bitpay.com/pricing, 2026-10-15) | Low | Fiat (daily) or Crypto | Higher rates for high-risk industries |
 | **CoinGate** | 1% | Low | Fiat or Crypto | EU compliant. Verify on coingate.com |
 | **YODL Pay** | None ("no Yodl payment fee") | FX spread plus gas | Local Fiat via licensed local partner | yodl.me, 2026-10-15; Yodl does not custody or settle |
-| **Binance Pay** | UNVERIFIED for merchants (page says no gas fees on P2P transfers) | Variable | Crypto | Binance ecosystem only |
+| **Binance Pay** | Mini Program merchants 1%, plus a 1,000 USD minimum monthly fee below 90,000 USD in the previous quarter; ordinary checkout fee not published ([Binance Pay fees FAQ](https://www.binance.com/en/support/faq/binance-pay-fees-6ff1944867e54b9a9576bce3109c7f7a), updated 2026-12-04, read 2026-12-24) | Variable | Crypto | Binance ecosystem only |
 | **Alchemy Pay** | Variable | Variable | Fiat | ACH token rewards. Verify on alchemypay.org |
 
 > **Key Insight:** CoinGate lists 1% and NOWPayments from 1%. BitPay is tiered from 1% to 2% plus 25¢. Flexa lists 1% per payment. Binance Pay settles in crypto only.
@@ -57,7 +57,7 @@ Fees matter for merchant adoption.
 | **Coinbase Commerce** | ✅ | ✅ | ✅ | ✅ Shopify/WooCommerce |
 | **BitPay** | ✅ | ✅ | ✅ | ✅ POS App |
 | **CoinGate** | ✅ | ✅ | ✅ | ✅ Web POS |
-| **YODL Pay** | ❌ | ⚠️ | ❌ | ❌ App Only |
+| **YODL Pay** | ❌ | ✅ Payments API and webhooks (for wallets) | ✅ React Native (for wallets) | ❌ |
 | **Binance Pay** | ✅ | ✅ | ✅ | ⚠️ Limited |
 | **Alchemy Pay** | ✅ | ✅ | ✅ | ✅ Custom |
 
@@ -79,7 +79,7 @@ Fees matter for merchant adoption.
 | **Flexa** | ✅ Guaranteed (per Flexa) | Instant | Fiat (USD, EUR, etc.) |
 | **NOWPayments** | ❌ | 10-60 min | Crypto or Fiat |
 | **Coinbase Commerce** | ✅ Crypto finality | Varies | Crypto or Fiat |
-| **BitPay** | ✅ Guaranteed | Daily (bitpay.com/pricing) | Fiat |
+| **BitPay** | ✅ Guaranteed | Daily (bitpay.com/pricing) | Crypto or Fiat |
 | **CoinGate** | ✅ | Same day | Crypto or Fiat |
 | **YODL Pay** | ⚠️ | Instant | Local Fiat |
 | **Binance Pay** | ✅ Crypto finality | Instant | Crypto |
@@ -110,7 +110,7 @@ Fees matter for merchant adoption.
     * 👉 **YODL Pay**. Local QR code scanning, merchants receive local currency, no bank account needed.
 
 * **...zero fees for Binance ecosystem:**
-    * 👉 **Binance Pay**. P2P transfers without gas fees, 100+ cryptos for merchant payments. Merchant fee UNVERIFIED.
+    * 👉 **Binance Pay**. P2P transfers without gas fees, 100+ cryptos for merchant payments. Mini Program merchants pay 1% (monthly minimum can apply); ordinary checkout fee not published.
 
 * **...hybrid fiat and crypto payments:**
     * 👉 **Alchemy Pay**. Bridges fiat and crypto, ACH token rewards, global coverage.
@@ -170,7 +170,7 @@ The scoring system evaluates QR payment providers across multiple dimensions:
 - **Key Feature:** Non-custodial option, 300+ cryptos
 
 ### Coinbase Commerce Integration
-- **Website:** [commerce.coinbase.com](https://commerce.coinbase.com/)
+- **Website:** [Coinbase's Commerce migration guide](https://docs.cdp.coinbase.com/coinbase-business/checkout-apis/migrate-from-commerce/overview) (commerce.coinbase.com returned 502 on 2026-12-24)
 - **Method:** Hosted checkout, embedded, or API
 - **Documentation:** Good documentation
 - **Support:** Coinbase support
@@ -192,8 +192,8 @@ The scoring system evaluates QR payment providers across multiple dimensions:
 
 ### YODL Pay Integration
 - **Website:** [yodl.me](https://yodl.me/)
-- **Method:** Mobile app for merchants
-- **Documentation:** Limited public docs
+- **Method:** React Native SDK, Payments API and webhooks for wallets and neobanks; the mobile app is for payers, and merchants keep their existing local QR ([yodl.me/sdk](https://yodl.me/sdk/), 2026-12-24)
+- **Documentation:** Public SDK docs ([docs.yodl.me](https://docs.yodl.me/))
 - **Support:** In-app support
 - **Key Feature:** Scan local QR codes (like Pix), merchants receive local fiat
 
@@ -202,7 +202,7 @@ The scoring system evaluates QR payment providers across multiple dimensions:
 - **Method:** API, QR code checkout
 - **Documentation:** Binance Pay API docs
 - **Support:** Binance support
-- **Key Feature:** Zero fees, Binance ecosystem
+- **Key Feature:** Zero fees on P2P; Mini Program merchants 1%; Binance ecosystem
 
 ### Alchemy Pay Integration
 - **Website:** [alchemypay.org](https://alchemypay.org/)
@@ -232,7 +232,7 @@ The scoring system evaluates QR payment providers across multiple dimensions:
 - Plugins for major e-commerce platforms
 
 ### Coinbase Commerce
-- **Website:** [commerce.coinbase.com](https://commerce.coinbase.com/)
+- **Website:** [Coinbase's Commerce migration guide](https://docs.cdp.coinbase.com/coinbase-business/checkout-apis/migrate-from-commerce/overview) (commerce.coinbase.com returned 502 on 2026-12-24)
 - Backed by Coinbase brand trust
 - Full custody of payments
 - Easy Shopify/WooCommerce integration
@@ -258,7 +258,7 @@ The scoring system evaluates QR payment providers across multiple dimensions:
 ### YODL Pay
 - **Website:** [yodl.me](https://yodl.me/)
 - Designed for emerging markets
-- Live in Argentina, Bolivia, Brazil, Colombia, Peru, the Philippines and Vietnam; India, Switzerland and Thailand "coming soon" (yodl.me, 2026-10-15)
+- Live in Argentina, Bolivia, Brazil, Colombia, Indonesia, Peru, the Philippines, Thailand and Vietnam (Indonesia and Thailand need in-app verification first); India and Switzerland "coming soon" ([yodl.me](https://yodl.me/), 2026-12-24)
 - Scan local QR codes (Pix in Brazil, Mercado Pago, VietQR, QR Ph, Yape/Plin, etc.)
 - Pay with USDT/crypto, merchant receives local fiat
 - Works without bank accounts or ATMs
@@ -328,6 +328,16 @@ Items below remained UNVERIFIED at the time; the Flexa fee entry is superseded.
 | Flexa fee | Superseded by the 2026-12-05 re-check: Flexa publishes a 1% fee per payment. | https://flexa.co/ |
 | Binance Pay merchant fee | pay.binance.com and binance.com help pages render empty in headless Chromium; developers.binance.com Binance Pay docs carry no fee figure. Stays UNVERIFIED. | https://developers.binance.com/docs/binance-pay/introduction |
 
+## Fact check 2026-12-24
+
+Read 2026-12-24:
+
+- YODL Pay countries and SDK: [yodl.me](https://yodl.me/), [SDK](https://yodl.me/sdk/)
+- Binance Pay fees: [FAQ](https://www.binance.com/en/support/faq/binance-pay-fees-6ff1944867e54b9a9576bce3109c7f7a)
+- Flexa channels: [Flexa Payments](https://flexa.co/payments)
+- BitPay settlement: [pricing](https://bitpay.com/pricing/)
+- Coinbase Commerce link: [migration guide](https://docs.cdp.coinbase.com/coinbase-business/checkout-apis/migrate-from-commerce/overview)
+
 ## Related Resources
 
 - [Crypto On/Off-Ramp Comparison](./RAMPS.md)
@@ -343,7 +353,7 @@ Items below remained UNVERIFIED at the time; the Flexa fee entry is superseded.
 - Re-checked 2026-10-15 from provider pages. UNVERIFIED items are listed in QR_PAYMENTS.md and below
 - Check fee structures and coverage with providers before integration
 - Values marked with "~" are approximate
-- Emerging providers (YODL Pay) may have limited documentation
+- Emerging providers may have limited documentation
 
 ### Notes from the 2026-10-15 check
 
