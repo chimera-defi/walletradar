@@ -1,10 +1,10 @@
 # Crypto Perp List: Perp DEX Comparison
 
-A perp DEX lets you trade perpetual futures from your own wallet, without a centralised exchange holding your funds. **Hyperliquid has the most open interest**: about $5.40B of open interest out of $14.70B across the 47 venues [PerpDexList](https://perpdexlist.com/) tracked on December 5, 2026. **Lighter, Variational and Paradex (Retail)** charge 0% on regular orders on their standard accounts. **Ondo Perps and tradeXYZ** list stock and index perps.
+A perp DEX lets you trade perpetual futures from your own wallet, without a centralised exchange holding your funds. **Hyperliquid has the most open interest**: about $5.40B of the $14.70B across the 47 venues [PerpDexList](https://perpdexlist.com/) tracked on December 5, 2026. **Lighter, Variational and Paradex (Retail)** charge 0% on regular orders on their standard accounts. **Ondo Perps and tradeXYZ** list stock and index perps.
 
 > **Credit:** The venue list, the open-interest figures (December 5, 2026) and the 24h volume figures (December 6, 2026) come from [PerpDexList](https://perpdexlist.com/exchanges). It tracks volume, open interest, funding and execution cost across 47 perpetual venues. Fees, chains, leverage and access rules were read from each venue's own docs on December 5, 2026 (links under [Sources](#sources)).
 
-## Complete Perp DEX Comparison (20 venues)
+## Perp DEX comparison (20 venues)
 
 | Venue | Chain | Model | Taker | Maker | Max Leverage (BTC) | Collateral | US Users | Token | Airdrop | Open Interest | 24h Volume |
 |-------|-------|-------|-------|-------|--------------------|------------|----------|-------|---------|---------------|-------------|
@@ -91,6 +91,6 @@ Read December 5, 2026 (fees, leverage, access, open interest) and December 6, 20
 
 Thanks to [PerpDexList](https://perpdexlist.com/) for the venue list and live market data. For points and airdrop programs, see [Perp DEX List](https://perpdexlist.xyz/).
 
-**Last Updated:** December 6, 2026
+**Last Updated:** December 24, 2026
 
 **Related:** See [Crypto On/Off-Ramp Comparison](./RAMPS.md) and [Software Wallet Comparison](./SOFTWARE_WALLETS.md) for funding a wallet before you trade.

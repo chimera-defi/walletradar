@@ -9,7 +9,7 @@ We started from the 12 largest protocols by fees earned over 30 days in [DefiLla
 
 </details>
 
-## Complete Launchpad Comparison (8 launchpads)
+## Launchpad comparison (8 launchpads)
 
 | Launchpad | Chains | How It Launches | Cost to Create | Trading Fee | Creator Gets | Graduation | US Users | Token |
 |-----------|--------|-----------------|----------------|-------------|--------------|------------|----------|-------|

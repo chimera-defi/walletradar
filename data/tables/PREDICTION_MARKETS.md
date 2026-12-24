@@ -8,6 +8,8 @@ Prediction markets offer contracts on events. Manifold uses play money. Venues a
 
 > **Metrics:** Vol is trading volume and Listed is the month DefiLlama first listed the venue. Both, and the latest raise, come from [DefiLlama](https://defillama.com/protocols/prediction%20market) as of 2026-12-21. A dash means the value is not available from DefiLlama for that venue. Volume is DefiLlama's figure and may differ from the venue's own.
 
+## Prediction market comparison (8 venues)
+
 | Venue | Type | Chain or region | Collateral | US access | Status | 24h Vol | 30d Vol | All-time Vol | Listed | Latest raise |
 |-------|------|-----------------------|------------|-----------|--------|------------|------------|-----------------|--------------------|--------------|
 | [**Kalshi**](https://kalshi.com) | CFTC-regulated exchange | US; open to many other countries | USD | Unknown | Live | ~$825M | ~$20.6B | ~$134B | - | ~$1B Series G, ~$40B valuation (2026-10) |
@@ -21,4 +23,4 @@ Prediction markets offer contracts on events. Manifold uses play money. Venues a
 
 **Fact check 2026-12-24:** Kalshi says you can trade from many countries, subject to its member agreement ([help page](https://help.kalshi.com/en/articles/14026044-can-i-trade-on-kalshi-from-outside-the-united-states)).
 
-**Last Updated:** December 11, 2026
+**Last Updated:** December 24, 2026
