@@ -20,7 +20,7 @@
 | [**onesafe**](https://onesafe.io/) | 79 | Both | ✅ | ✅ | Select Global | 0.15% (fiat deposits/withdrawals) | Custom | Good (API) | ✅ | 2022 | 🔴 Unknown | Enterprise | 🟡 |
 | [**Utorg**](https://utorg.com/) | 78 | Both | ✅ | ✅ | ~130+ Countries | Medium | ~$5.00 ‡ | Good (Widget) | ✅ | 2020 | 🔴 Unknown | Multi-chain | 🟡 |
 | [**Coinify**](https://www.coinify.com/) | 77 | Both | ✅ | ✅ | ~170+ Countries | Medium | ~€5.00 ‡ | Good (API) | ⚠️ | 2014 | 🟢 Revenue | EU | 🟡 |
-| [**Sardine**](https://www.sardine.ai/) | 75 | Both | ✅ | ✅ | ~80+ Countries | Variable (Risk based) | Custom | Advanced (API/SDK) | ✅ | 2020 | 🟡 VC | US / Fraud | 🟡 |
+| [**Sardine**](https://www.sardine.ai/) | 75 | Both | ✅ | ✅ | US + ~80 Countries | Variable (Risk based) | Custom | Advanced (API/SDK) | ✅ | 2020 | 🟡 VC | US / Fraud | 🟡 |
 | [**Modern Treasury**](https://www.moderntreasury.com/) | 73 | Both | ✅ | ✅ | US + Select | Usage Based | Custom | Excellent (API) | ✅ | 2018 | 🟡 VC | Enterprise | 🔴 |
 | [**Robinhood Connect**](https://robinhood.com/us/en/on-ramp/) | 73 | Both | ✅ | ✅ | US (ex-NY) | Low (0.0-1.5%) | None stated | Good (Widget) | ✅ | 2013 | 🟢 PublicCo | US dapps | 🔴 |
 | [**Reap**](https://reap.global/) | 72 | Off-Ramp | ⚠️ MX only (SPEI → USDC) | ✅ | Global | Variable | Custom | Good (API) | ✅ | 2018 | 🟡 VC | Business off-ramp | 🔴 |
