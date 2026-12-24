@@ -265,6 +265,11 @@
   @apply mt-3 pl-3 sm:pl-4 border-l-2 border-primary/20;
 }
 
+/* Disclosures written in the markdown match the section summaries */
+.prose-wallet details > summary {
+  @apply cursor-pointer text-primary font-medium min-h-11 py-2;
+}
+
 /* Table of contents styles */
 .toc-link {
   @apply block max-lg:flex max-lg:min-h-11 max-lg:items-center py-1 text-sm text-muted-foreground hover:text-foreground transition-colors;

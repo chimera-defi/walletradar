@@ -272,8 +272,13 @@ export default async function DocumentPage({ params: paramsPromise }: PageProps)
                   <time dateTime={parseDate(document.lastUpdated)}>{document.lastUpdated}</time>
                 </>
               )}
-              <span aria-hidden="true">•</span>
-              <span>{formatReadingTime(calculateReadingTime(fullContent))}</span>
+              {/* A comparison table is scanned, not read, so it gets no reading time. */}
+              {!isTablePage && !hasWideTable && (
+                <>
+                  <span aria-hidden="true">•</span>
+                  <span>{formatReadingTime(calculateReadingTime(fullContent))}</span>
+                </>
+              )}
             </div>
             <h1 id={titleHeadingId} className="text-3xl md:text-4xl font-bold mb-4 text-foreground">{document.title}</h1>
             <p className="text-lg text-muted-foreground mb-3 speakable-summary">{summaryText}</p>
