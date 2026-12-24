@@ -9,7 +9,7 @@ The DeFi rows are the largest lending protocols by amount borrowed in [DefiLlama
 
 </details>
 
-## Complete Lending Comparison (15 lenders)
+## Lending comparison (15 lenders)
 
 | Lender | Type | Chains / Where | Collateral | You Borrow | Rate | LTV (named market) | Collateral Held By | US Users | Token |
 |--------|------|----------------|------------|------------|------|--------------------|--------------------|----------|-------|

@@ -117,7 +117,7 @@ export default async function DocumentPage({ params: paramsPromise }: PageProps)
     const detailsTitleId = detailsToc.find(item => item.level === 1)?.id;
     filteredToc.push(
       { id: 'details', title: 'Details', level: 2 },
-      ...detailsToc.filter(item => item.level === 2 && item.id !== detailsTitleId),
+      ...detailsToc.filter(item => item.level === 2 && item.id !== detailsTitleId).map(item => ({ ...item, level: 3 })),
     );
   }
   // FAQ schema and reading time cover the whole page, details included.
