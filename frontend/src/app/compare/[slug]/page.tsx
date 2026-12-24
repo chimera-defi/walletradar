@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getCardPairs } from '@/lib/card-comparisons';
 import { brand } from '@/lib/brand';
+import { generateBreadcrumbSchema, generateItemListSchema, serializeJsonLd } from '@/lib/seo';
 import { FreshnessBadge } from '@/components/FreshnessBadge';
 import { ProductLink } from '@/components/ProductLink';
 
@@ -35,7 +36,15 @@ export default async function ComparePage({ params }: Props) {
     ['Annual fee', a.annualFee, b.annualFee], ['FX fee', a.fxFee, b.fxFee],
     ['Rewards', a.rewards, b.rewards], ['Status', a.status, b.status], ['Best for', a.bestFor, b.bestFor],
   ];
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { label: 'Home', href: '/' },
+    { label: 'Crypto Cards', href: '/docs/crypto-cards' },
+    { label: `${a.name} vs ${b.name}`, href: `/compare/${pair.slug}` },
+  ], brand.baseUrl);
+  const itemListSchema = generateItemListSchema(`${a.name} vs ${b.name}`, [a, b].map(card => ({ name: card.name, href: `/wallets/cards/${card.id}` })), brand.baseUrl);
   return <main className="mx-auto max-w-5xl px-4 py-12">
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchema) }} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(itemListSchema) }} />
     <h1 className="text-3xl font-bold">{a.name} vs {b.name}</h1>
     <p className="mt-4 text-muted-foreground">Compare card data and scores from our <Link className="underline" href="/docs/crypto-cards/">crypto card table</Link>. Terms and availability can change; check the providers before deciding.</p>
     <div className="mt-8 overflow-x-auto"><table className="w-full text-left">

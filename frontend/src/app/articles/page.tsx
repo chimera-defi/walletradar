@@ -3,7 +3,7 @@ import { getAllArticles } from '@/lib/articles';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { ArticleCard } from '@/components/ArticleCard';
 import { brand, withBrand } from '@/lib/brand';
-import { generateBreadcrumbSchema, serializeJsonLd } from '@/lib/seo';
+import { generateBreadcrumbSchema, generateItemListSchema, serializeJsonLd } from '@/lib/seo';
 
 export const metadata: Metadata = {
   title: 'Articles',
@@ -68,12 +68,17 @@ export default function ArticlesPage() {
     { label: 'Home', href: '/' },
     { label: 'Articles', href: '/articles' },
   ], brand.baseUrl);
+  const itemListSchema = generateItemListSchema('Articles', [...comparisonArticles, ...guideArticles].map((a) => ({ name: a.title, href: `/articles/${a.slug}` })), brand.baseUrl);
 
   return (
     <div className="container mx-auto px-4 py-8 max-w-7xl">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(itemListSchema) }}
       />
       <Breadcrumbs
         items={[

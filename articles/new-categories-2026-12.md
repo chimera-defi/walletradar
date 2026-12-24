@@ -5,6 +5,7 @@ category: guide
 lastUpdated: "2026-12-24"
 author: "Wallet Radar"
 tags: ["guide", "perp-dexes", "lending", "launchpads", "prediction-markets"]
+
 ---
 
 # New on Wallet Radar: Four More Comparisons
@@ -22,13 +23,14 @@ Wallet Radar now compares more than wallets, cards and ramps. These four tables 
 
 ## Perp DEXes
 
-Hyperliquid Core had the most open interest at ~$5.40B, read December 5, 2026 from PerpDexList. For 15 of the 20 venues, the terms bar US persons. For the other 5, we could not confirm either way. Vest Markets' open interest and volume are withheld because the reported volume failed a check.
+Hyperliquid Core had the most open interest at ~$5.40B, read December 5, 2026 from PerpDexList. For 15 of the 20 venues, the terms bar US persons. For the other 5, we could not confirm either way. Vest Markets' open interest and volume are shown as N/A. Its PerpDexList page showed $8.15B of 24h volume with 0 markets tracked, 113 times its open interest, and we could not confirm that ratio.
 
 ---
 
 ## Crypto Loans
 
 The table holds 8 DeFi rows and 7 centralised lenders. Coinbase, Figure, Ledn and Strike are marked as offered to US residents, with state limits for some. Jupiter Lend bars them. For the other rows, US eligibility is not confirmed.
+
 ---
 
 ## Token Launchpads

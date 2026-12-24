@@ -339,6 +339,25 @@ export function generateBreadcrumbSchema(
   };
 }
 
+/** ItemList schema for an index page; hrefs are optional and resolved against baseUrl. */
+export function generateItemListSchema(name: string, items: Array<{ name: string; href?: string }>, baseUrl: string) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name,
+    numberOfItems: items.length,
+    itemListElement: items.map((item, index) => {
+      let url: string | undefined;
+      if (item.href) {
+        const parsed = new URL(item.href, baseUrl);
+        if (!parsed.pathname.endsWith('/')) parsed.pathname += '/';
+        url = parsed.href;
+      }
+      return { '@type': 'ListItem', position: index + 1, name: item.name, url };
+    }),
+  };
+}
+
 /**
  * Generate FAQ schema for a list of questions and answers.
  * Critical for AEO (Answer Engine Optimization) - helps LLMs extract Q&A pairs.

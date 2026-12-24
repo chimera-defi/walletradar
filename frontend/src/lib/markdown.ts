@@ -50,7 +50,7 @@ const DOCUMENT_CONFIG: Record<string, Omit<MarkdownDocument, 'slug' | 'content'>
     order: 5,
   },
   'data/tables/PERP_DEXES.md': {
-    title: 'Crypto Perp List: 20 Perp DEXes Compared (Hyperliquid, Lighter, Aster, dYdX)',
+    title: 'Crypto Perp List: 20 Perp DEXes (Hyperliquid, Lighter, Aster)',
     description: 'Perp DEXes compared by taker and maker fees, open interest, 24h volume, airdrops, leverage, chain and US access: Hyperliquid, Lighter, Aster, dYdX and more.',
     category: 'comparison',
     order: 5.5,

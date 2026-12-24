@@ -291,7 +291,7 @@ export default function HomePage() {
               <span className="text-primary">Source-linked</span> crypto product comparisons for developers
             </h1>
             <p className="text-lg text-muted-foreground max-w-xl speakable-summary">
-              {brand.displayName} compares crypto wallets, cards and ramps side by side for developers. The scoring method is published and the sources are linked.
+              {brand.displayName} compares crypto wallets, cards, ramps, perp DEXes, lending, launchpads and prediction markets for developers. The scoring method is published and the sources are linked.
             </p>
             <Link
               href="/explore"
