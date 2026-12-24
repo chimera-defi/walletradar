@@ -1,7 +1,7 @@
 {
   "Arculus": {
-    "last_checked": "2026-10-18",
-    "price": "59.76 USD",
+    "last_checked": "2026-12-24",
+    "price": "99 USD",
     "source": "https://www.getarculus.com/products/arculus-cold-storage-wallet.html"
   },
   "Bitkey": {
@@ -43,11 +43,6 @@
     "last_checked": "2026-10-15",
     "price": "79 USD",
     "source": "https://onekey.so/products/onekey-classic-1s-hardware-wallet/#pure"
-  },
-  "OneKey Pro": {
-    "last_checked": "2026-10-15",
-    "price": "278 USD",
-    "source": "https://onekey.so/products/onekey-pro-hardware-wallet/"
   },
   "Trezor Safe 3": {
     "last_checked": "2026-10-15",

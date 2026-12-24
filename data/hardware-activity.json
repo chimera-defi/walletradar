@@ -21,5 +21,5 @@
 {"wallet":"Bitkey","repo":"proto-at-block/bitkey","lastCommit":"2026-11-24","daysAgo":26,"stars":229,"issues":5,"ratio":"2.2%","status":"✅"},
 {"wallet":"Firefly","repo":"firefly/wallet","lastCommit":"2018-04-25","daysAgo":3162,"stars":173,"issues":11,"ratio":"6.4%","status":"❌"}
   ],
-  "closed_source_note": "Ledger, NGRAVE, Ellipal, SafePal, SecuX, Tangem, BC Vault, GridPlus have no public firmware repos"
+  "closed_source_note": "Ledger, NGRAVE, Ellipal, SecuX, Tangem, BC Vault, GridPlus have no public firmware repos"
 }
