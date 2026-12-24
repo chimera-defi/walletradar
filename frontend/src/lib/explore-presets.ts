@@ -85,7 +85,7 @@ export const QUICK_PRESETS: Record<ExploreTab, PresetConfig[]> = {
       id: 'no-fee',
       label: 'No Annual Fee',
       icon: '💳',
-      description: 'Eliminate fixed card-cost drag.',
+      description: 'No annual fee, scored 70 or higher.',
       filters: { noAnnualFee: true, minScore: 70 },
     },
     {
@@ -122,7 +122,7 @@ export const QUICK_PRESETS: Record<ExploreTab, PresetConfig[]> = {
       id: 'low-fee',
       label: 'Low-Fee',
       icon: '⚡',
-      description: 'Fee-model language biased toward lower friction.',
+      description: 'Ramps matching “low”, scored 70 or higher.',
       filters: { search: 'low', minScore: 70 },
     },
     {
@@ -136,7 +136,7 @@ export const QUICK_PRESETS: Record<ExploreTab, PresetConfig[]> = {
       id: 'us-focus',
       label: 'US Focus',
       icon: '🌎',
-      description: 'Providers with explicit US coverage language.',
+      description: 'Listed US coverage, scored 70 or higher.',
       filters: { search: 'US +', minScore: 70 },
     },
   ],
