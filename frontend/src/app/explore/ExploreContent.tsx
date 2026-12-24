@@ -761,7 +761,7 @@ export function ExploreContent({
             <button
               onClick={() => setViewMode('grid')}
               className={cn(
-                'p-2 transition-colors',
+                'p-2 max-lg:inline-flex max-lg:min-h-11 max-lg:min-w-11 max-lg:items-center max-lg:justify-center transition-colors',
                 viewMode === 'grid' ? 'bg-primary text-primary-foreground' : 'hover:bg-muted'
               )}
               title="Grid view"
@@ -773,7 +773,7 @@ export function ExploreContent({
             <button
               onClick={() => setViewMode('table')}
               className={cn(
-                'p-2 transition-colors',
+                'p-2 max-lg:inline-flex max-lg:min-h-11 max-lg:min-w-11 max-lg:items-center max-lg:justify-center transition-colors',
                 viewMode === 'table' ? 'bg-primary text-primary-foreground' : 'hover:bg-muted'
               )}
               title="Table view"
@@ -789,7 +789,7 @@ export function ExploreContent({
             onClick={() => setShowComparison(!showComparison)}
             disabled={!hasSelectedWallets}
             className={cn(
-              'inline-flex items-center gap-2 px-4 py-2 rounded-lg font-medium transition-colors',
+              'inline-flex max-lg:min-h-11 items-center gap-2 px-4 py-2 rounded-lg font-medium transition-colors',
               hasSelectedWallets
                 ? showComparison
                   ? 'bg-primary text-primary-foreground'
@@ -848,7 +848,7 @@ export function ExploreContent({
           </div>
           <button
             onClick={resetActiveTab}
-            className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+            className="text-sm max-lg:inline-flex max-lg:min-h-11 max-lg:items-center text-muted-foreground hover:text-foreground transition-colors"
           >
             Reset this tab
           </button>
@@ -900,7 +900,7 @@ export function ExploreContent({
         <button
           type="button"
           onClick={scrollToTopAnchor}
-          className="fixed bottom-6 right-6 z-40 inline-flex items-center gap-2 rounded-full border border-border bg-background/95 px-3 py-2 text-sm font-medium shadow-lg transition-colors hover:bg-muted"
+          className="fixed bottom-6 right-6 z-40 inline-flex max-lg:min-h-11 items-center gap-2 rounded-full border border-border bg-background/95 px-3 py-2 text-sm font-medium shadow-lg transition-colors hover:bg-muted"
           aria-label="Back to top"
         >
           <ArrowUp className="h-4 w-4" />

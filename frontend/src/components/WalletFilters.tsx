@@ -233,7 +233,7 @@ function MultiSelect({
         aria-expanded={isOpen}
         aria-haspopup="true"
         className={cn(
-          'w-full flex items-center justify-between px-3 py-2 text-sm border rounded-lg',
+          'w-full flex items-center justify-between px-3 py-2 max-lg:min-h-11 text-sm border rounded-lg',
           'bg-background text-foreground border-border',
           'hover:border-primary/50 transition-colors',
           selected.length > 0 && 'border-primary'
@@ -262,7 +262,7 @@ function MultiSelect({
               key={option.value}
               onClick={() => toggleOption(option.value)}
               className={cn(
-                'w-full flex items-center justify-between px-3 py-2 text-sm',
+                'w-full flex items-center justify-between px-3 py-2 max-lg:min-h-11 text-sm',
                 'hover:bg-muted transition-colors',
                 selected.includes(option.value) && 'bg-primary/10'
               )}
@@ -301,7 +301,7 @@ function ToggleButton({
           aria-pressed={value === true}
           aria-label={`${label}: yes`}
           className={cn(
-            'px-3 py-1 text-xs transition-colors',
+            'px-3 py-1 max-lg:min-h-11 text-xs transition-colors',
             value === true
               ? 'bg-green-600 text-white'
               : 'bg-background hover:bg-muted'
@@ -314,7 +314,7 @@ function ToggleButton({
           aria-pressed={value === false}
           aria-label={`${label}: no`}
           className={cn(
-            'px-3 py-1 text-xs transition-colors',
+            'px-3 py-1 max-lg:min-h-11 text-xs transition-colors',
             value === false
               ? 'bg-red-600 text-white'
               : 'bg-background hover:bg-muted'
@@ -359,7 +359,7 @@ function RangeSlider({
           max={max}
           value={value[0]}
           onChange={e => onChange([parseInt(e.target.value), value[1]])}
-          className="flex-1"
+          className="flex-1 max-lg:min-h-11"
         />
         <input
           type="range"
@@ -368,7 +368,7 @@ function RangeSlider({
           max={max}
           value={value[1]}
           onChange={e => onChange([value[0], parseInt(e.target.value)])}
-          className="flex-1"
+          className="flex-1 max-lg:min-h-11"
         />
       </div>
     </div>
@@ -415,13 +415,13 @@ export function WalletFilters({
             aria-label={`Search ${type === 'cards' ? 'cards' : type === 'ramps' ? 'ramps' : 'wallets'}`}
             value={filters.search}
             onChange={e => updateFilter('search', e.target.value)}
-            className="w-full pl-10 pr-10 py-2 border border-border rounded-lg bg-background text-foreground placeholder:text-muted-foreground focus:outline-hidden focus:ring-2 focus:ring-primary focus:border-transparent"
+            className="w-full pl-10 pr-10 py-2 max-lg:min-h-11 border border-border rounded-lg bg-background text-foreground placeholder:text-muted-foreground focus:outline-hidden focus:ring-2 focus:ring-primary focus:border-transparent"
           />
           {filters.search && (
             <button
               onClick={() => updateFilter('search', '')}
               aria-label="Clear search"
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+              className="absolute right-3 top-1/2 -translate-y-1/2 max-lg:inline-flex max-lg:min-h-11 max-lg:min-w-11 max-lg:items-center max-lg:justify-center text-muted-foreground hover:text-foreground"
             >
               <X className="h-4 w-4" />
             </button>
@@ -434,7 +434,7 @@ export function WalletFilters({
             value={sort.field}
             aria-label="Sort by"
             onChange={e => onSortChange({ ...sort, field: e.target.value })}
-            className="px-3 py-2 border border-border rounded-lg bg-background text-foreground text-sm"
+            className="px-3 py-2 max-lg:min-h-11 border border-border rounded-lg bg-background text-foreground text-sm"
           >
             {sortOptions.map(option => (
               <option key={option.value} value={option.value}>
@@ -449,7 +449,7 @@ export function WalletFilters({
                 direction: sort.direction === 'asc' ? 'desc' : 'asc',
               })
             }
-            className="p-2 border border-border rounded-lg hover:bg-muted transition-colors"
+            className="p-2 max-lg:inline-flex max-lg:min-h-11 max-lg:min-w-11 max-lg:items-center max-lg:justify-center border border-border rounded-lg hover:bg-muted transition-colors"
             title={sort.direction === 'asc' ? 'Ascending' : 'Descending'}
             aria-label={`Sort direction: ${sort.direction === 'asc' ? 'ascending' : 'descending'}. Activate to reverse.`}
           >
@@ -462,7 +462,7 @@ export function WalletFilters({
           onClick={() => setShowAdvanced(!showAdvanced)}
           aria-expanded={showAdvanced}
           className={cn(
-            'flex items-center gap-2 px-4 py-2 border rounded-lg transition-colors',
+            'flex items-center gap-2 px-4 py-2 max-lg:min-h-11 border rounded-lg transition-colors',
             showAdvanced || activeFilterCount > 0
               ? 'border-primary bg-primary/10 text-primary'
               : 'border-border hover:bg-muted'
@@ -481,7 +481,7 @@ export function WalletFilters({
         {activeFilterCount > 0 && (
           <button
             onClick={clearFilters}
-            className="px-4 py-2 text-sm text-muted-foreground hover:text-foreground border border-border rounded-lg hover:bg-muted transition-colors"
+            className="px-4 py-2 max-lg:min-h-11 text-sm text-muted-foreground hover:text-foreground border border-border rounded-lg hover:bg-muted transition-colors"
           >
             Clear All
           </button>
@@ -654,7 +654,7 @@ export function WalletFilters({
                   max={10}
                   value={filters.cashBackMin}
                   onChange={e => updateFilter('cashBackMin', parseInt(e.target.value))}
-                  className="w-full"
+                  className="w-full max-lg:min-h-11"
                 />
               </div>
             </div>
