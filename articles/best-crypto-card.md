@@ -40,7 +40,7 @@ Source: [crypto card table](/docs/crypto-cards/)
 - ✅ Lower exchange risk  
 - ⚠️ Availability depends on region
 
-**Card closures and pauses in 2026:** Ready (the Kulipa-issued EU/UK card ended in late July; community cards relaunched on Base), BitPay (discontinued, per secondary news), Cypher (service ended 2026-09-06), Gnosis Pay (legacy card stopped 20 December 2026; partner apps issue their own cards), 1inch (programme discontinued; contact Crypto Life about an existing card)
+**Card closures and pauses in 2026:** Ready (the Kulipa-issued EU/UK card ended in late July; community cards relaunched on Base), Kontigo (card programme shut down in January 2026), Cypher (service ended 2026-09-06), Gnosis Pay (legacy card stopped 20 December 2026; partner apps issue their own cards), 1inch (programme discontinued; contact Crypto Life about an existing card)
 Check the status column before applying.
 
 **Custodial cards** (Coinbase, Gemini)  
@@ -57,7 +57,7 @@ These three cards are issued to companies, not people. All three are custodial (
 |------|-------|--------|-----------|--------|---------|
 | **Meow Card** | **68** | Global | Up to 1.5% | TBD | USD cash |
 | **Reap** | 60 | Hong Kong, Mexico | TBD | 2% | TBD |
-| **Slash Platinum** | 60 | US | 1.5-2% | 1% (min $0.40) | USD cash |
+| **Slash Platinum** | 60 | US | Up to 2% | 1% (min $0.40) | USD cash |
 
 - **Meow:** no credit check, unlimited virtual and physical cards.
 - **Reap:** Hong Kong and Mexico issuance, with KYB eligibility varying; Reap also runs a business off-ramp (72 in the [ramp table](/docs/ramps/)).

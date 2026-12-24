@@ -53,7 +53,7 @@ const faqData: FAQItem[] = [
   // Comparison
   {
     question: brandFaqQuestion('What is Wallet Radar?'),
-    answer: brandFaqAnswer('Wallet Radar compares crypto wallets, cards and ramps for developers. Scores use GitHub activity, security audits, release frequency and developer experience metrics. All data is public and verifiable. A link that can earn us a commission is marked "paid link", and a paid placement is labelled "Sponsor".'),
+    answer: brandFaqAnswer('Wallet Radar compares crypto wallets, cards, ramps, QR payments, perp DEXes, prediction markets, lenders and token launchpads. Scores use GitHub activity, security audits, release frequency and developer experience metrics. All data is public and verifiable. A link that can earn us a commission is marked "paid link", and a paid placement is labelled "Sponsor".'),
     category: 'comparison',
   },
   {
@@ -63,7 +63,7 @@ const faqData: FAQItem[] = [
   },
   {
     question: 'How are wallet scores calculated?',
-    answer: 'A script computes each score from the columns shown in the comparison table, with no hand-tuning afterwards. Each category has published weights for inputs such as custody, fees, platform coverage, activity, audits and developer UX. The result is a 0-100 score that anyone can reproduce.',
+    answer: 'For software wallets, hardware wallets, cards and ramps, a script computes each score from the columns shown in the comparison table, with no hand-tuning afterwards. QR payment scores are older estimates. Each category has published weights for inputs such as custody, fees, platform coverage, activity, audits and developer UX. The result is a 0-100 score that anyone can reproduce.',
     category: 'comparison',
   },
   {

@@ -16,6 +16,8 @@ tags: ["comparison", "hardware-wallets", "trezor", "onekey"]
 
 The Pro 2 row is marked partial data: Wallet Radar could not find a public firmware repository for the Pro 2, so GitHub and Activity are TBD.
 
+**Where you buy matters:** in October 2026 Trezor reported hidden implants in three Safe 5 units bought from the reseller CryptoBilis. If you bought any Trezor there from March 2026 onwards, Trezor advises [moving your funds to a new wallet with a new seed](https://trezor.io/blog/news/our-cryptobilis-investigation-what-we-found-and-what-weve-changed).
+
 Promo pricing varies. This article uses the table prices as its reference; check the [Trezor Safe 5 page](https://trezor.io/trezor-safe-5) for its current price.
 
 ---

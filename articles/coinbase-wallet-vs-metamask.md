@@ -36,7 +36,7 @@ Source: [software wallet table](/docs/software-wallets/)
 |---------|-----------------|----------|
 | Ecosystem coverage | ⚠️ Medium | ✅ Highest |
 | Account abstraction | ✅ (4337) | EOA+7702 |
-| Release cadence | ~2/mo | ~5/mo |
+| Release cadence | Not known | ~5/mo |
 | Hardware wallet support | ✅ | ✅ |
 | Compatibility | ⚠️ | ✅ |
 
@@ -54,7 +54,7 @@ Source: [software wallet table](/docs/software-wallets/)
 
 ### 3) Release Cadence
 - **MetaMask:** Higher churn (~5 rel/mo).
-- **Coinbase:** Lower churn (~2 rel/mo).
+- **Coinbase:** The app's release rate is not public. Its SDK was last released in June 2025.
 
 ---
 
@@ -96,7 +96,7 @@ A common setup is to buy on the exchange, then withdraw to MetaMask or another s
 Use MetaMask for compatibility testing. Coinbase Wallet supports AA, but is marked inactive and is not recommended.
 
 **Which is more stable?**  
-Coinbase Wallet updates less frequently (~2 releases/month vs MetaMask’s ~5).
+MetaMask ships about 5 releases a month. Coinbase does not publish its app's release rate, so the two cannot be compared on this.
 
 **Is MetaMask the same as Coinbase?**  
 No. MetaMask is a self-custody wallet, and a Coinbase exchange account is custodial. You can withdraw from Coinbase to a MetaMask address.

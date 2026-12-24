@@ -115,7 +115,7 @@ Current methodology version: `2026-04-visible-columns-v3` (`SCORING_METHODOLOGY_
 
 The Rec mark is a rank band, not a fixed score cutoff. `assignRecommendationBands` in `frontend/src/lib/scoring.js` sets it per table every time the sync script or the site build runs:
 
-1. Inactive rows are 🔴 Avoid, whatever their score.
+1. Inactive rows are 🔴 Avoid, whatever their score. So are cards permanently closed to new signups.
 2. Software wallets only: a row with Core not full, or Developer Safety & Control of 10 or less, is ⚪ Not for dev.
 3. The remaining rows (N of them) are sorted by score, lowest first. The bottom `floor(N × 0.25)` are 🔴 Avoid, the rows up to `floor(N × 0.5)` are 🟡 Situational, and the rest are 🟢 Recommended. Rows with equal scores keep their table order, so the cutoffs are rounded down and ties are not split by any other rule.
 4. A row with status "launching" cannot be 🟢. It is capped at 🟡.

@@ -75,7 +75,7 @@ const DOCUMENT_CONFIG: Record<string, Omit<MarkdownDocument, 'slug' | 'content'>
   },
   'README.md': {
     title: 'Overview',
-    description: 'Quick recommendations and data sources for the wallet research.',
+    description: 'What Wallet Radar compares and where the data comes from.',
     category: 'guide',
     order: 0,
   },

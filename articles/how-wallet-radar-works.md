@@ -52,7 +52,7 @@ The method is defined in the [contributing guide](https://github.com/chimera-def
 - Software wallets are scored for a developer who needs a wallet to test dapps against. Core readiness is the gate, and developer safety and control (transaction simulation, custom RPC, testnets, scam alerts, hardware signing) is the largest category.
 - Hardware wallets are scored on security architecture, transparency and maintenance, usability and value, and company track record.
 - Cards are scored on product model, custody and coverage, rewards, fees and delivery confidence. An inactive card loses 28 raw points before the result is scaled to 100.
-- Ramps are scored on coverage, product breadth, developer UX, pricing and operational confidence.
+- Ramps are scored on coverage, product breadth, developer UX, pricing, operational confidence and company track record.
 - When a cell is missing or marked TBD, the code uses a default value for it. The score is then computed from a default, not from a sourced fact.
 
 <details>
@@ -113,12 +113,12 @@ It prints `clean` per table, or `drift` and exits with code 1.
 
 The coloured Rec mark (🟢 🟡 🔴 ⚪) is a rank band set per table each time the script runs, not a fixed cutoff like "70 and up":
 
-1. Inactive rows are 🔴 Avoid, whatever their score.
+1. Inactive rows are 🔴 Avoid, whatever their score. So are cards permanently closed to new signups.
 2. For software wallets, a row that fails the developer gate (Core not full, or Developer Safety & Control of 10 or less) is ⚪ Not for dev.
 3. The remaining rows are sorted by score, lowest first. The bottom `floor(N × 0.25)` rows are 🔴, the next rows up to `floor(N × 0.5)` are 🟡, and the rest are 🟢. Rows with equal scores are ordered as they appear in the table.
 4. A "launching" product cannot be 🟢. It is capped at 🟡.
 
-The software table shows how much this matters. Of 34 wallets, 17 are ⚪ because they miss the developer gate. Only 10 are ranked: 2 🔴, 3 🟡, 5 🟢. With the inactive rows that makes 9 🔴 in all. Rabby is 🟢 because it is in the top 5 of 10, not because 86 crosses a line. Elsewhere: 44 hardware wallets give 18 🟢, 9 🟡, 17 🔴; 70 cards give 32 🟢, 16 🟡, 22 🔴; 22 ramps give 11, 6, 5.
+The software table shows how much this matters. Of 34 wallets, 18 are ⚪ because they miss the developer gate. Only 9 are ranked: 2 🔴, 2 🟡, 5 🟢. With the inactive rows that makes 9 🔴 in all. Rabby is 🟢 because it is in the top 5 of 9, not because 86 crosses a line. Elsewhere: 44 hardware wallets give 18 🟢, 9 🟡, 17 🔴; 70 cards give 32 🟢, 16 🟡, 22 🔴; 22 ramps give 11, 6, 5.
 
 ## How to read a comparison
 

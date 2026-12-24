@@ -16,7 +16,7 @@ tags: ["comparison", "ramps", "payments"]
 - **Best Coinbase integration:** **Coinbase Pay (84)**, now branded Coinbase Onramp, 2.5% debit card and 1% ACH
 - **Card fees to compare:** **MoonPay (79)** up to 4.5%; **Ramp (87)** up to 3.9% for USD/EUR/GBP cards and up to 5.45% for other currencies
 
-Source: [ramp table](/docs/ramps/), last updated 2026-12-05. Scores are generated from the table columns, so a fee or coverage change can move them.
+Source: [ramp table](/docs/ramps/), last updated 2026-12-24. Scores are generated from the table columns, so a fee or coverage change can move them.
 
 ---
 
@@ -38,7 +38,7 @@ Source: [ramp table](/docs/ramps/), last updated 2026-12-05. Scores are generate
 
 ## Off-Ramps: Cashing Out to a Bank
 
-An off-ramp sells your crypto and pays the money to your bank account or card. 20 of the 22 providers in the [ramp table](/docs/ramps/) do both directions in full (Robinhood Connect needs a Robinhood investing account to sell, and proceeds land there; [support](https://robinhood.com/us/en/support/articles/robinhood-connect/), read 2026-12-24). The other two:
+An off-ramp sells your crypto and pays the money to your bank account or card. 20 of the 22 providers in the [ramp table](/docs/ramps/) do both directions in full (Robinhood Connect needs a Robinhood investing account to sell, and proceeds land there; [support](https://robinhood.com/us/en/support/articles/robinhood-connect/), read 2026-12-24). Two of the 20 need checking first: Stripe's docs list no fiat off-ramp product, and Coinify says its services are temporarily unavailable. The other two:
 
 - **Coinmama (62):** buying is available in ~190+ countries; selling is available only through European banks that support SEPA transfers.
 - **Reap (72):** the reverse, a business off-ramp. Buying is limited to Mexico (SPEI to USDC).

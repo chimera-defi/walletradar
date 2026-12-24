@@ -212,7 +212,7 @@ Rainbow (69) has the best mobile UX for Ethereum-only development. Trust Wallet 
 
 ### How important is open source for development wallets?
 
-Very important for security auditing and trust. Rabby's browser extension is MIT-licensed (its mobile app and core are unlicensed), Rainbow is GPL-3.0, MetaMask is source-available, and Trust is partly open source. An open client does not mean the backend API is open. This is acceptable for most developers.
+Very important for security auditing and trust. Rabby's browser extension is MIT-licensed (its mobile app is too; the core library has no licence), Rainbow is GPL-3.0, MetaMask is source-available, and Trust is partly open source. An open client does not mean the backend API is open. This is acceptable for most developers.
 
 ### What if I'm building a multi-chain dApp?
 
