@@ -22,7 +22,7 @@ For traders choosing a perp DEX.
 | **Max leverage (BTC)** | 40x | 50x | not stated | 50x |
 | **Chain** | Own L1 | Ethereum ZK rollup | Aster Chain; BNB, Ethereum, Solana, Arbitrum | Cosmos appchain |
 | **Open interest** | ~$5.40B | ~$651M | ~$1.66B | ~$16M |
-| **US users** | not confirmed | barred | not confirmed | barred |
+| **US users** | not confirmed | barred | barred | barred |
 
 - Fees: base tier, low volume. Funding, gas and spread are not included.
 - Aster: 0.04% is for crypto general markets. Group B pairs take 0.1%, RWA pairs 0.0125% (taker).
@@ -44,7 +44,7 @@ A market order pays the taker fee. Open and close a $10,000 position with market
 | Hyperliquid | $9.00 |
 | dYdX | $10.00 |
 
-- **Lighter** standard accounts pay nothing on regular orders and 0.01% on TWAP, advanced orders and RFQ. Its premium account charges 0.028% taker and 0.004% maker for lower latency.
+- **Lighter** standard accounts pay nothing on regular orders and 0.01% on TWAP, advanced orders and RFQ. Its Advanced account (formerly Premium) charges 0.028% taker and 0.004% maker for lower latency; its Plus account charges 0.01% taker and 0.004% maker (read 2026-12-24).
 - **Aster** charges 0% to makers, so an order that rests on the book and fills as maker costs nothing. A limit order that crosses the spread fills as taker and pays the taker fee. A post-only order never does.
 - **Hyperliquid** lowers fees as your rolling 14-day volume grows, and **dYdX** as your 30-day volume grows.
 - Funding is not in these numbers. Depending on your side and the rate, it can add to your cost or pay you, and on a position held for days it can outweigh the trading fee. Each venue sets how often it settles.
@@ -72,7 +72,8 @@ tradeXYZ, second overall at ~$3.88B, runs on Hyperliquid and lists stock and ind
 
 - **dYdX** terms bar the US, Canada and the UK.
 - **Lighter** terms bar the US, Canada, the UK and other places.
-- **Hyperliquid** and **Aster:** we could not confirm US access either way from the pages we read.
+- **Aster** [terms](https://docs.asterdexcorp.com/resources/terms-and-conditions.md) bar the US, Canada, the UK and other places (read 2026-12-24).
+- **Hyperliquid:** we could not confirm US access either way from the pages we read.
 
 Check the terms for where you live before you deposit.
 
@@ -86,19 +87,19 @@ Check the terms for where you live before you deposit.
 More in the [Perp DEX comparison](/docs/perp-dexes/):
 
 - **Also 0% fees:** Variational, Paradex (Retail).
-- **Solana:** Pacifica, Phoenix.
+- **Solana:** Pacifica, Phoenix, GMX.
 - **Pool-based:** GMX, Gains Network.
 
 ## FAQ
 
 **Is Lighter really free?**
-On regular orders, yes: its standard account charges 0% maker and taker per its docs on December 5, 2026. TWAP, advanced orders and RFQ pay 0.01%, and funding and the spread still apply. The premium account charges fees.
+On regular orders, yes: its standard account charges 0% maker and taker per its docs on December 5, 2026. TWAP, advanced orders and RFQ pay 0.01%, and funding and the spread still apply. The Plus and Advanced (formerly Premium) accounts charge fees.
 
 **Is Hyperliquid cheaper than dYdX?**
 On taker fills (market orders), yes: 0.045% against 0.05% at base tier. On maker fills (orders that rest on the book) dYdX is cheaper: 0.01% against 0.015%.
 
 **Can US users trade on these?**
-dYdX and Lighter bar US persons. For Hyperliquid and Aster we could not confirm either way.
+dYdX, Lighter and Aster bar US persons. For Hyperliquid we could not confirm either way.
 
 **What does a perp DEX need from me?**
 A self-custody wallet and USDC or another accepted collateral. See the [software wallet comparison](/docs/software-wallets/) to pick a wallet and the [on/off-ramp comparison](/docs/ramps/) to buy USDC.

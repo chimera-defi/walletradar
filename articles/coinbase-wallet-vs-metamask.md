@@ -1,6 +1,6 @@
 ---
 title: "Coinbase Wallet vs MetaMask: Which Should You Use?"
-description: "Compare Coinbase Wallet (67) vs MetaMask (80) for compatibility, account abstraction, and ecosystem support, and how MetaMask differs from a Coinbase exchange account."
+description: "Compare Coinbase Wallet (67) vs MetaMask (87) for compatibility, account abstraction, and ecosystem support, and how MetaMask differs from a Coinbase exchange account."
 category: comparison
 lastUpdated: "2026-12-05"
 author: "Wallet Radar"
@@ -12,7 +12,7 @@ tags: ["comparison", "software-wallets", "account-abstraction"]
 
 ## Quick Answer
 
-**MetaMask** scores 80/100 and **Coinbase Wallet** scores 67/100 on Wallet Radar.  
+**MetaMask** scores 87/100 and **Coinbase Wallet** scores 67/100 on Wallet Radar.  
 **MetaMask** wins on compatibility.  
 **Coinbase Wallet** wins on Coinbase ecosystem integration and account abstraction (AA) support.  
 The table marks it ❌ Inactive and 🔴 Avoid. The Inactive label is about its SDK, last released in June 2025 and since superseded, not the app.
@@ -24,7 +24,7 @@ The table marks it ❌ Inactive and 🔴 Avoid. The Inactive label is about its 
 | Wallet | Score | Best For |
 |--------|-------|----------|
 | **Coinbase Wallet** | 67 | Coinbase ecosystem + AA |
-| **MetaMask** | 80 | Compatibility + dApp coverage |
+| **MetaMask** | 87 | Compatibility + dApp coverage |
 
 Source: [software wallet table](/docs/software-wallets/)
 

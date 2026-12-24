@@ -5,16 +5,16 @@
 > **Source of truth note:** Current `Score` values are generated from the visible columns in [CRYPTO_CARDS.md](./CRYPTO_CARDS.md) via `scripts/sync_table_scores.js` (`2026-04-visible-columns-v3`). If a long-form section below mentions older rankings or manual bonuses, trust the main comparison table.
 
 <!-- GENERATED_CARDS_SNAPSHOT_START -->
-> **Current generated snapshot:** Ethena Pay (84, Non-US AVAX-cashback spend card (47 listed jurisdictions; EU coming soon); rate falls by monthly-spend band, 🟢), Bleap (83, MPC self-custodial wallet, Mastercard (custody labelled CeFi: issuing bank and card funding path not stated); rates above 1% apply to listed categories only, 🟢), EtherFi Cash (83, Core cashback uses progressive monthly bands; business and paid-tier terms differ, 🟢), and Wirex Card (80, Wirex One card (official FAQ: "What is the Wirex Card?"); 0.5-8% USD cashback by portfolio-size + WPAY membership tier; no annual/monthly fee or subscription; 0% FX in 150+ countries; Visa/Mastercard virtual/physical and Visa Signature Metal; legacy Wirex app discontinued 2026-10-29 in most markets outside UK/El Salvador (status.wirexapp.com), 🟢). Regenerated from [CRYPTO_CARDS.md](./CRYPTO_CARDS.md) by `scripts/sync_table_scores.js` using methodology `2026-04-visible-columns-v3`.
+> **Current generated snapshot:** Ethena Pay (86, AVAX-cashback spend card (47 listed jurisdictions plus 31 US states; EU coming soon); US card terms allow up to 3% FX and up to 3% cross-border; rate falls by monthly-spend band, 🟢), OKX Card (84, OKX Pay EU users, 🟢), Bleap (83, MPC self-custodial wallet, Mastercard (custody labelled CeFi: issuing bank and card funding path not stated); rates above 1% apply to listed categories only, 🟢), and EtherFi Cash (83, Core cashback uses progressive monthly bands; business and paid-tier terms differ, 🟢). Regenerated from [CRYPTO_CARDS.md](./CRYPTO_CARDS.md) by `scripts/sync_table_scores.js` using methodology `2026-04-visible-columns-v3`.
 
 ### Current Top Rows (generated)
 | Rank | Card | Score | Best For | Rec |
 | ---- | ---- | ----- | -------- | --- |
-| 1 | **Ethena Pay** | 84 | Non-US AVAX-cashback spend card (47 listed jurisdictions; EU coming soon); rate falls by monthly-spend band | 🟢 |
-| 2 | **Bleap** | 83 | MPC self-custodial wallet, Mastercard (custody labelled CeFi: issuing bank and card funding path not stated); rates above 1% apply to listed categories only | 🟢 |
-| 3 | **EtherFi Cash** | 83 | Core cashback uses progressive monthly bands; business and paid-tier terms differ | 🟢 |
-| 4 | **Wirex Card** | 80 | Wirex One card (official FAQ: "What is the Wirex Card?"); 0.5-8% USD cashback by portfolio-size + WPAY membership tier; no annual/monthly fee or subscription; 0% FX in 150+ countries; Visa/Mastercard virtual/physical and Visa Signature Metal; legacy Wirex app discontinued 2026-10-29 in most markets outside UK/El Salvador (status.wirexapp.com) | 🟢 |
-| 5 | **Gemini Card** | 79 | Credit building; 4% is a category rate (gas, EV, transit) on the first $300 of spend/mo, then 1% | 🟢 |
+| 1 | **Ethena Pay** | 86 | AVAX-cashback spend card (47 listed jurisdictions plus 31 US states; EU coming soon); US card terms allow up to 3% FX and up to 3% cross-border; rate falls by monthly-spend band | 🟢 |
+| 2 | **OKX Card** | 84 | OKX Pay EU users | 🟢 |
+| 3 | **Bleap** | 83 | MPC self-custodial wallet, Mastercard (custody labelled CeFi: issuing bank and card funding path not stated); rates above 1% apply to listed categories only | 🟢 |
+| 4 | **EtherFi Cash** | 83 | Core cashback uses progressive monthly bands; business and paid-tier terms differ | 🟢 |
+| 5 | **MetaMask Card** | 81 | Self-custodial spending (US signups paused); free virtual card pays 1% in mUSD; Metal card closed to new orders (existing cards work until they expire) | 🟢 |
 <!-- GENERATED_CARDS_SNAPSHOT_END -->
 
 **Last Updated:** 2026-12-22 ([market sweep 2026-12-22](#market-sweep-2026-12-22); earlier: [ZePay provider submission](#market-sweep-2026-12-12); [sweep log](#market-sweep-2026-10-17); re-check of issuer pages on 2026-10-15, see [Recheck log](#recheck-2026-10-15); earlier Oct 2026 issuer-source verification: see [Verification Log](#verification-log-october-2026). Custody: KAST, 1inch, Jupiter, CryptoSpend/Wayex, CoinJar, Spendly, Bitget Wallet Card, and Nummus Wallet Card are CeFi/card-platform; OKX Card is Exch because OKX Pay holds the balance.)
@@ -91,7 +91,7 @@ Hybrid products should be classified by the actual card spend path. If a product
 
 #### Debit Cards
 - **MetaMask Card** - Self-custodial Mastercard debit card
-- **Solflare Card** - Self-custody Solana debit card (UK/EEA)
+- **Solflare Card** - Self-custody Solana debit card (46 countries)
 - **Kast Card** - Stablecoin Visa debit card (partner-custody, tiered rewards)
 - **ThorWallet Card** - Non-custodial Mastercard with Swiss IBAN
 - **Amp Pay Black Card** - Solana-powered debit card
@@ -102,7 +102,7 @@ Hybrid products should be classified by the actual card spend path. If a product
 - **Wirex Card** - Multi-crypto debit card
 - **Uphold Card** - Multi-crypto debit card (US/EU)
 - **Plutus Card** - UK debit card
-- **Swissborg Card** - EU debit card
+- **Swissborg Card** - EEA/UK/CH debit card
 - **Fold Card** - Bitcoin rewards debit card
 - **CoinJar Card** - Australia Bitcoin rewards card
 - ~~**Kontigo Card**~~ - USDC neobank card (Discontinued Jan 2026)
@@ -113,7 +113,7 @@ Hybrid products should be classified by the actual card spend path. If a product
 - **Tuyo Card** - Self-custodial Visa prepaid (USDC on Base)
 - **Fuse Wallet Card** - Virtual Visa prepaid (Solana smart wallet)
 - ~~**Spendly Card**~~ - Privacy-focused virtual prepaid cards (Discontinued; domain parked)
-- **BitPay Card** - Bitcoin prepaid card
+- ~~**BitPay Card**~~ - Bitcoin prepaid card (Discontinued)
 - **Shakepay Card** - Canada Bitcoin rewards prepaid card
 
 ### By Reward Currency
@@ -122,12 +122,12 @@ Hybrid products should be classified by the actual card spend path. If a product
 - Fold Card
 - Shakepay Card
 - ~~Kontigo~~ (10% BTC - Discontinued)
-- BitPay Card (spending, not rewards)
+- ~~BitPay Card~~ (discontinued)
 
 #### Multi-Crypto Rewards
 - EtherFi Cash (ETHFI)
 - MetaMask Card (MetaMask Rewards points + crypto cashback)
-- Tria Card (TRIA tokens - up to 6%)
+- Tria Card (USDT cashback - up to 6%)
 - ThorWallet Card (Multi-currency support; 0.5% USDC cashback on Premium)
 - Amp Pay (Multi-crypto, cashback TBD)
 - Coinbase Card (BTC, ETH, others)
@@ -136,11 +136,11 @@ Hybrid products should be classified by the actual card spend path. If a product
 - Uphold Card (XRP, BTC, ETH, others)
 
 #### Stablecoin-Focused (No Traditional Rewards)
-- Kast Card (Kast Points - 1.5-3% cashback by tier)
+- Kast Card (USD cashback - 1.5-3% by tier)
 - Solflare Card (up to 1.5% cashback, capped at $50 per month; see December re-check)
 - Fuse Wallet Card (No rewards)
 - Payy Card (No rewards - privacy-focused)
-- Tuyo Card (TUYO tokens)
+- Tuyo Card (1.5% cashback)
 - ~~Spendly Card~~ (No rewards; discontinued)
 - Avici Money (No rewards - collateral model)
 
@@ -418,19 +418,18 @@ The Binance Card is a debit card linked to your Binance account. It pays BNB rew
 **Website:** [foldapp.com](https://foldapp.com)
 
 **Overview:**
-The Fold Card is a Bitcoin rewards debit card available in the US, with rotating category bonuses.
+The Fold Card is a Bitcoin rewards debit card available in the US, with reserve-based reward boosts.
 
 **Business Support:** ❌ Personal only
 
 **Key Features:**
 - Bitcoin-only rewards
-- Rotating category bonuses
+- Reward rate depends on Fold Reserve balance
 - US-only availability
 - Debit card
 
 **Rewards Structure:**
-- Base: cash back TBD
-- Rotating categories: cash back TBD (not stated on the retrievable issuer page)
+- Base: 0.25% in BTC; up to 3% with a $100,000 Fold Reserve (boosts on first $5,000/mo)
 - Rewards paid in BTC
 
 **Fees:**
@@ -481,7 +480,7 @@ The Plutus Card is a debit card available in the UK that pays PLU token rewards.
 - Up to £10 back monthly at 50+ Perks ✅ Verified
 
 **Fees:**
-- Annual Fee: £0 (unverified)
+- Annual Fee: £0 in free mode (PlutusLite, earns no rewards); paid plans £6.99, £9.99 or £19.99 per month
 - Foreign Transaction Fee: 2.5%
 
 **Requirements:**
@@ -502,39 +501,36 @@ The Plutus Card is a debit card available in the UK that pays PLU token rewards.
 
 ### Swissborg Card
 
-**Website:** [swissborg.com](https://swissborg.com)
+**Website:** [swissborg.com/crypto-debit-card](https://swissborg.com/crypto-debit-card)
 
-**Status:** ⚠️ **Verification Required** - `/card` returns 404 in headless Chromium.
+**Status:** ✅ Active (card page read 2026-12-24).
 
 **Overview:**
-The Swissborg Card is referenced in older materials, but the official site does not surface a card product page. Treat details as unverified until a current card page is published.
+The Swissborg Card is a virtual Mastercard debit card that sells crypto at the time of purchase.
 
 **Business Support:** ❌ Personal only
 
 **Key Features:**
-- BORG token rewards
-- EU availability
+- Virtual card for SwissBorg app users
+- Available to residents of the EEA, United Kingdom and Switzerland
 - Debit card
 
 **Rewards Structure:**
-- 1-2% cash back
-- Rewards paid in BORG token
+- No cashback on spend; 5% to 99% of the 0.99% exchange fee is returned in BORG by loyalty rank ([card rulebook](https://swissborg.com/legal/card-rulebook))
 
 **Fees:**
-- Annual Fee: TBD
-- Foreign Transaction Fee: TBD
+- Annual Fee: $0 (no service or annual fees)
+- Foreign Transaction Fee: none added by SwissBorg (Mastercard rate; Mastercard foreign fees may apply; crypto-to-fiat exchange fee applies)
 
 **Requirements:**
-- EU residency
+- EEA, UK or Swiss residency
 - KYC verification
 
 **Best For:**
-- EU residents
-- Swissborg ecosystem users
-- Those interested in BORG token
+- SwissBorg ecosystem users
 
 **Limitations:**
-- EU only
+- Virtual card only
 - Requires Swissborg account
 - Debit card (no credit building)
 
@@ -547,14 +543,14 @@ The Swissborg Card is referenced in older materials, but the official site does 
 **Status:** ✅ Active (✅ Verified December 2025)
 
 **Overview:**
-The Shakepay Card is a Bitcoin rewards debit card available in Canada.
+The Shakepay Card is a Bitcoin rewards prepaid Visa card available in Canada.
 
 **Business Support:** ❌ Personal only
 
 **Key Features:**
 - Bitcoin-only rewards
 - Canada-only availability
-- Debit card
+- Prepaid card
 - No credit checks ✅ Verified
 
 **Rewards Structure:**
@@ -564,7 +560,7 @@ The Shakepay Card is a Bitcoin rewards debit card available in Canada.
 
 **Fees:**
 - Annual Fee: $0 ✅ Verified (No annual fees)
-- Foreign Transaction Fee: 0%
+- Foreign Transaction Fee: 0-3% by status (Base 3%, Bright 1.5%, Blue 0%)
 
 **Requirements:**
 - Canada residency
@@ -573,21 +569,23 @@ The Shakepay Card is a Bitcoin rewards debit card available in Canada.
 **Best For:**
 - Canadian residents
 - Bitcoin-focused users
-- Debit card users
+- Prepaid card users
 
 **Limitations:**
 - Canada only
 - Bitcoin rewards only
-- Debit card (no credit building)
+- Prepaid card (no credit building)
 
 ---
 
 ### BitPay Card
 
-**Website:** [bitpay.com/card](https://bitpay.com/card)
+**Website:** [bitpay.com](https://bitpay.com)
+
+**Status:** ❌ Discontinued. Bitcoin.com News (2023-05-19, secondary) reported BitPay's announcement that last use was 2023-06-15; bitpay.com/card now redirects to the home page and no relaunch was found (checked 2026-12-24). The details below are historical.
 
 **Overview:**
-The BitPay Card is a prepaid debit card for spending Bitcoin, available in the US.
+The BitPay Card was a prepaid debit card for spending Bitcoin, formerly available in the US.
 
 **Business Support:** ⚠️ Partial (BitPay Business accounts available)
 
@@ -707,7 +705,7 @@ The CoinJar Card is a crypto debit card for Australia. The official AU card page
 
 ### Wayex (AU)
 
-CryptoSpend Pty Ltd trades as Wayex. The Australian program is a custodial, reloadable prepaid Visa issued by Flexewallet for eligible Australian users subject to KYC. It has no annual fee or added card FX fee; crypto-funded purchases incur a separate 0–0.40% conversion fee by volume. BTC and ETH are funding assets. Recurring cashback and reward asset are TBD. [AU card](https://www.wayex.com/au/card/) · [Terms](https://www.wayex.com/au/applegal/appterms/) · [Fees](https://help.wayex.com/en/articles/9166801-wayex-fees).
+CryptoSpend Pty Ltd trades as Wayex. The Australian program is a custodial, reloadable prepaid Visa issued by Flexewallet for eligible Australian users subject to KYC. It has no annual fee or added card FX fee; crypto-funded purchases incur a separate 0–0.40% conversion fee by volume. Any of the 137 crypto assets listed on Wayex can fund it, including BTC, ETH, USDT and USDC. Recurring cashback and reward asset are TBD. [AU card](https://www.wayex.com/au/card/) · [Terms](https://www.wayex.com/au/applegal/appterms/) · [Fees](https://help.wayex.com/en/articles/9166801-wayex-fees).
 
 ### Wayex (USD)
 
@@ -717,11 +715,11 @@ The separate USD program is a custodial prepaid Visa issued by Lead Bank with Br
 
 ### EtherFi Cash
 
-EtherFi Cash is a self-custody spend-path credit card with business support. Its score is 83 on Core terms, tied with Bleap and below Ethena Pay at 84. Eligibility is restricted by jurisdiction; US personal accounts have state limits. [Retail eligibility](https://help.ether.fi/en/articles/758780-in-which-countries-is-the-ether-fi-card-available) · [Business eligibility](https://help.ether.fi/en/articles/909315-in-which-countries-are-business-accounts-available) · [Cash product](https://etherfi.gitbook.io/etherfi/products/cash.md).
+EtherFi Cash is a self-custody spend-path credit card with business support. Its score is 83 on Core terms, tied with Bleap and below Ethena Pay at 86 and OKX Card at 84. Eligibility is restricted by jurisdiction; US personal accounts have state limits. [Retail eligibility](https://help.ether.fi/en/articles/758780-in-which-countries-is-the-ether-fi-card-available) · [Business eligibility](https://help.ether.fi/en/articles/909315-in-which-countries-are-business-accounts-available) · [Cash product](https://etherfi.gitbook.io/etherfi/products/cash.md).
 
 Core standard spend earns 3% on the first US$2,000 monthly, 1% on the next $1,000 and 0.5% thereafter. EUR/CHF purchases use US$800 and $1,500 equivalent bands, then 0.1%; one progressive monthly counter applies and merchant currency determines the rate. Cashback is claimable in ETHFI. Business terms differ. Core rates change for new members on 2027-01-08 and existing members on 2027-02-08. [Cashback schedule](https://help.ether.fi/en/articles/262374-how-does-cashback-work).
 
-Core has no recurring fee. Added FX markup is 0.5% when applicable outside USD/EUR; underlying conversion rates still apply. Core virtual issuance can cost $10 per card in Argentina. Optional paid upgrades and other tiers have different terms. [Membership](https://help.ether.fi/en/articles/303625-how-do-membership-levels-work) · [FX](https://help.ether.fi/en/articles/304414-what-s-the-foreign-exchange-fx-rate-used-on-cash-transactions) · [Issuance](https://help.ether.fi/en/articles/833743-why-is-there-a-10-fee-for-my-virtual-cash-card).
+Core has no recurring fee. Added FX markup is 0.5% when applicable outside USD/EUR; underlying conversion rates still apply. Core virtual issuance costs $10 per card, including the first, in Argentina, Bangladesh, Bolivia, Colombia, Ecuador, Malaysia, Mexico, Nigeria, Peru, Philippines, South Africa and Thailand. Optional paid upgrades and other tiers have different terms. [Membership](https://help.ether.fi/en/articles/303625-how-do-membership-levels-work) · [FX](https://help.ether.fi/en/articles/304414-what-s-the-foreign-exchange-fx-rate-used-on-cash-transactions) · [Issuance](https://help.ether.fi/en/articles/833743-why-is-there-a-10-fee-for-my-virtual-cash-card).
 
 ---
 
@@ -751,7 +749,7 @@ The MetaMask Card is a self-custodial Mastercard debit card developed by MetaMas
 - **Self-custodial:** No pre-loading, funds stay in your wallet until spent
 - **Smart contract authorization:** Payments verified on-chain in <5 seconds
 - **Apple Pay & Google Pay support:** Contactless payments
-- **Virtual & Metal cards:** Virtual card free, Metal card $199/year
+- **Virtual card:** free; Metal card closed to new orders (existing cards work until they expire)
 - **Global acceptance:** 150M+ Mastercard merchants worldwide
 - **Multiple stablecoins:** mUSD, amUSD, wETH, EURe, GBPe, USDC, aUSDC, aBasUSDC, USDT
 
@@ -761,14 +759,14 @@ The MetaMask Card is a self-custodial Mastercard debit card developed by MetaMas
 - Exclusive benefits from global partner network
 
 **Fees:**
-- Annual Fee: $0 (Virtual), $199 (Metal)
+- Annual Fee: $0 (Virtual); Metal closed to new orders
 - Foreign Transaction Fee: 0%
 - Maintenance Fee: None
 
 **Requirements:**
 - MetaMask wallet
 - KYC verification
-- Available regions: EU, UK, Switzerland, Canada, select LATAM; US signups temporarily paused
+- Available regions: most of the EU/EEA, UK, Switzerland, Canada, select LATAM, Japan, New Zealand, Thailand, Vietnam, Bahrain and Oman; US signups temporarily paused
 
 **Best For:**
 - MetaMask users wanting self-custodial spending
@@ -777,8 +775,7 @@ The MetaMask Card is a self-custodial Mastercard debit card developed by MetaMas
 
 **Limitations:**
 - US signups temporarily paused (UK remains available)
-- Metal card has $199 annual fee
-- Apple Pay not yet available (coming soon)
+- Metal card closed to new orders
 
 **Custody Model:** 🔐 Self-custody via smart contracts
 
@@ -799,7 +796,7 @@ Tria Card is a self-custodial Visa prepaid card. It spends from 1,000+ cryptocur
 
 **Key Features:**
 - **Self-custodial prepaid card:** Spend from 1,000+ cryptos
-- **Three tiers:** Virtual (free), Signature, Premium
+- **Three tiers:** Lite ($20/yr), Pro, Max
 - **Gas-free transactions:** Cross-chain swaps without manual gas fees
 - **Global availability:** 150+ countries
 - **Apple Pay & Google Pay:** Mobile wallet support
@@ -809,14 +806,14 @@ Tria Card is a self-custodial Visa prepaid card. It spends from 1,000+ cryptocur
 **Rewards Structure:**
 | Tier | Cashback | Notes |
 |------|----------|-------|
-| Virtual | Variable | Basic tier |
-| Signature | Up to 4.5% | In TRIA tokens |
-| Premium | Up to 6% | In TRIA tokens |
+| Lite (was Virtual) | 1.5% | First $1,000/mo, then 0.5%; paid in USDT |
+| Pro (was Signature) | 4.5% | First $1,000/mo, then 1%; paid in USDT |
+| Max (was Premium) | 6% | First $2,000/mo, then 1%; paid in USDT |
 
-**Important:** Cashback displayed in USD but redeemable only for TRIA tokens 3 months after TGE. Token value volatility risk applies.
+**Important:** Cashback is paid in USDT on Arbitrum.
 
 **Fees:**
-- Annual Fee: TBD
+- Annual Fee: From $20/yr (Lite); Pro/Max TBD
 - Foreign Transaction Fee: TBD
 - Deposits/Withdrawals/Top-ups: $0 (promotional)
 
@@ -831,8 +828,6 @@ Tria Card is a self-custodial Visa prepaid card. It spends from 1,000+ cryptocur
 - Self-custody advocates
 
 **Limitations:**
-- Rewards in TRIA tokens (not USD) - value risk
-- 3-month wait post-TGE for redemption
 - Beta stage platform
 
 **Custody Model:** 🔐 Self-custody
@@ -845,10 +840,10 @@ Tria Card is a self-custodial Visa prepaid card. It spends from 1,000+ cryptocur
 
 **Website:** [solflare.com/card](https://solflare.com/card)
 
-**Status:** ⚠️ Paused. solflare.com/crypto-card (2026-10-15): "Solflare Cards are paused today while we move to a new issuing partner", cards "expected to return in August" (not met). SpendNode (secondary, 2026-07-29): paused 2026-07-28 after issuer Kulipa wound down. Funds stay in the self-custodial wallet.
+**Status:** ✅ Active. Virtual Visa card issued by Rain, available in 46 countries and territories, not the US ([Solflare](https://help.solflare.com/en/articles/18852168-where-the-solflare-card-is-available), read 2026-12-24).
 
 **Overview:**
-Solflare Card is the first self-custody crypto debit card on Solana. It spends USDC instantly worldwide without top-ups, custodians, or hidden fees. Developed in partnership with Mastercard and Bridge.
+Solflare Card is a virtual Visa card issued by Rain that spends USDC from your own Solflare wallet.
 
 **Business Support:** ❌ Personal only
 
@@ -856,8 +851,8 @@ Solflare Card is the first self-custody crypto debit card on Solana. It spends U
 - **Self-custodial:** First true self-custody card on Solana
 - **No top-ups required:** Instant conversion at point of sale
 - **Zero hidden fees:** All fees displayed on transaction statements
-- **Mastercard network:** 110M+ merchants worldwide
-- **Google Pay support:** Apple Pay coming soon
+- **Visa network:** virtual card
+- **Apple Pay and Google Pay:** Supported (added manually)
 - **Multi-factor authentication:** 2-of-3 key approval system
 
 **Rewards Structure:**
@@ -873,17 +868,16 @@ Solflare Card is the first self-custody crypto debit card on Solana. It spends U
 **Requirements:**
 - Solflare wallet
 - KYC verification
-- UK or EEA residency
+- Residency in one of 46 supported countries and territories
 
 **Best For:**
 - Solana ecosystem users
 - Users wanting self-custody without complexity
-- UK/EEA residents
+- Residents of supported countries
 
 **Limitations:**
-- UK/EEA only (not global)
-- Cashback capped at $50 per month; cards paused
-- Apple Pay not yet available
+- 46 countries and territories; not available in the US
+- Cashback capped at $50 per month
 
 **Custody Model:** 🔐 Self-custody (2-of-3 multisig)
 
@@ -898,7 +892,7 @@ Solflare Card is the first self-custody crypto debit card on Solana. It spends U
 **Status:** ✅ Active (150+ countries, multiple tiers available)
 
 **Overview:**
-Kast is a stablecoin banking platform. Its Visa debit cards let users spend USDT, USDC, and USDe across 100M+ merchants worldwide. It has a tiered cashback system with Kast Points.
+Kast is a stablecoin banking platform. Its Visa debit cards let users spend USDT, USDC, and USDe across 100M+ merchants worldwide. It has a tiered cashback system paid in USD; KAST Points are a separate reward.
 
 **Business Support:** ✅ Yes (virtual USD bank accounts available)
 
@@ -912,7 +906,7 @@ Kast is a stablecoin banking platform. Its Visa debit cards let users spend USDT
 **Rewards Structure:**
 | Tier | Annual Fee | Cashback | Notes |
 |------|------------|----------|-------|
-| Standard | $0 | 1.5% | Kast Points (Oct 2026 site) |
+| Standard | $0 | 1.5% | Cashback in USD |
 | Premium | $1,000/year | 2% | Cashback 2%; separate Reserve rate on balances up to 10% (not cashback) |
 | Private | $10,000/year | 3% | Cashback 3%; separate Reserve rate on balances up to 12% (not cashback) |
 
@@ -935,7 +929,7 @@ Kast is a stablecoin banking platform. Its Visa debit cards let users spend USDT
 
 **Limitations:**
 - Annual fees for higher tiers
-- Rewards in Kast Points (not USD)
+- Cashback is in USD; KAST Points are a separate reward
 - Some tiers are expensive ($10K/year)
 - Card funding uses partner custody / KAST treasury handling rather than user-controlled keys
 
@@ -949,7 +943,7 @@ Kast is a stablecoin banking platform. Its Visa debit cards let users spend USDT
 
 **Website:** [thorwallet.org/cards](https://thorwallet.org/cards)
 
-**Status:** ✅ Active. Available to residents of 175+ countries, excluding China and India ([ThorWallet](https://thorwallet.org/cards), read 2026-12-05).
+**Status:** ✅ Active (Basic; Premium coming soon). Available to residents of 175+ countries; exclusions include Bulgaria, China, India, Kenya, Nigeria, Russia and Vietnam ([ThorWallet](https://thorwallet.org/cards), read 2026-12-24).
 
 **Overview:**
 ThorWallet offers Mastercard debit cards that spend directly from your non-custodial DeFi wallet, with Swiss IBAN access and fee-free USDC top-ups. A new card program is launching in 2026.
@@ -965,7 +959,7 @@ ThorWallet offers Mastercard debit cards that spend directly from your non-custo
 - **New 2026 program:** Instant activation, fee-free USDC top-ups
 
 **Rewards Structure:**
-- 0.5% USDC cashback on Premium (first $5,000/mo); none on Basic
+- 0.5% USDC cashback on Premium (coming soon): first $5,000/mo for 3 months, then $2,000/mo ($5,000 with Community Tier); none on Basic
 - Tier benefits vary by card level
 
 **Fees (annual $0-$124 one-off; FX 1.5%):**
@@ -983,7 +977,7 @@ ThorWallet offers Mastercard debit cards that spend directly from your non-custo
 **Requirements:**
 - THORWallet app
 - KYC verification
-- Available in 175+ countries (excludes China and India)
+- Available in 175+ countries (exclusions include Bulgaria, China, India, Kenya, Nigeria, Russia and Vietnam)
 
 **Best For:**
 - Cross-chain DeFi users
@@ -991,7 +985,7 @@ ThorWallet offers Mastercard debit cards that spend directly from your non-custo
 - Multi-currency crypto holders
 
 **Limitations:**
-- Cashback limited to Premium (0.5%)
+- Cashback limited to Premium (0.5%, coming soon)
 - One-off fee for Premium
 - Some features "coming soon"
 
@@ -1103,10 +1097,10 @@ Payy Card is the first non-custodial, privacy-preserving stablecoin Visa card. B
 
 **Website:** [tuyo.com/card](https://tuyo.com/card)
 
-**Status:** ✅ Active (41 countries, TUYO rewards program)
+**Status:** ✅ Active (41 countries, 1.5% instant cashback)
 
 **Overview:**
-Tuyo Card is a self-custodial Visa prepaid card for spending USDC on the Base blockchain. It has a TUYO token rewards program, with a TGE that was planned for early 2026.
+Tuyo Card is a self-custodial Visa prepaid card for spending USDC on the Base blockchain. It pays 1.5% cashback, credited instantly.
 
 **Business Support:** ❌ Personal only
 
@@ -1115,13 +1109,10 @@ Tuyo Card is a self-custodial Visa prepaid card for spending USDC on the Base bl
 - **Visa prepaid card:** Virtual available now, physical coming soon
 - **Apple Pay & Google Pay support:** Mobile wallet integration
 - **41 countries:** US, Spain, EU, LATAM (NOT Australia)
-- **TUYO rewards:** Points per dollar spent
+- **Cashback:** 1.5% on every eligible purchase
 
 **Rewards Structure:**
-- TUYO tokens for every dollar spent
-- Seasonal multipliers available
-- TGE was planned for early 2026
-- Not traditional cashback
+- 1.5% cashback on every eligible purchase, credited instantly ([Tuyo](https://tuyo.com/card), read 2026-12-24)
 
 **Fees:**
 - Issuance Fee: $0
@@ -1138,12 +1129,11 @@ Tuyo Card is a self-custodial Visa prepaid card for spending USDC on the Base bl
 **Best For:**
 - USDC holders on Base
 - Users in supported 41 countries
-- Early adopters wanting token rewards
+- Users wanting flat cashback
 
 **Limitations:**
 - NOT available in Australia (despite @itstuyo handle)
 - Only USDC (no multi-crypto)
-- TUYO token value risk
 - FX spread on non-USD
 
 **Custody Model:** 🔐 Self-custody on Base
@@ -1267,12 +1257,12 @@ Spendly was a service offering instant no-KYC virtual prepaid cards funded with 
 **Overview:**
 Avici is a self-custodial neobank with a collateral-backed Visa credit card. Users post crypto as collateral to get a spending limit without selling their assets.
 
-**Business Support:** ⚠️ Coming (Business cards mentioned as upcoming)
+**Business Support:** ✅ Business cards (virtual or physical Visa)
 
 **Key Features:**
 - **Collateral-backed credit:** Lock crypto, get spending power
 - **Self-custodial:** Full control of funds
-- **Physical card:** Coming soon (currently virtual)
+- **Physical card:** Available (Platinum $50, Signature $75)
 - **Apple Pay & Google Pay:** Mobile wallet support
 - **Real-time collateral:** Smart contract backing
 
@@ -1287,7 +1277,7 @@ Avici is a self-custodial neobank with a collateral-backed Visa credit card. Use
 - Focus on crypto preservation rather than rewards
 
 **Fees:**
-- Annual Fee: $0
+- Annual Fee: Platinum $0 recurring (one-time $15 virtual / $50 physical); Signature $30 first year then $20/yr (virtual) ([fees](https://docs.avici.money/getting-started/secured-credit-cards/fees-and-limits.md))
 - FX Fee: 1% (promotional), up to 3% standard
 - Cross-border fees: Up to 3%
 - ATM withdrawal fees: Apply
@@ -1355,7 +1345,7 @@ Kontigo was a USDC-focused neobank that offered stablecoin cards with Bitcoin ca
 
 **Website:** [bleap.finance](https://bleap.finance) (fetched 2026-10-15)
 
-**Status:** ✅ Live in Europe, Mexico and Brazil ("more countries planned").
+**Status:** ✅ Live in the EEA, Mexico, Brazil and Colombia per the card page ("More countries are on the way"); the help article still says EEA and Switzerland only.
 
 **Overview:**
 Mastercard debit card on an MPC wallet. Issuer entity: Bleap SIA (Latvia), MiCA CASP licence No. 27-55/2026/14 from Latvijas Banka; parent Bleap Ltd (UK). The page does not name the card-issuing bank.
@@ -1431,13 +1421,13 @@ Fetched 2026-12-22. Kolo is a crypto-funded card from Hardline Holding Limited (
 
 **Website:** [solid.xyz](https://www.solid.xyz); [What is the Solid Card](https://support.solid.xyz/articles/what-is-the-solid-card) (updated 2026-11-30)
 
-Fetched 2026-12-22. Free virtual Visa issued by Wirex, spending the Solid Wallet from a non-custodial smart account; available in 69 countries including the UK, every EU member state, and countries across Latin America, Africa, Asia, the Middle East and Australia. Cash is the default debit-like spend mode; Credit mode is live and borrows against Earn collateral; Smart is coming soon. Tiers: Core 3% back (first $500/mo, $50 monthly cap, free); Prime 4% (first $2,000/mo, $100 cap, $299/yr or 250K FUSE locked / $15,000 in Earn); Ultra 5% (first $4,000/mo, $200 cap, $1,199/yr or 1M FUSE / $75,000 in Earn); 1% applies above each monthly band, and Prime/Ultra add category boosts up to 10%/20%. Cashback is held 14 days and paid into Earn as soUSD or soEURC. No issuance or monthly fee; non-USD purchases from the dollar balance cost 1.5% (Core), 0.75% (Prime), 0% (Ultra); USD purchases and euro-balance euro purchases are free. Business support is not stated on the fetched card page (**⚠️**).
+Fetched 2026-12-22. Free virtual Visa issued by Wirex, spending the Solid Wallet from a non-custodial smart account; available in 69 countries including the UK, every EU member state, and countries across Latin America, Africa, Asia, the Middle East and Australia. Cash is the default debit-like spend mode; Credit mode is live and borrows against Earn collateral; Smart is coming soon. Tiers: Core 3% back (first $250/mo, free); Prime 4% (first $2,000/mo, $299/yr or 250K FUSE locked / $15,000 in Earn); Ultra 5% (first $4,000/mo, $1,199/yr or 1M FUSE / $75,000 in Earn); 1% applies above each band with no monthly cap, and Prime/Ultra add category boosts up to 10%/20%. Cashback is held 14 days and paid into Earn as soUSD or soEURC. No issuance or monthly fee; non-USD purchases from the dollar balance cost 2% (Core), 0.75% (Prime), 0% (Ultra); USD purchases and euro-balance euro purchases are free. Business support is not stated on the fetched card page (**⚠️**).
 
 ### Pulsar Money
 
 **Website:** [pulsar.money](https://pulsar.money); [Help Centre](https://help.pulsar.money); [Cards & Payments](https://help.pulsar.money/en/collections/19824578-cards-payments)
 
-Fetched 2026-12-22. USD and EUR accounts funded 1:1 with USDT/USDC (USD) or EURC (EUR), no Pulsar funding fee; virtual Visa card with Apple Pay / Google Pay. The card spends the available USD or EUR balance (**📋 CeFi**), with 0% Pulsar FX fees for same-currency spending and 1% for cross-currency; direct ETH funding and ETH card spending are not supported yet. Up to 5% cashback is awarded as points at select merchants and redeemable into the USD balance; plans are Free, Pro and Ultra, but prices are not on the fetched page so annual fee is **TBD**. Crypto deposits are supported on EVM networks, Solana and TRON (including USDT on TRON). The page is Europe-focused and says global spending, but the full country list is not stated (**TBD**); the page markets a non-custodial wallet while card balances sit in the funded account, and states regulated services are provided by authorised providers under their own terms.
+Fetched 2026-12-22. USD and EUR accounts funded 1:1 with USDT/USDC (USD) or EURC (EUR), no Pulsar funding fee; virtual Visa card with Apple Pay / Google Pay. The card spends the available USD or EUR balance (**📋 CeFi**), with 0% Pulsar FX fees for same-currency spending and 1% for cross-currency; direct ETH funding and ETH card spending are not supported yet. Up to 5% cashback is awarded as points (rates depend on plan and monthly spend band) and redeemable into the USD balance; plans are Free ($0), PRO ($120/yr or $9.99/mo) and Ultra ($1,200/yr or $100/mo). Crypto deposits are supported on EVM networks, Solana and TRON (including USDT on TRON). The page is Europe-focused and says global spending, and residents of 73 countries can apply for the card (list checked by Pulsar 2026-11-10; US not included); the page markets a non-custodial wallet while card balances sit in the funded account, and states regulated services are provided by authorised providers under their own terms.
 
 ### Peanut
 
@@ -1470,10 +1460,11 @@ Active (✅) cards only, highest headline first.
 
 1. **Bleap** - up to 20% in listed categories, 1% base
 2. **ToonPay** - 1-15%, conditions apply
-3. **MEXC Global Card** - up to 10% in USDT, by tier
-4. **Wirex Card** - 0.5-8% in USD, by tier
-5. **Ethena Pay** - 4-5% in AVAX, falling by spend band
-6. **Solid** - up to 5%, by plan
+3. **OKX Card** - 2-10% in stablecoins
+4. **MEXC Global Card** - up to 10% in USDT, by tier
+5. **Wirex Card** - 0.5-8% in USD, by tier
+6. **Ethena Pay** - 4-5% in AVAX, falling by spend band
+7. **Solid** - up to 5%, by plan
 
 ### Base Cash Back Rates (No Staking)
 
@@ -1482,9 +1473,9 @@ Active (✅) cards only, highest headline first.
 3. **Uphold Card** - 1% (up to 4% with higher tiers)
 4. **Gemini Card** - 1% (up to 4% categories)
 5. **Crypto.com Midnight Blue** - 0%
-6. **Fold Card** - TBD (not stated on issuer page)
+6. **Fold Card** - 0.25% base, up to 3% with Fold Reserve
 7. **Shakepay Card** - Up to 1.5%
-8. **Swissborg Card** - 1-2%
+8. **Swissborg Card** - 0% on spend (BORG rebate of exchange fee)
 9. **CoinJar Card** - 1% (rewards points)
 
 ---
@@ -1537,13 +1528,12 @@ See the Foreign Fee column in [CRYPTO_CARDS.md](./CRYPTO_CARDS.md) (FX Fee).
 ### US Only
 - Coinbase Card
 - Gemini Credit Card
-- BitPay Card
 - Fold Card
 
 ### EU/UK
 - Nexo Card (EU, UK)
 - Plutus Card (UK)
-- Swissborg Card (EU)
+- Swissborg Card (EEA, UK, CH)
 - 1inch Card (formerly EU/UK, new sign-ups closed)
 
 ### Canada
@@ -1560,7 +1550,7 @@ See the Foreign Fee column in [CRYPTO_CARDS.md](./CRYPTO_CARDS.md) (FX Fee).
 ### Global (Multi-Region)
 - Crypto.com Visa Card
 - Wirex Card
-- Bleap (EU, Mexico, Brazil only; listed for completeness)
+- Bleap (EEA, Mexico, Brazil, Colombia; listed for completeness)
 - Hi Card
 - KuCard (excludes US)
 - Revolut Crypto
@@ -1641,9 +1631,9 @@ See the Foreign Fee column in [CRYPTO_CARDS.md](./CRYPTO_CARDS.md) (FX Fee).
 - **Notes:** Wirex Business accounts and corporate cards available (Wirex One card inside Wirex One)
 
 **BitPay Card**
-- **Website:** [bitpay.com/card](https://bitpay.com/card)
+- **Website:** [bitpay.com](https://bitpay.com)
 - **Business Support:** ⚠️ Verify
-- **Notes:** BitPay Business accounts exist; business use of the card is not verified
+- **Notes:** Card discontinued (see BitPay Card section)
 
 **Uphold Card**
 - **Website:** [uphold.com](https://uphold.com)
@@ -1678,7 +1668,7 @@ See the Foreign Fee column in [CRYPTO_CARDS.md](./CRYPTO_CARDS.md) (FX Fee).
 - **Plutus Card** - 3% base (UK)
 
 ### Best for Bitcoin Rewards
-- **Fold Card** - cash back TBD (US)
+- **Fold Card** - 0.25% base, up to 3% with Fold Reserve (US)
 - **Shakepay Card** - Up to 1.5% (Canada)
 
 ### Best for Multi-Crypto Rewards
@@ -1690,7 +1680,7 @@ See the Foreign Fee column in [CRYPTO_CARDS.md](./CRYPTO_CARDS.md) (FX Fee).
 - **Coinbase Card** - cash back TBD (US; not stated on issuer page)
 - **Gemini Card** - 1-4% (US)
 - **Plutus Card** - 3% (UK)
-- **Fold Card** - cash back TBD (US)
+- **Fold Card** - 0.25% base, up to 3% with Fold Reserve (US)
 
 ### Best for Staking Rewards
 - **Crypto.com Visa** - Up to 4.5% with CRO stake
@@ -1699,7 +1689,7 @@ See the Foreign Fee column in [CRYPTO_CARDS.md](./CRYPTO_CARDS.md) (FX Fee).
 ### Best for EU/UK Users
 - **Nexo Card** - Crypto-backed credit (EU, UK)
 - **Plutus Card** - 3% PLU rewards (UK)
-- **Swissborg Card** - 1-2% BORG rewards (EU ⚠️ unverified)
+- **Swissborg Card** - BORG rebate on exchange fees (EEA, UK, CH)
 
 ### Best for Global Users
 - **Crypto.com Visa** - Tiered rewards (Global)
@@ -1816,6 +1806,42 @@ Retrieved 2026-10-10 from issuer pages unless marked *(secondary)*. Page text wa
 | Bitpanda Card | New row | n/a | Debit, 🏦 Exch, euro area, 1% crypto cashback, $0 annual, 0% FX, ✅ | [bitpanda.com/en/card](https://www.bitpanda.com/en/card) (2026-10-10): spends from the Bitpanda account, asset converted to EUR in the EUR wallet; euro-area residents; "0% FX fees" (Visa mark-up applies); 1% on crypto spending only (meta description says "up to 2%", body says 1%) |
 | Cypher Card | New row (inactive) | n/a | ❌, ~~strikethrough~~ | Primary: [cypherhq.io wind-down page](https://www.cypherhq.io/wind-down-support/what-is-happening-to-cypher) ("Cypher has been acquired by Nium"; cards cancelled 2026-08-08 00:00 UTC; app/dApp/business platform offline 2026-09-06) and [Nium announcement, 2026-07-08](https://www.nium.com/newsroom/nium-acquires-cypher). Fees and cashback TBD |
 | Coinbase Card (One Card, Amex) | No change | n/a | n/a | coinbase.com/creditcard, help.coinbase.com and the launch blog returned 403; only search snippets of coinbase.com pages (US only, Coinbase One members, issuer First Electronic Bank, Amex network) seen. Not a primary-page confirmation, so no row added or edited |
+
+### Fact check 2026-12-24
+
+Sources read for the fields corrected in this pass. News pages are secondary.
+
+- **Ethena Pay** (Type, Best For): [pay.ethena.fi](https://pay.ethena.fi/card-terms), [pay.ethena.fi](https://pay.ethena.fi/terms) (2026-12-24)
+- **Bleap** (Region, Status, Geographic Availability): [bleap.finance](https://www.bleap.finance/card) (2026-12-24)
+- **OKX Card** (Status): [my.okx.com](https://my.okx.com/pay) (2026-12-24)
+- **MetaMask Card** (Cash Back, Annual Fee, Best For, Note, Key Features, Fees, Limitations, Requirements): [support.metamask.com](https://support.metamask.com/trade/metamask-card/metal-card/), [metamask.com](https://metamask.com/card), [support.metamask.com](https://support.metamask.com/trade/metamask-card/what-is-metamask-card/) (2026-12-24)
+- **Plasma One** (Annual Fee, FX Fee): [plasma.org](https://www.plasma.org/compare) (2026-12-24)
+- **Avici Money** (Region, Biz, Annual Fee, Business Support, Key Features): [docs.avici.money](https://docs.avici.money/getting-started/secured-credit-cards/regions-and-prohibitions-for-avici-card.md), [docs.avici.money](https://docs.avici.money/getting-started/business-cards/what-are-business-cards.md), [docs.avici.money](https://docs.avici.money/getting-started/secured-credit-cards/fees-and-limits.md), [docs.avici.money](https://docs.avici.money/getting-started/secured-credit-cards/virtual-and-physical-cards.md) (2026-12-24)
+- **Kraken Card** (Biz): [support.krak.app](https://support.krak.app/articles/krak-card-faqs) (2026-12-24)
+- **Crypto.com Visa** (Type): [help.crypto.com](https://help.crypto.com/en/articles/5966563-crypto-com-prepaid-visa-card-fees-and-limits-united-states) (2026-12-24)
+- **Lava Card** (Best For): [lava.xyz](https://www.lava.xyz/card) (2026-12-24)
+- **Plutus Card** (Best For, Annual Fee, Fees): [plutus.it](https://www.plutus.it/blog/plutus-q1-migration-faq), [plutus.it](https://www.plutus.it/plans) (2026-12-24)
+- **EtherFi Cash** (Fees): [help.ether.fi](https://help.ether.fi/en/articles/833743-why-is-there-a-10-fee-for-my-virtual-cash-card) (2026-12-24)
+- **Tuyo** (Cash Back, Rewards, Status line, Rewards Structure, Recommendations list): [tuyo.com](https://tuyo.com/card) (2026-12-24)
+- **Solid** (FX Fee, Best For, Tiers paragraph): [support.solid.xyz](https://support.solid.xyz/articles/solid-fees-and-limits-the-complete-overview) (2026-12-24)
+- **Solflare Card** (Status, Best For, Region, Rewards, Requirements, Limitations, Recommendations): [help.solflare.com](https://help.solflare.com/en/articles/18852168-where-the-solflare-card-is-available), [help.solflare.com](https://help.solflare.com/en/articles/18852170-about-the-solflare-card), [help.solflare.com](https://help.solflare.com/en/articles/18932389-solflare-card-cashback-how-it-works), [help.solflare.com](https://help.solflare.com/en/articles/18932370-solflare-card-cashback-faq) (2026-12-24)
+- **COCA** (Rewards, FX Fee, Best For): [docs.coca.xyz](https://docs.coca.xyz/coca/membership-and-rewards/8-cashback.md), [help.coca.xyz](https://help.coca.xyz/support/solutions/articles/205000075586-coca-fees-and-limits) (2026-12-24)
+- **ThorWallet** (Cash Back, Region, Status line, Rewards Structure): [thorwallet.org](https://thorwallet.org/cards) (2026-12-24)
+- **Wayex (AU)** (Funding assets): [wayex.com](https://www.wayex.com/au/card/) (2026-12-24)
+- **Pulsar Money** (Annual Fee, Region, Cash Back, Best For, Plans / annual fee, Country list): [help.pulsar.money](https://help.pulsar.money/en/articles/16752652-pulsar-pro), [pulsar.money](https://pulsar.money/en/blog/pulsar-money-supported-countries), [pulsar.money](https://pulsar.money), [help.pulsar.money](https://help.pulsar.money/en/articles/19006054-pulsar-ultra-explained) (2026-12-24)
+- **Fold Card** (Cash Back, Rewards Structure, Highest cashback / Recommendations lines): [foldapp.com](https://foldapp.com/legal/terms-and-conditions) (2026-12-24)
+- **Kast** (Rewards, Limitations, Recommendations list): [kast.xyz](https://kast.xyz), [kast.xyz](https://kast.xyz/en/legal/rewards-program-terms-and-conditions) (2026-12-24)
+- **Shakepay Card** (Cash Back, Fees, Overview card type): [help.shakepay.com](https://help.shakepay.com/en/articles/5274309-cashback-rewards-with-the-shakepay-prepaid-visa-card), [help.shakepay.com](https://help.shakepay.com/en/articles/5567198-what-are-the-fees-and-limits-of-the-shakepay-card) (2026-12-24)
+- **Tria Card** (Rewards Structure, Important note, Limitations, Recommendations list, Tier names and Virtual rate, Key Features, Annual Fee): [blogs.tria.so](https://blogs.tria.so/en/season-3-cashback-and-membership), [blogs.tria.so](https://blogs.tria.so/en/tria-memberships-lite-pro-max) (2026-12-24)
+- **Bybit Card** (Cash Back): [bybit.com](https://www.bybit.com/en/help-center/article/Introduction-to-Bybit-Card-Rewards) (2026-12-24)
+- **Ready Card** (Status / row strikethrough / Best For, Region, Cash Back / Rewards): [ready.co](https://www.ready.co/blog/ready-is-now-on-base), [esportsradar.gg](https://esportsradar.gg/method-and-ready-partner-on-new-fan-funding-visa-card/), [ready.co](https://www.ready.co/blog/ready-for-esports-communities) (2026-12-24)
+- **Swissborg Card** (Region, Cash Back, FX Fee, Status / Best For / link): [swissborg.com](https://swissborg.com/crypto-debit-card), [swissborg.com](https://swissborg.com/legal/card-rulebook) (2026-12-24)
+- **Xplace Platinum** (Annual Fee, FX Fee): [x.place](https://x.place/membership/), [x.place](https://x.place/card-terms-international/) (2026-12-24)
+- **Deblock** (FX Fee, Cash Back / Annual Fee): [deblock.com](https://deblock.com/en/cards), [deblock.com](https://deblock.com/en/pricing-plans) (2026-12-24)
+- **Oobit** (Annual Fee, FX Fee / Best For note, Rewards / Region): [oobit.com](https://www.oobit.com/fees), [oobit.com](https://www.oobit.com/crypto-card) (2026-12-24)
+- **Ledger CL Card** (Rewards): [shop.ledger.com](https://shop.ledger.com/pages/cl-card-crypto-card) (2026-12-24)
+- **BitPay Card** (Card link): [bitpay.com](https://bitpay.com/card) (2026-12-24)
+- **BitPay Card**, secondary: Bitcoin.com News, 2023-05-19 (reports BitPay's announcement of the 2023-06-15 last use).
 
 ### Market sweep (2026-10-17)
 

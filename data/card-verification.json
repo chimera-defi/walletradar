@@ -86,9 +86,9 @@
       "source_url": "https://help.1inch.com/en/articles/17662416-1inch-card-faq"
     },
     "COCA": {
-      "last_verified": "2026-10-17",
-      "source": "Market sweep (2026-10-17), issuer page fetched 2026-10-17 (coca.xyz); issuer, fees and FX not stated",
-      "source_url": "https://coca.xyz"
+      "last_verified": "2026-12-24",
+      "source": "Fact check 2026-12-24: COCA help centre and docs: FX 0-1.5%, cashback in USD or EUR",
+      "source_url": "https://help.coca.xyz/support/solutions/articles/205000075586-coca-fees-and-limits"
     },
     "Tuyo": {
       "last_verified": "2026-10-15",
@@ -148,9 +148,9 @@
       "source": "Primary fetch timed out 2026-10-15; no earlier dated primary check in the repo"
     },
     "Plutus Card": {
-      "last_verified": "2026-10-15",
-      "source": "Recheck (2026-10-15) 'Checked and unchanged (primary page matched the table)'; annual fee and region unverified; 2026 Transition Update not retrievable",
-      "source_url": "https://plutus.it"
+      "last_verified": "2026-12-24",
+      "source": "Fact check 2026-12-24: Plutus plans page and migration FAQ (2026-02-20)",
+      "source_url": "https://www.plutus.it/blog/plutus-q1-migration-faq"
     },
     "RedotPay": {
       "last_verified": "2026-10-15",
@@ -181,9 +181,9 @@
       "source_url": "https://www.kucoin.com/kucard"
     },
     "Solflare Card": {
-      "last_verified": "2026-10-15",
-      "source": "Recheck (2026-10-15) table: solflare.com/crypto-card still paused; date and issuer secondary",
-      "source_url": "https://solflare.com/crypto-card"
+      "last_verified": "2026-12-24",
+      "source": "Fact check 2026-12-24: Solflare help centre: card available in selected countries, not the US",
+      "source_url": "https://help.solflare.com/en/articles/18852168-where-the-solflare-card-is-available"
     },
     "Binance Card": {
       "last_verified": "2026-10-15",
@@ -196,8 +196,9 @@
       "source_url": "https://foldapp.com"
     },
     "BitPay Card": {
-      "last_verified": null,
-      "source": "Page has no status; reports conflict; no primary confirmation (2026-10-15)"
+      "last_verified": "2026-12-24",
+      "source": "Fact check 2026-12-24: bitpay.com/card redirects to the home page; discontinuation per Bitcoin.com News 2023-05-19 (secondary)",
+      "source_url": "https://bitpay.com/card"
     },
     "Ledger CL Card": {
       "last_verified": "2026-10-17",
@@ -210,18 +211,18 @@
       "source_url": "https://www.coinjar.com/au/card"
     },
     "Swissborg Card": {
-      "last_verified": "2026-10-15",
-      "source": "Recheck (2026-10-15) table: swissborg.com advertises the card; fee schedule not on page",
-      "source_url": "https://swissborg.com"
+      "last_verified": "2026-12-24",
+      "source": "Fact check 2026-12-24: SwissBorg card page and card rulebook: fees, eligibility, BORG rebate on the exchange fee",
+      "source_url": "https://swissborg.com/crypto-debit-card"
     },
     "Amp Pay Black Card": {
       "last_verified": null,
       "source": "Issuer domain unreachable (TLS cert expired 2026-10-15; no response 2026-10-17); status unverified"
     },
     "Oobit": {
-      "last_verified": "2026-10-17",
-      "source": "Market sweep (2026-10-17), issuer page fetched 2026-10-17 (oobit.com); issuer, custody, fees not stated",
-      "source_url": "https://oobit.com"
+      "last_verified": "2026-12-24",
+      "source": "Fact check 2026-12-24: Oobit fees and card pages: no monthly fee, 1% purchase fee, 1.5% conversion",
+      "source_url": "https://www.oobit.com/fees"
     },
     "Tangem Pay": {
       "last_verified": "2026-12-05",
@@ -229,18 +230,18 @@
       "source_url": "https://tangem.com/en/tangem-pay/"
     },
     "Xplace Platinum": {
-      "last_verified": "2026-10-17",
-      "source": "Market sweep (2026-10-17), issuer page fetched 2026-10-17 (x.place/cashback); fee, FX, start date from secondary only",
-      "source_url": "https://x.place/cashback/"
+      "last_verified": "2026-12-24",
+      "source": "Fact check 2026-12-24: x.place membership page and card terms: $999/yr Platinum, 0% FX",
+      "source_url": "https://x.place/membership/"
     },
     "Kontigo": {
       "last_verified": null,
       "source": "Homepage still promotes card; discontinued status unverified; no dated primary check"
     },
     "Deblock": {
-      "last_verified": "2026-10-17",
-      "source": "Market sweep (2026-10-17), issuer page fetched 2026-10-17 (deblock.com/en/cards); Premium terms from reviews only",
-      "source_url": "https://deblock.com/en/cards"
+      "last_verified": "2026-12-24",
+      "source": "Fact check 2026-12-24: Deblock cards and pricing pages: 0% FX, Premium EUR 10/mo, up to 1% cashback",
+      "source_url": "https://deblock.com/en/pricing-plans"
     },
     "Nummus Wallet Card": {
       "last_verified": "2026-10-15",
@@ -248,8 +249,9 @@
       "source_url": "https://nummuswallet.com/"
     },
     "Ready Card": {
-      "last_verified": null,
-      "source": "Discontinued status from secondary press only; ready.co/card shows no notice on 2026-10-15"
+      "last_verified": "2026-12-24",
+      "source": "Fact check 2026-12-24: Ready blog: community cards live on Base with Rain issuance",
+      "source_url": "https://www.ready.co/blog/ready-is-now-on-base"
     },
     "Phantom Cash Card": {
       "last_verified": "2026-10-15",
@@ -266,9 +268,9 @@
       "source_url": "https://www.cypherhq.io/wind-down-support/what-is-happening-to-cypher"
     },
     "Lava Card": {
-      "last_verified": "2026-10-17",
-      "source": "lava.xyz/card fetched in watchlist retry (5% BTC, no annual fee, no FX fee); issuer bank not named",
-      "source_url": "https://lava.xyz/card"
+      "last_verified": "2026-12-24",
+      "source": "Fact check 2026-12-24: lava.xyz/card FAQ: secured credit card, 5% merchant partners, 3% US, 1% outside US",
+      "source_url": "https://www.lava.xyz/card"
     },
     "Gate Card (Visa, intl)": {
       "last_verified": null,
@@ -316,14 +318,14 @@
       "source_url": "https://kolo.xyz"
     },
     "Solid": {
-      "last_verified": "2026-12-22",
-      "source": "Solid Card help article and solid.xyz/business fetched 2026-12-22: free virtual Visa, 3/4/5% cashback, 0/0.75/1.5% FX, 69 countries, non-custodial smart account; Solid Business launching-soon waitlist (Biz ⚠️)",
-      "source_url": "https://support.solid.xyz/articles/what-is-the-solid-card"
+      "last_verified": "2026-12-24",
+      "source": "Fact check 2026-12-24: Solid fees and limits article: Core FX 2%, Core band $250, no monthly cap",
+      "source_url": "https://support.solid.xyz/articles/solid-fees-and-limits-the-complete-overview"
     },
     "Pulsar Money": {
-      "last_verified": "2026-12-22",
-      "source": "Pulsar Money page and FAQ fetched 2026-12-22: 1:1 USDT/USDC/EURC funding, virtual card, 0% same-currency and 1% cross-currency card FX, up to 5% points",
-      "source_url": "https://pulsar.money"
+      "last_verified": "2026-12-24",
+      "source": "Fact check 2026-12-24: Pulsar help centre and country list: plan prices, 73 card countries",
+      "source_url": "https://pulsar.money/en/blog/pulsar-money-supported-countries"
     },
     "Peanut": {
       "last_verified": "2026-12-22",

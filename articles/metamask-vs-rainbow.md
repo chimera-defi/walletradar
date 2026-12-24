@@ -1,6 +1,6 @@
 ---
 title: "MetaMask vs Rainbow: Which Wallet is Better for Everyday Ethereum Use?"
-description: "Compare MetaMask (80) vs Rainbow (69) with Wallet Radar scores, stability, and UX focus."
+description: "Compare MetaMask (87) vs Rainbow (69) with Wallet Radar scores, stability, and UX focus."
 category: comparison
 lastUpdated: "2026-12-05"
 author: "Wallet Radar"
@@ -14,7 +14,7 @@ tags: ["comparison", "software-wallets", "ethereum"]
 
 For anyone choosing an everyday Ethereum wallet.
 
-**MetaMask (80/100)** scores higher in the Wallet Radar table and is needed for compatibility testing. **Rainbow (69/100)** is the pick for everyday Ethereum and NFT use because of its UX and lower release churn (~4/mo vs ~5/mo).
+**MetaMask (87/100)** scores higher in the Wallet Radar table and is needed for compatibility testing. **Rainbow (69/100)** is the pick for everyday Ethereum and NFT use because of its UX and lower release churn (~4/mo vs ~5/mo).
 
 ---
 
@@ -23,7 +23,7 @@ For anyone choosing an everyday Ethereum wallet.
 | Wallet | Score | Best For |
 |--------|-------|----------|
 | **Rainbow** | 69 | NFT/Ethereum UX |
-| **MetaMask** | **80** | Compatibility + ecosystem coverage |
+| **MetaMask** | **87** | Compatibility + ecosystem coverage |
 
 Source: [software wallet comparison](/docs/software-wallets/)
 
@@ -36,7 +36,7 @@ Source: [software wallet comparison](/docs/software-wallets/)
 | NFT/Ethereum UX | ✅ NFT/Ethereum focused | ⚠️ Basic |
 | Ecosystem compatibility | ⚠️ Medium | ✅ Highest |
 | Release cadence | ~4/mo | ~5/mo |
-| Tx simulation | ⚠️ Limited | ⚠️ Limited |
+| Tx simulation | ⚠️ Limited | ✅ Built-in |
 | Custom RPC | ⚠️ Limited | ✅ |
 
 ---

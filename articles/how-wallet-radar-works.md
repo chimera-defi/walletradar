@@ -118,7 +118,7 @@ The coloured Rec mark (🟢 🟡 🔴 ⚪) is a rank band set per table each tim
 3. The remaining rows are sorted by score, lowest first. The bottom `floor(N × 0.25)` rows are 🔴, the next rows up to `floor(N × 0.5)` are 🟡, and the rest are 🟢. Rows with equal scores are ordered as they appear in the table.
 4. A "launching" product cannot be 🟢. It is capped at 🟡.
 
-The software table shows how much this matters. Of 34 wallets, 18 are ⚪ because they miss the developer gate. Only 9 are ranked: 2 🔴, 2 🟡, 5 🟢. With the inactive rows that makes 9 🔴 in all. Rabby is 🟢 because it is in the top 5 of 9, not because 86 crosses a line. Elsewhere: 44 hardware wallets give 18 🟢, 9 🟡, 17 🔴; 70 cards give 31 🟢, 17 🟡, 22 🔴; 22 ramps give 11, 6, 5.
+The software table shows how much this matters. Of 34 wallets, 17 are ⚪ because they miss the developer gate. Only 10 are ranked: 2 🔴, 3 🟡, 5 🟢. With the inactive rows that makes 9 🔴 in all. Rabby is 🟢 because it is in the top 5 of 10, not because 86 crosses a line. Elsewhere: 44 hardware wallets give 18 🟢, 9 🟡, 17 🔴; 70 cards give 32 🟢, 16 🟡, 22 🔴; 22 ramps give 11, 6, 5.
 
 ## How to read a comparison
 
@@ -167,7 +167,7 @@ Press the plus button on up to four rows, then open Compare. It shows score, Rec
 
 ![Lower half of the compare view for Rabby and MetaMask: Tx simulation, scam alerts, custom RPC, account types, releases per month with best and worst marked, and the start of the category score breakdown.](/articles/how-wallet-radar-works/compare-view.png)
 
-*Rabby (86) and MetaMask (80), side by side. The top of the view shows both scores and the Rec.*
+*Rabby and MetaMask side by side, in a capture taken before the 2026-12-24 fact check (MetaMask showed 80 then and is 87 now). The top of the view shows both scores and the Rec.*
 
 ### State lives in the URL
 
@@ -183,11 +183,11 @@ Each row has a page, such as `/wallets/software/rabby/`. It shows the score, the
 
 ### Cards and discontinued products
 
-Card rows keep products that have shut down or are winding down. Cypher Card (1), Gnosis Pay (20), 1inch Card (27) and Ready Card (41) are marked Discontinued. Their Status is Inactive, which drives the penalty and the red band. 1inch has closed new sign-ups; contact Crypto Life about an existing card. Set the Status filter to Inactive to list these cards alongside Spendly and Kontigo, for 6 of the 70 cards.
+Card rows keep products that have shut down or are winding down. Cypher Card (1), BitPay Card (21) and 1inch Card (27) are marked Discontinued. Their Status is Inactive, which drives the penalty and the red band. 1inch has closed new sign-ups; contact Crypto Life about an existing card. Set the Status filter to Inactive to list these cards alongside Spendly and Kontigo, for 5 of the 70 cards.
 
 ![The Cards tab filtered to Status Inactive: Cypher Card (1), Spendly (29) and Ready Card (41), each with a red badge and an Inactive status.](/articles/how-wallet-radar-works/cards-discontinued.png)
 
-*Example captured before the 1inch update. The Inactive filter shows the raw text of the source cell under each name, including the Discontinued note where present.*
+*Example captured before the 1inch update, and when Ready Card was still Inactive. The Inactive filter shows the raw text of the source cell under each name, including the Discontinued note where present.*
 
 A card's detail page does not show the penalty. Cypher Card's five categories add up to 29 raw points. The 28-point inactive penalty comes off, then the result is scaled, which gives 1.
 

@@ -4,13 +4,13 @@
 
 | Provider | Score | Type | QR Support | Merchant Fiat | Key Regions | Fee Model | Min Fee | Dev UX | Status | Best For |
 |----------|-------|------|------------|---------------|-------------|-----------|---------|--------|--------|----------|
-| [**Flexa**](https://flexa.co/) | 88 🟢 | In-Store | ✅ | ✅ | US ✅ CA ✅ EU ⚠️ APAC ❌ | Low (1%) | None | Excellent (SDK/API) | ✅ | Retail POS |
+| [**Flexa**](https://flexa.co/) | 88 🟢 | Both | ✅ | ✅ | US ✅ CA ✅ EU ⚠️ APAC ❌ | Low (1%) | None | Excellent (SDK/API) | ✅ | Retail POS |
 | [**NOWPayments**](https://nowpayments.io/) | 85 🟢 | Both | ✅ | ✅ | US ✅ CA ✅ EU ✅ UK ✅ TH ✅ LATAM ✅ | Low (from 1%) | None | Excellent (API) | ✅ | Multi-Crypto |
-| [**Coinbase Commerce**](https://commerce.coinbase.com/) | 83 🟢 | Both | ✅ | ✅ | US ✅ CA ✅ EU ✅ UK ✅ TH ✅ APAC ✅ | Low (1%, UNVERIFIED) | None | Great (SDK) | ⚠️ | Brand Trust |
+| [**Coinbase Commerce**](https://docs.cdp.coinbase.com/coinbase-business/checkout-apis/migrate-from-commerce/overview) | 83 🟢 | Both | ✅ | ✅ | US ✅ CA ✅ EU ✅ UK ✅ TH ✅ APAC ✅ | Low (1%, UNVERIFIED) | None | Great (SDK) | ⚠️ | Brand Trust |
 | [**BitPay**](https://bitpay.com/) | 82 🟢 | Both | ✅ | ✅ | US ✅ CA ✅ EU ✅ UK ✅ APAC ✅ | Medium (2% + 25¢, tiered) | 25¢ | Good (API) | ✅ | Bitcoin Focus |
 | [**CoinGate**](https://coingate.com/) | 80 🟢 | Both | ✅ | ✅ | EU ✅ UK ✅ US ✅ CA ✅ APAC ⚠️ | Low (1%) | None | Good (API) | ✅ | EU Merchants |
-| [**YODL Pay**](https://yodl.me/) | 78 🟢 | In-Store | ✅ | ✅ | BR ✅ AR ✅ BO ✅ CO ✅ PE ✅ PH ✅ VN ✅ TH 🔄 IN 🔄 | None (FX spread only) | None | Good (App) | ✅ | Emerging Markets |
-| [**Binance Pay**](https://pay.binance.com/) | 77 🟢 | Both | ✅ | ⚠️ | EU ✅ UK ✅ APAC ✅ TH ✅ US ❌ CA ❌ | Zero (P2P); merchant fee UNVERIFIED | None | Good (API) | ✅ | Binance Users |
+| [**YODL Pay**](https://yodl.me/) | 78 🟢 | In-Store | ✅ | ✅ | BR ✅ AR ✅ BO ✅ CO ✅ PE ✅ PH ✅ VN ✅ TH ✅ ID ✅ IN 🔄 | None (FX spread only) | None | Good (SDK) | ✅ | Emerging Markets |
+| [**Binance Pay**](https://pay.binance.com/) | 77 🟢 | Both | ✅ | ⚠️ | EU ✅ UK ✅ APAC ✅ TH ✅ US ❌ CA ❌ | Zero (P2P); Mini Program merchants 1%; checkout fee not published | None | Good (API) | ✅ | Binance Users |
 | [**Alchemy Pay**](https://alchemypay.org/) | 75 🟢 | Both | ✅ | ✅ | APAC ✅ TH ✅ EU ✅ US ✅ CA ✅ | Variable (UNVERIFIED) | Custom | Good (SDK) | ✅ | Hybrid Fiat+Crypto |
 
 ### Legend
@@ -80,7 +80,7 @@
 
 ---
 
-> ⚠️ **Data Accuracy Note:** Re-checked 2026-10-15 against provider pages. Changes: BitPay's fee is tiered 2% + 25¢ (not 1%). NOWPayments starts at 1% (not 0.5%). YODL Pay is live in AR, BO, BR, CO, PE, PH and VN, with TH and IN listed as coming soon. Its page shows no support for ID, MY, PromptPay, QRIS or UPI. Coinbase said the Commerce portal would close after 2026-03-31. Its current state was not verified on 2026-12-05 (official pages returned 502/403). Flexa's SPEDN consumer app shut down on 2026-03-31. **Scores are estimates and were not recomputed:** no script scores this table, so they still reflect the older inputs. Binance Pay regional columns and merchant fee, and Alchemy Pay figures, remain UNVERIFIED. Flexa publishes a 1% fee (see [December re-check](./QR_PAYMENTS_DETAILS.md#re-check-2026-12-05)).
+> ⚠️ **Data Accuracy Note:** Re-checked 2026-10-15 against provider pages. Changes: BitPay's fee is tiered 2% + 25¢ (not 1%). NOWPayments starts at 1% (not 0.5%). YODL Pay is live in AR, BO, BR, CO, ID, PE, PH, TH and VN (Indonesia and Thailand need in-app verification), with IN and CH listed as coming soon ([yodl.me](https://yodl.me/), 2026-12-24). Its page shows no support for MY or UPI. Coinbase said the Commerce portal would close after 2026-03-31. Its current state was not verified on 2026-12-05 (official pages returned 502/403). Flexa's SPEDN consumer app shut down on 2026-03-31. **Scores are estimates and were not recomputed:** no script scores this table, so they still reflect the older inputs. Binance Pay regional columns and ordinary checkout fee, and Alchemy Pay figures, remain UNVERIFIED. Flexa publishes a 1% fee (see [December re-check](./QR_PAYMENTS_DETAILS.md#re-check-2026-12-05)).
 
 ---
 
@@ -90,7 +90,7 @@
 
 ## Quick Summary
 
-> **TL;DR:** Use **Flexa** (88) for retail in-store payments with guaranteed settlement. Use **NOWPayments** (85) for wide crypto support (300+ coins, from 1%), **BitPay** (82) for Bitcoin-focused merchants and **CoinGate** (80) for EU compliance. **Coinbase Commerce** (83) has brand trust, but its portal closure was announced and its current state is not verified. **YODL Pay** (78) supports payments in Argentina, Bolivia, Brazil, Colombia, Peru, the Philippines and Vietnam, **Binance Pay** (77) suits Binance users, and **Alchemy Pay** (75) suits hybrid fiat and crypto setups.
+> **TL;DR:** Use **Flexa** (88) for retail in-store payments with guaranteed settlement. Use **NOWPayments** (85) for wide crypto support (300+ coins, from 1%), **BitPay** (82) for Bitcoin-focused merchants and **CoinGate** (80) for EU compliance. **Coinbase Commerce** (83) has brand trust, but its portal closure was announced and its current state is not verified. **YODL Pay** (78) supports payments in Argentina, Bolivia, Brazil, Colombia, Indonesia, Peru, the Philippines, Thailand and Vietnam, **Binance Pay** (77) suits Binance users, and **Alchemy Pay** (75) suits hybrid fiat and crypto setups.
 
 **Last Updated:** December 5, 2026 | [Scoring Methodology](./QR_PAYMENTS_DETAILS.md#scoring-methodology) | [Integration Guides](./QR_PAYMENTS_DETAILS.md#integration-guides)
 

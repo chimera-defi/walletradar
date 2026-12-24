@@ -1,6 +1,6 @@
 ---
 title: "Best Ethereum Wallet in 2026: Self-Custody Picks"
-description: "Wallet Radar picks for self-custody Ethereum wallets: Rabby (86), Trust (82), Rainbow (69), and MetaMask (80) for compatibility."
+description: "Wallet Radar picks for self-custody Ethereum wallets: Rabby (86), Trust (82), Rainbow (69), and MetaMask (87) for compatibility."
 category: comparison
 lastUpdated: "2026-12-05"
 author: "Wallet Radar"
@@ -14,7 +14,7 @@ tags: ["guide", "ethereum", "wallets", "defi", "nft", "multi-chain"]
 - **Best overall (developers):** **Rabby (86)**
 - **Best multi-chain stability:** **Trust (82)**
 - **Best Ethereum UX:** **Rainbow (69)**
-- **Best compatibility:** **MetaMask (80)**
+- **Best compatibility:** **MetaMask (87)**
 
 Source: [software wallet table](/docs/software-wallets/)
 
@@ -27,14 +27,14 @@ Source: [software wallet table](/docs/software-wallets/)
 | **Rabby** | **86** | Development + safety |
 | **Trust** | 82 | Multi-chain stability |
 | **Rainbow** | 69 | Ethereum/NFT UX |
-| **MetaMask** | 80 | Compatibility |
+| **MetaMask** | 87 | Compatibility |
 
 ---
 
 ## Top Picks by Use Case
 
 ### 1) Developers + Safety
-**Rabby (86)**: Best transaction simulation and safety tooling.
+**Rabby (86)**: Our pick for transaction simulation and safety tooling.
 
 ### 2) Multi-Chain Users
 **Trust (82)**: Broad chain support with stable release cadence.
@@ -43,17 +43,17 @@ Source: [software wallet table](/docs/software-wallets/)
 **Rainbow (69)**: Ethereum/NFT focus.
 
 ### 4) Compatibility
-**MetaMask (80)**: Required for broad dApp coverage.
+**MetaMask (87)**: Required for broad dApp coverage.
 
 ### 5) DeFi
 - **Rabby (86)**: best for DeFi safety. Transaction simulation and scam detection reduce costly mistakes and reveal approvals before signing.
 - **Safe (77)**: best for treasuries and DAOs. A multisig standard for teams that require multi-approver security.
-- **MetaMask (80)**: best for compatibility, with the widest dApp coverage.
+- **MetaMask (87)**: best for compatibility, with the widest dApp coverage.
 
 ### 6) NFT Collectors
 - **Rainbow (69)**: best NFT UX. Optimized for Ethereum and NFT use.
-- **Rabby (86)**: best safety tooling. Transaction simulation helps avoid malicious approvals and fake collections.
-- **MetaMask (80)**: best compatibility, including older dApps.
+- **Rabby (86)**: our pick for safety tooling. Transaction simulation helps avoid malicious approvals and fake collections.
+- **MetaMask (87)**: best compatibility, including older dApps.
 
 ### 7) Multi-Chain Coverage
 - **Trust (82)**: best multi-chain coverage, with support for many chains.
