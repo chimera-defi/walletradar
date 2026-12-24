@@ -19,7 +19,7 @@
 | Symbol | Meaning |
 |--------|---------|
 | **Score** | 0-100 weighted score estimate ([methodology](./QR_PAYMENTS_DETAILS.md#scoring-methodology)) |
-| **Rec** | 🟢 Recommended (75+) | 🟡 Situational (50-74) | 🔴 Avoid (<50) |
+| **Rec** | 🟢 Recommended (75+) · 🟡 Situational (50-74) · 🔴 Avoid (<50) |
 
 **QR Payment Details:**
 | Column | Values |

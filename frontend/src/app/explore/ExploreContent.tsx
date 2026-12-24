@@ -810,7 +810,7 @@ export function ExploreContent({
       {showComparison && hasSelectedWallets && (
         <div className="flex items-center gap-2 rounded-lg border border-primary/30 bg-primary/10 px-3 py-2 text-sm text-primary">
           <Share2 className="h-4 w-4 shrink-0" />
-          <span>This comparison state is shareable. Use &quot;Copy comparison link&quot; in the toolbar.</span>
+          <span>This page’s link saves your comparison.</span>
         </div>
       )}
 
@@ -843,7 +843,7 @@ export function ExploreContent({
           <div>
             <p className="text-sm font-medium text-foreground">Quick presets</p>
             <p className="text-sm text-muted-foreground">
-              Jump straight to a decision path instead of rebuilding the same filter stack.
+              One click sets the filters.
             </p>
           </div>
           <button

@@ -12,6 +12,8 @@ tags: ["comparison", "software-wallets", "ethereum"]
 
 ## Quick Answer
 
+For anyone choosing an everyday Ethereum wallet.
+
 **MetaMask (87/100)** scores higher in the Wallet Radar table and is needed for compatibility testing. **Rainbow (69/100)** is the pick for everyday Ethereum and NFT use because of its UX and lower release churn (~4/mo vs ~5/mo).
 
 ---
@@ -23,7 +25,7 @@ tags: ["comparison", "software-wallets", "ethereum"]
 | **Rainbow** | 69 | NFT/Ethereum UX |
 | **MetaMask** | **87** | Compatibility + ecosystem coverage |
 
-Source: `data/tables/SOFTWARE_WALLETS.md`
+Source: [software wallet comparison](/docs/software-wallets/)
 
 ---
 
@@ -84,4 +86,4 @@ Rainbow scores 69 in the table, which lists no public audit. Check its [row](htt
 
 ---
 
-**Related:** `data/tables/SOFTWARE_WALLETS_DETAILS.md` for methodology.
+**Related:** [software wallet details](/docs/software-wallets/#details) for methodology.

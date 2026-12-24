@@ -16,7 +16,7 @@ tags: ["guide", "ethereum", "wallets", "defi", "nft", "multi-chain"]
 - **Best Ethereum UX:** **Rainbow (69)**
 - **Best compatibility:** **MetaMask (87)**
 
-Source: `data/tables/SOFTWARE_WALLETS.md`
+Source: [software wallet table](/docs/software-wallets/)
 
 ---
 
@@ -65,8 +65,7 @@ Building on Ethereum? See [Best Wallet for Ethereum Developers](/articles/best-w
 
 ## How We Score
 
-Scores are generated from the visible table columns.  
-See `data/tables/SOFTWARE_WALLETS_DETAILS.md` for the methodology.
+Scores come from the visible table columns. See [how scores work](/articles/how-wallet-radar-works/).
 
 ---
 

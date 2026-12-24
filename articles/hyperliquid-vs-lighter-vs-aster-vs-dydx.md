@@ -11,6 +11,8 @@ tags: ["comparison", "perp-dexes", "hyperliquid", "lighter", "aster", "dydx"]
 
 ## Quick Answer
 
+For traders choosing a perp DEX.
+
 **Pick Hyperliquid for the most open interest, Lighter for no trading fee.** Hyperliquid Core (the default dex, without HIP-3 deployers such as tradeXYZ) had ~$5.40B of open interest on December 5, 2026, the most of any perp DEX. Lighter charges 0% on regular orders from its standard account. dYdX has the least open interest of the four (~$16M).
 
 | | Hyperliquid | Lighter | Aster | dYdX |
@@ -22,7 +24,12 @@ tags: ["comparison", "perp-dexes", "hyperliquid", "lighter", "aster", "dydx"]
 | **Open interest** | ~$5.40B | ~$651M | ~$1.66B | ~$16M |
 | **US users** | not confirmed | barred | barred | barred |
 
-Fees are the base tier for low-volume accounts and exclude funding, gas and spread. Aster's 0.04% applies to its crypto general markets. Its Group B pairs charge 0.1% taker and its RWA pairs 0.0125%. Open interest is from [PerpDexList](https://perpdexlist.com/exchanges) on December 5, 2026. All 20 venues are in the [Perp DEX comparison](/docs/perp-dexes/).
+- Fees: base tier, low volume. Funding, gas and spread are not included.
+- Aster: 0.04% is for crypto general markets. Group B pairs take 0.1%, RWA pairs 0.0125% (taker).
+- Open interest: [PerpDexList](https://perpdexlist.com/exchanges), December 5, 2026.
+- All 20 venues: [Perp DEX comparison](/docs/perp-dexes/).
+
+**Contents:** [Fees](#fees-what-a-trade-costs) · [Open interest](#open-interest-where-the-positions-are) · [Leverage](#leverage-and-collateral) · [Who can use them](#who-can-use-them) · [Which to choose](#which-to-choose) · [FAQ](#faq) · [Sources](#sources)
 
 ---
 
@@ -77,7 +84,11 @@ Check the terms for where you live before you deposit.
 - **Free maker fills and multi-chain deposits:** Aster.
 - **A Cosmos appchain with its own validator set:** dYdX.
 
-Other ways to sort: lowest fees overall (Variational, Paradex Retail), Solana venues (Pacifica, Phoenix, GMX) and pool-based venues (GMX, Gains Network) are covered in the [Perp DEX comparison](/docs/perp-dexes/).
+More in the [Perp DEX comparison](/docs/perp-dexes/):
+
+- **Also 0% fees:** Variational, Paradex (Retail).
+- **Solana:** Pacifica, Phoenix, GMX.
+- **Pool-based:** GMX, Gains Network.
 
 ## FAQ
 

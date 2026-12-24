@@ -1,5 +1,11 @@
 # Crypto Credit Card Comparison
 
+**Top score: Ethena Pay (86, beta; collateral can be liquidated). Next: OKX Card (84), then Bleap and EtherFi Cash (83).**
+
+- **Self-custody:** also MetaMask Card (81, US signups paused) and Solflare Card (77).
+- **Custodial, if you accept it:** Gemini Card (79), Crypto.com Visa (69), Kast (61).
+- EtherFi Core rewards are paid in ETHFI. Regional limits apply.
+
 ## Complete Card Comparison
 
 | Card | Score | Type | Custody | Biz | Region | Cash Back | Annual Fee | FX Fee | Rewards | Status | Best For | Rec |
@@ -75,7 +81,7 @@
 | ~~[**Gnosis Pay**](https://help.gnosispay.com/articles/1452055581-formal-notice-closure-of-the-gnosis-pay-web-app-and-card-21-september-2026)~~ | 20 | Debit | 🔐 Self | ❌ | Existing holders only | 0% | €0 (legacy; secondary) | 0% (legacy markup; secondary) | None | ❌ Discontinued 2026-12-20 23:59 UTC | Legacy card only; app is withdrawals-only; see partner migration guide | 🔴 |
 | ~~[**Cypher Card**](https://www.cypherhq.io/wind-down-support/what-is-happening-to-cypher)~~ | 1 | Debit | TBD | ❌ | TBD | TBD | TBD | TBD | TBD | ❌ | ~~Card~~ Discontinued (acquired by Nium; cards cancelled 2026-08-08, service ended 2026-09-06; cypherhq.io) | 🔴 |
 
-> **Scoring note:** `Score` and `Rec` are generated from the visible columns above using `scripts/sync_table_scores.js` and methodology version `2026-04-visible-columns-v3`. The table no longer relies on hand-tuned score adjustments.
+> **Scoring:** `Score` and `Rec` come only from the columns above, with no manual adjustments (methodology `2026-04-visible-columns-v3`).
 
 ## Pros & Cons (Top Picks)
 
@@ -100,7 +106,7 @@
 | Symbol | Meaning |
 |--------|---------|
 | **Score** | 0-100 weighted score ([methodology](./CRYPTO_CARDS_DETAILS.md#scoring-methodology)) |
-| **Rec** | 🟢 Top half of eligible rows | 🟡 Middle quartile | 🔴 Bottom quartile / inactive |
+| **Rec** | 🟢 Top half of eligible rows · 🟡 Middle quartile · 🔴 Bottom quartile or inactive |
 
 **Card Details:**
 | Column | Values |
@@ -130,13 +136,15 @@
 
 **🇺🇸 US-Available Cards:** Ledger CL (per Ledger page), Coinbase, Rizon, Peanut, Ethena Pay (31 states), Avici (31 states), Oobit, Ready (community cards), Fold, Gemini, Uphold, Kraken (Krak US card, 2026-08-18), Crypto.com, Wirex, Revolut, Hi Card, EtherFi (select states), Wayex (USD) (per issuer), Slash Platinum, Meow Card, Tuyo, Fuse Wallet Card, Jupiter Card (31 states), Phantom Cash Card (not New York)
 
+### Changelog
+
 **Methodology Update (April 2026):**
 - Scores are generated directly from the table columns, not from manual bonus / penalty overrides.
 - The score comes from status, custody model, region coverage, rewards, annual fee and FX fee.
 - To change a score, update the data columns and rerun `scripts/sync_table_scores.js --write`.
 - Custody labels classify the **card spend path**, not the provider's broader wallet marketing. If a product offers a non-custodial wallet but requires loading, converting, or transferring funds into a card/issuer/partner balance before spend, it belongs in **📋 CeFi**. The exception is when official card docs say funds remain user-controlled until authorization or purchase.
 
-**Update (2026-12-11):** EtherFi is scored on Core; Wayex AU and USD are separate programs; Reap’s one-time offer is excluded from recurring rewards; Gnosis Pay is closed to new signups and winds down on 2026-12-20 23:59 UTC. [Evidence](./CRYPTO_CARDS_DETAILS.md#re-check-2026-12-11).
+**Update (2026-12-11):** EtherFi is scored on Core; Wayex AU and USD are separate programs; Reap’s one-time offer is excluded from recurring rewards; Gnosis Pay is closed to new signups and its legacy card stopped on 2026-12-20 23:59 UTC. [Evidence](./CRYPTO_CARDS_DETAILS.md#re-check-2026-12-11).
 
 **Market sweep (October 17, 2026):** web research for launches, changes and shutdowns since about 2026-07-15. Sources and open items are in [CRYPTO_CARDS_DETAILS.md](./CRYPTO_CARDS_DETAILS.md#market-sweep-2026-10-17).
 - **Added** (new to the table; fields the issuer page does not state are TBD or marked secondary): Ledger CL Card, Xplace Platinum, COCA, Oobit, Deblock, Lava Card.
@@ -186,8 +194,6 @@
 
 ## Quick Summary
 
-> **TL;DR:** **EtherFi Cash** (83) ties Bleap and follows Ethena Pay (86) and OKX Card (84). Its Core rewards are paid in ETHFI; regional restrictions apply. **MetaMask Card** (81, US signups paused) and **Solflare Card** (77) are self-custody alternatives. Use **Gemini Card** (79), **Crypto.com Visa** (69) or **Kast** (61) only if you accept custodial tradeoffs for rewards or familiarity.
->
 > **🔐 Self-Custody Spend-Path Cards:** EtherFi Cash, Tria*, MetaMask Card, ThorWallet*, Payy*, Avici Money, Plasma One, Ethena Pay (beta; collateral can be liquidated), Tuyo, and Solflare. *Official card terms not fully retrievable; see the Oct 2026 verification log in [CRYPTO_CARDS_DETAILS.md](./CRYPTO_CARDS_DETAILS.md#verification-log-october-2026). OKX Card is Exch (OKX Pay holds the balance); 1inch Card is CeFi (prepaid Mastercard, Monavate/Baanx).
 
 **Last Updated:** December 11, 2026 | [December re-check](./CRYPTO_CARDS_DETAILS.md#re-check-2026-12-11) | [Scoring Methodology](./CRYPTO_CARDS_DETAILS.md#scoring-methodology) | [Custody Model Taxonomy](./CRYPTO_CARDS_DETAILS.md#custody-model-taxonomy) | [Card Categories](./CRYPTO_CARDS_DETAILS.md#card-categories)
@@ -206,7 +212,7 @@
 
 ### Which crypto cards have a self-custody spend path?
 
-The Custody column lists the self-custodial options. The verification log gives each card's issuer, key-holder and source. KAST, 1inch, Jupiter, CryptoSpend/Wayex, OKX, Bitget Wallet Card and Nummus are not treated as self-custodial.
+The `Custody` column marks self-custody cards 🔐 Self. The verification log gives each card's issuer, key-holder and source. KAST, 1inch, Jupiter, CryptoSpend/Wayex, OKX, Bitget Wallet Card and Nummus are not treated as self-custodial.
 
 ### What is the best crypto card for the US?
 
@@ -220,9 +226,9 @@ For eligible US users, **EtherFi Cash** is an option subject to state limits. **
 
 If the economics are the same, a self-custody spend path is the safer default because it reduces exchange and account-freeze risk. A custodial card can be worth it when its rewards, credit underwriting or local availability are clearly better for you.
 
-### What happened to Crypto.com Card?
+### Is the Crypto.com Visa card still available?
 
-Its score is generated from the visible columns using the current scoring methodology.
+Yes, the table lists it as active. Cashback is 0-4.5%, depending on your CRO tier. The base tier pays 0%. The annual fee is $0. FX fees run 0-3%.
 
 ### Which crypto cards work globally?
 
