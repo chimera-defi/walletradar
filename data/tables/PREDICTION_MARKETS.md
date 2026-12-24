@@ -31,18 +31,18 @@ Prediction markets offer contracts on events. Manifold uses play money. Venues a
 
 ### Which prediction markets run on-chain?
 
-**Polymarket** runs an on-chain order book on Polygon. **Opinion** is on-chain on BNB Chain, **Limitless** on Base, **Myriad** is an on-chain book and AMM, and **Azuro** is an on-chain protocol on EVM chains.
+**Polymarket** runs an on-chain order book on Polygon. **Opinion** is on-chain on BNB Chain, **Limitless** on Base, **Myriad** is an on-chain book and automated market maker, and **Azuro** is an on-chain protocol on EVM chains.
 
 ### Can US users access Polymarket?
 
-The international Polymarket site bars US persons. polymarket.us is a separate US venue.
+Not on the international site, which bars US persons. polymarket.us is a separate US venue.
 
 ### Which prediction market uses play money?
 
 **Manifold** uses Mana, which has no cash value.
 
-### What is the status of Azuro?
+### Is Azuro still active?
 
-**Azuro** is paused. Its 24h and 30d volume are both **$0**, and its all-time volume is about **$9.58M**.
+No, it is paused. **Azuro**'s 24h and 30d volume are both **$0**, and its all-time volume is about **$9.58M**.
 
 **Last Updated:** December 24, 2026
