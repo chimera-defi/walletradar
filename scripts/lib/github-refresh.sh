@@ -1,6 +1,14 @@
 # Shared helpers for the GitHub activity refresh scripts (sourced, not executed).
 # Requires SCRIPT_DIR to point at scripts/ so the caller resolves paths itself.
 
+# gh_token_safe TOKEN: success when TOKEN cannot break out of the quoted curl config header.
+gh_token_safe() {
+    case "${1:-}" in
+        *[!A-Za-z0-9_-]*) return 1 ;;
+        *) return 0 ;;
+    esac
+}
+
 # gh_curl [curl args...]: silent curl, authenticated when AUTH_TOKEN is set.
 gh_curl() {
     if [ -n "${AUTH_TOKEN:-}" ]; then

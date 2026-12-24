@@ -56,7 +56,7 @@ async function get(url) {
 }
 
 function usd(n) {
-  if (n === null || n === undefined || Number.isNaN(n)) return '-';
+  if (n === null || n === undefined || !Number.isFinite(n)) return '-';
   const a = Math.abs(n);
   const f = (v, s) => `~$${Number(v.toFixed(v >= 100 ? 0 : v >= 10 ? 1 : 2))}${s}`;
   // Switch unit at 999.5 of the unit below, so a value that rounds to 1000 reads ~$1M, not ~$1000K.
@@ -66,7 +66,14 @@ function usd(n) {
   return a === 0 ? '$0' : `~$${Math.round(n)}`;
 }
 
-const month = (sec) => new Date(sec * 1000).toISOString().slice(0, 7);
+const month = (sec) => {
+  if (!Number.isFinite(sec) || sec < 0) return '-';
+  try {
+    return new Date(sec * 1000).toISOString().slice(0, 7);
+  } catch {
+    return '-';
+  }
+};
 
 /** Venues whose all-time volume fell by more than DROP_THRESHOLD against the previous snapshot. */
 function volumeDrops(venues, previousVenues) {
@@ -86,11 +93,15 @@ function volumeWarning({ venue, old, new: now }) {
   return `WARNING: ${venue} all-time volume fell from ${usd(old)} to ${usd(now)} (-${pct.toFixed(1)}%)`;
 }
 
+function plainRound(round) {
+  return typeof round === 'string' ? round.replace(/[^A-Za-z0-9 .&'+,:\/-]/g, '') : round;
+}
+
 function raiseText(raises) {
   const r = (raises || []).filter((x) => x.date).sort((a, b) => a.date - b.date).pop();
   if (!r || !r.amount) return '-';
   const val = r.valuation ? `, ${usd(Number(r.valuation) * 1e6)} valuation` : '';
-  return `${usd(r.amount * 1e6)}${r.round ? ` ${r.round}` : ''}${val} (${month(r.date)})`;
+  return `${usd(r.amount * 1e6)}${r.round ? ` ${plainRound(r.round)}` : ''}${val} (${month(r.date)})`;
 }
 
 async function fetchVenue(slug) {

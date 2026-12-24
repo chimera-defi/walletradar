@@ -62,6 +62,16 @@ export function getArticleBySlug(slug: string): Article | null {
       return null;
     }
 
+    let realRoot;
+    let realFile;
+    try {
+      realRoot = fs.realpathSync(root);
+      realFile = fs.realpathSync(filePath);
+    } catch {
+      return null;
+    }
+    if (realFile !== realRoot && !realFile.startsWith(realRoot + path.sep)) return null;
+
     const fileContents = fs.readFileSync(filePath, 'utf8');
     const { data, content } = matter(fileContents);
 
