@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
+import { cn } from '@/lib/utils';
 import { ArrowLeft, Clock, BookOpen, ExternalLink, Rss } from 'lucide-react';
 import Link from 'next/link';
 import { getAllDocuments, getDocumentBySlug, getDocumentSlugs, extractTableOfContents, getDetailsDocument } from '@/lib/markdown';
@@ -293,11 +294,26 @@ export default async function DocumentPage({ params: paramsPromise }: PageProps)
             </div>
           </header>
 
+          {/* Contents: phones have no sidebar, and wide-table docs have none at any width. */}
+          {filteredToc.length > 1 && (
+            <details className={cn('md-section mb-6', !hasWideTable && 'lg:hidden')}>
+              <summary className="md-section-summary font-semibold">On this page</summary>
+              <nav aria-label="On this page" className="md-section-body">
+                {filteredToc.map((item) => (
+                  <a key={item.id} href={`#${item.id}`} className={`toc-link level-${item.level}`}>
+                    {item.title}
+                  </a>
+                ))}
+              </nav>
+            </details>
+          )}
+
           {/* Content */}
           <EnhancedMarkdownRenderer
             content={document.content}
             showExpandableSections={true}
             skipFirstH1={true}
+            detailsPart={['changelog', 'contributing'].includes(document.slug)}
             wideTables={hasWideTable}
           />
 
@@ -397,8 +413,7 @@ export default async function DocumentPage({ params: paramsPromise }: PageProps)
 
         {/* Sidebar TOC (wide-table docs move it below so the table spans the page) */}
         {hasWideTable ? (
-          <aside className="mt-12 pt-8 border-t border-border grid gap-8 sm:grid-cols-2">
-            <TableOfContents items={filteredToc} />
+          <aside className="mt-12 pt-8 border-t border-border">
             <div>
               <p className="font-semibold text-sm mb-3 text-foreground">Related</p>
               <RelatedDocuments currentSlug={params.slug} />
