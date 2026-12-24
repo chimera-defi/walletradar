@@ -119,6 +119,10 @@ fi
 # Set up authentication: GITHUB_TOKEN, else GH_TOKEN. The token is passed to
 # curl via a config on stdin so it never appears in argv or output.
 AUTH_TOKEN="${GITHUB_TOKEN:-${GH_TOKEN:-}}"
+if [ -n "$AUTH_TOKEN" ] && ! gh_token_safe "$AUTH_TOKEN"; then
+    echo "Error: GITHUB_TOKEN/GH_TOKEN holds characters unsafe for curl; refusing to run." >&2
+    exit 1
+fi
 if [ -n "$AUTH_TOKEN" ]; then
     echo "Using GitHub token for API requests" >&2
 else
