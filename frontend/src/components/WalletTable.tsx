@@ -444,7 +444,7 @@ function CryptoCardItem({
         </td>
         <td className="py-3 px-4">
           <Tooltip content="Maximum cashback rate (may require staking or tier progression)" linkHref={detailHref} linkLabel={DETAILS_TOOLTIP_LABEL}>
-            <span className="font-semibold text-green-600 dark:text-green-400">{card.cashBack}</span>
+            <span className="font-semibold text-green-700 dark:text-green-400">{card.cashBack}</span>
           </Tooltip>
         </td>
         <td className="py-3 px-4 text-sm">
@@ -509,7 +509,7 @@ function CryptoCardItem({
       }
     >
       <Tooltip content="Maximum cashback rate (may require staking or tier progression)" linkHref={detailHref} linkLabel={DETAILS_TOOLTIP_LABEL}>
-        <div className="text-2xl font-bold text-green-600 dark:text-green-400 mb-2 cursor-help">
+        <div className="text-2xl font-bold text-green-700 dark:text-green-400 mb-2 cursor-help">
           {card.cashBack}
         </div>
       </Tooltip>

@@ -49,8 +49,8 @@ export default function CompaniesPage() {
       <div className="grid gap-6">
         <div className="border border-border rounded-lg overflow-hidden">
           <div className="overflow-x-auto" role="region" aria-label="Company comparison table" tabIndex={0}>
-            <table className="w-full text-sm text-left">
-              <thead className="bg-muted/50 border-b border-border">
+            <table className="block md:table w-full text-sm text-left">
+              <thead className="hidden md:table-header-group bg-muted/50 border-b border-border">
                 <tr>
                   <th className="px-6 py-3 font-medium">Company</th>
                   <th className="px-6 py-3 font-medium">Aggregated Score</th>
@@ -58,28 +58,29 @@ export default function CompaniesPage() {
                   <th className="px-6 py-3 font-medium">Wallets</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-border">
+              <tbody className="block md:table-row-group divide-y divide-border">
                 {companies.map((company) => (
-                  <tr key={company.name} className="hover:bg-muted/30 transition-colors">
-                    <td className="px-6 py-4 font-medium text-lg">{company.name}</td>
-                    <td className="px-6 py-4">
+                  <tr key={company.name} className="flex flex-wrap items-center gap-x-3 gap-y-2 p-4 md:table-row md:p-0 hover:bg-muted/30 transition-colors">
+                    <td className="mr-auto md:px-6 md:py-4 font-medium text-lg">{company.name}</td>
+                    <td className="md:px-6 md:py-4">
                       <div className="flex items-center gap-2">
                         <span className={
-                          company.aggregatedScore >= 90 ? 'text-green-600 dark:text-green-400 font-bold' :
-                          company.aggregatedScore >= 75 ? 'text-green-600 dark:text-green-400' :
-                          company.aggregatedScore >= 50 ? 'text-yellow-600 dark:text-yellow-400' :
+                          company.aggregatedScore >= 90 ? 'text-green-700 dark:text-green-400 font-bold' :
+                          company.aggregatedScore >= 75 ? 'text-green-700 dark:text-green-400' :
+                          company.aggregatedScore >= 50 ? 'text-yellow-700 dark:text-yellow-400' :
                           'text-red-600 dark:text-red-400'
                         }>
                           {company.aggregatedScore.toFixed(1)}
                         </span>
                       </div>
                     </td>
-                    <td className="px-6 py-4">
+                    <td className="md:px-6 md:py-4">
                       <span className="inline-flex items-center justify-center px-2 py-1 rounded-md bg-muted font-medium">
                         {company.walletCount}
+                        <span className="md:hidden">&nbsp;{company.walletCount === 1 ? 'wallet' : 'wallets'}</span>
                       </span>
                     </td>
-                    <td className="px-6 py-4">
+                    <td className="basis-full md:px-6 md:py-4">
                       <div className="flex flex-wrap gap-2">
                         {company.wallets.map(wallet => (
                           <Link 

@@ -217,9 +217,9 @@ export function FxFeeValue({
   const numeric = numericMatch ? parseFloat(numericMatch[1]) : null;
 
   let className = 'text-muted-foreground';
-  if (numeric === 0) className = 'text-green-600 dark:text-green-400 font-medium';
+  if (numeric === 0) className = 'text-green-700 dark:text-green-400 font-medium';
   else if (numeric !== null && numeric <= 1) className = 'text-blue-600 dark:text-blue-400 font-medium';
-  else if (numeric !== null && numeric <= 2) className = 'text-yellow-600 dark:text-yellow-400 font-medium';
+  else if (numeric !== null && numeric <= 2) className = 'text-yellow-700 dark:text-yellow-400 font-medium';
   else if (numeric !== null || lower.includes('tbd') || lower.includes('unknown')) className = 'text-red-600 dark:text-red-400 font-medium';
 
   return (
@@ -433,7 +433,7 @@ export function FeatureIndicator({
         <span
           className={cn(
             'inline-flex items-center justify-center w-5 h-5 rounded-full',
-            value ? 'bg-green-100 text-green-600 dark:bg-green-900/30' : 'bg-muted text-muted-foreground'
+            value ? 'bg-green-100 text-green-800 dark:bg-green-900/30' : 'bg-muted text-muted-foreground'
           )}
         >
           {value ? <Check className="h-3 w-3" /> : '−'}
@@ -450,8 +450,8 @@ export function FeatureIndicator({
       <span
         className={cn(
           'inline-flex items-center justify-center w-5 h-5 rounded-full text-xs',
-          isFull && 'bg-green-100 text-green-600 dark:bg-green-900/30',
-          isPartial && 'bg-yellow-100 text-yellow-600 dark:bg-yellow-900/30',
+          isFull && 'bg-green-100 text-green-800 dark:bg-green-900/30',
+          isPartial && 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30',
           !isFull && !isPartial && 'bg-muted text-muted-foreground'
         )}
       >

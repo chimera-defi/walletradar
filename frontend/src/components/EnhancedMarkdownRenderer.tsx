@@ -550,6 +550,8 @@ function extractMainTable(content: string, enableTableSearch: boolean, wideTable
       : title.includes('Lending') || firstHeader === 'Lender' ? 'lenders'
       : title.includes('Launchpad') || firstHeader === 'Launchpad' ? 'launchpads'
       : firstHeader === 'Venue' && /prediction markets/i.test(content) ? 'venues'
+      : firstHeader === 'Card' ? 'cards'
+      : firstHeader === 'Provider' ? 'providers'
       : 'wallets';
     // Only the comparison table gets search and reordering; long legend tables stay plain.
     // A table heading a collapsed section stays inside it, as a plain table.

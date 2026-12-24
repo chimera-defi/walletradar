@@ -130,7 +130,7 @@ function buildScoreDeltaVsNext(values: { score: number; name: string }[]) {
     }
 
     const delta = wallet.score - next.score;
-    const tone = delta > 0 ? 'text-green-600 dark:text-green-400' : delta < 0 ? 'text-red-500' : 'text-muted-foreground';
+    const tone = delta > 0 ? 'text-green-700 dark:text-green-400' : delta < 0 ? 'text-red-500' : 'text-muted-foreground';
     const prefix = delta > 0 ? '+' : '';
 
     return (
@@ -193,19 +193,19 @@ function ComparisonRow({
               )
             ) : typeof value === 'number' ? (
               <div>
-                <span className={cn('font-semibold', isMax && 'text-green-600 dark:text-green-400', isMin && 'text-red-500')}>
+                <span className={cn('font-semibold', isMax && 'text-green-700 dark:text-green-400', isMin && 'text-red-500')}>
                   {value}
                 </span>
                 {isMax && <span className="block text-[10px] uppercase tracking-wide text-green-700 dark:text-green-400">★ Best</span>}
                 {isMin && <span className="block text-[10px] uppercase tracking-wide text-red-600">Worst</span>}
               </div>
             ) : value === 'full' || value === 'open' || value === 'recommended' || value === 'active' ? (
-              <span className="inline-flex items-center gap-1 text-green-600 dark:text-green-400">
+              <span className="inline-flex items-center gap-1 text-green-700 dark:text-green-400">
                 <Check className="h-4 w-4" />
                 {value}
               </span>
             ) : value === 'partial' || value === 'situational' || value === 'slow' ? (
-              <span className="inline-flex items-center gap-1 text-yellow-600 dark:text-yellow-400">
+              <span className="inline-flex items-center gap-1 text-yellow-700 dark:text-yellow-400">
                 <AlertTriangle className="h-4 w-4" />
                 {value}
               </span>
@@ -912,7 +912,7 @@ export function ComparisonTool({
             <span className="hidden sm:inline">Copy comparison link</span>
           </button>
           {copyStatus === 'success' && (
-            <span className="basis-full text-xs sm:text-sm text-green-600 dark:text-green-400 animate-fade-in">
+            <span className="basis-full text-xs sm:text-sm text-green-700 dark:text-green-400 animate-fade-in">
               ✓ Link copied
             </span>
           )}
