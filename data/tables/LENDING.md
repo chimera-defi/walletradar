@@ -80,7 +80,7 @@ The table lists a smart contract for **Aave**, **Morpho**, **Spark**, **Jupiter 
 
 **Coinbase** (held as cbBTC), **Figure**, **Kraken**, **Ledn** and **Strike** list BTC. In DeFi, **Jupiter Lend** lists Bitcoin, **Spark** lists WBTC and **Morpho** has a WBTC/USDC market.
 
-### What are the LTV limits for Aave, Morpho and Spark?
+### What are the loan-to-value (LTV) limits for Aave, Morpho and Spark?
 
 On Aave's ETH Ethereum core market, the maximum is **81%** and liquidation is at **84%**. On Morpho's WBTC/USDC Ethereum market, liquidation is at **86%**. On Spark's ETH SparkLend Ethereum market, the maximum is **85%** and liquidation is at **86%**.
 

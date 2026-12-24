@@ -72,7 +72,7 @@ Perpetual futures use leverage. A position is closed automatically (liquidated) 
 
 ### Which perp DEXes charge 0% taker and maker fees?
 
-**Variational** charges 0% taker and maker. **Lighter** charges 0% on regular orders on its standard account, and **Paradex** charges 0% for Retail on both sides. Advanced orders and RFQ trades on Lighter pay 0.01%.
+**Variational** charges 0% taker and maker. **Lighter** charges 0% on regular orders on its standard account, and **Paradex** charges 0% for Retail on both sides. Advanced orders and request-for-quote (RFQ) trades on Lighter pay 0.01%.
 
 ### Which perp DEXes list stock or index perps?
 
@@ -84,7 +84,7 @@ Perpetual futures use leverage. A position is closed automatically (liquidated) 
 
 ### Can US users use these perp DEXes?
 
-**15 of the 20** venues bar US persons in their terms. None of the rest confirmed US access on the pages read.
+**15 of the 20** venues bar US persons in their terms. We found no confirmation of US access for the other five.
 
 ### Which perp DEXes have a live points programme?
 
