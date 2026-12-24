@@ -117,6 +117,16 @@
   @apply text-primary hover:underline;
 }
 
+/* A long URL or hash in running text wraps instead of widening the page on phones. */
+.prose-wallet :is(p, li) :is(a, code) {
+  overflow-wrap: anywhere;
+}
+
+/* Keep running text to a readable measure; tables and headings stay full width. */
+.prose-wallet :is(p, li):not(table *) {
+  max-width: 80ch;
+}
+
 .prose-wallet ul {
   @apply list-disc list-inside mb-4 space-y-1;
 }
