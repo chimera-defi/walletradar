@@ -13,15 +13,15 @@ describe('US Available cards preset', () => {
     const cards = parseCryptoCards(new Date('2026-12-11T00:00:00Z'));
     const us = filterCryptoCards(cards, QUICK_PRESETS.cards.find(p => p.id === 'us-cards')!.filters).map(c => c.name);
     expect(us).toContain('EtherFi Cash');
-    expect(us).toContain('Crypto.com Visa');
+    expect(us).toContain('Gemini Card');
     const usRegionOnly = filterCryptoCards(cards, { region: ['US'] }).map(c => c.name);
     expect(usRegionOnly).toContain('Rizon');
     expect(usRegionOnly).toContain('Peanut');
-    expect(us).not.toContain('Ethena Pay');
+    expect(us).toContain('Ethena Pay');
     expect(us).not.toContain('MetaMask Card');
     expect(us).not.toContain('BitPay Card');
     expect(us).not.toContain('Lava Card');
-    expect(cards.find(c => c.name === 'Ethena Pay')?.usAvailability).toBe('excluded');
+    expect(cards.find(c => c.name === 'Ethena Pay')?.usAvailability).toBe('supported');
     expect(cards.find(c => c.name === 'MetaMask Card')?.usAvailability).toBe('paused');
     expect(cards.find(c => c.name === 'EtherFi Cash')?.region).toContain('US personal state limits');
     expect(cards.find(c => c.name === 'MetaMask Card')?.region).toBe('Global*');

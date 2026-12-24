@@ -167,14 +167,14 @@ describe('minimum rate disclosure', () => {
 });
 
 describe('real CRYPTO_CARDS.md cells', () => {
-  it('keeps 10 estimates at the default inputs (incomplete caps, tiers or category rates are not computed)', async () => {
+  it('keeps 12 estimates at the default inputs (incomplete caps, tiers or category rates are not computed)', async () => {
     const cwd = vi.spyOn(process, 'cwd').mockReturnValue(path.resolve(__dirname, '../frontend'));
     const { parseCryptoCards } = await import('../frontend/src/lib/wallet-data');
     cwd.mockRestore();
     const cards = parseCryptoCards(new Date('2026-12-11T00:00:00Z'));
     const input = { monthlySpend: 1000, foreignSharePct: 20 };
     const count = cards.filter(card => estimateEarnings(card, input).kind === 'range').length;
-    expect(count).toBe(10);
+    expect(count).toBe(12);
     for (const id of ['ethena-pay', 'bleap', 'plasma-one', 'bitget-wallet-card', 'kraken-card', 'plutus-card', 'binance-card', 'lava-card']) {
       expect(estimateEarnings(cards.find(c => c.id === id)!, input).kind, id).toBe('uncomputable');
     }
@@ -194,7 +194,7 @@ describe('real CRYPTO_CARDS.md cells', () => {
     expect(estimateEarnings(after, input)).toEqual({ kind: 'none', reason: 'Discontinued' });
     const metaMask = cards.find(c => c.id === 'metamask-card');
     expect(metaMask && estimateEarnings(metaMask, { monthlySpend: 1000, foreignSharePct: 0 }))
-      .toMatchObject({ kind: 'range', best: 121, conservative: 120 });
+      .toMatchObject({ kind: 'range', best: 120, conservative: 120 });
     expect(estimateEarnings(cards.find(c => c.id === 'gemini-card')!, input))
       .toMatchObject({ kind: 'range', best: 228, conservative: 120 });
   });
