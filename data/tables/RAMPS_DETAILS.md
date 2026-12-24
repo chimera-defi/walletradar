@@ -407,7 +407,7 @@ Why this model:
 
 ## Licences (ESMA MiCA CASP register)
 
-`scripts/verify-ramps.py` matched table hosts against the ESMA CASP register (`esma.europa.eu/sites/default/files/2024-12/CASPS.csv`, entries last updated up to 2026-09-21) on 2026-10-15. "No host match" only means no entry under that web domain. It does not mean the provider is unlicensed.
+`scripts/verify-ramps.py` matched table hosts against the ESMA CASP register (`esma.europa.eu/sites/default/files/2024-12/CASPS.csv`, entries last updated up to 2026-09-21) on 2026-10-15. Re-checked against the same ESMA CASPS.csv on 2026-12-24: all nine rows still match on entity, home state and authorisation date. "No host match" only means no entry under that web domain. It does not mean the provider is unlicensed.
 
 | Provider | Register entity | Home state | Authorised |
 |----------|-----------------|------------|------------|
