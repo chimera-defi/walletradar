@@ -2,7 +2,7 @@
 title: "How Wallet Radar Works: Data, Scores and How to Read Them"
 description: "Where Wallet Radar data comes from, how the 0-100 scores are computed (with one wallet recomputed by the script), and how to read the tables, filters and compare view."
 category: guide
-lastUpdated: "2026-12-24"
+lastUpdated: "2026-12-25"
 author: "Wallet Radar"
 tags: ["methodology", "scoring", "data-sources", "guide"]
 ---
@@ -183,7 +183,7 @@ Each row has a page, such as `/wallets/software/rabby/`. It shows the score, the
 
 ### Cards and discontinued products
 
-Card rows keep products that have shut down or are winding down. Cypher Card (1), BitPay Card (21) and 1inch Card (27) are marked Discontinued. Their Status is Inactive, which drives the penalty and the red band. 1inch has closed new sign-ups; contact Crypto Life about an existing card. Set the Status filter to Inactive to list these cards alongside Spendly, Kontigo and Gnosis Pay, for 6 of the 70 cards.
+Card rows keep products that have shut down or are winding down. Cypher Card (1), BitPay Card (21) and 1inch Card (27) are marked Discontinued. Their Status is Inactive, which drives the penalty and the red band. 1inch has closed new sign-ups; contact Crypto Life about an existing card. Set the Status filter to Inactive to list these cards alongside Spendly, Kontigo, Gnosis Pay and MEXC Global Card, for 7 of the 70 cards.
 
 ![The Cards tab filtered to Status Inactive: Cypher Card (1), Spendly (29) and Ready Card (41), each with a red badge and an Inactive status.](/articles/how-wallet-radar-works/cards-discontinued.png)
 
