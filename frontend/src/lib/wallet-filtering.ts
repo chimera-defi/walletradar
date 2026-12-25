@@ -205,6 +205,14 @@ export function filterHardwareWallets(
   });
 }
 
+// Maps card/ramp status to the 'active' filter values; 'verify' and 'launching' count as 'slow'.
+const STATUS_TO_ACTIVE: Record<Ramp['status'], 'active' | 'slow' | 'inactive' | 'private'> = {
+  'active': 'active',
+  'verify': 'slow',
+  'launching': 'slow',
+  'inactive': 'inactive',
+};
+
 export function filterCryptoCards(
   cards: CryptoCard[],
   filters: FilterOptions
@@ -222,6 +230,12 @@ export function filterCryptoCards(
 
     // Score filter
     if (!passesScoreFilter(card.score, filters)) return false;
+
+    // Recommendation filter
+    if (!passesRecommendationFilter(card.recommendation, filters.recommendation, true)) return false;
+
+    // Activity filter
+    if (filters.active?.length && !filters.active.includes(STATUS_TO_ACTIVE[card.status])) return false;
 
     // Card type filter
     if (filters.cardType?.length && !filters.cardType.includes(card.cardType)) {
@@ -245,7 +259,7 @@ export function filterCryptoCards(
 
     // Business support filter
     if (filters.businessSupport !== undefined) {
-      if (filters.businessSupport && card.businessSupport !== 'yes') return false;
+      if (card.businessSupport !== (filters.businessSupport ? 'yes' : 'no')) return false;
     }
 
     // No annual fee filter
@@ -296,18 +310,7 @@ export function filterRamps(ramps: Ramp[], filters: FilterOptions): Ramp[] {
     if (!passesRecommendationFilter(ramp.recommendation, filters.recommendation)) return false;
 
     // Status filter - map ramp status to filter active values
-    // Ramp status: 'active' | 'verify' | 'launching' | 'inactive'
-    // Filter active: 'active' | 'slow' | 'inactive' | 'private'
-    if (filters.active?.length) {
-      const statusMap: Record<Ramp['status'], 'active' | 'slow' | 'inactive' | 'private'> = {
-        'active': 'active',
-        'verify': 'slow', // Treat 'verify' as 'slow' for filtering
-        'launching': 'slow', // Treat 'launching' as 'slow' for filtering
-        'inactive': 'inactive',
-      };
-      const mappedStatus = statusMap[ramp.status];
-      if (!filters.active.includes(mappedStatus)) return false;
-    }
+    if (filters.active?.length && !filters.active.includes(STATUS_TO_ACTIVE[ramp.status])) return false;
 
     return true;
   });

@@ -12,6 +12,27 @@ import {
   sortWallets,
 } from '../frontend/src/lib/wallet-filtering';
 
+describe('filterCryptoCards common filters (live data)', () => {
+  it('honours recommendation, activity status and business support = No', async () => {
+    const spy = vi.spyOn(process, 'cwd').mockReturnValue(path.resolve(__dirname, '../frontend'));
+    const { parseCryptoCards } = await import('../frontend/src/lib/wallet-data');
+    const cards = parseCryptoCards();
+    spy.mockRestore();
+    const cases = [
+      [{ recommendation: ['avoid' as const] }, (c: CryptoCard) => c.recommendation === 'avoid'],
+      [{ active: ['inactive' as const] }, (c: CryptoCard) => c.status === 'inactive'],
+      [{ active: ['slow' as const] }, (c: CryptoCard) => c.status === 'verify' || c.status === 'launching'],
+      [{ businessSupport: false }, (c: CryptoCard) => c.businessSupport === 'no'],
+    ] as const;
+    for (const [filters, matches] of cases) {
+      const result = filterCryptoCards(cards, filters as never);
+      expect(result.length, JSON.stringify(filters)).toBe(cards.filter(matches).length);
+      expect(result.every(matches), JSON.stringify(filters)).toBe(true);
+      expect(result.length).toBeLessThan(cards.length);
+    }
+  });
+});
+
 // ── fixtures ────────────────────────────────────────────────────────────────
 
 const SW = (overrides: Partial<SoftwareWallet> = {}): SoftwareWallet => ({
