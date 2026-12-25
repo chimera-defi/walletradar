@@ -8,22 +8,8 @@ const RAMP_MAX_SCORE = 100;
 const SCORING_METHODOLOGY_VERSION = '2026-04-visible-columns-v3';
 
 const RECOMMENDATION_BAND_RULES = {
-  software: {
-    redPercentile: 0.25,
-    yellowPercentile: 0.5,
-  },
-  hardware: {
-    redPercentile: 0.25,
-    yellowPercentile: 0.5,
-  },
-  cards: {
-    redPercentile: 0.25,
-    yellowPercentile: 0.5,
-  },
-  ramps: {
-    redPercentile: 0.25,
-    yellowPercentile: 0.5,
-  },
+  redPercentile: 0.25,
+  yellowPercentile: 0.5,
 };
 
 function clamp(value, min, max) {
@@ -38,11 +24,6 @@ function normalizeKind(kind) {
   if (kind === 'card') return 'cards';
   if (kind === 'ramp') return 'ramps';
   return kind;
-}
-
-function resolveRecommendationBandRules(kind) {
-  const normalized = normalizeKind(kind);
-  return RECOMMENDATION_BAND_RULES[normalized] || RECOMMENDATION_BAND_RULES.software;
 }
 
 function buildRankBandSummary(sortedEligible, avoidCutoff, yellowCutoff, rules) {
@@ -63,7 +44,7 @@ function buildRankBandSummary(sortedEligible, avoidCutoff, yellowCutoff, rules) 
 
 function assignRecommendationBands(kind, scoreInfos) {
   const normalizedKind = normalizeKind(kind);
-  const rules = resolveRecommendationBandRules(normalizedKind);
+  const rules = RECOMMENDATION_BAND_RULES;
   const recommendations = Array.from({ length: scoreInfos.length }, () => 'situational');
   const eligible = [];
 
@@ -71,20 +52,17 @@ function assignRecommendationBands(kind, scoreInfos) {
     const signals = scoreInfo?.signals || {};
     const status = signals.status || signals.activity || null;
 
-    // Inactive entries are always hard-fail regardless of percentile.
-    if (status === 'inactive') {
+      if (status === 'inactive') {
       recommendations[index] = 'avoid';
       return;
     }
 
-    // Cards with a documented permanent signup closure and a hard end date are never recommended and never shift the pool.
-    if (signals.closedSignup === true) {
+      if (signals.closedSignup === true) {
       recommendations[index] = 'avoid';
       return;
     }
 
-    // Software wallets that miss core developer requirements remain not-for-dev.
-    if (normalizedKind === 'software') {
+      if (normalizedKind === 'software') {
       const core = signals.core;
       const devControl = Number.isFinite(signals.devControl) ? signals.devControl : 0;
       if (core !== 'full' || devControl <= 10) {
@@ -113,8 +91,7 @@ function assignRecommendationBands(kind, scoreInfos) {
     if (rankIndex < avoidCutoff) recommendation = 'avoid';
     else if (rankIndex < yellowCutoff) recommendation = 'situational';
 
-    // "Launching" products are capped at situational until operational maturity is clear.
-    if (entry.status === 'launching' && recommendation === 'recommended') {
+      if (entry.status === 'launching' && recommendation === 'recommended') {
       recommendation = 'situational';
     }
 
@@ -164,7 +141,6 @@ function parsePartialLevel(cell) {
 function parseStatusCell(cell) {
   const text = String(cell || '');
   const lower = text.toLowerCase();
-  // Check "inactive" first so it is not misclassified by "active" substring matching.
   if (text.includes('❌') || /\binactive\b/.test(lower)) return 'inactive';
   if (/\btbd\b/.test(lower)) return 'unknown';
   if (text.includes('🔒') || /\bprivate\b/.test(lower)) return 'private';
@@ -192,7 +168,6 @@ function parseApiOpenness(cell) {
 function parseAuditLevel(cell) {
   const text = String(cell || '');
   const lower = text.toLowerCase();
-  if (text.includes('✅') && /(2023|2024|2025|2026|certora)/i.test(text)) return 'recent';
   if (text.includes('✅')) return 'recent';
   if (text.includes('🐛') || lower.includes('h1') || lower.includes('bug bounty')) return 'bounty';
   if (text.includes('⚠️')) return 'old';
@@ -229,7 +204,6 @@ function parseChainBreadth(cell) {
   for (const [pattern] of patterns) {
     if (raw.includes(pattern)) count += 1;
   }
-  // Chain icons and named chains only: a footnote mark alone adds no family.
   if (includesAny(raw, ['ton', 'tron', 'xrp', 'cardano', 'stellar', 'tezos', 'kadena'])) {
     count += 1;
   }
@@ -294,15 +268,7 @@ function hardwareRecommendation(score, ctx) {
   return 'avoid';
 }
 
-function cardRecommendation(score, ctx) {
-  if (ctx.status === 'inactive') return 'avoid';
-  if (ctx.status === 'launching') return 'situational';
-  if (score >= 70) return 'recommended';
-  if (score >= 55) return 'situational';
-  return 'avoid';
-}
-
-function rampRecommendation(score, ctx) {
+function statusRecommendation(score, ctx) {
   if (ctx.status === 'inactive') return 'avoid';
   if (ctx.status === 'launching') return 'situational';
   if (score >= 70) return 'recommended';
@@ -526,7 +492,6 @@ function parseHardwareDisplayScore(cell) {
 }
 
 function parseHardwarePriceScore(cell) {
-  // Hardware prices may be listed in EUR when the store has no USD price; tiers use the face value.
   const amounts = Array.from(
     String(cell || '').matchAll(/[$€]\s*(\d+(?:\.\d+)?)(?:\s*-\s*(?:[$€]\s*)?(\d+(?:\.\d+)?))?/g)
   ).flatMap((match) => [match[1], match[2]].filter(Boolean).map((value) => parseFloat(value)));
@@ -719,7 +684,6 @@ function parseCashbackScore(cell) {
 function parseAnnualFeeScore(cell) {
   const text = String(cell || '').trim().toLowerCase();
   if (!text || text.includes('tbd')) return 3;
-  // "$0-25/mo" has one symbol for both ends; "$5/mo or $50/yr" annualises only the monthly part.
   const main = stripParentheticals(text).replace(/([$£€])(\s*[\d.,]+\s*-\s*)(?=\d)/g, '$1$2$1');
   const amounts = main.split(/\bor\b|;|\+|,\s/).flatMap((part) =>
     extractCurrencyAmounts(part).map((n) => (/\/\s*mo\b/.test(part) ? n * 12 : n)));
@@ -828,7 +792,7 @@ function computeCardScore(cells) {
   ];
 
   const score = roundScore(total);
-  const recommendation = cardRecommendation(score, { status });
+  const recommendation = statusRecommendation(score, { status });
 
   return buildBreakdown(
     total,
@@ -973,7 +937,7 @@ function computeRampScore(cells) {
   ];
 
   const score = roundScore(total);
-  const recommendation = rampRecommendation(score, { status });
+  const recommendation = statusRecommendation(score, { status });
 
   return buildBreakdown(
     total,
@@ -997,6 +961,9 @@ function formatScoreBreakdownTooltip(scoreInfo) {
 
 module.exports = {
   SCORING_METHODOLOGY_VERSION,
+  parsePartialLevel,
+  parseBooleanCell,
+  parseCardStatus,
   computeSoftwareScore,
   computeHardwareScore,
   computeCardScore,

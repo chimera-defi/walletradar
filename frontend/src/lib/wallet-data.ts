@@ -1,11 +1,9 @@
 import { parseCashbackMax } from '@/lib/card-economics';
 import fs from 'fs';
 import path from 'path';
-import type { ApiOpenness, CardAttributes, CryptoCard, HardwareWallet, JurisdictionStatus, QRPayment, Ramp, SoftwareWallet, SourcedAttribute, WalletAttributes, WalletData } from '@/types/wallets';
+import type { CardAttributes, CryptoCard, HardwareWallet, JurisdictionStatus, QRPayment, Ramp, SoftwareWallet, SourcedAttribute, WalletAttributes, WalletData } from '@/types/wallets';
 import scoring from '@/lib/scoring';
 import cardLifecycle from '@/lib/card-lifecycle';
-
-export type { ApiOpenness, CryptoCard, HardwareWallet, QRPayment, Ramp, SoftwareWallet, WalletData };
 
 const {
   computeSoftwareScore,
@@ -13,9 +11,12 @@ const {
   computeCardScore,
   computeRampScore,
   assignRecommendationBands,
+  parsePartialLevel: parsePartial,
+  parseBooleanCell: parseBoolean,
 } = scoring;
 
-// Repo root (one level up from frontend); the dataset tables live in data/tables.
+const parseCardStatus = (cell: string): 'active' | 'verify' | 'launching' | 'inactive' => scoring.parseCardStatus(cell);
+
 const CONTENT_DIR = path.join(process.cwd(), '..');
 const TABLES_DIR = path.join(CONTENT_DIR, 'data', 'tables');
 const MERCHANT_PRICING_PATH = path.join(CONTENT_DIR, 'data', 'merchant_pricing.json');
@@ -30,7 +31,6 @@ function loadMerchantPricing(): Record<string, { last_checked?: string }> {
   }
 }
 
-// Parse status symbols
 function parseStatus(cell: string): 'active' | 'slow' | 'inactive' | 'private' {
   const lower = cell.toLowerCase();
   // Check "inactive" first so it is not misclassified by "active" substring matching.
@@ -41,18 +41,6 @@ function parseStatus(cell: string): 'active' | 'slow' | 'inactive' | 'private' {
   return 'private';
 }
 
-// Parse boolean-like symbols
-function parseBoolean(cell: string): boolean {
-  return cell.includes('✅');
-}
-
-// Parse partial status
-function parsePartial(cell: string): 'full' | 'partial' | 'none' {
-  if (cell.includes('✅')) return 'full';
-  if (cell.includes('⚠️')) return 'partial';
-  return 'none';
-}
-
 function parseClosedPartialFull(cell: string): 'full' | 'partial' | 'closed' {
   const status = parsePartial(cell);
   if (status === 'full') return 'full';
@@ -60,7 +48,6 @@ function parseClosedPartialFull(cell: string): 'full' | 'partial' | 'closed' {
   return 'closed';
 }
 
-// Parse devices from device string
 function parseDevices(cell: string): { mobile: boolean; browser: boolean; desktop: boolean; web: boolean } {
   return {
     mobile: cell.includes('📱'),
@@ -70,7 +57,6 @@ function parseDevices(cell: string): { mobile: boolean; browser: boolean; deskto
   };
 }
 
-// Extract GitHub URL from markdown link
 function extractGitHubUrl(cell: string): string | null {
   const match = cell.match(/\[([^\]]+)\]\(([^)]+)\)/);
   if (match && match[2].includes('github.com')) {
@@ -79,41 +65,31 @@ function extractGitHubUrl(cell: string): string | null {
   return null;
 }
 
-// Parse releases per month
 function parseReleasesPerMonth(cell: string): number | null {
   const match = cell.match(/~?(\d+)/);
   return match ? parseInt(match[1], 10) : null;
 }
 
-// Parse supported chains from HTML img tags or Unicode symbols
-// Images: eth.svg (EVM), btc.svg (Bitcoin), sol.svg (Solana), move.svg (Move), cosmos.svg (Cosmos), polkadot.svg (Polkadot), starknet.svg (Starknet)
-// Footnotes are caveats (some restrict support), so they never imply more chains
 function parseSupportedChains(cell: string): import('@/types/wallets').SupportedChains {
   const raw = cell.trim();
-  
-  // Check for image tags (new format) or Unicode symbols (legacy format)
   const hasImg = (name: string) => raw.includes(`/${name}.`) || raw.includes(`${name}.svg`) || raw.includes(`${name}.png`);
-  
   return {
-    evm: hasImg('eth') || raw.includes('⟠'),
-    bitcoin: hasImg('btc') || raw.includes('₿'),
-    solana: hasImg('sol') || raw.includes('◎'),
-    move: hasImg('move') || hasImg('sui') || hasImg('aptos') || raw.includes('△'),
-    cosmos: hasImg('cosmos') || raw.includes('⚛'),
-    polkadot: hasImg('polkadot') || raw.includes('●'),
-    starknet: hasImg('starknet') || raw.includes('⧫'),
-    // Explicit "other" chains only: a "+" or a named chain without its own flag
+    evm: hasImg('eth'),
+    bitcoin: hasImg('btc'),
+    solana: hasImg('sol'),
+    move: hasImg('move') || hasImg('sui') || hasImg('aptos'),
+    cosmos: hasImg('cosmos'),
+    polkadot: hasImg('polkadot'),
+    starknet: hasImg('starknet'),
     other: raw.includes('+') || ['ton', 'xrp', 'tron', 'cardano', 'kadena', 'tezos'].some(hasImg),
     raw,
   };
 }
 
-// Parse license type
 function parseLicense(cell: string): { status: 'open' | 'partial' | 'closed'; type: string } {
   const status = parsePartial(cell);
-  // Extract license type like MIT, GPL-3, Apache-2.0, etc.
   const typeMatch = cell.match(
-    /(MIT|GPL-3\.0|GPL-3|GPL|Apache-2\.0|Apache|MPL-2\.0|MPL-2|BSD-3-Clause|BSD|BUSL-1\.1|BUSL|Unlicensed|Prop|Src-Avail)/i
+    /(MIT|GPL-3|Apache|MPL-2|Prop|Src-Avail)/i
   );
   return {
     status: status === 'full' ? 'open' : status === 'partial' ? 'partial' : 'closed',
@@ -121,16 +97,13 @@ function parseLicense(cell: string): { status: 'open' | 'partial' | 'closed'; ty
   };
 }
 
-// Parse audits
 function parseAudits(cell: string): 'recent' | 'old' | 'bounty' | 'none' {
   if (cell.includes('✅')) return 'recent';
   if (cell.includes('🐛') || cell.toLowerCase().includes('h1') || cell.toLowerCase().includes('bug bounty')) return 'bounty';
   if (cell.includes('⚠️')) return 'old';
-  if (cell.includes('❓') || cell.includes('❌')) return 'none';
   return 'none';
 }
 
-// Parse API openness
 function parseApiOpenness(cell: string): import('@/types/wallets').ApiOpenness {
   if (cell.includes('✅') || cell.toLowerCase().includes('open') || cell.toLowerCase().includes('none')) return 'open';
   if (cell.includes('🌐') || cell.toLowerCase().includes('public')) return 'public';
@@ -140,14 +113,11 @@ function parseApiOpenness(cell: string): import('@/types/wallets').ApiOpenness {
   return 'closed';
 }
 
-// Parse funding
 function parseFunding(cell: string): { status: 'sustainable' | 'vc' | 'risky'; source: string } {
   let status: 'sustainable' | 'vc' | 'risky' = 'risky';
   if (cell.includes('🟢')) status = 'sustainable';
   else if (cell.includes('🟡')) status = 'vc';
-  else if (cell.includes('🔴')) status = 'risky';
 
-  // Extract source name
   const sourceMatch = cell.match(/(?:🟢|🟡|🔴)\s*([^|]+)/);
   return {
     status,
@@ -155,7 +125,6 @@ function parseFunding(cell: string): { status: 'sustainable' | 'vc' | 'risky'; s
   };
 }
 
-// Parse account types
 function parseAccountTypes(cell: string): string[] {
   const types: string[] = [];
   if (cell.includes('EOA')) types.push('EOA');
@@ -165,23 +134,14 @@ function parseAccountTypes(cell: string): string[] {
   return types.length > 0 ? types : ['EOA'];
 }
 
-// Parse ENS naming support
 function parseEnsNaming(cell: string): 'full' | 'basic' | 'import' | 'none' {
   if (cell.includes('Full')) return 'full';
   if (cell.includes('Basic')) return 'basic';
   if (cell.includes('Import')) return 'import';
-  if (cell.includes('❌') || cell.includes('None')) return 'none';
   return 'none';
 }
 
-// Parse price from string
 function parsePrice(cell: string): { value: number | null; euro: number | null; text: string } {
-  // Examples:
-  // - "~$169"
-  // - "~$50-150*" (DIY range)
-  // - "$0-$17/mo"
-  // - "~€149" (sold in euros only: `value` stays null so USD filters and sorting skip it)
-  // - "TBD"
   const normalized = cell.replace(/[~*]/g, '').trim();
   const matches = Array.from(normalized.matchAll(/\$(\d+)(?:\s*-\s*\$?(\d+))?/g))
     .flatMap(m => [m[1], m[2]].filter(Boolean).map(v => parseInt(v, 10)));
@@ -199,7 +159,6 @@ function parsePrice(cell: string): { value: number | null; euro: number | null; 
   };
 }
 
-// Parse connectivity options
 function parseConnectivity(cell: string): string[] {
   const options: string[] = [];
   if (cell.includes('USB-C')) options.push('USB-C');
@@ -212,7 +171,6 @@ function parseConnectivity(cell: string): string[] {
   return options;
 }
 
-// Parse card type
 function parseCardType(cell: string): 'credit' | 'debit' | 'prepaid' | 'business' {
   const lower = cell.toLowerCase();
   if (lower.includes('credit')) return 'credit';
@@ -221,26 +179,19 @@ function parseCardType(cell: string): 'credit' | 'debit' | 'prepaid' | 'business
   return 'debit';
 }
 
-// Parse card spend-path custody type.
-// 🔐 Self = funds remain user-controlled until authorization/purchase
-// 🏦 Exch = card draws from centralized exchange account/funding wallet
-// 📋 CeFi = card-platform, prepaid, partner-bank, issuer, or non-exchange custody
 function parseCustodyType(cell: string): import('@/types/wallets').CustodyType {
   if (cell.includes('🔐') || cell.toLowerCase().includes('self')) return 'self';
   if (cell.includes('🏦') || cell.toLowerCase().includes('exch')) return 'exchange';
   return 'cefi';
 }
 
-// Parse business support
 function parseBusinessSupport(cell: string): 'yes' | 'no' | 'verify' {
   if (cell.includes('✅')) return 'yes';
   if (cell.includes('⚠️')) return 'verify';
   return 'no';
 }
 
-// Parse region
 function parseRegion(cell: string): { region: string; code: string; codes: string[] } {
-  // Map of flags to region codes
   const regionMap: Record<string, string> = {
     '🇺🇸': 'US',
     '🇪🇺': 'EU',
@@ -263,15 +214,6 @@ function parseRegion(cell: string): { region: string; code: string; codes: strin
   };
 }
 
-// Parse card status
-function parseCardStatus(cell: string): 'active' | 'verify' | 'launching' | 'inactive' {
-  if (cell.includes('❌') || cell.toLowerCase().includes('inactive') || cell.toLowerCase().includes('discontinued')) return 'inactive';
-  if (cell.includes('✅')) return 'active';
-  if (cell.includes('🔄')) return 'launching';
-  return 'verify';
-}
-
-// Parse only the primary comparison table from markdown into rows (header + data rows).
 export function parseMarkdownTable(content: string): string[][] {
   const lines = content.split('\n');
   const headerIndex = lines.findIndex((line, index) => (
@@ -406,20 +348,28 @@ export function getUnmatchedAttributeKeys(): string[] {
   ];
 }
 
-// Parse software wallets from markdown
+function finalizeProducts<T extends { name: string; score: number; id: string; recommendation: string }, S>(
+  parsed: { item: T; scoreInfo: S }[],
+  kind: string,
+): T[] {
+  const filtered = parsed.filter(({ item }) => item.name !== 'Unknown' && item.score > 0 && item.id !== '');
+  const { recommendations } = assignRecommendationBands(kind, filtered.map(({ scoreInfo }) => scoreInfo));
+  return filtered.map(({ item }, index) => ({
+    ...item,
+    recommendation: recommendations[index] || item.recommendation,
+  } as T));
+}
+
 export function parseSoftwareWallets(): SoftwareWallet[] {
   const dataRows = loadTableDataRows('SOFTWARE_WALLETS.md', 'Software wallet');
 
   const parsed = dataRows.map(cells => {
-    // Extract wallet name from bold text
-    const nameMatch = cells[0]?.match(/\*\*([^*]+)\*\*/);
-    const name = nameMatch ? nameMatch[1] : cells[0] || 'Unknown';
+    const { name } = parseLinkedName(cells[0]);
 
     const license = parseLicense(cells[10] || '');
     const funding = parseFunding(cells[13] || '');
     const scoreInfo = computeSoftwareScore(cells);
 
-    // Table columns after adding API column (index 11):
     // 0=Wallet, 1=Score, 2=Core, 3=Rel/Mo, 4=RPC, 5=GitHub, 6=Active,
     // 7=Chains, 8=Devices, 9=Testnets, 10=License, 11=API, 12=Audits,
     // 13=Funding, 14=TxSim, 15=Scam, 16=Account, 17=ENS, 18=HW, 19=BestFor, 20=Rec
@@ -454,33 +404,19 @@ export function parseSoftwareWallets(): SoftwareWallet[] {
       recommendation: scoreInfo.recommendation,
       type: 'software' as const,
     };
-    return { wallet, scoreInfo };
+    return { item: wallet, scoreInfo };
   });
 
-  const filtered = parsed.filter(({ wallet }) => wallet.name !== 'Unknown' && wallet.score > 0 && wallet.id !== '');
-  const { recommendations } = assignRecommendationBands(
-    'software',
-    filtered.map((entry) => entry.scoreInfo)
-  );
-
-  return filtered.map((entry, index) => ({
-    ...entry.wallet,
-    recommendation: (recommendations[index] || entry.wallet.recommendation) as SoftwareWallet['recommendation'],
-  }));
+  return finalizeProducts(parsed, 'software');
 }
 
-// Parse hardware wallets from markdown
 export function parseHardwareWallets(): HardwareWallet[] {
   const pricing = loadMerchantPricing();
 
   const dataRows = loadTableDataRows('HARDWARE_WALLETS.md', 'Hardware wallet');
 
   const parsed = dataRows.map(cells => {
-    // Extract wallet name and URL from markdown link
-    const linkMatch = cells[0]?.match(/\[?\*\*([^*\]]+)\*\*\]?\(?([^)]*)\)?/);
-    const urlMatch = cells[0]?.match(/\]\(([^)]+)\)/);
-    const name = linkMatch ? linkMatch[1].replace(/~~|^\[|\]$/g, '') : cells[0]?.replace(/[*~[\]]/g, '') || 'Unknown';
-    const url = urlMatch ? urlMatch[1] : null;
+    const { name, url } = parseLinkedName(cells[0]);
 
     // Table columns (HARDWARE_WALLETS.md):
     // Wallet(0) Score(1) GitHub(2) Air-Gap(3) Open Source(4) Secure Elem(5)
@@ -517,26 +453,16 @@ export function parseHardwareWallets(): HardwareWallet[] {
       url,
       type: 'hardware' as const,
     };
-    return { wallet, scoreInfo };
+    return { item: wallet, scoreInfo };
   });
 
-  const filtered = parsed.filter(({ wallet }) => wallet.name !== 'Unknown' && wallet.score > 0 && wallet.id !== '');
-  const { recommendations } = assignRecommendationBands(
-    'hardware',
-    filtered.map((entry) => entry.scoreInfo)
-  );
-
-  return filtered.map((entry, index) => ({
-    ...entry.wallet,
-    recommendation: (recommendations[index] || entry.wallet.recommendation) as HardwareWallet['recommendation'],
-  }));
+  return finalizeProducts(parsed, 'hardware');
 }
 
-// Parse crypto cards from markdown
 // Card lifecycle and estimator blocks (data/card-lifecycle.json), shared with scripts/sync_table_scores.js.
 type CardLifecycleData = { aliases?: Record<string, string>; lifecycle?: Record<string, unknown>; estimateBlocks?: Record<string, string> };
 let cardLifecycleCache: CardLifecycleData | null = null;
-export function loadCardLifecycle(): CardLifecycleData {
+function loadCardLifecycle(): CardLifecycleData {
   if (!cardLifecycleCache) {
     // No catch: a missing or invalid file must fail the build, not silently drop the closure guard.
     cardLifecycleCache = cardLifecycle.validateLifecycle(JSON.parse(fs.readFileSync(path.join(CONTENT_DIR, 'data', 'card-lifecycle.json'), 'utf-8')));
@@ -547,7 +473,7 @@ export function loadCardLifecycle(): CardLifecycleData {
 // Explicit per-card jurisdiction status (data/card-jurisdictions.json). Missing statuses are unknown, never eligible.
 type CardJurisdictionsData = { cards?: Record<string, { US?: JurisdictionStatus }> };
 let cardJurisdictionsCache: CardJurisdictionsData | null = null;
-export function loadCardJurisdictions(): CardJurisdictionsData {
+function loadCardJurisdictions(): CardJurisdictionsData {
   if (!cardJurisdictionsCache) {
     let loaded: CardJurisdictionsData = {};
     try {
@@ -566,36 +492,17 @@ function usAvailabilityFor(id: string, name: string): JurisdictionStatus {
   return status === 'supported' || status === 'excluded' || status === 'paused' ? status : 'unknown';
 }
 
-/** `asOf` is explicit so tests can pin the clock; the static build uses the build time. */
-// CARD_AS_OF=ISO builds the site as of that time (to check the cutoff before it happens); default is now.
+/** `asOf` is explicit so tests can pin the clock; CARD_AS_OF overrides the build time. */
 export function parseCryptoCards(asOf: Date = process.env.CARD_AS_OF ? new Date(process.env.CARD_AS_OF) : new Date()): CryptoCard[] {
   const dataRows = loadTableDataRows('CRYPTO_CARDS.md', 'Crypto card');
 
-  // Table columns (CRYPTO_CARDS.md) after merging Provider into Card column (Jan 2026):
   // Card(0) Score(1) Type(2) Custody(3) Biz(4) Region(5) CashBack(6)
   // AnnualFee(7) FxFee(8) Rewards(9) Status(10) BestFor(11) Rec(12)
-  // Card column now has format: [**Card Name**](url)
   const lifecycleData = loadCardLifecycle();
   const parsed = dataRows.map(rawCells => {
     const prepared = cardLifecycle.prepareCardRow(rawCells, asOf, lifecycleData);
     const cells = prepared.cells;
-    // Extract card name and URL from markdown link format: [**Card Name**](url)
-    const linkMatch = cells[0]?.match(/\[(?:\*\*)?([^*\]]+)(?:\*\*)?\]\(([^)]+)\)/);
-    const nameMatch = cells[0]?.match(/\*\*([^*]+)\*\*/);
-    
-    let name = 'Unknown';
-    let cardUrl: string | null = null;
-    
-    if (linkMatch) {
-      name = linkMatch[1].trim();
-      cardUrl = linkMatch[2].trim();
-    } else if (nameMatch) {
-      name = nameMatch[1].trim();
-    } else {
-      name = cells[0]?.replace(/[*[\]()]/g, '').trim() || 'Unknown';
-    }
-
-    // Parse score (may have emoji)
+    const { name, url: cardUrl } = parseLinkedName(cells[0]);
     const scoreInfo = computeCardScore(cells);
     scoreInfo.signals = { ...scoreInfo.signals, ...prepared.signals };
 
@@ -621,14 +528,13 @@ export function parseCryptoCards(asOf: Date = process.env.CARD_AS_OF ? new Date(
       regionCodes,
       usAvailability,
       lastVerified: cardLastVerified(name),
-      // A blank cell is unknown, never zero.
       cashBack: cells[6]?.trim() || 'TBD',
       cashBackMax: parseCashbackMax(cells[6] || ''),
       annualFee: cells[7]?.trim() || 'TBD',
       fxFee: cells[8]?.trim() || 'TBD',
       rewards: cells[9]?.trim() || 'None',
-      provider: name, // Provider is now the card name itself
-      providerUrl: cardUrl, // URL now comes from Card column
+      provider: name,
+      providerUrl: cardUrl,
       status: parseCardStatus(cells[10] || ''),
       bestFor: cells[11]?.replace(/~~/g, '').trim() || '',
       recommendation: scoreInfo.recommendation as 'recommended' | 'situational' | 'avoid',
@@ -644,22 +550,12 @@ export function parseCryptoCards(asOf: Date = process.env.CARD_AS_OF ? new Date(
     }
     const block = lifecycleData.estimateBlocks?.[card.id];
     if (block) card.estimateBlock = block;
-    return { card, scoreInfo };
+    return { item: card, scoreInfo };
   });
 
-  const filtered = parsed.filter(({ card }) => card.name !== 'Unknown' && card.score > 0 && card.id !== '');
-  const { recommendations } = assignRecommendationBands(
-    'cards',
-    filtered.map((entry) => entry.scoreInfo)
-  );
-
-  return filtered.map((entry, index) => ({
-    ...entry.card,
-    recommendation: (recommendations[index] || entry.card.recommendation) as CryptoCard['recommendation'],
-  }));
+  return finalizeProducts(parsed, 'cards');
 }
 
-// Parse ramp type
 function parseRampType(cell: string): 'both' | 'on-ramp' | 'off-ramp' {
   const lower = cell.toLowerCase();
   if (lower.includes('both')) return 'both';
@@ -667,7 +563,6 @@ function parseRampType(cell: string): 'both' | 'on-ramp' | 'off-ramp' {
   return 'on-ramp';
 }
 
-// Parse ramps from markdown
 export function parseRamps(): Ramp[] {
   const dataRows = loadTableDataRows('RAMPS.md', 'Ramp');
 
@@ -677,7 +572,6 @@ export function parseRamps(): Ramp[] {
   const parsed = dataRows.map(cells => {
     const { name, url } = parseLinkedName(cells[0]);
 
-    // Parse score (may have emoji)
     const scoreInfo = computeRampScore(cells);
     const foundedYear = parseInt(cells[10] || '', 10);
     const funding = parseFunding(cells[11] || '');
@@ -704,43 +598,30 @@ export function parseRamps(): Ramp[] {
       url,
       type: 'ramp' as const,
     };
-    return { ramp, scoreInfo };
+    return { item: ramp, scoreInfo };
   });
 
-  const filtered = parsed.filter(({ ramp }) => ramp.name !== 'Unknown' && ramp.score > 0 && ramp.id !== '');
-  const { recommendations } = assignRecommendationBands(
-    'ramps',
-    filtered.map((entry) => entry.scoreInfo)
-  );
-
-  return filtered.map((entry, index) => ({
-    ...entry.ramp,
-    recommendation: (recommendations[index] || entry.ramp.recommendation) as Ramp['recommendation'],
-  }));
+  return finalizeProducts(parsed, 'ramps');
 }
 
-// Parse QR payment type
 function parseQRPaymentType(cell: string): 'in-store' | 'both' {
   const lower = cell.toLowerCase();
   if (lower.includes('both')) return 'both';
   return 'in-store';
 }
 
-// Parse QR recommendation from the score-cell emoji
 export function parseQRRecommendation(cell: string): 'recommended' | 'situational' | 'avoid' {
   if (cell.includes('🟢')) return 'recommended';
   if (cell.includes('🔴')) return 'avoid';
   return 'situational';
 }
 
-// Parse QR payments from markdown
 export function parseQRPayments(): QRPayment[] {
   const dataRows = loadTableDataRows('QR_PAYMENTS.md', 'QR payments');
 
   return dataRows.map(cells => {
     const { name, url } = parseLinkedName(cells[0]);
 
-    // Parse score (may have emoji)
     const scoreMatch = cells[1]?.match(/(\d+)/);
     const score = scoreMatch ? parseInt(scoreMatch[1], 10) : 0;
 
@@ -759,17 +640,13 @@ export function parseQRPayments(): QRPayment[] {
       devUx: cells[8]?.trim() || 'Good',
       status: parseCardStatus(cells[9] || ''),
       bestFor: cells[10]?.replace(/~~/g, '').trim() || '',
-      recommendation: parseQRRecommendation(cells[1] || ''), // Uses score emoji
+      recommendation: parseQRRecommendation(cells[1] || ''),
       url,
       type: 'qr-payment' as const,
     };
   }).filter(qr => qr.name !== 'Unknown' && qr.score > 0 && qr.id !== '');
 }
 
-/**
- * Get all wallet data in a single call
- * @future Available for API endpoint implementation
- */
 type AllWalletData = {
   software: SoftwareWallet[];
   hardware: HardwareWallet[];
@@ -885,10 +762,8 @@ export function getHardwareWalletCompanies(): WalletCompany[] {
   const companies: Record<string, HardwareWallet[]> = {};
 
   wallets.forEach(wallet => {
-    // Determine company name based on wallet name
     let companyName = wallet.name.split(' ')[0];
-    
-    // Handle special cases
+
     if (wallet.name.startsWith('BC Vault')) companyName = 'BC Vault';
     if (wallet.name.toLowerCase().includes('coldcard')) companyName = 'Coldcard';
     if (wallet.name.toLowerCase().includes('trezor')) companyName = 'Trezor';
