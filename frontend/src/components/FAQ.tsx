@@ -103,7 +103,7 @@ function FAQAccordion({ item, isOpen, onToggle }: { item: FAQItem; isOpen: boole
     <div className="border-b border-border last:border-b-0">
       <button
         onClick={onToggle}
-        className="w-full flex items-start gap-3 py-4 text-left group"
+        className="w-full flex items-start gap-3 py-3 text-left group"
         aria-expanded={isOpen}
       >
         <ChevronDown
@@ -112,16 +112,14 @@ function FAQAccordion({ item, isOpen, onToggle }: { item: FAQItem; isOpen: boole
             isOpen && 'rotate-180'
           )}
         />
-        <div className="flex-1">
-          <div className="flex items-center gap-2 mb-1">
-            <span className={cn('px-2 py-0.5 text-xs font-medium rounded-full border', categoryColors[item.category])}>
-              {categoryLabels[item.category]}
-            </span>
-          </div>
+        <span className="flex-1 flex flex-wrap items-center gap-2">
+          <span className={cn('px-2 py-0.5 text-xs font-medium rounded-full border', categoryColors[item.category])}>
+            {categoryLabels[item.category]}
+          </span>
           <span className="text-foreground font-medium group-hover:text-primary transition-colors">
             {item.question}
           </span>
-        </div>
+        </span>
       </button>
       <div
         className={cn(
