@@ -36,6 +36,16 @@ describe('cellNumber', () => {
     expect(cellNumber('40x')).toBe(40);
     expect(cellNumber('No BTC market')).toBeNaN();
   });
+
+  it('converts mixed currencies for price and fee ordering', () => {
+    expect(cellNumber('~€129')).toBeCloseTo(149.64);
+    expect(cellNumber('From €1 (SEPA on-ramp; varies by method)')).toBeCloseTo(1.16);
+    expect(cellNumber('~₹100')).toBeCloseTo(1.2);
+    const prices = ['~$149', '~€129', '~$160', '~€381', '~$399'];
+    expect([...prices].sort((a, b) => compareTableCells(a, b, 'asc'))).toEqual(['~$149', '~€129', '~$160', '~$399', '~€381']);
+    const fees = ['~₹100', '~$1.00', '~€2.49', '~$5.00', '~$30.00'];
+    expect([...fees].sort((a, b) => compareTableCells(a, b, 'asc'))).toEqual(['~$1.00', '~₹100', '~€2.49', '~$5.00', '~$30.00']);
+  });
 });
 
 describe('compareTableCells', () => {
@@ -75,6 +85,16 @@ describe('compareTableCells word-prefixed counts', () => {
       'FR',
       'Unknown',
     ]);
+  });
+});
+
+describe('status icon columns', () => {
+  it('ranks checks, warnings, private/risky and crosses by meaning, not code point', () => {
+    const cells = ['❌ Closed', '✅ Full', '⚠️ Partial', '🔒 Private repo', 'TBD'];
+    expect([...cells].sort((a, b) => compareTableCells(a, b, 'desc'))).toEqual(['✅ Full', '⚠️ Partial', '🔒 Private repo', '❌ Closed', 'TBD']);
+    expect([...cells].sort((a, b) => compareTableCells(a, b, 'asc'))).toEqual(['❌ Closed', '🔒 Private repo', '⚠️ Partial', '✅ Full', 'TBD']);
+    const recommendations = ['🟡 Situational', '🔴 Avoid', '🟢 Recommended'];
+    expect([...recommendations].sort((a, b) => compareTableCells(a, b, 'desc'))).toEqual(['🟢 Recommended', '🟡 Situational', '🔴 Avoid']);
   });
 });
 

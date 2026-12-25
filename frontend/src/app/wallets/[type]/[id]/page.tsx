@@ -389,92 +389,94 @@ export default async function WalletDetailPage({ params: paramsPromise }: { para
             </ul>
           </div>
 
-          <div className="rounded-xl border border-border p-4 sm:p-6 mb-6">
-            <div className="mb-4 flex items-start justify-between gap-4">
-              <h2 className="text-xl font-semibold">Score Breakdown</h2>
-              <Link href={methodologyHref} className="text-sm text-primary hover:underline">
-                View methodology
-              </Link>
-            </div>
-
-            <p className="text-sm text-muted-foreground mb-4">
-              This score is generated from weighted category rows. Higher completion in each category yields higher earned points.
-            </p>
-
-            <ScoreBreakdownBar
-              breakdown={wallet.scoreBreakdown}
-              showLegend
-              className="mb-5"
-              barClassName="h-3"
-            />
-
-            <p className="mb-2 text-xs text-muted-foreground sm:hidden">
-              Swipe horizontally to view full breakdown columns.
-            </p>
-            <div className="overflow-x-auto" role="region" aria-label="Details table" tabIndex={0}>
-              <table className="w-full text-sm">
-                <thead>
-                  <tr className="border-b border-border text-left text-muted-foreground">
-                    <th className="py-2 pr-3 font-medium">Category</th>
-                    <th className="py-2 px-3 font-medium">Weight</th>
-                    <th className="py-2 px-3 font-medium">Earned</th>
-                    <th className="py-2 pl-3 font-medium">Completion</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {wallet.scoreBreakdown.map((entry) => {
-                    const completionPct = entry.max > 0 ? Math.round((entry.score / entry.max) * 100) : 0;
-                    const weightPct = Math.round((entry.max / totalBreakdownMax) * 100);
-                    const completionClass =
-                      completionPct >= 80
-                        ? 'bg-green-500'
-                        : completionPct >= 60
-                        ? 'bg-amber-500'
-                        : 'bg-red-500';
-
-                    return (
-                      <tr key={`${entry.key}-${entry.label}`} className="border-b border-border/60 align-top">
-                        <td className="py-3 pr-3">
-                          <div className="font-medium">{entry.label}</div>
-                          {entry.note && (
-                            <p className="mt-1 text-xs text-muted-foreground">{entry.note}</p>
-                          )}
-                        </td>
-                        <td className="py-3 px-3">{entry.max} pts ({weightPct}%)</td>
-                        <td className="py-3 px-3">{entry.score}/{entry.max}</td>
-                        <td className="py-3 pl-3 min-w-[150px] sm:min-w-[180px]">
-                          <div className="flex items-center gap-3">
-                            <div className="h-2 flex-1 rounded-full bg-muted overflow-hidden">
-                              <div
-                                className={`h-full ${completionClass}`}
-                                style={{ width: `${completionPct}%` }}
-                              />
-                            </div>
-                            <span className="text-xs text-muted-foreground w-10 text-right">{completionPct}%</span>
-                          </div>
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
-
-            <details className="mt-5 rounded-lg border border-border/70 bg-muted/20 p-4">
-              <summary className="cursor-pointer text-sm font-medium">Score explained</summary>
-              <div className="mt-3 space-y-3 text-sm text-muted-foreground">
-                {wallet.scoreBreakdown.map((entry) => (
-                  <p key={`explain-${entry.key}-${entry.label}`}>
-                    <span className="font-medium text-foreground">{entry.label}:</span>{' '}
-                    {entry.note || 'Category-specific checks are applied from the methodology.'}{' '}
-                    <Link href={methodologyHref} className="text-primary hover:underline">
-                      Read scoring details
-                    </Link>
-                  </p>
-                ))}
+          {wallet.scoreBreakdown.length > 0 && (
+            <div className="rounded-xl border border-border p-4 sm:p-6 mb-6">
+              <div className="mb-4 flex items-start justify-between gap-4">
+                <h2 className="text-xl font-semibold">Score Breakdown</h2>
+                <Link href={methodologyHref} className="text-sm text-primary hover:underline">
+                  View methodology
+                </Link>
               </div>
-            </details>
-          </div>
+
+              <p className="text-sm text-muted-foreground mb-4">
+                This score is generated from weighted category rows. Higher completion in each category yields higher earned points.
+              </p>
+
+              <ScoreBreakdownBar
+                breakdown={wallet.scoreBreakdown}
+                showLegend
+                className="mb-5"
+                barClassName="h-3"
+              />
+
+              <p className="mb-2 text-xs text-muted-foreground sm:hidden">
+                Swipe horizontally to view full breakdown columns.
+              </p>
+              <div className="overflow-x-auto" role="region" aria-label="Details table" tabIndex={0}>
+                <table className="w-full text-sm">
+                  <thead>
+                    <tr className="border-b border-border text-left text-muted-foreground">
+                      <th className="py-2 pr-3 font-medium">Category</th>
+                      <th className="py-2 px-3 font-medium">Weight</th>
+                      <th className="py-2 px-3 font-medium">Earned</th>
+                      <th className="py-2 pl-3 font-medium">Completion</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {wallet.scoreBreakdown.map((entry) => {
+                      const completionPct = entry.max > 0 ? Math.round((entry.score / entry.max) * 100) : 0;
+                      const weightPct = Math.round((entry.max / totalBreakdownMax) * 100);
+                      const completionClass =
+                        completionPct >= 80
+                          ? 'bg-green-500'
+                          : completionPct >= 60
+                          ? 'bg-amber-500'
+                          : 'bg-red-500';
+
+                      return (
+                        <tr key={`${entry.key}-${entry.label}`} className="border-b border-border/60 align-top">
+                          <td className="py-3 pr-3">
+                            <div className="font-medium">{entry.label}</div>
+                            {entry.note && (
+                              <p className="mt-1 text-xs text-muted-foreground">{entry.note}</p>
+                            )}
+                          </td>
+                          <td className="py-3 px-3">{entry.max} pts ({weightPct}%)</td>
+                          <td className="py-3 px-3">{entry.score}/{entry.max}</td>
+                          <td className="py-3 pl-3 min-w-[150px] sm:min-w-[180px]">
+                            <div className="flex items-center gap-3">
+                              <div className="h-2 flex-1 rounded-full bg-muted overflow-hidden">
+                                <div
+                                  className={`h-full ${completionClass}`}
+                                  style={{ width: `${completionPct}%` }}
+                                />
+                              </div>
+                              <span className="text-xs text-muted-foreground w-10 text-right">{completionPct}%</span>
+                            </div>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+
+              <details className="mt-5 rounded-lg border border-border/70 bg-muted/20 p-4">
+                <summary className="cursor-pointer text-sm font-medium">Score explained</summary>
+                <div className="mt-3 space-y-3 text-sm text-muted-foreground">
+                  {wallet.scoreBreakdown.map((entry) => (
+                    <p key={`explain-${entry.key}-${entry.label}`}>
+                      <span className="font-medium text-foreground">{entry.label}:</span>{' '}
+                      {entry.note || 'Category-specific checks are applied from the methodology.'}{' '}
+                      <Link href={methodologyHref} className="text-primary hover:underline">
+                        Read scoring details
+                      </Link>
+                    </p>
+                  ))}
+                </div>
+              </details>
+            </div>
+          )}
 
           {params.type === 'cards' && (
             <div className="rounded-xl border border-border p-4 sm:p-6 mb-6">
