@@ -594,7 +594,7 @@ The BitPay Card was a prepaid debit card for spending Bitcoin, formerly availabl
 - Prepaid card
 
 **Rewards Structure:**
-- 1%* cash back (historical; terms unverified)
+- 1% cash back (historical; terms unverified)
 - Focus on Bitcoin spending utility
 
 **Fees:**
