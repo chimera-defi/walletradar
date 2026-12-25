@@ -25,7 +25,7 @@ Hyperliquid's own markets had the most open interest (the total value of open po
 
 ## Crypto Loans
 
-8 DeFi protocols and 7 centralised lenders. Coinbase, Figure, Kraken Borrow, Ledn and Strike are marked as offered to US residents, with state limits for some. Jupiter Lend bars US users. For the other rows, US eligibility is not confirmed.
+8 DeFi protocols and 7 centralised lenders. Coinbase, Figure, Kraken Borrow, Ledn and Strike are marked as offered to US residents, with state limits for some. Jupiter Lend bars US users, and Maple's Syrup terms bar US residents (its institutional borrowing eligibility is not stated). For the other rows, US eligibility is not confirmed.
 
 ## Token Launchpads
 

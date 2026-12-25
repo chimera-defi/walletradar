@@ -1,16 +1,43 @@
 import { parseCashbackMax } from './card-economics';
 
-// Sort value of a table cell: "~$651M" and "~$5.40B" compare by magnitude; "−0.0001%" is negative.
+// Approximate USD rates used only to order mixed-currency cells; the tables keep each store's currency.
+const CURRENCY_USD: Record<string, number> = {
+  $: 1,
+  '€': 1.16,
+  '£': 1.27,
+  '₹': 0.012,
+  '¥': 0.0067,
+};
+
+// Sort value of a table cell: "~$651M" and "~€129" compare in USD-like magnitude; "−0.0001%" is negative.
 export function cellNumber(cell: string): number {
   const text = cell.replace(/\u2212/g, '-');
-  const money = text.match(/([+-]?)\s*\$\s*([+-]?)\s*([\d,]*\.?\d+)\s*([KMB])?\b/i);
+  const money = text.match(/([+-]?)\s*([$€£₹¥])\s*([+-]?)\s*([\d,]*\.?\d+)\s*([KMB])?\b/i);
   if (money) {
-    const scale = money[4] ? { K: 1e3, M: 1e6, B: 1e9 }[money[4].toUpperCase() as 'K' | 'M' | 'B'] : 1;
-    const n = parseFloat(money[3].replace(/,/g, '')) * scale;
-    return money[1] === '-' || money[2] === '-' ? -n : n;
+    const scale = money[5] ? { K: 1e3, M: 1e6, B: 1e9 }[money[5].toUpperCase() as 'K' | 'M' | 'B'] : 1;
+    const n = parseFloat(money[4].replace(/,/g, '')) * scale * CURRENCY_USD[money[2]];
+    return money[1] === '-' || money[3] === '-' ? -n : n;
   }
   const number = text.match(/-?\d+(?:,\d{3})*(?:\.\d+)?/);
   return number ? parseFloat(number[0].replace(/,/g, '')) : NaN;
+}
+
+// Leading status icons rank like their text meanings, rather than by Unicode code point.
+// Order follows the table legends: Active ✅⚠❌🔒, API ✅🌐⚠❌, card status ✅⚠🔄❌, Audits ✅⚠🐛❓.
+const STATUS_RANK: [string, number][] = [
+  ['✅', 7], ['🟢', 7],
+  ['🌐 Public', 6],
+  ['⚠', 5], ['🟡', 5],
+  ['🔄', 4],
+  ['🐛', 3],
+  ['❌', 2], ['🔴', 2], ['❓', 2],
+  ['🔒', 1],
+];
+
+function statusRank(cell: string): number | null {
+  const text = cell.trim().replace(/\uFE0F/g, '');
+  const entry = STATUS_RANK.find(([symbol]) => text.startsWith(symbol));
+  return entry ? entry[1] : null;
 }
 
 // Unknown cells ("TBD", "?", "-", empty) carry no value and sort last in both directions.
@@ -49,6 +76,12 @@ export function compareTableCells(rawA: string, rawB: string, direction: 'asc' |
   if (aUnknown) {
     const comparison = a.localeCompare(b);
     return direction === 'asc' ? comparison : -comparison;
+  }
+  const aStatus = statusRank(a);
+  const bStatus = statusRank(b);
+  if (aStatus !== null || bStatus !== null) {
+    if (aStatus === null || bStatus === null) return aStatus === null ? 1 : -1;
+    if (aStatus !== bStatus) return direction === 'asc' ? aStatus - bStatus : bStatus - aStatus;
   }
   // "2025-10" month cells compare as text; as numbers they would all be their year.
   const bothMonths = /^\d{4}-\d{2}/.test(a) && /^\d{4}-\d{2}/.test(b);
