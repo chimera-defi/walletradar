@@ -23,7 +23,7 @@
 | [**Mercuryo**](https://mercuryo.io/) | 82 | Both | ✅ | ✅ | Global | Medium | Custom | Good | ✅ | 2018 | 🟡 VC | B2B | 🟢 |
 | [**Banxa**](https://banxa.com/) | 81 | Both | ✅ | ✅ | Global | Variable | Custom | Good | ✅ | 2014 | 🟢 OSL Group | Local Pay | 🟡 |
 | [**Simplex**](https://www.simplex.com/) | 81 | Both | ✅ | ✅ | ~190+ Countries | Medium/High | ~$10.00 ‡ | Good (Widget) | ✅ | 2014 | 🟢 Nuvei | High limits | 🟢 |
-| [**MoonPay**](https://www.moonpay.com/) | 79 | Both | ✅ | ✅ | ~160+ Countries ‡ | High (Spread + Fee) | ~$3.99 | Great (Widget) | ✅ | 2019 | 🟡 VC | Coverage | 🟡 |
+| [**MoonPay**](https://www.moonpay.com/) | 79 | Both | ✅ | ✅ | ~170 Countries | High (Spread + Fee) | ~$3.99 | Great (Widget) | ✅ | 2019 | 🟡 VC | Coverage | 🟡 |
 | [**Utorg**](https://utorg.com/) | 78 | Both | ✅ | ✅ | ~130+ Countries | Medium | ~$5.00 ‡ | Good (Widget) | ✅ | 2020 | 🔴 Unknown | Multi-chain | 🟡 |
 | [**Coinify**](https://www.coinify.com/) | 77 | Both | ✅ | ✅ | ~170+ Countries | Medium | ~€5.00 ‡ | Good (API) | ⚠️ | 2014 | 🟢 Revenue | EU | 🟡 |
 | [**Sardine**](https://www.sardine.ai/) | 75 | Both | ✅ | ✅ | US + ~80 Countries | Variable (Risk based) | Custom | Advanced (API/SDK) | ✅ | 2020 | 🟡 VC | US / Fraud | 🟡 |
@@ -121,7 +121,7 @@
 
 ## Quick Summary
 
-**Last Updated:** December 24, 2026 | [Scoring Methodology](./RAMPS_DETAILS.md#scoring-methodology) | [Integration Guides](./RAMPS_DETAILS.md#integration-guides)
+**Last Updated:** December 25, 2026 | [Scoring Methodology](./RAMPS_DETAILS.md#scoring-methodology) | [Integration Guides](./RAMPS_DETAILS.md#integration-guides)
 
 **Related:** See [Software Wallet Comparison](./SOFTWARE_WALLETS.md), [Hardware Wallet Comparison](./HARDWARE_WALLETS.md), and [Crypto Credit Card Comparison](./CRYPTO_CARDS.md) for wallet recommendations.
 
