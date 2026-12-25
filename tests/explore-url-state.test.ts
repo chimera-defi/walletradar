@@ -169,6 +169,10 @@ describe('parseFilterState', () => {
 });
 
 describe('serializeFilterState', () => {
+  it('returns null for the default filter state', () => {
+    expect(serializeFilterState(DEFAULT_FILTER)).toBeNull();
+  });
+
   it('round-trips scalar and array fields through parseFilterState', () => {
     const filters = { ...DEFAULT_FILTER, search: 'ledger', minScore: 60, recommendation: ['avoid'] };
     const parsed = parseFilterState(serializeFilterState(filters));
