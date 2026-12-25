@@ -31,7 +31,7 @@
 | [**Robinhood Connect**](https://robinhood.com/us/en/on-ramp/) | 73 | Both | ✅ | ✅ | US (ex-NY) | Low (0.0-1.5%) | None stated | Good (Widget) | ✅ | 2013 | 🟢 PublicCo | US dapps | 🟡 |
 | [**Reap**](https://reap.global/) | 72 | Off-Ramp | ⚠️ MX only (SPEI → USDC) | ✅ | Global | Variable | Custom | Good (API) | ✅ | 2018 | 🟡 VC | Business off-ramp | 🔴 |
 | [**CoinSwitch**](https://coinswitch.co/) | 67 | Both | ✅ | ✅ | India only | Medium | ~₹100 ‡ | Good (API) | ✅ | 2017 | 🟡 VC | India | 🔴 |
-| [**onesafe**](https://onesafe.io/) | 66 | Both | ✅ | ✅ | Select Global | 0.15% (fiat deposits/withdrawals) | Custom | Good (API) | ✅ | 2022 | 🔴 Unknown | Enterprise | 🔴 |
+| [**onesafe**](https://onesafe.io/) | 66 | Both | ✅ | ✅ | Select Global | 0.15% (fiat deposits/withdrawals); +0.25% on FX deposits | Custom | Good (API) | ✅ | 2022 | 🔴 Unknown | Enterprise | 🔴 |
 | [**Coinmama**](https://www.coinmama.com/) | 62 | On-Ramp | ✅ | ⚠️ Europe (SEPA banks only) | ~190+ Countries | High | ~$30.00 ‡ | Basic (Widget) | ✅ | 2013 | 🟢 Revenue | Simple on-ramp | 🔴 |
 
 > **‡ UNVERIFIED:** the cell was not confirmed from a primary source on 2026-10-15 (see [RAMPS_DETAILS.md](./RAMPS_DETAILS.md#verification-status-by-provider-2026-10-15)). It still feeds the generated score.
