@@ -450,6 +450,7 @@ interface WalletSchemaData {
   price?: number;
   /** Used in the hardware offer when there is no USD price. */
   priceEur?: number;
+  priceText?: string;
   platforms?: string[];
   features?: string[];
   releaseFrequency?: number;
@@ -457,6 +458,18 @@ interface WalletSchemaData {
   secureElement?: boolean;
   secureElementType?: string;
   connectivity?: string[];
+}
+
+function parsePriceRange(priceText?: string) {
+  const match = priceText?.match(/([$€])(\d+(?:\.\d+)?)\s*[-–]\s*[$€]?(\d+(?:\.\d+)?)/);
+  if (!match) return null;
+  const first = Number(match[2]);
+  const second = Number(match[3]);
+  return {
+    lowPrice: Math.min(first, second).toString(),
+    highPrice: Math.max(first, second).toString(),
+    priceCurrency: match[1] === '€' ? 'EUR' : 'USD',
+  };
 }
 
 /**
@@ -520,6 +533,7 @@ export function generateWalletProductSchema(
   }
 
   if (type === 'hardware') {
+    const priceRange = parsePriceRange(wallet.priceText);
     return {
       ...baseSchema,
       '@type': 'Product',
@@ -531,7 +545,11 @@ export function generateWalletProductSchema(
         '@type': 'Brand',
         name: wallet.name.split(' ')[0],
       },
-      offers: {
+      offers: priceRange ? {
+        '@type': 'AggregateOffer',
+        ...priceRange,
+        availability: 'https://schema.org/InStock',
+      } : {
         '@type': 'Offer',
         price: (wallet.price ?? wallet.priceEur)?.toString() || undefined,
         priceCurrency: wallet.price === undefined && wallet.priceEur !== undefined ? 'EUR' : 'USD',
