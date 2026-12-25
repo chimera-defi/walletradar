@@ -33,6 +33,7 @@ import {
   parseFilterState,
   parseSearchParam,
   parseSortState,
+  resolveFilterState,
   serializeFilterState,
   serializeSortState,
   type ExploreTab,
@@ -284,9 +285,9 @@ export function ExploreContent({
       cards: parseFilterState(searchParams.get(FILTER_PARAM_KEYS.cards)),
       ramps: parseFilterState(searchParams.get(FILTER_PARAM_KEYS.ramps)),
     };
-    const sharedSearch = Object.values(parsed).some(Boolean) ? '' : searchParam;
+    const hasAnyFilterParam = Object.values(parsed).some(Boolean);
     const nextFilters = (tab: TabType) =>
-      parsed[tab] ?? (tab === activeTab && sharedSearch ? { ...initialFilterState, search: sharedSearch } : initialFilterState);
+      resolveFilterState(tab, searchParams.get(FILTER_PARAM_KEYS[tab]), activeTab, searchParam, hasAnyFilterParam);
 
     setSoftwareFilters((prev) => (equalFilterStates(prev, nextFilters('software')) ? prev : nextFilters('software')));
     setHardwareFilters((prev) => (equalFilterStates(prev, nextFilters('hardware')) ? prev : nextFilters('hardware')));
