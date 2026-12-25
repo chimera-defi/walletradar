@@ -14,7 +14,7 @@
 | 2 | **Wirex Card** | 86 | Wirex One card (official FAQ: "What is the Wirex Card?"); 0.5-8% USD cashback by portfolio-size + WPAY membership tier; no annual/monthly fee or subscription; 0% FX in 150+ countries; Visa/Mastercard virtual/physical and Visa Signature Metal; legacy Wirex app discontinued 2026-10-29 in most markets outside UK/El Salvador (status.wirexapp.com) | 🟢 |
 | 3 | **OKX Card** | 84 | OKX Pay EU users | 🟢 |
 | 4 | **Bleap** | 83 | MPC self-custodial wallet, Mastercard (custody labelled CeFi: issuing bank and card funding path not stated); rates above 1% apply to listed categories only | 🟢 |
-| 5 | **EtherFi Cash** | 80 | Core cashback uses progressive monthly bands; business and paid-tier terms differ | 🟢 |
+| 5 | **Bybit Card** | 79 | $100 ATM free then 2% | 🟢 |
 <!-- GENERATED_CARDS_SNAPSHOT_END -->
 
 **Last Updated:** 2026-12-22 ([market sweep 2026-12-22](#market-sweep-2026-12-22); earlier: [ZePay provider submission](#market-sweep-2026-12-12); [sweep log](#market-sweep-2026-10-17); re-check of issuer pages on 2026-10-15, see [Recheck log](#recheck-2026-10-15); earlier Oct 2026 issuer-source verification: see [Verification Log](#verification-log-october-2026). Custody: KAST, 1inch, Jupiter, CryptoSpend/Wayex, CoinJar, Spendly, Bitget Wallet Card, and Nummus Wallet Card are CeFi/card-platform; OKX Card is Exch because OKX Pay holds the balance.)
@@ -97,7 +97,7 @@ Hybrid products should be classified by the actual card spend path. If a product
 - **Payy Card** - Privacy-preserving Visa debit card
 - **Coinbase Card** - Debit card with instant crypto rewards
 - **Crypto.com Visa** - Prepaid debit card with tiered rewards
-- **Binance Card** - Debit card with BNB rewards (Brazil only)
+- **Binance Card** - Debit card with BRL cashback (Brazil only)
 - **Wirex Card** - Multi-crypto debit card
 - **Uphold Card** - Multi-crypto debit card (US/EU)
 - **Plutus Card** - UK debit card
@@ -128,7 +128,7 @@ Hybrid products should be classified by the actual card spend path. If a product
 - EtherFi Cash (ETHFI)
 - Tria Card (USDT cashback - up to 6%)
 - ThorWallet Card (Multi-currency support; 0.5% USDC cashback on Premium)
-- Amp Pay (Multi-crypto, cashback TBD)
+- Amp Pay (USDC/SOL, cashback TBD)
 - Coinbase Card (BTC, ETH, others)
 - Gemini Card (BTC or 50+ cryptos)
 - Wirex Card (USD cashback)
@@ -146,8 +146,7 @@ Hybrid products should be classified by the actual card spend path. If a product
 
 #### Token-Specific Rewards
 - Crypto.com Visa (CRO)
-- Binance Card (BNB)
-- Nexo Card (NEXO)
+- Nexo Card (NEXO or BTC)
 - Plutus Card (PLU)
 - Swissborg Card (BORG)
 
@@ -334,19 +333,19 @@ The Nexo Card is a crypto-backed credit card that uses your crypto holdings as c
 **Website:** [binance.com/en/cards](https://www.binance.com/en/cards)
 
 **Overview:**
-The Binance Card is a debit card linked to your Binance account. It pays BNB rewards and converts crypto to fiat instantly.
+The Binance Card is a debit card linked to your Binance account. It pays cashback in BRL and converts crypto to fiat instantly.
 
 **Business Support:** ⚠️ Partial (Binance Business accounts available)
 
 **Key Features:**
 - Instant crypto-to-fiat conversion
-- BNB rewards
+- BRL cashback
 - Brazil only
 - Debit card
 
 **Rewards Structure:**
-- Up to 3% cash back (varies by BNB holdings)
-- Rewards paid in BNB
+- Up to 3% cash back, tiered by monthly spend ([Binance Brazil FAQ](https://www.binance.com/en/support/faq/how-does-binance-card-brazil-cashback-work-3bccbd63d7ca4d1b9b70cbeb3e1dc48a), updated 2026-09-25)
+- Cashback credited in BRL
 
 **Fees:**
 - Annual Fee: $0
@@ -996,51 +995,30 @@ ThorWallet offers Mastercard debit cards that spend directly from your non-custo
 
 ### Amp Pay Black Card
 
-**Website:** getamp.pay (domain dead as of 2026-10-17; link removed)
+**Website:** [getamppay.com/amp-black-card](https://www.getamppay.com/amp-black-card) (read 2026-12-25)
 
-**Status:** ⚠️ Unverified (Solana-powered payments)
+**Status:** ✅ Offered (virtual card free, physical card available)
 
 **Overview:**
-Amp Pay Black Card is a Solana-powered crypto debit card for instant spending of USDC and SOL with low transaction fees. It is part of the Amp Pay decentralized payment platform.
+Amp Pay is a self-custodial Solana wallet with a Visa card.
 
 **Business Support:** ❌ Personal only
 
-**Key Features:**
-- **Solana-powered:** Low fees, fast transactions
-- **Crypto-to-fiat conversion:** Instant at point of sale
-- **USDC deposits:** Convert SPL tokens to USDC
-- **Savings vault:** Auto-swap to Carrot token for yield
-- **Decentralized platform:** Built on Solana blockchain
-
 **Rewards Structure:**
-- Cashback TBD (earlier "up to 4%" claim withdrawn, status unverified)
-- Potential yield through Carrot token savings vault
-- Low fee structure on Solana network
+- Headline "up to 4% cash back" on the product page
+- The only rate terms read are the expired [March 2026 promotion](https://www.getamppay.com/card-promotion-tos): premium physical card required, 4% on the first $250, then 1%
 
-**Fees (status unverified):**
-- Annual Fee: TBD
-- Foreign Transaction Fee: TBD
-- USD transactions: $0
-- Transaction fees: Low (Solana network)
+**Fees:**
+- Annual and monthly fee: $0
+- Foreign currency: 1% ([US terms](https://www.getamppay.com/card-tos)); up to 3% ([international terms](https://www.getamppay.com/intl-card-tos))
 
 **Requirements:**
 - Amp Pay account
-- Wallet with Solana SPL tokens
-- KYC verification
-
-**Best For:**
-- Solana ecosystem users
-- USDC/stablecoin spenders
-- Users prioritizing low fees over rewards
-
-**Limitations:**
-- Cashback TBD (not verified)
-- Limited to Solana ecosystem
-- Newer platform (less established)
+- Identity verification
 
 **Custody Model:** 🔐 Self-custody
 
-**Score: 56**
+**Score: 70**
 
 ---
 
@@ -1460,11 +1438,10 @@ Active (✅) cards only, highest headline first.
 1. **Bleap** - up to 20% in listed categories, 1% base
 2. **ToonPay** - 1-15%, conditions apply
 3. **OKX Card** - 2-10% in stablecoins
-4. **MEXC Global Card** - up to 10% in USDT, by tier
-5. **Wirex Card** - 0.5-8% in USD, by tier
-6. **Ethena Pay** - 4-5% in AVAX, falling by spend band
-7. **Solid** - up to 5%, by plan
-8. **Pulsar Money** - up to 5% in points, by tier and spend band
+4. **Wirex Card** - 0.5-8% in USD, by tier
+5. **Ethena Pay** - 4-5% in AVAX, falling by spend band
+6. **Solid** - up to 5%, by plan
+7. **Pulsar Money** - up to 5% in points, by tier and spend band
 
 ### Base Cash Back Rates (No Staking)
 
@@ -1511,7 +1488,6 @@ See the Foreign Fee column in [CRYPTO_CARDS.md](./CRYPTO_CARDS.md) (FX Fee).
 ### Staking Requirements
 
 - **Crypto.com Visa** - Optional (no stake or subscription = 0% cash back; per the US issuer page, checked 2026-12-23, rewards need a 12-month CRO stake: Ruby $500, Jade/Indigo $5,000, Icy/Rose $50,000, Obsidian $500,000; Ruby and Jade/Indigo can use a Level Up subscription instead)
-- **Binance Card** - Optional (BNB holdings affect rates)
 - **Plutus Card** - Optional (for additional perks)
 - **Other cards** - None required
 
@@ -1683,7 +1659,6 @@ See the Foreign Fee column in [CRYPTO_CARDS.md](./CRYPTO_CARDS.md) (FX Fee).
 
 ### Best for Staking Rewards
 - **Crypto.com Visa** - Up to 4.5% with CRO stake
-- **Binance Card** - Up to 3% with BNB holdings
 
 ### Best for EU/UK Users
 - **Nexo Card** - Crypto-backed credit (EU, UK)
@@ -1700,6 +1675,20 @@ See the Foreign Fee column in [CRYPTO_CARDS.md](./CRYPTO_CARDS.md) (FX Fee).
 - **Wayex (AU)** - prepaid Visa; recurring rewards TBD
 
 ---
+
+## Vendor re-verification (2026-12-25)
+
+Each source was opened on 2026-12-25.
+
+- **MEXC Global Card:** discontinued 2026-11-18 ([MEXC notice](https://x.com/MEXC/status/2122954741085040696)). Row marked ❌.
+- **Hi Card:** debit card rewards suspended ([help center](https://help.hi.com/en/articles/7992716-membership-benefits-at-hi)).
+- **Binance Card:** cashback in BRL, tiered by monthly spend ([FAQ](https://www.binance.com/en/support/faq/how-does-binance-card-brazil-cashback-work-3bccbd63d7ca4d1b9b70cbeb3e1dc48a)).
+- **Ledger CL:** $0 annual fee. The current [platform](https://www.withcl.com/legal/cl-platform-fees) and [US](https://www.withcl.com/legal/us-customer-fees) schedules charge 2% on crypto card spend; the FX cell stays TBD.
+- **Amp Pay:** cashback stays TBD; the page says "Up to 4%" with no current rate table.
+- **RedotPay:** cashback stays TBD; the 3% rate needs the paid Pro plan and is paid as expiring USDs card credit.
+- **EtherFi Cash:** 1% base FX plus up to 0.5% on non-USD for Core ([international agreement](https://etherfi.gitbook.io/etherfi/legal/ether.fi-legal/ether.fi-cash-cardholder-agreement-inc.-international.md)); US rate not stated.
+- **Tangem Pay:** cashback paid in USDC ([product FAQ](https://tangem.com/en/tangem-pay/)). **ThorWallet:** USDC cashback on Premium, still "coming soon" ([cards page](https://thorwallet.org/cards)).
+- **Other cells:** [Tuyo](https://tuyo.com/card) excludes the UK; [RedotPay Pro](https://helpcenter.redotpay.com/en/articles/14686020-getting-started-with-redotpay-pro); [Meow rewards terms](https://www.meow.com/legal/card-reward-terms); [Solayer Pay](https://solayer.org/product/solayer-pay) points; [Nexo](https://nexo.com/crypto-card) pays NEXO or BTC; [Solid](https://support.solid.xyz/articles/solid-fees-and-limits-the-complete-overview) reward assets.
 
 ## Market sweep (2026-12-22)
 

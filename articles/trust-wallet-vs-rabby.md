@@ -38,7 +38,7 @@ Source: [software wallet comparison](/docs/software-wallets/)
 | Scam detection | ✅ | ✅ |
 | Chain coverage | EVM-focused | Multi-chain |
 | Release cadence | ~4/mo | ~3/mo |
-| ENS support | ⚠️ Import only | ✅ Basic |
+| ENS support | ✅ Basic | ✅ Basic |
 
 ---
 

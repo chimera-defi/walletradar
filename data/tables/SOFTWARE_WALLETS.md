@@ -6,38 +6,38 @@
 |--------|-------|------|--------|-----|--------|--------|--------|---------|----------|---------|-----|--------|---------|--------|------|---------|------------|-----|----------|-----|
 | [**Ambire**](https://www.ambire.com/) | 88 | ✅ | ~2 | ✅ | [extension](https://github.com/AmbireTech/extension) | ✅ | <img src="/chains/eth.svg" width="16" title="EVM"> | 📱🌐 | ✅ | ✅ GPL-3 | ❌ Closed | ✅ 2025 | 🟡 VC | ✅ | ✅ | 7702+4337+Safe | ✅ Basic | ✅ | Smart wallet | 🟢 |
 | [**MetaMask**](https://metamask.com/) | 87 | ✅ | ~5 | ✅ | [metamask-extension](https://github.com/MetaMask/metamask-extension) | ✅ | <img src="/chains/eth.svg" width="16" title="EVM"><img src="/chains/btc.svg" width="16" title="Bitcoin"><img src="/chains/sol.svg" width="16" title="Solana"><img src="/chains/tron.svg" width="16" title="TRON">⁵ | 📱🌐 | ✅ | ⚠️ Src-Avail | ⚠️ Infura | ✅ 2026 | 🟢 Consensys | ✅ | ✅ | EOA+7702 | ✅ Full | ✅ | Compatibility | 🟢 |
-| [**Rabby**](https://rabby.io/) | 86 | ✅ | ~4 | ✅ | [Rabby](https://github.com/RabbyHub/Rabby) | ✅ | <img src="/chains/eth.svg" width="16" title="EVM"> | 📱🌐💻 | ✅ | ✅ MIT | 🌐 Public | ⚠️ Mob | 🟢 DeBank | ✅ | ✅ | EOA+Safe | ⚠️ Import only | ✅ | Development | 🟢 |
+| [**Rabby**](https://rabby.io/) | 86 | ✅ | ~4 | ✅ | [Rabby](https://github.com/RabbyHub/Rabby) | ✅ | <img src="/chains/eth.svg" width="16" title="EVM"> | 📱🌐💻 | ✅ | ✅ MIT | 🌐 Public | ⚠️ Mob | 🟢 DeBank | ✅ | ✅ | EOA+Safe | ✅ Basic | ✅ | Development | 🟢 |
 | [**Trust**](https://trustwallet.com/) | 82 | ✅ | ~3 | ✅ | [wallet-core](https://github.com/trustwallet/wallet-core) | ✅ | <img src="/chains/eth.svg" width="16" title="EVM"><img src="/chains/btc.svg" width="16" title="Bitcoin"><img src="/chains/sol.svg" width="16" title="Solana"><img src="/chains/move.svg" width="16" title="Move"><img src="/chains/cosmos.svg" width="16" title="Cosmos"><img src="/chains/polkadot.svg" width="16" title="Polkadot"><img src="/chains/ton.png" width="16" title="TON">¹ | 📱🌐 | ✅ | ⚠️ Apache | ❌ Closed | ✅ 2023 | 🟢 Binance | ⚠️ | ✅ | EOA+7702 | ✅ Basic | ✅ | Multi-chain | 🟢 |
-| [**Brave**](https://brave.com/wallet/) | 77 | ✅ | ~2 | ✅ | [brave-browser](https://github.com/brave/brave-browser) | ✅ | <img src="/chains/eth.svg" width="16" title="EVM"><img src="/chains/btc.svg" width="16" title="Bitcoin"><img src="/chains/sol.svg" width="16" title="Solana"><img src="/chains/cardano.svg" width="16" title="Cardano">⁸ | 📱🌐💻§ | ✅ | ✅ MPL-2 | ⚠️ Browser | 🐛 H1 | 🟢 Brave | ❌ | ⚠️ | EOA | ✅ Basic | ✅ | Brave users | 🟢 |
-| [**Safe**](https://safe.global/) | 77 | ❌ | ~3 | ✅ | [safe-wallet-monorepo](https://github.com/safe-global/safe-wallet-monorepo) | ✅ | <img src="/chains/eth.svg" width="16" title="EVM"> | 📱🔗† | ✅ | ✅ GPL-3 | ✅ Open | ✅ Certora | 🟢 Grants | ✅ | ✅ | Safe+4337 | ✅ Full | ✅ | Treasury/DAO | ⚪ |
+| [**Brave**](https://brave.com/wallet/) | 77 | ✅ | ~2 | ✅ | [brave-browser](https://github.com/brave/brave-browser) | ✅ | <img src="/chains/eth.svg" width="16" title="EVM"><img src="/chains/btc.svg" width="16" title="Bitcoin"><img src="/chains/sol.svg" width="16" title="Solana"><img src="/chains/cardano.svg" width="16" title="Cardano"><img src="/chains/polkadot.svg" width="16" title="Polkadot">⁸ | 📱🌐💻§ | ✅ | ✅ MPL-2 | ⚠️ Browser | 🐛 H1 | 🟢 Brave | ❌ | ⚠️ | EOA | ✅ Basic | ✅ | Brave users | 🟢 |
+| [**Safe**](https://safe.global/) | 75 | ❌ | ~3 | ✅ | [safe-wallet-monorepo](https://github.com/safe-global/safe-wallet-monorepo) | ✅ | <img src="/chains/eth.svg" width="16" title="EVM"> | 📱🔗† | ✅ | ✅ GPL-3 | ⚠️ Partial | ✅ Certora | 🟢 Grants | ✅ | ✅ | Safe+4337 | ✅ Full | ✅ | Treasury/DAO | ⚪ |
 | [**Rainbow**](https://rainbow.me/) | 69 | ✅ | ~4 | ⚠️ | [rainbow](https://github.com/rainbow-me/rainbow) | ✅ | <img src="/chains/eth.svg" width="16" title="EVM"> | 📱🌐 | ✅ | ✅ GPL-3 | ❌ Closed | ❓ None | 🟡 VC | ⚠️ | ⚠️ | EOA | ✅ Full | ✅ | NFT/Ethereum | 🟡 |
 | [**Coinbase**](https://wallet.coinbase.com/) | 67 | ✅ | ? | ✅ | [coinbase-wallet-sdk](https://github.com/coinbase/coinbase-wallet-sdk) | ❌ | <img src="/chains/eth.svg" width="16" title="EVM"><img src="/chains/btc.svg" width="16" title="Bitcoin"><img src="/chains/sol.svg" width="16" title="Solana"> | 📱🌐 | ✅ | ⚠️ Partial | ⚠️ Limited | ❓ Priv | 🟢 Coinbase | ✅ | ✅ | EOA+4337 | ✅ Full+cb.id | ✅ | AA/Production | 🔴 |
-| [**Ledger Live**](https://shop.ledger.com/pages/ledger-wallet) | 66 | ❌ | ~4 | ✅ | [ledger-live](https://github.com/LedgerHQ/ledger-live) | ✅ | <img src="/chains/eth.svg" width="16" title="EVM"><img src="/chains/btc.svg" width="16" title="Bitcoin"><img src="/chains/sol.svg" width="16" title="Solana"><img src="/chains/move.svg" width="16" title="Move"><img src="/chains/cosmos.svg" width="16" title="Cosmos"><img src="/chains/polkadot.svg" width="16" title="Polkadot"><img src="/chains/xrp.svg" width="16" title="XRP">⁴ | 📱💻 | ✅ | ✅ MIT | ⚠️ Limited | ✅ Ledger | 🟢 Ledger | ⚠️ | ⚠️ | EOA | ❌ None | ✅‡ | Hardware users | ⚪ |
+| [**Ledger Live**](https://shop.ledger.com/pages/ledger-wallet) | 67 | ❌ | ~4 | ✅ | [ledger-live](https://github.com/LedgerHQ/ledger-live) | ✅ | <img src="/chains/eth.svg" width="16" title="EVM"><img src="/chains/btc.svg" width="16" title="Bitcoin"><img src="/chains/sol.svg" width="16" title="Solana"><img src="/chains/move.svg" width="16" title="Move"><img src="/chains/cosmos.svg" width="16" title="Cosmos"><img src="/chains/polkadot.svg" width="16" title="Polkadot"><img src="/chains/xrp.svg" width="16" title="XRP">⁴ | 📱💻 | ✅ | ✅ MIT | ⚠️ Limited | ✅ Ledger | 🟢 Ledger | ⚠️ | ⚠️ | EOA | ✅ Basic | ✅‡ | Hardware users | ⚪ |
 | [**Phantom**](https://phantom.com/) | 63 | ✅ | ? | ✅ | Private | 🔒 | <img src="/chains/eth.svg" width="16" title="EVM"><img src="/chains/btc.svg" width="16" title="Bitcoin"><img src="/chains/sol.svg" width="16" title="Solana">⁶ | 📱🌐 | ✅ | ❌ Prop | ❌ Closed | ❓ Priv | 🟢 VC ~$268M | ✅ | ✅ | EOA | ❌ None | ⚠️ | Solana-first | 🟡 |
 | [**Uniswap**](https://wallet.uniswap.org/) | 63 | ✅ | ~5 | ⚠️ | [interface](https://github.com/Uniswap/interface) | ✅ | <img src="/chains/eth.svg" width="16" title="EVM"> | 📱🌐🔗 | ✅ | ✅ GPL-3 | ⚠️ Limited | ❓ None | 🟢 Uniswap | ❌ | ⚠️ | EOA | ✅ Basic | ❌ | DeFi/Swaps | ⚪ |
 | [**OKX**](https://web3.okx.com/) | 61 | ✅ | ? | ✅ | Private | 🔒 | <img src="/chains/eth.svg" width="16" title="EVM"><img src="/chains/btc.svg" width="16" title="Bitcoin"><img src="/chains/sol.svg" width="16" title="Solana"><img src="/chains/move.svg" width="16" title="Move"><img src="/chains/cosmos.svg" width="16" title="Cosmos"><img src="/chains/ton.png" width="16" title="TON">² | 📱🌐 | ✅ | ❌ Prop | ❌ Closed | ❓ Priv | 🟢 OKX | ⚠️ | ⚠️ | EOA+7702 | ❌ None | ✅ | EIP-7702 | 🔴 |
-| [**Zerion**](https://zerion.io/) | 59 | ✅ | ? | ✅ | Private | 🔒 | <img src="/chains/eth.svg" width="16" title="EVM"><img src="/chains/sol.svg" width="16" title="Solana"> | 📱🌐 | ✅ | ❌ Prop | ❌ Closed | ❓ Priv | 🟡 VC | ⚠️ | ✅ | EOA | ✅ Basic | ✅ | Portfolio | 🔴 |
+| [**Zerion**](https://zerion.io/) | 61 | ✅ | ? | ✅ | Private | 🔒 | <img src="/chains/eth.svg" width="16" title="EVM"><img src="/chains/sol.svg" width="16" title="Solana"><img src="/chains/tron.svg" width="16" title="Tron">¹⁴ | 📱🌐 | ✅ | ❌ Prop | ⚠️ Partial | ❓ Priv | 🟡 VC | ⚠️ | ✅ | EOA | ✅ Basic | ✅ | Portfolio | 🔴 |
 | [**Sequence**](https://sequence.xyz/) | 58 | ❌ | ~3 | ✅ | [sequence.js](https://github.com/0xsequence/sequence.js) | ✅ | <img src="/chains/eth.svg" width="16" title="EVM"> | 🔗 | ✅ | ✅ Apache | ⚠️ Partial | ✅ 2026 | 🟢 Polygon Labs | ⚠️ | ⚠️ | 4337 | ❌ None | ❌ | Gaming/Embed | ⚪ |
 | [**Enkrypt**](https://www.enkrypt.com/) | 56 | ❌ | ~2 | ✅ | [enKrypt](https://github.com/enkryptcom/enKrypt) | ✅ | <img src="/chains/eth.svg" width="16" title="EVM"><img src="/chains/btc.svg" width="16" title="Bitcoin"><img src="/chains/sol.svg" width="16" title="Solana"><img src="/chains/polkadot.svg" width="16" title="Polkadot"><img src="/chains/kadena.svg" width="16" title="Kadena">³ | 🌐 | ✅ | ✅ MIT | ⚠️ Partial | ❓ None | 🟢 MEW | ❌ | ⚠️ | EOA | ✅ Basic | ✅ | Multi-chain ext | ⚪ |
-| [**MEW**](https://www.myetherwallet.com/) | 54 | ❌ | ~3 | ✅ | [MyEtherWallet](https://github.com/MyEtherWallet/MyEtherWallet) | ✅ | <img src="/chains/eth.svg" width="16" title="EVM"> | 📱🔗 | ✅ | ✅ MIT | ⚠️ Partial | ❓ None | 🟢 Self | ❌ | ⚠️ | EOA | ✅ Full | ✅ | Ethereum | ⚪ |
+| [**MEW**](https://www.myetherwallet.com/) | 56 | ❌ | ~3 | ✅ | [MyEtherWallet](https://github.com/MyEtherWallet/MyEtherWallet) | ✅ | <img src="/chains/eth.svg" width="16" title="EVM"><img src="/chains/btc.svg" width="16" title="Bitcoin"><img src="/chains/sol.svg" width="16" title="Solana">¹³ | 📱🔗 | ✅ | ✅ MIT | ⚠️ Partial | ❓ None | 🟢 Self | ❌ | ⚠️ | EOA | ✅ Full | ✅ | Ethereum | ⚪ |
 | [**Status**](https://status.app/) | 53 | ❌ | ~1 | ⚠️ | [status-app](https://github.com/status-im/status-app) | ✅ | <img src="/chains/eth.svg" width="16" title="EVM"> | 📱💻 | ✅ | ✅ MPL-2 | ⚠️ Waku | ❓ None | 🟢 Status | ❌ | ⚠️ | EOA | ✅ Basic | ✅ | Privacy/Messaging | ⚪ |
 | [**imToken**](https://token.im/) | 52 | ❌ | ~1 | ✅ | [token-core](https://github.com/consenlabs/token-core-monorepo) | ✅ | <img src="/chains/eth.svg" width="16" title="EVM"><img src="/chains/btc.svg" width="16" title="Bitcoin"><img src="/chains/cosmos.svg" width="16" title="Cosmos"><img src="/chains/ton.png" width="16" title="TON">⁹ | 📱 | ✅ | ⚠️ Apache | ❌ Closed | ⚠️ 2018 | 🟡 VC | ❌ | ⚠️ | EOA | ✅ Basic | ⚠️ | Multi-chain | ⚪ |
 | [**Taho**](https://taho.xyz/) | 50 | ❌ | 0 | ✅ | [extension](https://github.com/tahowallet/extension) | ✅ | <img src="/chains/eth.svg" width="16" title="EVM"> | 🌐 | ✅ | ✅ GPL-3 | ⚠️ Alchemy | ❓ None | 🔴 Grants | ❌ | ⚠️ | EOA | ✅ Basic | ✅ | Community | ⚪ |
-| [**Mt Pelerin (Bridge Wallet)**](https://www.mtpelerin.com/) *(partial data)* | 49 | ✅ | ? | TBD | Private | 🔒 | <img src="/chains/eth.svg" width="16" title="EVM"><img src="/chains/btc.svg" width="16" title="Bitcoin"><img src="/chains/tezos.svg" width="16" title="Tezos">¹² | 📱🌐 | TBD | ❌ Prop | TBD | 🐛 Immunefi | 🟢 Self | ⚠️ | TBD | EOA | ✅ Basic | TBD | Unverified: WalletBeat-sourced fields only | ⚪ |
-| [**Kohaku**](https://github.com/ethereum/kohaku-extension)∆ | 48 | ❌ | 0 | ✅ | [kohaku-extension](https://github.com/ethereum/kohaku-extension) | ❌ | <img src="/chains/eth.svg" width="16" title="EVM"> | 🌐 | ✅ | ✅ GPL-3 | ❌ Closed | ❓ Fork | 🟡 EF | ✅ | ✅ | 7702+4337 | ✅ Basic | ✅ | Experimental | 🔴 |
-| [**PillarX**](https://pillarx.app/) *(partial data)* | 48 | ✅ | ? | TBD | [x](https://github.com/pillarwallet/x) | ✅ | <img src="/chains/eth.svg" width="16" title="EVM"> | 📱🌐 | TBD | ✅ MIT | TBD | ❓ None | 🔴 Unknown | TBD | TBD | EOA+7702 | TBD | TBD | Closing 8 Feb 2027; unverified: WalletBeat-sourced fields only | ⚪ |
+| [**Mt Pelerin (Bridge Wallet)**](https://www.mtpelerin.com/) *(partial data)* | 49 | ✅ | ? | TBD | Private | 🔒 | <img src="/chains/eth.svg" width="16" title="EVM"><img src="/chains/btc.svg" width="16" title="Bitcoin"><img src="/chains/tezos.svg" width="16" title="Tezos">¹² | 📱🌐 | TBD | ❌ Prop | TBD | 🐛 Immunefi | 🟢 Self | ⚠️ | TBD | EOA | ✅ Basic | ❌ | Unverified: WalletBeat-sourced fields only | ⚪ |
+| [**Kohaku**](https://github.com/ethereum/kohaku-extension)∆ | 48 | ❌ | 0 | ✅ | [kohaku-extension](https://github.com/ethereum/kohaku-extension) | ❌ | <img src="/chains/eth.svg" width="16" title="EVM">¹⁵ | 🌐 | ✅ | ✅ GPL-3 | ❌ Closed | ❓ Fork | 🟡 EF | ✅ | ✅ | 7702+4337 | ✅ Basic | ✅ | Experimental | 🔴 |
+| [**PillarX**](https://pillarx.app/) *(partial data)* | 48 | ✅ | ? | TBD | [x](https://github.com/pillarwallet/x) | ✅ | <img src="/chains/eth.svg" width="16" title="EVM"> | 📱🌐 | TBD | ✅ MIT | TBD | ❓ None | 🔴 Unknown | TBD | TBD | EOA+7702 | TBD | ❌ | Closing 8 Feb 2027; unverified: WalletBeat-sourced fields only | ⚪ |
 | [**Gem Wallet**](https://gemwallet.com/) *(partial data)* | 47 | ❌ | ? | TBD | [wallet](https://github.com/gemwalletcom/wallet) | ✅ | Multi-chain | 📱 | TBD | ✅ GPL-3 | TBD | ✅ CertiK + Cure53 2026 | 🟢 Self | ⚠️ | ✅ | EOA | ✅ Basic | ❌ | Unverified: WalletBeat-sourced fields only | ⚪ |
-| [**Bitget Wallet**](https://web3.bitget.com/) *(partial data)* | 44 | ✅ | ? | TBD | Private | 🔒 | <img src="/chains/eth.svg" width="16" title="EVM"><img src="/chains/btc.svg" width="16" title="Bitcoin">¹¹ | 📱🌐 | TBD | ❌ Prop | TBD | 🐛 Bugrap | 🔴 Unknown | TBD | ✅ | EOA | TBD | TBD | Unverified: WalletBeat-sourced fields only | ⚪ |
+| [**Bitget Wallet**](https://web3.bitget.com/) *(partial data)* | 45 | ✅ | ? | TBD | Private | 🔒 | <img src="/chains/eth.svg" width="16" title="EVM"><img src="/chains/btc.svg" width="16" title="Bitcoin">¹¹ | 📱🌐 | TBD | ❌ Prop | TBD | 🐛 Bugrap | 🔴 Unknown | TBD | ✅ | EOA | TBD | ⚠️ | Unverified: WalletBeat-sourced fields only | ⚪ |
 | [**Wigwam**](https://wigwam.app/) | 44 | ❌ | ~2 | ✅ | [wigwam](https://github.com/jettertech/wigwam) | ⚠️ | <img src="/chains/eth.svg" width="16" title="EVM"> | 🌐 | ✅ | ✅ MPL-2 | ❌ Closed | ❓ None | 🔴 Unknown | ❌ | ⚠️ | EOA | ❌ None | ✅ | Stability | ⚪ |
 | [**Zeus**](https://github.com/greekfetacheese/zeus) *(partial data)* | 42 | ❌ | ? | TBD | [zeus](https://github.com/greekfetacheese/zeus) | ✅ | <img src="/chains/eth.svg" width="16" title="EVM"> | 💻 | TBD | ✅ MIT | TBD | ❓ None | 🟢 Self | ✅ | ⚠️ | EOA | TBD | TBD | Unverified: WalletBeat-sourced fields only | ⚪ |
 | [**Frame**](https://frame.sh/) | 41 | ❌ | ~1 | ✅ | [frame](https://github.com/floating/frame) | ❌ | <img src="/chains/eth.svg" width="16" title="EVM"> | 💻⚡ | ✅ | ✅ GPL-3 | ✅ None | ❓ None | 🔴 Donate | ✅ | ⚠️ | EOA | ❌ None | ✅ | ~~Desktop~~ | 🔴 |
+| [**1inch**](https://1inch.com/wallet/) | 38 | ❌ | ? | ⚠️ | Private | 🔒 | <img src="/chains/eth.svg" width="16" title="EVM"><img src="/chains/sol.svg" width="16" title="Solana"> | 📱 | ✅ | ❌ Prop | ⚠️ DEX API | ❓ Priv | 🟢 Token | ❌ | ✅ | EOA | ✅ Basic | ✅ | DeFi | ⚪ |
 | [**Argent**](https://www.ready.co/ready-x) | 38 | ⚠️ | ~1 | ✅ | [argent-x](https://github.com/argentlabs/argent-x) | ❌ | <img src="/chains/eth.svg" width="16" title="EVM"><img src="/chains/starknet.svg" width="16" title="Starknet"> | 📱🌐⁂ | ✅ | ⚠️ Src-Avail | ❌ Closed | ❓ None | 🔴 VC | ❌ | ⚠️ | 4337 | ❌ None | ✅ | ~~Starknet~~ (now Ready) | 🔴 |
-| [**1inch**](https://1inch.com/wallet/) | 37 | ❌ | ? | ⚠️ | Private | 🔒 | <img src="/chains/eth.svg" width="16" title="EVM"><img src="/chains/sol.svg" width="16" title="Solana"> | 📱 | ✅ | ❌ Prop | ⚠️ DEX API | ❓ Priv | 🟢 Token | ❌ | ✅ | EOA | ❌ None | ✅ | DeFi | ⚪ |
 | [**Exodus**](https://www.exodus.com/) | 30 | ❌ | ? | ❌ | Private | 🔒 | <img src="/chains/eth.svg" width="16" title="EVM"><img src="/chains/btc.svg" width="16" title="Bitcoin"><img src="/chains/sol.svg" width="16" title="Solana"><img src="/chains/xrp.svg" width="16" title="XRP">⁷ | 📱💻 | ❌ | ❌ Prop | ❌ Closed | ❓ Priv | 🟢 PublicCo | ❌ | ⚠️ | EOA | ❌ None | ✅ | Multi-asset desktop | ⚪ |
 | [**Daimo**](https://daimo.com/) | 29 | ❌ | ~2 | ❌ | [daimo](https://github.com/daimo-eth/daimo) | ❌ | <img src="/chains/eth.svg" width="16" title="EVM"> | 📱 | ❌ | ✅ GPL-3 | ❌ Closed | ✅ 2023 | 🟡 VC | ❌ | ⚠️ | 4337 | ✅ Basic | ❌ | ~~Payments~~ (discontinued) | 🔴 |
-| [**Block**](https://github.com/block-wallet/extension) | 27 | ❌ | ~2 | ✅ | [extension](https://github.com/block-wallet/extension) | ❌ | <img src="/chains/eth.svg" width="16" title="EVM"> | 🌐 | ✅ | ⚠️ Src-Avail | ❌ Closed | ❓ None | 🔴 Unknown | ❌ | ⚠️ | EOA | ❌ None | ✅ | ~~Stability~~ (shut down) | 🔴 |
+| [**Block**](https://github.com/block-wallet/extension) | 28 | ❌ | ~2 | ✅ | [extension](https://github.com/block-wallet/extension) | ❌ | <img src="/chains/eth.svg" width="16" title="EVM"> | 🌐 | ✅ | ⚠️ Src-Avail | ❌ Closed | ❓ None | 🔴 Unknown | ❌ | ⚠️ | EOA | ✅ Basic | ✅ | ~~Stability~~ (shut down) | 🔴 |
+| [**Ownbit**](https://ownbit.io/en/) *(partial data)* | 24 | ❌ | ? | TBD | Private | 🔒 | <img src="/chains/eth.svg" width="16" title="EVM"><img src="/chains/btc.svg" width="16" title="Bitcoin"><img src="/chains/sol.svg" width="16" title="Solana"><img src="/chains/tron.svg" width="16" title="Tron">¹⁶ | 📱 | TBD | ❌ Prop | ❌ Closed | ❓ None | 🔴 Unknown | TBD | TBD | TBD | ✅ Basic | ✅ | Mobile cold storage / MultiSig | ⚪ |
 | [**NuFi**](https://nu.fi/) *(partial data)* | 23 | ❌ | ? | TBD | [nufi](https://github.com/nufi-official/nufi) | ❌ | <img src="/chains/eth.svg" width="16" title="EVM"><img src="/chains/btc.svg" width="16" title="Bitcoin"><img src="/chains/sol.svg" width="16" title="Solana"><img src="/chains/cardano.svg" width="16" title="Cardano">¹⁰ | 🌐 | TBD | ❌ Prop | TBD | ❓ None | 🟢 Self | TBD | TBD | EOA+7702 | TBD | ✅ | Unverified: WalletBeat-sourced fields only | 🔴 |
-| [**Ownbit**](https://ownbit.io/en/) *(partial data)* | 20 | ❌ | ? | TBD | Private | 🔒 | Multi-chain | 📱 | TBD | ❌ Prop | ❌ Closed | ❓ None | 🔴 Unknown | TBD | TBD | TBD | TBD | ✅ | Mobile cold storage / MultiSig | ⚪ |
 
 > **Scoring note:** `Score` and `Rec` come from the columns above (methodology `2026-04-visible-columns-v3`). One exception is Coinbase's status, set by hand.
 
@@ -57,7 +57,6 @@
 - ✅ Transaction simulation + scam detection
 - ✅ Full marks on developer safety/control
 - ⚠️ EVM-focused
-- ⚠️ ENS import only (no direct .eth send)
 
 **MetaMask (87)**
 - ✅ Broadest compatibility across production dApps
@@ -65,9 +64,9 @@
 - ⚠️ Higher release churn than peers
 - ⚠️ Partial source / provider dependence
 
-**Safe (77)**
+**Safe (75)**
 - ✅ Best fit for treasury, DAO, and multi-sig flows
-- ✅ Open services and strong account-abstraction support
+- ✅ Self-hostable services (newer backend code is source-available, FSL-1.1) and strong account-abstraction support
 - ❌ No browser extension, so it misses the mobile + extension core requirement
 
 **Trust (82)**
@@ -85,13 +84,17 @@
 | ³ | Enkrypt | <img src="/chains/kadena.svg" width="14"> Kadena, Massa |
 | ⁴ | Ledger Live | <img src="/chains/xrp.svg" width="14"> XRP, <img src="/chains/stellar.svg" width="14"> Stellar, <img src="/chains/tezos.svg" width="14"> Tezos, <img src="/chains/cardano.svg" width="14"> Cardano |
 | ⁵ | MetaMask | <img src="/chains/tron.svg" width="14"> TRON (Jan 2026), <img src="/chains/cosmos.svg" width="14"> Cosmos, <img src="/chains/cardano.svg" width="14"> Cardano, <img src="/chains/xrp.svg" width="14"> XRP, <img src="/chains/starknet.svg" width="14"> Starknet |
-| ⁶ | Phantom | Limited EVM support (Ethereum, Base, Polygon only - not all EVM chains); also supports HyperEVM. Bitcoin support uses Native Segwit/Taproot. |
+| ⁶ | Phantom | Limited EVM support (Ethereum, Base, Polygon, BNB Chain, Arc, Robinhood Chain and HyperEVM only - not all EVM chains). Bitcoin support uses Native Segwit/Taproot. |
 | ⁷ | Exodus | Supports many additional non-EVM assets (for example <img src="/chains/xrp.svg" width="14"> XRP and <img src="/chains/cardano.svg" width="14"> Cardano), but does not expose custom testnet/RPC workflows. |
-| ⁸ | Brave | <img src="/chains/cardano.svg" width="14"> Cardano (desktop), Zcash, Filecoin |
+| ⁸ | Brave | <img src="/chains/cardano.svg" width="14"> Cardano (desktop), Zcash, Filecoin, Polkadot |
 | ⁹ | imToken | <img src="/chains/ton.png" width="14"> TON, <img src="/chains/tron.svg" width="14"> Tron |
 | ¹⁰ | NuFi | <img src="/chains/cardano.svg" width="14"> Cardano, Flow |
 | ¹¹ | Bitget Wallet | 130+ blockchains per its store listing (full list not checked) |
 | ¹² | Mt Pelerin (Bridge Wallet) | <img src="/chains/tezos.svg" width="14"> Tezos, Lightning |
+| ¹³ | MEW | Bitcoin and Solana in MEW Mobile only |
+| ¹⁴ | Zerion | <img src="/chains/tron.svg" width="14" title="Tron"> Tron in the iOS app only |
+| ¹⁵ | Kohaku | Sepolia testnet only; no mainnet yet |
+| ¹⁶ | Ownbit | <img src="/chains/ton.png" width="14" title="TON"> TON, <img src="/chains/xrp.svg" width="14" title="XRP"> XRP and other chains in Ownbit's supported-chains list |
 
 ### Legend
 
@@ -135,7 +138,7 @@
 **API Openness (NEW):**
 | Symbol | Meaning |
 |--------|---------|
-| ✅ Open | Backend services are open source AND self-hostable (e.g., Safe has 8+ open services) |
+| ✅ Open | Backend services are open source AND self-hostable |
 | 🌐 Public | APIs publicly accessible without auth, but code is proprietary (e.g., Rabby/DeBank API) |
 | ⚠️ Partial/Provider | Uses third-party providers (Infura, Alchemy) or has partial open APIs |
 | ❌ Closed | Proprietary backend APIs, no public access |
@@ -163,7 +166,7 @@
 
 ## Quick Summary
 
-> **TL;DR:** Use **Rabby** (86) as the default EVM development wallet. Use **MetaMask** (87) for compatibility coverage, **Safe** (77) for treasury, multi-sig and AA flows, and **Trust** (82) for the broadest chain reach. Only wallets with ✅ in the "Core" column cover both mobile and browser-extension testing.
+> **TL;DR:** Use **Rabby** (86) as the default EVM development wallet. Use **MetaMask** (87) for compatibility coverage, **Safe** (75) for treasury, multi-sig and AA flows, and **Trust** (82) for the broadest chain reach. Only wallets with ✅ in the "Core" column cover both mobile and browser-extension testing.
 
 **Data Sources:** weekly GitHub/API refreshes, [WalletBeat](https://walletbeat.fyi), official wallet docs, and the generated table sync script.
 

@@ -79,15 +79,15 @@ describe('card lifecycle clock', () => {
 });
 
 describe('real catalog after the 2026-12-11 audit', () => {
-  it('has 70 rows, the audited scores, and 64 cards in the band pool', () => {
+  it('has 70 rows, the audited scores, and 63 cards in the band pool', () => {
     const { processedRows } = cardsAt(new Date('2026-12-11T00:00:00Z'));
     expect(processedRows.length).toBe(70);
     const byName = Object.fromEntries(processedRows.map((r: { name: string; score: number }) => [r.name, r]));
-    expect([byName['EtherFi Cash'], byName['Wayex (AU)'], byName['Reap'], byName['Wayex (USD)'], byName['Gnosis Pay']].map((r) => r.score)).toEqual([80, 61, 60, 59, 58]);
+    expect([byName['EtherFi Cash'], byName['Wayex (AU)'], byName['Reap'], byName['Wayex (USD)'], byName['Gnosis Pay']].map((r) => r.score)).toEqual([78, 61, 60, 59, 58]);
     expect(byName['EtherFi Cash'].scoreInfo.recommendation).toBe('recommended');
     expect(byName['Gnosis Pay'].scoreInfo.recommendation).toBe('avoid');
     const pool = processedRows.filter((r: { scoreInfo: { signals: { status: string; closedSignup?: boolean } } }) => r.scoreInfo.signals.status !== 'inactive' && !r.scoreInfo.signals.closedSignup);
-    expect(pool.length).toBe(64);
+    expect(pool.length).toBe(63); // MEXC Global Card discontinued 2026-11-18
   });
   it('matches the 7f06b22 baseline except the audited rows, the fee-parsing score corrections and the Coinbase band move', async () => {
     const cwd = vi.spyOn(process, 'cwd').mockReturnValue(path.join(root, 'frontend'));
@@ -143,11 +143,25 @@ describe('real catalog after the 2026-12-11 audit', () => {
       'deblock': { score: 47, rec: 'avoid', est: { kind: 'uncomputable',  reason: 'Annual fee is TBD or not in USD' } },
       'ready-card': { score: 70, rec: 'recommended', est: { kind: 'range',  best: 0,  conservative: 0,  minRateUnstated: false,  oneOffExcluded: false } },
     };
+    // Vendor re-verification 2026-12-25.
+    const factCheck1225: Record<string, { score: number; rec: string; est?: unknown }> = {
+      'amp-pay-black-card': { score: 70, rec: 'recommended', est: { kind: 'uncomputable', reason: 'Cashback is TBD or not a plain rate'} },
+      'hi-card': { score: 62, rec: 'situational', est: { kind: 'range', best: 0, conservative: 0, minRateUnstated: false, oneOffExcluded: false} },
+      'ledger-cl-card': { score: 68, rec: 'recommended', est: { kind: 'uncomputable', reason: 'FX fee is TBD or not a plain rate'} },
+      'mexc-global-card': { score: 30, rec: 'avoid', est: { kind: 'none', reason: 'Discontinued'} },
+      'nexo-card': { score: 70, rec: 'recommended', est: { kind: 'range', best: 235, conservative: 0, minRateUnstated: false, oneOffExcluded: false} },
+      'redotpay': { score: 69, rec: 'recommended', est: { kind: 'uncomputable', reason: 'Cashback is TBD or not a plain rate'} },
+      'solid': { score: 70, rec: 'recommended', est: { kind: 'uncomputable', reason: 'FX fee is TBD or not a plain rate'} },
+      'tangem-pay': { score: 53, rec: 'avoid', est: { kind: 'uncomputable', reason: 'FX fee is TBD or not a plain rate'} },
+      'thorwallet': { score: 71, rec: 'recommended', est: { kind: 'uncomputable', reason: 'Cashback applies to a card tier that has not launched'} },
+      'fold-card': { score: 66, rec: 'situational', est: { kind: 'uncomputable', reason: 'Cashback caps or tier requirements are incomplete'} },
+      'kolo': { score: 60, rec: 'avoid', est: { kind: 'uncomputable', reason: 'Annual fee is TBD or not in USD'} },
+    };
     const bandMoves: Record<string, string> = { 'coinbase-card': 'situational', 'bitpay-card': 'avoid' };
     for (const old of baseline) {
       if (audited.has(old.id)) continue;
       const now = cards.find((c) => c.id === old.id)!;
-      const expected = factCheck1224[old.id] ?? scoringUpdates[old.id];
+      const expected = factCheck1225[old.id] ?? factCheck1224[old.id] ?? scoringUpdates[old.id];
       expect(now.score, old.id).toBe(expected?.score ?? old.score);
       // PR #267 pairs MetaMask's annual fee with its matching reward tier; new users now only get the free 1% virtual card.
       // Rows whose short cells omitted documented conditions are uncomputable.

@@ -167,14 +167,14 @@ describe('minimum rate disclosure', () => {
 });
 
 describe('real CRYPTO_CARDS.md cells', () => {
-  it('keeps 12 estimates at the default inputs (incomplete caps, tiers or category rates are not computed)', async () => {
+  it('keeps 13 estimates at the default inputs (incomplete caps, tiers or category rates are not computed)', async () => {
     const cwd = vi.spyOn(process, 'cwd').mockReturnValue(path.resolve(__dirname, '../frontend'));
     const { parseCryptoCards } = await import('../frontend/src/lib/wallet-data');
     cwd.mockRestore();
     const cards = parseCryptoCards(new Date('2026-12-11T00:00:00Z'));
     const input = { monthlySpend: 1000, foreignSharePct: 20 };
     const count = cards.filter(card => estimateEarnings(card, input).kind === 'range').length;
-    expect(count).toBe(12);
+    expect(count).toBe(13); // Hi Card: rewards suspended, a plain 0% since 2026-12-25
     for (const id of ['ethena-pay', 'bleap', 'plasma-one', 'bitget-wallet-card', 'kraken-card', 'plutus-card', 'binance-card', 'lava-card']) {
       expect(estimateEarnings(cards.find(c => c.id === id)!, input).kind, id).toBe('uncomputable');
     }

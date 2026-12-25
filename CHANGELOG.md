@@ -4,6 +4,8 @@ Status changes, recommendation changes, data corrections and docs changes. Newes
 
 ## 2026-12-25
 
+- **Vendor re-verification, cards.** MEXC Global Card marked discontinued (ended 2026-11-18), 72 -> 30. Hi Card rewards shown as suspended; Binance Card rewards BNB -> BRL. Amp Pay Black Card status, fees and issuer link filled from getamppay.com, 56 -> 70 (cashback stays TBD). Ledger CL annual fee filled as $0, 58 -> 68 (FX stays TBD). EtherFi Core FX now 1-1.5% non-USD, 80 -> 78. ThorWallet 74 -> 71, Nexo and Solid 67 -> 70, Tangem Pay 50 -> 53; Tuyo, Meow and Solayer cells updated. Bands moved for Fold and Kolo.
+- **Vendor re-verification, software wallets.** ENS sends now Basic for Rabby, Ledger Live, 1inch, Block and Ownbit. Safe API Open -> Partial (FSL-1.1 backend code), 77 -> 75. Chains added for Brave, MEW, Zerion, Phantom and Ownbit; Zerion API Partial; hardware support filled for Mt Pelerin, PillarX and Bitget Wallet.
 - **Chain breadth scoring.** Footnote marks no longer count as a chain family; rows whose footnote names a further non-EVM family now show one in the cell. Phantom 64 -> 63 (its footnote names only EVM networks).
 - **QR payments re-check.** CoinGate settlement time changed from "Same day" to weekly automatic on Standard (coingate.com/pricing, read 2026-12-25); Binance Pay and Alchemy Pay pages were not readable; scores unchanged.
 - **MetaMask Card** Rewards changed from Multi to mUSD after reading metamask.com/card on 2026-12-25; score 81 to 74, stays 🟢.

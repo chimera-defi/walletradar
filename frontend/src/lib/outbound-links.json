@@ -60,6 +60,7 @@
   "gate.com": { "vendor": "Gate", "link": null },
   "gemini.com": { "vendor": "Gemini", "link": null },
   "gemwallet.com": { "vendor": "Gem Wallet", "link": null },
+  "getamppay.com": { "vendor": "Amp Pay", "link": null },
   "getarculus.com": { "vendor": "Arculus", "link": null },
   "getrizon.com": { "vendor": "Rizon", "link": null },
   "github.com/block-wallet/extension": { "vendor": "Block Wallet", "link": null },
