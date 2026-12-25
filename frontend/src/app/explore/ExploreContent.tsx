@@ -33,6 +33,7 @@ import {
   parseFilterState,
   parseSearchParam,
   parseSortState,
+  resolveFilterState,
   serializeFilterState,
   serializeSortState,
   type ExploreTab,
@@ -284,9 +285,9 @@ export function ExploreContent({
       cards: parseFilterState(searchParams.get(FILTER_PARAM_KEYS.cards)),
       ramps: parseFilterState(searchParams.get(FILTER_PARAM_KEYS.ramps)),
     };
-    const sharedSearch = Object.values(parsed).some(Boolean) ? '' : searchParam;
+    const hasAnyFilterParam = Object.values(parsed).some(Boolean);
     const nextFilters = (tab: TabType) =>
-      parsed[tab] ?? (tab === activeTab && sharedSearch ? { ...initialFilterState, search: sharedSearch } : initialFilterState);
+      resolveFilterState(tab, searchParams.get(FILTER_PARAM_KEYS[tab]), activeTab, searchParam, hasAnyFilterParam);
 
     setSoftwareFilters((prev) => (equalFilterStates(prev, nextFilters('software')) ? prev : nextFilters('software')));
     setHardwareFilters((prev) => (equalFilterStates(prev, nextFilters('hardware')) ? prev : nextFilters('hardware')));
@@ -586,15 +587,14 @@ export function ExploreContent({
   const rampsTabCount = formatTabCount(filteredRamps.length, ramps.length);
 
   const pushTabState = useCallback(
-    (tab: TabType, filters: FilterState, sort: SortState, nextViewMode?: ViewMode) => {
+    (tab: TabType, filters: FilterState, sort: SortState) => {
       const canonicalFilters = normalizeFilterState(filters);
       const canonicalSort = normalizeSortState(sort, tab);
 
       updateUrlParams((params) => {
         params.set('tab', tab);
 
-        const resolvedViewMode = nextViewMode || viewMode;
-        if (resolvedViewMode !== 'grid') params.set('view', resolvedViewMode);
+        if (viewMode !== 'grid') params.set('view', viewMode);
         else params.delete('view');
 
         const serializedFilters = serializeFilterState(canonicalFilters);
@@ -615,43 +615,38 @@ export function ExploreContent({
 
   const applyPreset = useCallback((preset: PresetConfig) => {
     const nextFilters = normalizeFilterState({ ...initialFilterState, ...preset.filters });
-    const nextViewMode = preset.viewMode || viewMode;
 
     switch (activeTab) {
       case 'software': {
         const nextSort = normalizeSortState(preset.sort || DEFAULT_SORTS.software, 'software');
         setSoftwareFilters(nextFilters);
         setSoftwareSort(nextSort);
-        pushTabState('software', nextFilters, nextSort, nextViewMode);
+        pushTabState('software', nextFilters, nextSort);
         break;
       }
       case 'hardware': {
         const nextSort = normalizeSortState(preset.sort || DEFAULT_SORTS.hardware, 'hardware');
         setHardwareFilters(nextFilters);
         setHardwareSort(nextSort);
-        pushTabState('hardware', nextFilters, nextSort, nextViewMode);
+        pushTabState('hardware', nextFilters, nextSort);
         break;
       }
       case 'cards': {
         const nextSort = normalizeSortState(preset.sort || DEFAULT_SORTS.cards, 'cards');
         setCardFilters(nextFilters);
         setCardSort(nextSort);
-        pushTabState('cards', nextFilters, nextSort, nextViewMode);
+        pushTabState('cards', nextFilters, nextSort);
         break;
       }
       case 'ramps': {
         const nextSort = normalizeSortState(preset.sort || DEFAULT_SORTS.ramps, 'ramps');
         setRampFilters(nextFilters);
         setRampSort(nextSort);
-        pushTabState('ramps', nextFilters, nextSort, nextViewMode);
+        pushTabState('ramps', nextFilters, nextSort);
         break;
       }
     }
-
-    if (preset.viewMode) {
-      setViewMode(preset.viewMode);
-    }
-  }, [activeTab, pushTabState, setViewMode, viewMode]);
+  }, [activeTab, pushTabState]);
 
   const resetActiveTab = useCallback(() => {
     switch (activeTab) {

@@ -27,7 +27,6 @@ const TABLE_CONFIGS = [
     file: path.join(TABLES, 'SOFTWARE_WALLETS.md'),
     header: '| Wallet | Score | Core | Rel/Mo | RPC | GitHub | Active | Chains | Devices | Testnets | License | API | Audits | Funding | Tx Sim | Scam | Account | ENS/Naming | HW | Best For | Rec |',
     compute: computeSoftwareScore,
-    formatScore: (scoreInfo) => String(scoreInfo.score),
     updateCells: (cells, scoreInfo) => {
       cells[1] = String(scoreInfo.score);
       cells[20] = recommendationEmoji(scoreInfo.recommendation);
@@ -39,7 +38,6 @@ const TABLE_CONFIGS = [
     file: path.join(TABLES, 'HARDWARE_WALLETS.md'),
     header: '| Wallet | Score | GitHub | Air-Gap | Open Source | Secure Elem | Display | Price | Conn | Activity | Founded | Funding | Rec |',
     compute: computeHardwareScore,
-    formatScore: (scoreInfo) => String(scoreInfo.score),
     updateCells: (cells, scoreInfo) => {
       cells[1] = String(scoreInfo.score);
       cells[12] = recommendationEmoji(scoreInfo.recommendation);
@@ -57,7 +55,6 @@ const TABLE_CONFIGS = [
       '| Card | Score | Type | Custody | Biz | Region | Cash Back | Annual Fee | FX Fee | Rewards | Status | Best For |',
     ],
     compute: computeCardScore,
-    formatScore: (scoreInfo) => String(scoreInfo.score),
     updateCells: (cells, scoreInfo) => {
       while (cells.length < 13) cells.push('');
       cells[1] = String(scoreInfo.score);
@@ -74,7 +71,6 @@ const TABLE_CONFIGS = [
       '| Provider | Score | Type | On-Ramp | Off-Ramp | Coverage | Fee Model | Min Fee | Dev UX | Status | Founded | Funding | Best For |',
     ],
     compute: computeRampScore,
-    formatScore: (scoreInfo) => String(scoreInfo.score),
     updateCells: (cells, scoreInfo) => {
       while (cells.length < 14) cells.push('');
       cells[1] = String(scoreInfo.score);

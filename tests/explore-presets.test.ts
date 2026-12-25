@@ -18,7 +18,7 @@ const SORT_FIELDS_BY_TAB: Readonly<Record<string, ReadonlySet<string>>> = {
 };
 
 describe('QUICK_PRESETS', () => {
-  it('every tab has well-formed presets (shape, valid sort/viewMode, sane filter ranges)', () => {
+  it('every tab has well-formed presets (shape, valid sort, sane filter ranges)', () => {
     for (const tab of EXPECTED_TABS) {
       expect(QUICK_PRESETS[tab].length, tab).toBeGreaterThan(0);
       for (const preset of QUICK_PRESETS[tab] as PresetConfig[]) {
@@ -31,7 +31,6 @@ describe('QUICK_PRESETS', () => {
           expect(SORT_FIELDS_BY_TAB[tab].has(preset.sort.field), `${tab}/${preset.id} sort`).toBe(true);
           expect(['asc', 'desc']).toContain(preset.sort.direction);
         }
-        if (preset.viewMode !== undefined) expect(['grid', 'table']).toContain(preset.viewMode);
         const { minScore, priceMin, priceMax } = preset.filters;
         if (minScore !== undefined) {
           expect(minScore).toBeGreaterThanOrEqual(0);
