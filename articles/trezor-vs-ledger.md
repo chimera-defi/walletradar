@@ -2,7 +2,7 @@
 title: "Trezor vs Ledger: Which Hardware Wallet is Safer in 2026?"
 description: "Compare Trezor Safe 7 (78) vs Ledger models (51-59). Security model, transparency, and recovery risks based on Wallet Radar scores."
 category: comparison
-lastUpdated: "2026-12-05"
+lastUpdated: "2026-12-24"
 author: "Wallet Radar"
 wallets: ["Trezor", "Ledger"]
 tags: ["comparison", "hardware-wallets", "security"]

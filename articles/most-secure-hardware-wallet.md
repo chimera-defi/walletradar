@@ -2,7 +2,7 @@
 title: "Most Secure Hardware Wallet in 2026: Top 3 Cold-Storage Picks"
 description: "Compare Trezor Safe 7, ColdCard Mk5, and Keystone 3 Pro for long-term crypto storage, with air-gap, secure elements, and open source firmware."
 category: guide
-lastUpdated: "2026-12-05"
+lastUpdated: "2026-12-24"
 author: "Wallet Radar"
 wallets: ["Trezor Safe 7", "ColdCard Mk5", "Keystone 3 Pro"]
 tags: ["hardware-wallet", "security", "cold-storage", "bitcoin"]
@@ -328,4 +328,4 @@ Storage: Geographic distribution + fireproof safes
 - [Hardware Wallet Setup Guide](/articles/wallet-setup-guide) - First-time setup
 
 **Data Sources:** GitHub REST API (Oct 2026), Official manufacturer specifications, Security audit reports
-**Last Updated:** December 5, 2026
+**Last Updated:** December 24, 2026

@@ -2,7 +2,7 @@
 title: "How Wallet Radar Works: Data, Scores and How to Read Them"
 description: "Where Wallet Radar data comes from, how the 0-100 scores are computed (with one wallet recomputed by the script), and how to read the tables, filters and compare view."
 category: guide
-lastUpdated: "2026-12-05"
+lastUpdated: "2026-12-24"
 author: "Wallet Radar"
 tags: ["methodology", "scoring", "data-sources", "guide"]
 ---
