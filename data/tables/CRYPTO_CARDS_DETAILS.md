@@ -553,7 +553,7 @@ The Shakepay Card is a Bitcoin rewards prepaid Visa card available in Canada.
 - No credit checks ✅ Verified
 
 **Rewards Structure:**
-- Up to 1.5% cash back in Bitcoin ✅ Verified
+- 0.5-1.5% cash back in Bitcoin ✅ Verified
 - Rewards paid in BTC
 - Automatically settled to bitcoin balance in Shakepay account
 
@@ -594,7 +594,7 @@ The BitPay Card was a prepaid debit card for spending Bitcoin, formerly availabl
 - Prepaid card
 
 **Rewards Structure:**
-- No cash back rewards
+- 1% cash back (historical; terms unverified)
 - Focus on Bitcoin spending utility
 
 **Fees:**
@@ -612,7 +612,7 @@ The BitPay Card was a prepaid debit card for spending Bitcoin, formerly availabl
 
 **Limitations:**
 - US only
-- No rewards program
+- Discontinued; historical reward terms unverified
 - Prepaid card (no credit building)
 
 ---
@@ -714,11 +714,11 @@ The separate USD program is a custodial prepaid Visa issued by Lead Bank with Br
 
 ### EtherFi Cash
 
-EtherFi Cash is a self-custody spend-path credit card with business support. Its score is 80 on Core terms, below Ethena Pay and Wirex Card at 86, OKX Card at 84 and Bleap at 83. Eligibility is restricted by jurisdiction; US personal accounts have state limits. [Retail eligibility](https://help.ether.fi/en/articles/758780-in-which-countries-is-the-ether-fi-card-available) · [Business eligibility](https://help.ether.fi/en/articles/909315-in-which-countries-are-business-accounts-available) · [Cash product](https://etherfi.gitbook.io/etherfi/products/cash.md).
+EtherFi Cash is a self-custody spend-path credit card with business support. Its score is 78 on Core terms, below Ethena Pay and Wirex Card at 86, OKX Card at 84 and Bleap at 83. Eligibility is restricted by jurisdiction; US personal accounts have state limits. [Retail eligibility](https://help.ether.fi/en/articles/758780-in-which-countries-is-the-ether-fi-card-available) · [Business eligibility](https://help.ether.fi/en/articles/909315-in-which-countries-are-business-accounts-available) · [Cash product](https://etherfi.gitbook.io/etherfi/products/cash.md).
 
 Core standard spend earns 3% on the first US$2,000 monthly, 1% on the next $1,000 and 0.5% thereafter. EUR/CHF purchases use US$800 and $1,500 equivalent bands, then 0.1%; one progressive monthly counter applies and merchant currency determines the rate. Cashback is claimable in ETHFI. Business terms differ. Core rates change for new members on 2027-01-08 and existing members on 2027-02-08. [Cashback schedule](https://help.ether.fi/en/articles/262374-how-does-cashback-work).
 
-Core has no recurring fee. Added FX markup is 0.5% when applicable outside USD/EUR; underlying conversion rates still apply. Core virtual issuance costs $10 per card, including the first, in Argentina, Bangladesh, Bolivia, Colombia, Ecuador, Malaysia, Mexico, Nigeria, Peru, Philippines, South Africa and Thailand. Optional paid upgrades and other tiers have different terms. [Membership](https://help.ether.fi/en/articles/303625-how-do-membership-levels-work) · [FX](https://help.ether.fi/en/articles/304414-what-s-the-foreign-exchange-fx-rate-used-on-cash-transactions) · [Issuance](https://help.ether.fi/en/articles/833743-why-is-there-a-10-fee-for-my-virtual-cash-card).
+Core has no recurring fee. On non-USD purchases Core FX is 1-1.5% under the international cardholder agreement (1% base plus up to 0.5%; US rate not stated); the FX help page lists a 0.5% added fee outside USD/EUR. Core virtual issuance costs $10 per card, including the first, in Argentina, Bangladesh, Bolivia, Colombia, Ecuador, Malaysia, Mexico, Nigeria, Peru, Philippines, South Africa and Thailand. Optional paid upgrades and other tiers have different terms. [Membership](https://help.ether.fi/en/articles/303625-how-do-membership-levels-work) · [FX](https://help.ether.fi/en/articles/304414-what-s-the-foreign-exchange-fx-rate-used-on-cash-transactions) · [Issuance](https://help.ether.fi/en/articles/833743-why-is-there-a-10-fee-for-my-virtual-cash-card).
 
 ---
 
@@ -989,7 +989,7 @@ ThorWallet offers Mastercard debit cards that spend directly from your non-custo
 
 **Custody Model:** 🔐 Self-custody spend path
 
-**Score: 66**
+**Score: 71**
 
 ---
 
@@ -1005,7 +1005,7 @@ Amp Pay is a self-custodial Solana wallet with a Visa card.
 **Business Support:** ❌ Personal only
 
 **Rewards Structure:**
-- Headline "up to 4% cash back" on the product page
+- Cashback: TBD; the product page says "up to 4% cash back" but has no current rate table
 - The only rate terms read are the expired [March 2026 promotion](https://www.getamppay.com/card-promotion-tos): premium physical card required, 4% on the first $250, then 1%
 
 **Fees:**
@@ -1085,7 +1085,7 @@ Tuyo Card is a self-custodial Visa prepaid card for spending USDC on the Base bl
 - **Self-custodial:** Full control of USDC on Base
 - **Visa prepaid card:** Virtual available now, physical coming soon
 - **Apple Pay & Google Pay support:** Mobile wallet integration
-- **41 countries:** US, Spain, EU, LATAM (NOT Australia)
+- **41 countries:** US, Spain, EU, LATAM (NOT Australia or the UK)
 - **Cashback:** 1.5% on every eligible purchase
 
 **Rewards Structure:**
@@ -1109,7 +1109,7 @@ Tuyo Card is a self-custodial Visa prepaid card for spending USDC on the Base bl
 - Users wanting flat cashback
 
 **Limitations:**
-- NOT available in Australia (despite @itstuyo handle)
+- NOT available in Australia or the UK (despite @itstuyo handle)
 - Only USDC (no multi-crypto)
 - FX spread on non-USD
 
@@ -1398,7 +1398,7 @@ Fetched 2026-12-22. Kolo is a crypto-funded card from Hardline Holding Limited (
 
 **Website:** [solid.xyz](https://www.solid.xyz); [What is the Solid Card](https://support.solid.xyz/articles/what-is-the-solid-card) (updated 2026-11-30)
 
-Fetched 2026-12-22. Free virtual Visa issued by Wirex, spending the Solid Wallet from a non-custodial smart account; available in 69 countries including the UK, every EU member state, and countries across Latin America, Africa, Asia, the Middle East and Australia. Cash is the default debit-like spend mode; Credit mode is live and borrows against Earn collateral; Smart is coming soon. Tiers: Core 3% back (first $250/mo, free); Prime 4% (first $2,000/mo, $299/yr or 250K FUSE locked / $15,000 in Earn); Ultra 5% (first $4,000/mo, $1,199/yr or 1M FUSE / $75,000 in Earn); 1% applies above each band with no monthly cap, and Prime/Ultra add category boosts up to 10%/20%. Cashback is held 14 days and paid into Earn as soUSD or soEURC. No issuance or monthly fee; non-USD purchases from the dollar balance cost 2% (Core), 0.75% (Prime), 0% (Ultra); USD purchases and euro-balance euro purchases are free. Business support is not stated on the fetched card page (**⚠️**).
+Fetched 2026-12-22. Free virtual Visa issued by Wirex, spending the Solid Wallet from a non-custodial smart account; available in 69 countries including the UK, every EU member state, and countries across Latin America, Africa, Asia, the Middle East and Australia. Cash is the default debit-like spend mode; Credit mode is live and borrows against Earn collateral; Smart is coming soon. Tiers: Core 3% back (first $250/mo, free); Prime 4% (first $2,000/mo, $299/yr or 250K FUSE locked / $15,000 in Earn); Ultra 5% (first $4,000/mo, $1,199/yr or 1M FUSE / $75,000 in Earn); 1% applies above each band with no monthly cap, and Prime/Ultra add category boosts up to 10%/20%. Cashback is held 14 days and paid into Earn as FUSE (default), soUSD/soEURC or BTC. No issuance or monthly fee; non-USD purchases from the dollar balance cost 2% (Core), 0.75% (Prime), 0% (Ultra); USD purchases and euro-balance euro purchases are free. Business support is not stated on the fetched card page (**⚠️**).
 
 ### Pulsar Money
 
@@ -1410,7 +1410,7 @@ Fetched 2026-12-22. USD and EUR accounts funded 1:1 with USDT/USDC (USD) or EURC
 
 **Website:** [peanut.me/peanut-card](https://peanut.me/peanut-card); [Card Terms — International](https://peanut.me/en/card-terms-international) (effective 2026-07-14)
 
-Fetched 2026-12-22. Virtual Visa only (no physical card), spending the Peanut balance; no monthly or annual fees. Dollar purchases do not convert; other currencies convert at the Visa rate plus 1%, with no Peanut fee on top. The card page says card spending uses USDC held in a dedicated smart contract and funds can be added from the Peanut wallet; the International Card Terms name Third National as Issuer and Signify Holdings (Rain) as program sponsor, and describe a secured Account with collateral in a linked wallet, a security interest and liquidation on default. Peanut and the Issuer do not hold custody but can liquidate collateral, so the row is **🔐 Self** with that caveat; the Terms call it a secured credit Account (Type Credit). The International Terms exclude US citizens (US terms are separate) and limit use to personal, family or household use; country availability is not listed. Cashback and reward currency are not stated (**TBD**). Card applications require verification, at least $10 in Peanut balance, and approval.
+Fetched 2026-12-22. Virtual Visa only (no physical card), spending the Peanut balance; no monthly or annual fees. Dollar purchases do not convert; other currencies convert at the Visa rate plus 1%, and international terms add 1% cross-border (up to 2%), with no Peanut fee on top. The card page says card spending uses USDC held in a dedicated smart contract and funds can be added from the Peanut wallet; the International Card Terms name Third National as Issuer and Signify Holdings (Rain) as program sponsor, and describe a secured Account with collateral in a linked wallet, a security interest and liquidation on default. Peanut and the Issuer do not hold custody but can liquidate collateral, so the row is **🔐 Self** with that caveat; the Terms call it a secured credit Account (Type Credit). The International Terms exclude US citizens (US terms are separate) and limit use to personal, family or household use; country availability is not listed. Cashback and reward currency are not stated (**TBD**). Card applications require verification, at least $10 in Peanut balance, and approval.
 
 ### Rizon
 
@@ -1451,7 +1451,7 @@ Active (✅) cards only, highest headline first.
 4. **Gemini Card** - 1% (up to 4% categories)
 5. **Crypto.com Midnight Blue** - 0%
 6. **Fold Card** - 0.25% base, up to 3% with Fold Reserve
-7. **Shakepay Card** - Up to 1.5%
+7. **Shakepay Card** - 0.5-1.5%
 8. **Swissborg Card** - 0% on spend (BORG rebate of exchange fee)
 9. **CoinJar Card** - 1% (rewards points)
 
@@ -1645,7 +1645,7 @@ See the Foreign Fee column in [CRYPTO_CARDS.md](./CRYPTO_CARDS.md) (FX Fee).
 
 ### Best for Bitcoin Rewards
 - **Fold Card** - 0.25% base, up to 3% with Fold Reserve (US)
-- **Shakepay Card** - Up to 1.5% (Canada)
+- **Shakepay Card** - 0.5-1.5% (Canada)
 
 ### Best for Multi-Crypto Rewards
 - **Coinbase Card** - BTC, ETH, others (US)

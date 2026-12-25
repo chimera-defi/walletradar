@@ -113,7 +113,7 @@ Fees matter for merchant adoption.
     * 👉 **Binance Pay**. P2P transfers without gas fees, 100+ cryptos for merchant payments. Mini Program merchants pay 1% (monthly minimum can apply); ordinary checkout fee not published.
 
 * **...hybrid fiat and crypto payments:**
-    * 👉 **Alchemy Pay**. Bridges fiat and crypto, ACH token rewards, global coverage.
+    * 👉 **Alchemy Pay**. Bridges fiat and crypto, ACH token rewards, listed for APAC, Thailand, the EU, the US and Canada.
 
 ---
 
@@ -278,7 +278,7 @@ The scoring system evaluates QR payment providers across multiple dimensions:
 - QR code scanning and wallet connections
 - ACH token rewards for merchants and customers
 - Settles in local currency
-- Global coverage with local payment methods
+- Listed for APAC, Thailand, the EU, the US and Canada, with local payment methods
 
 ---
 
