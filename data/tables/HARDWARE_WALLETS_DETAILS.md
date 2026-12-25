@@ -19,7 +19,7 @@
 | 5 | **ColdCard Q** | 82 | ✅ Active | 🟢 |
 <!-- GENERATED_HARDWARE_SNAPSHOT_END -->
 
-**Last Updated:** December 24, 2026 | [Scoring Methodology](#-scoring-methodology) | [GitHub Activity Data](#github-metrics-firmware-repositories) | [Company Aggregates](#company-aggregates-derived)
+**Last Updated:** December 25, 2026 | [Scoring Methodology](#-scoring-methodology) | [GitHub Activity Data](#github-metrics-firmware-repositories) | [Company Aggregates](#company-aggregates-derived)
 
 **Related:** See [Software Wallet Comparison](./SOFTWARE_WALLETS.md) for EVM wallet recommendations and integration details.
 **Companies:** See [Company Aggregates](#company-aggregates-derived) for aggregated scores and wallet counts by manufacturer.
@@ -312,6 +312,10 @@ Research covered 44 hardware rows (77 field checks). Ten checks across eight row
 - **Ledger Nano S:** end of life June 2022 ([Ledger policy](https://shop.ledger.com/pages/ledger-os-and-device-apps-policy)).
 - **Prices:** Arculus $99 ([product page](https://www.getarculus.com/products/arculus-cold-storage-wallet.html)); Tangem 2-card set $59.90 ([pricing](https://tangem.com/en/pricing/)).
 
+## Re-check 2026-12-25
+
+No table value changed. Holiday sale prices were not applied. Prices confirmed on vendor pages: [ColdCard Mk5](https://coldcard.com/mk5) $219, [ColdCard Q](https://coldcard.com/q) $319, [SafePal S1 and X1](https://www.safepal.com/en/store), [OneKey](https://onekey.so/products/onekey-pro/) list prices, [Ledger](https://shop.ledger.com/products/ledger-nano-s-plus) Nano S+, Nano X, Gen5, Flex and Stax, [KeepKey](https://keepkey.com/store) $59.95, [imKey Pro](https://shop.imkey.im/) $109.99, [ERA Wallet](https://era-wallet.com/products) $226, [Tangem](https://tangem.com/en/pricing/) $59.90, [Arculus](https://www.getarculus.com/products/arculus-cold-storage-wallet.html) $99, [Bitkey](https://bitkey.world/) €230.
+
 ## Resources
 
 ### Manufactured Wallets
@@ -373,4 +377,4 @@ For the change history see [CHANGELOG.md](../../CHANGELOG.md).
 
 ---
 
-*Last updated: December 24, 2026. Always verify current specifications on official sites before purchase.*
+*Last updated: December 25, 2026. Always verify current specifications on official sites before purchase.*
