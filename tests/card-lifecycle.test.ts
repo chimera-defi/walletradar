@@ -118,7 +118,7 @@ describe('real catalog after the 2026-12-11 audit', () => {
       'ethena-pay': { score: 86, rec: 'recommended' },
       'thorwallet': { score: 74, rec: 'recommended', est: { kind: 'uncomputable', reason: 'Cashback applies to a card tier that has not launched' } },
       'okx-card': { score: 84, rec: 'recommended' },
-      'metamask-card': { score: 81, rec: 'recommended' },
+      'metamask-card': { score: 74, rec: 'recommended' },
       'square-credit-card-bitcoin-rewards': { score: 58, rec: 'avoid' },
       'gate-card-visa-intl': { score: 53, rec: 'avoid' },
       'orbi-card': { score: 37, rec: 'avoid' },

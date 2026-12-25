@@ -14,7 +14,7 @@
 | 2 | **Wirex Card** | 86 | Wirex One card (official FAQ: "What is the Wirex Card?"); 0.5-8% USD cashback by portfolio-size + WPAY membership tier; no annual/monthly fee or subscription; 0% FX in 150+ countries; Visa/Mastercard virtual/physical and Visa Signature Metal; legacy Wirex app discontinued 2026-10-29 in most markets outside UK/El Salvador (status.wirexapp.com) | 🟢 |
 | 3 | **OKX Card** | 84 | OKX Pay EU users | 🟢 |
 | 4 | **Bleap** | 83 | MPC self-custodial wallet, Mastercard (custody labelled CeFi: issuing bank and card funding path not stated); rates above 1% apply to listed categories only | 🟢 |
-| 5 | **MetaMask Card** | 81 | Self-custodial spending (US signups paused); free virtual card pays 1% in mUSD; Metal card closed to new orders (existing cards work until they expire) | 🟢 |
+| 5 | **EtherFi Cash** | 80 | Core cashback uses progressive monthly bands; business and paid-tier terms differ | 🟢 |
 <!-- GENERATED_CARDS_SNAPSHOT_END -->
 
 **Last Updated:** 2026-12-22 ([market sweep 2026-12-22](#market-sweep-2026-12-22); earlier: [ZePay provider submission](#market-sweep-2026-12-12); [sweep log](#market-sweep-2026-10-17); re-check of issuer pages on 2026-10-15, see [Recheck log](#recheck-2026-10-15); earlier Oct 2026 issuer-source verification: see [Verification Log](#verification-log-october-2026). Custody: KAST, 1inch, Jupiter, CryptoSpend/Wayex, CoinJar, Spendly, Bitget Wallet Card, and Nummus Wallet Card are CeFi/card-platform; OKX Card is Exch because OKX Pay holds the balance.)
@@ -715,7 +715,7 @@ The separate USD program is a custodial prepaid Visa issued by Lead Bank with Br
 
 ### EtherFi Cash
 
-EtherFi Cash is a self-custody spend-path credit card with business support. Its score is 80 on Core terms, below Ethena Pay and Wirex Card at 86, OKX Card at 84, Bleap at 83 and MetaMask Card at 81. Eligibility is restricted by jurisdiction; US personal accounts have state limits. [Retail eligibility](https://help.ether.fi/en/articles/758780-in-which-countries-is-the-ether-fi-card-available) · [Business eligibility](https://help.ether.fi/en/articles/909315-in-which-countries-are-business-accounts-available) · [Cash product](https://etherfi.gitbook.io/etherfi/products/cash.md).
+EtherFi Cash is a self-custody spend-path credit card with business support. Its score is 80 on Core terms, below Ethena Pay and Wirex Card at 86, OKX Card at 84 and Bleap at 83. Eligibility is restricted by jurisdiction; US personal accounts have state limits. [Retail eligibility](https://help.ether.fi/en/articles/758780-in-which-countries-is-the-ether-fi-card-available) · [Business eligibility](https://help.ether.fi/en/articles/909315-in-which-countries-are-business-accounts-available) · [Cash product](https://etherfi.gitbook.io/etherfi/products/cash.md).
 
 Core standard spend earns 3% on the first US$2,000 monthly, 1% on the next $1,000 and 0.5% thereafter. EUR/CHF purchases use US$800 and $1,500 equivalent bands, then 0.1%; one progressive monthly counter applies and merchant currency determines the rate. Cashback is claimable in ETHFI. Business terms differ. Core rates change for new members on 2027-01-08 and existing members on 2027-02-08. [Cashback schedule](https://help.ether.fi/en/articles/262374-how-does-cashback-work).
 
@@ -754,8 +754,7 @@ The MetaMask Card is a self-custodial Mastercard debit card developed by MetaMas
 - **Multiple stablecoins:** mUSD, amUSD, wETH, EURe, GBPe, USDC, aUSDC, aBasUSDC, USDT
 
 **Rewards Structure:**
-- 1 MetaMask Rewards point per $1 spent
-- Crypto cashback rewards
+- 1% mUSD back on virtual card purchases, auto-deposited as mUSD to your Money Account
 - Exclusive benefits from global partner network
 
 **Fees:**
@@ -779,7 +778,7 @@ The MetaMask Card is a self-custodial Mastercard debit card developed by MetaMas
 
 **Custody Model:** 🔐 Self-custody via smart contracts
 
-**Score: 81**
+**Score: 74**
 
 ---
 
@@ -1806,6 +1805,10 @@ Retrieved 2026-10-10 from issuer pages unless marked *(secondary)*. Page text wa
 | Bitpanda Card | New row | n/a | Debit, 🏦 Exch, euro area, 1% crypto cashback, $0 annual, 0% FX, ✅ | [bitpanda.com/en/card](https://www.bitpanda.com/en/card) (2026-10-10): spends from the Bitpanda account, asset converted to EUR in the EUR wallet; euro-area residents; "0% FX fees" (Visa mark-up applies); 1% on crypto spending only (meta description says "up to 2%", body says 1%) |
 | Cypher Card | New row (inactive) | n/a | ❌, ~~strikethrough~~ | Primary: [cypherhq.io wind-down page](https://www.cypherhq.io/wind-down-support/what-is-happening-to-cypher) ("Cypher has been acquired by Nium"; cards cancelled 2026-08-08 00:00 UTC; app/dApp/business platform offline 2026-09-06) and [Nium announcement, 2026-07-08](https://www.nium.com/newsroom/nium-acquires-cypher). Fees and cashback TBD |
 | Coinbase Card (One Card, Amex) | No change | n/a | n/a | coinbase.com/creditcard, help.coinbase.com and the launch blog returned 403; only search snippets of coinbase.com pages (US only, Coinbase One members, issuer First Electronic Bank, Amex network) seen. Not a primary-page confirmation, so no row added or edited |
+
+### Vendor check 2026-12-25
+
+- **MetaMask Card** (Rewards: Multi -> mUSD): [metamask.com](https://metamask.com/card) (2026-12-25), which states the free virtual card pays 1% mUSD back and that mUSD is auto-deposited to the Money Account; Metal card remains closed to new orders.
 
 ### Fact check 2026-12-24
 
