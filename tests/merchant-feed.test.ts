@@ -2,7 +2,7 @@
  * Merchant feed generator: availability comes from data/merchant_pricing.json.
  * Runs via: bunx vitest run tests/merchant-feed.test.ts
  */
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdtempSync, writeFileSync, readFileSync } from 'node:fs';
 import { spawn } from 'node:child_process';
@@ -63,6 +63,28 @@ describe('merchant feed availability', () => {
   });
 });
 
+
+describe('merchant feed links', () => {
+  it('points every item at an existing hardware wallet page', async () => {
+    const pricing = JSON.parse(readFileSync(path.join(root, 'data/merchant_pricing.json'), 'utf8'));
+    const spy = vi.spyOn(process, 'cwd').mockReturnValue(path.join(root, 'frontend'));
+    const { getWalletById } = await import('../frontend/src/lib/wallet-data');
+    const generated = run(pricing);
+    const committed = readFileSync(path.join(root, 'frontend/public/merchant-center.xml'), 'utf8');
+    for (const xml of [generated, committed]) {
+      const items = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map((m) => m[1]);
+      expect(items.length).toBeGreaterThan(0);
+      for (const item of items) {
+        const link = /<g:link>([^<]*)<\/g:link>/.exec(item)![1];
+        const title = /<g:title>([^<]*)<\/g:title>/.exec(item)![1];
+        const id = /^https:\/\/walletradar\.org\/wallets\/hardware\/([^/#]+)\/$/.exec(link)?.[1];
+        expect(id, link).toBeDefined();
+        expect(getWalletById('hardware', id!)?.name, link).toBe(title);
+      }
+    }
+    spy.mockRestore();
+  });
+});
 
 describe('merchant feed edge cases', () => {
   it('fails cleanly with exit 2 on malformed pricing or table input', () => {
