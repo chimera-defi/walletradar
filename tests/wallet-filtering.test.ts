@@ -276,10 +276,11 @@ describe('filterCryptoCards noAnnualFee', () => {
     regionCodes: ['US'], usAvailability: 'supported', businessSupport: 'no', annualFee, cashBackMax: 2, status: 'active',
     lastVerified: '2026-12-01',
   } as unknown as CryptoCard);
-  it('keeps only cards whose maximum annual fee is zero', () => {
-    const cards = [card('$0'), card('€0'), card('$0 ($10 activation)'), card('$0-$199/yr'), card('$0-$25/mo'), card('TBD'), card('$0.50')];
-    expect(filterCryptoCards(cards, { noAnnualFee: true }).map(c => c.annualFee))
-      .toEqual(['$0', '€0', '$0 ($10 activation)']);
+  it('accepts exact zero fees with currency symbols or notes and rejects ranges and non-zero amounts', () => {
+    const free = ['$0', '€0', '£0', '0', 'Free', '0%', '$0 (Lite)', '$0 ($10 activation)', '$0 annual ($12 KYC, $80 card)', '$0/yr', '$0 per year'];
+    const paid = ['$0-$199/yr', '$0-$199/yr (base)', '$0.50', '$0.4)', '$10', '$99', '$0-$14.99/mo', '$0-$25/mo', 'TBD', ''];
+    expect(filterCryptoCards(free.map((fee) => card(fee)), { noAnnualFee: true }).map((c) => c.annualFee)).toEqual(free);
+    expect(filterCryptoCards(paid.map((fee) => card(fee)), { noAnnualFee: true })).toEqual([]);
   });
 });
 
