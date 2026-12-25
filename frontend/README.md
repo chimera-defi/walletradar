@@ -87,6 +87,8 @@ The frontend reads Markdown files from the repository root, `data/tables/` and `
 | `data/tables/PERP_DEXES.md` | `/docs/perp-dexes` |
 | `data/tables/LENDING.md` | `/docs/lending` |
 | `data/tables/LAUNCHPADS.md` | `/docs/launchpads` |
+| `data/tables/PREDICTION_MARKETS.md` | `/docs/prediction-markets` |
+| `data/tables/PREDICTION_MARKETS_DETAILS.md` | `/docs/prediction-markets/#details` |
 | `docs/site/DATA_SOURCES.md` | `/docs/data-sources` |
 | `docs/site/GLOSSARY.md` | `/glossary` (not in `DOCUMENT_CONFIG`; see `src/lib/markdown.ts`) |
 | `CONTRIBUTING.md` | `/docs/contributing` |
