@@ -3,11 +3,37 @@ import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { extractDefinedTerms, getGlossaryDocument } from '@/lib/markdown';
 import { EnhancedMarkdownRenderer } from '@/components/EnhancedMarkdownRenderer';
 import { optimizeMetaDescription, generateBreadcrumbSchema, serializeJsonLd } from '@/lib/seo';
-import { brand } from '@/lib/brand';
+import { brand, withBrand } from '@/lib/brand';
+
+const glossaryDescription = `Definitions of key wallet and crypto terms used across ${brand.displayName}.`;
 
 export const metadata: Metadata = {
   title: 'Glossary',
-  description: `Definitions of key wallet and crypto terms used across ${brand.displayName}.`,
+  description: glossaryDescription,
+  openGraph: {
+    title: withBrand('Glossary'),
+    description: glossaryDescription,
+    url: `${brand.baseUrl}/glossary/`,
+    type: 'website',
+    locale: 'en_US',
+    siteName: brand.displayName,
+    images: [
+      {
+        url: `${brand.baseUrl}/og-image.png?${brand.ogImageVersion}`,
+        width: 1200,
+        height: 630,
+        alt: `${brand.displayName} Glossary`,
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: withBrand('Glossary'),
+    description: glossaryDescription,
+    creator: brand.twitterHandle,
+    site: brand.twitterHandle,
+    images: [`${brand.baseUrl}/og-image.png?${brand.ogImageVersion}`],
+  },
   alternates: { canonical: `${brand.baseUrl}/glossary/` },
 };
 

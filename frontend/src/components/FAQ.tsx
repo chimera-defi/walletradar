@@ -174,6 +174,7 @@ export function FAQ() {
           <input
             type="search"
             placeholder="Search questions..."
+            aria-label="Search questions"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="w-full pl-10 pr-4 py-2.5 text-sm bg-card/70 border border-border rounded-lg text-foreground placeholder:text-muted-foreground focus:outline-hidden focus:ring-2 focus:ring-sky-500/50 focus:border-sky-500/50"
