@@ -83,7 +83,7 @@ describe('real catalog after the 2026-12-11 audit', () => {
     const { processedRows } = cardsAt(new Date('2026-12-11T00:00:00Z'));
     expect(processedRows.length).toBe(70);
     const byName = Object.fromEntries(processedRows.map((r: { name: string; score: number }) => [r.name, r]));
-    expect([byName['EtherFi Cash'], byName['Wayex (AU)'], byName['Reap'], byName['Wayex (USD)'], byName['Gnosis Pay']].map((r) => r.score)).toEqual([83, 61, 60, 59, 58]);
+    expect([byName['EtherFi Cash'], byName['Wayex (AU)'], byName['Reap'], byName['Wayex (USD)'], byName['Gnosis Pay']].map((r) => r.score)).toEqual([80, 61, 60, 59, 58]);
     expect(byName['EtherFi Cash'].scoreInfo.recommendation).toBe('recommended');
     expect(byName['Gnosis Pay'].scoreInfo.recommendation).toBe('avoid');
     const pool = processedRows.filter((r: { scoreInfo: { signals: { status: string; closedSignup?: boolean } } }) => r.scoreInfo.signals.status !== 'inactive' && !r.scoreInfo.signals.closedSignup);
@@ -99,8 +99,8 @@ describe('real catalog after the 2026-12-11 audit', () => {
     const audited = new Set(['etherfi-cash', 'cryptospend', 'reap', 'gnosis-pay']);
     const scoringUpdates: Record<string, { score: number; rec: string; est?: unknown }> = {
       'bitget-wallet-card': { score: 74, rec: 'recommended' },
-      'toonpay-card': { score: 78, rec: 'recommended' },
-      'mexc-global-card': { score: 70, rec: 'recommended', est: { kind: 'uncomputable', reason: 'Cashback is TBD or not a plain rate' } },
+      'toonpay-card': { score: 74, rec: 'recommended' },
+      'mexc-global-card': { score: 72, rec: 'recommended', est: { kind: 'uncomputable', reason: 'Cashback is TBD or not a plain rate' } },
       'redotpay': { score: 69, rec: 'recommended' },
       'plutus-card': { score: 68, rec: 'recommended' },
       'kast': { score: 61, rec: 'situational' },
@@ -110,7 +110,7 @@ describe('real catalog after the 2026-12-11 audit', () => {
       'tangem-pay': { score: 50, rec: 'avoid' },
       'nummus-wallet-card': { score: 44, rec: 'avoid' },
       'coinjar-card': { score: 58, rec: 'avoid', est: { kind: 'uncomputable', reason: 'USD value of rewards points not verified' } },
-      'wirex-card': { score: 80, rec: 'recommended', est: { kind: 'uncomputable', reason: 'Cashback caps or tier requirements are incomplete' } },
+      'wirex-card': { score: 86, rec: 'recommended', est: { kind: 'uncomputable', reason: 'Cashback caps or tier requirements are incomplete' } },
       'gemini-card': { score: 79, rec: 'recommended', est: { kind: 'range', best: 228, conservative: 120, minRateUnstated: false, oneOffExcluded: false } },
     };
     // Fact check 2026-12-24: cells corrected against issuer pages, so these rows score from new inputs.
@@ -138,7 +138,7 @@ describe('real catalog after the 2026-12-11 audit', () => {
       'fold-card': { score: 66, rec: 'recommended', est: { kind: 'uncomputable',  reason: 'Cashback caps or tier requirements are incomplete' } },
       'bitpay-card': { score: 21, rec: 'avoid', est: { kind: 'none',  reason: 'Discontinued' } },
       'swissborg-card': { score: 63, rec: 'situational' },
-      'oobit': { score: 76, rec: 'recommended', est: { kind: 'uncomputable',  reason: 'FX fee is TBD or not a plain rate' } },
+      'oobit': { score: 73, rec: 'recommended', est: { kind: 'uncomputable',  reason: 'FX fee is TBD or not a plain rate' } },
       'xplace-platinum': { score: 57, rec: 'avoid', est: { kind: 'range',  best: -759,  conservative: -759,  minRateUnstated: false,  oneOffExcluded: false } },
       'deblock': { score: 47, rec: 'avoid', est: { kind: 'uncomputable',  reason: 'Annual fee is TBD or not in USD' } },
       'ready-card': { score: 70, rec: 'recommended', est: { kind: 'range',  best: 0,  conservative: 0,  minRateUnstated: false,  oneOffExcluded: false } },

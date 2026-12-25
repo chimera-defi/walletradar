@@ -166,6 +166,7 @@ function parseStatusCell(cell) {
   const lower = text.toLowerCase();
   // Check "inactive" first so it is not misclassified by "active" substring matching.
   if (text.includes('❌') || /\binactive\b/.test(lower)) return 'inactive';
+  if (/\btbd\b/.test(lower)) return 'unknown';
   if (text.includes('🔒') || /\bprivate\b/.test(lower)) return 'private';
   if (text.includes('⚠️') || /\bslow\b/.test(lower)) return 'slow';
   if (text.includes('✅') || /\bactive\b/.test(lower)) return 'active';
@@ -517,6 +518,7 @@ function parseHardwareDisplayScore(cell) {
   if (includesAny(text, ['color lcd'])) return { score: 9, note: 'Color LCD display.' };
   if (includesAny(text, ['touch edge'])) return { score: 8, note: 'Touch edge gestures.' };
   if (includesAny(text, ['touch keypad'])) return { score: 8, note: 'Touch keypad / PIN entry.' };
+  if (includesAny(text, ['touch'])) return { score: 8, note: 'Touch display.' };
   if (includesAny(text, ['mono oled', 'oled'])) return { score: 7, note: 'Monochrome OLED display.' };
   if (includesAny(text, ['lcd'])) return { score: 6, note: 'Basic LCD display.' };
   return { score: 1, note: 'No display listed.' };
@@ -524,7 +526,9 @@ function parseHardwareDisplayScore(cell) {
 
 function parseHardwarePriceScore(cell) {
   // Hardware prices may be listed in EUR when the store has no USD price; tiers use the face value.
-  const amounts = Array.from(String(cell || '').matchAll(/[$€] ?(\d+(?:\.\d+)?)/g)).map((match) => parseFloat(match[1]));
+  const amounts = Array.from(
+    String(cell || '').matchAll(/[$€]\s*(\d+(?:\.\d+)?)(?:\s*-\s*(?:[$€]\s*)?(\d+(?:\.\d+)?))?/g)
+  ).flatMap((match) => [match[1], match[2]].filter(Boolean).map((value) => parseFloat(value)));
   if (!amounts.length) return { score: 4, note: 'Price not clear from table.' };
   const average = amounts.reduce((sum, value) => sum + value, 0) / amounts.length;
   if (average <= 80) return { score: 10, note: 'Strong value tier.' };
@@ -694,13 +698,9 @@ function effectiveCashbackRate(cell) {
   const percentages = extractPercentages(text);
   if (!percentages.length) return 0;
   const max = Math.max(...percentages);
-  const min = Math.min(...percentages);
 
   if (text.includes('up to')) {
     return max * 0.8;
-  }
-  if (percentages.length >= 2) {
-    return (min + max) / 2;
   }
 
   return max;
@@ -747,7 +747,7 @@ function parseFxFeeScore(cell) {
 function parseRewardsScore(cell) {
   const text = String(cell || '').toLowerCase();
   if (includesAny(text, ['multi', 'stables'])) return 10;
-  if (includesAny(text, ['btc, eth', 'eth, btc', 'btc', 'eth', 'usdc', 'usdt', 'crypto'])) return 7;
+  if (/\b(?:btc|eth|usdc|usdt|crypto)\b/.test(text)) return 7;
   if (includesAny(text, ['none'])) return 0;
   return 4;
 }

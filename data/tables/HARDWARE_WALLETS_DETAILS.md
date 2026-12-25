@@ -134,7 +134,7 @@ Frequent updates can indicate instability in a software wallet. Hardware wallet 
 | **Air-Gapped** | Keystone 3 Pro | 92 | ColdCard Q (82) | SafePal S1 (~$50) |
 | **Best Value** | Trezor Safe 3 | 77 | Blockstream Jade (74) | SafePal S1 (~$50) |
 | **Beginners** | Trezor Safe 5 | 78 | BitBox02 (73, ~€149) | Blockstream Jade (~$67) |
-| **DIY/Self-Build** | Specter DIY | 70 | SeedSigner (70) | Krux (~$30-100, UNVERIFIED) |
+| **DIY/Self-Build** | Specter DIY | 68 | SeedSigner (70) | Krux (~$30-100, UNVERIFIED) |
 
 ### DIY Signing Devices
 
@@ -352,19 +352,19 @@ Derived from [HARDWARE_WALLETS.md](./HARDWARE_WALLETS.md) by `scripts/sync_table
 | **ERA** | 70.0 | 1 | ERA Wallet |
 | **Krux** | 70.0 | 1 | Krux |
 | **SeedSigner** | 70.0 | 1 | SeedSigner |
-| **Specter** | 70.0 | 1 | Specter DIY |
+| **Specter** | 68.0 | 1 | Specter DIY |
 | **Blockstream** | 67.3 | 3 | Blockstream Jade, Blockstream Jade Plus, Blockstream Jade Core |
 | **NGRAVE** | 65.0 | 1 | NGRAVE ZERO |
 | **OneKey** | 65.0 | 4 | OneKey Pro, OneKey Classic 1S Pure, OneKey Classic 1S, OneKey Pro 2 |
 | **KeepKey** | 58.0 | 1 | KeepKey |
-| **Bitkey** | 55.0 | 1 | Bitkey |
+| **Bitkey** | 56.0 | 1 | Bitkey |
 | **Firefly** | 55.0 | 1 | Firefly |
 | **Ledger** | 54.5 | 6 | Ledger Nano S+, Ledger Nano Gen5, Ledger Flex, Ledger Nano S, Ledger Nano X, Ledger Stax |
 | **imKey** | 53.0 | 1 | imKey Pro |
 | **Ellipal** | 48.0 | 1 | Ellipal Titan 2.0 |
 | **SecuX** | 48.0 | 1 | SecuX V20 |
 | **Tangem** | 46.0 | 1 | Tangem Wallet |
-| **GridPlus** | 40.0 | 1 | GridPlus Lattice1 |
+| **GridPlus** | 43.0 | 1 | GridPlus Lattice1 |
 | **Arculus** | 39.0 | 1 | Arculus |
 | **BC Vault** | 30.0 | 1 | BC Vault |
 <!-- GENERATED_HARDWARE_COMPANIES_END -->
