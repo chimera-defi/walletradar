@@ -112,3 +112,35 @@ describe('real tables are not silently truncated', () => {
     expect(wd.parseRamps()).toHaveLength(dataRows('RAMPS.md'));
   });
 });
+
+describe('card region', () => {
+  it('strips whole flag emoji, leaving no lone surrogates', () => {
+    const spy = vi.spyOn(process, 'cwd').mockReturnValue(path.resolve(__dirname, '../frontend'));
+    const rows = wd.parseCryptoCards();
+    spy.mockRestore();
+    for (const card of rows) expect(card.region).not.toMatch(/\p{Surrogate}/u);
+    expect(rows.find(c => c.name.includes('Binance'))?.region).toBe('Brazil');
+  });
+});
+
+describe('software wallet other chains', () => {
+  it('ignores caveat footnotes and counts only "+" or a named chain', () => {
+    const spy = vi.spyOn(process, 'cwd').mockReturnValue(path.resolve(__dirname, '../frontend'));
+    const rows = wd.parseSoftwareWallets();
+    spy.mockRestore();
+    const other = (name: string) => rows.find(w => w.name === name)?.chains.other;
+    for (const name of ['Phantom', 'MEW', 'Kohaku']) expect(other(name), name).toBe(false);
+    for (const name of ['Trust', 'NuFi', 'Enkrypt', 'Mt Pelerin (Bridge Wallet)', 'Bitget Wallet']) expect(other(name), name).toBe(true);
+  });
+});
+
+describe('hardware price ranges', () => {
+  it('averages both ends of a "$30-100" range', () => {
+    const spy = vi.spyOn(process, 'cwd').mockReturnValue(path.resolve(__dirname, '../frontend'));
+    const rows = wd.parseHardwareWallets();
+    spy.mockRestore();
+    const price = (name: string) => rows.find(w => w.name.includes(name))?.price;
+    expect(price('Specter')).toBe(100);
+    expect(price('Krux')).toBe(65);
+  });
+});

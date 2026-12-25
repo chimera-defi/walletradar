@@ -87,7 +87,7 @@ function parseReleasesPerMonth(cell: string): number | null {
 
 // Parse supported chains from HTML img tags or Unicode symbols
 // Images: eth.svg (EVM), btc.svg (Bitcoin), sol.svg (Solana), move.svg (Move), cosmos.svg (Cosmos), polkadot.svg (Polkadot), starknet.svg (Starknet)
-// Footnotes: ¹ ² ³ ⁴ indicate additional chains listed in legend
+// Footnotes are caveats (some restrict support), so they never imply more chains
 function parseSupportedChains(cell: string): import('@/types/wallets').SupportedChains {
   const raw = cell.trim();
   
@@ -102,8 +102,8 @@ function parseSupportedChains(cell: string): import('@/types/wallets').Supported
     cosmos: hasImg('cosmos') || raw.includes('⚛'),
     polkadot: hasImg('polkadot') || raw.includes('●'),
     starknet: hasImg('starknet') || raw.includes('⧫'),
-    // Check for footnote markers (¹²³⁴) or explicit "other" chains
-    other: /[¹²³⁴⁵⁶⁷⁸⁹]/.test(raw) || raw.includes('+') || hasImg('ton') || hasImg('xrp') || hasImg('tron'),
+    // Explicit "other" chains only: a "+" or a named chain without its own flag
+    other: raw.includes('+') || ['ton', 'xrp', 'tron', 'cardano', 'kadena', 'tezos'].some(hasImg),
     raw,
   };
 }
@@ -183,7 +183,8 @@ function parsePrice(cell: string): { value: number | null; euro: number | null; 
   // - "~€149" (sold in euros only: `value` stays null so USD filters and sorting skip it)
   // - "TBD"
   const normalized = cell.replace(/[~*]/g, '').trim();
-  const matches = Array.from(normalized.matchAll(/\$(\d+)/g)).map(m => parseInt(m[1], 10));
+  const matches = Array.from(normalized.matchAll(/\$(\d+)(?:\s*-\s*\$?(\d+))?/g))
+    .flatMap(m => [m[1], m[2]].filter(Boolean).map(v => parseInt(v, 10)));
   const match = matches[0];
   const value = matches.length === 0
     ? null
@@ -256,7 +257,7 @@ function parseRegion(cell: string): { region: string; code: string; codes: strin
   const code = codes[0] ?? 'Unknown';
 
   return {
-    region: cell.replace(/[🇺🇸🇪🇺🇬🇧🇨🇦🇦🇺🌍]/g, '').trim(),
+    region: cell.replace(/[\u{1F1E6}-\u{1F1FF}\u{1F30D}]/gu, '').trim(),
     code,
     codes,
   };
