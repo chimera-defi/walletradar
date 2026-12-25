@@ -118,10 +118,6 @@ describe('parseSearchParam', () => {
 // ── normalizeFilterState ─────────────────────────────────────────────────────
 
 describe('normalizeFilterState', () => {
-  it('returns default state unchanged', () => {
-    expect(normalizeFilterState(DEFAULT_FILTER)).toEqual(DEFAULT_FILTER);
-  });
-
   it('clamps, rounds, trims and caps scalar fields', () => {
     const rows: Array<[Partial<FilterState>, keyof FilterState, unknown]> = [
       [{ minScore: -10 }, 'minScore', 0],

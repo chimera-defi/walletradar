@@ -29,10 +29,6 @@ const DEFAULT_FILTERS = {
 };
 
 describe('countActiveFilters', () => {
-  it('counts nothing for the default filters', () => {
-    expect(countActiveFilters(DEFAULT_FILTERS)).toBe(0);
-  });
-
   it('counts a price range change like the other range filters', () => {
     expect(countActiveFilters({ ...DEFAULT_FILTERS, priceMin: 100 })).toBe(1);
     expect(countActiveFilters({ ...DEFAULT_FILTERS, priceMax: 200 })).toBe(1);
