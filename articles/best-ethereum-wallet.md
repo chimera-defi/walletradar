@@ -11,10 +11,10 @@ tags: ["guide", "ethereum", "wallets", "defi", "nft", "multi-chain"]
 
 ## Quick Answer
 
-- **Best overall (developers):** **Rabby (86)**
+- **Best for developers:** **Rabby (86)**
 - **Best multi-chain stability:** **Trust (82)**
 - **Best Ethereum UX:** **Rainbow (69)**
-- **Best compatibility:** **MetaMask (87)**
+- **Highest score / compatibility:** **MetaMask (87)**
 
 Source: [software wallet table](/docs/software-wallets/)
 

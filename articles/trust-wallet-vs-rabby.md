@@ -12,8 +12,6 @@ tags: ["comparison", "software-wallets", "multi-chain"]
 
 ## Quick Answer
 
-For anyone choosing between Trust Wallet and Rabby.
-
 - **Developers: Rabby (86/100).** Transaction simulation and stability.
 - **Many chains, mainstream use: Trust Wallet (82/100).**
 
@@ -51,10 +49,6 @@ Source: [software wallet comparison](/docs/software-wallets/)
 ### 2) Multi-Chain Coverage
 - **Trust:** Broad chain support (EVM + non-EVM).
 - **Rabby:** EVM-focused.
-
-### 3) Stability
-- **Trust:** Lower release churn (~3/mo per Wallet Radar notes).
-- **Rabby:** Moderate churn (~4/mo).
 
 ---
 

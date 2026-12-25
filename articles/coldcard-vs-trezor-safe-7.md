@@ -52,10 +52,6 @@ Source: `data/tables/HARDWARE_WALLETS.md`
 - **Trezor:** More beginner-friendly UX.
 - **ColdCard:** Advanced, security-first workflows.
 
-### 3) Threat Model
-- **ColdCard:** Bitcoin-only and air-gap friendly.
-- **Trezor:** Multi-asset support and broader usability.
-
 ---
 
 ## Pros & Cons

@@ -11,8 +11,6 @@ tags: ["comparison", "perp-dexes", "hyperliquid", "lighter", "aster", "dydx"]
 
 ## Quick Answer
 
-For traders choosing a perp DEX.
-
 **Pick Hyperliquid for the most open interest, Lighter for no trading fee.** Hyperliquid Core (the default dex, without HIP-3 deployers such as tradeXYZ) had ~$5.40B of open interest on December 5, 2026, the most of any perp DEX. Lighter charges 0% on regular orders from its standard account. dYdX has the least open interest of the four (~$16M).
 
 | | Hyperliquid | Lighter | Aster | dYdX |
