@@ -106,7 +106,7 @@ def build_item(row: Dict[str, str], pricing: Dict[str, Dict[str, Any]]) -> Dict[
     if not isinstance(price_value, str) or not price_value.endswith(SUPPORTED_CURRENCIES):
         return None
     slug = slugify(name)
-    url = f"{BASE_URL}/docs/hardware-wallets#{slug}"
+    url = f"{BASE_URL}/wallets/hardware/{slug}/"
     product_type = "Hardware Wallet"
 
     brand = name.split(" ")[0]
