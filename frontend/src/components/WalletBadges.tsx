@@ -69,28 +69,16 @@ export function buildScoreTooltip(wallet: WalletData): string {
   return lines.join('\n');
 }
 
-export function calculateMedianScore<T extends { score: number }>(items: T[]): number {
-  if (items.length === 0) return 0;
-  const sortedScores = items.map(item => item.score).sort((a, b) => a - b);
-  const middleIndex = Math.floor(sortedScores.length / 2);
-  if (sortedScores.length % 2 === 0) {
-    return (sortedScores[middleIndex - 1] + sortedScores[middleIndex]) / 2;
-  }
-  return sortedScores[middleIndex];
-}
-
 // Score badge
 export function ScoreBadge({
   score,
   recommendation,
-  scoreMedian: _scoreMedian,
   tooltip,
   tooltipLinkHref,
   tooltipLinkLabel = METHODOLOGY_TOOLTIP_LABEL,
 }: {
   score: number;
   recommendation: string;
-  scoreMedian: number;
   tooltip?: string;
   tooltipLinkHref?: string;
   tooltipLinkLabel?: string;
@@ -468,7 +456,6 @@ interface WalletItemCardProps {
   onToggleSelect: () => void;
   methodLink: string;
   detailHref: string;
-  scoreMedian: number;
   nameSlot?: React.ReactNode;
   subNameSlot?: React.ReactNode;
   children: React.ReactNode;
@@ -481,7 +468,6 @@ export function WalletItemCard({
   onToggleSelect,
   methodLink,
   detailHref,
-  scoreMedian,
   nameSlot,
   subNameSlot,
   children,
@@ -498,7 +484,6 @@ export function WalletItemCard({
           <ScoreBadge
             score={item.score}
             recommendation={item.recommendation}
-            scoreMedian={scoreMedian}
             tooltip={buildScoreTooltip(item)}
             tooltipLinkHref={methodLink}
           />

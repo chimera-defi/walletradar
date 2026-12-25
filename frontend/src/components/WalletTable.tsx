@@ -21,7 +21,6 @@ import {
   METHODOLOGY_TOOLTIP_LABEL,
   DETAILS_TOOLTIP_LABEL,
   buildScoreTooltip,
-  calculateMedianScore,
   Badge,
   ScoreBadge,
   CustodyBadge,
@@ -42,7 +41,6 @@ type SelectableItemProps = {
   onToggleSelect: () => void;
   viewMode: 'grid' | 'table';
   detailHref: string;
-  scoreMedian: number;
 };
 
 function getCardStatusTooltip(status: CryptoCard['status']) {
@@ -63,7 +61,6 @@ function SoftwareWalletItem({
   onToggleSelect,
   viewMode,
   detailHref,
-  scoreMedian,
 }: { wallet: SoftwareWallet } & SelectableItemProps) {
   if (viewMode === 'table') {
     return (
@@ -76,7 +73,6 @@ function SoftwareWalletItem({
             <ScoreBadge
               score={wallet.score}
               recommendation={wallet.recommendation}
-              scoreMedian={scoreMedian}
               tooltip={buildScoreTooltip(wallet)}
               tooltipLinkHref={TABLE_METHOD_LINKS.software}
             />
@@ -144,7 +140,6 @@ function SoftwareWalletItem({
       onToggleSelect={onToggleSelect}
       methodLink={TABLE_METHOD_LINKS.software}
       detailHref={detailHref}
-      scoreMedian={scoreMedian}
     >
       <p className="text-sm text-muted-foreground mb-3">{wallet.bestFor}</p>
       {wallet.partialData && (
@@ -214,7 +209,6 @@ function HardwareWalletItem({
   onToggleSelect,
   viewMode,
   detailHref,
-  scoreMedian,
 }: { wallet: HardwareWallet } & SelectableItemProps) {
   if (viewMode === 'table') {
     return (
@@ -227,7 +221,6 @@ function HardwareWalletItem({
             <ScoreBadge
               score={wallet.score}
               recommendation={wallet.recommendation}
-              scoreMedian={scoreMedian}
               tooltip={buildScoreTooltip(wallet)}
               tooltipLinkHref={TABLE_METHOD_LINKS.hardware}
             />
@@ -319,7 +312,6 @@ function HardwareWalletItem({
       onToggleSelect={onToggleSelect}
       methodLink={TABLE_METHOD_LINKS.hardware}
       detailHref={detailHref}
-      scoreMedian={scoreMedian}
     >
       {wallet.partialData && (
         <p className="mb-2 text-xs text-muted-foreground" title="Only sourced fields are filled; unknown fields are TBD, so the score is a lower bound.">
@@ -392,7 +384,6 @@ function CryptoCardItem({
   onToggleSelect,
   viewMode,
   detailHref,
-  scoreMedian,
 }: { card: CryptoCard } & SelectableItemProps) {
   if (viewMode === 'table') {
     return (
@@ -405,7 +396,6 @@ function CryptoCardItem({
             <ScoreBadge
               score={card.score}
               recommendation={card.recommendation}
-              scoreMedian={scoreMedian}
               tooltip={buildScoreTooltip(card)}
               tooltipLinkHref={TABLE_METHOD_LINKS.cards}
             />
@@ -482,7 +472,6 @@ function CryptoCardItem({
       onToggleSelect={onToggleSelect}
       methodLink={TABLE_METHOD_LINKS.cards}
       detailHref={detailHref}
-      scoreMedian={scoreMedian}
       nameSlot={
         <div className="flex items-center gap-2">
           <Link href={detailHref} className="font-semibold hover:underline max-lg:inline-flex max-lg:min-h-11 max-lg:items-center">
@@ -559,7 +548,6 @@ function RampItem({
   onToggleSelect,
   viewMode,
   detailHref,
-  scoreMedian,
 }: { ramp: Ramp } & SelectableItemProps) {
   const fundingEmoji = ramp.funding === 'sustainable' ? '🟢' : ramp.funding === 'vc' ? '🟡' : '🔴';
 
@@ -574,7 +562,6 @@ function RampItem({
             <ScoreBadge
               score={ramp.score}
               recommendation={ramp.recommendation}
-              scoreMedian={scoreMedian}
               tooltip={buildScoreTooltip(ramp)}
               tooltipLinkHref={TABLE_METHOD_LINKS.ramps}
             />
@@ -660,7 +647,6 @@ function RampItem({
       onToggleSelect={onToggleSelect}
       methodLink={TABLE_METHOD_LINKS.ramps}
       detailHref={detailHref}
-      scoreMedian={scoreMedian}
     >
       <p className="text-sm text-muted-foreground mb-3">{ramp.bestFor}</p>
 
@@ -757,15 +743,12 @@ export function WalletTable<T extends WalletData>({
   if (wallets.length === 0) {
     return <EmptyState type={type} onResetFilters={onResetFilters} />;
   }
-  const scoreMedian = calculateMedianScore(wallets);
-
   const renderItem = (wallet: T, itemViewMode: 'grid' | 'table') => {
     const commonProps = {
       isSelected: selectedIds.includes(wallet.id),
       isAtMax,
       onToggleSelect: () => onToggleSelect(wallet.id),
       viewMode: itemViewMode,
-      scoreMedian,
     };
     if (type === 'software') {
       return <SoftwareWalletItem key={wallet.id} wallet={wallet as SoftwareWallet} {...commonProps} detailHref={getWalletDetailHref('software', wallet.id)} />;
