@@ -11,6 +11,7 @@ import { FAQ } from '@/components/FAQ';
 import { ScoreBreakdownBar, getScoreBreakdownShortLabel } from '@/components/ScoreBreakdownBar';
 import { aboutBrandLabel, brand, withBrand } from '@/lib/brand';
 import { serializeJsonLd } from '@/lib/seo';
+import { getWalletDetailHref } from '@/lib/wallet-links';
 import type { WalletData } from '@/types/wallets';
 
 const baseUrl = brand.baseUrl;
@@ -47,7 +48,6 @@ function walletSummary(wallet: WalletData): string {
         ? `Air-gapped. Display: ${wallet.display}`
         : `${wallet.display} with ${wallet.connectivity.join('/')}`;
     case 'card':
-      return wallet.bestFor;
     case 'ramp':
       return wallet.bestFor;
     case 'qr-payment':
@@ -55,8 +55,6 @@ function walletSummary(wallet: WalletData): string {
   }
 }
 
-
-// Top Pick Card Component
 interface TopPickCardProps {
   category: 'Software' | 'Hardware' | 'Ramps' | 'Cards';
   name: string;
@@ -64,16 +62,17 @@ interface TopPickCardProps {
   summary: string;
   badges: string[];
   href: string;
+  productHref: string;
   icon: React.ReactNode;
   categoryColor: string;
   scoreColor: string;
   breakdown: WalletData['scoreBreakdown'];
 }
 
-function TopPickCard({ category, name, score, summary, badges, href, icon, categoryColor, scoreColor, breakdown }: TopPickCardProps) {
+function TopPickCard({ category, name, score, summary, badges, href, productHref, icon, categoryColor, scoreColor, breakdown }: TopPickCardProps) {
   return (
-    <Link href={href} className="group glass-card-hover p-6">
-      <div className="flex items-start gap-3 mb-4">
+    <div className="glass-card-hover p-5 flex flex-col">
+      <div className="flex items-start gap-3 mb-3">
         <div className="text-muted-foreground mt-0.5">{icon}</div>
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-3">
@@ -82,18 +81,16 @@ function TopPickCard({ category, name, score, summary, badges, href, icon, categ
             </span>
             <span className={`ml-auto text-sm font-semibold ${scoreColor}`}>{score}</span>
           </div>
-          <div className="mt-2 text-foreground font-semibold">{name}</div>
+          <Link href={productHref} className="mt-2 inline-flex max-lg:min-h-11 items-center text-foreground font-semibold hover:text-primary transition-colors">
+            {name}
+          </Link>
           <p className="mt-2 text-sm text-muted-foreground">{summary}</p>
         </div>
       </div>
 
-      <div className="mb-4 flex items-center justify-between text-xs text-muted-foreground">
-        <span>Score</span>
-        <span>{score}/100</span>
-      </div>
+      <span className="mb-2 text-xs text-muted-foreground">Score breakdown</span>
       <ScoreBreakdownBar breakdown={breakdown} barClassName="h-1.5 mb-4" />
 
-      {/* Proof badges */}
       <div className="flex flex-wrap gap-2">
         {badges.map((badge) => (
           <span key={badge} className="px-3 py-1 text-xs border border-border rounded-full text-muted-foreground">
@@ -101,7 +98,12 @@ function TopPickCard({ category, name, score, summary, badges, href, icon, categ
           </span>
         ))}
       </div>
-    </Link>
+
+      <Link href={href} className="mt-auto pt-4 inline-flex max-lg:min-h-11 items-center gap-1 text-sm font-medium text-primary hover:underline">
+        Compare {category}
+        <ArrowRight className="h-4 w-4" />
+      </Link>
+    </div>
   );
 }
 
@@ -148,29 +150,6 @@ function SourceTile({ name, description, href, icon }: SourceTileProps) {
   );
 }
 
-// Mini Table Row Component
-function MiniTableRow({ category, wallet, score, summary, strongest, categoryColor, scoreColor }: {
-  category: string;
-  wallet: string;
-  score: number;
-  summary: string;
-  strongest: string;
-  categoryColor?: string;
-  scoreColor?: string;
-}) {
-  return (
-    <tr className="border-b border-border hover:bg-muted/30 transition-colors">
-      <td className="py-3 px-4">
-        <span className={`px-2 py-0.5 text-xs font-medium rounded-full ${categoryColor || 'text-muted-foreground'}`}>{category}</span>
-      </td>
-      <td className="py-3 px-4 text-foreground">{wallet}</td>
-      <td className={`py-3 px-4 font-semibold ${scoreColor || 'text-sky-700 dark:text-sky-300'}`}>{score}</td>
-      <td className="min-w-[16rem] py-3 px-4 text-muted-foreground">{summary}</td>
-      <td className="py-3 px-4 text-muted-foreground">{strongest}</td>
-    </tr>
-  );
-}
-
 export default function HomePage() {
   const documents = getAllDocuments();
   const articles = getAllArticles().slice(0, 3);
@@ -194,6 +173,7 @@ export default function HomePage() {
       summary: walletSummary(topSoftware),
       badges: strongestSignals(topSoftware),
       href: '/docs/software-wallets',
+      productHref: getWalletDetailHref('software', topSoftware.id),
       icon: <GitCompare className="h-5 w-5" />,
       categoryColor: 'bg-indigo-500/20 text-indigo-700 dark:text-indigo-300 border border-indigo-500/30',
       scoreColor: 'text-indigo-700 dark:text-indigo-300',
@@ -206,6 +186,7 @@ export default function HomePage() {
       summary: walletSummary(topHardware),
       badges: strongestSignals(topHardware),
       href: '/docs/hardware-wallets',
+      productHref: getWalletDetailHref('hardware', topHardware.id),
       icon: <Shield className="h-5 w-5" />,
       categoryColor: 'bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-500/30',
       scoreColor: 'text-amber-700 dark:text-amber-300',
@@ -218,6 +199,7 @@ export default function HomePage() {
       summary: walletSummary(topCard),
       badges: strongestSignals(topCard),
       href: '/docs/crypto-cards',
+      productHref: getWalletDetailHref('cards', topCard.id),
       icon: <CreditCard className="h-5 w-5" />,
       categoryColor: 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30',
       scoreColor: 'text-emerald-700 dark:text-emerald-300',
@@ -230,6 +212,7 @@ export default function HomePage() {
       summary: walletSummary(topRamp),
       badges: strongestSignals(topRamp),
       href: '/docs/ramps',
+      productHref: getWalletDetailHref('ramps', topRamp.id),
       icon: <ArrowLeftRight className="h-5 w-5" />,
       categoryColor: 'bg-violet-500/20 text-violet-700 dark:text-violet-300 border border-violet-500/30',
       scoreColor: 'text-violet-700 dark:text-violet-300',
@@ -370,7 +353,16 @@ export default function HomePage() {
 
       {/* Top Picks Section */}
       <section className="container mx-auto max-w-7xl px-4 md:px-6 pb-12 md:pb-16">
-        <h2 className="text-2xl md:text-3xl font-medium text-foreground mb-6">Top Picks</h2>
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <h2 className="text-2xl md:text-3xl font-medium text-foreground">Top Picks</h2>
+          <Link
+            href="/explore"
+            className="inline-flex max-lg:min-h-11 items-center gap-2 border border-border hover:border-primary text-foreground hover:text-primary text-sm font-medium px-4 py-2 rounded-lg transition-colors"
+          >
+            Open Explorer
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {topPickCards.map((pick) => (
@@ -382,64 +374,13 @@ export default function HomePage() {
               summary={pick.summary}
               badges={pick.badges}
               href={pick.href}
+              productHref={pick.productHref}
               icon={pick.icon}
               categoryColor={pick.categoryColor}
               scoreColor={pick.scoreColor}
               breakdown={pick.breakdown}
             />
           ))}
-        </div>
-      </section>
-
-      {/* Comparison Preview (Mini Table) */}
-      <section className="container mx-auto max-w-7xl px-4 md:px-6 pb-12 md:pb-16">
-        <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
-          <div>
-            <h2 className="text-2xl md:text-3xl font-medium text-foreground">Current Top Scores</h2>
-            <p className="mt-2 text-sm text-muted-foreground">
-              One product each from software, hardware, cards and ramps.
-            </p>
-          </div>
-          <Link
-            href="/explore"
-            className="inline-flex max-lg:min-h-11 items-center gap-2 border border-border hover:border-primary text-foreground hover:text-primary text-sm font-medium px-4 py-2 rounded-lg transition-colors"
-          >
-            Open Explorer
-            <ArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
-
-        <div className="glass-card overflow-hidden">
-          <p className="px-4 pt-3 text-xs text-muted-foreground sm:hidden">
-            Swipe to see all columns.
-          </p>
-          <div className="overflow-x-auto" role="region" aria-label="Score comparison table" tabIndex={0}>
-            <table className="w-full">
-              <thead className="bg-muted/50 border-b border-border">
-                <tr>
-                  <th className="py-3 px-4 text-left text-sm font-semibold text-muted-foreground">Category</th>
-                  <th className="py-3 px-4 text-left text-sm font-semibold text-muted-foreground">Product</th>
-                  <th className="py-3 px-4 text-left text-sm font-semibold text-muted-foreground">Score</th>
-                  <th className="py-3 px-4 text-left text-sm font-semibold text-muted-foreground">Best For</th>
-                  <th className="py-3 px-4 text-left text-sm font-semibold text-muted-foreground">Strongest Area</th>
-                </tr>
-              </thead>
-              <tbody>
-                {topPickCards.map((pick) => (
-                  <MiniTableRow
-                    key={pick.category}
-                    category={pick.category}
-                    wallet={pick.name}
-                    score={pick.score}
-                    summary={pick.summary}
-                    strongest={pick.badges[0] || 'Visible column data'}
-                    categoryColor={pick.categoryColor}
-                    scoreColor={pick.scoreColor}
-                  />
-                ))}
-              </tbody>
-            </table>
-          </div>
         </div>
       </section>
 
