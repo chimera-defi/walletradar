@@ -9,14 +9,14 @@ A perp DEX lets you trade perpetual futures from your own wallet, without a cent
 | Venue | Chain | Model | Taker | Maker | Max Leverage (BTC) | Collateral | US Users | Token | Airdrop | Open Interest | 24h Volume |
 |-------|-------|-------|-------|-------|--------------------|------------|----------|-------|---------|---------------|-------------|
 | [**Hyperliquid Core**](https://hyperliquid.xyz/) | Own L1 | Order book | 0.045% | 0.015% | 40x | USDC | ? | HYPE | Token live (airdrop done) | ~$5.40B | ~$11.22B |
-| [**tradeXYZ**](https://trade.xyz/) | Hyperliquid (HIP-3, dex `xyz`) | Order book | 0.09% † | 0.03% † | No BTC market | ? | ❌ | ? | None stated | ~$3.88B | ~$966M |
-| [**Aster**](https://www.asterdex.com/en) | Aster Chain; BNB, Ethereum, Solana, Arbitrum | Hybrid | 0.04% | 0% | ? | ? | ❌ | ASTER | Token live (staged airdrops) | ~$1.66B | ~$2.28B |
+| [**tradeXYZ**](https://trade.xyz/) | Hyperliquid (HIP-3, dex `xyz`) | Order book | 0.09% † | 0.03% † | No BTC market | USDC | ❌ | ? | None stated | ~$3.88B | ~$966M |
+| [**Aster**](https://www.asterdex.com/en) | Aster Chain; BNB, Ethereum, Solana, Arbitrum | Hybrid | 0.04% | 0% | Up to 1001x | USDT, USD1 (multi-asset) | ❌ | ASTER | Token live (staged airdrops) | ~$1.66B | ~$2.28B |
 | [**Variational**](https://variational.io/) | Arbitrum | RFQ | 0% | 0% | 50x | USDC | ❌ | VAR (announced) | Announced (TGE Q4 2026) | ~$1.01B | ~$989M |
 | [**Lighter**](https://lighter.xyz/) | Ethereum ZK rollup | Order book | 0% ‡ | 0% ‡ | 50x | USDC | ❌ | LIT | Token live (airdrop done) | ~$651M | ~$3.12B |
-| [**edgeX**](https://pro.edgex.exchange/en-US/home) | Custody on Arc and Arbitrum (V2) | Order book | 0.045% | 0.04% | ? | USDC | ? | EDGE | Token live (airdrop done) | ~$269M | ~$3.71B |
+| [**edgeX**](https://pro.edgex.exchange/en-US/home) | Custody on Arc and Arbitrum (V2) | Order book | 0.045% | 0.04% | 100x | USDC | ? | EDGE | Token live (airdrop done) | ~$269M | ~$3.71B |
 | [**GRVT**](https://grvt.io/) | Deposits: Ethereum, Arbitrum, BNB Chain | Order book + RFQ | 0.045% | −0.0001% (rebate) | 50x | USDT | ❌ | GRVT | Token live (airdrop Jul 2026) | ~$240M | ~$368M |
-| [**ApeX Omni**](https://www.apex.exchange/) | zkLink X | Order book | 0.05% | 0.02% | 100x | USDT; USDC, ETH, WBTC as cross-collateral | ? | APEX | Token live | ~$75M | ~$481M |
-| [**Vest Markets**](https://www.vestmarkets.com/) | Deposits: Base, Arbitrum | ? | 0.01% | 0% | 50x | USDC | ? | ? | ? | N/A ‖ | N/A ‖ |
+| [**ApeX Omni**](https://www.apex.exchange/) | zkLink X | Order book | 0.05% | 0.02% | 100x | USDT; USDC, ETH, WBTC as cross-collateral | ❌ | APEX | Token live | ~$75M | ~$481M |
+| [**Vest Markets**](https://www.vestmarkets.com/) | Deposits: Base, Arbitrum | Order book | 0.01% | 0% | 50x | USDC | ? | ? | ? | N/A ‖ | N/A ‖ |
 | [**Ondo Perps**](https://ondoperps.xyz/) | Off-chain matching; deposits Ethereum, Arbitrum | Order book | 0.05% | 0.02% | 40x | USDC, tokenized stocks | ❌ | None | Points live | ~$72M | ~$99M |
 | [**Pacifica**](https://pacifica.fi/) | Solana | Order book | 0.04% | 0.015% | 50x | USDC | ❌ | Points | Points live | ~$61M | ~$501M |
 | [**Extended**](https://extended.exchange/) | Arc (moved from Starknet) | Order book + RFQ | 0.035% | 0% | 50x | USDC + other assets | ❌ | XTEN | Token live (airdrop Nov 2026) | ~$56M | ~$218M |
@@ -60,7 +60,7 @@ A perp DEX lets you trade perpetual futures from your own wallet, without a cent
 - **Stocks and indices:** tradeXYZ and Ondo Perps.
 - **On Solana:** Pacifica, Phoenix and GMX. **On Base:** Veranta, and Gains Network among others. **On Arbitrum:** Variational, GMX, Gains Network.
 - **Pool-based (no order book):** GMX, Gains Network and Veranta trade against a vault at an oracle price, so there is no order book spread. Fees are charged on open and close, and Gains Network adds a spread to its fee.
-- **US users:** 15 of the 20 bar US persons in their terms, and none of the rest confirmed US access on the pages we read.
+- **US users:** 16 of the 20 bar US persons in their terms, and none of the rest confirmed US access on the pages we read.
 
 Perpetual futures use leverage. A position is closed automatically (liquidated) when its margin runs out.
 
@@ -84,7 +84,7 @@ Perpetual futures use leverage. A position is closed automatically (liquidated) 
 
 ### Can US users use these perp DEXes?
 
-**15 of the 20** venues bar US persons in their terms. We found no confirmation of US access for the other five.
+**16 of the 20** venues bar US persons in their terms. We found no confirmation of US access for the other four.
 
 ### Which perp DEXes have a live points programme?
 
@@ -92,17 +92,17 @@ Perpetual futures use leverage. A position is closed automatically (liquidated) 
 
 ## Sources
 
-Read December 5, 2026 (fees, leverage, access, open interest) and December 6, 2026 (24h volume, airdrop). Open interest and 24h volume: [PerpDexList exchange board](https://perpdexlist.com/exchanges) and each venue page there.
+Read December 5, 2026 (fees, leverage, access, open interest), December 6, 2026 (24h volume, airdrop) and December 25, 2026 (re-check of Aster, edgeX, tradeXYZ, ApeX and Vest). Open interest and 24h volume: [PerpDexList exchange board](https://perpdexlist.com/exchanges) and each venue page there.
 
 - **Hyperliquid:** [fees](https://hyperliquid.gitbook.io/hyperliquid-docs/trading/fees), [referrals](https://hyperliquid.gitbook.io/hyperliquid-docs/referrals); leverage from the public info API (`meta`). **Airdrop:** [docs](https://hyperliquid.gitbook.io/hyperliquid-docs) (HYPE live; genesis distribution done).
-- **tradeXYZ:** [fees](https://docs.trade.xyz/perpetuals/mechanics/fees), [terms](https://trade.xyz/terms) (read 2026-12-24); markets from the Hyperliquid info API (`meta`, dex `xyz`). **Airdrop:** [AirdropAlert review, Oct 15, 2026](https://airdropalert.com/blogs/trade-xyz-review/) (no token or points programme announced).
-- **Aster:** [fees and specs](https://docs.asterdexcorp.com/trading/perpetuals/fees-and-specs), [terms](https://docs.asterdexcorp.com/resources/terms-and-conditions.md) (read 2026-12-24). **Airdrop:** [airdrop page](https://asterdex.com/en/airdrop).
+- **tradeXYZ:** [fees](https://docs.trade.xyz/perpetuals/mechanics/fees), [terms](https://trade.xyz/terms) (read 2026-12-24), [deposits](https://docs.trade.xyz/getting-started/funding-your-wallet/deposits.md) (USDC; read 2026-12-25); markets from the Hyperliquid info API (`meta`, dex `xyz`). **Airdrop:** [AirdropAlert review, Oct 15, 2026](https://airdropalert.com/blogs/trade-xyz-review/) (no token or points programme announced).
+- **Aster:** [fees and specs](https://docs.asterdexcorp.com/trading/perpetuals/fees-and-specs), [terms](https://docs.asterdexcorp.com/resources/terms-and-conditions.md) (read 2026-12-24), [leverage](https://docs.asterdexcorp.com/trading/1001x/leverage.md), [margin modes](https://docs.asterdexcorp.com/trading/perpetuals/single-asset-mode-and-multi-asset-mode.md) (read 2026-12-25). **Airdrop:** [airdrop page](https://asterdex.com/en/airdrop).
 - **Variational:** [fees](https://docs.variational.io/omni/trading/fees), [leverage](https://docs.variational.io/omni/trading/leverage), [restricted persons](https://docs.variational.io/legal/restricted-persons). **Airdrop:** [VAR airdrop terms](https://docs.variational.io/token/airdrop-terms-and-conditions); TGE Q4 2026 per [Crypto Briefing](https://cryptobriefing.com/variational-var-token-launch-airdrop/).
 - **Lighter:** [trading fees](https://docs.lighter.xyz/trading/trading-fees), [terms](https://lighter.xyz/terms). **Airdrop:** [The Block, Dec 30, 2025](https://www.theblock.co/news/ecosystems/2025-12-30-lighter-native-token-lit-383940).
 - **edgeX:** [docs](https://edgex-1.gitbook.io/edgeX-documentation), [fee table](https://pro.edgex.exchange/vip), [collateral](https://edgex-1.gitbook.io/edgex-documentation/trading/trading-accounts-and-margin.md), [V2 custody](https://edgex-1.gitbook.io/edgex-documentation/edgex-v2.md) (read 2026-12-24). **Airdrop:** [The Defiant](https://thedefiant.io/news/defi/amber-group-backed-perp-dex-edgex-to-launch-token-on-march-31) (EDGE launched Mar 31, 2026).
 - **GRVT:** [fee model](https://help.grvt.io/en/articles/9614699-how-does-grvt-s-fee-model-work), [restricted jurisdictions](https://help.grvt.io/en/articles/9711621-restricted-jurisdictions), [margin requirements](https://help.grvt.io/en/articles/10255049-what-are-the-margin-requirements-on-grvt.md) (read 2026-12-24). **Airdrop:** [KuCoin News](https://www.kucoin.com/news/flash/grvt-announces-tge-details-grvt-airdrop-claims-open-on-july-30) (claims opened Jul 30, 2026).
-- **ApeX Omni:** leverage and collateral from the [symbols API](https://omni.apex.exchange/api/v3/symbols); [fees](https://apex-pro.gitbook.io/apex-pro/apex-omni/trading-and-funding-fees.md), [chain](https://apex-pro.gitbook.io/apex-pro/what-is-apex-omni.md) (read 2026-12-24). **Airdrop:** [AirdropAlert](https://airdropalert.com/airdrops/apex-dex/) (APEX live; no 2026 programme found).
-- **Vest Markets:** [docs](https://docs.vestmarkets.com/), [leverage](https://docs.vestmarkets.com/trading/cross-margin-and-leverage.md) (read 2026-12-24). **Airdrop:** [DropsTab](https://dropstab.com/coins/vest-exchange) reports points but no token; another 2026 guide lists no live programme, so `?`.
+- **ApeX Omni:** leverage and collateral from the [symbols API](https://omni.apex.exchange/api/v3/symbols); [fees](https://apex-pro.gitbook.io/apex-pro/apex-omni/trading-and-funding-fees.md), [chain](https://apex-pro.gitbook.io/apex-pro/what-is-apex-omni.md) (read 2026-12-24), [terms of use](https://apex-pro.gitbook.io/apex-pro/about/terms-of-use.md) (bars US persons; read 2026-12-25). **Airdrop:** [AirdropAlert](https://airdropalert.com/airdrops/apex-dex/) (APEX live; no 2026 programme found).
+- **Vest Markets:** [docs](https://docs.vestmarkets.com/), [leverage](https://docs.vestmarkets.com/trading/cross-margin-and-leverage.md) (read 2026-12-24), [order types](https://docs.vestmarkets.com/trading/order-types.md) (order book; read 2026-12-25). **Airdrop:** [DropsTab](https://dropstab.com/coins/vest-exchange) reports points but no token; another 2026 guide lists no live programme, so `?`.
 - **Ondo Perps:** [fees](https://docs.ondoperps.xyz/fees), [leverage](https://docs.ondoperps.xyz/leverage). **Airdrop:** [AirdropAlert](https://airdropalert.com/airdrops/ondo-perps/), [Perp DEX List](https://perpdexlist.xyz/) (points; no token conversion announced).
 - **Pacifica:** [trading fees](https://docs.pacifica.fi/trading-on-pacifica/trading-fees). **Airdrop:** [points programme](https://docs.pacifica.fi/programs/points-program) (no token announced).
 - **Extended:** [fees and rebates](https://docs.extended.exchange/extended-resources/trading/trading-fees-and-rebates). **Airdrop:** [airdrop distribution](https://docs.extended.exchange/extended-resources/xten/airdrop-distribution) (was set for Nov 29, 2026; XTEN TGE Nov 30). **US access:** [terms](https://docs.extended.exchange/legal/terms-of-use/interface-terms-of-use.md) (read 2026-12-24).
@@ -117,6 +117,6 @@ Read December 5, 2026 (fees, leverage, access, open interest) and December 6, 20
 
 Thanks to [PerpDexList](https://perpdexlist.com/) for the venue list and live market data. For points and airdrop programs, see [Perp DEX List](https://perpdexlist.xyz/).
 
-**Last Updated:** December 24, 2026
+**Last Updated:** December 25, 2026
 
 **Related:** See [Crypto On/Off-Ramp Comparison](./RAMPS.md) and [Software Wallet Comparison](./SOFTWARE_WALLETS.md) for funding a wallet before you trade.
