@@ -181,7 +181,7 @@
 }
 
 .prose-wallet td:first-child a {
-  @apply max-lg:inline-flex max-lg:min-h-11 max-lg:items-center max-lg:-my-2 max-lg:align-middle;
+  @apply max-lg:inline-flex max-lg:min-h-11 max-lg:items-center max-lg:-my-2 max-lg:py-3 max-lg:align-middle;
 }
 
 .prose-wallet tbody tr:hover {

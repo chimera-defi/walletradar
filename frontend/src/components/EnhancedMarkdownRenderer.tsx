@@ -323,10 +323,11 @@ function SearchableTable({ tableContent, title, productLinks, wideTables = false
   const sortedRows = useMemo(() => {
     if (sortColumn === null) return filteredRows;
 
+    const header = parsedTable?.headers[sortColumn];
     return [...filteredRows].sort((a, b) =>
-      compareTableCells(a.cells[sortColumn] || '', b.cells[sortColumn] || '', sortDirection)
+      compareTableCells(a.cells[sortColumn] || '', b.cells[sortColumn] || '', sortDirection, header)
     );
-  }, [filteredRows, sortColumn, sortDirection]);
+  }, [filteredRows, sortColumn, sortDirection, parsedTable]);
 
   const handleSort = (columnIndex: number) => {
     if (sortColumn === columnIndex) {
@@ -400,7 +401,7 @@ function SearchableTable({ tableContent, title, productLinks, wideTables = false
 
       {productLinks && <AffiliateDisclosure />}
       <div className={cn('table-wrapper overflow-x-auto -mx-4 px-4', wideTables && 'table-scroll-wide')} role="region" aria-label="Comparison table, scrollable" tabIndex={0}>
-        <table className={cn('w-full border-collapse text-sm', wideTables && 'table-sticky-first')}>
+        <table className="w-full border-collapse text-sm table-sticky-first">
           <thead className="bg-muted">
             <tr>
               {parsedTable.headers.map((header, index) => {

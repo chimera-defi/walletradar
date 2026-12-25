@@ -165,7 +165,7 @@ function MiniTableRow({ category, wallet, score, summary, strongest, categoryCol
       </td>
       <td className="py-3 px-4 text-foreground">{wallet}</td>
       <td className={`py-3 px-4 font-semibold ${scoreColor || 'text-sky-700 dark:text-sky-300'}`}>{score}</td>
-      <td className="py-3 px-4 text-muted-foreground">{summary}</td>
+      <td className="min-w-[16rem] py-3 px-4 text-muted-foreground">{summary}</td>
       <td className="py-3 px-4 text-muted-foreground">{strongest}</td>
     </tr>
   );

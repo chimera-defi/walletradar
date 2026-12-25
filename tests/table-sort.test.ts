@@ -77,3 +77,10 @@ describe('compareTableCells word-prefixed counts', () => {
     ]);
   });
 });
+
+describe('cash back column', () => {
+  it('ranks by the highest rate, ignoring dollar caps', () => {
+    const cells = ['Up to 1.5% (cashback capped at $50/mo)', 'Up to 20% (1% base)', '2-10% (capped at $5-$600/mo)', '6%'];
+    expect([...cells].sort((a, b) => compareTableCells(a, b, 'desc', 'Cash Back'))).toEqual([cells[1], cells[2], cells[3], cells[0]]);
+  });
+});
