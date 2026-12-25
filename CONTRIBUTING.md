@@ -145,7 +145,7 @@ The table header in `data/tables/SOFTWARE_WALLETS.md` (21 columns) is the contra
 | **RPC** | Check if custom RPC can be added |
 | **GitHub** | Find the main wallet repo (not SDK/packages) |
 | **Active** | Check last commit date on default branch |
-| **Chains** | Chain icons from official docs or registry files |
+| **Chains** | Chain icons from official docs or registry files. Footnote marks do not score: a named non-EVM family without its own column icon (TON, TRON, XRP, Cardano, Stellar, Tezos, Kadena) must also appear in the cell |
 | **Devices** | Check app stores + Chrome Web Store |
 | **Testnets** | Check if custom RPC/chains can be added |
 | **License** | Read LICENSE file in repo root |

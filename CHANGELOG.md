@@ -4,6 +4,7 @@ Status changes, recommendation changes, data corrections and docs changes. Newes
 
 ## 2026-12-25
 
+- **Chain breadth scoring.** Footnote marks no longer count as a chain family; rows whose footnote names a further non-EVM family now show one in the cell. Phantom 64 -> 63 (its footnote names only EVM networks).
 - **QR payments re-check.** CoinGate settlement time changed from "Same day" to weekly automatic on Standard (coingate.com/pricing, read 2026-12-25); Binance Pay and Alchemy Pay pages were not readable; scores unchanged.
 - **MetaMask Card** Rewards changed from Multi to mUSD after reading metamask.com/card on 2026-12-25; score 81 to 74, stays 🟢.
 - **onesafe** fee cell now includes the 0.25% fee on FX deposits (onesafe.io/pricing, read 2026-12-25); score unchanged at 66.
