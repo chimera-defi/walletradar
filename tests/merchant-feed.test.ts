@@ -72,12 +72,14 @@ describe('merchant feed links', () => {
     const generated = run(pricing);
     const committed = readFileSync(path.join(root, 'frontend/public/merchant-center.xml'), 'utf8');
     for (const xml of [generated, committed]) {
-      const links = [...xml.matchAll(/<g:link>([^<]*)<\/g:link>/g)].map((m) => m[1]);
-      expect(links.length).toBeGreaterThan(0);
-      for (const link of links) {
+      const items = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map((m) => m[1]);
+      expect(items.length).toBeGreaterThan(0);
+      for (const item of items) {
+        const link = /<g:link>([^<]*)<\/g:link>/.exec(item)![1];
+        const title = /<g:title>([^<]*)<\/g:title>/.exec(item)![1];
         const id = /^https:\/\/walletradar\.org\/wallets\/hardware\/([^/#]+)\/$/.exec(link)?.[1];
         expect(id, link).toBeDefined();
-        expect(getWalletById('hardware', id!), link).not.toBeNull();
+        expect(getWalletById('hardware', id!)?.name, link).toBe(title);
       }
     }
     spy.mockRestore();

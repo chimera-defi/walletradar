@@ -106,7 +106,8 @@ def build_item(row: Dict[str, str], pricing: Dict[str, Dict[str, Any]]) -> Dict[
     if not isinstance(price_value, str) or not price_value.endswith(SUPPORTED_CURRENCIES):
         return None
     slug = slugify(name)
-    url = f"{BASE_URL}/wallets/hardware/{slug}/"
+    # Page ids spell "+" as "plus" (card-lifecycle.js); g:id keeps the old slug.
+    url = f"{BASE_URL}/wallets/hardware/{slugify(name.replace('+', '-plus'))}/"
     product_type = "Hardware Wallet"
 
     brand = name.split(" ")[0]
