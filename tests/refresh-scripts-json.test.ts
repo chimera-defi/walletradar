@@ -60,7 +60,7 @@ function runRefresh(script: string, tableFile: string, table: string) {
     encoding: 'utf8',
     env: { ...process.env, PATH: `${path.join(dir, 'bin')}:${process.env.PATH}` },
   });
-  return JSON.parse(output) as { wallets: Record<string, unknown>[] };
+  return JSON.parse(output) as { wallets: Record<string, unknown>[]; closed_source_note?: string };
 }
 
 describe('refresh scripts JSON output', () => {
@@ -74,5 +74,6 @@ describe('refresh scripts JSON output', () => {
     const data = runRefresh('refresh-hardware-wallet-data.sh', 'HARDWARE_WALLETS.md', HARDWARE_TABLE);
     expect(data.wallets).toHaveLength(1);
     expect(data.wallets[0]).toMatchObject({ lastCommit: 'Unknown', daysAgo: null, stars: null, issues: null, status: '?' });
+    expect(data.closed_source_note).toContain('Arculus');
   });
 });

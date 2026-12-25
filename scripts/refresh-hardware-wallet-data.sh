@@ -273,7 +273,7 @@ done
 if [ "$OUTPUT_FORMAT" == "json" ]; then
     echo ""
     echo "  ],"
-    echo "  \"closed_source_note\": \"Ledger, NGRAVE, Ellipal, SecuX, Tangem, BC Vault, GridPlus have no public firmware repos\""
+    echo "  \"closed_source_note\": \"Ledger, NGRAVE, Ellipal, SecuX, Tangem, BC Vault, GridPlus, Arculus have no public firmware repos\""
     echo "}"
 elif [ "$OUTPUT_FORMAT" == "markdown" ]; then
     echo ""
@@ -284,7 +284,7 @@ else
     echo ""
     echo "Legend: ✅ Active (≤30 days) | ⚠️ Slow (31-120 days) | ❌ Inactive (>120 days)"
     echo ""
-    echo "Note: Ledger, NGRAVE, Ellipal, SecuX, Tangem, BC Vault, GridPlus have no public firmware repos"
+    echo "Note: Ledger, NGRAVE, Ellipal, SecuX, Tangem, BC Vault, GridPlus, Arculus have no public firmware repos"
 fi
 
 echo "" >&2
