@@ -15,6 +15,8 @@ export const metadata: Metadata = {
     description: glossaryDescription,
     url: `${brand.baseUrl}/glossary/`,
     type: 'website',
+    locale: 'en_US',
+    siteName: brand.displayName,
     images: [
       {
         url: `${brand.baseUrl}/og-image.png?${brand.ogImageVersion}`,

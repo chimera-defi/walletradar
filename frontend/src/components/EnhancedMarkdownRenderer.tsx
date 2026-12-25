@@ -688,6 +688,16 @@ function MarkdownSource({ src, srcSet }: React.ComponentProps<'source'>) {
 }
 
 // Shared markdown components
+// Loose task lists wrap the checkbox in a paragraph, so look one level into <p> too.
+function labelCheckbox(children: React.ReactNode, label: string): React.ReactNode {
+  return Children.map(children, (child) => {
+    if (!isValidElement<{ children?: React.ReactNode }>(child)) return child;
+    if (child.type === 'input') return cloneElement(child as React.ReactElement<{ 'aria-label'?: string }>, { 'aria-label': label });
+    const tag = (child.props as { node?: { tagName?: string } }).node?.tagName ?? child.type;
+    return tag === 'p' ? cloneElement(child, undefined, labelCheckbox(child.props.children, label)) : child;
+  });
+}
+
 function getMarkdownComponents() {
   return {
     img: ({ src, alt, title, width, height }: React.ComponentProps<'img'>) => {
@@ -747,11 +757,7 @@ function getMarkdownComponents() {
       const label = (node ? hastText(node) : '').trim() || 'Task item';
       return (
         <li {...props}>
-          {Children.map(children, (child) =>
-            isValidElement(child) && child.type === 'input'
-              ? cloneElement(child as React.ReactElement<{ 'aria-label'?: string }>, { 'aria-label': label })
-              : child
-          )}
+          {labelCheckbox(children, label)}
         </li>
       );
     },

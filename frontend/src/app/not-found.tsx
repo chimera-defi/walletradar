@@ -1,19 +1,29 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeft, FileQuestion } from 'lucide-react';
+import { brand } from '@/lib/brand';
 
 const notFoundDescription = 'The page you requested could not be found.';
 
 export const metadata: Metadata = {
   title: 'Page Not Found',
   description: notFoundDescription,
+  // Next merges metadata shallowly, so each object repeats the layout's image and card fields.
   openGraph: {
+    type: 'website',
+    locale: 'en_US',
+    siteName: brand.displayName,
     title: 'Page Not Found',
     description: notFoundDescription,
+    images: [`${brand.baseUrl}/og-image.png?${brand.ogImageVersion}`],
   },
   twitter: {
+    card: 'summary_large_image',
     title: 'Page Not Found',
     description: notFoundDescription,
+    creator: brand.twitterHandle,
+    site: brand.twitterHandle,
+    images: [`${brand.baseUrl}/og-image.png?${brand.ogImageVersion}`],
   },
   robots: { index: false },
   alternates: { canonical: null },
