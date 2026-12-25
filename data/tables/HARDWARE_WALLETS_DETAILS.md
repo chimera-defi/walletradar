@@ -134,7 +134,7 @@ Frequent updates can indicate instability in a software wallet. Hardware wallet 
 | **Air-Gapped** | Keystone 3 Pro | 92 | ColdCard Q (82) | SafePal S1 (~$50) |
 | **Best Value** | Trezor Safe 3 | 77 | Blockstream Jade (74) | SafePal S1 (~$50) |
 | **Beginners** | Trezor Safe 5 | 78 | BitBox02 (73, ~€149) | Blockstream Jade (~$67) |
-| **DIY/Self-Build** | Specter DIY | 68 | SeedSigner (70) | Krux (~$30-100, UNVERIFIED) |
+| **DIY/Self-Build** | SeedSigner | 70 | Specter DIY (68) | Krux (~$30-100, UNVERIFIED) |
 
 ### DIY Signing Devices
 

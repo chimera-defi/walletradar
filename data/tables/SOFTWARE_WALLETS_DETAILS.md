@@ -590,7 +590,7 @@ How accurately do wallets estimate gas and preview transaction effects?
 **Recommendations:**
 - For development: Use **Rabby** or **Safe** to catch issues before mainnet
 - For security-critical txs: Prefer wallets with full asset change preview
-- For approvals: Only Rabby, Safe, Ambire show clear unlimited approval warnings
+- For approvals: Rabby, Safe, Ambire, Coinbase and Phantom show approval warnings (see the table above)
 
 ---
 
