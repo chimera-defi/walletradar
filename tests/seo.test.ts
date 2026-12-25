@@ -13,6 +13,7 @@ import {
   extractFAQsFromMarkdown,
   generateBreadcrumbSchema,
   generateFAQSchema,
+  generateArticleSchema,
   generateWalletProductSchema,
   markdownToPlainText,
   serializeJsonLd,
@@ -203,6 +204,26 @@ describe('schema generators', () => {
   it('drops markdown images instead of leaving their alt text behind', () => {
     expect(markdownToPlainText('See ![a chart](chart.png) and [the docs](https://example.com).')).toBe('See and the docs.');
     expect(markdownToPlainText('Text [![alt](img.png)](https://example.com) after.')).toBe('Text after.');
+  });
+
+  it('generateArticleSchema keeps the docs and article field order', () => {
+    const base = {
+      title: 'Rabby vs MetaMask',
+      description: 'Compare two wallets.',
+      pageUrl: 'https://walletradar.org/articles/rabby-vs-metamask/',
+      datePublished: '2026-01-15T00:00:00.000Z',
+      dateModified: '2026-01-15T00:00:00.000Z',
+    };
+    expect(serializeJsonLd(generateArticleSchema({
+      ...base,
+      author: { '@type': 'Organization', name: 'Chimera DeFi', url: 'https://walletradar.org/' },
+      articleBody: 'Body',
+    }))).toBe('{"@context":"https://schema.org","@type":"Article","headline":"Rabby vs MetaMask","description":"Compare two wallets.","articleBody":"Body","author":{"@type":"Organization","name":"Chimera DeFi","url":"https://walletradar.org/"},"publisher":{"@type":"Organization","name":"Wallet Radar","logo":{"@type":"ImageObject","url":"https://walletradar.org/logo.svg"}},"datePublished":"2026-01-15T00:00:00.000Z","dateModified":"2026-01-15T00:00:00.000Z","mainEntityOfPage":{"@type":"WebPage","@id":"https://walletradar.org/articles/rabby-vs-metamask/"}}');
+    expect(serializeJsonLd(generateArticleSchema({
+      ...base,
+      author: { '@type': 'Organization', name: 'Chimera DeFi' },
+      keywords: 'Rabby, MetaMask',
+    }))).toContain('"mainEntityOfPage":{"@type":"WebPage","@id":"https://walletradar.org/articles/rabby-vs-metamask/"},"keywords":"Rabby, MetaMask"}');
   });
 
   it('escapes HTML script delimiters without changing the parsed data', () => {

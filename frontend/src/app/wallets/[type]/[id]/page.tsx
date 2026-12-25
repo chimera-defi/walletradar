@@ -77,10 +77,6 @@ function getWalletDescription(type: WalletType, wallet: WalletData): string {
   return `${ramp.name} scores ${ramp.score}/100 for ${ramp.rampType} coverage. ${ramp.bestFor || 'Review fees, coverage, and developer UX.'}`;
 }
 
-function getWalletMetaTitle(type: WalletType, wallet: WalletData): string {
-  return `${wallet.name} | ${typeLabels[type]}`;
-}
-
 function getWalletHighlights(type: WalletType, wallet: WalletData): string[] {
   if (type === 'software') {
     const software = wallet as SoftwareWallet;
@@ -139,25 +135,16 @@ function getWalletHighlights(type: WalletType, wallet: WalletData): string[] {
   ];
 }
 
-/**
- * Convert wallet data to schema-friendly format
- * Refactored to reduce repetition and improve clarity
- */
 function getStructuredData(type: WalletType, wallet: WalletData, pageUrl: string) {
-  // Extract company/brand name once (first word of wallet name)
-  const companyName = wallet.name.split(' ')[0];
-
-  // Prepare base wallet data for schema generation (convert null to undefined once)
   const schemaData = {
     name: wallet.name,
     score: wallet.score,
     url: ('url' in wallet ? wallet.url : null) ?? undefined,
     github: ('github' in wallet ? wallet.github : null) ?? undefined,
     description: getWalletDescription(type, wallet),
-    company: companyName,
+    company: wallet.name.split(' ')[0],
   };
 
-  // Type-specific data extraction
   if (type === 'software') {
     const software = wallet as SoftwareWallet;
     const platforms: string[] = [];
@@ -194,34 +181,17 @@ function getStructuredData(type: WalletType, wallet: WalletData, pageUrl: string
     }, type, pageUrl);
   }
 
-  if (type === 'cards') {
-    const card = wallet as CryptoCard;
-    const features: string[] = [];
-    if (card.cashBack) features.push(`Up to ${card.cashBack} Cashback`);
-    if (card.custody) features.push(`Custody: ${card.custody}`);
-    if (card.businessSupport === 'yes') features.push('Business Support Available');
+  return generateWalletProductSchema(schemaData, type, pageUrl);
+}
 
-    return generateWalletProductSchema({
-      ...schemaData,
-      features,
-    }, type, pageUrl);
-  }
-
-  if (type === 'ramps') {
-    const ramp = wallet as Ramp;
-    const features: string[] = [];
-    if (ramp.rampType) features.push(`${ramp.rampType} Support`);
-    if (ramp.coverage) features.push(`Coverage: ${ramp.coverage}`);
-    if (ramp.devUx) features.push(`Developer UX: ${ramp.devUx}`);
-
-    return generateWalletProductSchema({
-      ...schemaData,
-      features,
-    }, type, pageUrl);
-  }
-
-  // QR Payments - fallback for 'qr-payments' type
-  return generateWalletProductSchema({ ...schemaData }, type, pageUrl);
+function JsonLd({ id, schema }: { id: string; schema: object }) {
+  return (
+    <script
+      id={id}
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: serializeJsonLd(schema) }}
+    />
+  );
 }
 
 export async function generateMetadata({ params: paramsPromise }: { params: Promise<{ type: WalletType; id: string }> }): Promise<Metadata> {
@@ -245,7 +215,7 @@ export async function generateMetadata({ params: paramsPromise }: { params: Prom
 
   const pageUrl = `${brand.baseUrl}/wallets/${params.type}/${params.id}/`;
   const description = optimizeMetaDescription(getWalletDescription(params.type, wallet));
-  const title = getWalletMetaTitle(params.type, wallet);
+  const title = `${wallet.name} | ${typeLabels[params.type]}`;
   const ogImageUrl = `${brand.baseUrl}/og-image.png?${brand.ogImageVersion}`;
 
   return {
@@ -311,7 +281,6 @@ export default async function WalletDetailPage({ params: paramsPromise }: { para
   const totalBreakdownMax = wallet.scoreBreakdown.reduce((sum, entry) => sum + entry.max, 0) || 1;
   const methodologyHref = WALLET_METHOD_LINKS[params.type];
 
-  // Generate breadcrumb schema for better LLM navigation understanding
   const breadcrumbSchema = generateBreadcrumbSchema([
     { label: 'Home', href: '/' },
     { label: 'Explore', href: '/explore' },
@@ -321,20 +290,8 @@ export default async function WalletDetailPage({ params: paramsPromise }: { para
 
   return (
     <div className="container mx-auto px-4 py-8">
-      <script
-        id="breadcrumb-schema"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: serializeJsonLd(breadcrumbSchema),
-        }}
-      />
-      <script
-        id="wallet-structured-data"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: serializeJsonLd(getStructuredData(params.type, wallet, pageUrl)),
-        }}
-      />
+      <JsonLd id="breadcrumb-schema" schema={breadcrumbSchema} />
+      <JsonLd id="wallet-structured-data" schema={getStructuredData(params.type, wallet, pageUrl)} />
 
       <Breadcrumbs
         items={[

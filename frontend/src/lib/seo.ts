@@ -1,16 +1,11 @@
-/**
- * SEO utility functions
- */
+import { brand } from './brand';
 
 /** Prevent JSON-LD content from closing its enclosing HTML script element. */
 export function serializeJsonLd(schema: object): string {
   return JSON.stringify(schema).replace(/</g, '\\u003c');
 }
 
-/**
- * Get page-specific OG image based on slug.
- * Falls back to the default og-image.png if no specific image exists.
- */
+/** Page-specific OG image for an article slug, or the default og-image.png. */
 export function getOgImagePath(slug: string): string {
   const imageMap: Record<string, string> = {
     'rabby-vs-metamask': '/og/articles/rabby-vs-metamask.png',
@@ -31,9 +26,7 @@ export function getOgImagePath(slug: string): string {
   return imageMap[slug] || '/og-image.png';
 }
 
-/**
- * Generate social sharing URLs for different platforms
- */
+/** Social sharing URLs for the given page. */
 export function getSocialShareUrls(
   pageUrl: string,
   title: string,
@@ -56,42 +49,26 @@ export function getSocialShareUrls(
   };
 }
 
-/**
- * Calculate reading time in minutes based on word count
- * Average reading speed: 200-250 words per minute
- */
+/** Reading time in minutes at 200 words per minute, minimum 1. */
 export function calculateReadingTime(content: string): number {
-  // Remove markdown syntax, HTML tags, and extra whitespace
   const plainText = content
-    .replace(/```[\s\S]*?```/g, '') // Remove code blocks
-    .replace(/`[^`]+`/g, '') // Remove inline code
-    .replace(/\[([^\]]+)\]\([^\)]+\)/g, '$1') // Remove markdown links, keep text
-    .replace(/[#*\-_=~>|]/g, '') // Remove markdown formatting
-    .replace(/<[^>]+>/g, '') // Remove HTML tags
-    .replace(/\s+/g, ' ') // Normalize whitespace
+    .replace(/```[\s\S]*?```/g, '')
+    .replace(/`[^`]+`/g, '')
+    .replace(/\[([^\]]+)\]\([^\)]+\)/g, '$1')
+    .replace(/[#*\-_=~>|]/g, '')
+    .replace(/<[^>]+>/g, '')
+    .replace(/\s+/g, ' ')
     .trim();
 
   const wordCount = plainText.split(/\s+/).filter(word => word.length > 0).length;
-  const readingTime = Math.ceil(wordCount / 200); // 200 words per minute average
-  
-  return Math.max(1, readingTime); // Minimum 1 minute
+  return Math.max(1, Math.ceil(wordCount / 200));
 }
 
-/**
- * Format reading time for display
- */
 export function formatReadingTime(minutes: number): string {
-  if (minutes === 1) {
-    return '1 min read';
-  }
   return `${minutes} min read`;
 }
 
-/**
- * Format an article date as a calendar date without timezone drift.
- * `new Date('2026-01-15')` is UTC midnight, so formatting it in a negative-offset
- * timezone (e.g. America/New_York) would show the previous day.
- */
+/** Format a calendar date without timezone drift (date-only strings stay on their day). */
 export function formatArticleDate(value: string): string {
   const dateOnly = /^(\d{4})-(\d{2})-(\d{2})/.exec(value);
   const date = dateOnly
@@ -101,46 +78,30 @@ export function formatArticleDate(value: string): string {
   return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 }
 
-/**
- * Truncate text to optimal length for meta descriptions (150-160 chars)
- */
+/** Truncate text for meta descriptions, preferring a sentence or word boundary. */
 export function optimizeMetaDescription(text: string, maxLength: number = 160): string {
-  if (text.length <= maxLength) {
-    return text;
-  }
-  
-  // Try to cut at sentence boundary
+  if (text.length <= maxLength) return text;
+
   const truncated = text.substring(0, maxLength - 3);
   const lastPeriod = truncated.lastIndexOf('.');
   const lastSpace = truncated.lastIndexOf(' ');
-  
-  if (lastPeriod > maxLength * 0.7) {
-    return truncated.substring(0, lastPeriod + 1);
-  }
-  
-  if (lastSpace > maxLength * 0.7) {
-    return truncated.substring(0, lastSpace) + '...';
-  }
-  
+
+  if (lastPeriod > maxLength * 0.7) return truncated.substring(0, lastPeriod + 1);
+  if (lastSpace > maxLength * 0.7) return truncated.substring(0, lastSpace) + '...';
   return truncated + '...';
 }
 
-/**
- * Generate dynamic keywords based on document content and title
- */
+/** Keywords derived from the title, category and content. */
 export function generateKeywords(
   title: string, 
   category: string, 
   content: string
 ): string[] {
-  // Base keywords that apply to all pages
   const baseKeywords = [
     'crypto wallet',
     'blockchain wallet',
     'Web3 wallet',
   ];
-  
-  // Category-specific keywords
   const categoryKeywords: Record<string, string[]> = {
     comparison: [
       'wallet comparison',
@@ -161,12 +122,10 @@ export function generateKeywords(
     other: [],
   };
   
-  // Content-based keywords detection
   const contentKeywords: string[] = [];
   const contentLower = content.toLowerCase();
   const titleLower = title.toLowerCase();
-  
-  // Hardware vs Software detection
+
   if (titleLower.includes('hardware') || contentLower.includes('hardware wallet')) {
     contentKeywords.push('hardware wallet', 'cold storage', 'crypto hardware');
   }
@@ -174,12 +133,10 @@ export function generateKeywords(
     contentKeywords.push('software wallet', 'hot wallet', 'browser wallet');
   }
   
-  // Platform detection
   if (contentLower.includes('evm') || contentLower.includes('ethereum')) {
     contentKeywords.push('EVM wallet', 'Ethereum wallet');
   }
   
-  // Feature detection
   if (contentLower.includes('metamask')) {
     contentKeywords.push('MetaMask alternative');
   }
@@ -202,45 +159,36 @@ export function generateKeywords(
     contentKeywords.push('Rabby wallet');
   }
   
-  // Ramp detection
   if (titleLower.includes('ramp') || contentLower.includes('on-ramp') || contentLower.includes('off-ramp')) {
     contentKeywords.push('crypto ramp', 'on-ramp', 'off-ramp', 'fiat on-ramp', 'fiat off-ramp', 'crypto payment gateway');
   }
 
-  // QR Payment detection
   if (titleLower.includes('qr') || contentLower.includes('qr payment') || contentLower.includes('qr code')) {
     contentKeywords.push('QR payment', 'crypto QR code', 'merchant crypto', 'crypto POS', 'Bitcoin QR', 'accept crypto');
   }
 
-  // Perp DEX detection
   if (titleLower.includes('perp') || contentLower.includes('perpetual futures')) {
     contentKeywords.push('perp DEX', 'perpetual DEX', 'decentralized perpetual exchange', 'perp DEX fees', 'Hyperliquid alternatives', 'on-chain perpetual futures');
   }
 
-  // Lending detection
   if (titleLower.includes('loan') || titleLower.includes('lending')) {
     contentKeywords.push('crypto loans', 'crypto lending', 'borrow against bitcoin', 'bitcoin backed loan', 'DeFi lending', 'crypto loan LTV');
   }
 
-  // Launchpad detection
   if (titleLower.includes('launchpad')) {
     contentKeywords.push('token launchpad', 'how to launch a token', 'pump.fun alternatives', 'bonding curve', 'Raydium LaunchLab', 'meme coin launchpad');
   }
   
-  // Combine and dedupe
   const allKeywords = [
     ...baseKeywords,
     ...(categoryKeywords[category] || []),
     ...contentKeywords,
   ];
-  
-  // Remove duplicates and limit to 15 keywords
+
   return Array.from(new Set(allKeywords)).slice(0, 15);
 }
 
-/**
- * Generate keywords for wallet profile pages.
- */
+/** Keywords for wallet profile pages. */
 export function generateWalletKeywords(
   name: string,
   type: 'software' | 'hardware' | 'cards' | 'ramps' | 'qr-payments'
@@ -264,61 +212,36 @@ export function generateWalletKeywords(
   return Array.from(new Set([...baseKeywords, ...typeKeywords[type]])).slice(0, 15);
 }
 
-/**
- * Convert markdown content to plain text for schema.org articleBody
- * Preserves readability while removing markdown syntax
- */
+/** Strip markdown syntax for schema.org text fields. */
 export function markdownToPlainText(content: string): string {
   return content
-    // Remove code blocks
     .replace(/```[\s\S]*?```/g, '')
-    // Remove inline code
     .replace(/`([^`]+)`/g, '$1')
-    // Remove images before links, since image syntax contains link syntax
     .replace(/!\[([^\]]*)\]\([^\)]+\)/g, '')
-    // Convert markdown links to text
     .replace(/\[([^\]]*)\]\([^\)]+\)/g, '$1')
-    // Remove headers but keep text
     .replace(/^#{1,6}\s+(.+)$/gm, '$1')
-    // Remove bold/italic
     .replace(/\*\*([^*]+)\*\*/g, '$1')
     .replace(/\*([^*]+)\*/g, '$1')
     .replace(/__([^_]+)__/g, '$1')
     .replace(/_([^_]+)_/g, '$1')
-    // Remove strikethrough
     .replace(/~~([^~]+)~~/g, '$1')
-    // Remove horizontal rules
     .replace(/^[-*_]{3,}$/gm, '')
-    // Remove blockquotes
     .replace(/^>\s+/gm, '')
-    // Remove list markers
     .replace(/^[\s]*[-*+]\s+/gm, '')
     .replace(/^[\s]*\d+\.\s+/gm, '')
-    // Remove table formatting
     .replace(/\|/g, ' ')
-    // Normalize whitespace
     .replace(/\n{3,}/g, '\n\n')
     .replace(/\s+/g, ' ')
     .trim();
 }
 
-/**
- * Generate BreadcrumbList schema for improved navigation understanding by search engines and LLMs.
- * Helps with entity recognition and site structure comprehension.
- *
- * @param breadcrumbs - Array of breadcrumb items with label and href
- * @param baseUrl - Base URL of the site (e.g., 'https://walletradar.org')
- * @returns BreadcrumbList schema object
- *
- * @example
- * ```ts
- * const schema = generateBreadcrumbSchema([
- *   { label: 'Home', href: '/' },
- *   { label: 'Software Wallets', href: '/docs/software-wallets' },
- *   { label: 'Rabby Wallet', href: '/wallets/software/rabby-wallet' }
- * ], 'https://walletradar.org');
- * ```
- */
+function absoluteUrl(href: string, baseUrl: string): string {
+  const url = new URL(href, baseUrl);
+  if (!url.pathname.endsWith('/')) url.pathname += '/';
+  return url.href;
+}
+
+/** BreadcrumbList schema for navigation and entity recognition. */
 export function generateBreadcrumbSchema(
   breadcrumbs: Array<{ label: string; href: string }>,
   baseUrl: string
@@ -326,55 +249,68 @@ export function generateBreadcrumbSchema(
   return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
-    itemListElement: breadcrumbs.map((crumb, index) => {
-      const url = new URL(crumb.href, baseUrl);
-      if (!url.pathname.endsWith('/')) url.pathname += '/';
-      return {
-        '@type': 'ListItem',
-        position: index + 1,
-        name: crumb.label,
-        item: url.href,
-      };
-    }),
+    itemListElement: breadcrumbs.map((crumb, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: crumb.label,
+      item: absoluteUrl(crumb.href, baseUrl),
+    })),
   };
 }
 
-/** ItemList schema for an index page; hrefs are optional and resolved against baseUrl. */
+/** ItemList schema for an index page; hrefs are optional. */
 export function generateItemListSchema(name: string, items: Array<{ name: string; href?: string }>, baseUrl: string) {
   return {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
     name,
     numberOfItems: items.length,
-    itemListElement: items.map((item, index) => {
-      let url: string | undefined;
-      if (item.href) {
-        const parsed = new URL(item.href, baseUrl);
-        if (!parsed.pathname.endsWith('/')) parsed.pathname += '/';
-        url = parsed.href;
-      }
-      return { '@type': 'ListItem', position: index + 1, name: item.name, url };
-    }),
+    itemListElement: items.map((item, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: item.name,
+      url: item.href ? absoluteUrl(item.href, baseUrl) : undefined,
+    })),
   };
 }
 
-/**
- * Generate FAQ schema for a list of questions and answers.
- * Critical for AEO (Answer Engine Optimization) - helps LLMs extract Q&A pairs.
- *
- * @param faqs - Array of FAQ items with question and answer
- * @returns FAQPage schema object
- *
- * @example
- * ```ts
- * const schema = generateFAQSchema([
- *   {
- *     question: 'Is Rabby Wallet better than MetaMask?',
- *     answer: 'Rabby Wallet scores 86/100 vs MetaMask 80/100. Rabby offers transaction simulation and scam detection...'
- *   }
- * ]);
- * ```
- */
+/** Article schema shared by docs and article pages. */
+export function generateArticleSchema(input: {
+  title: string;
+  description: string;
+  pageUrl: string;
+  datePublished: string;
+  dateModified: string;
+  author: { '@type': string; name: string; url?: string };
+  articleBody?: string;
+  keywords?: string;
+}) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: input.title,
+    description: input.description,
+    ...(input.articleBody !== undefined ? { articleBody: input.articleBody } : {}),
+    author: input.author,
+    publisher: {
+      '@type': 'Organization',
+      name: brand.displayName,
+      logo: {
+        '@type': 'ImageObject',
+        url: `${brand.baseUrl}/logo.svg`,
+      },
+    },
+    datePublished: input.datePublished,
+    dateModified: input.dateModified,
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': input.pageUrl,
+    },
+    ...(input.keywords !== undefined ? { keywords: input.keywords } : {}),
+  };
+}
+
+/** FAQPage schema from question/answer pairs. */
 export function generateFAQSchema(faqs: Array<{ question: string; answer: string }>) {
   return {
     '@context': 'https://schema.org',
@@ -390,26 +326,7 @@ export function generateFAQSchema(faqs: Array<{ question: string; answer: string
   };
 }
 
-/**
- * Extract FAQ questions and answers from markdown content.
- * Supports "## FAQ" and "## Frequently Asked Questions" sections with H3 or bold-line questions.
- *
- * @param content - Markdown content containing FAQ section
- * @returns Array of FAQ items with question and answer
- *
- * @example
- * ```ts
- * const content = `
- * ## Frequently Asked Questions
- *
- * ### What is the best wallet?
- *
- * Rabby Wallet (86/100) is the best choice...
- * `;
- * const faqs = extractFAQsFromMarkdown(content);
- * // Returns: [{ question: 'What is the best wallet?', answer: 'Rabby Wallet (86/100)...' }]
- * ```
- */
+/** Extract H3 or bold-line FAQ items from an FAQ section, ignoring comments and code fences. */
 export function extractFAQsFromMarkdown(content: string): Array<{ question: string; answer: string }> {
   const faqs: Array<{ question: string; answer: string }> = [];
 
@@ -437,9 +354,6 @@ export function extractFAQsFromMarkdown(content: string): Array<{ question: stri
   return faqs;
 }
 
-/**
- * Interface for wallet data used in Product schema generation
- */
 interface WalletSchemaData {
   name: string;
   score: number;
@@ -472,26 +386,7 @@ function parsePriceRange(priceText?: string) {
   };
 }
 
-/**
- * Generate enhanced Product/SoftwareApplication schema for wallet profiles.
- * Includes rich metadata for better LLM comprehension and citation accuracy.
- *
- * @param wallet - Wallet data object
- * @param type - Product category
- * @param pageUrl - Full URL of the wallet profile page
- * @returns Product or SoftwareApplication schema object
- *
- * @example
- * ```ts
- * const schema = generateWalletProductSchema({
- *   name: 'Rabby Wallet',
- *   score: 86,
- *   url: 'https://rabby.io',
- *   platforms: ['Web', 'Desktop', 'Mobile'],
- *   features: ['Transaction Simulation', 'Scam Detection', 'Multi-chain Support']
- * }, 'software', 'https://walletradar.org/wallets/software/rabby-wallet');
- * ```
- */
+/** Product/SoftwareApplication/Service schema for a wallet profile page. */
 export function generateWalletProductSchema(
   wallet: WalletSchemaData,
   type: 'software' | 'hardware' | 'cards' | 'ramps' | 'qr-payments',
@@ -580,15 +475,17 @@ export function generateWalletProductSchema(
     };
   }
 
+  const provider = wallet.company ? {
+    '@type': 'Organization',
+    name: wallet.company,
+  } : undefined;
+
   if (type === 'cards') {
     return {
       ...baseSchema,
       '@type': 'FinancialProduct',
       category: 'Crypto Credit Card',
-      provider: wallet.company ? {
-        '@type': 'Organization',
-        name: wallet.company,
-      } : undefined,
+      provider,
       offers: {
         '@type': 'Offer',
         price: '0',
@@ -597,15 +494,11 @@ export function generateWalletProductSchema(
     };
   }
 
-  // QR payments and ramps are distinct services.
   return {
     ...baseSchema,
     '@type': 'Service',
     serviceType: type === 'qr-payments' ? 'Crypto QR payment provider' : 'Crypto On/Off Ramp',
-    provider: wallet.company ? {
-      '@type': 'Organization',
-      name: wallet.company,
-    } : undefined,
+    provider,
     ...(type === 'ramps' ? { areaServed: 'Global' } : {}),
     availableChannel: {
       '@type': 'ServiceChannel',
