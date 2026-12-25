@@ -9,88 +9,77 @@ tags: ["security", "hardware-wallet", "software-wallet", "open-source", "audits"
 
 # State of Crypto Wallet Security 2026
 
-## Short Answer
+For anyone comparing wallet security claims.
 
-The tables cover 34 software wallets and 44 hardware wallets. In the hardware table, 33 of 44 list a secure element and 26 of 44 are marked full open source. In the software table, 19 of 34 are marked open source (FOSS), 12 offer built-in scam or phishing alerts, and 9 offer built-in transaction simulation. Only 8 of 34 show a recent audit (2023 or later); 21 show none, private or fork-only audit information.
+**Hardware wallets lead on open source and secure elements.** 33 of 44 hardware wallets list a secure element, and 26 of 44 are marked full open source. In software wallets, 19 of 34 are open source and 8 of 34 show an audit from 2023 or later.
+
+- **Secure element:** 33 of 44 hardware wallets list one.
+- **Scam alerts:** 12 of 34 software wallets offer built-in alerts.
+- **Transaction simulation:** 9 of 34 software wallets offer built-in simulation.
+
+**Contents:** [Scope](#scope) · [Open source](#open-source) · [Secure element](#secure-element) · [Audits](#audits) · [Scam alerts](#scam-alerts) · [Transaction simulation](#transaction-simulation)
 
 ## Scope
 
-These are counts of rows in two tables: `data/tables/SOFTWARE_WALLETS.md` (34 rows) and `data/tables/HARDWARE_WALLETS.md` (44 rows). Counts include every row, including inactive, discontinued and partial-data rows. Values follow the legends in each table. A count shows what a table records, not a security test.
+These are counts of rows in the Wallet Radar [software wallet table](/docs/software-wallets/) and [hardware wallet table](/docs/hardware-wallets/). Counts include every row, including inactive, discontinued and partial-data rows. Values follow the legends in each table. A count shows what a table records, not a security test.
 
 ## Open Source
 
+Most hardware wallets are marked full open source. Software wallets split between FOSS, source-available and proprietary.
+
 | Table | Open source | Partial / source-available | Proprietary / closed | n | Source table |
 |-------|-------------|----------------------------|----------------------|---|--------------|
-| Software (License) | 19 FOSS | 6 | 9 | 34 | `data/tables/SOFTWARE_WALLETS.md` |
-| Hardware (Open Source) | 26 full | 14 | 4 | 44 | `data/tables/HARDWARE_WALLETS.md` |
+| Software (License) | 19 FOSS | 6 | 9 | 34 | [Software wallets](/docs/software-wallets/) |
+| Hardware (Open Source) | 26 full | 14 | 4 | 44 | [Hardware wallets](/docs/hardware-wallets/) |
 
 The hardware full count includes Bitkey, which the table footnote marks with a proprietary fingerprint library. The 14 partial rows include one SDK-only entry.
 
 ## Secure Element
 
+Most hardware wallets list a secure element.
+
 | Result | Wallets | n | Source table |
 |--------|---------|---|--------------|
-| Lists a secure element | 33 | 44 | `data/tables/HARDWARE_WALLETS.md` |
-| No secure element documented | 11 | 44 | `data/tables/HARDWARE_WALLETS.md` |
+| Lists a secure element | 33 | 44 | [Hardware wallets](/docs/hardware-wallets/) |
+| No secure element documented | 11 | 44 | [Hardware wallets](/docs/hardware-wallets/) |
 
 The 11 without a documented secure element are 10 marked None (including 3 virtual secure elements) and 1 marked Not documented.
 
 ## Audits
 
+Most software wallets show no recent audit, or none, private or fork-only information.
+
 | Audit column value | Wallets | n | Source table |
 |--------------------|---------|---|--------------|
-| Recent (2023 or later) | 8 | 34 | `data/tables/SOFTWARE_WALLETS.md` |
-| Old or issues | 2 | 34 | `data/tables/SOFTWARE_WALLETS.md` |
-| Bug bounty only | 3 | 34 | `data/tables/SOFTWARE_WALLETS.md` |
-| None, private or fork-only | 21 | 34 | `data/tables/SOFTWARE_WALLETS.md` |
+| Recent (2023 or later) | 8 | 34 | [Software wallets](/docs/software-wallets/) |
+| Old or issues | 2 | 34 | [Software wallets](/docs/software-wallets/) |
+| Bug bounty only | 3 | 34 | [Software wallets](/docs/software-wallets/) |
+| None, private or fork-only | 21 | 34 | [Software wallets](/docs/software-wallets/) |
 
 The 21 are 14 marked None, 6 marked Private and 1 marked Fork. The hardware table has no audits column.
 
 ## Scam Alerts
 
+30 of 34 software wallets list built-in or basic scam protection. None is marked None.
+
 | Scam column value | Wallets | n | Source table |
 |-------------------|---------|---|--------------|
-| Built-in scam or phishing alerts | 12 | 34 | `data/tables/SOFTWARE_WALLETS.md` |
-| Basic protection | 18 | 34 | `data/tables/SOFTWARE_WALLETS.md` |
-| None | 0 | 34 | `data/tables/SOFTWARE_WALLETS.md` |
-| Unknown (TBD) | 4 | 34 | `data/tables/SOFTWARE_WALLETS.md` |
+| Built-in scam or phishing alerts | 12 | 34 | [Software wallets](/docs/software-wallets/) |
+| Basic protection | 18 | 34 | [Software wallets](/docs/software-wallets/) |
+| None | 0 | 34 | [Software wallets](/docs/software-wallets/) |
+| Unknown (TBD) | 4 | 34 | [Software wallets](/docs/software-wallets/) |
 
 ## Transaction Simulation
 
+More software wallets list no simulation than built-in simulation.
+
 | Tx Sim column value | Wallets | n | Source table |
 |---------------------|---------|---|--------------|
-| Built-in simulation | 9 | 34 | `data/tables/SOFTWARE_WALLETS.md` |
-| Plugin or limited | 8 | 34 | `data/tables/SOFTWARE_WALLETS.md` |
-| None | 13 | 34 | `data/tables/SOFTWARE_WALLETS.md` |
-| Unknown (TBD) | 4 | 34 | `data/tables/SOFTWARE_WALLETS.md` |
+| Built-in simulation | 9 | 34 | [Software wallets](/docs/software-wallets/) |
+| Plugin or limited | 8 | 34 | [Software wallets](/docs/software-wallets/) |
+| None | 13 | 34 | [Software wallets](/docs/software-wallets/) |
+| Unknown (TBD) | 4 | 34 | [Software wallets](/docs/software-wallets/) |
 
-## Recompute the Counts
-
-Run this from the repo root. It reads the first table in each file and prints the counts above.
-
-```js
-node - <<'JS'
-const fs = require('fs');
-const { isFirstTableHeader, parseTable } = require('./frontend/src/lib/table-parse.js');
-const table = (file) => {
-  const lines = fs.readFileSync(`data/tables/${file}`, 'utf8').split('\n');
-  const i = lines.findIndex((l, n) => isFirstTableHeader(l, n, lines));
-  const { header, rows } = parseTable(lines, i);
-  return rows.map((r) => Object.fromEntries(header.map((h, j) => [h, r[j]])));
-};
-const software = table('SOFTWARE_WALLETS.md');
-const hardware = table('HARDWARE_WALLETS.md');
-const count = (rows, col, match) => rows.filter((r) => match(r[col])).length;
-const by = (rows, col, starts) => Object.fromEntries(starts.map((p) => [p, count(rows, col, (v) => v.startsWith(p))]));
-console.log('software rows', software.length);
-console.log('License', by(software, 'License', ['✅', '⚠️', '❌']));
-console.log('Audits', by(software, 'Audits', ['✅', '⚠️', '🐛', '❓']));
-console.log('Tx Sim', by(software, 'Tx Sim', ['✅', '⚠️', '❌', 'TBD']));
-console.log('Scam', by(software, 'Scam', ['✅', '⚠️', '❌', 'TBD']));
-console.log('hardware rows', hardware.length);
-console.log('Open Source', by(hardware, 'Open Source', ['✅', '⚠️', '❌']));
-console.log('Secure Elem', by(hardware, 'Secure Elem', ['✅', '❌']));
-JS
-```
+## Notes
 
 These are counts of table entries only. A missing audit entry is not proof that no audit exists. TBD means the table has no value yet.
