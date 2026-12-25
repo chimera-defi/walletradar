@@ -2,7 +2,7 @@
 title: "Best Wallet for Ethereum Developers in 2026: Top 5 Picks"
 description: "Compare Rabby, Rainbow, Safe, MetaMask, and Trust Wallet for smart contract development, DeFi testing, and dApp integration."
 category: guide
-lastUpdated: "2026-12-05"
+lastUpdated: "2026-12-24"
 author: "Wallet Radar"
 wallets: ["Rabby", "Rainbow", "Safe", "MetaMask", "Trust"]
 tags: ["ethereum", "developer-tools", "web3", "smart-contracts"]
@@ -212,7 +212,7 @@ Rainbow (69) has the best mobile UX for Ethereum-only development. Trust Wallet 
 
 ### How important is open source for development wallets?
 
-Very important for security auditing and trust. Rabby's browser extension is MIT-licensed (its mobile app and core are unlicensed), Rainbow is GPL-3.0, MetaMask is source-available, and Trust is partly open source. An open client does not mean the backend API is open. This is acceptable for most developers.
+Very important for security auditing and trust. Rabby's browser extension is MIT-licensed (its mobile app is too; the core library has no licence), Rainbow is GPL-3.0, MetaMask is source-available, and Trust is partly open source. An open client does not mean the backend API is open. This is acceptable for most developers.
 
 ### What if I'm building a multi-chain dApp?
 
@@ -287,4 +287,4 @@ Desktop: Rabby (development)
 - [Best Wallet for DeFi](/articles/best-ethereum-wallet#5-defi) - DeFi-specific recommendations
 
 **Data Sources:** GitHub REST API, [WalletBeat](https://walletbeat.fyi), Wallet Radar scoring methodology
-**Table data last rechecked:** December 5, 2026
+**Table data last rechecked:** December 24, 2026

@@ -2,7 +2,7 @@
 title: "Most Secure Hardware Wallet in 2026: Top 3 Cold-Storage Picks"
 description: "Compare Trezor Safe 7, ColdCard Mk5, and Keystone 3 Pro for long-term crypto storage, with air-gap, secure elements, and open source firmware."
 category: guide
-lastUpdated: "2026-12-05"
+lastUpdated: "2026-12-24"
 author: "Wallet Radar"
 wallets: ["Trezor Safe 7", "ColdCard Mk5", "Keystone 3 Pro"]
 tags: ["hardware-wallet", "security", "cold-storage", "bitcoin"]
@@ -14,7 +14,7 @@ tags: ["hardware-wallet", "security", "cold-storage", "bitcoin"]
 
 **Keystone 3 Pro (92/100)** tops the Wallet Radar table. For Bitcoin-only buyers, the current ColdCard pick is the **Mk5 (85/100)**. It replaces the discontinued Mk4 (86/100). Keystone and ColdCard can sign offline via QR and MicroSD, respectively. **Trezor Safe 7 (78/100)** adds the Tropic01 + Optiga secure elements and fully open source firmware.
 
-**Security notice (2026-07-30):** ColdCard disclosed that Mk4/Mk5 firmware before 5.6.0 (Q before 1.5.0Q) used a software PRNG instead of the hardware TRNG during seed generation. Check your firmware version and seed origin (coinkite.com/historical-disclosures). The Mk4 is no longer listed at the Coinkite store.
+**Security notice (2026-07-30):** ColdCard disclosed that Mk4/Mk5 firmware before 5.6.0 (Q before 1.5.0Q) used a software PRNG instead of the hardware TRNG during seed generation. Check your firmware version and seed origin (coinkite.com/historical-disclosures). Updating does not repair a seed made on affected firmware: create a new seed on fixed firmware and move your funds to it. The Mk4 is no longer listed at the Coinkite store.
 
 **Top 3 Most Secure:**
 1. **Keystone 3 Pro** (92) - Air-gap, multi-chain, QR code signing
@@ -39,7 +39,7 @@ tags: ["hardware-wallet", "security", "cold-storage", "bitcoin"]
 1. **QR Code Air-Gap**
    - Signs transactions via QR codes
    - Works with mobile and desktop
-   - No USB, Bluetooth, or NFC
+   - QR signing needs no USB, Bluetooth, or NFC connection
 
 2. **Large Touchscreen Verification**
    - Color touchscreen
@@ -51,7 +51,7 @@ tags: ["hardware-wallet", "security", "cold-storage", "bitcoin"]
    - Three SE chips: Microchip ATECC608B, Maxim DS28S60, Maxim MAX32520 (per Keystone's blog, 2025-09-25)
    - Keystone does not state an EAL level for them
    - Tamper-resistant and tamper-evident
-   - Keys never leave secure element
+   - Update to firmware 2.4.0 or later: it fixed a USB flaw that could have let an attacker with the device and its PIN extract the seed. QR signing avoids that path
 
 **Price:** ~$149
 **Best For:** Multi-chain users wanting air-gap security, large portfolio holders
@@ -77,7 +77,7 @@ The feature breakdown below describes the older Mk4. For a new purchase, choose 
 **Security Features:**
 - ✈️ **Full Air-Gap** - Can sign without connecting to a computer or phone
 - 📎 **MicroSD Card Signing** - PSBT transactions
-- 💾 **Secure Element** - ATECC608A + Microchip SAM
+- 💾 **Secure Element** - Two chips: Microchip ATECC608B and Maxim DS28C36B
 - 📖 **Fully Open Source** - Complete firmware transparency
 - 🪙 **Bitcoin-Only** - Reduced attack surface
 - 🔒 **Duress PIN** - Decoy wallet for $5 wrench attack
@@ -94,10 +94,10 @@ The feature breakdown below describes the older Mk4. For a new purchase, choose 
    - Bitcoin-specific optimizations
 
 3. **Dual Secure Elements**
-   - ATECC608A for key storage
-   - Microchip SAM for tamper detection
+   - Microchip ATECC608B (SE1)
+   - Maxim DS28C36B (SE2)
    - Redundant security layers
-   - Physical tampering triggers a device wipe
+   - Trick PINs can be set to wipe the device
 
 4. **Paranoid Security Features**
    - Duress PIN (shows decoy wallet under coercion)
@@ -146,6 +146,7 @@ The feature breakdown below describes the older Mk4. For a new purchase, choose 
 3. **Tamper-Resistant Hardware**
    - Secure Element protects private keys
    - Physical tampering detection
+   - A lab laser attack on the Tropic01 chip was disclosed on June 3, 2026. Firmware cannot fix it; Trezor says funds, PIN and backups are not exposed and no action is needed
 
 4. **Active Security Updates**
    - Regular firmware updates
@@ -208,9 +209,10 @@ No single wallet wins for every threat model. Keystone 3 Pro leads the table at 
 - Dual secure elements
 
 ### Threat: Supply Chain Attack
-**Winner:** 🏆 All Three (Tie)
-- All fully open source
-- Community verifiable
+**Winner:** None; check the device before use
+- All three are fully open source and community verifiable
+- **Keystone:** the key behind its genuine-device check was stolen in October 2026. Keystone says a device received after October 20 with the old key could be counterfeit even if it passes the check, and not to use it until its support confirms it
+- **Trezor:** hidden implants were found in three Safe 5 units from the reseller CryptoBilis
 
 ---
 
@@ -218,7 +220,7 @@ No single wallet wins for every threat model. Keystone 3 Pro leads the table at 
 
 ### What is the most secure hardware wallet?
 
-Keystone 3 Pro (92/100) leads the Wallet Radar table. For a new Bitcoin-only device, choose the ColdCard Mk5 (85/100). The older Mk4 (86/100) is no longer sold. Trezor Safe 7 scores 78/100. Keystone has air-gap security with multi-chain support. ColdCard is Bitcoin-only and air-gapped (update to firmware 5.6.0 or later first). Trezor Safe 7 has the Tropic01 + Optiga secure elements.
+Keystone 3 Pro (92/100) leads the Wallet Radar table. For a new Bitcoin-only device, choose the ColdCard Mk5 (85/100). The older Mk4 (86/100) is no longer sold. Trezor Safe 7 scores 78/100. Keystone has air-gap security with multi-chain support. ColdCard is Bitcoin-only and air-gapped (create your seed on firmware 5.6.0 or later). Trezor Safe 7 has the Tropic01 + Optiga secure elements.
 
 ### Do I need air-gap for maximum security?
 
@@ -234,7 +236,7 @@ Yes, critical. Open source allows independent security audits and community veri
 
 ### Should I buy Ledger hardware wallets?
 
-Ledger scores lower (59-67/100), and its partially closed-source firmware is a scoring input. Ledger Recover (optional key backup) and previous data breaches are separate concerns, not scoring inputs. Trezor, ColdCard, and Keystone are significantly more secure.
+Ledger scores lower (51-59/100), and its partially closed-source firmware is a scoring input. Ledger Recover (optional key backup) and previous data breaches are separate concerns, not scoring inputs. Trezor, ColdCard, and Keystone are significantly more secure.
 
 ### What does quantum-ready mean on the Trezor Safe 7?
 
@@ -314,7 +316,7 @@ Storage: Geographic distribution + fireproof safes
 - Triple Secure Element
 - Large verification display
 
-**Lower scores:** Ledger wallets (59-67/100), with partially closed-source firmware. Ledger Recover is a separate concern.
+**Lower scores:** Ledger wallets (51-59/100), with partially closed-source firmware. Ledger Recover is a separate concern.
 
 **Recommended Minimum:** Any wallet with Secure Element + open source firmware. Never use wallets without Secure Elements for large holdings.
 
@@ -326,4 +328,4 @@ Storage: Geographic distribution + fireproof safes
 - [Hardware Wallet Setup Guide](/articles/wallet-setup-guide) - First-time setup
 
 **Data Sources:** GitHub REST API (Oct 2026), Official manufacturer specifications, Security audit reports
-**Last Updated:** October 17, 2026
+**Last Updated:** December 24, 2026

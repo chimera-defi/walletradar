@@ -92,7 +92,7 @@ A weekly GitHub Action opens a PR with fresh GitHub activity and prediction-mark
 
 ### How often
 
-- **Comparison tables:** each shows its own "Last Updated" date. We recheck them in reviewed passes. The last full pass was 2026-10-17.
+- **Comparison tables:** each shows its own "Last Updated" date. We recheck them in reviewed passes. The last full pass was 2026-12-24.
 - **Activity and prediction-market data:** weekly, reviewed before it goes live.
 - **Security information:** updated when we learn of it.
 
