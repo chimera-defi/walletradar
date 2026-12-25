@@ -1,3 +1,5 @@
+import { parseCashbackMax } from './card-economics';
+
 // Sort value of a table cell: "~$651M" and "~$5.40B" compare by magnitude; "−0.0001%" is negative.
 export function cellNumber(cell: string): number {
   const text = cell.replace(/\u2212/g, '-');
@@ -30,8 +32,17 @@ function looksNumeric(cell: string): boolean {
   return /^(?:over|up to|about)\s+[$€£¥¢₹~]?\d/i.test(cell.trim()) || /^[$€£¥¢₹~+\-−.<(%\d]/.test(cell.trim()) || /[$€£¥¢₹]/.test(cell) || /\d+(?:\.\d+)?\s*[xX%×]/.test(cell) || (/\bcountries\b/i.test(cell) && /\d/.test(cell));
 }
 
+// A Cash Back cell ranks by its highest rate, not by a dollar cap or the low end of a range.
+function sortText(cell: string, header?: string): string {
+  if (!header || !/cash ?back/i.test(header)) return cell;
+  const max = parseCashbackMax(cell);
+  return max === null ? cell : `${max}%`;
+}
+
 /** Compare two table cells: values by magnitude, text alphabetically, unknown cells last in both directions. */
-export function compareTableCells(a: string, b: string, direction: 'asc' | 'desc'): number {
+export function compareTableCells(rawA: string, rawB: string, direction: 'asc' | 'desc', header?: string): number {
+  const a = sortText(rawA, header);
+  const b = sortText(rawB, header);
   const aUnknown = isUnknownCell(a);
   const bUnknown = isUnknownCell(b);
   if (aUnknown !== bUnknown) return aUnknown ? 1 : -1;
