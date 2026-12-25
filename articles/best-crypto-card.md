@@ -12,9 +12,9 @@ tags: ["comparison", "crypto-cards", "spending"]
 ## Quick Answer
 
 - **Best overall:** **Ethena Pay (86)**, listed jurisdictions plus 31 US states, AVAX cashback, collateral can be liquidated
-- **Best self-custody alternative:** **MetaMask Card (81)**, US signups paused
+- **Level on score:** **Wirex Card (86)**, 0.5-8% USD cashback by tier, custodial
+- **Self-custody:** **MetaMask Card (81)**, US signups paused
 - **Also self-custody:** **EtherFi Cash (80)**, Core cashback in ETHFI
-- **Runner-up overall:** **Wirex Card (86)**, 0.5-8% USD cashback by tier
 - **Also self-custody:** **Solflare Card (77)**, not available in the US
 - **For a business:** **Meow Card (68)**, global; **Slash Platinum (60)** in the US
 
