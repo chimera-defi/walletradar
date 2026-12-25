@@ -27,7 +27,7 @@ Promo pricing varies. This article uses the table prices as its reference; check
 | Wallet | Score | Price (table) | Recommendation |
 |--------|-------|---------------|----------------|
 | **Trezor Safe 5** | **78** | ~$129 | 🟢 |
-| **OneKey Pro 2** *(partial data)* | 60 | ~$299 | 🔴 |
+| **OneKey Pro 2** *(partial data)* | 60 | ~$299 | 🟡 |
 
 For context, from the same table:
 
@@ -97,7 +97,7 @@ At the table prices, the Pro 2 costs more than twice as much. Promo pricing vari
 
 ## What the Pro 2 Score Does and Does Not Mean
 
-The Pro 2 scores 60 and is flagged 🔴 in the table. That does not mean the device is unsafe. The score is a weighted feature score, and the row is marked partial data:
+The Pro 2 scores 60 and is flagged 🟡 in the table. That does not mean the device is unsafe. The score is a weighted feature score, and the row is marked partial data:
 
 - No public Pro 2 firmware repo was found, so Activity and code signals could not be scored.
 - The Pro 2 has no row in the security features table in `HARDWARE_WALLETS_DETAILS.md`. Reproducible builds, multisig and duress PIN are not stated for it.

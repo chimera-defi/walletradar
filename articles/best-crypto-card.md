@@ -1,6 +1,6 @@
 ---
 title: "Best Crypto Card in 2026"
-description: "Wallet Radar picks for crypto cards: Ethena Pay (86), EtherFi Cash (83), MetaMask Card (81), and Solflare Card (77) lead the self-custody options. Business cards: Meow (68), Reap (60), Slash (60)."
+description: "Wallet Radar picks for crypto cards: Ethena Pay (86), Wirex Card (86), OKX Card (84) and Bleap (83) lead overall; MetaMask Card (81) and EtherFi Cash (80) are self-custody options. Business cards: Meow (68), Reap (60), Slash (60)."
 category: comparison
 lastUpdated: "2026-12-24"
 author: "Wallet Radar"
@@ -12,8 +12,9 @@ tags: ["comparison", "crypto-cards", "spending"]
 ## Quick Answer
 
 - **Best overall:** **Ethena Pay (86)**, listed jurisdictions plus 31 US states, AVAX cashback, collateral can be liquidated
-- **Second-best self-custody card:** **EtherFi Cash (83)**, Core cashback in ETHFI
-- **Best self-custody alternative:** **MetaMask Card (81)**, US signups paused
+- **Level on score:** **Wirex Card (86)**, 0.5-8% USD cashback by tier, custodial
+- **Self-custody:** **MetaMask Card (81)**, US signups paused
+- **Also self-custody:** **EtherFi Cash (80)**, Core cashback in ETHFI
 - **Also self-custody:** **Solflare Card (77)**, not available in the US
 - **For a business:** **Meow Card (68)**, global; **Slash Platinum (60)** in the US
 
@@ -26,8 +27,9 @@ Source: [crypto card table](/docs/crypto-cards/)
 | Card | Score | Notes |
 |------|-------|------|
 | **Ethena Pay** | **86** | 4-5% in AVAX, Visa; 31 US states among listed regions |
-| **EtherFi Cash** | 83 | Non-custodial, strong rewards |
+| **Wirex Card** | 86 | Tiered USD cashback, global |
 | **MetaMask Card** | 81 | Self-custody option, US signups paused |
+| **EtherFi Cash** | 80 | Non-custodial, strong rewards |
 | **Solflare Card** | 77 | Self-custody USDC spending, not in the US |
 | **Coinbase Card** | 64 | US-focused, custodial |
 

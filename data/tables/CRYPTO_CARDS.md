@@ -1,8 +1,8 @@
 # Crypto Credit Card Comparison
 
-**Top score: Ethena Pay (86, beta; collateral can be liquidated). Next: OKX Card (84), then Bleap and EtherFi Cash (83).**
+**Top score: Ethena Pay (86, beta; collateral can be liquidated) and Wirex Card (86). Next: OKX Card (84), then Bleap (83).**
 
-- **Self-custody:** also MetaMask Card (81, US signups paused) and Solflare Card (77).
+- **Self-custody:** also MetaMask Card (81, US signups paused), EtherFi Cash (80) and Solflare Card (77).
 - **Custodial, if you accept it:** Gemini Card (79), Crypto.com Visa (69), Kast (61).
 - EtherFi Core rewards are paid in ETHFI. Regional limits apply.
 
@@ -11,25 +11,25 @@
 | Card | Score | Type | Custody | Biz | Region | Cash Back | Annual Fee | FX Fee | Rewards | Status | Best For | Rec |
 | ---- | ----- | ---- | ------- | --- | ------ | --------- | ---------- | ------ | ------- | ------ | -------- | --- |
 | [**Ethena Pay**](https://pay.ethena.fi) | 86 | Credit | 🔐 Self | ❌ | 🌍 Global | 4-5% | $0 | ~1% | AVAX | ✅ | AVAX-cashback spend card (47 listed jurisdictions plus 31 US states; EU coming soon); US card terms allow up to 3% FX and up to 3% cross-border; rate falls by monthly-spend band | 🟢 |
+| [**Wirex Card**](https://www.wirex.one/stablecoin-and-crypto-card) | 86 | Debit | 📋 CeFi | ✅ | 🌍 Global (130+ countries; wirex.one) | 0.5%-8% (USD; tier-dependent) | $0 | 0% | USD cash | ✅ | Wirex One card (official FAQ: "What is the Wirex Card?"); 0.5-8% USD cashback by portfolio-size + WPAY membership tier; no annual/monthly fee or subscription; 0% FX in 150+ countries; Visa/Mastercard virtual/physical and Visa Signature Metal; legacy Wirex app discontinued 2026-10-29 in most markets outside UK/El Salvador (status.wirexapp.com) | 🟢 |
 | [**OKX Card**](https://www.okx.com) | 84 | Debit | 🏦 Exch | ⚠️ | 🇪🇺 EU | 2-10% | $0 | 0% | Stables | ✅ | OKX Pay EU users | 🟢 |
 | [**Bleap**](https://bleap.finance) | 83 | Debit | 📋 CeFi | ⚠️ | 🇪🇺 EEA, MX, BR, CO | Up to 20% (1% base) | $0 | 0% | USDC | ✅ | MPC self-custodial wallet, Mastercard (custody labelled CeFi: issuing bank and card funding path not stated); rates above 1% apply to listed categories only | 🟢 |
-| [**EtherFi Cash**](https://ether.fi/cash) | 83 | Credit | 🔐 Self | ✅ | 🇺🇸🇪🇺🇨🇦 Select jurisdictions; US personal state limits | Up to 3% (Core) | $0 (Core) | 0-0.5% (Core added markup) | ETHFI | ✅ | Core cashback uses progressive monthly bands; business and paid-tier terms differ | 🟢 |
 | [**MetaMask Card**](https://metamask.com/card) (@MetaMask) | 81 | Debit | 🔐 Self | ❌ | 🌍 Global* | 1% | $0 | 0% | Multi | ⚠️ | Self-custodial spending (US signups paused); free virtual card pays 1% in mUSD; Metal card closed to new orders (existing cards work until they expire) | 🟢 |
-| [**Wirex Card**](https://www.wirex.one/stablecoin-and-crypto-card) | 80 | Debit | 📋 CeFi | ✅ | 🌍 Global (130+ countries; wirex.one) | 0.5%-8% (USD; tier-dependent) | $0 | 0% | USD cash | ✅ | Wirex One card (official FAQ: "What is the Wirex Card?"); 0.5-8% USD cashback by portfolio-size + WPAY membership tier; no annual/monthly fee or subscription; 0% FX in 150+ countries; Visa/Mastercard virtual/physical and Visa Signature Metal; legacy Wirex app discontinued 2026-10-29 in most markets outside UK/El Salvador (status.wirexapp.com) | 🟢 |
+| [**EtherFi Cash**](https://ether.fi/cash) | 80 | Credit | 🔐 Self | ✅ | 🇺🇸🇪🇺🇨🇦 Select jurisdictions; US personal state limits | Up to 3% (Core) | $0 (Core) | 0-0.5% (Core added markup) | ETHFI | ✅ | Core cashback uses progressive monthly bands; business and paid-tier terms differ | 🟢 |
 | [**Bybit Card**](https://www.bybit.com/en/cards/) | 79 | Debit | 🏦 Exch | ✅ | 🌍 Non-EEA | 2-10% (tier/VIP level; crypto-funded spend only; capped at $5-$600/mo) | $0 | TBD | Multi | ⚠️ | $100 ATM free then 2% | 🟢 |
 | [**Gemini Card**](https://www.gemini.com/credit-card) | 79 | Credit | 🏦 Exch | ❌ | 🇺🇸 US | Up to 4% (1% base) | $0 | 0% | Multi (BTC, 50+ cryptos) | ✅ | Credit building; 4% is a category rate (gas, EV, transit) on the first $300 of spend/mo, then 1% | 🟢 |
-| [**ToonPay Card**](https://www.toonpay.io/) (@ToonPayOfficial) | 78 | Debit | 📋 CeFi | ❌ | 🌍 Global | 1-15%* | $0 annual ($12 KYC, $80 card) | 2% + 2% processing | $TOON | ✅ | High-cashback community spend | 🟢 |
 | [**Solflare Card**](https://solflare.com/card) (@solflare_wallet) | 77 | Debit | 🔐 Self | ❌ | 🇪🇺🇬🇧 46 countries (9 EU states, UK, Serbia, LATAM, APAC, UAE; not US) | Up to 1.5% (cashback capped at $50/mo) | $0 | USD: 1% Visa cross-border; other currencies: 2% | USDC | ✅ | Virtual Visa card (issued by Rain) spending USDC from your own Solflare wallet; cashback only in eligible countries | 🟢 |
-| [**Oobit**](https://oobit.com) | 76 | Debit | 📋 CeFi | ❌ | 🇺🇸 80+ countries incl. the US (issuer claim) | Up to 10% | $0 | 1.5% on non-USD payments + 1% purchase fee | OOB, USDT | ⚠️ | Apple/Google Pay spend of crypto on Visa; 1% fee on card payments (issuer fees page); custody not stated | 🟢 |
 | [**Bitget Wallet Card**](https://web3.bitget.com/card) | 74 | Debit | 📋 CeFi | ❌ | 🌍 Global* | 2-3% | $0 ($10 activation) | 0-1.7% | Multi (BTC, gold, stocks, USDC) | ⚠️ | Bitget Wallet users; 3% upgrade tier | 🟢 |
 | [**ThorWallet**](https://thorwallet.org) (@THORWalletORG) | 74 | Debit | 🔐 Self | ❌ | 175+ countries (excl. e.g. BG, CN, IN, KE, NG, RU, VN) | 0.5% (Premium, coming soon) | $0 ($0-$124 one-off) | 1.5% | Multi | ✅ | Cross-chain DeFi | 🟢 |
+| [**ToonPay Card**](https://www.toonpay.io/) (@ToonPayOfficial) | 74 | Debit | 📋 CeFi | ❌ | 🌍 Global | 1-15%* | $0 annual ($12 KYC, $80 card) | Up to 4% (2% + 2% processing) | $TOON | ✅ | High-cashback community spend | 🟢 |
 | [**Kraken Card**](https://www.kraken.com/app/crypto-card) | 73 | Debit | 🏦 Exch | ❌ | 🇺🇸🇪🇺 US/EU | 0.5-2% | $0 | 0-1% | Multi | ✅ | Krak/Kraken card: UK/EEA Mastercard (Monavate); US Visa (Lead Bank), launched 2026-08-18; rate tiered by balance | 🟢 |
+| [**Oobit**](https://oobit.com) | 73 | Debit | 📋 CeFi | ❌ | 🇺🇸 80+ countries incl. the US (issuer claim) | Up to 10% | $0 | Up to 2.5% (1.5% on non-USD payments + 1% purchase fee) | OOB, USDT | ⚠️ | Apple/Google Pay spend of crypto on Visa; 1% fee on card payments (issuer fees page); custody not stated | 🟢 |
+| [**MEXC Global Card**](https://www.mexc.com/buy-crypto/mexc-card) | 72 | Prepaid | 🏦 Exch | ❌ | Not US/CN/IN/ID/TR/RU; named eligible PH, TW, VN, TH (full list TBD) | 4% / 6% / 10% USDT by M-Score tier (caps 100 / 300 / 800 USDT per month) | $0 ($20 issuance waived for a limited time) | 0% markup; 1% purchase fee from 2026-10-01 | USDT, up to 7% APR card-exclusive Earn (promo) | ✅ | MEXC users in supported regions; Visa Platinum, virtual only; issuer not named | 🟢 |
 | [**Payy**](https://payy.network) (@payy_link) | 72 | Debit | 🔐 Self | ❌ | 🌍 Global | 0% | $0 | 0% | USDC | ⚠️ | Privacy-focused | 🟢 |
 | [**Tuyo**](https://tuyo.com/card) (@itstuyo) | 72 | Prepaid | 🔐 Self | ❌ | 🌍 Global | 1.5% | $0 | 1% FX + 1% abroad (up to 2% combined) | USD cash | ✅ | USDC on Base | 🟢 |
 | [**Avici Money**](https://avici.money) (@AviciMoney) | 71 | Credit | 🔐 Self | ✅ | 🇺🇸 48 listed countries + 31 US states (no EU or UK) | 0% | $0-$30/yr ($15 virtual / $50 physical Platinum card issuance) | 1-3% | Multi | ✅ | Collateral-backed | 🟢 |
 | [**Bitpanda Card**](https://www.bitpanda.com/en/card) | 70 | Debit | 🏦 Exch | ❌ | 🇪🇺 Euro area | 1% | $0 | 0% | Crypto | ✅ | Bitpanda users (euro-area residents) | 🟢 |
 | [**Lava Card**](https://lava.xyz/card) | 70 | Credit | 📋 CeFi | ❌ | Select countries (list unverified) | Up to 5% | $0 | 0% | BTC | ⚠️ | Bitcoin-rewards secured credit Visa (US card issued by Third National, program via Rain); 5% at Lava merchant partners, otherwise 3% for US users and 1% outside the US | 🟢 |
-| [**MEXC Global Card**](https://www.mexc.com/buy-crypto/mexc-card) | 70 | Prepaid | 🏦 Exch | ❌ | Not US/CN/IN/ID/TR/RU; named eligible PH, TW, VN, TH (full list TBD) | 4% / 6% / 10% USDT by M-Score tier (caps 100 / 300 / 800 USDT per month) | $0 ($20 issuance waived for a limited time) | 0% markup; 1% purchase fee from 2026-10-01 | USDT, up to 7% APR card-exclusive Earn (promo) | ✅ | MEXC users in supported regions; Visa Platinum, virtual only; issuer not named | 🟢 |
 | [**Ready Card**](https://www.ready.co) | 70 | Debit | 🔐 Self | ❌ | 🇺🇸 US + select countries (list not published; Method card not offered in EU/UK, secondary) | 0% (points only) | $0 | 0% | Points | ✅ | Esports community cards (Method, paiN Gaming, Envy/Dallas Fuel) relaunched on Base with Rain for issuance; the earlier Kulipa-issued EU/UK card ended in late July 2026 | 🟢 |
 | [**Crypto.com Visa**](https://crypto.com/us/cards) | 69 | Prepaid | 🏦 Exch | ✅ | 🌍 Global | 0-4.5% | $0 | 0-3% | CRO | ✅ | CRO stakers ⚠️ | 🟢 |
 | [**Fuse Wallet Card**](https://fusewallet.com) (@fusewallet) | 69 | Prepaid | 🔐 Self | ❌ | Over 18 countries | 0% | $0 | 0% | USDC | ⚠️ | Solana stablecoins | 🟢 |
@@ -85,8 +85,8 @@
 
 ## Pros & Cons (Top Picks)
 
-**EtherFi Cash (83)**
-- ✅ Tied with Bleap, below Ethena Pay (86) and OKX Card (84)
+**EtherFi Cash (80)**
+- ✅ Below Ethena Pay (86), Wirex Card (86), OKX Card (84) and Bleap (83)
 - ✅ Self-custody credit card; Core cashback is paid in ETHFI
 - ⚠️ Regional restrictions apply, including US state limits
 
@@ -208,7 +208,7 @@
 
 ### What is the best crypto credit card in 2026?
 
-**EtherFi Cash** (83) ties Bleap and follows Ethena Pay (86) and OKX Card (84). The score uses Core terms, with cashback paid in ETHFI and regional restrictions. **MetaMask Card** (81) and **Solflare Card** (77) are self-custody alternatives. Gnosis Pay has closed new signups; its legacy card stopped on 2026-12-20 at 23:59 UTC. Eligible EUR users can migrate to Rebind; Picnic card orders in Brazil are paused; MiniPay requires a new account. [Migration guide](https://help.gnosispay.com/articles/9340240615).
+**Ethena Pay** and **Wirex Card** lead at 86, followed by **OKX Card** (84) and **Bleap** (83). **EtherFi Cash** (80) uses Core terms, with cashback paid in ETHFI and regional restrictions. **MetaMask Card** (81) and **Solflare Card** (77) are self-custody alternatives. Gnosis Pay has closed new signups; its legacy card stopped on 2026-12-20 at 23:59 UTC. Eligible EUR users can migrate to Rebind; Picnic card orders in Brazil are paused; MiniPay requires a new account. [Migration guide](https://help.gnosispay.com/articles/9340240615).
 
 ### Which crypto cards have a self-custody spend path?
 
