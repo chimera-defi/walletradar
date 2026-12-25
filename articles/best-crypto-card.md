@@ -13,9 +13,7 @@ tags: ["comparison", "crypto-cards", "spending"]
 
 - **Best overall:** **Ethena Pay (86)**, listed jurisdictions plus 31 US states, AVAX cashback, collateral can be liquidated
 - **Level on score:** **Wirex Card (86)**, 0.5-8% USD cashback by tier, custodial
-- **Self-custody:** **EtherFi Cash (78)**, Core cashback in ETHFI
-- **Also self-custody:** **Solflare Card (77)**, not available in the US
-- **Also self-custody:** **MetaMask Card (74)**, mUSD cashback, US signups paused
+- **Self-custody:** **EtherFi Cash (78)**, Core cashback in ETHFI; **Solflare Card (77)**, not available in the US; **MetaMask Card (74)**, mUSD cashback, US signups paused
 - **For a business:** **Meow Card (68)**, global; **Slash Platinum (60)** in the US
 
 Source: [crypto card table](/docs/crypto-cards/)
@@ -28,7 +26,7 @@ Source: [crypto card table](/docs/crypto-cards/)
 |------|-------|------|
 | **Ethena Pay** | **86** | 4-5% in AVAX, Visa; 31 US states among listed regions |
 | **Wirex Card** | 86 | Tiered USD cashback, global |
-| **EtherFi Cash** | 78 | Non-custodial, strong rewards |
+| **EtherFi Cash** | 78 | Non-custodial, ETHFI cashback |
 | **Solflare Card** | 77 | Self-custody USDC spending, not in the US |
 | **MetaMask Card** | 74 | Self-custody, mUSD cashback, US signups paused |
 | **Coinbase Card** | 64 | US-focused, custodial |

@@ -86,7 +86,7 @@ A common setup is to buy on the exchange, then withdraw to MetaMask or another s
 ## Recommendations
 
 - **Primary wallet for compatibility:** MetaMask  
-- **Coinbase Wallet:** not recommended (❌ Inactive, 🔴 Avoid). The Inactive label is about its SDK, last released in June 2025 and since superseded, not the app.
+- **Coinbase Wallet:** not recommended (❌ Inactive, 🔴 Avoid).
 
 ---
 

@@ -11,8 +11,6 @@ tags: ["guide", "hardware-wallets", "software-wallets", "setup"]
 
 ## Quick Answer
 
-For anyone setting up their first crypto wallet.
-
 1. Get the wallet from its official site or app store listing, or buy a hardware wallet from the maker.
 2. Create a new wallet and back up its recovery method. For a seed phrase, write it on paper, offline. Some wallets use a passkey or social login instead. Set that up before you deposit.
 3. Lock it with a PIN or biometrics.
@@ -44,10 +42,10 @@ A hardware wallet keeps the keys on the device and suits savings. A software wal
 - Enable passphrase (recommended).
 
 #### Step 4: Test Recovery
-- Perform a recovery test using the recorded seed.
+Perform a recovery test using the recorded seed.
 
 #### Step 5: Transfer Funds
-- Send a small test transaction before large transfers.
+Send a small test transaction before large transfers.
 
 ---
 
@@ -60,7 +58,7 @@ A hardware wallet keeps the keys on the device and suits savings. A software wal
 ### Step-by-Step Setup
 
 #### Step 1: Install from Official Source
-- Use vendor website or verified app store listing.
+Use the vendor website or verified app store listing.
 
 #### Step 2: Create a New Wallet
 - Seed phrase: generate a new one and store it offline (no screenshots or cloud notes).

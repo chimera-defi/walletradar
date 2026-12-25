@@ -11,8 +11,8 @@ tags: ["comparison", "ramps", "payments"]
 
 ## Quick Answer
 
-- **Highest score:** **CoinGate (93)** and **BitPay (89)**, both aimed at merchant payments with two-way support. **Stripe (88)** is the highest-scoring developer ramp, but its onramp is in public preview and needs an application (2026-10-15)
-- **Best documented EU bank-transfer fees:** **Ramp (87)**, up to 1.40% for manual bank transfer, minimum 2.49 EUR
+- **Highest scores:** **CoinGate (93)**, then **BitPay (89)**; both aim at merchant payments with two-way support. **Stripe (88)** is the highest-scoring developer ramp, but its onramp is in public preview and needs an application (2026-10-15)
+- **EU bank-transfer fees:** **Ramp (87)**, up to 1.40% for manual bank transfer, minimum 2.49 EUR
 - **Best Coinbase integration:** **Coinbase Pay (84)**, now branded Coinbase Onramp, 2.5% debit card and 1% ACH
 - **Card fees to compare:** **MoonPay (79)** up to 4.5%; **Ramp (87)** up to 3.9% for USD/EUR/GBP cards and up to 5.45% for other currencies
 

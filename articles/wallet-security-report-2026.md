@@ -9,13 +9,7 @@ tags: ["security", "hardware-wallet", "software-wallet", "open-source", "audits"
 
 # State of Crypto Wallet Security 2026
 
-For anyone comparing wallet security claims.
-
 **Most hardware wallets list a secure element and are marked full open source.** 33 of 44 list a secure element, and 26 of 44 are marked full open source. In software wallets, 19 of 34 are open source and 8 of 34 show an audit from 2023 or later.
-
-- **Secure element:** 33 of 44 hardware wallets list one.
-- **Scam alerts:** 12 of 34 software wallets offer built-in alerts.
-- **Transaction simulation:** 9 of 34 software wallets offer built-in simulation.
 
 **Contents:** [Scope](#scope) · [Open source](#open-source) · [Secure element](#secure-element) · [Audits](#audits) · [Scam alerts](#scam-alerts) · [Transaction simulation](#transaction-simulation)
 
