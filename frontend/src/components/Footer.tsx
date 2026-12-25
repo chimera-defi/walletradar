@@ -24,7 +24,7 @@ export function Footer() {
 
           {/* Comparisons */}
           <div>
-            <h3 className="font-semibold mb-3 text-foreground">Comparisons</h3>
+            <h2 className="font-semibold mb-3 text-foreground">Comparisons</h2>
             <ul className="space-y-2 text-sm">
               <li>
                 <Link href="/docs/software-wallets" className="text-muted-foreground hover:text-sky-400 transition-colors">
@@ -76,7 +76,7 @@ export function Footer() {
 
           {/* Resources */}
           <div>
-            <h3 className="font-semibold mb-3 text-foreground">Resources</h3>
+            <h2 className="font-semibold mb-3 text-foreground">Resources</h2>
             <ul className="space-y-2 text-sm">
               <li>
                 <Link href="/docs/readme" className="text-muted-foreground hover:text-sky-400 transition-colors">
@@ -114,7 +114,7 @@ export function Footer() {
 
           {/* External */}
           <div>
-            <h3 className="font-semibold mb-3 text-foreground">External</h3>
+            <h2 className="font-semibold mb-3 text-foreground">External</h2>
             <ul className="space-y-2 text-sm">
               <li>
                 <a

@@ -2,7 +2,19 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowLeft, FileQuestion } from 'lucide-react';
 
+const notFoundDescription = 'The page you requested could not be found.';
+
 export const metadata: Metadata = {
+  title: 'Page Not Found',
+  description: notFoundDescription,
+  openGraph: {
+    title: 'Page Not Found',
+    description: notFoundDescription,
+  },
+  twitter: {
+    title: 'Page Not Found',
+    description: notFoundDescription,
+  },
   robots: { index: false },
   alternates: { canonical: null },
 };

@@ -1,6 +1,6 @@
 'use client';
 
-import { createContext, useContext, useEffect, useState, useMemo } from 'react';
+import { Children, cloneElement, createContext, isValidElement, useContext, useEffect, useState, useMemo } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import articleImageSizes from '@/lib/article-image-sizes.json';
@@ -742,14 +742,28 @@ function getMarkdownComponents() {
     del: ({ children }: { children?: React.ReactNode }) => (
       <del className="text-muted-foreground">{children}</del>
     ),
+    li: ({ node, children, ...props }: React.ComponentProps<'li'> & { node?: Parameters<typeof hastText>[0] }) => {
+      if (!props.className?.includes('task-list-item')) return <li {...props}>{children}</li>;
+      const label = (node ? hastText(node) : '').trim() || 'Task item';
+      return (
+        <li {...props}>
+          {Children.map(children, (child) =>
+            isValidElement(child) && child.type === 'input'
+              ? cloneElement(child as React.ReactElement<{ 'aria-label'?: string }>, { 'aria-label': label })
+              : child
+          )}
+        </li>
+      );
+    },
   };
 }
 
 const markdownComponents = getMarkdownComponents();
 
 // Tables in the Details part get the comparison table's treatment of long text.
-const hastText = (node: { value?: string; children?: unknown[] }): string =>
-  node.value ?? node.children?.map(child => hastText(child as typeof node)).join('') ?? '';
+function hastText(node: { value?: string; children?: unknown[] }): string {
+  return node.value ?? node.children?.map(child => hastText(child as typeof node)).join('') ?? '';
+}
 const detailsComponents = {
   ...markdownComponents,
   td: ({ node, children, ...props }: React.ComponentProps<'td'> & { node?: Parameters<typeof hastText>[0] }) => {
