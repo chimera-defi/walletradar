@@ -39,6 +39,7 @@ export async function generateMetadata({ params: paramsPromise }: PageProps): Pr
   const enhancedDescription = optimizeMetaDescription(article.description);
 
   const ogImagePath = getOgImagePath(article.slug);
+  const ogImageUrl = `${brand.baseUrl}${ogImagePath}?${brand.ogImageVersion}`;
 
   return {
     title: article.title,
@@ -54,7 +55,7 @@ export async function generateMetadata({ params: paramsPromise }: PageProps): Pr
       tags: article.tags,
       images: [
         {
-          url: `${brand.baseUrl}${ogImagePath}`,
+          url: ogImageUrl,
           width: 1200,
           height: 630,
           alt: article.title,
@@ -67,7 +68,7 @@ export async function generateMetadata({ params: paramsPromise }: PageProps): Pr
       description: enhancedDescription,
       creator: brand.twitterHandle,
       site: brand.twitterHandle,
-      images: [`${brand.baseUrl}${ogImagePath}`],
+      images: [ogImageUrl],
     },
     alternates: {
       canonical: pageUrl,
