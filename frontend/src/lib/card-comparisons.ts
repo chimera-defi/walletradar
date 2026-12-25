@@ -4,8 +4,11 @@ import type { CryptoCard } from '@/types/wallets';
 const PUBLISHED_CARD_PAIR_SLUGS = [
   'bleap-vs-etherfi-cash',
   'bleap-vs-gemini-card',
+  'bleap-vs-toonpay-card',
+  'ethena-pay-vs-plasma-one',
   'ethena-pay-vs-toonpay-card',
   'etherfi-cash-vs-gemini-card',
+  'etherfi-cash-vs-toonpay-card',
 ];
 
 export function selectCardPairs(cards: CryptoCard[]) {
