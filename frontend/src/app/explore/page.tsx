@@ -15,7 +15,7 @@ import { brand, withBrand } from '@/lib/brand';
 const pageTitle = 'Explore & Compare Crypto Products';
 const pageDescription = 'Filter, sort and compare wallets, hardware devices, crypto cards and ramps side by side, by developer features, security, fees and coverage.';
 const pageUrl = `${brand.baseUrl}/explore/`;
-const ogImageUrl = `${brand.baseUrl}/og-image.svg?${brand.ogImageVersion}`;
+const ogImageUrl = `${brand.baseUrl}/og-image.png?${brand.ogImageVersion}`;
 
 export const metadata: Metadata = {
   title: pageTitle,

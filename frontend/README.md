@@ -282,9 +282,9 @@ Structured-data helpers (`generateBreadcrumbSchema`, `generateFAQSchema`, `gener
 
 ### OG Images
 
-Pages share one OG image: `/og-image.svg`. Articles can have their own image under `/og/articles/`; `getOgImagePath` in `src/lib/seo.ts` holds the map, and unmapped slugs fall back to `/og-image.svg`.
+Pages share one OG image: `/og-image.png`. Articles can have their own image under `/og/articles/`; `getOgImagePath` in `src/lib/seo.ts` holds the map, and unmapped slugs fall back to `/og-image.png`. Social networks skip SVG, so each article SVG is rendered to a PNG of the same name.
 
-`bun run generate-og` writes these PNGs to `public/`, except the default `/og-image.png`, which is only written when missing or with `--force`. Only the article PNG is page metadata. The root README embeds three (`og-image.png`, `og-software-wallets-table.png`, `og-explore.png`), and CI (`.github/workflows/frontend-ci.yml`) fails if a PNG on its list is missing (the QR table PNG is not on it):
+`bun run generate-og` writes these PNGs to `public/`, except the default `/og-image.png`, which is only written when missing or with `--force`. The root README embeds three (`og-image.png`, `og-software-wallets-table.png`, `og-explore.png`), and CI (`.github/workflows/frontend-ci.yml`) fails if a PNG on its list is missing (the QR table PNG is not on it):
 
 | Image | File |
 |------|----------|
@@ -296,6 +296,7 @@ Pages share one OG image: `/og-image.svg`. Articles can have their own image und
 | Explore | `/og-explore.png` |
 | Default | `/og-image.png` |
 | Article: How Wallet Radar works | `/og/articles/how-wallet-radar-works.png` |
+| Other mapped articles (from their SVG) | `/og/articles/*.png` |
 
 Run it after changing table data or adding a category, and commit the PNGs it changes. To give a page its own OG image, add it to `getOgImagePath`.
 
@@ -317,7 +318,7 @@ After building, test with the official validators:
 
 ### Creating Twitter/X Ads with Rich Previews
 
-The generated table PNGs show the data tables and can be used as ad creatives. Shared page links show `og-image.svg`.
+The generated table PNGs show the data tables and can be used as ad creatives. Shared page links show `og-image.png` or the article PNG.
 
 #### Generate OG Images
 

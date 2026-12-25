@@ -8,7 +8,7 @@
  * Usage: bun run generate-og
  */
 
-const { createCanvas } = require('canvas');
+const { createCanvas, loadImage } = require('canvas');
 const fs = require('fs');
 const path = require('path');
 const { splitRow, parseTable, stripMarkdown } = require('../src/lib/table-parse.js');
@@ -710,6 +710,19 @@ function generateHowItWorksImage() {
 }
 
 /**
+ * Social networks do not render SVG share cards, so each article SVG gets a PNG twin.
+ * Titles come from the SVG <text> elements; edit the SVG, then re-run.
+ */
+async function generateArticleImages() {
+  const articleDir = path.join(OUTPUT_DIR, 'og', 'articles');
+  for (const file of fs.readdirSync(articleDir).filter((f) => f.endsWith('.svg')).sort()) {
+    const canvas = createCanvas(WIDTH, HEIGHT);
+    canvas.getContext('2d').drawImage(await loadImage(path.join(articleDir, file)), 0, 0, WIDTH, HEIGHT);
+    saveCanvas(canvas, `og/articles/${file.replace(/\.svg$/, '.png')}`);
+  }
+}
+
+/**
  * Main execution
  */
 function generatePredictionMarketsImage() {
@@ -742,6 +755,11 @@ async function main() {
     return;
   }
 
+  if (process.argv.includes('--only=articles')) {
+    await generateArticleImages();
+    return;
+  }
+
   console.log(`🎨 Generating OG Images for ${BRAND_NAME}...\\n`);
 
   // Ensure output directory exists
@@ -760,6 +778,7 @@ async function main() {
 
   console.log('\n📰 Generating article images...');
   saveCanvas(generateHowItWorksImage(), 'og/articles/how-wallet-radar-works.png');
+  await generateArticleImages();
 
   console.log('\n🔍 Generating explore page image...');
   saveCanvas(generateExploreImage(), 'og-explore.png');

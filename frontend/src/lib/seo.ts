@@ -9,26 +9,26 @@ export function serializeJsonLd(schema: object): string {
 
 /**
  * Get page-specific OG image based on slug.
- * Falls back to the default og-image.svg if no specific image exists.
+ * Falls back to the default og-image.png if no specific image exists.
  */
 export function getOgImagePath(slug: string): string {
   const imageMap: Record<string, string> = {
-    'rabby-vs-metamask': '/og/articles/rabby-vs-metamask.svg',
-    'best-wallet-for-ethereum-developers': '/og/articles/best-wallet-for-ethereum-developers.svg',
-    'most-secure-hardware-wallet': '/og/articles/most-secure-hardware-wallet.svg',
-    'trezor-vs-ledger': '/og/articles/trezor-vs-ledger.svg',
-    'metamask-vs-rainbow': '/og/articles/metamask-vs-rainbow.svg',
-    'trust-wallet-vs-rabby': '/og/articles/trust-wallet-vs-rabby.svg',
-    'hardware-vs-software-wallets': '/og/articles/hardware-vs-software-wallets.svg',
-    'coldcard-vs-trezor-safe-7': '/og/articles/coldcard-vs-trezor-safe-7.svg',
-    'coinbase-wallet-vs-metamask': '/og/articles/coinbase-wallet-vs-metamask.svg',
-    'best-ethereum-wallet': '/og/articles/best-ethereum-wallet.svg',
-    'wallet-setup-guide': '/og/articles/wallet-setup-guide.svg',
-    'best-crypto-card': '/og/articles/best-crypto-card.svg',
-    'best-crypto-onramp': '/og/articles/best-crypto-onramp.svg',
+    'rabby-vs-metamask': '/og/articles/rabby-vs-metamask.png',
+    'best-wallet-for-ethereum-developers': '/og/articles/best-wallet-for-ethereum-developers.png',
+    'most-secure-hardware-wallet': '/og/articles/most-secure-hardware-wallet.png',
+    'trezor-vs-ledger': '/og/articles/trezor-vs-ledger.png',
+    'metamask-vs-rainbow': '/og/articles/metamask-vs-rainbow.png',
+    'trust-wallet-vs-rabby': '/og/articles/trust-wallet-vs-rabby.png',
+    'hardware-vs-software-wallets': '/og/articles/hardware-vs-software-wallets.png',
+    'coldcard-vs-trezor-safe-7': '/og/articles/coldcard-vs-trezor-safe-7.png',
+    'coinbase-wallet-vs-metamask': '/og/articles/coinbase-wallet-vs-metamask.png',
+    'best-ethereum-wallet': '/og/articles/best-ethereum-wallet.png',
+    'wallet-setup-guide': '/og/articles/wallet-setup-guide.png',
+    'best-crypto-card': '/og/articles/best-crypto-card.png',
+    'best-crypto-onramp': '/og/articles/best-crypto-onramp.png',
     'how-wallet-radar-works': '/og/articles/how-wallet-radar-works.png',
   };
-  return imageMap[slug] || '/og-image.svg';
+  return imageMap[slug] || '/og-image.png';
 }
 
 /**

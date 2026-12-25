@@ -20,11 +20,11 @@ import {
 
 describe('getOgImagePath', () => {
   it('returns the article-specific SVG for article slugs and the default for everything else', () => {
-    expect(getOgImagePath('rabby-vs-metamask')).toBe('/og/articles/rabby-vs-metamask.svg');
-    expect(getOgImagePath('best-ethereum-wallet')).toBe('/og/articles/best-ethereum-wallet.svg');
-    expect(getOgImagePath('software-wallets')).toBe('/og-image.svg');
-    expect(getOgImagePath('unknown-page')).toBe('/og-image.svg');
-    expect(getOgImagePath('')).toBe('/og-image.svg');
+    expect(getOgImagePath('rabby-vs-metamask')).toBe('/og/articles/rabby-vs-metamask.png');
+    expect(getOgImagePath('best-ethereum-wallet')).toBe('/og/articles/best-ethereum-wallet.png');
+    expect(getOgImagePath('software-wallets')).toBe('/og-image.png');
+    expect(getOgImagePath('unknown-page')).toBe('/og-image.png');
+    expect(getOgImagePath('')).toBe('/og-image.png');
   });
 });
 
