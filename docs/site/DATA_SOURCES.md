@@ -2,7 +2,7 @@
 
 Where our data comes from, and how to check a link is safe.
 
-**Contents:** [Link types](#types-of-external-links) · [Link tracking](#link-attribution-utm_source) · [Data checks](#data-accuracy) · [Phishing](#phishing-sites-vs-wallet-radar) · [Safe link checklist](#safe-link-checklist) · [Badges](#extra-wallet-and-card-facts) · [Questions](#questions)
+**Contents:** [Link types](#types-of-external-links) · [Link tracking](#link-attribution-utm_source) · [Data checks](#data-accuracy) · [Phishing](#phishing-sites-vs-wallet-radar) · [Safe link checklist](#safe-link-checklist) · [Sidecar attributes](#sidecar-attributes-dataattributesjson) · [Questions](#questions)
 
 ## Types of external links
 
@@ -136,22 +136,17 @@ Our practice:
 - No copies of wallet login or setup pages.
 - Source code you can read and audit (source available, not open source).
 
-## Extra wallet and card facts
+## Sidecar attributes (`data/attributes.json`)
 
-<details>
-<summary>Extra wallet and card facts (badges)</summary>
+Unscored attributes sourced one value at a time live outside the scored tables, so score columns and `sync_table_scores.js` stay unchanged. Wallets have `bug_bounty`, `reproducible_build` and `chain_verification`. Cards have `card_network` and `kyc_requirement`. `data/attributes.schema.json` defines each attribute: what it applies to, its allowed values (including `unknown`) and the source fields it requires.
 
-The site shows these as badges. They do not affect scores. Each value has a source link, the date we read it and the source type. Facts without a source are left out.
+Every value carries `source_url`, `retrieved` and `source_kind`. Values without a source are left out. Sources:
 
-| Product | Fact | Source |
-|---|---|---|
-| Software wallets | Bug bounty, chain verification | [WalletBeat](https://github.com/walletbeat/walletbeat), same snapshot as above |
-| Software wallets | Reproducible build | WalletScrutiny verdict and link only; its review text has a separate licence, so none is copied |
-| Crypto cards | Card network, KYC requirement | Issuer pages |
+- WalletBeat data, pinned at the commit above.
+- WalletScrutiny verdict string and link only. Its review text has a separate licence, so none is copied.
+- Issuer pages, for cards.
 
-Competitor and blog sites are not sources. Full data: [attributes.json](https://github.com/chimera-defi/walletradar/blob/main/data/attributes.json).
-
-</details>
+Competitor and blog sites are not sources. `tests/attributes.test.ts` validates the data and that every key matches a table row. The site shows these values as badges.
 
 ## Questions
 
