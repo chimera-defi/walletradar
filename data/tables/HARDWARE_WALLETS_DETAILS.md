@@ -78,7 +78,7 @@ Complete explanations for all table columns:
 | **Keystone** | [KeystoneHQ/keystone3-firmware](https://github.com/KeystoneHQ/keystone3-firmware) | Dec 17, 2026 | 232 | 167 | 72.0% | ✅ Active |
 | **BitBox02** | [BitBoxSwiss/bitbox02-firmware](https://github.com/BitBoxSwiss/bitbox02-firmware) | Dec 21, 2026 | 398 | 72 | 18.1% | ✅ Active |
 | **ColdCard** | [Coldcard/firmware](https://github.com/Coldcard/firmware) | Dec 16, 2026 | 780 | 29 | 3.7% | ✅ Active |
-| **Foundation Passport (Core)** | [Foundation-Devices/passport2](https://github.com/Foundation-Devices/passport2) | Nov 26, 2026 | 86 | 14 | 16.3% | ✅ Active repo, device discontinued |
+| **Foundation Passport (Core)** | [Foundation-Devices/passport2](https://github.com/Foundation-Devices/passport2) | Nov 26, 2026 | 86 | 14 | 16.3% | ❌ Inactive (device discontinued; repo active) |
 | **Foundation Passport Prime** | [Foundation-Devices/KeyOS](https://github.com/Foundation-Devices/KeyOS) | Nov 13, 2026 | 38 | 18 | 47.4% | ⚠️ Slow |
 | **OneKey Pro** | [OneKeyHQ/firmware-pro](https://github.com/OneKeyHQ/firmware-pro) | Nov 12, 2026 | 33 | 24 | 72.7% | ⚠️ Slow |
 | **OneKey Classic 1S** | [OneKeyHQ/firmware](https://github.com/OneKeyHQ/firmware) | May 12, 2026 | 89 | 37 | 41.6% | ❌ Inactive |
@@ -93,7 +93,7 @@ Complete explanations for all table columns:
 - 🔴 **OneKey Pro (72.7%):** High ratio, and the default branch is slow (see Last Commit in the table).
 - ⚠️ **KeepKey:** Activity follows the default branch (`master`), like every other row. Some work also lands on `develop`, which the refresh does not read. Firmware v7.14.1 was released Jun 5, 2026. The device is on sale at keepkey.com. It is not abandoned.
 
-**Closed Source (no public firmware repos):** Ledger, NGRAVE, Ellipal, SecuX, Tangem, BC Vault, GridPlus (checked for a firmware repo on GitHub, 2026-10-15; Bitkey and Cypherock repos are public and listed in the main table). SafePal publishes firmware app code under GPL-3.0 (see below).
+**No public firmware repo (GitHub: Private):** Ledger, NGRAVE, Ellipal, SecuX, Tangem, BC Vault, GridPlus, Arculus (checked for a firmware repo on GitHub, 2026-10-15; Bitkey and Cypherock repos are public and listed in the main table). In the Open Source column, Ledger, NGRAVE, Tangem and GridPlus read ⚠️ Partial or ⚠️ SDK only; Ellipal, SecuX, BC Vault and Arculus read ❌ Closed. SafePal publishes firmware app code under GPL-3.0 (see below).
 
 **Partial firmware, not refresh-tracked (SafePal):** SafePal publishes firmware app code under GPL-3.0 ([safepal-s1](https://github.com/SafePalWallet/safepal-s1), [safepal-x1](https://github.com/SafePalWallet/safepal-x1); last commits 2026-10-12); no bootloader source was found in either repo (checked 2026-12-24).
 
@@ -190,13 +190,13 @@ Secure element, firmware openness, reproducible builds and anti-tamper features 
 | **Ellipal Titan** | ❌ MCU only | ✅ QR | ❌ | ❌ | ✅ | ❌ | ❌ | ✅ |
 | **SafePal S1** | ✅ SE | ✅ QR | ⚠️ | ❌ | ✅ | ❌ | ❌ | ✅ |
 | **SecuX V20** | ✅ SE (Infineon) | ❌ | ❌ | ❌ | ✅ | ❌ | ❌ | ⚠️ |
-| **Tangem** | ✅ EAL6+ NFC | ❌ NFC | ⚠️ | ❌ | ❌ | ❌ | ❌ | ✅ |
-| **Ledger Nano X** | ✅ CC EAL5+ | ❌ | ⚠️ | ❌ | ✅ | ⚠️ | ❌ | ✅ |
+| **Tangem** | ✅ SE (EAL6+ NFC) | ❌ NFC | ⚠️ | ❌ | ❌ | ❌ | ❌ | ✅ |
+| **Ledger Nano X** | ✅ ST33J2M0 EAL5+ | ❌ | ⚠️ | ❌ | ✅ | ⚠️ | ❌ | ✅ |
 | **Ledger Nano S+** | ✅ ST33K1M5 CC EAL6+ | ❌ | ⚠️ | ❌ | ✅ | ⚠️ | ❌ | ✅ |
-| ~~**Ledger Nano S**~~ | ✅ CC EAL5+ | ❌ | ⚠️ | ❌ | ✅ | ⚠️ | ❌ | ✅ |
+| ~~**Ledger Nano S**~~ | ✅ SE (CC EAL5+) | ❌ | ⚠️ | ❌ | ✅ | ⚠️ | ❌ | ✅ |
 | **Ledger Stax** | ✅ ST33K1M5 CC EAL6+ | ❌ | ⚠️ | ❌ | ✅ | ⚠️ | ❌ | ✅ |
 | **KeepKey** | ❌ MCU only | ❌ | ✅ | ❌ | ✅ | ❌ | ❌ | ❌ |
-| **Arculus** | ✅ CC EAL6+ | ❌ NFC | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ |
+| **Arculus** | ✅ SE (CC EAL6+) | ❌ NFC | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ |
 | **BC Vault** | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ⚠️ |
 | **ERA Wallet** | ✅ ATECC608C | ✅ QR | ⚠️ | ❌ | ✅ | Unknown | Unknown | Unknown |
 
@@ -297,12 +297,12 @@ Research covered 44 hardware rows (77 field checks). Ten checks across eight row
 
 | Item | Result | Source |
 |------|--------|--------|
-| Arculus price | ~$100 (UNVERIFIED) -> ~$60. Product page "Arculus Cold Storage Wallet" shows $59.76 current price and $99.00 non-sale price (page metadata `product:price:amount` and `og:price:standard_amount`), in stock. Fetched with headless Chromium after plain fetches returned 403. The sale price can end; list is $99. Score 39 -> 41. | https://www.getarculus.com/products/arculus-cold-storage-wallet.html |
+| Arculus price | ~$100 (UNVERIFIED) -> ~$60. Product page "Arculus Cold Storage Wallet" shows $59.76 current price and $99.00 non-sale price (page metadata `product:price:amount` and `og:price:standard_amount`), in stock. Fetched with headless Chromium after plain fetches returned 403. The sale price can end; list is $99. Score 39 -> 41. Superseded 2026-12-24: list price $99 kept, score 39. | https://www.getarculus.com/products/arculus-cold-storage-wallet.html |
 | ColdCard Mk4 price | Still unresolved, ~$160 kept with ‡. coldcard.com/mk4 says "COLDCARD Mk4 has been replaced by Mk5"; the Coinkite store lists Mk4 only as a compatible-device note on an accessory, with no Mk4 product price. | https://coldcard.com/mk4, https://store.coinkite.com/store |
 
 ## Fact check 2026-12-24
 
-- **ColdCard:** Mk5 display is OLED ([coldcard.com](https://coldcard.com/)). Connectivity includes USB-C on Mk4, Mk5 and Q, and NFC on Mk4 ([Mk4](https://coldcard.com/mk4), [Mk5](https://coldcard.com/mk5), [lineup](https://coldcard.com/), [Mk4 docs](https://coldcard.com/docs/coldcard-mk4/)).
+- **ColdCard:** Mk5 display is OLED ([coldcard.com](https://coldcard.com/)). Connectivity includes USB-C on Mk4, Mk5 and Q, and NFC on Mk4, Mk5 and Q ([Mk4](https://coldcard.com/mk4), [Mk5](https://coldcard.com/mk5), [lineup](https://coldcard.com/), [Mk4 docs](https://coldcard.com/docs/coldcard-mk4/)).
 - **OneKey Pro:** discontinued, replaced by Pro 2 ([OneKey help](https://help.onekey.so/en/articles/17673493-onekey-product-lineup-what-s-currently-available)); QR air-gap signing, USB-C and Bluetooth ([product page](https://onekey.so/products/onekey-pro/)).
 - **OneKey Classic 1S and 1S Pure:** USB-C and Bluetooth ([Classic 1S](https://onekey.so/products/onekey-classic-1s/), [buying guide](https://onekey.so/blog/learn/hardware-wallet-buying-guide/)).
 - **OneKey Pro 2:** camera QR air-gap signing per the vendor ([product page](https://onekey.so/products/onekey-pro-2/)); safeOS 2 source not currently public ([buying guide](https://onekey.so/blog/learn/hardware-wallet-buying-guide/)).

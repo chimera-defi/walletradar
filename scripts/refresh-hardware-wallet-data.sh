@@ -279,7 +279,7 @@ elif [ "$OUTPUT_FORMAT" == "markdown" ]; then
     echo ""
     echo "**Legend:** ✅ Active (≤30 days) | ⚠️ Slow (31-120 days) | ❌ Inactive (>120 days)"
     echo ""
-    echo "**Closed Source (no public firmware repos):** Ledger, NGRAVE, Ellipal, SecuX, Tangem, BC Vault, GridPlus"
+    echo "**No public firmware repo (GitHub: Private):** Ledger, NGRAVE, Ellipal, SecuX, Tangem, BC Vault, GridPlus, Arculus"
 else
     echo ""
     echo "Legend: ✅ Active (≤30 days) | ⚠️ Slow (31-120 days) | ❌ Inactive (>120 days)"
