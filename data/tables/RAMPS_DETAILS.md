@@ -381,7 +381,7 @@ Why this model:
 ### onesafe
 - **Website:** [onesafe.io](https://onesafe.io/)
 - Enterprise-focused
-- 0.15% for fiat deposits and withdrawals; USDC is free on paid plans ([onesafe pricing](https://onesafe.io/pricing), read 2026-12-05).
+- 0.15% for fiat deposits and withdrawals, plus 0.25% on FX deposits; USDC is free on paid plans ([onesafe pricing](https://onesafe.io/pricing), read 2026-12-25).
 - Select global coverage
 - Good API
 - Best for enterprise use cases

@@ -2,6 +2,11 @@
 
 Status changes, recommendation changes, data corrections and docs changes. Newest first within each section.
 
+## 2026-12-25
+
+- **MetaMask Card** Rewards changed from Multi to mUSD after reading metamask.com/card on 2026-12-25; score 81 to 74, stays 🟢.
+- **onesafe** fee cell now includes the 0.25% fee on FX deposits (onesafe.io/pricing, read 2026-12-25); score unchanged at 66.
+
 ## 2026-12-24
 
 - **Scoring fixes.** Card cashback ranges score on the maximum rate; ETHFI no longer matches ETH rewards; hardware price ranges are averaged; TBD hardware activity stays in the band pool instead of forcing 🔴; ToonPay and Oobit fee cells show the total first; GridPlus Lattice1 scores its touch display and lists GitHub as Private. Scores: Wirex 80 -> 86, EtherFi Cash 83 -> 80, ToonPay 78 -> 74, Oobit 76 -> 73, MEXC 70 -> 72, Specter DIY 70 -> 68, Bitkey 55 -> 56, GridPlus Lattice1 40 -> 43; OneKey Pro 2 and Foundation Passport Prime move to 🟡/🟢; hardware bands now 19 🟢 / 9 🟡 / 16 🔴.
