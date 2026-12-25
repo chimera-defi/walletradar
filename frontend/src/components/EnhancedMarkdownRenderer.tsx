@@ -227,6 +227,7 @@ const KEY_COLUMNS: Record<string, string[]> = {
   lenders: ['LTV (named market)', 'Rate'],
   launchpads: ['Trading Fee', 'Creator Gets'],
   venues: ['24h Vol', '30d Vol'],
+  'perp DEXes': ['Taker', 'Maker'],
 };
 
 function prioritizeColumns(table: ParsedTable, title?: string): ParsedTable {
