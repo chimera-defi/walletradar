@@ -178,12 +178,20 @@ describe('schema generators', () => {
   });
 
   it('offers a hardware wallet in the currency it is sold in', () => {
-    const offer = (prices: { price?: number; priceEur?: number }) => {
+    const offer = (prices: { price?: number; priceEur?: number; priceText?: string }) => {
       const schema = generateWalletProductSchema({ name: 'Example Key', score: 80, ...prices }, 'hardware', 'https://walletradar.org/wallets/hardware/example-key/');
       return (schema as { offers: object }).offers;
     };
     expect(offer({ price: 99 })).toMatchObject({ price: '99', priceCurrency: 'USD' });
     expect(offer({ priceEur: 149 })).toMatchObject({ price: '149', priceCurrency: 'EUR' });
+    const rangeOffer = offer({ price: 65, priceText: '$30-100' });
+    expect(rangeOffer).toMatchObject({
+      '@type': 'AggregateOffer',
+      lowPrice: '30',
+      highPrice: '100',
+      priceCurrency: 'USD',
+    });
+    expect(rangeOffer).not.toHaveProperty('price');
   });
 
   it('omits software-only features from the card schema', () => {
