@@ -22,9 +22,9 @@ Sources: [API](https://docs.opinion.trade/developer-guide/opinion-open-api/overv
 
 ## Limitless
 
-Fees vary by venue and market. Resolution can use Pyth, Chainlink TWAP, other data providers, a creator wallet or the Limitless team. Custody is Unknown. An SDK and REST and WebSocket APIs are available; contract source status is Unknown.
+Fees vary by venue and market; on the order book takers pay and makers pay nothing; AMM markets charge a flat 0.40% (2% on custom markets). Resolution can use Pyth, Chainlink TWAP, other data providers, a creator wallet or the Limitless team. The [security docs](https://docs.limitless.exchange/user-guide/security.md) say there is no protocol-level custody of user funds (read 2026-12-25). An SDK and REST and WebSocket APIs are available; contract source status is Unknown.
 
-Sources: [docs](https://docs.limitless.exchange/), [fees](https://docs.limitless.exchange/user-guide/fees.md), [terms](https://docs.limitless.exchange/user-guide/terms-of-service.md), [resolution](https://docs.limitless.exchange/user-guide/market-resolution.md), [SDK](https://github.com/limitless-labs-group/limitless-exchange-ts-sdk), [API](https://docs.limitless.exchange/llms.txt).
+Sources: [docs](https://docs.limitless.exchange/), [fees](https://docs.limitless.exchange/user-guide/fees.md), [terms](https://docs.limitless.exchange/user-guide/terms-of-service.md), [resolution](https://docs.limitless.exchange/user-guide/market-resolution.md), [security](https://docs.limitless.exchange/user-guide/security.md) (read 2026-12-25), [SDK](https://github.com/limitless-labs-group/limitless-exchange-ts-sdk), [API](https://docs.limitless.exchange/llms.txt).
 
 ## Myriad
 
