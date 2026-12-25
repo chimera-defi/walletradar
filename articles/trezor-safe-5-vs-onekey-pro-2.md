@@ -56,6 +56,7 @@ Sources: `data/tables/HARDWARE_WALLETS.md` and the [hardware wallet table](/docs
 | Development activity | ✅ Active | TBD |
 | Founded | 2013 | 2019 |
 | Funding | 🟢 SatoshiLabs | 🟡 VC |
+| Duress PIN | ❌ (details table) | Not stated (no row in details table) |
 
 Sources: `data/tables/HARDWARE_WALLETS.md`, `data/tables/HARDWARE_WALLETS_DETAILS.md`, and the [OneKey Pro 2 product page](https://onekey.so/products/onekey-pro-2/) (read 2026-12-05).
 
@@ -66,32 +67,34 @@ Sources: `data/tables/HARDWARE_WALLETS.md`, `data/tables/HARDWARE_WALLETS_DETAIL
 ## Key Differences
 
 ### 1) Firmware Transparency
-- **Trezor Safe 5:** Public firmware repo, active development, and a ✅ for reproducible builds in the details table.
-- **OneKey Pro 2:** OneKey says "All software and firmware are open source, with independent audits by SlowMist and Keylabs." However, OneKey's [buying guide](https://onekey.so/blog/learn/hardware-wallet-buying-guide/) says the safeOS 2 source is not currently public (read 2026-12-24), and no Pro 2 firmware repo was found on github.com/OneKeyHQ. The `firmware-pro` repo is for the original Pro.
+
+**Trezor Safe 5:** Public firmware repo, active development, and a ✅ for reproducible builds in the details table. It shares the highest Trezor score with the Safe 7 (78).
+
+**OneKey Pro 2:** OneKey says "All software and firmware are open source, with independent audits by SlowMist and Keylabs." However, OneKey's [buying guide](https://onekey.so/blog/learn/hardware-wallet-buying-guide/) says the safeOS 2 source is not currently public (read 2026-12-24), and no Pro 2 firmware repo was found on github.com/OneKeyHQ. The `firmware-pro` repo is for the original Pro.
 
 The table marks the Pro 2 row as partial data, and its GitHub and Activity cells are TBD. A claim you cannot check scores lower than one you can.
 
 ### 2) Connectivity
-- **Trezor Safe 5:** USB-C only in the table.
-- **OneKey Pro 2:** USB-C, Bluetooth, QR codes and NFC, per the vendor.
 
-If you want to sign from a phone without a cable, the Pro 2 offers Bluetooth and QR signing. OneKey says "NFC supports SeedCard backup and recovery", so NFC is not a signing path.
+**Trezor Safe 5:** USB-C only in the table.
+
+**OneKey Pro 2:** USB-C, Bluetooth, QR codes and NFC, per the vendor. If you want to sign from a phone without a cable, the Pro 2 offers Bluetooth and QR signing. OneKey says "NFC supports SeedCard backup and recovery", so NFC is not a signing path.
 
 ### 3) Secure Element
-- **Trezor Safe 5:** One Optiga Trust M (EAL6+) chip, per the details table.
-- **OneKey Pro 2:** "4 × EAL 6+" secure elements per the vendor. The chip model is not stated.
+
+**Trezor Safe 5:** One Optiga Trust M (EAL6+) chip, per the details table.
+
+**OneKey Pro 2:** "4 × EAL 6+" secure elements per the vendor. The chip model is not stated.
 
 More chips is not proof of more security. Without the model and a public design, it is hard to compare.
 
 ### 4) Price
-- **Trezor Safe 5:** ~$129 in the table.
-- **OneKey Pro 2:** ~$299 in the table.
 
-At the table prices, the Pro 2 costs more than twice as much. Promo pricing varies, so check the live price.
+**Trezor Safe 5:** ~$129 in the table. **OneKey Pro 2:** ~$299 in the table. At the table prices, the Pro 2 costs more than twice as much. Promo pricing varies, so check the live price.
 
 ### 5) Display
-- **OneKey Pro 2:** 3.54-inch AMOLED, 1024 × 604, per the vendor.
-- **Trezor Safe 5:** Touch Color. Screen size and resolution are not stated in the table.
+
+**OneKey Pro 2:** 3.54-inch AMOLED, 1024 × 604, per the vendor. **Trezor Safe 5:** Touch Color; screen size and resolution are not stated in the table.
 
 ---
 
@@ -106,25 +109,6 @@ The Pro 2 scores 60 and is flagged 🟡 in the table. That does not mean the dev
 If OneKey publishes the firmware repo and build details, the row can be rescored. Until then, read 60 alongside the partial-data label.
 
 For reference, the original OneKey Pro (discontinued) scores 78 with a public repo, and has ⚠️ for reproducible builds in the details table.
-
----
-
-## Pros & Cons
-
-**Trezor Safe 5**
-- ✅ Highest tier Trezor score (78, same as Safe 7)
-- ✅ Public firmware, active development, reproducible builds
-- ✅ Lower table price (~$129)
-- ⚠️ USB-C only; no air-gap (❌ in the table)
-- ⚠️ No duress PIN (❌ in the details table)
-
-**OneKey Pro 2**
-- ✅ Bluetooth and QR signing; NFC for SeedCard backup (vendor)
-- ✅ Large 3.54-inch touchscreen
-- ✅ Vendor cites audits by SlowMist and Keylabs
-- ⚠️ Score 60, partial data
-- ⚠️ No public firmware repo found
-- ⚠️ ~$299, over twice the Safe 5 table price
 
 ---
 
