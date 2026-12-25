@@ -128,15 +128,27 @@
 }
 
 .prose-wallet ul {
-  @apply list-disc list-inside mb-4 space-y-1;
+  @apply list-disc list-outside mb-4 space-y-1 pl-5;
 }
 
 .prose-wallet ol {
-  @apply list-decimal list-inside mb-4 space-y-1;
+  @apply list-decimal list-outside mb-4 space-y-1 pl-5;
 }
 
 .prose-wallet li {
   @apply leading-relaxed;
+}
+
+.prose-wallet li > p {
+  @apply mb-2;
+}
+
+.prose-wallet li > p:last-child {
+  @apply mb-0;
+}
+
+.prose-wallet ul.contains-task-list {
+  @apply list-inside pl-0;
 }
 
 .prose-wallet code {
