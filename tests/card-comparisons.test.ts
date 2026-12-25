@@ -11,7 +11,7 @@ describe('card comparisons', () => {
     expect(pairs.map(p => p.score)).toEqual([170, 160, 150]);
   });
   it('keeps previously published pairs when scores push them out of the top ten', () => {
-    const published = ['bleap', 'etherfi-cash', 'gemini-card', 'ethena-pay', 'toonpay-card'];
+    const published = ['bleap', 'etherfi-cash', 'gemini-card', 'ethena-pay', 'toonpay-card', 'plasma-one'];
     const filler = Array.from({ length: 12 }, (_, i) => card(`filler-${i}`, 100 - i));
     const cards = [...filler, ...published.map(id => card(id, 1))];
     const slugs = selectCardPairs(cards).map(p => p.slug);
@@ -20,6 +20,9 @@ describe('card comparisons', () => {
       'bleap-vs-gemini-card',
       'etherfi-cash-vs-gemini-card',
       'ethena-pay-vs-toonpay-card',
+      'bleap-vs-toonpay-card',
+      'ethena-pay-vs-plasma-one',
+      'etherfi-cash-vs-toonpay-card',
     ]));
     expect(selectCardPairs([card('bleap', 50), card('other', 10)]).map(p => p.slug)).toEqual(['bleap-vs-other']);
   });
