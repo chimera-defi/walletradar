@@ -11,7 +11,7 @@ tags: ["security", "hardware-wallet", "software-wallet", "open-source", "audits"
 
 For anyone comparing wallet security claims.
 
-**Hardware wallets lead on open source and secure elements.** 33 of 44 hardware wallets list a secure element, and 26 of 44 are marked full open source. In software wallets, 19 of 34 are open source and 8 of 34 show an audit from 2023 or later.
+**Most hardware wallets list a secure element and are marked full open source.** 33 of 44 list a secure element, and 26 of 44 are marked full open source. In software wallets, 19 of 34 are open source and 8 of 34 show an audit from 2023 or later.
 
 - **Secure element:** 33 of 44 hardware wallets list one.
 - **Scam alerts:** 12 of 34 software wallets offer built-in alerts.
@@ -47,7 +47,7 @@ The 11 without a documented secure element are 10 marked None (including 3 virtu
 
 ## Audits
 
-Most software wallets show no recent audit, or none, private or fork-only information.
+Most software wallets show no recent audit.
 
 | Audit column value | Wallets | n | Source table |
 |--------------------|---------|---|--------------|
