@@ -53,15 +53,3 @@ describe('uniqueWalletsById', () => {
     expect(uniqueWalletsById(wallets).map(w => w.name)).toEqual(['Alpha', 'Beta']);
   });
 });
-
-describe('uniqueWalletsById', () => {
-  it('keeps the first wallet per id so duplicate selected ids cannot duplicate comparison columns', () => {
-    const wallets = [
-      { id: 'a', name: 'Alpha' },
-      { id: 'b', name: 'Beta' },
-      { id: 'a', name: 'Alpha again' },
-    ];
-    expect(uniqueWalletsById(wallets).map(w => w.id)).toEqual(['a', 'b']);
-    expect(uniqueWalletsById(wallets).map(w => w.name)).toEqual(['Alpha', 'Beta']);
-  });
-});

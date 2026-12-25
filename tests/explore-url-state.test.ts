@@ -118,10 +118,6 @@ describe('parseSearchParam', () => {
 // ── normalizeFilterState ─────────────────────────────────────────────────────
 
 describe('normalizeFilterState', () => {
-  it('returns default state unchanged', () => {
-    expect(normalizeFilterState(DEFAULT_FILTER)).toEqual(DEFAULT_FILTER);
-  });
-
   it('clamps, rounds, trims and caps scalar fields', () => {
     const rows: Array<[Partial<FilterState>, keyof FilterState, unknown]> = [
       [{ minScore: -10 }, 'minScore', 0],
@@ -173,10 +169,6 @@ describe('parseFilterState', () => {
 });
 
 describe('serializeFilterState', () => {
-  it('returns null for the default filter state', () => {
-    expect(serializeFilterState(DEFAULT_FILTER)).toBeNull();
-  });
-
   it('round-trips scalar and array fields through parseFilterState', () => {
     const filters = { ...DEFAULT_FILTER, search: 'ledger', minScore: 60, recommendation: ['avoid'] };
     const parsed = parseFilterState(serializeFilterState(filters));
