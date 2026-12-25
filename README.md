@@ -46,7 +46,7 @@ What you get:
 | Prediction markets | 8 | Event markets, unscored, counted apart from the 170 (added 2026-12-10) |
 | Launchpads | 8 | Token launchpads, unscored, counted apart from the 170 (added 2026-12-05) |
 
-Counts are table rows as of 2026-12-23, including discontinued and partial-data rows. QR payment providers are in [QR_PAYMENTS.md](./data/tables/QR_PAYMENTS.md).
+Counts are table rows as of 2026-12-25, including discontinued and partial-data rows. QR payment providers are in [QR_PAYMENTS.md](./data/tables/QR_PAYMENTS.md).
 
 <details>
 <summary>Old file links</summary>
