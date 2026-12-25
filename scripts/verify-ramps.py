@@ -7,16 +7,29 @@ Outputs JSON + text summary under artifacts/.
 from __future__ import annotations
 
 import csv
+import http.client
 import io
+import ipaddress
 import json
 import re
+import socket
 import sys
 import time
 from datetime import date, datetime
 from urllib.parse import urlparse
 from dataclasses import dataclass, asdict
 from pathlib import Path
-from urllib.request import Request, urlopen
+from urllib.request import (
+    DataHandler,
+    FTPHandler,
+    FileHandler,
+    HTTPHandler,
+    HTTPRedirectHandler,
+    HTTPSHandler,
+    ProxyHandler,
+    Request,
+    build_opener,
+)
 from urllib.error import URLError, HTTPError
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -43,6 +56,139 @@ class CheckResult:
 ESMA_CASP_URL = "https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.csv"
 MAX_RESPONSE_BYTES = 10 * 1024 * 1024
 MAX_CASP_BYTES = 32 * 1024 * 1024
+LOCAL_HOST_SUFFIXES = (".local", ".lan", ".home", ".internal", ".intranet", ".corp")
+BLOCKED_V4_NETS = (ipaddress.ip_network("192.88.99.0/24"),)
+BLOCKED_V6_NETS = (
+    ipaddress.ip_network("::/96"),
+    ipaddress.ip_network("64:ff9b::/96"),
+    ipaddress.ip_network("::ffff:0:0/96"),
+)
+
+
+def is_public_ip(address: str) -> bool:
+    try:
+        ip = ipaddress.ip_address(address)
+    except ValueError:
+        return False
+    nets = BLOCKED_V4_NETS if ip.version == 4 else BLOCKED_V6_NETS
+    if any(ip in net for net in nets):
+        return False
+    return ip.is_global and not ip.is_multicast
+
+
+def is_ip_literal(host: str) -> bool:
+    try:
+        ipaddress.ip_address(host)
+        return True
+    except ValueError:
+        return False
+
+
+def is_local_hostname(host: str) -> bool:
+    host = host.lower().rstrip(".")
+    return (
+        not host
+        or host == "localhost"
+        or host.endswith(".localhost")
+        or any(host.endswith(suffix) for suffix in LOCAL_HOST_SUFFIXES)
+        or (not is_ip_literal(host) and "." not in host)
+    )
+
+
+def create_public_connection(address, timeout=socket._GLOBAL_DEFAULT_TIMEOUT, source_address=None):
+    host, port = address
+    host = host.strip("[]")
+    if is_local_hostname(host):
+        raise OSError(f"blocked local network host: {host}")
+    try:
+        infos = socket.getaddrinfo(host, port, 0, socket.SOCK_STREAM)
+    except OSError:
+        raise
+    blocked = []
+    usable = []
+    for info in infos:
+        address_ip = info[4][0].split("%", 1)[0]
+        if is_public_ip(address_ip):
+            usable.append(info)
+        else:
+            blocked.append(info[4][0])
+    if blocked or not usable:
+        detail = f": {blocked[0]}" if blocked else ""
+        raise OSError(f"blocked non-public network address for {host}{detail}")
+
+    err = None
+    for family, socktype, proto, _canonname, sockaddr in usable:
+        sock = None
+        try:
+            sock = socket.socket(family, socktype, proto)
+            if timeout is not socket._GLOBAL_DEFAULT_TIMEOUT:
+                sock.settimeout(timeout)
+            if source_address:
+                sock.bind(source_address)
+            sock.connect(sockaddr)
+            return sock
+        except OSError as exc:
+            err = exc
+            if sock is not None:
+                sock.close()
+    if err is not None:
+        raise err
+    raise OSError(f"no public address found for {host}")
+
+
+class SafeHTTPConnection(http.client.HTTPConnection):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self._create_connection = create_public_connection
+
+
+class SafeHTTPSConnection(http.client.HTTPSConnection):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self._create_connection = create_public_connection
+
+
+class SafeHTTPHandler(HTTPHandler):
+    def http_open(self, req):
+        return self.do_open(SafeHTTPConnection, req)
+
+
+class SafeHTTPSHandler(HTTPSHandler):
+    def https_open(self, req):
+        return self.do_open(SafeHTTPSConnection, req, context=self._context)
+
+
+class HttpOnlyRedirectHandler(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if urlparse(newurl).scheme not in ("http", "https"):
+            raise URLError(f"refusing redirect to non-http scheme: {urlparse(newurl).scheme or '<none>'}")
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+class NoFTPHandler(FTPHandler):
+    def ftp_open(self, req):
+        raise URLError("ftp URLs are not allowed")
+
+
+class NoFileHandler(FileHandler):
+    def file_open(self, req):
+        raise URLError("file URLs are not allowed")
+
+
+class NoDataHandler(DataHandler):
+    def data_open(self, req):
+        raise URLError("data URLs are not allowed")
+
+
+SAFE_OPENER = build_opener(
+    SafeHTTPHandler(),
+    SafeHTTPSHandler(),
+    HttpOnlyRedirectHandler(),
+    NoFTPHandler(),
+    NoFileHandler(),
+    NoDataHandler(),
+    ProxyHandler({}),
+)
 
 
 def read_limited(resp, limit: int) -> bytes:
@@ -147,7 +293,7 @@ def load_casp_index(url: str = ESMA_CASP_URL, timeout: int = 30) -> dict[str, li
     """Download the ESMA CASP register. Returns None (with a warning) on failure."""
     try:
         req = Request(url, headers={"User-Agent": "Mozilla/5.0"})
-        with urlopen(req, timeout=timeout) as resp:
+        with SAFE_OPENER.open(req, timeout=timeout) as resp:
             raw = read_limited(resp, MAX_CASP_BYTES)
         index = parse_casp_csv(decode_casp_csv(raw))
         if not index:
@@ -188,7 +334,7 @@ def fetch_url(url: str, timeout: int = 15) -> tuple[bool, int, str | None, str]:
     headers = {"User-Agent": "Mozilla/5.0"}
     try:
         req = Request(url, headers=headers)
-        with urlopen(req, timeout=timeout) as resp:
+        with SAFE_OPENER.open(req, timeout=timeout) as resp:
             content = read_limited(resp, MAX_RESPONSE_BYTES)
         text = content.decode("utf-8", "ignore")
         return True, len(text), None, text
@@ -200,7 +346,7 @@ def quick_head(url: str, timeout: int = 8) -> tuple[bool, str | None]:
     headers = {"User-Agent": "Mozilla/5.0"}
     try:
         req = Request(url, headers=headers, method="HEAD")
-        with urlopen(req, timeout=timeout):
+        with SAFE_OPENER.open(req, timeout=timeout):
             return True, None
     except (HTTPError, URLError, TimeoutError, Exception) as exc:
         return False, str(exc)

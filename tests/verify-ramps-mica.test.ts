@@ -54,10 +54,11 @@ describe('verify-ramps MiCA CASP check', () => {
 });
 
 const PY_LIMIT = `
-import importlib.util, json, sys, threading
+import importlib.util, json, socket, sys, threading
 from http.server import BaseHTTPRequestHandler, HTTPServer
 spec = importlib.util.spec_from_file_location("vr", sys.argv[1])
 vr = importlib.util.module_from_spec(spec); sys.modules["vr"] = vr; spec.loader.exec_module(vr)
+vr.create_public_connection = socket.create_connection
 
 class Handler(BaseHTTPRequestHandler):
     def do_GET(self):

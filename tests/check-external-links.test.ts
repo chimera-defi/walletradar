@@ -4,6 +4,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { createRequire } from 'node:module';
+import { createServer } from 'node:http';
 
 const require = createRequire(import.meta.url);
 const { extractUrls, shouldSkip, classify } = require('../scripts/check_external_links.js');
@@ -49,6 +50,28 @@ describe('classify', () => {
     expect(classify('https://phantom.app/', 200, 'https://phantom.com/')).toBe('moved');
     expect(classify('https://a.io', 404, 'https://a.io')).toBe('broken');
     expect(classify('https://a.io', 0, 'https://a.io')).toBe('broken');
+  });
+});
+
+describe('network egress', () => {
+  const { check } = require('../scripts/check_external_links.js');
+
+  it('does not connect to a loopback target', async () => {
+    let hits = 0;
+    const server = createServer((_req, res) => {
+      hits += 1;
+      res.end('ok');
+    });
+    await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+    try {
+      const address = server.address();
+      if (!address || typeof address === 'string') throw new Error('no test server port');
+      const outcome = await check(`http://127.0.0.1:${address.port}/`, false, { delayMs: 1, timeoutMs: 1000 });
+      expect(hits).toBe(0);
+      expect(outcome.status).toBe(0);
+    } finally {
+      await new Promise<void>((resolve) => server.close(() => resolve()));
+    }
   });
 });
 
