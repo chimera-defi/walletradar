@@ -749,7 +749,7 @@ What data each wallet collects affects user privacy and regulatory compliance:
 | **Frame** | Custom only | ✅ No | ✅ No | ✅ No | Open source |
 | **Brave** | Brave Proxy | ✅ Proxied | ✅ No | ⚠️ Opt-in | [Link](https://brave.com/privacy/browser/) |
 | **Enkrypt** | MEW RPCs | ⚠️ Yes | ✅ No | ⚠️ Minimal | Not found (enkrypt.com privacy URLs 404, 2026-10-17) |
-| **imToken** | imToken RPCs | ⚠️ Yes | ⚠️ Yes | ⚠️ Yes | [Link](https://token.im/privacy) |
+| **imToken** | imToken RPCs | ⚠️ Yes | ⚠️ Yes | ⚠️ Yes | [Link](https://token.im/tos-en.html#privacy-policy) |
 | **Phantom** | Phantom RPCs | ⚠️ Yes | ⚠️ Yes | ⚠️ Yes | [Link](https://phantom.com/privacy) |
 | **Zerion** | Zerion RPCs | ⚠️ Yes | ⚠️ Yes | ⚠️ Yes | [Link](https://zerion.io/privacy-policy) |
 | **OKX** | OKX RPCs | ⚠️ Yes | ⚠️ Yes | ⚠️ Yes | [Link](https://web3.okx.com/help/okx-web3-ecosystem-privacy-policy) |
@@ -939,7 +939,7 @@ Research recorded 10 checks across 10 software-wallet rows. Two checks were bloc
 Changes to the tables in this pass, each with its source (read 2026-12-24 unless noted).
 
 - **Ambire:** mobile app for iOS and Android ([blog](https://blog.ambire.com/ambire-turns-5/), [app post](https://blog.ambire.com/ambire-mobile-app-v2/)); Safe accounts ([help](https://help.ambire.com/en/articles/13714187-what-is-ambire-wallet)); Keystone by QR ([help](https://help.ambire.com/en/articles/14612715-how-to-connect-ambire-wallet-to-keystone)).
-- **MetaMask:** MetaMask says simulations and security alerts are on by default ([simulations](https://support.metamask.io/manage-crypto/transactions/simulations/), [alerts](https://support.metamask.io/configure/wallet/security-alerts/)). This replaces the 2026-10-17 "unverified" note on MetaMask Tx Sim.
+- **MetaMask:** MetaMask says simulations and security alerts are on by default ([simulations](https://support.metamask.com/manage-crypto/transactions/simulations/), [alerts](https://support.metamask.com/configure/wallet/security-alerts/), read 2026-12-25). This replaces the 2026-10-17 "unverified" note on MetaMask Tx Sim.
 - **Trust:** the homepage says 80+ blockchains ([trustwallet.com](https://trustwallet.com/)); wallet-core was archived on Dec 21, 2026 ([repo](https://github.com/trustwallet/wallet-core)).
 - **Brave:** ENS resolution ([wiki](https://github.com/brave/brave-browser/wiki/ENS-offchain-lookup)); Cardano on desktop, Zcash and Filecoin ([blog](https://brave.com/blog/cardano-in-brave-wallet/)).
 - **Phantom:** testnet mode ([help](https://help.phantom.com/articles/5997313271699)).
@@ -989,9 +989,11 @@ Pass 3 (2026-10-17, UNVERIFIED sweep):
 **Unverified after this pass (old value kept):**
 - MetaMask Tx Sim: support page says Ethereum mainnet only (search snippet, page not fetched in full); cell unchanged at ⚠️.
 - Coinbase audits: the app has no public report; the separate smart-wallet contracts have public Cantina, Certora and Code4rena reports. Cell left at ❓ Priv for an owner decision.
-- imToken privacy link (token.im/privacy): HTTP 403 Cloudflare challenge in plain and headless Chromium fetches, not a 404. Link kept.
+- imToken privacy link (token.im/privacy): HTTP 403 Cloudflare challenge on 2026-10-17; returned 404 on 2026-12-25 and was replaced with the Privacy Policy section of imToken's official terms page ([tos-en.html#privacy-policy](https://token.im/tos-en.html#privacy-policy)).
 - Private-repo wallets (OKX, Phantom, Zerion, Exodus, 1inch, Bitget, Mt Pelerin) and Rel/Mo for bursty or multi-product repos (Brave, Ambire, Ledger, Gem, Uniswap, Sequence, Trust, Rainbow, Safe, MEW, imToken, Enkrypt): unchanged. Release counts from the GitHub API over 90 days (Ambire 50, Ledger 34, Gem 84, Brave 100+) are not comparable with the table's Rel/Mo.
 - HW, API, ENS columns and chain lists for all rows: not re-fetched.
+
+**Link recheck (2026-12-25):** token.im/privacy returned 404 and now points to https://token.im/tos-en.html#privacy-policy; both support.metamask.io links redirected to their official support.metamask.com URLs and were updated; CoinGecko /en/wallets still returns 404 and was left unchanged pending an official replacement.
 
 ---
 
