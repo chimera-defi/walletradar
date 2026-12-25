@@ -204,7 +204,7 @@ export function Tooltip({
     <>
       <span
         ref={triggerRef}
-        className={cn('inline-flex items-center cursor-pointer', className)}
+        className={cn('inline-flex items-center justify-center cursor-pointer min-w-6 min-h-6', className)}
         onClick={handleClick}
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}

@@ -131,7 +131,7 @@ function ClampedCell({ children }: { children: React.ReactNode }) {
         type="button"
         onClick={() => setIsOpen(!isOpen)}
         aria-expanded={isOpen}
-        className="max-lg:min-h-11 min-w-11 text-xs font-medium text-primary underline"
+        className="max-lg:min-h-11 min-w-11 min-h-6 text-xs font-medium text-primary underline"
       >
         {isOpen ? 'Show less' : 'Show more'}
       </button>

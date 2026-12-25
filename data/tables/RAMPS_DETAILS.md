@@ -254,7 +254,7 @@ Why this model:
 
 ### MoonPay
 - **Website:** [moonpay.com](https://www.moonpay.com/)
-- Broad coverage (~160+ countries)
+- Broad coverage: 170 countries allow buying and 101 allow selling ([MoonPay countries API](https://api.moonpay.com/v3/countries), read 2026-12-25)
 - Highest conversion rates
 - High fees but reliable
 - Good widget integration
@@ -447,7 +447,7 @@ Research covered 22 ramp rows (110 field checks). Five checks were blocked, all 
 | Simplex | 190+ countries, payment methods | Fees, limits (not published) |
 | Transak | Production KYC country API (api.transak.com/api/v2/countries) lists 26 allowed countries on 2026-10-17; fees page not published (headless Chromium reached transak.com, no fee figure); re-tried 2026-10-17 pass 3: transak.com/pricing renders without a fee figure, docs.transak.com guides say only that Transak's baseline fee varies by payment method (plus a partner fee up to 5%) and point to a Notion page that does not load, and the public quote API needs a partner key, so fees stay UNVERIFIED | Fees;  sources conflict on country count (26+ on global-coverage page, 162+ elsewhere), so ~64 is unchanged |
 | CoinSwitch | Still operating as an India crypto exchange; minimum entry ₹100 | Ramp fees, API product details |
-| MoonPay | Card fee up to 4.5%, min fee up to $3.99 / $4.50 | Country count (~160+), token count |
+| MoonPay | Card fee up to 4.5%, min fee up to $3.99 / $4.50; countries: 170 allow buying, 101 allow selling ([countries API](https://api.moonpay.com/v3/countries), 2026-12-25; moonpay.com/business advertises 180+ across products and was not used) | Token count |
 | onesafe | none | Not re-fetched |
 | Utorg | 130+ countries, 0% widget service fee, 30+ payment methods | Min fee ~$5.00 |
 | Coinify | 170+ countries, MiCA authorisation (register) | Fees, payment methods |
