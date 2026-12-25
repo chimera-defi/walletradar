@@ -86,7 +86,7 @@
 | ⁵ | MetaMask | <img src="/chains/tron.svg" width="14"> TRON (Jan 2026), <img src="/chains/cosmos.svg" width="14"> Cosmos, <img src="/chains/cardano.svg" width="14"> Cardano, <img src="/chains/xrp.svg" width="14"> XRP, <img src="/chains/starknet.svg" width="14"> Starknet |
 | ⁶ | Phantom | Limited EVM support (Ethereum, Base, Polygon, BNB Chain, Arc, Robinhood Chain and HyperEVM only - not all EVM chains). Bitcoin support uses Native Segwit/Taproot. |
 | ⁷ | Exodus | Supports many additional non-EVM assets (for example <img src="/chains/xrp.svg" width="14"> XRP and <img src="/chains/cardano.svg" width="14"> Cardano), but does not expose custom testnet/RPC workflows. |
-| ⁸ | Brave | <img src="/chains/cardano.svg" width="14"> Cardano (desktop), Zcash, Filecoin |
+| ⁸ | Brave | <img src="/chains/cardano.svg" width="14"> Cardano (desktop), Zcash, Filecoin, Polkadot |
 | ⁹ | imToken | <img src="/chains/ton.png" width="14"> TON, <img src="/chains/tron.svg" width="14"> Tron |
 | ¹⁰ | NuFi | <img src="/chains/cardano.svg" width="14"> Cardano, Flow |
 | ¹¹ | Bitget Wallet | 130+ blockchains per its store listing (full list not checked) |

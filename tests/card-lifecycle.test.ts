@@ -145,12 +145,12 @@ describe('real catalog after the 2026-12-11 audit', () => {
     };
     // Vendor re-verification 2026-12-25.
     const factCheck1225: Record<string, { score: number; rec: string; est?: unknown }> = {
-      'amp-pay-black-card': { score: 80, rec: 'recommended', est: { kind: 'uncomputable', reason: 'Cashback is TBD or not a plain rate'} },
+      'amp-pay-black-card': { score: 70, rec: 'recommended', est: { kind: 'uncomputable', reason: 'Cashback is TBD or not a plain rate'} },
       'hi-card': { score: 62, rec: 'situational', est: { kind: 'range', best: 0, conservative: 0, minRateUnstated: false, oneOffExcluded: false} },
-      'ledger-cl-card': { score: 74, rec: 'recommended', est: { kind: 'uncomputable', reason: 'FX fee is TBD or not a plain rate'} },
+      'ledger-cl-card': { score: 68, rec: 'recommended', est: { kind: 'uncomputable', reason: 'FX fee is TBD or not a plain rate'} },
       'mexc-global-card': { score: 30, rec: 'avoid', est: { kind: 'none', reason: 'Discontinued'} },
       'nexo-card': { score: 70, rec: 'recommended', est: { kind: 'range', best: 235, conservative: 0, minRateUnstated: false, oneOffExcluded: false} },
-      'redotpay': { score: 74, rec: 'recommended', est: { kind: 'uncomputable', reason: 'Cashback caps or tier requirements are incomplete'} },
+      'redotpay': { score: 69, rec: 'recommended', est: { kind: 'uncomputable', reason: 'Cashback is TBD or not a plain rate'} },
       'solid': { score: 70, rec: 'recommended', est: { kind: 'uncomputable', reason: 'FX fee is TBD or not a plain rate'} },
       'tangem-pay': { score: 53, rec: 'avoid', est: { kind: 'uncomputable', reason: 'FX fee is TBD or not a plain rate'} },
       'thorwallet': { score: 71, rec: 'recommended', est: { kind: 'uncomputable', reason: 'Cashback applies to a card tier that has not launched'} },

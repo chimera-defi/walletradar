@@ -14,7 +14,7 @@
 | 2 | **Wirex Card** | 86 | Wirex One card (official FAQ: "What is the Wirex Card?"); 0.5-8% USD cashback by portfolio-size + WPAY membership tier; no annual/monthly fee or subscription; 0% FX in 150+ countries; Visa/Mastercard virtual/physical and Visa Signature Metal; legacy Wirex app discontinued 2026-10-29 in most markets outside UK/El Salvador (status.wirexapp.com) | 🟢 |
 | 3 | **OKX Card** | 84 | OKX Pay EU users | 🟢 |
 | 4 | **Bleap** | 83 | MPC self-custodial wallet, Mastercard (custody labelled CeFi: issuing bank and card funding path not stated); rates above 1% apply to listed categories only | 🟢 |
-| 5 | **Amp Pay Black Card** | 80 | Solana payments; issuer site is getamppay.com | 🟢 |
+| 5 | **Bybit Card** | 79 | $100 ATM free then 2% | 🟢 |
 <!-- GENERATED_CARDS_SNAPSHOT_END -->
 
 **Last Updated:** 2026-12-22 ([market sweep 2026-12-22](#market-sweep-2026-12-22); earlier: [ZePay provider submission](#market-sweep-2026-12-12); [sweep log](#market-sweep-2026-10-17); re-check of issuer pages on 2026-10-15, see [Recheck log](#recheck-2026-10-15); earlier Oct 2026 issuer-source verification: see [Verification Log](#verification-log-october-2026). Custody: KAST, 1inch, Jupiter, CryptoSpend/Wayex, CoinJar, Spendly, Bitget Wallet Card, and Nummus Wallet Card are CeFi/card-platform; OKX Card is Exch because OKX Pay holds the balance.)
@@ -128,7 +128,7 @@ Hybrid products should be classified by the actual card spend path. If a product
 - EtherFi Cash (ETHFI)
 - Tria Card (USDT cashback - up to 6%)
 - ThorWallet Card (Multi-currency support; 0.5% USDC cashback on Premium)
-- Amp Pay (USDC/SOL, headline up to 4%)
+- Amp Pay (USDC/SOL, cashback TBD)
 - Coinbase Card (BTC, ETH, others)
 - Gemini Card (BTC or 50+ cryptos)
 - Wirex Card (USD cashback)
@@ -146,7 +146,7 @@ Hybrid products should be classified by the actual card spend path. If a product
 
 #### Token-Specific Rewards
 - Crypto.com Visa (CRO)
-- Nexo Card (NEXO)
+- Nexo Card (NEXO or BTC)
 - Plutus Card (PLU)
 - Swissborg Card (BORG)
 
@@ -1018,7 +1018,7 @@ Amp Pay is a self-custodial Solana wallet with a Visa card.
 
 **Custody Model:** 🔐 Self-custody
 
-**Score: 80**
+**Score: 70**
 
 ---
 
@@ -1683,7 +1683,9 @@ Each source was opened on 2026-12-25.
 - **MEXC Global Card:** discontinued 2026-11-18 ([MEXC notice](https://x.com/MEXC/status/2122954741085040696)). Row marked ❌.
 - **Hi Card:** debit card rewards suspended ([help center](https://help.hi.com/en/articles/7992716-membership-benefits-at-hi)).
 - **Binance Card:** cashback in BRL, tiered by monthly spend ([FAQ](https://www.binance.com/en/support/faq/how-does-binance-card-brazil-cashback-work-3bccbd63d7ca4d1b9b70cbeb3e1dc48a)).
-- **Ledger CL:** €0 annual fee and 0% on card payments in the [EU/UK fee document](https://public.withcl.com/Fee-Information-Document-CL-Card-Monavate.pdf) dated 2023-11-03; US terms not read.
+- **Ledger CL:** $0 annual fee. The current [platform](https://www.withcl.com/legal/cl-platform-fees) and [US](https://www.withcl.com/legal/us-customer-fees) schedules charge 2% on crypto card spend; the FX cell stays TBD.
+- **Amp Pay:** cashback stays TBD; the page says "Up to 4%" with no current rate table.
+- **RedotPay:** cashback stays TBD; the 3% rate needs the paid Pro plan and is paid as expiring USDs card credit.
 - **EtherFi Cash:** 1% base FX plus up to 0.5% on non-USD for Core ([international agreement](https://etherfi.gitbook.io/etherfi/legal/ether.fi-legal/ether.fi-cash-cardholder-agreement-inc.-international.md)); US rate not stated.
 - **Tangem Pay:** cashback paid in USDC ([product FAQ](https://tangem.com/en/tangem-pay/)). **ThorWallet:** USDC cashback on Premium, still "coming soon" ([cards page](https://thorwallet.org/cards)).
 - **Other cells:** [Tuyo](https://tuyo.com/card) excludes the UK; [RedotPay Pro](https://helpcenter.redotpay.com/en/articles/14686020-getting-started-with-redotpay-pro); [Meow rewards terms](https://www.meow.com/legal/card-reward-terms); [Solayer Pay](https://solayer.org/product/solayer-pay) points; [Nexo](https://nexo.com/crypto-card) pays NEXO or BTC; [Solid](https://support.solid.xyz/articles/solid-fees-and-limits-the-complete-overview) reward assets.

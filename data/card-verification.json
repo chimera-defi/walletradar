@@ -172,8 +172,9 @@
       "source": "Primary page returned 403 (2026-10-15) and times out; only secondary source (The Block) on file"
     },
     "Hi Card": {
-      "last_verified": null,
-      "source": "2026-10-15 recheck: hi.com mentions no card; no primary confirmation"
+      "last_verified": "2026-12-25",
+      "source": "Hi help center: debit card rewards suspended",
+      "source_url": "https://help.hi.com/en/articles/7992716-membership-benefits-at-hi"
     },
     "KuCard": {
       "last_verified": "2026-10-15",
@@ -216,8 +217,9 @@
       "source_url": "https://swissborg.com/crypto-debit-card"
     },
     "Amp Pay Black Card": {
-      "last_verified": null,
-      "source": "Issuer domain unreachable (TLS cert expired 2026-10-15; no response 2026-10-17); status unverified"
+      "last_verified": "2026-12-25",
+      "source": "getamppay.com product page, US and international terms read; cashback rate table not found, only an expired March 2026 promotion",
+      "source_url": "https://www.getamppay.com/amp-black-card"
     },
     "Oobit": {
       "last_verified": "2026-12-24",
@@ -293,9 +295,9 @@
       "source_url": "https://orbi.mx"
     },
     "MEXC Global Card": {
-      "last_verified": "2026-10-17",
-      "source": "Row added 2026-10-17 from mexc.com/buy-crypto/mexc-card and the MEXC learn article (read); issuer bank and full country list not stated",
-      "source_url": "https://www.mexc.com/buy-crypto/mexc-card"
+      "last_verified": "2026-12-25",
+      "source": "MEXC post: card discontinued 2026-11-18 (mexc.com returned 403)",
+      "source_url": "https://x.com/MEXC/status/2122954741085040696"
     },
     "Pionex Card": {
       "last_verified": "2026-10-17",

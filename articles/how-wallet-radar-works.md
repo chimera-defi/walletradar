@@ -60,7 +60,7 @@ The method is defined in the [contributing guide](https://github.com/chimera-def
 
 ### One wallet, recomputed by the script
 
-Rabby's row in `data/tables/SOFTWARE_WALLETS.md` reads, in the cells that matter: Core ✅, Rel/Mo ~4, RPC ✅, GitHub linked, Active ✅, Chains one EVM icon, Devices 📱🌐💻, Testnets ✅, License ✅ MIT, API 🌐 Public, Audits ⚠️, Funding 🟢, Tx Sim ✅, Scam ✅, Account EOA+Safe, ENS ⚠️ Import only, HW ✅.
+Rabby's row in `data/tables/SOFTWARE_WALLETS.md` reads, in the cells that matter: Core ✅, Rel/Mo ~4, RPC ✅, GitHub linked, Active ✅, Chains one EVM icon, Devices 📱🌐💻, Testnets ✅, License ✅ MIT, API 🌐 Public, Audits ⚠️, Funding 🟢, Tx Sim ✅, Scam ✅, Account EOA+Safe, ENS ✅ Basic, HW ✅.
 
 We ran the scoring function on that row from the repo root:
 
@@ -93,7 +93,7 @@ The 86 matches the Score cell in the table and the breakdown on Rabby's detail p
 | Core Readiness | 20 | Core is full, and the Devices cell has both mobile and browser |
 | Release Discipline | 13 | About 4 releases a month falls in the "3 to 4" tier. 2 or fewer gives 15, 5 to 6 gives 11, more than 8 gives 5 |
 | Developer Safety & Control | 24 | Tx simulation 10, custom RPC 4, scam alerts 4, testnets 4, hardware wallet support 2 |
-| Ecosystem & Accounts | 7 | One chain family 1, Safe support 3, ENS import only 1, desktop app 2 |
+| Ecosystem & Accounts | 7 | One chain family 1, Safe support 3, Basic ENS 1, desktop app 2 |
 | Transparency & Access | 13 | Public repo 3, open licence 4, public API 3, sustainable funding 3 |
 | Maintenance & Assurance | 9 | Active 7, audit cell with ⚠️ scores as an old audit, 2 |
 
