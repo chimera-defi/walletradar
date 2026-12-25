@@ -3,7 +3,7 @@
 import { useState, useMemo } from 'react';
 import { ChevronDown, Search, HelpCircle } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { aboutBrandLabel, appendUtm, brand, brandFaqAnswer, brandFaqQuestion } from '@/lib/brand';
+import { aboutBrandLabel, appendUtm, brand, brandFaqText } from '@/lib/brand';
 import { generateFAQSchema, serializeJsonLd } from '@/lib/seo';
 
 interface FAQItem {
@@ -52,13 +52,13 @@ const faqData: FAQItem[] = [
   },
   // Comparison
   {
-    question: brandFaqQuestion('What is Wallet Radar?'),
-    answer: brandFaqAnswer('Wallet Radar compares crypto wallets, cards, ramps, QR payments, perp DEXes, prediction markets, lenders and token launchpads. Scores use GitHub activity, security audits, release frequency and developer experience metrics. All data is public and verifiable. A link that can earn us a commission is marked "paid link", and a paid placement is labelled "Sponsor".'),
+    question: brandFaqText('What is Wallet Radar?'),
+    answer: brandFaqText('Wallet Radar compares crypto wallets, cards, ramps, QR payments, perp DEXes, prediction markets, lenders and token launchpads. Scores use GitHub activity, security audits, release frequency and developer experience metrics. All data is public and verifiable. A link that can earn us a commission is marked "paid link", and a paid placement is labelled "Sponsor".'),
     category: 'comparison',
   },
   {
-    question: brandFaqQuestion('Why does Wallet Radar say "Educational Research & Data Only"?'),
-    answer: brandFaqAnswer('Wallet Radar is a research site, not a broker or wallet provider. We do not run login pages, wallet connections or transaction signing. The data comes from public sources. Verify it yourself before you make a financial decision.'),
+    question: brandFaqText('Why does Wallet Radar say "Educational Research & Data Only"?'),
+    answer: brandFaqText('Wallet Radar is a research site, not a broker or wallet provider. We do not run login pages, wallet connections or transaction signing. The data comes from public sources. Verify it yourself before you make a financial decision.'),
     category: 'comparison',
   },
   {

@@ -29,13 +29,6 @@ const BRAND_PRESETS: Record<string, BrandPreset> = {
 
 const DEFAULT_PRESET = 'walletradar';
 
-function slugify(value: string): string {
-  return value
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/(^-|-$)/g, '') || 'brand';
-}
-
 function normalizeBaseUrl(url: string): string {
   const trimmed = url.trim();
   const withProtocol = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
@@ -47,18 +40,8 @@ function getPreset(): BrandPreset {
   return BRAND_PRESETS[presetId] || BRAND_PRESETS[DEFAULT_PRESET];
 }
 
-interface BrandProfile {
-  displayName: string;
-  shortName: string;
-  baseUrl: string;
+interface BrandProfile extends BrandPreset {
   defaultTitle: string;
-  defaultDescription: string;
-  githubUrl: string;
-  issuesUrl: string;
-  twitterUrl: string;
-  twitterHandle: string;
-  contactEmail: string;
-  utmSource: string;
   ogImageVersion: string;
 }
 
@@ -82,10 +65,7 @@ function resolveBrand(): BrandProfile {
     twitterUrl: process.env.NEXT_PUBLIC_TWITTER_URL || preset.twitterUrl,
     twitterHandle: process.env.NEXT_PUBLIC_TWITTER_HANDLE || preset.twitterHandle,
     contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || preset.contactEmail,
-    utmSource:
-      process.env.NEXT_PUBLIC_UTM_SOURCE ||
-      preset.utmSource ||
-      slugify(displayName),
+    utmSource: process.env.NEXT_PUBLIC_UTM_SOURCE || preset.utmSource,
     ogImageVersion: process.env.NEXT_PUBLIC_OG_IMAGE_VERSION || 'v5',
   };
 }
@@ -119,10 +99,6 @@ export function appendUtm(url: string, medium = 'comparison'): string {
   }
 }
 
-export function brandFaqQuestion(questionBody: string): string {
-  return questionBody.replace(/Wallet Radar/g, brand.displayName);
-}
-
-export function brandFaqAnswer(answer: string): string {
-  return answer.replace(/Wallet Radar/g, brand.displayName);
+export function brandFaqText(text: string): string {
+  return text.replace(/Wallet Radar/g, brand.displayName);
 }
