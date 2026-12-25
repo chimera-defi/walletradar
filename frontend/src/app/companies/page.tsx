@@ -79,6 +79,7 @@ export default function CompaniesPage() {
                     <td className="mr-auto md:px-6 md:py-4 font-medium text-lg">{company.name}</td>
                     <td className="md:px-6 md:py-4">
                       <div className="flex items-center gap-2">
+                        <span className="md:hidden text-muted-foreground whitespace-nowrap">Score: </span>
                         <span className={
                           company.aggregatedScore >= 90 ? 'text-green-700 dark:text-green-400 font-bold' :
                           company.aggregatedScore >= 75 ? 'text-green-700 dark:text-green-400' :
