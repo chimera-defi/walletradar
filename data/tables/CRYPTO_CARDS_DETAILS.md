@@ -126,7 +126,6 @@ Hybrid products should be classified by the actual card spend path. If a product
 
 #### Multi-Crypto Rewards
 - EtherFi Cash (ETHFI)
-- MetaMask Card (MetaMask Rewards points + crypto cashback)
 - Tria Card (USDT cashback - up to 6%)
 - ThorWallet Card (Multi-currency support; 0.5% USDC cashback on Premium)
 - Amp Pay (Multi-crypto, cashback TBD)
@@ -140,6 +139,7 @@ Hybrid products should be classified by the actual card spend path. If a product
 - Solflare Card (up to 1.5% cashback, capped at $50 per month; see December re-check)
 - Fuse Wallet Card (No rewards)
 - Payy Card (No rewards - privacy-focused)
+- MetaMask Card (1% mUSD back on virtual card purchases, auto-deposited to the Money Account)
 - Tuyo Card (1.5% cashback)
 - ~~Spendly Card~~ (No rewards; discontinued)
 - Avici Money (No rewards - collateral model)
@@ -1808,7 +1808,7 @@ Retrieved 2026-10-10 from issuer pages unless marked *(secondary)*. Page text wa
 
 ### Vendor check 2026-12-25
 
-- **MetaMask Card** (Rewards: Multi -> mUSD): [metamask.com](https://metamask.com/card) (2026-12-25), which states the free virtual card pays 1% mUSD back and that mUSD is auto-deposited to the Money Account; Metal card remains closed to new orders.
+- **MetaMask Card** (Rewards: Multi -> mUSD): [metamask.com](https://metamask.com/card) (2026-12-25), which states the free virtual card pays 1% mUSD back and that mUSD is auto-deposited to the Money Account; the Metal card remains closed to new orders ([MetaMask Metal card](https://support.metamask.com/trade/metamask-card/metal-card/), read 2026-12-24).
 
 ### Fact check 2026-12-24
 
