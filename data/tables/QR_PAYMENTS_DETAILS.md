@@ -80,7 +80,7 @@ Fees matter for merchant adoption.
 | **NOWPayments** | ❌ | 10-60 min | Crypto or Fiat |
 | **Coinbase Commerce** | ✅ Crypto finality | Varies | Crypto or Fiat |
 | **BitPay** | ✅ Guaranteed | Daily (bitpay.com/pricing) | Crypto or Fiat |
-| **CoinGate** | ✅ | Same day | Crypto or Fiat |
+| **CoinGate** | ✅ | Weekly automatic on Standard; weekly or on request on Enterprise ([coingate.com/pricing](https://coingate.com/pricing), 2026-12-25) | Crypto or Fiat |
 | **YODL Pay** | ⚠️ | Instant | Local Fiat |
 | **Binance Pay** | ✅ Crypto finality | Instant | Crypto |
 | **Alchemy Pay** | ✅ | Variable | Fiat |
@@ -338,6 +338,10 @@ Read 2026-12-24:
 - BitPay settlement: [pricing](https://bitpay.com/pricing/)
 - Coinbase Commerce link: [migration guide](https://docs.cdp.coinbase.com/coinbase-business/checkout-apis/migrate-from-commerce/overview)
 
+## Fact check 2026-12-25
+
+CoinGate's settlement time was "Same day"; its pricing page lists weekly automatic settlements on Standard and weekly or on-request on Enterprise ([pricing](https://coingate.com/pricing), read 2026-12-25). Pages for Flexa, NOWPayments, BitPay, CoinGate and YODL Pay read the same day showed no change to the fees and coverage checked. The Binance Pay pages returned HTTP 202 with an empty body and alchemypay.org serves only a title without JavaScript, so those rows were not re-checked. The Coinbase migration guide read that day gives no closure date for the Commerce portal.
+
 ## Related Resources
 
 - [Crypto On/Off-Ramp Comparison](./RAMPS.md)
@@ -347,7 +351,7 @@ Read 2026-12-24:
 
 ---
 
-**Last Updated:** December 24, 2026
+**Last Updated:** December 25, 2026
 
 **Verification Notes:**
 - Re-checked 2026-10-15 from provider pages. UNVERIFIED items are listed in QR_PAYMENTS.md and below
