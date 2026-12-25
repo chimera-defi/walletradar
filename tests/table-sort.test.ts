@@ -91,8 +91,12 @@ describe('compareTableCells word-prefixed counts', () => {
 describe('status icon columns', () => {
   it('ranks checks, warnings, private/risky and crosses by meaning, not code point', () => {
     const cells = ['❌ Closed', '✅ Full', '⚠️ Partial', '🔒 Private repo', 'TBD'];
-    expect([...cells].sort((a, b) => compareTableCells(a, b, 'desc'))).toEqual(['✅ Full', '⚠️ Partial', '🔒 Private repo', '❌ Closed', 'TBD']);
-    expect([...cells].sort((a, b) => compareTableCells(a, b, 'asc'))).toEqual(['❌ Closed', '🔒 Private repo', '⚠️ Partial', '✅ Full', 'TBD']);
+    expect([...cells].sort((a, b) => compareTableCells(a, b, 'desc'))).toEqual(['✅ Full', '⚠️ Partial', '❌ Closed', '🔒 Private repo', 'TBD']);
+    expect([...cells].sort((a, b) => compareTableCells(a, b, 'asc'))).toEqual(['🔒 Private repo', '❌ Closed', '⚠️ Partial', '✅ Full', 'TBD']);
+    const api = ['❌ Closed', '🌐 Public', '✅ Open', '⚠️ Limited'];
+    expect([...api].sort((a, b) => compareTableCells(a, b, 'desc'))).toEqual(['✅ Open', '🌐 Public', '⚠️ Limited', '❌ Closed']);
+    const launch = ['❌ Discontinued', '🔄 Launching soon', '⚠️ Waitlist'];
+    expect([...launch].sort((a, b) => compareTableCells(a, b, 'desc'))).toEqual(['⚠️ Waitlist', '🔄 Launching soon', '❌ Discontinued']);
     const recommendations = ['🟡 Situational', '🔴 Avoid', '🟢 Recommended'];
     expect([...recommendations].sort((a, b) => compareTableCells(a, b, 'desc'))).toEqual(['🟢 Recommended', '🟡 Situational', '🔴 Avoid']);
   });

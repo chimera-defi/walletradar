@@ -23,11 +23,15 @@ export function cellNumber(cell: string): number {
 }
 
 // Leading status icons rank like their text meanings, rather than by Unicode code point.
+// Order follows the table legends: Active ✅⚠❌🔒, API ✅🌐⚠❌, card status ✅⚠🔄❌, Audits ✅⚠🐛❓.
 const STATUS_RANK: [string, number][] = [
-  ['✅', 4], ['🟢', 4],
-  ['⚠', 3], ['🟡', 3],
-  ['🔒', 2], ['🔴', 2],
-  ['❌', 1],
+  ['✅', 7], ['🟢', 7],
+  ['🌐 Public', 6],
+  ['⚠', 5], ['🟡', 5],
+  ['🔄', 4],
+  ['🐛', 3],
+  ['❌', 2], ['🔴', 2], ['❓', 2],
+  ['🔒', 1],
 ];
 
 function statusRank(cell: string): number | null {
