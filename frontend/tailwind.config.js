@@ -46,62 +46,8 @@ module.exports = {
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
       },
-      typography: {
-        DEFAULT: {
-          css: {
-            maxWidth: 'none',
-            color: 'hsl(var(--foreground))',
-            a: {
-              color: 'hsl(var(--primary))',
-              '&:hover': {
-                color: 'hsl(var(--primary))',
-              },
-            },
-            'h1, h2, h3, h4': {
-              color: 'hsl(var(--foreground))',
-            },
-            code: {
-              color: 'hsl(var(--foreground))',
-              backgroundColor: 'hsl(var(--muted))',
-              padding: '0.25rem 0.4rem',
-              borderRadius: '0.25rem',
-              fontWeight: '400',
-            },
-            'code::before': {
-              content: '""',
-            },
-            'code::after': {
-              content: '""',
-            },
-            pre: {
-              backgroundColor: 'hsl(var(--muted))',
-              color: 'hsl(var(--foreground))',
-            },
-            blockquote: {
-              borderLeftColor: 'hsl(var(--primary))',
-              color: 'hsl(var(--muted-foreground))',
-            },
-            table: {
-              width: '100%',
-              borderCollapse: 'collapse',
-            },
-            'thead th': {
-              backgroundColor: 'hsl(var(--muted))',
-              padding: '0.75rem',
-              textAlign: 'left',
-              fontWeight: '600',
-            },
-            'tbody td': {
-              padding: '0.75rem',
-              borderBottom: '1px solid hsl(var(--border))',
-            },
-            'tbody tr:hover': {
-              backgroundColor: 'hsl(var(--muted) / 0.5)',
-            },
-          },
-        },
-      },
     },
   },
   plugins: [],
 };
+

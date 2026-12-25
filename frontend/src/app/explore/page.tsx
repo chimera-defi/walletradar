@@ -102,20 +102,16 @@ export default async function ExplorePage() {
         <div className="mt-4">
           {chainStats && chainStats.topChains.length > 0 ? (
             <div className="flex flex-wrap gap-4 text-sm">
-              <div className="px-3 py-1.5 bg-card/70 border border-border rounded-lg">
-                <span className="text-muted-foreground">Data Updated:</span>{' '}
-                <span className="font-semibold text-foreground">{walletStats.lastUpdated}</span>
-              </div>
-              <div className="px-3 py-1.5 bg-card/70 border border-border rounded-lg">
-                <span className="text-muted-foreground">Total EVM Chains:</span>{' '}
-                <span className="font-semibold text-foreground">{chainStats.evmChains}</span>
-              </div>
-              <div className="px-3 py-1.5 bg-card/70 border border-border rounded-lg">
-                <span className="text-muted-foreground">EVM TVL:</span>{' '}
-                <span className="font-semibold text-emerald-700 dark:text-emerald-400">
-                  {chainStats.evmTVL}
-                </span>
-              </div>
+              {[
+                ['Data Updated:', walletStats.lastUpdated, 'text-foreground'],
+                ['Total EVM Chains:', chainStats.evmChains, 'text-foreground'],
+                ['EVM TVL:', chainStats.evmTVL, 'text-emerald-700 dark:text-emerald-400'],
+              ].map(([label, value, valueClassName]) => (
+                <div key={label} className="px-3 py-1.5 bg-card/70 border border-border rounded-lg">
+                  <span className="text-muted-foreground">{label}</span>{' '}
+                  <span className={`font-semibold ${valueClassName}`}>{value}</span>
+                </div>
+              ))}
               <div className="px-3 py-1.5 bg-card/70 border border-border rounded-lg">
                 <span className="text-muted-foreground">Top Chain:</span>{' '}
                 <span className="font-semibold text-foreground">
