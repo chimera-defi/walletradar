@@ -229,7 +229,8 @@ function parseChainBreadth(cell) {
   for (const [pattern] of patterns) {
     if (raw.includes(pattern)) count += 1;
   }
-  if (/[¹²³⁴⁵⁶⁷⁸⁹+]/.test(raw) || includesAny(raw, ['ton', 'tron', 'xrp', 'cardano', 'stellar', 'tezos'])) {
+  // Chain icons and named chains only: a footnote mark alone adds no family.
+  if (includesAny(raw, ['ton', 'tron', 'xrp', 'cardano', 'stellar', 'tezos', 'kadena'])) {
     count += 1;
   }
   return count;

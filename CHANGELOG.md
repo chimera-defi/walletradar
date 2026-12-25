@@ -4,6 +4,7 @@ Status changes, recommendation changes, data corrections and docs changes. Newes
 
 ## 2026-12-25
 
+- **Chain breadth scoring.** Footnote marks no longer count as a chain family; rows whose footnote names a further non-EVM family now show one in the cell. Phantom 64 -> 63 (its footnote names only EVM networks).
 - **MetaMask Card** Rewards changed from Multi to mUSD after reading metamask.com/card on 2026-12-25; score 81 to 74, stays 🟢.
 - **onesafe** fee cell now includes the 0.25% fee on FX deposits (onesafe.io/pricing, read 2026-12-25); score unchanged at 66.
 - **Lending table re-check against lender docs (2026-12-25).** Spark, Jupiter Lend and Compound rates filled as variable (SparkLend FAQ, Jupiter Lend FAQ, Compound interest-rate docs); Morpho and Compound US availability marked "Not named" (sanctions-only terms, US not barred) and Kraken Borrow US ✅ in 48 states excluding New York and Maine; Maple collateral, loan asset, custody and US bar filled from Maple docs (syrup jurisdictions bar US residents); Kamino collateral, loan assets and smart-contract custody filled; Fluid chains (Ethereum, Arbitrum, Base, Polygon, Sui), collateral, loan asset and smart-contract custody filled; Nexo custody filled; Coinbase's cbBTC conversion, USDC loan asset and 86% liquidation now verified from Coinbase's own loans page and loan help read that day; notes, FAQ answers and sources updated.

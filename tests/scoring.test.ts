@@ -127,6 +127,19 @@ describe.each([
   });
 });
 
+describe('software chain breadth', () => {
+  const score = (chains: string) => {
+    const cells = [...SOFTWARE_ACTIVE];
+    cells[7] = chains;
+    return computeSoftwareScore(cells).score;
+  };
+
+  it('counts chain icons and named chains, not footnote marks', () => {
+    expect(score('/chains/eth /chains/btc /chains/sol ⁶')).toBe(score('/chains/eth /chains/btc'));
+    expect(score('/chains/eth /chains/btc /chains/sol TON ¹')).toBe(score('/chains/eth /chains/btc /chains/sol /chains/move'));
+  });
+});
+
 describe('computeHardwareScore price parsing', () => {
   const row = (price: string) => {
     const cells = [...HARDWARE_CELLS];
