@@ -84,22 +84,30 @@ export default async function ExplorePage() {
 
   return (
     <div className="container mx-auto px-4 py-8 max-w-7xl">
-      <div className="mb-8">
-        <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-4">
-          <div>
-            <h1 className="text-3xl font-bold mb-2 text-foreground">Explore &amp; Compare</h1>
-            <p className="text-muted-foreground">
-              Software wallets, hardware wallets, cards and ramps. Compare up to four.
-            </p>
-          </div>
-          <SocialShare
-            url={pageUrl}
-            title={pageTitle}
-            description={pageDescription}
-            size="large"
-          />
-        </div>
-        <div className="mt-4">
+      <div className="mb-6">
+        <h1 className="text-3xl font-bold mb-2 text-foreground">Explore &amp; Compare</h1>
+        <p className="text-muted-foreground">
+          Software wallets, hardware wallets, cards and ramps. Compare up to four.
+        </p>
+      </div>
+
+      <Suspense fallback={<div className="container mx-auto px-4 py-8 text-sm text-muted-foreground" role="status">Loading comparison tables...</div>}>
+        <ExploreContent
+          softwareWallets={softwareWallets}
+          hardwareWallets={hardwareWallets}
+          cryptoCards={cryptoCards}
+          ramps={ramps}
+        />
+      </Suspense>
+
+      <div className="mt-10 space-y-4 border-t border-border pt-6">
+        <SocialShare
+          url={pageUrl}
+          title={pageTitle}
+          description={pageDescription}
+          size="large"
+        />
+        <div>
           {chainStats && chainStats.topChains.length > 0 ? (
             <div className="flex flex-wrap gap-4 text-sm">
               {[
@@ -126,15 +134,6 @@ export default async function ExplorePage() {
           )}
         </div>
       </div>
-
-      <Suspense fallback={<div className="container mx-auto px-4 py-8 text-sm text-muted-foreground" role="status">Loading comparison tables...</div>}>
-        <ExploreContent
-          softwareWallets={softwareWallets}
-          hardwareWallets={hardwareWallets}
-          cryptoCards={cryptoCards}
-          ramps={ramps}
-        />
-      </Suspense>
     </div>
   );
 }

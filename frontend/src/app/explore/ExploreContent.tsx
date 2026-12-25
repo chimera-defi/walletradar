@@ -720,10 +720,10 @@ export function ExploreContent({
   }, []);
 
   return (
-    <div ref={topAnchorRef} className="space-y-6">
+    <div ref={topAnchorRef} className="space-y-4">
       {/* Tabs */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-4">
-        <div role="tablist" aria-label="Wallet categories" className="grid w-full grid-cols-2 gap-2 sm:w-auto sm:flex sm:flex-wrap" onKeyDown={handleTabKeyDown}>
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3">
+        <div role="tablist" aria-label="Wallet categories" className="flex w-full gap-2 overflow-x-auto pb-1 sm:w-auto sm:flex-wrap sm:overflow-visible sm:pb-0" onKeyDown={handleTabKeyDown}>
           {tabDefs.map(({ id, label, count, selected, Icon, active, idle, badge }) => (
             <button
               key={id}
@@ -735,7 +735,7 @@ export function ExploreContent({
               tabIndex={activeTab === id ? 0 : -1}
               onClick={() => setActiveTab(id)}
               className={cn(
-                'inline-flex min-h-11 items-center justify-center gap-2 px-3 py-2 rounded-lg text-sm font-medium border transition-colors sm:px-4 sm:justify-start',
+                'inline-flex min-h-11 shrink-0 items-center justify-center gap-2 px-3 py-2 rounded-lg text-sm font-medium border transition-colors sm:px-4 sm:justify-start',
                 activeTab === id ? active : idle
               )}
             >
@@ -833,14 +833,11 @@ export function ExploreContent({
         </div>
       )}
 
-      <div className="glass-card p-4 md:p-5">
-        <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
-          <div>
-            <p className="text-sm font-medium text-foreground">Quick presets</p>
-            <p className="text-sm text-muted-foreground">
-              One click sets the filters.
-            </p>
-          </div>
+      <div className="glass-card p-3 md:p-5">
+        <div className="flex items-center justify-between gap-2">
+          <p className="text-sm font-medium text-foreground">
+            Quick presets <span className="block text-xs font-normal text-muted-foreground sm:inline sm:text-sm">— one click sets the filters.</span>
+          </p>
           <button
             onClick={resetActiveTab}
             className="text-sm max-lg:inline-flex max-lg:min-h-11 max-lg:items-center text-muted-foreground hover:text-foreground transition-colors"
@@ -849,18 +846,18 @@ export function ExploreContent({
           </button>
         </div>
 
-        <div className="mt-3 grid grid-cols-1 gap-3 sm:mt-4 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="mt-2 flex gap-2 overflow-x-auto pb-1 sm:mt-3 sm:grid sm:grid-cols-2 sm:overflow-visible sm:pb-0 xl:grid-cols-4">
           {activePresets.map((preset) => (
             <button
               key={preset.id}
               onClick={() => applyPreset(preset)}
-              className="rounded-2xl border border-border bg-background/60 px-4 py-3 text-left transition-all hover:border-primary/40 hover:bg-primary/5 hover:-translate-y-0.5 hover:shadow-md"
+              className="w-60 shrink-0 snap-start rounded-xl border border-border bg-background/60 px-3 py-2 text-left transition-all hover:border-primary/40 hover:bg-primary/5 hover:-translate-y-0.5 hover:shadow-md sm:w-auto"
             >
               <div className="flex items-center gap-2">
                 <span className="text-base leading-none">{preset.icon}</span>
                 <span className="text-sm font-semibold text-foreground">{preset.label}</span>
               </div>
-              <div className="mt-1 text-sm text-muted-foreground">{preset.description}</div>
+              <div className="mt-0.5 text-xs text-muted-foreground sm:text-sm">{preset.description}</div>
             </button>
           ))}
         </div>

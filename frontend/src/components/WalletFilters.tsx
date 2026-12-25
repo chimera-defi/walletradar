@@ -301,7 +301,7 @@ function ToggleButton({
           aria-pressed={value === true}
           aria-label={`${label}: yes`}
           className={cn(
-            'px-3 py-1 max-lg:min-h-11 text-xs transition-colors',
+            'px-3 py-1 max-lg:min-h-11 max-lg:min-w-11 text-xs transition-colors',
             value === true
               ? 'bg-green-600 text-white'
               : 'bg-background hover:bg-muted'
@@ -314,7 +314,7 @@ function ToggleButton({
           aria-pressed={value === false}
           aria-label={`${label}: no`}
           className={cn(
-            'px-3 py-1 max-lg:min-h-11 text-xs transition-colors',
+            'px-3 py-1 max-lg:min-h-11 max-lg:min-w-11 text-xs transition-colors',
             value === false
               ? 'bg-red-600 text-white'
               : 'bg-background hover:bg-muted'
@@ -403,9 +403,9 @@ export function WalletFilters({
   const sortOptions = SORT_OPTIONS[type];
 
   return (
-    <div className={cn('space-y-4', className)}>
+    <div className={cn('space-y-3', className)}>
       {/* Top row: Search, Sort, Advanced toggle */}
-      <div className="flex flex-col sm:flex-row gap-4">
+      <div className="flex flex-col gap-2 sm:flex-row sm:gap-4">
         {/* Search */}
         <div className="relative flex-1">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
@@ -429,12 +429,12 @@ export function WalletFilters({
         </div>
 
         {/* Sort dropdown */}
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <select
             value={sort.field}
             aria-label="Sort by"
             onChange={e => onSortChange({ ...sort, field: e.target.value })}
-            className="px-3 py-2 max-lg:min-h-11 border border-border rounded-lg bg-background text-foreground text-sm"
+            className="min-w-0 flex-1 px-3 py-2 max-lg:min-h-11 border border-border rounded-lg bg-background text-foreground text-sm sm:flex-none"
           >
             {sortOptions.map(option => (
               <option key={option.value} value={option.value}>
