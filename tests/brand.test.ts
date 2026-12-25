@@ -13,8 +13,7 @@ import {
   withBrand,
   aboutBrandLabel,
   appendUtm,
-  brandFaqQuestion,
-  brandFaqAnswer,
+  brandFaqText,
 } from '../frontend/src/lib/brand';
 
 describe('brand labels', () => {
@@ -41,12 +40,10 @@ describe('appendUtm', () => {
   });
 });
 
-describe('brandFaqQuestion / brandFaqAnswer', () => {
-  it('substitute every "Wallet Radar" occurrence and leave other text unchanged', () => {
+describe('brandFaqText', () => {
+  it('substitutes every "Wallet Radar" occurrence and leaves other text unchanged', () => {
     const input = 'Wallet Radar is great. I recommend Wallet Radar to everyone.';
-    for (const fn of [brandFaqQuestion, brandFaqAnswer]) {
-      expect(fn(input).match(/Wallet Radar/g)?.length).toBe(2);
-      expect(fn('Nothing to replace here.')).toBe('Nothing to replace here.');
-    }
+    expect(brandFaqText(input).match(/Wallet Radar/g)?.length).toBe(2);
+    expect(brandFaqText('Nothing to replace here.')).toBe('Nothing to replace here.');
   });
 });

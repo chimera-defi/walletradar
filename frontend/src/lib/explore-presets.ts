@@ -8,7 +8,6 @@ export type PresetConfig = {
   icon: string;
   filters: Partial<FilterState>;
   sort?: SortState;
-  viewMode?: 'grid' | 'table';
 };
 
 export const QUICK_PRESETS: Record<ExploreTab, PresetConfig[]> = {

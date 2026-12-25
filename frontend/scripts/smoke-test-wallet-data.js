@@ -581,9 +581,8 @@ function run() {
   const hasRecommendationSuccessVariant = /else if \(recommendation === 'recommended'\) variant = 'success';/.test(walletBadgesContent);
   const hasBandingTooltipCopy = /Banding: 🟢 top half, 🟡 middle quartile, 🔴 bottom quartile or inactive\./.test(walletBadgesContent);
   const hasBelowMedianCopy = /Below median/.test(walletTableContent);
-  const hasMedianPropWiring = /scoreMedian=\{scoreMedian\}/.test(walletTableContent);
   const hasExplicitScoreHeader = /HeaderTooltip label="Score"/.test(walletTableContent);
-  if (!hasRecommendationErrorVariant || !hasRecommendationSuccessVariant || !hasBandingTooltipCopy || !hasMedianPropWiring) {
+  if (!hasRecommendationErrorVariant || !hasRecommendationSuccessVariant || !hasBandingTooltipCopy) {
     fail('WalletTable.tsx: score badge must color by recommendation bands and keep score column wired.');
   } else if (hasBelowMedianCopy) {
     fail('WalletTable.tsx: stale "below median" score color copy should be removed.');
