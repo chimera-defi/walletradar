@@ -1,27 +1,29 @@
 'use client';
 
-import { useState, useRef, useLayoutEffect, useEffect, useId } from 'react';
+import { useState, useRef, useLayoutEffect, useEffect, useId, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import { HelpCircle } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
+type TooltipPosition = 'top' | 'bottom' | 'left' | 'right';
+
+const TRANSFORMS: Record<TooltipPosition, string> = {
+  top: 'translateX(-50%) translateY(-100%)',
+  bottom: 'translateX(-50%)',
+  left: 'translateX(-100%) translateY(-50%)',
+  right: 'translateY(-50%)',
+};
+
 interface TooltipProps {
   content: React.ReactNode;
   children?: React.ReactNode;
-  /** Show an info icon that triggers the tooltip */
   showIcon?: boolean;
-  /** Position of the tooltip relative to the trigger */
-  position?: 'top' | 'bottom' | 'left' | 'right';
-  /** Additional class names for the tooltip container */
+  position?: TooltipPosition;
   className?: string;
-  /** Maximum width of the tooltip */
   maxWidth?: number;
-  /** Optional link to a methodology or detail page */
   linkHref?: string;
-  /** Optional label for the tooltip link */
   linkLabel?: string;
-  /** Accessible name for icon-only triggers */
   ariaLabel?: string;
 }
 
@@ -43,13 +45,16 @@ export function Tooltip({
   const tooltipId = useId();
   const triggerRef = useRef<HTMLSpanElement>(null);
   const tooltipRef = useRef<HTMLDivElement>(null);
+  const close = useCallback(() => {
+    setIsVisible(false);
+    setIsClickOpen(false);
+  }, []);
 
   // Track mount state for SSR
   useEffect(() => {
     setIsMounted(true);
   }, []);
 
-  // Close tooltip when clicking outside
   useEffect(() => {
     if (!isVisible) return;
 
@@ -61,8 +66,7 @@ export function Tooltip({
         tooltipRef.current &&
         !tooltipRef.current.contains(target)
       ) {
-        setIsVisible(false);
-        setIsClickOpen(false);
+        close();
       }
     };
 
@@ -77,26 +81,20 @@ export function Tooltip({
       document.removeEventListener('mousedown', handleClickOutside);
       document.removeEventListener('touchstart', handleClickOutside);
     };
-  }, [isVisible]);
+  }, [isVisible, close]);
 
   // Close tooltip on viewport shifts to avoid stale positioning.
   useEffect(() => {
     if (!isVisible) return;
 
-    const closeTooltip = () => {
-      setIsVisible(false);
-      setIsClickOpen(false);
-    };
-
-    window.addEventListener('resize', closeTooltip);
-    window.addEventListener('scroll', closeTooltip, true);
+    window.addEventListener('resize', close);
+    window.addEventListener('scroll', close, true);
     return () => {
-      window.removeEventListener('resize', closeTooltip);
-      window.removeEventListener('scroll', closeTooltip, true);
+      window.removeEventListener('resize', close);
+      window.removeEventListener('scroll', close, true);
     };
-  }, [isVisible]);
+  }, [isVisible, close]);
 
-  // Calculate position when visible
   useLayoutEffect(() => {
     if (!isVisible || !triggerRef.current) return;
 
@@ -136,48 +134,25 @@ export function Tooltip({
     setCoords({ top, left });
   }, [isVisible, position, maxWidth]);
 
-  const getTransform = () => {
-    switch (position) {
-      case 'top':
-        return 'translateX(-50%) translateY(-100%)';
-      case 'bottom':
-        return 'translateX(-50%)';
-      case 'left':
-        return 'translateX(-100%) translateY(-50%)';
-      case 'right':
-        return 'translateY(-50%)';
-      default:
-        return '';
-    }
-  };
-
-  // Toggle on click/tap (works for both mobile and desktop)
   const handleClick = (e: React.MouseEvent | React.TouchEvent) => {
     e.stopPropagation();
-    if (!isClickOpen) {
-      setIsVisible(true);
-      setIsClickOpen(true);
+    if (isClickOpen) {
+      close();
       return;
     }
-    setIsVisible(false);
-    setIsClickOpen(false);
+    setIsVisible(true);
+    setIsClickOpen(true);
   };
 
-  // Show on hover (desktop only, doesn't interfere with click)
   const handleMouseEnter = () => {
-    if (!isClickOpen) {
-      setIsVisible(true);
-    }
+    if (!isClickOpen) setIsVisible(true);
   };
 
   const handleMouseLeave = (event: React.MouseEvent<HTMLSpanElement>) => {
-    // Only hide if we're leaving via mouse (not if it was clicked open)
     if (isClickOpen) return;
 
     const nextTarget = event.relatedTarget as Node | null;
-    if (nextTarget && tooltipRef.current?.contains(nextTarget)) {
-      return;
-    }
+    if (nextTarget && tooltipRef.current?.contains(nextTarget)) return;
 
     setIsVisible(false);
   };
@@ -185,18 +160,15 @@ export function Tooltip({
   const handleKeyDown = (event: React.KeyboardEvent<HTMLSpanElement>) => {
     if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
-      setIsVisible((prev) => {
-        const next = !prev;
-        setIsClickOpen(next);
-        return next;
-      });
+      const next = !isVisible;
+      setIsVisible(next);
+      setIsClickOpen(next);
       return;
     }
 
     if (event.key === 'Escape') {
       event.preventDefault();
-      setIsVisible(false);
-      setIsClickOpen(false);
+      close();
     }
   };
 
@@ -241,27 +213,22 @@ export function Tooltip({
               position: 'fixed',
               top: coords.top,
               left: coords.left,
-              transform: getTransform(),
+              transform: TRANSFORMS[position],
               maxWidth,
               zIndex: 99999,
             }}
-            onMouseEnter={() => {
-              setIsVisible(true);
-            }}
+            onMouseEnter={() => setIsVisible(true)}
             onKeyDown={(event) => {
               if (event.key !== 'Escape') return;
               event.preventDefault();
-              setIsVisible(false);
-              setIsClickOpen(false);
+              close();
               triggerRef.current?.focus();
             }}
             onMouseLeave={(event) => {
               if (isClickOpen) return;
 
               const nextTarget = event.relatedTarget as Node | null;
-              if (nextTarget && triggerRef.current?.contains(nextTarget)) {
-                return;
-              }
+              if (nextTarget && triggerRef.current?.contains(nextTarget)) return;
 
               setIsVisible(false);
             }}
@@ -277,10 +244,7 @@ export function Tooltip({
                 <Link
                   href={linkHref}
                   className="text-[11px] font-semibold text-blue-300 hover:text-blue-200 dark:text-blue-700 dark:hover:text-blue-900 underline underline-offset-2"
-                  onClick={() => {
-                    setIsVisible(false);
-                    setIsClickOpen(false);
-                  }}
+                  onClick={close}
                 >
                   {linkLabel}
                 </Link>

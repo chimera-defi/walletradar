@@ -20,18 +20,11 @@ import { cn } from '@/lib/utils';
 import { SearchItem, SearchResultType, searchItems } from '@/lib/search-data';
 import { trackSearch } from '@/lib/analytics';
 
-const typeIcons: Record<SearchResultType, React.ReactNode> = {
-  wallet: <Wallet className="h-4 w-4" />,
-  doc: <FileText className="h-4 w-4" />,
-  article: <BookOpen className="h-4 w-4" />,
-  faq: <HelpCircle className="h-4 w-4" />,
-};
-
-const typeLabels: Record<SearchResultType, string> = {
-  wallet: 'Wallet',
-  doc: 'Documentation',
-  article: 'Article',
-  faq: 'FAQ',
+const typeMeta: Record<SearchResultType, { icon: React.ReactNode; label: string; iconClass: string }> = {
+  wallet: { icon: <Wallet className="h-4 w-4" />, label: 'Wallet', iconClass: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400' },
+  doc: { icon: <FileText className="h-4 w-4" />, label: 'Documentation', iconClass: 'bg-sky-500/10 text-sky-700 dark:text-sky-400' },
+  article: { icon: <BookOpen className="h-4 w-4" />, label: 'Article', iconClass: 'bg-violet-500/10 text-violet-700 dark:text-violet-400' },
+  faq: { icon: <HelpCircle className="h-4 w-4" />, label: 'FAQ', iconClass: 'bg-amber-500/10 text-amber-700 dark:text-amber-400' },
 };
 
 const categoryColors: Record<string, string> = {
@@ -55,6 +48,21 @@ const categoryIcons: Record<string, React.ReactNode> = {
   ramps: <ArrowUpDown className="h-3 w-3" />,
   'qr-payments': <QrCode className="h-3 w-3" />,
 };
+
+const FILTERS: { key: SearchResultType | 'all'; label: string }[] = [
+  { key: 'all', label: 'All' },
+  { key: 'wallet', label: 'Wallets' },
+  { key: 'doc', label: 'Docs' },
+  { key: 'article', label: 'Articles' },
+  { key: 'faq', label: 'FAQ' },
+];
+
+const QUICK_LINKS = [
+  { label: 'Software Wallets', url: '/docs/software-wallets', icon: <Wallet className="h-4 w-4" /> },
+  { label: 'Hardware Wallets', url: '/docs/hardware-wallets', icon: <Laptop className="h-4 w-4" /> },
+  { label: 'Crypto Cards', url: '/docs/crypto-cards', icon: <CreditCard className="h-4 w-4" /> },
+  { label: 'All Docs', url: '/docs', icon: <FileText className="h-4 w-4" /> },
+];
 
 export function SiteSearch() {
   const [searchData, setSearchData] = useState<SearchItem[]>([]);
@@ -85,18 +93,13 @@ export function SiteSearch() {
       .catch(() => setIndexState('error'));
   }, [isOpen, indexState]);
 
-  // Filter search data by type if filter is active
-  const filteredData = useMemo(() => {
-    if (activeFilter === 'all') return searchData;
-    return searchData.filter((item) => item.type === activeFilter);
-  }, [searchData, activeFilter]);
+  const filteredData = useMemo(
+    () => (activeFilter === 'all' ? searchData : searchData.filter(item => item.type === activeFilter)),
+    [searchData, activeFilter]
+  );
 
-  // Search results
-  const results = useMemo(() => {
-    return searchItems(filteredData, query);
-  }, [filteredData, query]);
+  const results = useMemo(() => searchItems(filteredData, query), [filteredData, query]);
 
-  // Recent searches from localStorage
   const [recentSearches, setRecentSearches] = useState<string[]>([]);
 
   useEffect(() => {
@@ -119,7 +122,6 @@ export function SiteSearch() {
     });
   }, []);
 
-  // Keyboard shortcut to open
   useEffect(() => {
     function handleKeyDown(e: KeyboardEvent) {
       // Cmd/Ctrl + K to open
@@ -137,7 +139,6 @@ export function SiteSearch() {
     return () => document.removeEventListener('keydown', handleKeyDown);
   }, [isOpen]);
 
-  // Focus input when modal opens
   useEffect(() => {
     if (isOpen && inputRef.current) {
       inputRef.current.focus();
@@ -149,12 +150,10 @@ export function SiteSearch() {
     }
   }, [isOpen]);
 
-  // Reset selected index when results change
   useEffect(() => {
     setSelectedIndex(0);
   }, [results]);
 
-  // Scroll selected item into view
   useEffect(() => {
     if (resultsRef.current && results.length > 0) {
       const selectedElement = resultsRef.current.children[selectedIndex] as HTMLElement;
@@ -174,7 +173,6 @@ export function SiteSearch() {
     [query, router, saveRecentSearch]
   );
 
-  // Handle keyboard navigation
   const handleKeyDown = useCallback(
     (e: React.KeyboardEvent) => {
       if (e.key === 'ArrowDown') {
@@ -191,18 +189,8 @@ export function SiteSearch() {
     [results, selectedIndex, navigateToResult]
   );
 
-  // Quick filters
-  const filters: { key: SearchResultType | 'all'; label: string }[] = [
-    { key: 'all', label: 'All' },
-    { key: 'wallet', label: 'Wallets' },
-    { key: 'doc', label: 'Docs' },
-    { key: 'article', label: 'Articles' },
-    { key: 'faq', label: 'FAQ' },
-  ];
-
   return (
     <>
-      {/* Search Trigger Button */}
       <button
         onClick={() => setIsOpen(true)}
         className="flex items-center gap-2 min-w-11 min-h-11 px-3 py-1.5 text-sm text-muted-foreground bg-muted/50 border border-border rounded-lg hover:border-muted-foreground/50 hover:text-foreground transition-colors"
@@ -215,7 +203,6 @@ export function SiteSearch() {
         </kbd>
       </button>
 
-      {/* Modal Backdrop */}
       {isOpen && (
         <div
           className="fixed inset-0 z-50 bg-card/80 backdrop-blur-sm"
@@ -223,11 +210,9 @@ export function SiteSearch() {
         />
       )}
 
-      {/* Search Modal */}
       {isOpen && (
         <div className="fixed inset-x-4 top-[10%] md:inset-x-auto md:left-1/2 md:-translate-x-1/2 md:w-full md:max-w-2xl z-50">
           <div className="bg-card border border-border rounded-xl shadow-2xl overflow-hidden">
-            {/* Search Input */}
             <div className="flex items-center gap-3 px-4 py-3 border-b border-border">
               <Search className="h-5 w-5 text-muted-foreground flex-shrink-0" />
               <input
@@ -252,9 +237,8 @@ export function SiteSearch() {
               </button>
             </div>
 
-            {/* Quick Filters */}
             <div className="flex flex-wrap items-center gap-2 px-4 py-2 border-b border-border">
-              {filters.map((filter) => (
+              {FILTERS.map((filter) => (
                 <button
                   key={filter.key}
                   onClick={() => setActiveFilter(filter.key)}
@@ -270,10 +254,8 @@ export function SiteSearch() {
               ))}
             </div>
 
-            {/* Results */}
             <div ref={resultsRef} className="max-h-[60vh] overflow-y-auto">
               {query.trim() === '' ? (
-                // Show recent searches when no query
                 <div className="p-4">
                   {recentSearches.length > 0 ? (
                     <>
@@ -305,18 +287,12 @@ export function SiteSearch() {
                     </div>
                   )}
 
-                  {/* Quick Links */}
                   <div className="mt-4 pt-4 border-t border-border">
                     <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-2">
                       Quick Links
                     </p>
                     <div className="grid grid-cols-2 gap-2">
-                      {[
-                        { label: 'Software Wallets', url: '/docs/software-wallets', icon: <Wallet className="h-4 w-4" /> },
-                        { label: 'Hardware Wallets', url: '/docs/hardware-wallets', icon: <Laptop className="h-4 w-4" /> },
-                        { label: 'Crypto Cards', url: '/docs/crypto-cards', icon: <CreditCard className="h-4 w-4" /> },
-                        { label: 'All Docs', url: '/docs', icon: <FileText className="h-4 w-4" /> },
-                      ].map((link) => (
+                      {QUICK_LINKS.map((link) => (
                         <button
                           key={link.url}
                           onClick={() => {
@@ -333,7 +309,6 @@ export function SiteSearch() {
                   </div>
                 </div>
               ) : results.length > 0 ? (
-                // Show search results
                 <div className="p-2">
                   {results.map((item, index) => (
                     <button
@@ -344,16 +319,8 @@ export function SiteSearch() {
                         selectedIndex === index ? 'bg-sky-500/10 border border-sky-500/30' : 'hover:bg-muted/50 border border-transparent'
                       )}
                     >
-                      <div
-                        className={cn(
-                          'p-2 rounded-lg flex-shrink-0',
-                          item.type === 'wallet' && 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400',
-                          item.type === 'doc' && 'bg-sky-500/10 text-sky-700 dark:text-sky-400',
-                          item.type === 'article' && 'bg-violet-500/10 text-violet-700 dark:text-violet-400',
-                          item.type === 'faq' && 'bg-amber-500/10 text-amber-700 dark:text-amber-400'
-                        )}
-                      >
-                        {typeIcons[item.type]}
+                      <div className={cn('p-2 rounded-lg flex-shrink-0', typeMeta[item.type].iconClass)}>
+                        {typeMeta[item.type].icon}
                       </div>
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2">
@@ -366,7 +333,7 @@ export function SiteSearch() {
                         </div>
                         <p className="text-sm text-muted-foreground truncate mt-0.5">{item.description}</p>
                         <div className="flex items-center gap-2 mt-1">
-                          <span className="text-xs text-muted-foreground">{typeLabels[item.type]}</span>
+                          <span className="text-xs text-muted-foreground">{typeMeta[item.type].label}</span>
                           {item.category && (
                             <>
                               <span className="text-muted-foreground">&middot;</span>
@@ -388,7 +355,6 @@ export function SiteSearch() {
                   ))}
                 </div>
               ) : (
-                // No results
                 <div className="p-8 text-center">
                   <Search className="h-12 w-12 text-muted-foreground mx-auto mb-3" />
                   <p className="text-muted-foreground text-sm">
@@ -405,7 +371,6 @@ export function SiteSearch() {
               )}
             </div>
 
-            {/* Footer with keyboard hints */}
             <div className="flex items-center justify-between px-4 py-2 border-t border-border text-xs text-muted-foreground">
               <div className="flex items-center gap-4">
                 <span className="flex items-center gap-1">
