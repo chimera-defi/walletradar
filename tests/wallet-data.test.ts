@@ -7,10 +7,16 @@
 import fs from 'fs';
 import os from 'os';
 import path from 'path';
-import { describe, it, expect, beforeAll, vi } from 'vitest';
+import { afterEach, describe, it, expect, beforeAll, vi } from 'vitest';
 
 type Mod = typeof import('../frontend/src/lib/wallet-data');
 let wd: Mod;
+
+const tmpDirs: string[] = [];
+
+afterEach(() => {
+  for (const root of tmpDirs.splice(0)) fs.rmSync(root, { recursive: true, force: true });
+});
 
 beforeAll(async () => {
   const spy = vi.spyOn(process, 'cwd').mockReturnValue(path.resolve(__dirname, '../frontend'));
@@ -76,6 +82,7 @@ describe('parseSoftwareWallets audits', () => {
 describe('parseQRPayments merchant fiat', () => {
   it('only marks an explicit check as merchant fiat, not cells that merely lack a warning', async () => {
     const root = fs.mkdtempSync(path.join(os.tmpdir(), 'walletradar-qr-'));
+    tmpDirs.push(root);
     const frontend = path.join(root, 'frontend');
     fs.mkdirSync(frontend);
     fs.mkdirSync(path.join(root, 'data', 'tables'), { recursive: true });
@@ -91,7 +98,6 @@ describe('parseQRPayments merchant fiat', () => {
     const fresh = await import('../frontend/src/lib/wallet-data');
     spy.mockRestore();
     const rows = fresh.parseQRPayments();
-    fs.rmSync(root, { recursive: true, force: true });
     expect(rows.map((r) => [r.name, r.merchantFiat])).toEqual([['Yes', true], ['Warn', false], ['No', false]]);
   });
 });

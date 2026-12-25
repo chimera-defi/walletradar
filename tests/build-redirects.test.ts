@@ -2,12 +2,19 @@ import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 
 const scriptSource = path.resolve(__dirname, '../frontend/scripts/build-redirects.js');
 
+const tmpDirs: string[] = [];
+
+afterEach(() => {
+  for (const root of tmpDirs.splice(0)) fs.rmSync(root, { recursive: true, force: true });
+});
+
 function runRedirects(entries: unknown[]) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'redirects-'));
+  tmpDirs.push(root);
   const frontend = path.join(root, 'frontend');
   fs.mkdirSync(path.join(frontend, 'scripts'), { recursive: true });
   fs.mkdirSync(path.join(frontend, 'out', 'victim'), { recursive: true });
@@ -29,7 +36,6 @@ describe('build-redirects path handling', () => {
     expect(result.status).not.toBe(0);
     expect(result.stderr).toMatch(/must be local paths/);
     expect(fs.existsSync(path.join(frontend, 'escaped', 'index.html'))).toBe(false);
-    fs.rmSync(path.dirname(frontend), { recursive: true, force: true });
   });
 
   it('refuses a protocol-relative redirect target', () => {
@@ -37,7 +43,6 @@ describe('build-redirects path handling', () => {
     expect(result.status).not.toBe(0);
     expect(result.stderr).toMatch(/must be local paths/);
     expect(fs.existsSync(path.join(frontend, 'out', 'old', 'index.html'))).toBe(false);
-    fs.rmSync(path.dirname(frontend), { recursive: true, force: true });
   });
 
   it.each(['/\t/evil.example/', '/%09/evil.example/', '/\\evil.example/'])('refuses a redirect target with control or backslash characters: %j', (to) => {
@@ -45,7 +50,6 @@ describe('build-redirects path handling', () => {
     expect(result.status).not.toBe(0);
     expect(result.stderr).toMatch(/must be local paths/);
     expect(fs.existsSync(path.join(frontend, 'out', 'old', 'index.html'))).toBe(false);
-    fs.rmSync(path.dirname(frontend), { recursive: true, force: true });
   });
 
   it('still builds a normal stub and Amplify rule', () => {
@@ -54,6 +58,5 @@ describe('build-redirects path handling', () => {
     const html = fs.readFileSync(path.join(frontend, 'out', 'old', 'index.html'), 'utf8');
     expect(html).toContain('data-redirect-stub');
     expect(html).toContain('location.replace("/victim/#details")');
-    fs.rmSync(path.dirname(frontend), { recursive: true, force: true });
   });
 });

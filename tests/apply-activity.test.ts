@@ -3,10 +3,16 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
-import { expect, it } from 'vitest';
+import { afterEach, expect, it } from 'vitest';
 
 const { applyToMarkdown, fmtDate } = createRequire(import.meta.url)('../scripts/apply_activity.js');
 const root = path.resolve(__dirname, '..');
+
+const tmpDirs: string[] = [];
+
+afterEach(() => {
+  for (const dir of tmpDirs.splice(0)) fs.rmSync(dir, { recursive: true, force: true });
+});
 
 const entries = [
   { wallet: 'Specter DIY', repo: 'cryptoadvance/specter-diy', lastCommit: '2026-10-07', daysAgo: 33, stars: 592, issues: 128, status: '⚠️' },
@@ -84,15 +90,12 @@ it('rejects impossible ISO dates and malformed activity JSON roots', () => {
   const path = require('node:path') as typeof import('node:path');
   const { loadEntries } = require('../scripts/apply_activity.js');
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'act-'));
-  try {
-    const f = path.join(dir, 'bad.json');
-    fs.writeFileSync(f, '{"wallets":{}}');
-    expect(() => loadEntries(f)).toThrow(/wallets must be an array/);
-    fs.writeFileSync(f, '{bad json');
-    expect(() => loadEntries(f)).toThrow(/bad\.json: .*JSON/);
-  } finally {
-    fs.rmSync(dir, { recursive: true, force: true });
-  }
+  tmpDirs.push(dir);
+  const f = path.join(dir, 'bad.json');
+  fs.writeFileSync(f, '{"wallets":{}}');
+  expect(() => loadEntries(f)).toThrow(/wallets must be an array/);
+  fs.writeFileSync(f, '{bad json');
+  expect(() => loadEntries(f)).toThrow(/bad\.json: .*JSON/);
 });
 
 it('does not write Infinity or imprecise numbers for huge star/issue counts', () => {
@@ -105,6 +108,7 @@ it('does not write Infinity or imprecise numbers for huge star/issue counts', ()
 
 function cliFixture() {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'apply-activity-'));
+  tmpDirs.push(tmp);
   fs.cpSync(path.join(root, 'scripts'), path.join(tmp, 'scripts'), { recursive: true });
   fs.cpSync(path.join(root, 'data'), path.join(tmp, 'data'), { recursive: true });
   fs.mkdirSync(path.join(tmp, 'frontend', 'src'), { recursive: true });

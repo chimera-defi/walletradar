@@ -2,15 +2,22 @@ import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 
 const script = path.resolve(__dirname, '../scripts/refresh-github-data.sh');
 const hardwareScript = path.resolve(__dirname, '../scripts/refresh-hardware-wallet-data.sh');
 const maliciousTag = 'v1" , "injected": true, "x":"';
 
+const tmpDirs: string[] = [];
+
+afterEach(() => {
+  for (const dir of tmpDirs.splice(0)) fs.rmSync(dir, { recursive: true, force: true });
+});
+
 describe('refresh-github-data JSON output', () => {
   it('escapes network-controlled release tags into valid JSON', () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'refresh-'));
+    tmpDirs.push(dir);
     const bin = path.join(dir, 'bin');
     fs.mkdirSync(bin);
     const fakeCurl = path.join(bin, 'curl');
@@ -35,13 +42,13 @@ echo '{}'
     expect(parsed.wallets).toHaveLength(1);
     expect(parsed.wallets[0].lastRelease).toBe(maliciousTag);
     expect(parsed.wallets[0].injected).toBeUndefined();
-    fs.rmSync(dir, { recursive: true, force: true });
   });
 });
 
 describe('refresh-hardware-wallet-data JSON output', () => {
   it('escapes network-controlled API values into valid JSON', () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'refresh-hw-'));
+    tmpDirs.push(dir);
     const bin = path.join(dir, 'bin');
     fs.mkdirSync(bin);
     const fakeCurl = path.join(bin, 'curl');
@@ -68,6 +75,5 @@ echo '{}'
     expect(parsed.wallets.length).toBeGreaterThan(0);
     expect(parsed.wallets[0].stars).toBeNull();
     expect(parsed.wallets[0].injected).toBeUndefined();
-    fs.rmSync(dir, { recursive: true, force: true });
   });
 });

@@ -2,17 +2,24 @@
  * Merchant feed generator: availability comes from data/merchant_pricing.json.
  * Runs via: bunx vitest run tests/merchant-feed.test.ts
  */
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdtempSync, writeFileSync, readFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, rmSync, writeFileSync, readFileSync } from 'node:fs';
 import { spawn } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
 const root = path.resolve(__dirname, '..');
 
+const tmpDirs: string[] = [];
+
+afterEach(() => {
+  for (const dir of tmpDirs.splice(0)) rmSync(dir, { recursive: true, force: true });
+});
+
 function run(pricing: object): string {
   const dir = mkdtempSync(path.join(tmpdir(), 'feed-'));
+  tmpDirs.push(dir);
   const pf = path.join(dir, 'pricing.json');
   const out = path.join(dir, 'feed.xml');
   writeFileSync(pf, JSON.stringify(pricing));
@@ -50,6 +57,7 @@ describe('merchant feed availability', () => {
 
   it('fails on a missing pricing file instead of writing an empty feed', () => {
     const dir = mkdtempSync(path.join(tmpdir(), 'feed-'));
+    tmpDirs.push(dir);
     const out = path.join(dir, 'feed.xml');
     expect(() => execFileSync('python3', [path.join(root, 'scripts/generate_merchant_feed.py'), '--pricing', path.join(dir, 'missing.json'), '--output', out], { stdio: 'pipe' })).toThrow();
     expect(existsSync(out)).toBe(false);
@@ -57,6 +65,7 @@ describe('merchant feed availability', () => {
 
   it('rejects a pricing file that is not a JSON object', () => {
     const dir = mkdtempSync(path.join(tmpdir(), 'feed-'));
+    tmpDirs.push(dir);
     const pf = path.join(dir, 'pricing.json');
     writeFileSync(pf, '[]');
     expect(() => execFileSync('python3', [path.join(root, 'scripts/generate_merchant_feed.py'), '--pricing', pf, '--output', path.join(dir, 'feed.xml')], { stdio: 'pipe' })).toThrow();
@@ -89,6 +98,7 @@ describe('merchant feed links', () => {
 describe('merchant feed edge cases', () => {
   it('fails cleanly with exit 2 on malformed pricing or table input', () => {
     const dir = mkdtempSync(path.join(tmpdir(), 'feed-bad-'));
+    tmpDirs.push(dir);
     const pf = path.join(dir, 'pricing.json');
     writeFileSync(pf, '[]');
     let status: number | null = null;
@@ -130,6 +140,7 @@ for lines in (["| Wallet | Price |", "| --- |", "| Trezor | 59 |"], ["| Wallet |
 
   it('writes the feed atomically under concurrent generation', async () => {
     const dir = mkdtempSync(path.join(tmpdir(), 'feed-race-'));
+    tmpDirs.push(dir);
     const out = path.join(dir, 'feed.xml');
     const runs = ['59 USD', '69 USD', '79 USD', '89 USD'].map((price, i) => {
       const pf = path.join(dir, `pricing-${i}.json`);
