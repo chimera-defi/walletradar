@@ -112,3 +112,13 @@ describe('real tables are not silently truncated', () => {
     expect(wd.parseRamps()).toHaveLength(dataRows('RAMPS.md'));
   });
 });
+
+describe('card region', () => {
+  it('strips whole flag emoji, leaving no lone surrogates', () => {
+    const spy = vi.spyOn(process, 'cwd').mockReturnValue(path.resolve(__dirname, '../frontend'));
+    const rows = wd.parseCryptoCards();
+    spy.mockRestore();
+    for (const card of rows) expect(card.region).not.toMatch(/\p{Surrogate}/u);
+    expect(rows.find(c => c.name.includes('Binance'))?.region).toBe('Brazil');
+  });
+});

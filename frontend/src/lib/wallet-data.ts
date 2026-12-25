@@ -256,7 +256,7 @@ function parseRegion(cell: string): { region: string; code: string; codes: strin
   const code = codes[0] ?? 'Unknown';
 
   return {
-    region: cell.replace(/[🇺🇸🇪🇺🇬🇧🇨🇦🇦🇺🌍]/g, '').trim(),
+    region: cell.replace(/[\u{1F1E6}-\u{1F1FF}\u{1F30D}]/gu, '').trim(),
     code,
     codes,
   };
