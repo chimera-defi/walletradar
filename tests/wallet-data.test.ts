@@ -122,3 +122,14 @@ describe('card region', () => {
     expect(rows.find(c => c.name.includes('Binance'))?.region).toBe('Brazil');
   });
 });
+
+describe('software wallet other chains', () => {
+  it('ignores caveat footnotes and counts only "+" or a named chain', () => {
+    const spy = vi.spyOn(process, 'cwd').mockReturnValue(path.resolve(__dirname, '../frontend'));
+    const rows = wd.parseSoftwareWallets();
+    spy.mockRestore();
+    const other = (name: string) => rows.find(w => w.name === name)?.chains.other;
+    for (const name of ['Phantom', 'MEW', 'Kohaku']) expect(other(name), name).toBe(false);
+    for (const name of ['Trust', 'NuFi', 'Enkrypt', 'Mt Pelerin (Bridge Wallet)', 'Bitget Wallet']) expect(other(name), name).toBe(true);
+  });
+});

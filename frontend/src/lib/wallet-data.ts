@@ -87,7 +87,7 @@ function parseReleasesPerMonth(cell: string): number | null {
 
 // Parse supported chains from HTML img tags or Unicode symbols
 // Images: eth.svg (EVM), btc.svg (Bitcoin), sol.svg (Solana), move.svg (Move), cosmos.svg (Cosmos), polkadot.svg (Polkadot), starknet.svg (Starknet)
-// Footnotes: ¹ ² ³ ⁴ indicate additional chains listed in legend
+// Footnotes are caveats (some restrict support), so they never imply more chains
 function parseSupportedChains(cell: string): import('@/types/wallets').SupportedChains {
   const raw = cell.trim();
   
@@ -102,8 +102,8 @@ function parseSupportedChains(cell: string): import('@/types/wallets').Supported
     cosmos: hasImg('cosmos') || raw.includes('⚛'),
     polkadot: hasImg('polkadot') || raw.includes('●'),
     starknet: hasImg('starknet') || raw.includes('⧫'),
-    // Check for footnote markers (¹²³⁴) or explicit "other" chains
-    other: /[¹²³⁴⁵⁶⁷⁸⁹]/.test(raw) || raw.includes('+') || hasImg('ton') || hasImg('xrp') || hasImg('tron'),
+    // Explicit "other" chains only: a "+" or a named chain without its own flag
+    other: raw.includes('+') || ['ton', 'xrp', 'tron', 'cardano', 'kadena', 'tezos'].some(hasImg),
     raw,
   };
 }
