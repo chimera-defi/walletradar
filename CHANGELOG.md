@@ -2,6 +2,10 @@
 
 Status changes, recommendation changes, data corrections and docs changes. Newest first within each section.
 
+## 2026-12-25
+
+- **Lending table re-check against lender docs (2026-12-25).** Spark, Jupiter Lend and Compound rates filled as variable (SparkLend FAQ, Jupiter Lend FAQ, Compound interest-rate docs); Morpho and Compound US availability marked "Not named" (sanctions-only terms, US not barred) and Kraken Borrow US ✅ in 48 states excluding New York and Maine; Maple collateral, loan asset, custody and US bar filled from Maple docs (syrup jurisdictions bar US residents); Kamino collateral, loan assets and smart-contract custody filled; Fluid chains (Ethereum, Sui), collateral, loan asset and smart-contract custody filled; Nexo custody filled; Coinbase's cbBTC conversion, USDC loan asset and 86% liquidation now verified from Coinbase's own loans page and loan help read that day; notes, FAQ answers and sources updated.
+
 ## 2026-12-24
 
 - **Scoring fixes.** Card cashback ranges score on the maximum rate; ETHFI no longer matches ETH rewards; hardware price ranges are averaged; TBD hardware activity stays in the band pool instead of forcing 🔴; ToonPay and Oobit fee cells show the total first; GridPlus Lattice1 scores its touch display and lists GitHub as Private. Scores: Wirex 80 -> 86, EtherFi Cash 83 -> 80, ToonPay 78 -> 74, Oobit 76 -> 73, MEXC 70 -> 72, Specter DIY 70 -> 68, Bitkey 55 -> 56, GridPlus Lattice1 40 -> 43; OneKey Pro 2 and Foundation Passport Prime move to 🟡/🟢; hardware bands now 19 🟢 / 9 🟡 / 16 🔴.
