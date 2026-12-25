@@ -1445,7 +1445,7 @@ Active (✅) cards only, highest headline first.
 
 ### Base Cash Back Rates (No Staking)
 
-1. **Plutus Card** - 3% (card spending off since late 2025; relaunch not confirmed)
+1. **Plutus Card** - 3% (spending paused late 2025; free virtual card advertised again, checked 2026-12-25)
 2. **Coinbase Card** - TBD (not stated on issuer page)
 3. **Uphold Card** - 1% (up to 4% with higher tiers)
 4. **Gemini Card** - 1% (up to 4% categories)
@@ -1641,7 +1641,7 @@ See the Foreign Fee column in [CRYPTO_CARDS.md](./CRYPTO_CARDS.md) (FX Fee).
 - **Gemini Credit Card** - Traditional credit card reports to credit bureaus
 
 ### Best for High Cash Back (No Staking)
-- **Plutus Card** - 3% base (UK; card spending off, relaunch not confirmed)
+- **Plutus Card** - 3% base (UK; spending paused late 2025; virtual card advertised again, checked 2026-12-25)
 
 ### Best for Bitcoin Rewards
 - **Fold Card** - 0.25% base, up to 3% with Fold Reserve (US)
@@ -1654,7 +1654,7 @@ See the Foreign Fee column in [CRYPTO_CARDS.md](./CRYPTO_CARDS.md) (FX Fee).
 ### Best for No Staking Required
 - **Coinbase Card** - cash back TBD (US; not stated on issuer page)
 - **Gemini Card** - 1-4% (US)
-- **Plutus Card** - 3% (UK; card spending off, relaunch not confirmed)
+- **Plutus Card** - 3% (UK; spending paused late 2025; virtual card advertised again, checked 2026-12-25)
 - **Fold Card** - 0.25% base, up to 3% with Fold Reserve (US)
 
 ### Best for Staking Rewards
@@ -1662,7 +1662,7 @@ See the Foreign Fee column in [CRYPTO_CARDS.md](./CRYPTO_CARDS.md) (FX Fee).
 
 ### Best for EU/UK Users
 - **Nexo Card** - Crypto-backed credit (EU, UK)
-- **Plutus Card** - 3% PLU rewards (UK; card spending off, relaunch not confirmed)
+- **Plutus Card** - 3% PLU rewards (UK; spending paused late 2025; virtual card advertised again, checked 2026-12-25)
 - **Swissborg Card** - BORG rebate on exchange fees (EEA, UK, CH)
 
 ### Best for Global Users
