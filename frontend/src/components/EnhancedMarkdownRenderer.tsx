@@ -771,9 +771,10 @@ export function EnhancedMarkdownRenderer({
 }: EnhancedMarkdownRendererProps) {
   useRevealHash();
 
-  // Strip the first H1 heading if requested (to avoid repetition with page title)
+  // Strip the title H1 if requested (the page title replaces it). It may follow an HTML block (README),
+  // but not another heading or a code fence.
   const processedContent = skipFirstH1
-    ? content.replace(/^#\s+[^\n]+\n+/, '')
+    ? content.replace(/^((?:(?!#|```|~~~)[^\n]*\n)*)#[ \t]+[^\n]+(?:\n+|$)/, '$1')
     : content;
 
   // Detect if this is a comparison page (enable table search)
