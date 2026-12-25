@@ -178,8 +178,10 @@ const HEADER_LINK_MAP: Record<TableType, Record<string, string>> = {
   },
 };
 
-export function getHeaderTooltip(header: string, tableType: TableType): string | null {
+export function getHeaderTooltip(header: string, tableType: TableType | null): string | null {
   const key = normalizeHeaderKey(header);
+  // Tables without their own help keep only the two notes that are true for any of them.
+  if (!tableType) return key === 'chains' || key === 'bestfor' ? HEADER_TOOLTIP_MAP.software[key] : null;
   if (key.includes('score')) return commonTooltips.score;
   if (key === 'rec' || key === 'recommendation') {
     return HEADER_TOOLTIP_MAP[tableType].status ?? 'Recommendation status based on overall score';
