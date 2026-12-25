@@ -43,6 +43,41 @@ type SelectableItemProps = {
   detailHref: string;
 };
 
+function TableRow({
+  item,
+  type,
+  isSelected,
+  isAtMax,
+  onToggleSelect,
+  children,
+}: {
+  item: WalletData;
+  type: 'software' | 'hardware' | 'cards' | 'ramps';
+  isSelected: boolean;
+  isAtMax: boolean;
+  onToggleSelect: () => void;
+  children: React.ReactNode;
+}) {
+  return (
+    <tr className="border-b border-border odd:bg-muted/10 hover:bg-muted/50 transition-colors animate-slide-up">
+      <td className="py-3 px-4">
+        <SelectionButton isSelected={isSelected} isAtMax={isAtMax} onToggleSelect={onToggleSelect} itemName={item.name} size="sm" />
+      </td>
+      <td className="py-3 px-4">
+        <div className="flex justify-center">
+          <ScoreBadge
+            score={item.score}
+            recommendation={item.recommendation}
+            tooltip={buildScoreTooltip(item)}
+            tooltipLinkHref={TABLE_METHOD_LINKS[type]}
+          />
+        </div>
+      </td>
+      {children}
+    </tr>
+  );
+}
+
 function getCardStatusTooltip(status: CryptoCard['status']) {
   if (status === 'inactive') return 'Inactive: Card is unavailable or discontinued';
   return cryptoCardTooltips.status[status];
@@ -64,20 +99,7 @@ function SoftwareWalletItem({
 }: { wallet: SoftwareWallet } & SelectableItemProps) {
   if (viewMode === 'table') {
     return (
-      <tr className="border-b border-border odd:bg-muted/10 hover:bg-muted/50 transition-colors animate-slide-up">
-        <td className="py-3 px-4">
-          <SelectionButton isSelected={isSelected} isAtMax={isAtMax} onToggleSelect={onToggleSelect} itemName={wallet.name} size="sm" />
-        </td>
-        <td className="py-3 px-4">
-          <div className="flex justify-center">
-            <ScoreBadge
-              score={wallet.score}
-              recommendation={wallet.recommendation}
-              tooltip={buildScoreTooltip(wallet)}
-              tooltipLinkHref={TABLE_METHOD_LINKS.software}
-            />
-          </div>
-        </td>
+      <TableRow item={wallet} type="software" isSelected={isSelected} isAtMax={isAtMax} onToggleSelect={onToggleSelect}>
         <td className="py-3 px-4">
           <Link href={detailHref} className="font-semibold hover:underline">
             {wallet.name}
@@ -128,7 +150,7 @@ function SoftwareWalletItem({
             </a>
           )}
         </td>
-      </tr>
+      </TableRow>
     );
   }
 
@@ -206,20 +228,7 @@ function HardwareWalletItem({
 }: { wallet: HardwareWallet } & SelectableItemProps) {
   if (viewMode === 'table') {
     return (
-      <tr className="border-b border-border odd:bg-muted/10 hover:bg-muted/50 transition-colors animate-slide-up">
-        <td className="py-3 px-4">
-          <SelectionButton isSelected={isSelected} isAtMax={isAtMax} onToggleSelect={onToggleSelect} itemName={wallet.name} size="sm" />
-        </td>
-        <td className="py-3 px-4">
-          <div className="flex justify-center">
-            <ScoreBadge
-              score={wallet.score}
-              recommendation={wallet.recommendation}
-              tooltip={buildScoreTooltip(wallet)}
-              tooltipLinkHref={TABLE_METHOD_LINKS.hardware}
-            />
-          </div>
-        </td>
+      <TableRow item={wallet} type="hardware" isSelected={isSelected} isAtMax={isAtMax} onToggleSelect={onToggleSelect}>
         <td className="py-3 px-4">
           <Link href={detailHref} className="font-semibold hover:underline">
             {wallet.name}
@@ -294,7 +303,7 @@ function HardwareWalletItem({
             )}
           </div>
         </td>
-      </tr>
+      </TableRow>
     );
   }
 
@@ -383,20 +392,7 @@ function CryptoCardItem({
 }: { card: CryptoCard } & SelectableItemProps) {
   if (viewMode === 'table') {
     return (
-      <tr className="border-b border-border odd:bg-muted/10 hover:bg-muted/50 transition-colors animate-slide-up">
-        <td className="py-3 px-4">
-          <SelectionButton isSelected={isSelected} isAtMax={isAtMax} onToggleSelect={onToggleSelect} itemName={card.name} size="sm" />
-        </td>
-        <td className="py-3 px-4">
-          <div className="flex justify-center">
-            <ScoreBadge
-              score={card.score}
-              recommendation={card.recommendation}
-              tooltip={buildScoreTooltip(card)}
-              tooltipLinkHref={TABLE_METHOD_LINKS.cards}
-            />
-          </div>
-        </td>
+      <TableRow item={card} type="cards" isSelected={isSelected} isAtMax={isAtMax} onToggleSelect={onToggleSelect}>
         <td className="py-3 px-4">
           <div className="flex items-center gap-2">
             <Link href={detailHref} className="font-semibold hover:underline">
@@ -456,7 +452,7 @@ function CryptoCardItem({
             tooltipLinkHref={detailHref}
           />
         </td>
-      </tr>
+      </TableRow>
     );
   }
 
@@ -550,20 +546,7 @@ function RampItem({
 
   if (viewMode === 'table') {
     return (
-      <tr className="border-b border-border odd:bg-muted/10 hover:bg-muted/50 transition-colors animate-slide-up">
-        <td className="py-3 px-4">
-          <SelectionButton isSelected={isSelected} isAtMax={isAtMax} onToggleSelect={onToggleSelect} itemName={ramp.name} size="sm" />
-        </td>
-        <td className="py-3 px-4">
-          <div className="flex justify-center">
-            <ScoreBadge
-              score={ramp.score}
-              recommendation={ramp.recommendation}
-              tooltip={buildScoreTooltip(ramp)}
-              tooltipLinkHref={TABLE_METHOD_LINKS.ramps}
-            />
-          </div>
-        </td>
+      <TableRow item={ramp} type="ramps" isSelected={isSelected} isAtMax={isAtMax} onToggleSelect={onToggleSelect}>
         <td className="py-3 px-4">
           <div className="font-semibold">
             <Link href={detailHref} className="text-foreground hover:text-primary hover:underline">
@@ -632,7 +615,7 @@ function RampItem({
             </ProductLink>
           )}
         </td>
-      </tr>
+      </TableRow>
     );
   }
 
@@ -712,6 +695,51 @@ function RampItem({
 }
 
 
+const COMMON_HEADERS: [string, string][] = [
+  ['Compare', softwareWalletTooltips.headers.compare],
+  ['Score', commonTooltips.score],
+  ['Wallet', softwareWalletTooltips.headers.wallet],
+];
+
+const TYPE_HEADERS: Record<'software' | 'hardware' | 'cards' | 'ramps', [string, string][]> = {
+  software: [
+    ['Platforms', softwareWalletTooltips.headers.platforms],
+    ['Chains', softwareWalletTooltips.headers.chains],
+    ['Features', softwareWalletTooltips.headers.features],
+    ['License', softwareWalletTooltips.headers.license],
+    ['Links', softwareWalletTooltips.headers.links],
+  ],
+  hardware: [
+    ['Air-Gap', hardwareWalletTooltips.headers.airGap],
+    ['SE', hardwareWalletTooltips.headers.secureElement],
+    ['Open Source', hardwareWalletTooltips.headers.openSource],
+    ['Connectivity', hardwareWalletTooltips.headers.connectivity],
+    ['Links', softwareWalletTooltips.headers.links],
+  ],
+  cards: [
+    ['Type', cryptoCardTooltips.headers.cardType],
+    ['Custody', cryptoCardTooltips.headers.custody],
+    ['Region', cryptoCardTooltips.headers.region],
+    ['Cashback', cryptoCardTooltips.headers.cashback],
+    ['FX Fee', cryptoCardTooltips.headers.fxFee],
+    ['Rewards', cryptoCardTooltips.headers.rewards],
+    ['Annual Fee', cryptoCardTooltips.headers.annualFee],
+    ['Business', cryptoCardTooltips.headers.business],
+    ['Status', cryptoCardTooltips.headers.status],
+  ],
+  ramps: [
+    ['Type', rampTooltips.headers.type],
+    ['Coverage', rampTooltips.headers.coverage],
+    ['Fee Model', rampTooltips.headers.feeModel],
+    ['Min Fee', rampTooltips.headers.minFee],
+    ['Dev UX', rampTooltips.headers.devUx],
+    ['Status', 'Operational status: ✅ active, ⚠️ verify, 🔄 launching, ❌ inactive.'],
+    ['Founded', rampTooltips.headers.founded],
+    ['Funding', rampTooltips.headers.funding],
+    ['Links', rampTooltips.headers.links],
+  ],
+};
+
 // Main table/grid component
 interface WalletTableProps<T extends WalletData> {
   wallets: T[];
@@ -776,121 +804,11 @@ export function WalletTable<T extends WalletData>({
           <table className="w-full">
           <thead>
             <tr>
-              <th className={mobileHeaderCellClassName}>
-                <HeaderTooltip label="Compare" tooltip={softwareWalletTooltips.headers.compare} linkHref={headerMethodLink} linkLabel={METHODOLOGY_TOOLTIP_LABEL} />
-              </th>
-              <th className={mobileHeaderCellClassName}>
-                <HeaderTooltip label="Score" tooltip={commonTooltips.score} linkHref={headerMethodLink} linkLabel={METHODOLOGY_TOOLTIP_LABEL} />
-              </th>
-              <th className={mobileHeaderCellClassName}>
-                <HeaderTooltip label="Wallet" tooltip={softwareWalletTooltips.headers.wallet} linkHref={headerMethodLink} linkLabel={METHODOLOGY_TOOLTIP_LABEL} />
-              </th>
-              {type === 'cards' && (
-                <th className={mobileHeaderCellClassName}>
-                  <HeaderTooltip label="Type" tooltip={cryptoCardTooltips.headers.cardType} linkHref={headerMethodLink} linkLabel={METHODOLOGY_TOOLTIP_LABEL} />
+              {[...COMMON_HEADERS, ...TYPE_HEADERS[type]].map(([label, tooltip]) => (
+                <th key={label} className={mobileHeaderCellClassName}>
+                  <HeaderTooltip label={label} tooltip={tooltip} linkHref={headerMethodLink} linkLabel={METHODOLOGY_TOOLTIP_LABEL} />
                 </th>
-              )}
-              {type === 'software' && (
-                <>
-                  <th className={mobileHeaderCellClassName}>
-                    <HeaderTooltip label="Platforms" tooltip={softwareWalletTooltips.headers.platforms} linkHref={headerMethodLink} linkLabel={METHODOLOGY_TOOLTIP_LABEL} />
-                  </th>
-                  <th className={mobileHeaderCellClassName}>
-                    <HeaderTooltip label="Chains" tooltip={softwareWalletTooltips.headers.chains} linkHref={headerMethodLink} linkLabel={METHODOLOGY_TOOLTIP_LABEL} />
-                  </th>
-                  <th className={mobileHeaderCellClassName}>
-                    <HeaderTooltip label="Features" tooltip={softwareWalletTooltips.headers.features} linkHref={headerMethodLink} linkLabel={METHODOLOGY_TOOLTIP_LABEL} />
-                  </th>
-                  <th className={mobileHeaderCellClassName}>
-                    <HeaderTooltip label="License" tooltip={softwareWalletTooltips.headers.license} linkHref={headerMethodLink} linkLabel={METHODOLOGY_TOOLTIP_LABEL} />
-                  </th>
-                </>
-              )}
-              {type === 'hardware' && (
-                <>
-                  <th className={mobileHeaderCellClassName}>
-                    <HeaderTooltip label="Air-Gap" tooltip={hardwareWalletTooltips.headers.airGap} linkHref={headerMethodLink} linkLabel={METHODOLOGY_TOOLTIP_LABEL} />
-                  </th>
-                  <th className={mobileHeaderCellClassName}>
-                    <HeaderTooltip label="SE" tooltip={hardwareWalletTooltips.headers.secureElement} linkHref={headerMethodLink} linkLabel={METHODOLOGY_TOOLTIP_LABEL} />
-                  </th>
-                  <th className={mobileHeaderCellClassName}>
-                    <HeaderTooltip label="Open Source" tooltip={hardwareWalletTooltips.headers.openSource} linkHref={headerMethodLink} linkLabel={METHODOLOGY_TOOLTIP_LABEL} />
-                  </th>
-                  <th className={mobileHeaderCellClassName}>
-                    <HeaderTooltip label="Connectivity" tooltip={hardwareWalletTooltips.headers.connectivity} linkHref={headerMethodLink} linkLabel={METHODOLOGY_TOOLTIP_LABEL} />
-                  </th>
-                </>
-              )}
-              {type === 'cards' && (
-                <>
-                  <th className={mobileHeaderCellClassName}>
-                    <HeaderTooltip label="Custody" tooltip={cryptoCardTooltips.headers.custody} linkHref={headerMethodLink} linkLabel={METHODOLOGY_TOOLTIP_LABEL} />
-                  </th>
-                  <th className={mobileHeaderCellClassName}>
-                    <HeaderTooltip label="Region" tooltip={cryptoCardTooltips.headers.region} linkHref={headerMethodLink} linkLabel={METHODOLOGY_TOOLTIP_LABEL} />
-                  </th>
-                  <th className={mobileHeaderCellClassName}>
-                    <HeaderTooltip label="Cashback" tooltip={cryptoCardTooltips.headers.cashback} linkHref={headerMethodLink} linkLabel={METHODOLOGY_TOOLTIP_LABEL} />
-                  </th>
-                  <th className={mobileHeaderCellClassName}>
-                    <HeaderTooltip label="FX Fee" tooltip={cryptoCardTooltips.headers.fxFee} linkHref={headerMethodLink} linkLabel={METHODOLOGY_TOOLTIP_LABEL} />
-                  </th>
-                  <th className={mobileHeaderCellClassName}>
-                    <HeaderTooltip label="Rewards" tooltip={cryptoCardTooltips.headers.rewards} linkHref={headerMethodLink} linkLabel={METHODOLOGY_TOOLTIP_LABEL} />
-                  </th>
-                  <th className={mobileHeaderCellClassName}>
-                    <HeaderTooltip label="Annual Fee" tooltip={cryptoCardTooltips.headers.annualFee} linkHref={headerMethodLink} linkLabel={METHODOLOGY_TOOLTIP_LABEL} />
-                  </th>
-                  <th className={mobileHeaderCellClassName}>
-                    <HeaderTooltip label="Business" tooltip={cryptoCardTooltips.headers.business} linkHref={headerMethodLink} linkLabel={METHODOLOGY_TOOLTIP_LABEL} />
-                  </th>
-                  <th className={mobileHeaderCellClassName}>
-                    <HeaderTooltip label="Status" tooltip={cryptoCardTooltips.headers.status} linkHref={headerMethodLink} linkLabel={METHODOLOGY_TOOLTIP_LABEL} />
-                  </th>
-                </>
-              )}
-              {type === 'ramps' && (
-                <>
-                  <th className={mobileHeaderCellClassName}>
-                    <HeaderTooltip label="Type" tooltip={rampTooltips.headers.type} linkHref={headerMethodLink} linkLabel={METHODOLOGY_TOOLTIP_LABEL} />
-                  </th>
-                  <th className={mobileHeaderCellClassName}>
-                    <HeaderTooltip label="Coverage" tooltip={rampTooltips.headers.coverage} linkHref={headerMethodLink} linkLabel={METHODOLOGY_TOOLTIP_LABEL} />
-                  </th>
-                  <th className={mobileHeaderCellClassName}>
-                    <HeaderTooltip label="Fee Model" tooltip={rampTooltips.headers.feeModel} linkHref={headerMethodLink} linkLabel={METHODOLOGY_TOOLTIP_LABEL} />
-                  </th>
-                  <th className={mobileHeaderCellClassName}>
-                    <HeaderTooltip label="Min Fee" tooltip={rampTooltips.headers.minFee} linkHref={headerMethodLink} linkLabel={METHODOLOGY_TOOLTIP_LABEL} />
-                  </th>
-                  <th className={mobileHeaderCellClassName}>
-                    <HeaderTooltip label="Dev UX" tooltip={rampTooltips.headers.devUx} linkHref={headerMethodLink} linkLabel={METHODOLOGY_TOOLTIP_LABEL} />
-                  </th>
-                  <th className={mobileHeaderCellClassName}>
-                    <HeaderTooltip
-                      label="Status"
-                      tooltip="Operational status: ✅ active, ⚠️ verify, 🔄 launching, ❌ inactive."
-                      linkHref={headerMethodLink}
-                      linkLabel={METHODOLOGY_TOOLTIP_LABEL}
-                    />
-                  </th>
-                  <th className={mobileHeaderCellClassName}>
-                    <HeaderTooltip label="Founded" tooltip={rampTooltips.headers.founded} linkHref={headerMethodLink} linkLabel={METHODOLOGY_TOOLTIP_LABEL} />
-                  </th>
-                  <th className={mobileHeaderCellClassName}>
-                    <HeaderTooltip label="Funding" tooltip={rampTooltips.headers.funding} linkHref={headerMethodLink} linkLabel={METHODOLOGY_TOOLTIP_LABEL} />
-                  </th>
-                  <th className={mobileHeaderCellClassName}>
-                    <HeaderTooltip label="Links" tooltip={rampTooltips.headers.links} linkHref={headerMethodLink} linkLabel={METHODOLOGY_TOOLTIP_LABEL} />
-                  </th>
-                </>
-              )}
-              {(type === 'software' || type === 'hardware') && (
-                <th className={mobileHeaderCellClassName}>
-                  <HeaderTooltip label="Links" tooltip={softwareWalletTooltips.headers.links} linkHref={headerMethodLink} linkLabel={METHODOLOGY_TOOLTIP_LABEL} />
-                </th>
-              )}
+              ))}
             </tr>
           </thead>
           <tbody>
