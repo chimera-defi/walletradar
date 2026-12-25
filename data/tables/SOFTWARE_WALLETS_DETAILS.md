@@ -890,7 +890,7 @@ Each wallet has quirks. Test your dApp with at least 3 wallets before production
 |------------|-------------|--------|
 | [MetaMask/metamask-extension](https://github.com/MetaMask/metamask-extension) | Dec 19, 2026 | ✅ Active |
 | [RabbyHub/Rabby](https://github.com/RabbyHub/Rabby) | Dec 18, 2026 | ✅ Active |
-| [coinbase/coinbase-wallet-sdk](https://github.com/coinbase/coinbase-wallet-sdk) | Dec 4, 2026 (last release Jun 2025, superseded by Base Account SDK) | ⚠️ Slow |
+| [coinbase/coinbase-wallet-sdk](https://github.com/coinbase/coinbase-wallet-sdk) | Dec 4, 2026 (last release Jun 2025, superseded by Base Account SDK) | ❌ Inactive |
 | [trustwallet/wallet-core](https://github.com/trustwallet/wallet-core) | Dec 14, 2026 | ✅ Active (repo archived Dec 21, 2026) |
 | [rainbow-me/rainbow](https://github.com/rainbow-me/rainbow) | Dec 21, 2026 | ✅ Active |
 | [tahowallet/extension](https://github.com/tahowallet/extension) | Dec 19, 2026 | ✅ Active |
@@ -909,7 +909,7 @@ Each wallet has quirks. Test your dApp with at least 3 wallets before production
 
 ---
 
-## ⚠️ Activity Status Details (re-checked October 15, 2026)
+## ⚠️ Activity Status Details (re-checked October 15, 2026; statuses matched to the main table December 25, 2026)
 
 Several previously recommended wallets have **stopped active development**. The Active column in the [main table](./SOFTWARE_WALLETS.md) has the current status; alternatives are listed under "Previously Recommended, Now Inactive" above.
 
@@ -918,11 +918,11 @@ Several previously recommended wallets have **stopped active development**. The 
 | **Block Wallet** | Nov 2024 | ❌ INACTIVE | about 22 months without commits (as of Oct 15, 2026) |
 | **Frame** | Feb 2025 | ❌ INACTIVE | 20 months without commits (as of Oct 15, 2026) |
 | **Argent-X** | Mar 2025 | ❌ INACTIVE | 19 months without commits (as of Oct 15, 2026). Product now branded Ready; extension "Ready X" |
-| **Kohaku**∆ | Jul 2026 | ⚠️ SLOW FORK | Ethereum Foundation fork of Ambire v5.18.0 — use Ambire instead |
-| **Coinbase SDK** | Oct 2026 | ⚠️ SLOW | Last release Jun 25, 2025; recent commits are docs. Base App renamed back to Coinbase Wallet on Sep 10, 2026 |
-| **Ambire** | Oct 2026 | ✅ ACTIVE | Active development, v6.22.5 released Oct 14, 2026 |
-| **Wigwam** | Sep 2026 | ✅ ACTIVE | Last commit Sep 20, 2026 |
-| **Taho** | Aug 2026 | ⚠️ SLOW | Last commit Aug 20, 2026 |
+| **Kohaku**∆ | Jul 3, 2026 | ❌ INACTIVE | Ethereum Foundation fork of Ambire v5.18.0 — use Ambire instead |
+| **Coinbase SDK** | Dec 4, 2026 | ❌ INACTIVE | Marked inactive in the main table; last release Jun 25, 2025; recent commits are docs. Base App renamed back to Coinbase Wallet on Sep 10, 2026 |
+| **Ambire** | Dec 17, 2026 | ✅ ACTIVE | Active development |
+| **Wigwam** | Nov 20, 2026 | ⚠️ SLOW | Last commit Nov 20, 2026 |
+| **Taho** | Dec 19, 2026 | ✅ ACTIVE | Last commit Dec 19, 2026 |
 
 ---
 
