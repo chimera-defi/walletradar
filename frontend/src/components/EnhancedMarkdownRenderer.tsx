@@ -12,7 +12,7 @@ import rehypeSlug from 'rehype-slug';
 import { cn } from '@/lib/utils';
 import { CHAIN_ICONS } from '@/lib/chain-icons';
 import { addReferrerTracking, isExternalLink, getExternalLinkTitle } from '@/lib/link-utils';
-import { buildAnchorMap, headingToId, resolveMarkdownLink, safeMarkdownImageSrc } from '@/lib/markdown-links';
+import { buildAnchorMap, resolveMarkdownLink, safeMarkdownImageSrc } from '@/lib/markdown-links';
 import { detectTableType, getHeaderTooltip, getHeaderTooltipLink, normalizeHeaderKey, TOOLTIP_LINK_LABEL } from '@/lib/table-header-tooltips';
 import { compareTableCells } from '@/lib/table-sort';
 import { rehypeCollapsible, type CollapsibleOptions } from '@/lib/rehype-collapsible';
@@ -32,55 +32,29 @@ interface EnhancedMarkdownRendererProps {
   detailsPart?: boolean;
 }
 
+const FAQ_HEADING = /Frequently.*Asked.*Questions|FAQ/i;
+
 // Sections that start collapsed on docs pages and articles, matched against the heading text.
 const COLLAPSIBLE_HEADINGS: RegExp[] = [
-  /Recommendations/i,
-  /Scoring.*Methodology/i,
   /Security.*(Deep.*Dive|Audits|Features)/i,
-  /Known.*Quirks/i,
-  /EIP.*Support/i,
-  /EIP-7702/i,
-  /Account.*Type/i,
-  /Hardware.*Wallet.*Support/i,
-  /ENS.*Address/i,
-  /Browser.*Integration/i,
-  /Mobile.*Deep/i,
-  /Developer.*Experience/i,
-  /Monetization.*Business/i,
-  /Gas.*Estimation/i,
-  /Privacy.*Data/i,
-  /License.*Information/i,
-  /Other.*Wallet.*Comparison/i,
-  /Integration.*Advice/i,
-  /Data.*Sources.*Verification/i,
-  /Activity.*Status.*Details/i,
   /Changelog/i,
   /Contributing/i,
-  /Wallets.*to.*Avoid/i,
-  /Why.*Look.*Beyond/i,
-  /Ledger.*Migration/i,
-  /Resources/i,
   /Additional.*Chains/i,
   /Legend/i,
   /Pros.*Cons/i,
   /Quick.*Summary/i,
-  /GitHub.*Metrics/i,
-  /Table.*of.*Contents/i,
-  /Frequently.*Asked.*Questions|FAQ/i,
+  FAQ_HEADING,
 ];
 
-// Primary content that is never collapsed.
-const PRIMARY_HEADINGS = [/^Complete.*(Comparison|Hardware)/i, /Which.*Wallet.*Should/i];
-
 const collapseByPattern: CollapsibleOptions['collapse'] = (level, text) =>
-  level <= 3 && COLLAPSIBLE_HEADINGS.some(p => p.test(text)) && !(level <= 2 && PRIMARY_HEADINGS.some(p => p.test(text)));
+  level <= 3 && COLLAPSIBLE_HEADINGS.some(p => p.test(text));
 
 // Details part: every H2 is a section; each review under "Detailed ... Reviews" is its own.
 const collapseDetails: CollapsibleOptions['collapse'] = (level, _text, parent) =>
   level === 2 || (level === 3 && /Detailed.*Reviews?/i.test(parent));
 
 // A pattern section ends at the next heading (Legend stays a sibling); only the FAQ keeps its questions.
-const BY_PATTERN: CollapsibleOptions = { collapse: collapseByPattern, absorbs: text => /Frequently.*Asked.*Questions|FAQ/i.test(text) };
+const BY_PATTERN: CollapsibleOptions = { collapse: collapseByPattern, absorbs: text => FAQ_HEADING.test(text) };
 const DETAILS_PART: CollapsibleOptions = { collapse: collapseDetails, absorbs: () => true };
 
 /** Open every <details> around the #hash target and scroll to it. */
@@ -139,7 +113,12 @@ function ClampedCell({ children }: { children: React.ReactNode }) {
   );
 }
 
-// Searchable Table Component for comparison tables
+// A floor for mid-length text, so a narrow column cannot stack it ten lines high.
+function clampTableCell(content: React.ReactNode, length: number): React.ReactNode {
+  return length > 90 ? <ClampedCell>{content}</ClampedCell>
+    : length > 35 ? <div className="min-w-40">{content}</div> : content;
+}
+
 interface TableRow {
   cells: string[];
   rawCells: string[];
@@ -268,18 +247,13 @@ function tableCellImage({ src, alt, title, width, height }: React.ComponentProps
     height={pixelSize(height) ?? size} unoptimized className="inline-block" />;
 }
 
-const tableCellMarkdownComponents = {
+const tableCellBaseComponents = {
   p: tableCellParagraph,
   img: tableCellImage,
   source: MarkdownSource,
-  a: MarkdownAnchor,
 };
-const tableCellProductComponents = {
-  p: tableCellParagraph,
-  img: tableCellImage,
-  source: MarkdownSource,
-  a: ProductCellAnchor,
-};
+const tableCellMarkdownComponents = { ...tableCellBaseComponents, a: MarkdownAnchor };
+const tableCellProductComponents = { ...tableCellBaseComponents, a: ProductCellAnchor };
 
 function renderTableCell(cell: string, productLink: boolean): React.ReactNode {
   if (cell && PLAIN_TEXT_CELL.test(cell) && !CELL_AUTOLINK.test(cell) && !/^[-+>]/.test(cell)) {
@@ -357,6 +331,7 @@ function SearchableTable({ tableContent, title, productLinks, wideTables = false
   const hasFilters = searchQuery.trim() || sortColumn !== null;
   const totalCount = parsedTable.rows.length;
   const filteredCount = sortedRows.length;
+  const tableType = detectTableType(title);
 
   return (
     <div className="searchable-table mb-8">
@@ -406,7 +381,6 @@ function SearchableTable({ tableContent, title, productLinks, wideTables = false
           <thead className="bg-muted">
             <tr>
               {parsedTable.headers.map((header, index) => {
-                const tableType = detectTableType(title);
                 const tooltip = getHeaderTooltip(header, tableType);
                 const tooltipLinkHref = tableType ? getHeaderTooltipLink(header, tableType) : undefined;
                 return (
@@ -505,9 +479,7 @@ function SearchableTable({ tableContent, title, productLinks, wideTables = false
                               aria-hidden="true"
                             />
                           )}
-                          {length > 90 ? <ClampedCell>{content}</ClampedCell>
-                            // A floor for mid-length text, so a narrow column cannot stack it ten lines high.
-                            : length > 35 ? <div className="min-w-40">{content}</div> : content}
+                          {clampTableCell(content, length)}
                         </div>
                       </td>
                     );
@@ -687,7 +659,6 @@ function MarkdownSource({ src, srcSet }: React.ComponentProps<'source'>) {
   return <source src={src} srcSet={srcSet} />;
 }
 
-// Shared markdown components
 // Loose task lists wrap the checkbox in a paragraph, so look one level into <p> too.
 function labelCheckbox(children: React.ReactNode, label: string): React.ReactNode {
   return Children.map(children, (child) => {
@@ -698,73 +669,69 @@ function labelCheckbox(children: React.ReactNode, label: string): React.ReactNod
   });
 }
 
-function getMarkdownComponents() {
-  return {
-    img: ({ src, alt, title, width, height }: React.ComponentProps<'img'>) => {
-      // Restrict to same-origin: only / or relative paths (blocks external URLs from markdown)
-      const safeSrc = safeMarkdownImageSrc(src);
-      if (!safeSrc) return null;
-      // Same-origin PNGs under /articles/ have known dimensions (article-image-sizes.json),
-      // so next/image can reserve space. Anything else gets a 16:9 placeholder box with auto height.
-      const known = (articleImageSizes as Record<string, { width: number; height: number }>)[safeSrc];
-      // An explicit size marks a small inline icon (chain logos in tables): keep it in the text line.
-      const size = pixelSize(width) ?? pixelSize(height);
-      if (size) {
-        return (
-          <Image
-            src={safeSrc}
-            alt={alt || title || ''}
-            title={title}
-            width={size}
-            height={pixelSize(height) ?? size}
-            unoptimized
-            loading="lazy"
-            className="inline-block max-w-full h-auto"
-          />
-        );
-      }
+const markdownComponents = {
+  img: ({ src, alt, title, width, height }: React.ComponentProps<'img'>) => {
+    // Restrict to same-origin: only / or relative paths (blocks external URLs from markdown)
+    const safeSrc = safeMarkdownImageSrc(src);
+    if (!safeSrc) return null;
+    // Same-origin PNGs under /articles/ have known dimensions (article-image-sizes.json),
+    // so next/image can reserve space. Anything else gets a 16:9 placeholder box with auto height.
+    const known = (articleImageSizes as Record<string, { width: number; height: number }>)[safeSrc];
+    // An explicit size marks a small inline icon (chain logos in tables): keep it in the text line.
+    const size = pixelSize(width) ?? pixelSize(height);
+    if (size) {
       return (
         <Image
           src={safeSrc}
-          alt={alt || 'Image'}
+          alt={alt || title || ''}
           title={title}
-          width={known?.width ?? 1200}
-          height={known?.height ?? 675}
+          width={size}
+          height={pixelSize(height) ?? size}
           unoptimized
           loading="lazy"
-          sizes="(min-width: 768px) 768px, 100vw"
-          className="max-w-full h-auto rounded-lg"
+          className="inline-block max-w-full h-auto"
         />
       );
-    },
-    source: MarkdownSource,
-    table: ({ children }: { children?: React.ReactNode }) => (
-      <div className="table-wrapper" role="region" aria-label="Table, scrollable" tabIndex={0}>
-        <table>{children}</table>
-      </div>
-    ),
-    a: MarkdownAnchor,
-    pre: ({ children }: { children?: React.ReactNode }) => (
-      <pre className="relative group">
-        {children}
-      </pre>
-    ),
-    del: ({ children }: { children?: React.ReactNode }) => (
-      <del className="text-muted-foreground">{children}</del>
-    ),
-    li: ({ node, children, ...props }: React.ComponentProps<'li'> & { node?: Parameters<typeof hastText>[0] }) => {
-      if (!props.className?.includes('task-list-item')) return <li {...props}>{children}</li>;
-      const label = (node ? hastText(node) : '').trim() || 'Task item';
-      return (
-        <li {...props}>
-          {labelCheckbox(children, label)}
-        </li>
-      );
-    },
-  };
-}
-
-const markdownComponents = getMarkdownComponents();
+    }
+    return (
+      <Image
+        src={safeSrc}
+        alt={alt || 'Image'}
+        title={title}
+        width={known?.width ?? 1200}
+        height={known?.height ?? 675}
+        unoptimized
+        loading="lazy"
+        sizes="(min-width: 768px) 768px, 100vw"
+        className="max-w-full h-auto rounded-lg"
+      />
+    );
+  },
+  source: MarkdownSource,
+  table: ({ children }: { children?: React.ReactNode }) => (
+    <div className="table-wrapper" role="region" aria-label="Table, scrollable" tabIndex={0}>
+      <table>{children}</table>
+    </div>
+  ),
+  a: MarkdownAnchor,
+  pre: ({ children }: { children?: React.ReactNode }) => (
+    <pre className="relative group">
+      {children}
+    </pre>
+  ),
+  del: ({ children }: { children?: React.ReactNode }) => (
+    <del className="text-muted-foreground">{children}</del>
+  ),
+  li: ({ node, children, ...props }: React.ComponentProps<'li'> & { node?: Parameters<typeof hastText>[0] }) => {
+    if (!props.className?.includes('task-list-item')) return <li {...props}>{children}</li>;
+    const label = (node ? hastText(node) : '').trim() || 'Task item';
+    return (
+      <li {...props}>
+        {labelCheckbox(children, label)}
+      </li>
+    );
+  },
+};
 
 // Tables in the Details part get the comparison table's treatment of long text.
 function hastText(node: { value?: string; children?: unknown[] }): string {
@@ -776,8 +743,7 @@ const detailsComponents = {
     const length = node ? hastText(node).length : 0;
     return (
       <td {...props}>
-        {length > 90 ? <ClampedCell>{children}</ClampedCell>
-          : length > 35 ? <div className="min-w-40">{children}</div> : children}
+        {clampTableCell(children, length)}
       </td>
     );
   },
@@ -799,7 +765,6 @@ export function EnhancedMarkdownRenderer({
     ? content.replace(/^((?:(?!#|```|~~~)[^\n]*\n)*)#[ \t]+[^\n]+(?:\n+|$)/, '$1')
     : content;
 
-  // Detect if this is a comparison page (enable table search)
   const isComparisonPage = wideTables || (processedContent.includes('Complete') &&
     (processedContent.includes('Comparison') || processedContent.includes('Hardware Wallet')));
 
