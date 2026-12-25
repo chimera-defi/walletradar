@@ -183,7 +183,8 @@ function parsePrice(cell: string): { value: number | null; euro: number | null; 
   // - "~€149" (sold in euros only: `value` stays null so USD filters and sorting skip it)
   // - "TBD"
   const normalized = cell.replace(/[~*]/g, '').trim();
-  const matches = Array.from(normalized.matchAll(/\$(\d+)/g)).map(m => parseInt(m[1], 10));
+  const matches = Array.from(normalized.matchAll(/\$(\d+)(?:\s*-\s*\$?(\d+))?/g))
+    .flatMap(m => [m[1], m[2]].filter(Boolean).map(v => parseInt(v, 10)));
   const match = matches[0];
   const value = matches.length === 0
     ? null

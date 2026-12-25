@@ -133,3 +133,14 @@ describe('software wallet other chains', () => {
     for (const name of ['Trust', 'NuFi', 'Enkrypt', 'Mt Pelerin (Bridge Wallet)', 'Bitget Wallet']) expect(other(name), name).toBe(true);
   });
 });
+
+describe('hardware price ranges', () => {
+  it('averages both ends of a "$30-100" range', () => {
+    const spy = vi.spyOn(process, 'cwd').mockReturnValue(path.resolve(__dirname, '../frontend'));
+    const rows = wd.parseHardwareWallets();
+    spy.mockRestore();
+    const price = (name: string) => rows.find(w => w.name.includes(name))?.price;
+    expect(price('Specter')).toBe(100);
+    expect(price('Krux')).toBe(65);
+  });
+});
