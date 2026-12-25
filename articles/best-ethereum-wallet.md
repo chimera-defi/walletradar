@@ -47,7 +47,7 @@ Source: [software wallet table](/docs/software-wallets/)
 
 ### 5) DeFi
 - **Rabby (86)**: best for DeFi safety. Transaction simulation and scam detection reduce costly mistakes and reveal approvals before signing.
-- **Safe (77)**: best for treasuries and DAOs. A multisig standard for teams that require multi-approver security.
+- **Safe (75)**: best for treasuries and DAOs. A multisig standard for teams that require multi-approver security.
 - **MetaMask (87)**: best for compatibility, with the widest dApp coverage.
 
 ### 6) NFT Collectors

@@ -135,7 +135,7 @@ Open Explore. Four tabs sit at the top: Software, Hardware, Cards and Ramps, eac
 - **Red can also mean Not for dev** (⚪ in the tables). Hover to tell them apart.
 - **Hover in a table:** score, Rec, methodology version, category breakdown.
 
-Because the colour is a rank band, a high score does not guarantee a green badge. Safe scores 77 and is marked ⚪ Not for dev in the table (a red badge) because its Core cell is ❌. The same score can also be green in one table and yellow in another.
+Because the colour is a rank band, a high score does not guarantee a green badge. Safe scores 75 and is marked ⚪ Not for dev in the table (a red badge) because its Core cell is ❌. The same score can also be green in one table and yellow in another.
 
 ### Columns and marks
 

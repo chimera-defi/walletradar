@@ -68,8 +68,8 @@ Scores below are the generated scores from [SOFTWARE_WALLETS.md](./SOFTWARE_WALL
 
 ### Good wallets that miss the core criteria
 
-- **Safe** (77): treasury and DAO multisig. Mobile and web apps, no browser extension.
-- **Ledger Live** (66): for hardware wallet users.
+- **Safe** (75): treasury and DAO multisig. Mobile and web apps, no browser extension.
+- **Ledger Live** (67): for hardware wallet users.
 - **Enkrypt** (56): multi-chain testing, extension only.
 
 ### Avoid (inactive or abandoned)
@@ -237,7 +237,6 @@ Every wallet has quirks. Know them before you integrate:
 |--------|-------|--------|------------|
 | **MetaMask** | ~5 releases/month (GitHub releases, last 90 days: 15), frequent breaking changes | High maintenance burden | Pin versions, test after updates |
 | **MetaMask** | 22.0% issue/star ratio | Many open bugs | Check GitHub issues before debugging |
-| **Rabby** | ENS only works for importing addresses, not sending | Can't send to .eth directly | Use resolved address |
 | **Rabby** | Mobile app has unpatched security issues | Security risk on mobile | Use browser extension instead |
 | **Safe** | No browser extension (mobile + web app) | Extra click for users | Use WalletConnect |
 | **Safe** | Transactions require gas from signers | UX friction | Use paymaster/relayer |
@@ -401,7 +400,7 @@ See [Hardware Wallet Comparison](./HARDWARE_WALLETS.md) for detailed hardware wa
 | **Safe** | ✅ | ✅ | ❌ | ❌ | ❌ | Full ENS support |
 | **MEW** | ✅ | ✅ | ❌ | ❌ | ❌ | Full ENS support |
 | **Trust** | ✅ | ❌ | ❌ | ❌ | ❌ | Basic ENS (mainnet only) |
-| **Rabby** | ⚠️ Import only | ❌ | ❌ | ❌ | ❌ | Import only (can't send to .eth) |
+| **Rabby** | ✅ | ❌ | ❌ | ❌ | ❌ | Basic ENS (plain names in the send screen) |
 | **Enkrypt** | ✅ | ❌ | ❌ | ❌ | ❌ | Basic ENS (mainnet only) |
 | **Ambire** | ✅ | ❌ | ❌ | ❌ | ❌ | Basic ENS (mainnet only) |
 | **Daimo** | ✅ | ❌ | ❌ | ❌ | ❌ | Basic ENS (mainnet only) |
@@ -416,11 +415,13 @@ See [Hardware Wallet Comparison](./HARDWARE_WALLETS.md) for detailed hardware wa
 | **Argent** | ❌ | ❌ | ❌ | ❌ | ❌ | No ENS support |
 | **Frame** | ❌ | ❌ | ❌ | ❌ | ❌ | No ENS support |
 | **Brave** | ✅ | ❌ | ✅ | ❌ | ❌ | Basic ENS (ETH sends; offchain lookup asks first by default) |
-| **Ledger Live** | ❌ | ❌ | ❌ | ❌ | ❌ | No ENS support |
-| **1inch** | ❌ | ❌ | ❌ | ❌ | ❌ | No ENS support |
-| **Block** | ❌ | ❌ | ❌ | ❌ | ❌ | No ENS support |
+| **Ledger Live** | ✅ | ❌ | ❌ | ❌ | ❌ | Basic ENS |
+| **1inch** | ✅ | ❌ | ❌ | ❌ | ❌ | Basic ENS |
+| **Block** | ✅ | ❌ | ❌ | ❌ | ❌ | Basic ENS |
 
 **ENS Support Levels:** ✅ Full = Mainnet + subdomains + offchain + L2s | ✅ Basic = Mainnet ENS only | ⚠️ Import only = Can import but not send to .eth | ❌ = No ENS support
+
+_Vendor re-check 2026-12-25: ENS sends confirmed for Rabby ([send-screen code](https://github.com/RabbyHub/Rabby/blob/develop/src/ui/views/SelectToAddress/components/EnterAddress.tsx)), Ledger Live ([Ledger post, 2023](https://www.ledger.com/blog/ledger-now-supports-ens-domain-adresses)), 1inch ([blog](https://1inch.com/blog/post/ens-domains)), Block ([code](https://github.com/block-wallet/extension/blob/master/packages/ui/src/util/searchEns.ts)) and Ownbit ([Ownbit's own answers](https://github.com/ethereum/ethereum-org-website/issues/16404)). Chains: Brave added Polkadot ([post](https://x.com/brave/status/2097371045602709890)); MEW Mobile added [Bitcoin](https://www.mewtopia.com/how-to-import-btc-from-coinbase-wallet-to-mew-mobile/) and [Solana](https://www.mewtopia.com/how-to-import-sol-from-phantom-to-mew-mobile/); Phantom's list is from its [supported-networks page](https://help.phantom.com/hc/en-us/articles/41372840389651-Supported-networks-chains-in-Phantom). Safe's backend code committed since 2026-02-17 is [FSL-1.1](https://github.com/safe-global/safe-transaction-service/blob/main/LICENSE), so API is ⚠️ Partial. Zerion has a [keyed public API](https://developers.zerion.io/) and [Tron on iOS](https://help.zerion.io/en/articles/8186606-supported-networks-on-zerion). Hardware: [Mt Pelerin](https://beta.walletbeat.eth.limo/mtpelerin/) and [PillarX](https://walletbeat.eth.limo/pillarx/) none; Bitget Wallet [Keystone only (2023 post)](https://web3.bitget.com/en/academy/bitget-wallet-adds-support-for-hardware-wallet-keystone-newbie-import-tutorial). Also [Kohaku README](https://github.com/ethereum/kohaku-extension) (Sepolia only) and [Ownbit chains](https://ownbit.io/en/docs/reference/supported-chains/)._
 
 ### Browser Integration
 
