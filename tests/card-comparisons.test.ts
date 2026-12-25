@@ -10,6 +10,19 @@ describe('card comparisons', () => {
     expect(pairs.map(p => p.slug)).toEqual(['a-vs-z', 'a-vs-b', 'b-vs-z']);
     expect(pairs.map(p => p.score)).toEqual([170, 160, 150]);
   });
+  it('keeps previously published pairs when scores push them out of the top ten', () => {
+    const published = ['bleap', 'etherfi-cash', 'gemini-card', 'ethena-pay', 'toonpay-card'];
+    const filler = Array.from({ length: 12 }, (_, i) => card(`filler-${i}`, 100 - i));
+    const cards = [...filler, ...published.map(id => card(id, 1))];
+    const slugs = selectCardPairs(cards).map(p => p.slug);
+    expect(slugs).toEqual(expect.arrayContaining([
+      'bleap-vs-etherfi-cash',
+      'bleap-vs-gemini-card',
+      'etherfi-cash-vs-gemini-card',
+      'ethena-pay-vs-toonpay-card',
+    ]));
+    expect(selectCardPairs([card('bleap', 50), card('other', 10)]).map(p => p.slug)).toEqual(['bleap-vs-other']);
+  });
   it('limits results to ten canonical pairs', () => {
     const pairs = selectCardPairs(Array.from({ length: 6 }, (_, i) => card(`card-${i}`, 100 - i)));
     expect(pairs).toHaveLength(10);
