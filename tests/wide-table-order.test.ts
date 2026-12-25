@@ -34,3 +34,32 @@ it('keeps the prose before the comparison table above it on wide-table docs', ()
   expect(cell).toBeGreaterThan(heading);
   expect(after).toBeGreaterThan(cell);
 });
+
+it('puts perp fee columns before chain and model', () => {
+  const content = [
+    '## Perp DEX comparison (4 venues)',
+    '',
+    '| Venue | Chain | Model | Taker | Maker | Open Interest |',
+    '| --- | --- | --- | --- | --- | --- |',
+    '| Alpha | L1 | Book | 0.01% | 0% | $4M |',
+    '| Beta | L2 | Pool | 0.02% | 0.01% | $3M |',
+    '| Gamma | L3 | RFQ | 0.03% | 0.02% | $2M |',
+    '| Delta | L4 | Hybrid | 0.04% | 0.03% | $1M |',
+  ].join('\n');
+  const html = renderToStaticMarkup(
+    React.createElement(EnhancedMarkdownRenderer, { content, showExpandableSections: true, skipFirstH1: true, wideTables: true })
+  );
+  const text = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  const taker = text.indexOf('Taker');
+  const maker = text.indexOf('Maker');
+  const chain = text.indexOf('Chain');
+  const model = text.indexOf('Model');
+  expect(taker).toBeGreaterThan(-1);
+  expect(maker).toBeGreaterThan(-1);
+  expect(chain).toBeGreaterThan(-1);
+  expect(model).toBeGreaterThan(-1);
+  expect(taker).toBeLessThan(chain);
+  expect(maker).toBeLessThan(chain);
+  expect(taker).toBeLessThan(model);
+  expect(maker).toBeLessThan(model);
+});
