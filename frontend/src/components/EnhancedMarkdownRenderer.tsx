@@ -405,8 +405,8 @@ function SearchableTable({ tableContent, title, productLinks, wideTables = false
             <tr>
               {parsedTable.headers.map((header, index) => {
                 const tableType = detectTableType(title);
-                const tooltip = getHeaderTooltip(header, tableType);
-                const tooltipLinkHref = getHeaderTooltipLink(header, tableType);
+                const tooltip = tableType ? getHeaderTooltip(header, tableType) : null;
+                const tooltipLinkHref = tableType ? getHeaderTooltipLink(header, tableType) : undefined;
                 return (
                   <th
                     key={index}

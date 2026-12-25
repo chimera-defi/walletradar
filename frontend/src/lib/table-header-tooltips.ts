@@ -17,13 +17,15 @@ const TABLE_DETAILS_LINK: Record<TableType, string> = {
 };
 export const TOOLTIP_LINK_LABEL = 'Read details';
 
-export function detectTableType(title: string | undefined): TableType {
-  if (!title) return 'software';
+// null: no header help exists for this table (QR providers, perp DEXes, lenders, launchpads, venues).
+export function detectTableType(title: string | undefined): TableType | null {
+  if (!title) return null;
   const lowerTitle = title.toLowerCase();
   if (lowerTitle.includes('hardware')) return 'hardware';
   if (lowerTitle.includes('card') || lowerTitle.includes('credit') || lowerTitle.includes('debit')) return 'cards';
   if (lowerTitle.includes('ramp')) return 'ramps';
-  return 'software';
+  if (lowerTitle.includes('wallet')) return 'software';
+  return null;
 }
 
 export function normalizeHeaderKey(header: string): string {
