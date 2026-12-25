@@ -2,12 +2,19 @@ import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 
 const scriptSource = path.resolve(__dirname, '../frontend/scripts/build-redirects.js');
 
+const tmpRoots: string[] = [];
+
+afterEach(() => {
+  for (const root of tmpRoots.splice(0)) fs.rmSync(root, { recursive: true, force: true });
+});
+
 function runRedirects(entries: unknown[]) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'wr-redirects-'));
+  tmpRoots.push(root);
   const frontend = path.join(root, 'frontend');
   fs.mkdirSync(path.join(frontend, 'scripts'), { recursive: true });
   fs.mkdirSync(path.join(frontend, 'out', 'victim'), { recursive: true });

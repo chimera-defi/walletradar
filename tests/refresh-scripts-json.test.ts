@@ -3,13 +3,19 @@
  * A disappeared/private repo must degrade to null fields, not invalid JSON.
  * Run with: bunx vitest run tests/refresh-scripts-json.test.ts
  */
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import { execFileSync } from 'node:child_process';
-import { chmodSync, copyFileSync, mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { chmodSync, copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
 const root = path.resolve(__dirname, '..');
+
+const tmpDirs: string[] = [];
+
+afterEach(() => {
+  for (const dir of tmpDirs.splice(0)) rmSync(dir, { recursive: true, force: true });
+});
 
 const SOFTWARE_TABLE = `# x
 | Wallet | Score | Core | Rel/Mo | RPC | GitHub | Active | Chains | Devices | Testnets | License | API | Audits | Funding | Tx Sim | Scam | Account | ENS/Naming | HW | Best For | Rec |
@@ -37,6 +43,7 @@ esac
 
 function runRefresh(script: string, tableFile: string, table: string) {
   const dir = mkdtempSync(path.join(tmpdir(), 'refresh-json-'));
+  tmpDirs.push(dir);
   mkdirSync(path.join(dir, 'scripts'));
   mkdirSync(path.join(dir, 'data', 'tables'), { recursive: true });
   mkdirSync(path.join(dir, 'bin'));

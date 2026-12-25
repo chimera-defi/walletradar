@@ -2,15 +2,23 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { createRequire } from 'node:module';
-import { expect, it } from 'vitest';
+import { afterEach, expect, it } from 'vitest';
 
 const require = createRequire(import.meta.url);
 const { processTable } = require('../scripts/sync_table_scores.js');
 const { recommendationEmoji } = require('../frontend/src/lib/scoring.js');
 
+const tmpDirs: string[] = [];
+
+afterEach(() => {
+  for (const dir of tmpDirs.splice(0)) fs.rmSync(dir, { recursive: true, force: true });
+});
+
 // Tied scores in unsorted order: bands used to follow file order, so a second pass moved them.
 it('reaches its fixed point in one --write pass', () => {
-  const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'sync-')), 'T.md');
+  const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'sync-'));
+  tmpDirs.push(tmpRoot);
+  const file = path.join(tmpRoot, 'T.md');
   const header = '| Provider | Score | Rec |';
   fs.writeFileSync(file, [header, '| --- | --- | --- |', ...['D', 'C', 'B', 'A', 'E'].map((n) => `| **${n}** | 50 | 🟡 |`)].join('\n') + '\n');
   const config = {
@@ -28,7 +36,9 @@ it('reaches its fixed point in one --write pass', () => {
 });
 
 it('refuses a malformed row with the wrong column count without touching the file', () => {
-  const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'sync-')), 'T.md');
+  const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'sync-'));
+  tmpDirs.push(tmpRoot);
+  const file = path.join(tmpRoot, 'T.md');
   const header = '| Provider | Score | Rec |';
   const original = [header, '| --- | --- | --- |', '| **A** | 50 | 🟡 |', '| **Broken** | 50 |'].join('\n') + '\n';
   fs.writeFileSync(file, original);
@@ -44,7 +54,9 @@ it('refuses a malformed row with the wrong column count without touching the fil
 });
 
 it('rejects a header with no separator instead of silently reporting zero rows', () => {
-  const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'sync-')), 'T.md');
+  const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'sync-'));
+  tmpDirs.push(tmpRoot);
+  const file = path.join(tmpRoot, 'T.md');
   const header = '| Provider | Score | Rec |';
   fs.writeFileSync(file, `${header}\n`);
   const config = {
@@ -67,6 +79,7 @@ it('rejects a header with no separator instead of silently reporting zero rows',
 it('one --write pass leaves every generated block in sync, also where two share a file', () => {
   const { execFileSync, spawnSync } = require('node:child_process');
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'sync-all-'));
+  tmpDirs.push(root);
   const repo = path.resolve(__dirname, '..');
   for (const dir of ['scripts', 'frontend/src/lib', 'data']) {
     fs.cpSync(path.join(repo, dir), path.join(root, dir), { recursive: true });

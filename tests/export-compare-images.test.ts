@@ -2,13 +2,20 @@ import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 
 const script = path.resolve(__dirname, '../frontend/scripts/export-compare-images.js');
+
+const tmpDirs: string[] = [];
+
+afterEach(() => {
+  for (const root of tmpDirs.splice(0)) fs.rmSync(root, { recursive: true, force: true });
+});
 
 describe('export-compare-images idempotence', () => {
   it('succeeds when run twice', () => {
     const root = fs.mkdtempSync(path.join(os.tmpdir(), 'wr-compare-'));
+    tmpDirs.push(root);
     const frontend = path.join(root, 'frontend');
     const dir = path.join(frontend, 'out', 'compare', 'demo');
     fs.mkdirSync(path.join(frontend, 'scripts'), { recursive: true });
@@ -29,6 +36,5 @@ describe('export-compare-images idempotence', () => {
     fs.writeFileSync(path.join(dir, 'image'), 'fresh');
     expect(run().status).toBe(0);
     expect(fs.readFileSync(path.join(dir, 'image.png'), 'utf8')).toBe('fresh');
-    fs.rmSync(root, { recursive: true, force: true });
   });
 });

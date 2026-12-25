@@ -2,12 +2,19 @@ import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 
 const script = path.resolve(__dirname, '../frontend/scripts/export-brands.js');
 
+const tmpDirs: string[] = [];
+
+afterEach(() => {
+  for (const dir of tmpDirs.splice(0)) fs.rmSync(dir, { recursive: true, force: true });
+});
+
 function run(profiles: unknown[]) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'brand-'));
+  tmpDirs.push(dir);
   fs.mkdirSync(path.join(dir, 'victim'));
   fs.writeFileSync(path.join(dir, 'victim', 'keep.txt'), 'keep');
   fs.writeFileSync(path.join(dir, 'package.json'), JSON.stringify({
@@ -29,13 +36,11 @@ describe('export-brands profile ids', () => {
     expect(result.status).not.toBe(0);
     expect(result.stderr).toMatch(/Invalid profile at index 0/);
     expect(fs.readFileSync(path.join(dir, 'victim', 'keep.txt'), 'utf8')).toBe('keep');
-    fs.rmSync(dir, { recursive: true, force: true });
   });
 
   it('still exports a normal profile id inside out-brands', () => {
     const { result, dir } = run([{ id: 'example', displayName: 'Example', baseUrl: 'https://example.com' }]);
     expect(result.status, result.stderr).toBe(0);
     expect(fs.existsSync(path.join(dir, 'out-brands', 'example', 'index.html'))).toBe(true);
-    fs.rmSync(dir, { recursive: true, force: true });
   });
 });

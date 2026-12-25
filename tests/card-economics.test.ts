@@ -1,4 +1,4 @@
-import { describe, it, expect, vi } from 'vitest';
+import { afterEach, describe, it, expect, vi } from 'vitest';
 import fs from 'fs';
 import path from 'path';
 import {
@@ -8,6 +8,12 @@ import {
   parseFxFee,
   estimateEarnings,
 } from '../frontend/src/lib/card-economics';
+
+const tmpDirs: string[] = [];
+
+afterEach(() => {
+  for (const root of tmpDirs.splice(0)) fs.rmSync(root, { recursive: true, force: true });
+});
 
 describe('parseCashback', () => {
   it.each([
@@ -211,6 +217,7 @@ describe('real CRYPTO_CARDS.md cells', () => {
   it('a blank annual or FX cell on a real row stays unknown, never zero', async () => {
     const os = await import('node:os');
     const root = fs.mkdtempSync(path.join(os.tmpdir(), 'walletradar-card-'));
+    tmpDirs.push(root);
     const frontend = path.join(root, 'frontend');
     fs.mkdirSync(frontend);
     fs.mkdirSync(path.join(root, 'data', 'tables'), { recursive: true });
@@ -235,7 +242,6 @@ describe('real CRYPTO_CARDS.md cells', () => {
     expect(etherfi.fxFee).toBe('TBD');
     expect(filterCryptoCards([etherfi], { noAnnualFee: true })).toEqual([]);
     expect(estimateEarnings(etherfi, { monthlySpend: 1000, foreignSharePct: 100 }).kind).toBe('uncomputable');
-    fs.rmSync(root, { recursive: true, force: true });
   });
   it('never throw', () => {
     const lines = fs.readFileSync(path.join(__dirname, '..', 'data', 'tables', 'CRYPTO_CARDS.md'), 'utf8').split('\n');
