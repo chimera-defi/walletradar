@@ -131,7 +131,7 @@ Scores below are the generated scores from [SOFTWARE_WALLETS.md](./SOFTWARE_WALL
 | Block Wallet | ❌ No commits since Nov 2024 | Rainbow, Enkrypt |
 | Frame | ❌ No commits since Feb 2025 | Rabby |
 | Argent-X | ❌ No commits since Mar 2025 | Safe |
-| Coinbase SDK | ⚠️ Slow; no release since Jun 2025, superseded by Base Account SDK | Trust Wallet |
+| Coinbase SDK | ❌ Marked inactive; no release since Jun 2025, superseded by Base Account SDK | Trust Wallet |
 
 ---
 

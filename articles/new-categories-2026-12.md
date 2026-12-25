@@ -2,7 +2,7 @@
 title: "New on Wallet Radar: Perp DEXes, Crypto Loans, Launchpads and Prediction Markets"
 description: "Four newer comparison tables: 20 perp DEXes, 15 crypto lenders, 8 token launchpads and 8 prediction markets, with what each one compares."
 category: guide
-lastUpdated: "2026-12-24"
+lastUpdated: "2026-12-25"
 author: "Wallet Radar"
 tags: ["guide", "perp-dexes", "lending", "launchpads", "prediction-markets"]
 
@@ -21,11 +21,11 @@ Four new tables. Each links its sources. None has scores.
 
 ## Perp DEXes
 
-Hyperliquid's own markets had the most open interest (the total value of open positions): ~$5.40B on December 5, 2026, per PerpDexList. 15 of the 20 venues bar US persons in their terms. For the other 5 we could not confirm either way. Vest Markets shows N/A for open interest and volume. PerpDexList listed $8.15B of 24h volume for it, 113 times its open interest, with 0 markets tracked, and we could not confirm that.
+Hyperliquid's own markets had the most open interest (the total value of open positions): ~$5.40B on December 5, 2026, per PerpDexList. 16 of the 20 venues bar US persons in their terms (one, Nado, allows view-only access). For the other 4 we could not confirm either way. Vest Markets shows N/A for open interest and volume. PerpDexList listed $8.15B of 24h volume for it, 113 times its open interest, with 0 markets tracked, and we could not confirm that.
 
 ## Crypto Loans
 
-8 DeFi protocols and 7 centralised lenders. Coinbase, Figure, Ledn and Strike are marked as offered to US residents, with state limits for some. Jupiter Lend bars US users. For the other rows, US eligibility is not confirmed.
+8 DeFi protocols and 7 centralised lenders. Coinbase, Figure, Kraken Borrow, Ledn and Strike are marked as offered to US residents, with state limits for some. Jupiter Lend bars US users. For the other rows, US eligibility is not confirmed.
 
 ## Token Launchpads
 
