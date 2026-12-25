@@ -10,7 +10,7 @@ No product provider, exchange or financial institution owns or controls us. We p
 
 ## What We Do
 
-- **Compare products** - Analyze software wallets, hardware wallets, crypto cards, ramps, QR payment providers, perp DEXes, crypto lenders, token launchpads, and adjacent crypto access tools
+- **Compare products** - Analyze software wallets, hardware wallets, crypto cards, ramps, QR payment providers, perp DEXes, crypto lenders, token launchpads, prediction markets, and adjacent crypto access tools
 - **Track development activity** - Monitor GitHub commits, releases, and maintenance frequency
 - **Review security** - Document audit status, security features, and architectural choices
 - **Evaluate user experience** - Assess developer tools, transaction simulation, and platform support
