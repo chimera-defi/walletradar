@@ -19,7 +19,7 @@
 | 5 | **ColdCard Q** | 82 | ✅ Active | 🟢 |
 <!-- GENERATED_HARDWARE_SNAPSHOT_END -->
 
-**Last Updated:** October 17, 2026 | [Scoring Methodology](#-scoring-methodology) | [GitHub Activity Data](#github-metrics-firmware-repositories) | [Company Aggregates](#company-aggregates-derived)
+**Last Updated:** December 24, 2026 | [Scoring Methodology](#-scoring-methodology) | [GitHub Activity Data](#github-metrics-firmware-repositories) | [Company Aggregates](#company-aggregates-derived)
 
 **Related:** See [Software Wallet Comparison](./SOFTWARE_WALLETS.md) for EVM wallet recommendations and integration details.
 **Companies:** See [Company Aggregates](#company-aggregates-derived) for aggregated scores and wallet counts by manufacturer.
@@ -47,7 +47,7 @@ Complete explanations for all table columns:
 
 | Column | Values | Meaning |
 |--------|--------|---------|
-| **Score** | 0-100 | Weighted score prioritizing security, transparency, privacy, activity, company track record, and UX. See [Scoring Methodology](#-scoring-methodology) |
+| **Score** | 0-100 | Weighted score prioritizing security, transparency, activity, company track record, and UX. See [Scoring Methodology](#-scoring-methodology) |
 | **GitHub** | Link or "Private" | Firmware repository link | "Private" = closed source firmware |
 | **Air-Gap** | ✅ Full / ❌ | ✅ Full = QR/MicroSD only (never connects to computer during signing) | ❌ = USB/BT connection required |
 | **Open Source** | ✅ Full / ⚠️ Partial / ❌ Closed | ✅ Full = Firmware + bootloader open source | ⚠️ Partial = App open, firmware closed | ❌ Closed = No open source code |
@@ -129,10 +129,10 @@ Frequent updates can indicate instability in a software wallet. Hardware wallet 
 
 | Use Case | Top Pick | Score | Runner-Up | Budget Option |
 |----------|----------|-------|-----------|---------------|
-| **Highest Score** | Keystone 3 Pro | 92 | ColdCard Mk4 (86) | Trezor Safe 3 (~$59) |
+| **Highest Score** | Keystone 3 Pro | 92 | ColdCard Mk5 (85) | Trezor Safe 3 (~$59) |
 | **Bitcoin Only** | ColdCard Mk5 | 85 | Blockstream Jade Plus (70) | Blockstream Jade (~$67) |
 | **Air-Gapped** | Keystone 3 Pro | 92 | ColdCard Q (82) | SafePal S1 (~$50) |
-| **Best Value** | Trezor Safe 3 | 77 | Blockstream Jade (74) | Tangem (~$60) |
+| **Best Value** | Trezor Safe 3 | 77 | Blockstream Jade (74) | SafePal S1 (~$50) |
 | **Beginners** | Trezor Safe 5 | 78 | BitBox02 (73, ~€149) | Blockstream Jade (~$67) |
 | **DIY/Self-Build** | Specter DIY | 70 | SeedSigner (70) | Krux (~$30-100, UNVERIFIED) |
 
@@ -154,7 +154,7 @@ For technically-inclined users who want maximum transparency and control:
 
 | Wallet | Score | Issue |
 |--------|-------|-------|
-| **Ledger** (all models) | 59-67 | ⚠️ Ledger Recover capability — use with passphrase only |
+| **Ledger** (all models) | 51-59 | ⚠️ Ledger Recover capability — use with passphrase only |
 | **Ellipal Titan** | 48 | Closed source, no Secure Element |
 | **SecuX V20** | 48 | Closed source, unknown funding |
 | **Arculus** | 39 | Closed source, NFC-only, no passphrase |
@@ -356,10 +356,10 @@ Derived from [HARDWARE_WALLETS.md](./HARDWARE_WALLETS.md) by `scripts/sync_table
 | **Blockstream** | 67.3 | 3 | Blockstream Jade, Blockstream Jade Plus, Blockstream Jade Core |
 | **NGRAVE** | 65.0 | 1 | NGRAVE ZERO |
 | **OneKey** | 65.0 | 4 | OneKey Pro, OneKey Classic 1S Pure, OneKey Classic 1S, OneKey Pro 2 |
-| **Ledger** | 62.5 | 6 | Ledger Nano S+, Ledger Nano Gen5, Ledger Flex, Ledger Nano S, Ledger Nano X, Ledger Stax |
 | **KeepKey** | 58.0 | 1 | KeepKey |
 | **Bitkey** | 55.0 | 1 | Bitkey |
 | **Firefly** | 55.0 | 1 | Firefly |
+| **Ledger** | 54.5 | 6 | Ledger Nano S+, Ledger Nano Gen5, Ledger Flex, Ledger Nano S, Ledger Nano X, Ledger Stax |
 | **imKey** | 53.0 | 1 | imKey Pro |
 | **Ellipal** | 48.0 | 1 | Ellipal Titan 2.0 |
 | **SecuX** | 48.0 | 1 | SecuX V20 |
@@ -373,4 +373,4 @@ For the change history see [CHANGELOG.md](../../CHANGELOG.md).
 
 ---
 
-*Last updated: October 15, 2026. Always verify current specifications on official sites before purchase.*
+*Last updated: December 24, 2026. Always verify current specifications on official sites before purchase.*

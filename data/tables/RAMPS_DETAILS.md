@@ -81,10 +81,10 @@ Fees are the biggest friction point for users. They typically consist of three p
 ### "I need..."
 
 *   **...to support the most countries & tokens:**
-    *   👉 **Transak** or **MoonPay**. They cover 160+ countries and thousands of tokens.
+    *   👉 **Simplex** (~190+ countries) for reach, or **Guardarian** (~170+ countries, 1,000+ coins) for tokens.
 
 *   **...the lowest fees for my users:**
-    *   👉 **Ramp Network** (especially for bank transfers/SEPA).
+    *   👉 Compare **Transak** (SEPA 0.99%, minimum €1) with **Ramp Network** (manual bank transfer up to 1.40%, minimum €2.49).
 
 *   **...higher limits & instant settlement in the US:**
     *   👉 **Sardine**. Their "Instant ACH" suits high-value NFT mints or DeFi deposits.
@@ -92,7 +92,7 @@ Fees are the biggest friction point for users. They typically consist of three p
 *   **...my users to feel safe:**
     *   👉 **Stripe**. Users recognize the brand and UI.
 
-*   **...to support local payment methods (e.g., POLi in Australia, iDEAL in Netherlands):**
+*   **...to support local payment methods (e.g., iDEAL in the Netherlands):**
     *   👉 **Banxa**. They specialize in local payment rails.
 
 ---
@@ -254,7 +254,7 @@ Why this model:
 
 ### MoonPay
 - **Website:** [moonpay.com](https://www.moonpay.com/)
-- Widest coverage (~160+ countries)
+- Broad coverage (~160+ countries)
 - Highest conversion rates
 - High fees but reliable
 - Good widget integration
@@ -482,7 +482,7 @@ Read 2026-12-24:
 
 ---
 
-**Last Updated:** December 5, 2026
+**Last Updated:** December 24, 2026
 
 **Verification Notes:**
 - Re-checked 2026-10-15. Sources are cited inline and in the section below.

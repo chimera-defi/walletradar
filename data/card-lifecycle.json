@@ -24,6 +24,7 @@
     "wayex-usd": "Recurring cashback not verified",
     "reap": "Recurring cashback not verified; welcome offer excluded",
     "coinjar-card": "USD value of rewards points not verified",
-    "lava-card": "Base rate differs for US and non-US users"
+    "lava-card": "Base rate differs for US and non-US users",
+    "thorwallet": "Cashback applies to a card tier that has not launched"
   }
 }

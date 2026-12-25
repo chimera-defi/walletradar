@@ -25,23 +25,23 @@
 | [**SeedSigner**](https://seedsigner.com/) | 70 | [seedsigner](https://github.com/SeedSigner/seedsigner) | ✅ Full | ✅ Full | ❌ None | LCD | ~$50 or less* | QR | ✅ Active | 2020 | 🔴 Community | 🟢 |
 | [**Specter DIY**](https://specter.solutions/hardware/) | 70 | [specter-diy](https://github.com/cryptoadvance/specter-diy) | ✅ Full | ✅ Full | ❌ None | LCD | ~$50-150* | QR | ✅ Active | 2020 | 🔴 Community | 🟢 |
 | [**Foundation Passport Prime**](https://foundation.xyz/products/passport-prime) | 67 | [KeyOS](https://github.com/Foundation-Devices/KeyOS) | ❌ | ✅ Full | ✅ SE | Touch Color | ~€381 | BT/NFC/USB-C/QR | ⚠️ Slow | 2020 | 🟡 VC | 🟡 |
-| [**Ledger Nano S+**](https://www.ledger.com/) | 67 | [ledger-live](https://github.com/LedgerHQ/ledger-live) | ❌ | ⚠️ Partial | ✅ ST33K1M5 EAL6+ | Mono OLED | ~$69 | USB | 🔒 Private | 2014 | 🟢 Ledger | 🟡 |
 | [**Keycard**](https://keycard.tech/) | 65 | [status-keycard](https://github.com/keycard-tech/status-keycard) | ❌ | ✅ Full | ✅ CC | None | ~€29 | NFC | ✅ Active | 2017 | 🟢 Status | 🟡 |
 | [**NGRAVE ZERO**](https://www.ngrave.io/) | 65 | Private | ✅ Full | ⚠️ Partial | ✅ SE | Touch Color | ~$398 | QR | 🔒 Private | 2018 | 🟡 VC | 🟡 |
-| [**Ledger Nano Gen5**](https://www.ledger.com/) | 64 | [ledger-live](https://github.com/LedgerHQ/ledger-live) | ❌ | ⚠️ Partial | ✅ ST33K1M5 EAL6+ | Mono E-Ink Touch | ~$179 | USB/BT/NFC | 🔒 Private | 2014 | 🟢 Ledger | 🟡 |
-| [**Ledger Flex**](https://www.ledger.com/) | 62 | [ledger-live](https://github.com/LedgerHQ/ledger-live) | ❌ | ⚠️ Partial | ✅ ST33K1M5 EAL6+ | E-Ink Touch | ~$249 | USB/BT/NFC | 🔒 Private | 2014 | 🟢 Ledger | 🟡 |
-| ~~[**Ledger Nano S**](https://www.ledger.com/)~~ | 62 | [ledger-live](https://github.com/LedgerHQ/ledger-live) | ❌ | ⚠️ Partial | ✅ SE | Mono OLED | ~$59* | USB | ❌ Inactive | 2014 | 🟢 Ledger | 🔴 |
 | [**OneKey Classic 1S Pure**](https://onekey.so/) | 62 | [firmware](https://github.com/OneKeyHQ/firmware) | ❌ | ✅ Full | ✅ SE | Mono OLED | ~$79 | USB-C/BT | ❌ Inactive | 2019 | 🟡 VC | 🔴 |
 | [**SafePal X1**](https://www.safepal.com/en/store) | 62 | [safepal-x1](https://github.com/SafePalWallet/safepal-x1) | ❌ | ⚠️ Partial | ✅ SE | LCD | ~$70 | BT | ⚠️ Slow | 2018 | 🟢 Binance | 🟡 |
-| [**Ledger Nano X**](https://www.ledger.com/) | 61 | [ledger-live](https://github.com/LedgerHQ/ledger-live) | ❌ | ⚠️ Partial | ✅ ST33J2M0 EAL5+ | Mono OLED | ~$99 | USB/BT | 🔒 Private | 2014 | 🟢 Ledger | 🟡 |
 | [**OneKey Classic 1S**](https://onekey.so/) | 60 | [firmware](https://github.com/OneKeyHQ/firmware) | ❌ | ✅ Full | ✅ SE | Mono OLED | ~$99 | USB-C/BT | ❌ Inactive | 2019 | 🟡 VC | 🔴 |
 | [**OneKey Pro 2**](https://onekey.so/products/onekey-pro-2/) *(partial data)* | 60 | TBD | ✅ Full | ⚠️ Partial | ✅ SE | Touch Color | ~$299 | USB-C/BT/NFC/QR | TBD | 2019 | 🟡 VC | 🔴 |
-| [**Ledger Stax**](https://www.ledger.com/) | 59 | [ledger-live](https://github.com/LedgerHQ/ledger-live) | ❌ | ⚠️ Partial | ✅ ST33K1M5 EAL6+ | E-Ink Touch | ~$399 | USB/BT/NFC | 🔒 Private | 2014 | 🟢 Ledger | 🟡 |
-| [**Blockstream Jade Core**](https://blockstream.com/jade/) | 58 | [Jade](https://github.com/Blockstream/Jade) | ❌ | ✅ Full | ❌ None (virtual SE) | Color LCD | ~$99 | USB/BT | ✅ Active | 2014 | 🟡 VC | 🔴 |
-| [**KeepKey**](https://keepkey.com/) | 58 | [keepkey-firmware](https://github.com/keepkey/keepkey-firmware) | ❌ | ✅ Full | ❌ None | OLED | ~$60 | USB | ⚠️ Slow | 2014 | 🟢 ShapeShift | 🔴 |
-| [**Bitkey**](https://bitkey.world/) | 55 | [bitkey](https://github.com/proto-at-block/bitkey) | ❌ | ✅ Full† | ❌ Not documented | OLED Touch | ~€230 | NFC/USB-C | ✅ Active | 2009 | 🟢 Block | 🔴 |
+| [**Ledger Nano S+**](https://www.ledger.com/) | 59 | Private | ❌ | ⚠️ Partial | ✅ ST33K1M5 EAL6+ | Mono OLED | ~$69 | USB | 🔒 Private | 2014 | 🟢 Ledger | 🟡 |
+| [**Blockstream Jade Core**](https://blockstream.com/jade/) | 58 | [Jade](https://github.com/Blockstream/Jade) | ❌ | ✅ Full | ❌ None (virtual SE) | Color LCD | ~$99 | USB/BT | ✅ Active | 2014 | 🟡 VC | 🟡 |
+| [**KeepKey**](https://keepkey.com/) | 58 | [keepkey-firmware](https://github.com/keepkey/keepkey-firmware) | ❌ | ✅ Full | ❌ None | OLED | ~$60 | USB | ⚠️ Slow | 2014 | 🟢 ShapeShift | 🟡 |
+| [**Ledger Nano Gen5**](https://www.ledger.com/) | 56 | Private | ❌ | ⚠️ Partial | ✅ ST33K1M5 EAL6+ | Mono E-Ink Touch | ~$179 | USB/BT/NFC | 🔒 Private | 2014 | 🟢 Ledger | 🟡 |
+| [**Bitkey**](https://bitkey.world/) | 55 | [bitkey](https://github.com/proto-at-block/bitkey) | ❌ | ✅ Full† | ❌ Not documented | OLED Touch | ~€230 | NFC/USB-C | ✅ Active | 2009 | 🟢 Block | 🟡 |
 | [**Firefly**](https://firefly.city/) *(partial data)* | 55 | [wallet](https://github.com/firefly/wallet) | ✅ Full | ✅ Full | ❌ None | OLED | ~$5* | TBD | ❌ Inactive | TBD | 🔴 Unknown | 🔴 |
+| [**Ledger Flex**](https://www.ledger.com/) | 54 | Private | ❌ | ⚠️ Partial | ✅ ST33K1M5 EAL6+ | E-Ink Touch | ~$249 | USB/BT/NFC | 🔒 Private | 2014 | 🟢 Ledger | 🔴 |
+| ~~[**Ledger Nano S**](https://www.ledger.com/)~~ | 54 | Private | ❌ | ⚠️ Partial | ✅ SE | Mono OLED | ~$59* | USB | ❌ Inactive | 2014 | 🟢 Ledger | 🔴 |
 | [**imKey Pro**](https://imkey.im/) *(partial data)* | 53 | [imkey-core](https://github.com/consenlabs/imkey-core) | TBD | ⚠️ Partial | ✅ SE EAL6+ | TBD | ~$110 | USB/BT | ❌ Inactive | 2018 | 🟢 Self | 🔴 |
+| [**Ledger Nano X**](https://www.ledger.com/) | 53 | Private | ❌ | ⚠️ Partial | ✅ ST33J2M0 EAL5+ | Mono OLED | ~$99 | USB/BT | 🔒 Private | 2014 | 🟢 Ledger | 🔴 |
+| [**Ledger Stax**](https://www.ledger.com/) | 51 | Private | ❌ | ⚠️ Partial | ✅ ST33K1M5 EAL6+ | E-Ink Touch | ~$399 | USB/BT/NFC | 🔒 Private | 2014 | 🟢 Ledger | 🔴 |
 | [**Ellipal Titan 2.0**](https://www.ellipal.com/) | 48 | Private | ✅ Full | ❌ Closed | ❌ None | Touch Color | ~$169 | QR | 🔒 Private | 2018 | 🔴 Unknown | 🔴 |
 | [**SecuX V20**](https://secuxtech.com/) | 48 | Private | ❌ | ❌ Closed | ✅ SE | Touch Color | ~$99 | USB/BT | 🔒 Private | 2018 | 🔴 Unknown | 🔴 |
 | [**Tangem Wallet**](https://tangem.com/) | 46 | Private | ❌ | ⚠️ Partial | ✅ SE | None | ~$60 | NFC | 🔒 Private | 2017 | 🟡 VC | 🔴 |
@@ -173,7 +173,7 @@ Usually yes. A secure element makes physical extraction harder, but it is not th
 
 ### What does "air-gap" mean for hardware wallets?
 
-Air-gapped wallets do not sign over a direct USB or Bluetooth connection. They pass data by QR code, NFC tap or MicroSD card. In this table, the clearest air-gap-first options are **Keystone 3 Pro**, the **ColdCard** line, **Blockstream Jade** (in QR mode) and the QR-first DIY devices.
+Air-gapped wallets do not sign over a direct USB or Bluetooth connection. They pass data by QR code or MicroSD card. In this table, the clearest air-gap-first options are **Keystone 3 Pro**, the **ColdCard** line, **Blockstream Jade** (in QR mode) and the QR-first DIY devices.
 
 ### Are open source hardware wallets safer?
 

@@ -62,7 +62,7 @@ Scores below are the generated scores from [SOFTWARE_WALLETS.md](./SOFTWARE_WALL
 | **MetaMask** | 87 | ~5 | 🟢 | Compatibility testing: widest support, highest churn |
 | **Brave** | 77 | ~2 | 🟢 | Stability: built into the browser |
 | **Trust** | 82 | ~3 | 🟢 | Multi-chain production use |
-| **Coinbase** | 67 | ~2 | 🔴 | Account abstraction (EIP-4337) |
+| **Coinbase** | 67 | ? | 🔴 | Account abstraction (EIP-4337); not a pick for new work, marked inactive |
 | **Rainbow** | 69 | ~4 | 🟡 | NFT and Ethereum use |
 | **Ambire** | 88 | ~2 | 🟢 | Smart wallet: EIP-7702 + 4337 |
 
@@ -82,7 +82,7 @@ Scores below are the generated scores from [SOFTWARE_WALLETS.md](./SOFTWARE_WALL
 
 - ~5 releases/month (15 GitHub releases in the last 90 days): the highest churn in the table.
 - Frequent breaking changes need constant retesting.
-- Positive: audited in Apr 2025 (Diligence, Cure53, Cyfrin).
+- Positive: its delegation framework was audited by Diligence (Apr 2025) and Cyfrin (latest Oct 2026).
 
 ---
 
@@ -183,10 +183,10 @@ START HERE
 |-----------|-------------|-----|
 | **dApp Development** | Rabby | Transaction simulation catches bugs before mainnet |
 | **Enterprise / Treasury** | Safe | Multi-sig, audited, battle-tested |
-| **EIP-7702 / Cutting Edge** | MetaMask, Ambire, Trust, OKX | [4 wallets support 7702](https://github.com/fireblocks-labs/awesome-eip-7702#wallets-support-updates) |
-| **Simple & Reliable** | Rainbow | Excellent code quality (1.0% issue ratio) |
+| **EIP-7702 / Cutting Edge** | MetaMask, Ambire, Trust, OKX | [7 wallets in our table support 7702](./SOFTWARE_WALLETS.md) |
+| **Simple & Reliable** | Rainbow | Excellent code quality (1.1% issue ratio) |
 | **Maximum Chains** | Trust Wallet | 80+ blockchains supported |
-| **Privacy Focused** | Taho | Community-owned, open source |
+| **Privacy Focused** | Brave or Rabby | Brave proxies RPC calls; Rabby encourages custom RPCs |
 | **Stablecoin Payments** | No current pick | The [Daimo app is shutting down](https://github.com/daimo-eth/daimo#readme) |
 | **Just Works™** | Enkrypt | Low issue ratio, actively maintained |
 | **Compatibility Testing** | MetaMask | Most widely supported (test last) |
@@ -236,7 +236,7 @@ Every wallet has quirks. Know them before you integrate:
 | Wallet | Quirk | Impact | Workaround |
 |--------|-------|--------|------------|
 | **MetaMask** | ~5 releases/month (GitHub releases, last 90 days: 15), frequent breaking changes | High maintenance burden | Pin versions, test after updates |
-| **MetaMask** | 21.7% issue/star ratio (highest) | Many open bugs | Check GitHub issues before debugging |
+| **MetaMask** | 22.0% issue/star ratio | Many open bugs | Check GitHub issues before debugging |
 | **Rabby** | ENS only works for importing addresses, not sending | Can't send to .eth directly | Use resolved address |
 | **Rabby** | Mobile app has unpatched security issues | Security risk on mobile | Use browser extension instead |
 | **Safe** | No browser extension (mobile + web app) | Extra click for users | Use WalletConnect |
@@ -296,7 +296,7 @@ Complete explanations for all table columns:
 |--------|--------|---------|
 | **Score** | 0-100 | Weighted score prioritizing core criteria, stability, and developer experience. See [Scoring Methodology](../../CONTRIBUTING.md#score-sync-workflow) |
 | **Core** | ✅ / ⚠️ / ❌ | ✅ = Has BOTH mobile + browser extension (core criteria) | ⚠️ = Partial (e.g., Starknet-only desktop) | ❌ = Missing one or both |
-| **Rel/Mo** | Number or ? | Releases per month (lower = more stable; MetaMask ~8/mo is high churn) | ? = Unknown (private repo) |
+| **Rel/Mo** | Number or ? | Releases per month (lower = more stable; MetaMask ~5/mo is high churn) | ? = Unknown (private repo) |
 | **RPC** | ✅ / ⚠️ / ❌ | ✅ = Custom RPC support | ⚠️ = Limited | ❌ = No custom RPC |
 | **Chains** | Number, 10+, Any, EVM, ETH+ | Built-in chain count. Exact numbers (e.g. 94) = verified count. 10+, 20+ = at least X. Any = unrestricted custom RPC. EVM = any EVM chain. ETH+ = Ethereum + L2s. Sources: [Rabby API](https://api.rabby.io/v1/chain/list), [Trust registry](https://github.com/trustwallet/wallet-core/blob/master/registry.json) |
 | **Devices** | 📱🌐💻🔗⚡ | 📱 = Mobile app | 🌐 = Browser Extension | 💻 = Desktop app | 🔗 = Web App | ⚡ = Browser Proxy (desktop app injects into browser via localhost, like Frame). See [Browser Integration section](#browser-integration) for details |
@@ -582,9 +582,9 @@ How accurately do wallets estimate gas and preview transaction effects?
 | **MetaMask** | ⚠️ Variable | ✅ Estimated balance changes | ⚠️ Basic | ❌ No | Built-in (alerts from several providers, incl. Blockaid) |
 | **Frame** | ✅ Good | ✅ Full | ⚠️ Basic | ❌ No | Built-in |
 | **Trust** | ⚠️ Basic | ⚠️ Supported networks (not listed) | ⚠️ Basic | ❌ External | Built-in Security Scanner (trustwallet.com, 2026-08-13) |
-| **Rainbow** | ⚠️ Basic | ❌ None | ⚠️ Basic | ❌ External | eth_estimateGas |
+| **Rainbow** | ⚠️ Basic | ⚠️ Mobile app only | ⚠️ Basic | ❌ External | Rainbow backend |
 | **Ledger Live** | ⚠️ Basic | ⚠️ EVM only, opt-in | ⚠️ Basic | ❌ No | Transaction Check (ledger.com academy, 2026-05-26) |
-| **Others** | ⚠️ Basic | ❌ None | ⚠️ Basic | ❌ External | eth_estimateGas |
+| **Others** | ⚠️ Basic | Varies | ⚠️ Basic | ❌ External | See the Tx Sim column in the [main table](./SOFTWARE_WALLETS.md) |
 
 **Recommendations:**
 - For development: Use **Rabby** or **Safe** to catch issues before mainnet
@@ -637,7 +637,7 @@ Qualitative assessment based on common developer tasks:
 
 **Best for Developers:**
 1. **Safe**: Best documentation, SDK, and AA support
-2. **Coinbase**: Excellent SDK with clear error handling
+2. **Coinbase**: Clear error handling, but the wallet SDK was last released in June 2025; Coinbase now points to the Base Account SDK
 3. **Sequence**: Purpose-built for game/app developers
 4. **MetaMask**: Widest ecosystem but fragmented docs
 
@@ -693,7 +693,7 @@ Security features that protect users from malicious transactions:
 | **Rabby** | ✅ Built-in | ✅ Built-in | ✅ Yes | ✅ Yes | ❌ No |
 | **Coinbase** | ✅ Built-in | ✅ Built-in | ✅ Yes | ⚠️ Basic | ❌ No |
 | **Trust** | ⚠️ Supported networks | ✅ Built-in scanner | ✅ Yes | ⚠️ Basic | ❌ No |
-| **Rainbow** | ❌ No | ⚠️ Basic | ✅ Yes | ⚠️ Basic | ❌ No |
+| **Rainbow** | ⚠️ Mobile app only | ⚠️ Basic | ✅ Yes | ⚠️ Basic | ❌ No |
 | **Safe** | ✅ Built-in | ✅ Tenderly | ✅ Yes | ✅ Yes | ✅ Yes |
 | **Ambire** | ✅ Built-in | ✅ Built-in | ✅ Yes | ✅ Yes | ✅ Yes |
 | **MEW** | ❌ No | ⚠️ Basic | ✅ Yes | ⚠️ Basic | ❌ No |
@@ -777,7 +777,7 @@ What data each wallet collects affects user privacy and regulatory compliance:
 | Wallet | Browser Ext License | Mobile License | Core License | FOSS Status | Verified |
 |--------|---------------------|----------------|--------------|-------------|----------|
 | **MetaMask** | Custom (src-avail) | Custom (src-avail) | MIT | ⚠️ Partial | ✅ GitHub |
-| **Rabby** | MIT (with brand) | Unlicensed (visible) | Unlicensed | ⚠️ Mixed | ✅ GitHub |
+| **Rabby** | MIT (with brand) | MIT (with brand) | Unlicensed | ⚠️ Mixed | ✅ GitHub |
 | **Rainbow** | GPL-3.0 | GPL-3.0 | - | ✅ FOSS | ✅ GitHub |
 | **Safe** | GPL-3.0 | GPL-3.0 | - | ✅ FOSS | ✅ GitHub |
 | **Trust** | - | - | Apache-2.0 | ⚠️ Partial | ✅ GitHub |
@@ -910,7 +910,7 @@ Each wallet has quirks. Test your dApp with at least 3 wallets before production
 
 ## ⚠️ Activity Status Details (re-checked October 15, 2026)
 
-Several previously recommended wallets have **stopped active development**. See the "Alt" column in the main table for recommended alternatives.
+Several previously recommended wallets have **stopped active development**. The Active column in the [main table](./SOFTWARE_WALLETS.md) has the current status; alternatives are listed under "Previously Recommended, Now Inactive" above.
 
 | Wallet | Last Commit | Status | Note |
 |--------|-------------|--------|------|
