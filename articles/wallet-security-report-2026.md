@@ -27,10 +27,10 @@ These are counts of rows in the Wallet Radar [software wallet table](/docs/softw
 
 Most hardware wallets are marked full open source. Software wallets split between FOSS, source-available and proprietary.
 
-| Table | Open source | Partial / source-available | Proprietary / closed | n | Source table |
-|-------|-------------|----------------------------|----------------------|---|--------------|
-| Software (License) | 19 FOSS | 6 | 9 | 34 | [Software wallets](/docs/software-wallets/) |
-| Hardware (Open Source) | 26 full | 14 | 4 | 44 | [Hardware wallets](/docs/hardware-wallets/) |
+| Table | Open source | Partial / source-available | Proprietary / closed | n |
+|-------|-------------|----------------------------|----------------------|---|
+| Software (License) | 19 FOSS | 6 | 9 | 34 |
+| Hardware (Open Source) | 26 full | 14 | 4 | 44 |
 
 The hardware full count includes Bitkey, which the table footnote marks with a proprietary fingerprint library. The 14 partial rows include one SDK-only entry.
 
@@ -38,10 +38,10 @@ The hardware full count includes Bitkey, which the table footnote marks with a p
 
 Most hardware wallets list a secure element.
 
-| Result | Wallets | n | Source table |
-|--------|---------|---|--------------|
-| Lists a secure element | 33 | 44 | [Hardware wallets](/docs/hardware-wallets/) |
-| No secure element documented | 11 | 44 | [Hardware wallets](/docs/hardware-wallets/) |
+| Result | Wallets | n |
+|--------|---------|---|
+| Lists a secure element | 33 | 44 |
+| No secure element documented | 11 | 44 |
 
 The 11 without a documented secure element are 10 marked None (including 3 virtual secure elements) and 1 marked Not documented.
 
@@ -49,12 +49,12 @@ The 11 without a documented secure element are 10 marked None (including 3 virtu
 
 Most software wallets show no recent audit.
 
-| Audit column value | Wallets | n | Source table |
-|--------------------|---------|---|--------------|
-| Recent (2023 or later) | 8 | 34 | [Software wallets](/docs/software-wallets/) |
-| Old or issues | 2 | 34 | [Software wallets](/docs/software-wallets/) |
-| Bug bounty only | 3 | 34 | [Software wallets](/docs/software-wallets/) |
-| None, private or fork-only | 21 | 34 | [Software wallets](/docs/software-wallets/) |
+| Audit column value | Wallets | n |
+|--------------------|---------|---|
+| Recent (2023 or later) | 8 | 34 |
+| Old or issues | 2 | 34 |
+| Bug bounty only | 3 | 34 |
+| None, private or fork-only | 21 | 34 |
 
 The 21 are 14 marked None, 6 marked Private and 1 marked Fork. The hardware table has no audits column.
 
@@ -62,23 +62,23 @@ The 21 are 14 marked None, 6 marked Private and 1 marked Fork. The hardware tabl
 
 30 of 34 software wallets list built-in or basic scam protection. None is marked None.
 
-| Scam column value | Wallets | n | Source table |
-|-------------------|---------|---|--------------|
-| Built-in scam or phishing alerts | 12 | 34 | [Software wallets](/docs/software-wallets/) |
-| Basic protection | 18 | 34 | [Software wallets](/docs/software-wallets/) |
-| None | 0 | 34 | [Software wallets](/docs/software-wallets/) |
-| Unknown (TBD) | 4 | 34 | [Software wallets](/docs/software-wallets/) |
+| Scam column value | Wallets | n |
+|-------------------|---------|---|
+| Built-in scam or phishing alerts | 12 | 34 |
+| Basic protection | 18 | 34 |
+| None | 0 | 34 |
+| Unknown (TBD) | 4 | 34 |
 
 ## Transaction Simulation
 
 More software wallets list no simulation than built-in simulation.
 
-| Tx Sim column value | Wallets | n | Source table |
-|---------------------|---------|---|--------------|
-| Built-in simulation | 9 | 34 | [Software wallets](/docs/software-wallets/) |
-| Plugin or limited | 8 | 34 | [Software wallets](/docs/software-wallets/) |
-| None | 13 | 34 | [Software wallets](/docs/software-wallets/) |
-| Unknown (TBD) | 4 | 34 | [Software wallets](/docs/software-wallets/) |
+| Tx Sim column value | Wallets | n |
+|---------------------|---------|---|
+| Built-in simulation | 9 | 34 |
+| Plugin or limited | 8 | 34 |
+| None | 13 | 34 |
+| Unknown (TBD) | 4 | 34 |
 
 ## Notes
 
