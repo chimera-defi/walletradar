@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: `${brand.baseUrl}/og-image.svg`,
+        url: `${brand.baseUrl}/og-image.png`,
         width: 1200,
         height: 630,
         alt: `${brand.displayName} Articles`,
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     description: 'Guides and head-to-head comparisons for crypto wallets.',
     creator: brand.twitterHandle,
     site: brand.twitterHandle,
-    images: [`${brand.baseUrl}/og-image.svg`],
+    images: [`${brand.baseUrl}/og-image.png`],
   },
   alternates: {
     canonical: `${brand.baseUrl}/articles/`,

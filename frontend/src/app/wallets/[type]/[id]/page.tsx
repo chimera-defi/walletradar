@@ -245,7 +245,7 @@ export async function generateMetadata({ params: paramsPromise }: { params: Prom
   const pageUrl = `${brand.baseUrl}/wallets/${params.type}/${params.id}/`;
   const description = optimizeMetaDescription(getWalletDescription(params.type, wallet));
   const title = getWalletMetaTitle(params.type, wallet);
-  const ogImageUrl = `${brand.baseUrl}/og-image.svg?${brand.ogImageVersion}`;
+  const ogImageUrl = `${brand.baseUrl}/og-image.png?${brand.ogImageVersion}`;
 
   return {
     title,

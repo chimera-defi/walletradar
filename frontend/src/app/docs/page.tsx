@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: `${brand.baseUrl}/og-image.svg?${brand.ogImageVersion}`,
+        url: `${brand.baseUrl}/og-image.png?${brand.ogImageVersion}`,
         width: 1200,
         height: 630,
         alt: `${brand.displayName} Documentation`,
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     description: 'Comparison tables, guides and the scoring method for crypto products.',
     creator: brand.twitterHandle,
     site: brand.twitterHandle,
-    images: [`${brand.baseUrl}/og-image.svg?${brand.ogImageVersion}`],
+    images: [`${brand.baseUrl}/og-image.png?${brand.ogImageVersion}`],
   },
   alternates: {
     canonical: `${brand.baseUrl}/docs/`,

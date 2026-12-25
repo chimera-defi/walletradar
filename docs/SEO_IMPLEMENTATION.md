@@ -15,7 +15,7 @@ How walletradar.org is set up for search engines and for LLM citation. Covers on
 | Sitemap (docs, wallets, articles) | `frontend/src/app/sitemap.ts` |
 | robots.txt | `frontend/src/app/robots.ts` (generated and served): allow all, `Host`, and the sitemap plus `merchant-center.xml` (checked in `out/robots.txt` after `bun run build`). Edit `robots.ts`. |
 | LLM discovery file | `frontend/public/llms.txt` |
-| OG images (1200x630) | Metadata points at `og-image.svg` (site, doc and wallet pages) and `og/articles/*` (mapped articles: SVGs plus one PNG; unmapped slugs fall back to `og-image.svg`). `frontend/scripts/generate-og-images.js` writes PNGs to `frontend/public/` (`og-*-table.png`, `og-explore.png`, `og/articles/how-wallet-radar-works.png`), plus the default `og-image.png` only when it is missing or with `--force`; only the article PNG is page metadata; the root README embeds `og-image.png`, `og-software-wallets-table.png` and `og-explore.png`. |
+| OG images (1200x630) | Metadata points at PNGs only: `og-image.png` (site, doc and wallet pages) and `og/articles/*.png` (mapped articles; unmapped slugs fall back to `og-image.png`). `frontend/scripts/generate-og-images.js` writes PNGs to `frontend/public/` (`og-*-table.png`, `og-explore.png`, `og/articles/*.png`, rendering each article SVG), plus the default `og-image.png` only when it is missing or with `--force`; the root README embeds `og-image.png`, `og-software-wallets-table.png` and `og-explore.png`. |
 | Multi-brand profiles | `frontend/src/lib/brand.ts`, `frontend/scripts/export-brands.js` |
 | Security headers (static export) | `customHttp.yml` |
 
@@ -26,7 +26,7 @@ How walletradar.org is set up for search engines and for LLM citation. Covers on
 3. Scores quoted in prose must match the table. Run `bun scripts/sync_table_scores.js` (no `--write`; it reports drift) after any score edit, then `rg` the old number in `articles/` and the FAQs.
 4. Do not duplicate a schema type on one page. Validate new schema on one page first.
 5. Link to official sites. Links in text, tables of sources and articles are never affiliate links. Only the "visit site" links on product rows and pages can be, and they are labelled ([AFFILIATE_LINKS.md](AFFILIATE_LINKS.md)).
-6. A page uses the default `og-image.svg` unless `getOgImagePath` in `seo.ts` maps it. A new comparison category needs a generator in `frontend/scripts/generate-og-images.js` and its PNG committed; `.github/workflows/frontend-ci.yml` fails if a listed PNG is missing ([AGENTS.md](../AGENTS.md)).
+6. A page uses the default `og-image.png` unless `getOgImagePath` in `seo.ts` maps it. A new comparison category needs a generator in `frontend/scripts/generate-og-images.js` and its PNG committed; `.github/workflows/frontend-ci.yml` fails if a listed PNG is missing ([AGENTS.md](../AGENTS.md)).
 
 ## Articles
 
