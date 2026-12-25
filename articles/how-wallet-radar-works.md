@@ -48,12 +48,12 @@ The same code runs in two places. `scripts/sync_table_scores.js` rewrites the Sc
 
 The method is defined in the [contributing guide](https://github.com/chimera-defi/walletradar/blob/main/CONTRIBUTING.md#score-sync-workflow) and the scoring code:
 
-- Each table has its own categories and weights, so scores are only comparable inside one table.
+- Each table has its own categories and weights.
 - Software wallets are scored for a developer who needs a wallet to test dapps against. Core readiness is the gate, and developer safety and control (transaction simulation, custom RPC, testnets, scam alerts, hardware signing) is the largest category.
 - Hardware wallets are scored on security architecture, transparency and maintenance, usability and value, and company track record.
 - Cards are scored on product model, custody and coverage, rewards, fees and delivery confidence. An inactive card loses 28 raw points before the result is scaled to 100.
 - Ramps are scored on coverage, product breadth, developer UX, pricing, operational confidence and company track record.
-- When a cell is missing or marked TBD, the code uses a default value for it. The score is then computed from a default, not from a sourced fact.
+- When a cell is missing or marked TBD, the code uses a default value for it.
 
 <details>
 <summary><b>Worked example: Rabby scores 86, recomputed by the script</b></summary>
@@ -206,10 +206,10 @@ On a phone the table keeps all its columns and scrolls sideways.
 - **The software score is built for developers.** If you hold a long-term balance and never test dapps, the ranking may not match what you want. The weights are in one file.
 - **Rec is relative.** The software ranking covers 9 wallets, so one new row can move a wallet between bands with no change to its own data.
 - **Only table cells count.** Anything that is not a column, such as support quality, incident history or a team's reputation, is outside the score. Hardware incidents appear in the details pages, not in the number.
-- **Unsourced cells still score.** TBD cells use a default. UNVERIFIED and ‡ cells keep their old value and still feed the score.
+- **Unsourced cells still score.** TBD cells use a default, so the score is computed from a default, not from a sourced fact. UNVERIFIED and ‡ cells keep their old value and still feed the score.
 - **Not every cell was re-fetched.** Several issuer and store sites block automated checks, so those values stay UNVERIFIED until someone confirms them by hand. `docs/VERIFICATION.md` lists them.
 - **Rates and prices move.** Read the provider page before you sign up or pay.
-- **QR payment providers are not scored by the script.** Their scores are older estimates and are not recomputed.
+- **QR payment provider scores are older estimates** and are not recomputed.
 - **GitHub activity is a proxy.** A wallet can ship from a private repo or from a different repo than the one we track. A software or hardware row marked Inactive means the tracked repo is quiet, not that the product is gone. Private-repo wallets show as Private, with a lower activity score.
 
 </details>
