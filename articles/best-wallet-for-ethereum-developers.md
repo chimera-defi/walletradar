@@ -2,7 +2,7 @@
 title: "Best Wallet for Ethereum Developers in 2026: Top 5 Picks"
 description: "Compare Rabby, Rainbow, Safe, MetaMask, and Trust Wallet for smart contract development, DeFi testing, and dApp integration."
 category: guide
-lastUpdated: "2026-12-24"
+lastUpdated: "2026-12-26"
 author: "Wallet Radar"
 wallets: ["Rabby", "Rainbow", "Safe", "MetaMask", "Trust"]
 tags: ["ethereum", "developer-tools", "web3", "smart-contracts"]
@@ -32,7 +32,7 @@ Rabby offers:
 
 - Transaction simulation (preview every transaction before signing)
 - Scam detection (a scam database)
-- Mobile + desktop (iOS, Android, and browser extension)
+- Mobile app and browser extension ([Rabby Desktop](https://github.com/RabbyHub/RabbyDesktop) is archived)
 - Many EVM chains with automatic chain detection
 - Stable releases (~4 releases/month vs MetaMask's ~5)
 - Hardware wallet support (Ledger, Trezor integration)
@@ -122,7 +122,7 @@ MetaMask has:
 - Market dominance (broad dApp compatibility)
 - The best documentation (most tutorials and guides)
 - Ecosystem integrations (most third-party tools)
-- Mobile + desktop coverage on all platforms
+- [Mobile app and desktop browser extension](https://metamask.com/download)
 
 **Use cases:**
 

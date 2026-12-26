@@ -995,7 +995,7 @@ Kast is a stablecoin banking platform. Its Visa debit cards let users spend USDT
 **Status:** ✅ Active (Basic; Premium coming soon). Available to residents of 175+ countries; exclusions include Bulgaria, China, India, Kenya, Nigeria, Russia and Vietnam ([ThorWallet](https://thorwallet.org/cards), read 2026-12-24).
 
 **Overview:**
-ThorWallet offers Mastercard debit cards that spend directly from your non-custodial DeFi wallet, with Swiss IBAN access and fee-free USDC top-ups. A new card program is launching in 2026.
+ThorWallet offers Mastercard debit cards that spend directly from your non-custodial DeFi wallet, with Swiss IBAN access. The [Basic virtual card](https://thorwallet.org/cards) has no top-up fee for USDC on Ethereum.
 
 **Business Support:** ❌ Personal only
 
