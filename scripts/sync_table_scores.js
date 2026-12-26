@@ -794,16 +794,24 @@ function processArticleTables(lines, index, defaultLabel, articleName, recordCha
 }
 
 function processArticleProse(lines, index, defaultLabel, articleName, recordChange) {
-  if (!index.aliasPattern) return;
+  if (!index.aliasPattern) return [];
   const name = `(${index.aliasPattern})`;
-  const parenRegex = new RegExp(`${name}((?:\\*\\*|\\*)?\\s*\\()(\\*\\*|\\*)?(\\d{1,3})(\\/100)?(?=[,)\\s*])`, 'g');
+  const ng = (re) => new RegExp(re.source, re.flags);
+  const parenRegex = new RegExp(`${name}((?:\\*\\*|\\*)?\\s*(?:\\]\\([^)\\n]*\\)\\s*)?\\()(\\*\\*|\\*)?(\\d{1,3})(\\/100)?(?=[,)\\s*])`, 'g');
   const scoresRegex = new RegExp(`${name}((?:\\*\\*|\\*)?\\s*(?:\\([^)]*\\)\\s*)?scores?\\s+)(\\*\\*|\\*)?(\\d{1,3})(\\/100)?(?![0-9])`, 'g');
+  const scoreTokenRegex = /\b\d{1,3}\s*[-–]\s*\d{1,3}\s*\/\s*100\b|\b\d{1,3}\s*\/\s*100\b/g;
+  const unresolvedLines = [];
 
   for (let i = 0; i < lines.length; i += 1) {
     const line = lines[i];
     if (!line) continue;
     // Image alt text describes a capture (often an older snapshot); do not rewrite it.
     if (/^\s*!\[/.test(line)) continue;
+    const consumed = [];
+    for (const re of [ng(parenRegex), ng(scoresRegex)]) {
+      let m;
+      while ((m = re.exec(line))) consumed.push([m.index, m.index + m[0].length]);
+    }
     let next = line.replace(parenRegex, (match, alias, sep, bold, value, slash) => {
       const entry = chooseEntry(index.aliasEntries.get(alias), { nearbyText: line, defaultLabel });
       const source = getSourceField(entry, 'score');
@@ -821,7 +829,18 @@ function processArticleProse(lines, index, defaultLabel, articleName, recordChan
       return `${alias}${sep}${bold || ''}${source}${slash || ''}`;
     });
     if (next !== line) lines[i] = next;
+    if (/^\s*\|/.test(line)) continue;
+    scoreTokenRegex.lastIndex = 0;
+    let token;
+    while ((token = scoreTokenRegex.exec(line))) {
+      const start = token.index;
+      const end = start + token[0].length;
+      if (consumed.some(([from, to]) => start >= from && end <= to)) continue;
+      unresolvedLines.push(i);
+      break;
+    }
   }
+  return unresolvedLines;
 }
 
 const ARTICLE_CLAIM_RE = /\b(?:winner|wins?|row wins?|ties?|higher-scoring|highest-scoring|highest score|leads?|most secure|safer|more secure|lower scores?|one point higher|points? higher|scores? higher|scores? lower|verdict|top (?:overall|score|pick|choice))\b|#\d|\b(?:one|two|three|four|five|six|seven|eight|nine)\b[^.]*\brows?\b|\d+\s+vs\.?\s+\d+|🏆|⚖️/i;
@@ -865,11 +884,22 @@ function processArticle(file, index, { write = false } = {}) {
   };
 
   processArticleTables(lines, index, defaultLabel, articleName, recordChange);
-  processArticleProse(lines, index, defaultLabel, articleName, recordChange);
+  const unresolvedLines = processArticleProse(lines, index, defaultLabel, articleName, recordChange);
 
   const next = lines.join('\n');
   const changed = next !== original;
   const reports = changed ? collectArticleReports(lines, [...changedProducts.values()], index) : [];
+  if (changed && unresolvedLines.length > 0) {
+    const seen = new Set(reports);
+    for (const idx of unresolvedLines) {
+      const line = lines[idx];
+      if (!line) continue;
+      const report = `line ${idx + 1}: ${line.trim()}`;
+      if (seen.has(report)) continue;
+      seen.add(report);
+      reports.push(report);
+    }
+  }
   if (changed && write) fs.writeFileSync(file, next);
 
   return {
