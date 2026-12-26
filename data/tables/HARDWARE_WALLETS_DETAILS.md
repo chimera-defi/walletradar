@@ -70,19 +70,19 @@ Complete explanations for all table columns:
 
 | Wallet | Repository | Last Commit | Stars | Issues | Ratio | Status |
 |--------|------------|-------------|-------|--------|-------|--------|
-| **Trezor** | [trezor/trezor-firmware](https://github.com/trezor/trezor-firmware) | Dec 21, 2026 | 1,895 | 852 | 45.0% | ✅ Active |
-| **Blockstream Jade** | [Blockstream/Jade](https://github.com/Blockstream/Jade) | Dec 18, 2026 | 521 | 122 | 23.4% | ✅ Active |
-| **SeedSigner** | [SeedSigner/seedsigner](https://github.com/SeedSigner/seedsigner) | Dec 16, 2026 | 1,351 | 323 | 23.9% | ✅ Active |
+| **Trezor** | [trezor/trezor-firmware](https://github.com/trezor/trezor-firmware) | Dec 24, 2026 | 1,899 | 857 | 45.1% | ✅ Active |
+| **Blockstream Jade** | [Blockstream/Jade](https://github.com/Blockstream/Jade) | Dec 26, 2026 | 522 | 125 | 23.9% | ✅ Active |
+| **SeedSigner** | [SeedSigner/seedsigner](https://github.com/SeedSigner/seedsigner) | Dec 16, 2026 | 1,353 | 325 | 24.0% | ✅ Active |
 | **Specter DIY** | [cryptoadvance/specter-diy](https://github.com/cryptoadvance/specter-diy) | Dec 6, 2026 | 606 | 126 | 20.8% | ✅ Active |
-| **Krux** | [selfcustody/krux](https://github.com/selfcustody/krux) | Dec 19, 2026 | 394 | 81 | 20.6% | ✅ Active |
-| **Keystone** | [KeystoneHQ/keystone3-firmware](https://github.com/KeystoneHQ/keystone3-firmware) | Dec 17, 2026 | 232 | 167 | 72.0% | ✅ Active |
-| **BitBox02** | [BitBoxSwiss/bitbox02-firmware](https://github.com/BitBoxSwiss/bitbox02-firmware) | Dec 21, 2026 | 398 | 72 | 18.1% | ✅ Active |
+| **Krux** | [selfcustody/krux](https://github.com/selfcustody/krux) | Dec 19, 2026 | 395 | 83 | 21.0% | ✅ Active |
+| **Keystone** | [KeystoneHQ/keystone3-firmware](https://github.com/KeystoneHQ/keystone3-firmware) | Dec 25, 2026 | 233 | 164 | 70.4% | ✅ Active |
+| **BitBox02** | [BitBoxSwiss/bitbox02-firmware](https://github.com/BitBoxSwiss/bitbox02-firmware) | Dec 22, 2026 | 400 | 81 | 20.3% | ✅ Active |
 | **ColdCard** | [Coldcard/firmware](https://github.com/Coldcard/firmware) | Dec 16, 2026 | 780 | 29 | 3.7% | ✅ Active |
-| **Foundation Passport (Core)** | [Foundation-Devices/passport2](https://github.com/Foundation-Devices/passport2) | Nov 26, 2026 | 86 | 14 | 16.3% | ✅ Active repo, device discontinued |
+| **Foundation Passport (Core)** | [Foundation-Devices/passport2](https://github.com/Foundation-Devices/passport2) | Nov 26, 2026 | 86 | 33 | 38.4% | ✅ Active repo, device discontinued |
 | **Foundation Passport Prime** | [Foundation-Devices/KeyOS](https://github.com/Foundation-Devices/KeyOS) | Nov 13, 2026 | 38 | 18 | 47.4% | ⚠️ Slow |
 | **OneKey Pro** | [OneKeyHQ/firmware-pro](https://github.com/OneKeyHQ/firmware-pro) | Nov 12, 2026 | 33 | 24 | 72.7% | ⚠️ Slow |
 | **OneKey Classic 1S** | [OneKeyHQ/firmware](https://github.com/OneKeyHQ/firmware) | May 12, 2026 | 89 | 37 | 41.6% | ❌ Inactive |
-| **KeepKey** | [keepkey/keepkey-firmware](https://github.com/keepkey/keepkey-firmware) | Oct 16, 2026 | 168 | 25 | 14.9% | ⚠️ Slow |
+| **KeepKey** | [keepkey/keepkey-firmware](https://github.com/keepkey/keepkey-firmware) | Oct 16, 2026 | 168 | 26 | 15.5% | ⚠️ Slow |
 
 **Code Quality Notes:**
 - ✅ **ColdCard (3.7%):** Few open issues relative to community size. This does not offset the July 2026 seed-generation advisory (see Security Incidents below).
@@ -342,9 +342,9 @@ Derived from [HARDWARE_WALLETS.md](./HARDWARE_WALLETS.md) by `scripts/sync_table
 | **NGRAVE** | 65.0 | 1 | NGRAVE ZERO |
 | **OneKey** | 65.0 | 4 | OneKey Pro, OneKey Classic 1S Pure, OneKey Classic 1S, OneKey Pro 2 |
 | **KeepKey** | 58.0 | 1 | KeepKey |
-| **Bitkey** | 56.0 | 1 | Bitkey |
 | **Firefly** | 55.0 | 1 | Firefly |
 | **Ledger** | 54.5 | 6 | Ledger Nano S+, Ledger Nano Gen5, Ledger Flex, Ledger Nano S, Ledger Nano X, Ledger Stax |
+| **Bitkey** | 53.0 | 1 | Bitkey |
 | **imKey** | 53.0 | 1 | imKey Pro |
 | **Ellipal** | 48.0 | 1 | Ellipal Titan 2.0 |
 | **SecuX** | 48.0 | 1 | SecuX V20 |
