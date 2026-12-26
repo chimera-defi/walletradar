@@ -48,17 +48,11 @@ function walletSummary(wallet: WalletData): string {
         ? `Air-gapped. Display: ${wallet.display}`
         : `${wallet.display} with ${wallet.connectivity.join('/')}`;
     case 'card':
-      return shortCardBestFor(wallet.bestFor);
     case 'ramp':
       return wallet.bestFor;
     case 'qr-payment':
       return wallet.bestFor;
   }
-}
-
-function shortCardBestFor(bestFor: string): string {
-  const short = bestFor.replace(/\s*\([^)]*\)/g, '').split(';')[0]?.trim();
-  return short || bestFor;
 }
 
 interface TopPickCardProps {
