@@ -105,7 +105,7 @@ for (const file of htmlFiles) {
   }
 }
 const jsonLdProblems = [];
-for (const { file, html, rel } of pageHtml) {
+for (const { html, rel } of pageHtml) {
   for (const match of html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)) {
     try {
       JSON.parse(match[1]);

@@ -38,7 +38,7 @@ export function ArticleCard({
           {title}
         </h3>
         <p className="text-sm text-muted-foreground line-clamp-2 mb-3">{description}</p>
-        <span className="text-xs text-muted-foreground">{lastUpdated}</span>
+        <span className="text-xs text-muted-foreground">{formatArticleDate(lastUpdated)}</span>
       </Link>
     );
   }

@@ -93,4 +93,4 @@ function main(argv) {
 }
 
 if (require.main === module) process.exit(main(process.argv.slice(2)));
-module.exports = { parseLastUpdated, ageDays, classify, parseIsoDate, FILES };
+module.exports = { parseLastUpdated, ageDays, classify, FILES };

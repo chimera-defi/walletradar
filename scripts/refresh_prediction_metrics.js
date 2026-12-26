@@ -250,4 +250,4 @@ if (require.main === module) {
     process.exit(1);
   });
 }
-module.exports = { usd, month, raiseText, volumeDrops, volumeWarning, get, fetchVenue, patchTable, reorderDetails, SLUGS, COLS };
+module.exports = { usd, month, raiseText, volumeDrops, volumeWarning, get, fetchVenue, patchTable };
