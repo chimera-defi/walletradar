@@ -286,12 +286,152 @@ async function main() {
   const day = out.as_of;
   const now = Date.parse(out.fetched_at || `${day}T23:59:59Z`);
   const md = patchMarkdown(fs.readFileSync(MD, 'utf8'), out, out.board, day, out.fetched_at, now);
+  const articleUpdates = patchArticles(out, out.board, day);
   if (dry) {
     console.log(md);
     return;
   }
   if (!fromJson) fs.writeFileSync(JSON_OUT, formatJson(out));
   fs.writeFileSync(MD, md);
+  for (const { file, abs, before, after } of articleUpdates) {
+    if (after === before) continue;
+    fs.writeFileSync(abs, after);
+    console.log(`Updated perp DEX figures in ${file} (${day})`);
+  }
+}
+
+function shortDate(day) {
+  const [y, m, d] = day.split('-').map(Number);
+  return `${DAYS[m - 1].slice(0, 3)} ${d}, ${y}`;
+}
+
+function requiredFinite(value, label) {
+  if (!Number.isFinite(value)) throw new Error(`perp article: missing ${label}`);
+  return value;
+}
+
+function replaceOnce(md, re, replacer, label) {
+  const flags = re.flags.includes('g') ? re.flags : `${re.flags}g`;
+  const hits = md.match(new RegExp(re.source, flags));
+  if (!hits) throw new Error(`perp article pattern not found: ${label}`);
+  if (hits.length > 1) throw new Error(`perp article pattern matched ${hits.length} times: ${label}`);
+  return md.replace(re, replacer);
+}
+
+function articleFigures(data, board, day) {
+  const byName = new Map((data.venues || []).map((v) => [v.venue, v]));
+  const now = Date.parse(data.fetched_at || `${day}T23:59:59Z`);
+  // Match the table: a figure the validator fails (stale, unconfirmed, conflicting) is N/A there,
+  // so the article must not print it with a fresh date; skip the whole article instead.
+  const value = (name) => {
+    const rec = byName.get(name);
+    if (!rec) throw new Error(`perp article: missing ${name} open interest`);
+    const state = validateMetric(rec, 'open_interest', now).state;
+    if (FAIL_STATES.has(state)) throw new Error(`perp article: ${name} open interest is ${state}`);
+    return requiredFinite(rec.open_interest?.value, `${name} open interest`);
+  };
+  return {
+    hl: value('Hyperliquid Core'),
+    tradeXyz: value('tradeXYZ'),
+    lighter: value('Lighter'),
+    aster: value('Aster'),
+    dydx: value('dYdX'),
+    boardOi: requiredFinite(board?.open_interest, 'board open interest'),
+  };
+}
+
+function patchHyperliquidArticle(md, data, board, day) {
+  const { hl, tradeXyz, lighter, aster, dydx, boardOi } = articleFigures(data, board, day);
+  const date = longDate(day);
+  const sdate = shortDate(day);
+  const f = (v) => render(v, 'ESTIMATED');
+  const pct = (v) => {
+    const p = (v / boardOi) * 100;
+    return p >= 1 ? `${Math.round(p)}%` : `${p.toFixed(1)}%`;
+  };
+  let out = md;
+  out = replaceOnce(
+    out,
+    /(Hyperliquid Core \(the default dex, without HIP-3 deployers such as tradeXYZ\) had )~?\$[\d.,]+[KMB]?( of open interest on )[A-Z][a-z]+ \d{1,2}, \d{4}/,
+    (_m, a, b) => `${a}${f(hl)}${b}${date}`,
+    'quick answer Hyperliquid open interest',
+  );
+  out = replaceOnce(
+    out,
+    /(dYdX has the least open interest of the four \()~?\$[\d.,]+[KMB]?(\)\.)/,
+    (_m, a, b) => `${a}${f(dydx)}${b}`,
+    'quick answer dYdX open interest',
+  );
+  out = replaceOnce(
+    out,
+    /^(\| \*\*Open interest\*\* \| )~?\$[\d.,]+[KMB]?( \| )~?\$[\d.,]+[KMB]?( \| )~?\$[\d.,]+[KMB]?( \| )~?\$[\d.,]+[KMB]?( \|)$/m,
+    (_m, a, b, c, d, e) => `${a}${f(hl)}${b}${f(lighter)}${c}${f(aster)}${d}${f(dydx)}${e}`,
+    'comparison table open interest row',
+  );
+  out = replaceOnce(
+    out,
+    /^(- Open interest: \[PerpDexList\]\(https:\/\/perpdexlist\.com\/exchanges\), )[A-Z][a-z]+ \d{1,2}, \d{4}(\.)$/m,
+    (_m, a, b) => `${a}${date}${b}`,
+    'open interest bullet date',
+  );
+  out = replaceOnce(
+    out,
+    /^(\| Venue \| Open interest \()[A-Z][a-z]+ \d{1,2}, \d{4}(\) \| Share of the )\$[\d.,]+[KMB]?( PerpDexList tracks \|)$/m,
+    (_m, a, b, c) => `${a}${sdate}${b}${shortUsd(boardOi)}${c}`,
+    'open interest section heading',
+  );
+  for (const [name, v] of [['Hyperliquid', hl], ['Aster', aster], ['Lighter', lighter], ['dYdX', dydx]]) {
+    out = replaceOnce(
+      out,
+      new RegExp(`^(\\| ${name} \\| )~?\\$[\\d.,]+[KMB]?( \\| )~?[\\d.]+%( \\|)$`, 'm'),
+      (_m, a, b, c) => `${a}${f(v)}${b}~${pct(v)}${c}`,
+      `open interest section row ${name}`,
+    );
+  }
+  out = replaceOnce(
+    out,
+    /(tradeXYZ, second overall at )~?\$[\d.,]+[KMB]?(, runs on Hyperliquid)/,
+    (_m, a, b) => `${a}${f(tradeXyz)}${b}`,
+    'tradeXYZ open interest',
+  );
+  out = replaceOnce(
+    out,
+    /(Read December 5, 2026; open interest )[A-Z][a-z]+ \d{1,2}, \d{4}(\.)/,
+    (_m, a, b) => `${a}${date}${b}`,
+    'sources date',
+  );
+  return out;
+}
+
+function patchNewCategoriesArticle(md, data, board, day) {
+  const { hl } = articleFigures(data, board, day);
+  const date = longDate(day);
+  return replaceOnce(
+    md,
+    /(Hyperliquid's own markets had the most open interest \(the total value of open positions\): )~?\$[\d.,]+[KMB]?( on )[A-Z][a-z]+ \d{1,2}, \d{4}(, per \[PerpDexList\])/,
+    (_m, a, b, c) => `${a}${render(hl, 'ESTIMATED')}${b}${date}${c}`,
+    'new categories Hyperliquid open interest',
+  );
+}
+
+const ARTICLES = [
+  { file: 'articles/hyperliquid-vs-lighter-vs-aster-vs-dydx.md', patch: patchHyperliquidArticle },
+  { file: 'articles/new-categories-2026-12.md', patch: patchNewCategoriesArticle },
+];
+
+// A reworded article must not block the table: it is skipped, reported, and fails the run after the writes.
+function patchArticles(data, board, day) {
+  return ARTICLES.map(({ file, patch }) => {
+    const abs = path.join(ROOT, file);
+    const before = fs.readFileSync(abs, 'utf8');
+    try {
+      return { file, abs, before, after: patch(before, data, board, day) };
+    } catch (error) {
+      console.error(`${file} not updated: ${error.message}`);
+      process.exitCode = 1;
+      return { file, abs, before, after: before };
+    }
+  });
 }
 
 if (require.main === module) {
@@ -300,4 +440,8 @@ if (require.main === module) {
     process.exit(1);
   });
 }
-module.exports = { parseUsd, parseBoard, parseVenuePage, shortUsd, longDate, formatJson, patchTable, patchProse, patchMarkdown, cellFor, VENUES, COLS };
+module.exports = {
+  parseUsd, parseBoard, parseVenuePage, shortUsd, longDate, shortDate, formatJson,
+  patchTable, patchProse, patchMarkdown, cellFor, VENUES, COLS,
+  patchHyperliquidArticle, patchNewCategoriesArticle, patchArticles,
+};
