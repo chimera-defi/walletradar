@@ -101,3 +101,68 @@ it('one --write pass leaves every generated block in sync, also where two share 
   expect(check.stdout).not.toContain('drift');
   expect(check.status).toBe(0);
 });
+
+function copySyncRepo() {
+  const { spawnSync } = require('node:child_process');
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'sync-articles-'));
+  tmpDirs.push(root);
+  const repo = path.resolve(__dirname, '..');
+  for (const dir of ['scripts', 'frontend/src/lib', 'data', 'articles']) {
+    fs.cpSync(path.join(repo, dir), path.join(root, dir), { recursive: true });
+  }
+  const script = path.join(root, 'scripts', 'sync_table_scores.js');
+  return { root, script, spawnSync };
+}
+
+function changeTableCell(root: string, table: string, name: string, column: string, value: string) {
+  const file = path.join(root, 'data', 'tables', table);
+  const lines = fs.readFileSync(file, 'utf8').split('\n');
+  const headerIndex = lines.findIndex((line) => line.startsWith('|') && line.includes('| Score |'));
+  const header = lines[headerIndex].trim().slice(1, -1).split('|').map((cell) => cell.trim());
+  const colIndex = header.indexOf(column);
+  expect(colIndex).toBeGreaterThanOrEqual(0);
+  const rowIndex = lines.findIndex((line) => line.startsWith('|') && line.includes(name));
+  expect(rowIndex).toBeGreaterThan(headerIndex);
+  const parts = lines[rowIndex].split('|');
+  parts[colIndex + 1] = ` ${value} `;
+  lines[rowIndex] = parts.join('|');
+  fs.writeFileSync(file, lines.join('\n'));
+}
+
+// Drift must fail the check; --write syncs article values but leaves verdicts, row-win claims and lastUpdated alone.
+it('catches article drift and reports affected claims without rewriting them', () => {
+  const { root, script, spawnSync } = copySyncRepo();
+  const asOf = ['--as-of', '2026-12-18T00:00:00Z'];
+  changeTableCell(root, 'SOFTWARE_WALLETS.md', '**Rabby**', 'Tx Sim', '❌');
+  const article = path.join(root, 'articles', 'rabby-vs-metamask.md');
+  const before = fs.readFileSync(article, 'utf8');
+  const verdictLine = before.split('\n').find((line) => line.includes('Verdict: MetaMask is the overall winner'));
+  expect(verdictLine).toBeTruthy();
+
+  const drift = spawnSync(process.execPath, [script, ...asOf], { encoding: 'utf8' });
+  expect(drift.status).not.toBe(0);
+  expect(drift.stdout).toContain('article:rabby-vs-metamask.md: drift');
+  expect(drift.stdout).toContain('review article:rabby-vs-metamask.md');
+  expect(fs.readFileSync(article, 'utf8')).toBe(before);
+
+  const write = spawnSync(process.execPath, [script, '--write', ...asOf], { encoding: 'utf8' });
+  expect(write.status).toBe(0);
+  const after = fs.readFileSync(article, 'utf8');
+  expect(after).not.toBe(before);
+  expect(after).not.toContain('Rabby Wallet (86/100)');
+  expect(after).toContain('lastUpdated: "2026-12-24"');
+  expect(after).toContain(verdictLine);
+
+  const clean = spawnSync(process.execPath, [script, ...asOf], { encoding: 'utf8' });
+  expect(clean.status).toBe(0);
+  expect(clean.stdout).not.toContain('drift');
+});
+
+it('reports a clean run when articles already match the tables', () => {
+  const { script, spawnSync } = copySyncRepo();
+  const run = spawnSync(process.execPath, [script], { encoding: 'utf8' });
+  expect(run.status).toBe(0);
+  expect(run.stdout).toContain('article:best-crypto-card.md: clean');
+  expect(run.stdout).toContain('article:rabby-vs-metamask.md: clean');
+  expect(run.stdout).not.toContain('drift');
+});
