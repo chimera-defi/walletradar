@@ -4,7 +4,7 @@ import { ArrowRight, Shield, Cpu, BookOpen, CheckCircle, GitCompare, ArrowLeftRi
 import { Github } from '@/components/BrandIcons';
 import { getAllDocuments } from '@/lib/markdown';
 import { getAllArticles } from '@/lib/articles';
-import { getAllWalletData, getWalletTableSummary } from '@/lib/wallet-data';
+import { getAllWalletData } from '@/lib/wallet-data';
 import { ArticleCard } from '@/components/ArticleCard';
 import { EducationalDisclaimerBanner } from '@/components/EducationalDisclaimerBanner';
 import { FAQ } from '@/components/FAQ';
@@ -155,7 +155,6 @@ export default function HomePage() {
   const articles = getAllArticles().slice(0, 3);
   const guideDocs = documents.filter(d => d.category === 'guide' || d.category === 'research').slice(0, 3);
   const { software, hardware, cards, ramps } = getAllWalletData();
-  const { totalVisibleColumns } = getWalletTableSummary();
   const topSoftware = software[0]!;
   const topHardware = hardware[0]!;
   const topCard = cards[0]!;
@@ -283,11 +282,10 @@ export default function HomePage() {
               Start Comparison
               <ArrowRight className="h-4 w-4 motion-safe:transition-transform motion-safe:group-hover:translate-x-1" />
             </Link>
-            <dl className="grid w-full grid-cols-2 sm:grid-cols-4 gap-4 pt-5 mt-2 border-t border-border">
+            <dl className="grid w-full grid-cols-3 gap-4 pt-5 mt-2 border-t border-border">
               {[
                 ['Wallets, Cards & Ramps', allTracked.length],
                 ['Recommended Now', recommendedCount],
-                ['Table Columns', totalVisibleColumns],
                 ['Scoring Version', scoreEngineVersion],
               ].map(([label, value]) => (
                 <div key={label} className="flex flex-col-reverse justify-end gap-1">
