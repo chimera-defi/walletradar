@@ -86,6 +86,16 @@ describe('build-redirects path handling', () => {
     expect(wroteOutside, `status=${result.status} stderr=${result.stderr} out=${outListing.join(',')}`).toEqual([]);
   });
 
+  it('writes no stub or rule file when a later entry is invalid', () => {
+    const { result, frontend } = runRedirects([
+      { from: '/old/', to: '/victim/' },
+      { from: '/../escaped/', to: '/victim/' },
+    ]);
+    expect(result.status).not.toBe(0);
+    expect(fs.existsSync(path.join(frontend, 'out', 'old', 'index.html'))).toBe(false);
+    expect(fs.existsSync(path.join(frontend, 'out', 'amplify-redirects.json'))).toBe(false);
+  });
+
   it('still builds a normal stub and Amplify rule', () => {
     const { result, frontend } = runRedirects([{ from: '/old/', to: '/victim/#details' }]);
     expect(result.status).toBe(0);
