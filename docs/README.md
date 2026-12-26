@@ -13,3 +13,4 @@ Maintainer docs. Datasets live in `data/tables/` (the nine comparison tables; si
 | [SEO_IMPLEMENTATION.md](./SEO_IMPLEMENTATION.md) | SEO, AEO and GEO setup and where it lives in the code |
 | [VERIFICATION.md](./VERIFICATION.md) | Verification log: value sources, open items, decided-against list |
 | [archive/](./archive/) | One-off records: card market sweep 2026-10-17, Porkbun incident, LLM citation tracking |
+| [verification/](./verification/) | Not published: per-category verification and re-check work logs moved out of the published details pages |
