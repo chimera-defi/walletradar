@@ -20,9 +20,9 @@
 | [**Transak**](https://transak.com/) | 85 | 🟢 | Developers | ~64 Countries (sources conflict) ‡ | Medium (Spread + Fee) | From €1 (SEPA on-ramp; varies by method) | Excellent (React SDK) | Both | ✅ | ✅ | ✅ | 2020 | 🟡 VC |
 | [**Coinbase Pay**](https://docs.cdp.coinbase.com/onramp/introduction/welcome) | 84 | 🟢 | Coinbase users | ~90+ Countries | Medium | Not published | Excellent (SDK) | Both | ✅ | ✅ | ✅ | 2012 | 🟢 Coinbase |
 | [**Alchemy Pay**](https://ramp.alchemypay.org/#/index) | 82 | 🟢 | Global pay rails | ~170+ Countries | Variable | Custom | Advanced (Plugin/API) | Both | ✅ | ✅ | ✅ | 2018 | 🟡 VC |
-| [**Mercuryo**](https://mercuryo.io/) | 82 | 🟢 | B2B | Global | Medium | Custom | Good | Both | ✅ | ✅ | ✅ | 2018 | 🟡 VC |
-| [**Banxa**](https://banxa.com/) | 81 | 🟡 | Local Pay | Global | Variable | Custom | Good | Both | ✅ | ✅ | ✅ | 2014 | 🟢 OSL Group |
+| [**Banxa**](https://banxa.com/) | 81 | 🟢 | Local Pay | Global | Variable | Custom | Good | Both | ✅ | ✅ | ✅ | 2014 | 🟢 OSL Group |
 | [**Simplex**](https://www.simplex.com/) | 81 | 🟢 | High limits | ~190+ Countries | Medium/High | ~$10.00 ‡ | Good (Widget) | Both | ✅ | ✅ | ✅ | 2014 | 🟢 Nuvei |
+| [**Mercuryo**](https://mercuryo.io/) | 80 | 🟡 | B2B | ~150+ Countries | Medium | Custom | Good | Both | ✅ | ✅ | ✅ | 2018 | 🟡 VC |
 | [**MoonPay**](https://www.moonpay.com/) | 79 | 🟡 | Coverage | ~170 Countries | High (Spread + Fee) | ~$3.99 | Great (Widget) | Both | ✅ | ✅ | ✅ | 2019 | 🟡 VC |
 | [**Utorg**](https://utorg.com/) | 78 | 🟡 | Multi-chain | ~130+ Countries | Medium | ~$5.00 ‡ | Good (Widget) | Both | ✅ | ✅ | ✅ | 2020 | 🔴 Unknown |
 | [**Coinify**](https://www.coinify.com/) | 77 | 🟡 | EU | ~170+ Countries | Medium | ~€5.00 ‡ | Good (API) | Both | ✅ | ✅ | ⚠️ | 2014 | 🟢 Revenue |

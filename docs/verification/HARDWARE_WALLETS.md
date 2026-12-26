@@ -45,6 +45,14 @@ Research covered 44 hardware rows (77 field checks). Ten checks across eight row
 - **Ledger Nano S:** end of life June 2022 ([Ledger policy](https://shop.ledger.com/pages/ledger-os-and-device-apps-policy)).
 - **Prices:** Arculus $99 ([product page](https://www.getarculus.com/products/arculus-cold-storage-wallet.html)); Tangem 2-card set $59.90 ([pricing](https://tangem.com/en/pricing/)).
 
+## Fact check 2026-12-26
+
+Read 2026-12-26:
+
+- **Foundation Passport Prime:** price changed from about €381 to €420.95, in stock; table, footnote and pros/cons updated. [Foundation Passport Prime](https://foundation.xyz/products/passport-prime)
+- **BitBox02 and BitBox02 Nova:** shop now displays USD $159 and $187 before a 5% holiday sale; euro list prices in the table unchanged. [BitBox shop](https://shop.bitbox.swiss/en/)
+- **No change:** [ColdCard Mk5](https://coldcard.com/mk5) $219; [Arculus](https://www.getarculus.com/products/arculus-cold-storage-wallet.html) $99, schema.org InStock; [KeepKey](https://keepkey.com/store) $59.95, in stock; [SecuX V20](https://secuxtech.com/products/v20-hardware-wallet-for-computer-mobile-user) $99, in stock; [GridPlus Lattice1](https://gridplus.io/products/grid-lattice1) $397, schema.org InStock; [Cypherock](https://www.cypherock.com/shop) $179 sale (list $209); [imKey Pro](https://shop.imkey.im/) $109.99; [Jade Core](https://store.blockstream.com/products/blockstream-jade-core) $99; [OneKey Pro 2](https://onekey.so/products/onekey-pro-2/) $299; [Keycard Shell](https://keycard.tech/products/keycard-shell) €129 sale (regular €149); [Ellipal Titan 2.0](https://www.ellipal.com/) €170 sale on the EU store.
+
 ## Re-check 2026-12-25
 
 No table value changed. Holiday sale prices were not applied. Prices confirmed on vendor pages: [ColdCard Mk5](https://coldcard.com/mk5) $219, [ColdCard Q](https://coldcard.com/q) $319, [SafePal S1 and X1](https://www.safepal.com/en/store), [OneKey](https://onekey.so/products/onekey-pro/) list prices, [Ledger](https://shop.ledger.com/products/ledger-nano-s-plus) Nano S+, Nano X, Gen5, Flex and Stax, [KeepKey](https://keepkey.com/store) $59.95, [imKey Pro](https://shop.imkey.im/) $109.99, [ERA Wallet](https://era-wallet.com/products) $226, [Tangem](https://tangem.com/en/pricing/) $59.90, [Arculus](https://www.getarculus.com/products/arculus-cold-storage-wallet.html) $99, [Bitkey](https://bitkey.world/) €230.
