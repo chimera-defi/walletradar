@@ -158,6 +158,27 @@ it('catches article drift and reports affected claims without rewriting them', (
   expect(clean.stdout).not.toContain('drift');
 });
 
+// Every lowered prose score must come back (including markdown-link mentions) or be left as a review line.
+it('restores linked prose scores and reports unparseable score mentions', () => {
+  const { root, script, spawnSync } = copySyncRepo();
+  const asOf = ['--as-of', '2026-12-18T00:00:00Z'];
+  const files = ['most-secure-hardware-wallet.md', 'rabby-vs-metamask.md'].map((name) => path.join(root, 'articles', name));
+  for (const file of files) {
+    const text = fs.readFileSync(file, 'utf8')
+      .replace(/\((\d{1,3})-(\d{1,3})\/100\)/g, (_m, a, b) => `(${Number(a) - 1}-${Number(b) - 1}/100)`)
+      .replace(/\((\d{1,3})\/100\)/g, (_m, n) => `(${Number(n) - 1}/100)`);
+    fs.writeFileSync(file, text);
+  }
+  const write = spawnSync(process.execPath, [script, '--write', ...asOf], { encoding: 'utf8' });
+  expect(write.status).toBe(0);
+  const hardware = fs.readFileSync(files[0], 'utf8');
+  expect(hardware).toContain('[ColdCard Mk5](/wallets/hardware/coldcard-mk5) (85/100)');
+  expect(hardware).toContain('Ledger scores lower (50-58/100)');
+  expect(write.stdout).toContain('review article:most-secure-hardware-wallet.md line 195:');
+  expect(write.stdout).toContain('review article:most-secure-hardware-wallet.md line 240:');
+  expect(fs.readFileSync(files[1], 'utf8')).not.toContain('(85/100)');
+});
+
 it('reports a clean run when articles already match the tables', () => {
   const { script, spawnSync } = copySyncRepo();
   const run = spawnSync(process.execPath, [script], { encoding: 'utf8' });
