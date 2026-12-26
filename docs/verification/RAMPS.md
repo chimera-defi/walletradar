@@ -49,6 +49,21 @@ New providers: none added. No candidate had primary-source figures for every col
 
 ---
 
+## Re-check 2026-12-26
+
+Started from the oldest read dates and the UNVERIFIED rows; covered 8 providers.
+
+- **Mercuryo:** Homepage and on-ramp page say 150+ / 150 countries, 70+ cryptocurrencies, 10+ payment methods ([mercuryo.io](https://mercuryo.io/), [mercuryo.io/on-ramp](https://mercuryo.io/on-ramp), read 2026-12-26). Changed `Coverage` from `Global` to `~150+ Countries`; fees still not published.
+- **Alchemy Pay:** [ramp.alchemypay.org](https://ramp.alchemypay.org/) still only serves a JavaScript shell with no readable content; no change.
+- **Changelly:** [changelly.com/business](https://changelly.com/business) and [fiat-api](https://changelly.com/business/fiat-api) show the Fiat on/off-ramp API (200+ crypto assets, 100+ fiat currencies, 20+ payment methods) and partner integration is free with flexible partner fees; no end-user fee figure or country list, so the UNVERIFIED min fee and Medium fee model are unchanged.
+- **Guardarian:** [guardarian.com](https://guardarian.com/) still shows 170+ countries, 1000+ cryptocurrencies, 30+ fiat currencies, 20+ payment methods and "Zero extra costs"; FAQ gives daily limits €15-€50,000. No fee figure, so min fee stays UNVERIFIED. [Terms](https://guardarian.com/terms-of-service) (updated 2026-12-18) say EEA services are provided by MiCA-authorised third parties.
+- **Utorg:** [utorg.com](https://utorg.com/) and [embedded-onramp](https://utorg.com/embedded-onramp) show 130+ countries, 30+ payment methods, 30+ coins across 14 blockchains, on-/off-ramp in one widget; [personal](https://utorg.com/personal) mentions 30+ local payment methods. No minimum fee published; ~$5.00 stays UNVERIFIED.
+- **Coinify:** [coinify.com](https://www.coinify.com/) home still carries the "services are temporarily unavailable" banner and shows 170+ countries; status ⚠️ and coverage unchanged. Fee page not fetched.
+- **Modern Treasury:** [moderntreasury.com](https://www.moderntreasury.com/) and [pricing](https://www.moderntreasury.com/pricing) describe usage-based pricing across rails incl. stablecoins; pricing FAQ says an on/off-ramp includes a fiat rail fee plus a conversion fee, both varying by rail. No figures, so Usage Based/Custom unchanged.
+- **onesafe:** [onesafe.io/pricing](https://onesafe.io/pricing) confirms 0.15% fiat deposit/withdrawal, $25 wire withdrawal, 0.25% FX deposit fee and free USDC on paid plans (USDT 0.1%); availability is global except OFAC-sanctioned countries and certain US states. Table cells unchanged.
+
+---
+
 ## Fact check 2026-12-24
 
 Read 2026-12-24:

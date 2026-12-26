@@ -334,4 +334,4 @@ The scoring system evaluates QR payment providers across multiple dimensions:
 
 ---
 
-**Last Updated:** December 25, 2026
+**Last Updated:** December 26, 2026

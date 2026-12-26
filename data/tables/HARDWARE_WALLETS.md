@@ -23,8 +23,8 @@
 | [**ERA Wallet**](https://era-wallet.com/) | 70 | 🔴 | ❌ Inactive | ✅ ATECC | ✅ Full | ⚠️ Partial | E-Ink Touch | ~$226 | QR/NFC | 2022 | 🔴 DAO grant | [ERA-firmware-p](https://github.com/ERAWLT/ERA-firmware-p) |
 | [**Krux**](https://selfcustody.github.io/krux/) | 70 | 🟢 | ✅ Active | ❌ None | ✅ Full | ✅ Full | LCD | ~$30-100* | QR | 2021 | 🔴 Community | [krux](https://github.com/selfcustody/krux) |
 | [**SeedSigner**](https://seedsigner.com/) | 70 | 🟢 | ✅ Active | ❌ None | ✅ Full | ✅ Full | LCD | ~$50 or less* | QR | 2020 | 🔴 Community | [seedsigner](https://github.com/SeedSigner/seedsigner) |
+| [**Foundation Passport Prime**](https://foundation.xyz/products/passport-prime) | 68 | 🟢 | ⚠️ Slow | ✅ SE | ❌ | ✅ Full | Touch Color | ~$349 | BT/NFC/USB-C/QR | 2020 | 🟡 VC | [KeyOS](https://github.com/Foundation-Devices/KeyOS) |
 | [**Specter DIY**](https://specter.solutions/hardware/) | 68 | 🟢 | ✅ Active | ❌ None | ✅ Full | ✅ Full | LCD | ~$50-150* | QR | 2020 | 🔴 Community | [specter-diy](https://github.com/cryptoadvance/specter-diy) |
-| [**Foundation Passport Prime**](https://foundation.xyz/products/passport-prime) | 67 | 🟢 | ⚠️ Slow | ✅ SE | ❌ | ✅ Full | Touch Color | ~€381 | BT/NFC/USB-C/QR | 2020 | 🟡 VC | [KeyOS](https://github.com/Foundation-Devices/KeyOS) |
 | [**Keycard**](https://keycard.tech/) | 65 | 🟡 | ✅ Active | ✅ CC | ❌ | ✅ Full | None | ~€29 | NFC | 2017 | 🟢 Status | [status-keycard](https://github.com/keycard-tech/status-keycard) |
 | [**NGRAVE ZERO**](https://www.ngrave.io/) | 65 | 🟡 | 🔒 Private | ✅ SE | ✅ Full | ⚠️ Partial | Touch Color | ~$398 | QR | 2018 | 🟡 VC | Private |
 | [**OneKey Classic 1S Pure**](https://onekey.so/) | 62 | 🔴 | ❌ Inactive | ✅ SE | ❌ | ✅ Full | Mono OLED | ~$79 | USB-C/BT | 2019 | 🟡 VC | [firmware](https://github.com/OneKeyHQ/firmware) |
@@ -54,7 +54,7 @@
 
 *\* DIY wallets: the price varies with the components bought. Self-assembly required.*
 *‡ Price UNVERIFIED on 2026-10-17: ColdCard Mk4 is not sold any more (coldcard.com/mk4: "replaced by Mk5") and has no current price, so ~$160 is the previous value.*
-*Prices are USD from official stores on 2026-10-15. BitBox02, BitBox02 Nova, Cypherock X1 Standard, imKey Pro, Jade Core and OneKey Pro 2 were read on 2026-10-17. A cell shows € when the store sells in euros and no USD price was available: Keycard, Passport Prime, Bitkey, BC Vault, BitBox02 and BitBox02 Nova. Arculus ($99, getarculus.com) and Tangem (2-card set $59.90, tangem.com/en/pricing) were read on 2026-12-24. BitBox02 and Nova are €149 and €175 on shop.bitbox.swiss. A euro price is scored by face value, like a USD amount. Blockstream Jade is on sale at $67 (list $79). Jade Plus is $149 plastic, $169 metal.*
+*Prices are USD from official stores on 2026-10-15. BitBox02, BitBox02 Nova, Cypherock X1 Standard, imKey Pro, Jade Core and OneKey Pro 2 were read on 2026-10-17. A cell shows € when the store sells in euros and no USD price was available: Keycard, Bitkey, BC Vault, BitBox02 and BitBox02 Nova. Arculus ($99, getarculus.com) and Tangem (2-card set $59.90, tangem.com/en/pricing) were read on 2026-12-24. BitBox02 and Nova are €149 and €175 on shop.bitbox.swiss. A euro price is scored by face value, like a USD amount. Passport Prime is $349 on foundation.xyz with a US ship-to country (read 2026-12-26); EU ship-to countries see a euro price that differs by country. Blockstream Jade is on sale at $67 (list $79). Jade Plus is $149 plastic, $169 metal.*
 *Cypherock X1 Standard $179 is the sale price (list $209, cypherock.com/shop). Keycard Shell €129 is the sale price (regular €149, keycard.tech). imKey Pro is $109.99 (shop.imkey.im). Jade Core is $99 on blockstream.com/jade and store.blockstream.com/products/blockstream-jade-core. The page lists USB-C, Bluetooth and a 1.9" LCD but no camera or air-gap feature, so Air-Gap reads ❌. OneKey Pro 2 ($299, onekey.so/products/onekey-pro-2/) is partial data. The page lists 4 EAL6+ secure elements, Bluetooth, NFC, USB-C and Air-Gap, and says all software and firmware are open source. No public Pro 2 firmware repo was identified, so GitHub and Activity are TBD. The vendor spec table lists camera-based QR signing, so Air-Gap reads ✅ Full (vendor claim, not tested). Open Source reads ⚠️ Partial: the product page says all software and firmware are open source, but OneKey's [buying guide](https://onekey.so/blog/learn/hardware-wallet-buying-guide/) says the safeOS 2 source is not currently public (read 2026-12-24).*
 *Coinkite's [about page](https://coldcard.com/about) says Coinkite was founded in 2012, and [seedsigner.com](https://seedsigner.com/) says a SeedSigner can be built "for less than $50" (both read 2026-12-24).*
 *Jade and Jade Plus use a "virtual secure element" (open-source blind oracle) instead of a physical chip, so the Secure Elem cell reads None.*
@@ -86,7 +86,7 @@
 **Foundation Passport Prime**
 - ✅ Open firmware with a secure element and a 3.5" touchscreen
 - ⚠️ Uses Bluetooth, NFC and USB-C, so it is not air-gapped like the discontinued Passport Core
-- ⚠️ Sold in euros (about €381 on the store); no USD price was shown
+- ⚠️ $349 for a US ship-to country; euro prices differ by country
 
 **Trezor Safe 7 / Safe 5 (78 / 78)**
 - ✅ Cleanest mainstream open-source USB workflow
@@ -139,7 +139,7 @@
 
 > **TL;DR:** Use **Keystone 3 Pro** (92) for the top air-gapped multi-asset option. Use **ColdCard Mk5 / Q** (85 / 82) for Bitcoin-first security, and read the July 2026 seed-generation advisory first. Use **Keycard Shell** (84) or **Blockstream Jade** (74) for open QR-capable setups. Use **Trezor Safe 7 / 5 / 3** (78 / 78 / 77) for a USB-first open-source workflow with mainstream wallet integrations. The original Foundation Passport is discontinued.
 
-**Last Updated:** December 25, 2026 | [Scoring Methodology](./HARDWARE_WALLETS_DETAILS.md#scoring-methodology) | [GitHub Activity Data](./HARDWARE_WALLETS_DETAILS.md#github-metrics-firmware-repositories) | [View Company Aggregates](./HARDWARE_WALLETS_DETAILS.md#company-aggregates-derived)
+**Last Updated:** December 26, 2026 | [Scoring Methodology](./HARDWARE_WALLETS_DETAILS.md#scoring-methodology) | [GitHub Activity Data](./HARDWARE_WALLETS_DETAILS.md#github-metrics-firmware-repositories) | [View Company Aggregates](./HARDWARE_WALLETS_DETAILS.md#company-aggregates-derived)
 
 **Related:** See [Software Wallet Comparison](./SOFTWARE_WALLETS.md) for EVM wallet recommendations and integration details.
 **Companies:** See [Hardware Wallet Companies](./HARDWARE_WALLETS_DETAILS.md#company-aggregates-derived) for aggregated scores and wallet counts by manufacturer.

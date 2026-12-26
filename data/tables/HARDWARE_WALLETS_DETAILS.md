@@ -19,7 +19,7 @@
 | 5 | **ColdCard Q** | 82 | ✅ Active | 🟢 |
 <!-- GENERATED_HARDWARE_SNAPSHOT_END -->
 
-**Last Updated:** December 25, 2026 | [Scoring Methodology](#scoring-methodology) | [GitHub Activity Data](#github-metrics-firmware-repositories) | [Company Aggregates](#company-aggregates-derived)
+**Last Updated:** December 26, 2026 | [Scoring Methodology](#scoring-methodology) | [GitHub Activity Data](#github-metrics-firmware-repositories) | [Company Aggregates](#company-aggregates-derived)
 
 **Related:** See [Software Wallet Comparison](./SOFTWARE_WALLETS.md) for EVM wallet recommendations and integration details.
 **Companies:** See [Company Aggregates](#company-aggregates-derived) for aggregated scores and wallet counts by manufacturer.
@@ -331,7 +331,7 @@ Derived from [HARDWARE_WALLETS.md](./HARDWARE_WALLETS.md) by `scripts/sync_table
 | **Trezor** | 77.7 | 3 | Trezor Safe 5, Trezor Safe 7, Trezor Safe 3 |
 | **Keycard** | 74.5 | 2 | Keycard Shell, Keycard |
 | **BitBox** | 72.0 | 2 | BitBox02, BitBox02 Nova |
-| **Foundation** | 71.5 | 2 | Foundation Passport (Core), Foundation Passport Prime |
+| **Foundation** | 72.0 | 2 | Foundation Passport (Core), Foundation Passport Prime |
 | **SafePal** | 70.5 | 2 | SafePal S1, SafePal X1 |
 | **Cypherock** | 70.0 | 1 | Cypherock X1 Standard |
 | **ERA** | 70.0 | 1 | ERA Wallet |
