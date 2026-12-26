@@ -287,37 +287,23 @@ export default async function DocumentPage({ params: paramsPromise }: PageProps)
             </section>
           )}
 
-          {/* Merchant Feed (collapsible, near footer) */}
-          {isTablePage && (
+          {/* Merchant feed: only hardware wallets have one */}
+          {document.slug === 'hardware-wallets' && (
             <details className="md-section mt-8 rounded-lg border border-border bg-card/50 overflow-hidden" id="merchant-feed">
               <summary className="flex items-center gap-3 p-3 cursor-pointer bg-muted/30 hover:bg-muted/50 transition-colors md-section-summary">
                 <Rss className="h-5 w-5 text-muted-foreground flex-shrink-0" aria-hidden />
                 <span className="font-semibold text-foreground">Product feed (hardware prices, XML)</span>
               </summary>
-              <div className="p-4 border-t border-border text-sm text-muted-foreground space-y-2">
-                {document.slug === 'hardware-wallets' ? (
-                  <p>
-                    <a href={`${brand.baseUrl}/merchant-center.xml`} className="text-sky-700 dark:text-sky-400 hover:text-sky-300 underline">
-                      merchant-center.xml
-                    </a>
-                    {': verified USD pricing for hardware wallets. Exclusions: '}
-                    <a href="https://github.com/chimera-defi/walletradar/blob/main/docs/MERCHANT_FEED.md" className="text-sky-700 dark:text-sky-400 hover:text-sky-300 underline" target="_blank" rel="noopener noreferrer">
-                      MERCHANT_FEED.md
-                    </a>
-                  </p>
-                ) : (
-                  <p>
-                    Merchant feed not available for this category. The feed covers hardware wallets only.{' '}
-                    <Link href="/docs/hardware-wallets#merchant-feed" className="text-sky-700 dark:text-sky-400 hover:text-sky-300 underline">
-                      See Hardware Wallets
-                    </Link>
-                    {' for '}
-                    <a href={`${brand.baseUrl}/merchant-center.xml`} className="text-sky-700 dark:text-sky-400 hover:text-sky-300 underline">
-                      merchant-center.xml
-                    </a>
-                    .
-                  </p>
-                )}
+              <div className="p-4 border-t border-border text-sm text-muted-foreground">
+                <p>
+                  <a href={`${brand.baseUrl}/merchant-center.xml`} className="text-sky-700 dark:text-sky-400 hover:text-sky-300 underline">
+                    merchant-center.xml
+                  </a>
+                  {': verified USD pricing for hardware wallets. Exclusions: '}
+                  <a href="https://github.com/chimera-defi/walletradar/blob/main/docs/MERCHANT_FEED.md" className="text-sky-700 dark:text-sky-400 hover:text-sky-300 underline" target="_blank" rel="noopener noreferrer">
+                    MERCHANT_FEED.md
+                  </a>
+                </p>
               </div>
             </details>
           )}
