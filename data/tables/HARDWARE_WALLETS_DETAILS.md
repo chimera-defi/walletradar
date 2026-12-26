@@ -2,7 +2,7 @@
 
 > 📊 **View the comparison table:** [See all wallets at a glance →](./HARDWARE_WALLETS.md)
 
-> **Source of truth note:** Current `Score` and `Rec` values are generated from the visible columns in [HARDWARE_WALLETS.md](./HARDWARE_WALLETS.md) via `scripts/sync_table_scores.js` (`2026-04-visible-columns-v3`). If a long-form section below mentions older numeric scores, trust the main comparison table.
+> **Source of truth note:** `Score` and `Rec` come from the visible columns in [HARDWARE_WALLETS.md](./HARDWARE_WALLETS.md); if a long-form section below mentions older numeric scores, trust the main comparison table.
 
 > **TL;DR:** The generated snapshot below mirrors the main table's order and scores. Use it for the latest rankings. The sections after it explain security architecture, firmware transparency and tradeoffs.
 
@@ -19,7 +19,7 @@
 | 5 | **ColdCard Q** | 82 | ✅ Active | 🟢 |
 <!-- GENERATED_HARDWARE_SNAPSHOT_END -->
 
-**Last Updated:** December 25, 2026 | [Scoring Methodology](#-scoring-methodology) | [GitHub Activity Data](#github-metrics-firmware-repositories) | [Company Aggregates](#company-aggregates-derived)
+**Last Updated:** December 25, 2026 | [Scoring Methodology](#scoring-methodology) | [GitHub Activity Data](#github-metrics-firmware-repositories) | [Company Aggregates](#company-aggregates-derived)
 
 **Related:** See [Software Wallet Comparison](./SOFTWARE_WALLETS.md) for EVM wallet recommendations and integration details.
 **Companies:** See [Company Aggregates](#company-aggregates-derived) for aggregated scores and wallet counts by manufacturer.
@@ -29,13 +29,13 @@
 ## Table of Contents
 
 - [Complete Hardware Wallet Comparison](./HARDWARE_WALLETS.md#complete-hardware-wallet-comparison) (Table View)
-- [Quick Recommendations](#-quick-recommendations)
+- [Quick Recommendations](#quick-recommendations)
 - [GitHub Metrics](#github-metrics-firmware-repositories)
-- [Security Deep Dive](#-security-deep-dive)
-- [Scoring Methodology](#-scoring-methodology)
-- [Wallets to Avoid or Use with Caution](#-wallets-to-avoid-or-use-with-caution)
-- [Why Look Beyond Ledger?](#-why-look-beyond-ledger)
-- [Ledger Migration](#-ledger-migration)
+- [Security Deep Dive](#security-deep-dive)
+- [Scoring Methodology](#scoring-methodology)
+- [Wallets to Avoid or Use with Caution](#wallets-to-avoid-or-use-with-caution)
+- [Why Look Beyond Ledger?](#why-look-beyond-ledger)
+- [Ledger Migration](#ledger-migration)
 - [Resources](#resources)
 - [Company Aggregates](#company-aggregates-derived)
 
@@ -47,7 +47,7 @@ Complete explanations for all table columns:
 
 | Column | Values | Meaning |
 |--------|--------|---------|
-| **Score** | 0-100 | Weighted score prioritizing security, transparency, activity, company track record, and UX. See [Scoring Methodology](#-scoring-methodology) |
+| **Score** | 0-100 | Weighted score prioritizing security, transparency, activity, company track record, and UX. See [Scoring Methodology](#scoring-methodology) |
 | **GitHub** | Link or "Private" | Firmware repository link | "Private" = closed source firmware |
 | **Air-Gap** | ✅ Full / ❌ | ✅ Full = QR/MicroSD only (never connects to computer during signing) | ❌ = USB/BT connection required |
 | **Open Source** | ✅ Full / ⚠️ Partial / ❌ Closed | ✅ Full = Firmware + bootloader open source | ⚠️ Partial = App open, firmware closed | ❌ Closed = No open source code |
@@ -119,11 +119,11 @@ Frequent updates can indicate instability in a software wallet. Hardware wallet 
 
 ---
 
-## 🏆 Quick Recommendations
+## Quick Recommendations
 
 **Quick Answers (current scores from the main table):** Highest score? **Keystone 3 Pro** (92) at ~$149. Bitcoin-only? **ColdCard Mk5** (85) at ~$219 or **Mk4** (86, replaced by the Mk5 per coldcard.com/mk4 and no longer sold), after reading the July 2026 advisory below. Best value? **Trezor Safe 3** (77) at ~$59. Budget QR-capable option? **Blockstream Jade** (74) at ~$67. See [full comparison table](./HARDWARE_WALLETS.md#complete-hardware-wallet-comparison) for all hardware wallets.
 
-**Jump to:** [Comparison Table](./HARDWARE_WALLETS.md#complete-hardware-wallet-comparison) | [Scoring Methodology](#-scoring-methodology) | [Security Deep Dive](#-security-deep-dive) | [Why Look Beyond Ledger?](#-why-look-beyond-ledger)
+**Jump to:** [Comparison Table](./HARDWARE_WALLETS.md#complete-hardware-wallet-comparison) | [Scoring Methodology](#scoring-methodology) | [Security Deep Dive](#security-deep-dive) | [Why Look Beyond Ledger?](#why-look-beyond-ledger)
 
 ### Top Picks by Use Case
 
@@ -150,7 +150,7 @@ For technically-inclined users who want maximum transparency and control:
 - ✅ **Pros:** Fully open source, air-gapped, no supply chain trust, educational, cheap
 - ❌ **Cons:** No Secure Element (lower physical security), requires assembly, no manufacturer warranty
 
-### ⚠️ Wallets to Avoid or Use with Caution
+### Wallets to Avoid or Use with Caution
 
 | Wallet | Score | Issue |
 |--------|-------|-------|
@@ -162,11 +162,11 @@ For technically-inclined users who want maximum transparency and control:
 | **BC Vault** | 30 | Closed source, no SE, unconventional backup |
 | **ColdCard (seeds made on affected firmware)** | see main table | Weak seed-generation RNG, funds stolen, seeds must be migrated (see Security Incidents) |
 
-**See also:** [Why Look Beyond Ledger?](#-why-look-beyond-ledger) for details on Ledger Recover concerns.
+**See also:** [Why Look Beyond Ledger?](#why-look-beyond-ledger) for details on Ledger Recover concerns.
 
 ---
 
-## 🔒 Security Deep Dive
+## Security Deep Dive
 
 Secure element, firmware openness, reproducible builds and anti-tamper features for each device.
 
@@ -212,7 +212,7 @@ Secure element, firmware openness, reproducible builds and anti-tamper features 
 
 ---
 
-## 📊 Scoring Methodology
+## Scoring Methodology
 
 **Quick Reference:** Score = Security Architecture (34) + Transparency & Maintenance (28) + Usability & Value (32) + Company Track Record (6) = 100 total
 
@@ -225,15 +225,13 @@ Hardware wallet scores are generated from the visible columns in [HARDWARE_WALLE
 | **Usability & Value** | 32 pts | Display ergonomics + price + connectivity tradeoffs | Table columns |
 | **Company Track Record** | 6 pts | Founded year + funding durability signal | `Founded` + `Funding` columns |
 
-Per-wallet scores are in the [HARDWARE_WALLETS.md](./HARDWARE_WALLETS.md) table. They are generated by `frontend/src/lib/scoring.js` (run `bun scripts/sync_table_scores.js --write`). The older 100-point rubric and per-wallet breakdown table were removed because they no longer matched the generated scores. The formula for new rows is in [CONTRIBUTING.md](../../CONTRIBUTING.md).
+Scores are generated from the visible columns in the [HARDWARE_WALLETS.md](./HARDWARE_WALLETS.md) table; the formula for new rows is in [CONTRIBUTING.md](../../CONTRIBUTING.md).
 
 *DIY/self-build devices (Specter DIY, SeedSigner, Krux) have no Secure Element but are fully air-gapped via QR codes.*
 
 ---
 
 ## 2026 Security Incidents
-
-Checked 2026-10-15; that covers the ColdCard, Trezor Safe 7, ShipMonk and BitBox Dixence rows, and all other rows were read and added on 2026-12-24. Primary sources are named. Anything only reported by news sites is marked.
 
 | Date | Vendor | What happened | Source |
 |------|--------|---------------|--------|
@@ -256,11 +254,11 @@ Checked 2026-10-15; that covers the ColdCard, Trezor Safe 7, ShipMonk and BitBox
 | 2026-12-15 | Ledger (all devices) | Per Ledger: a Ledger OS random-number bias affected apps that sign with Schnorr signatures in random-nonce mode: Bitcoin Taproot, Kaspa, Qtum, Acre, Babylon Vault, Core, Hashi and Solar. With enough public signatures from one address, an attacker could recover its private key. Ledger released the OS and app fix on 2026-12-11. Recovery phrases are not affected. Per Ledger, updating does not protect addresses that already signed, and it advises anyone who sent from a Taproot (bc1p) account with a Bitcoin app older than 2.6.0 (Nano S: older than 2.2.10), or used the other listed apps, to update the app and Ledger OS, then move funds. | [Ledger technical report](https://www.ledger.com/blog-os-randomness-signatures-technical-report) |
 | 2026-12-21 | BitBox | News-reported: BitBox said it is investigating a possible data breach at its third-party fiat payment provider, after customers got phishing emails at addresses used only for BitBox orders (reports since late November). Not confirmed. Emails and payment dates appear to be in the attackers' hands; payment methods, phone numbers and billing addresses could be affected. No evidence that the online store or internal systems were compromised. No device flaw reported. From news reports only (UNVERIFIED against BitBox, whose blog returned HTTP 403 on 2026-12-24). | [PANews](https://panews.io/articles/01a298fa-4f3a-7647-8d32-2b1fc9e01696), [TokenPost](https://www.tokenpost.com/news/technology/79697) |
 
-Searches run on 2026-10-15 turned up no 2026 vulnerability reports for OneKey or Jade. This is an absence of search results, not an audit.
+No 2026 vulnerability reports were found for OneKey or Jade; this is an absence of search results, not an audit.
 
 ---
 
-## ❓ Why Look Beyond Ledger?
+## Why Look Beyond Ledger?
 
 **Ledger Recover (May 2023):** Firmware can extract and transmit seed phrase fragments to third-party custodians. Even if "optional," this capability violates the core principle that **private keys should NEVER leave the device**.
 
@@ -272,7 +270,7 @@ Searches run on 2026-10-15 turned up no 2026 vulnerability reports for OneKey or
 
 ---
 
-## 🔄 Ledger Migration
+## Ledger Migration
 
 | From | To | Why |
 |------|-----|-----|
@@ -284,37 +282,20 @@ Searches run on 2026-10-15 turned up no 2026 vulnerability reports for OneKey or
 
 ---
 
-## Re-check 2026-12-05
+## Sources
 
-Research covered 44 hardware rows (77 field checks). Ten checks across eight rows were blocked: Keycard, Keycard Shell, GridPlus Lattice1 and SecuX V20 returned HTTP 429; BitBox02 and BitBox02 Nova returned HTTP 403; Ledger Nano X and Stax prices were not readable in the JS-rendered pages. Prices were re-checked during Black Friday sales and no table prices changed.
+- ColdCard Mk4: not sold and replaced by Mk5 ([Mk4 notice](https://coldcard.com/mk4)); USB-C and NFC ([Mk4 docs](https://coldcard.com/docs/coldcard-mk4/)).
+- ColdCard Mk5: ~$219, USB-C and NFC ([product page](https://coldcard.com/mk5)).
+- ColdCard Q: ~$319, USB-C and NFC ([product page](https://coldcard.com/q)).
+- OneKey Pro: discontinued, replaced by Pro 2 ([OneKey help](https://help.onekey.so/en/articles/17673493-onekey-product-lineup-what-s-currently-available)); QR air-gap signing, USB-C and Bluetooth ([product page](https://onekey.so/products/onekey-pro/)).
+- OneKey Classic 1S and 1S Pure: USB-C and Bluetooth ([Classic 1S](https://onekey.so/products/onekey-classic-1s/), [buying guide](https://onekey.so/blog/learn/hardware-wallet-buying-guide/)).
+- OneKey Pro 2: camera QR air-gap signing and ~$299 ([product page](https://onekey.so/products/onekey-pro-2/)); safeOS 2 source not currently public ([buying guide](https://onekey.so/blog/learn/hardware-wallet-buying-guide/)).
+- BitBox02 Nova: Bluetooth ([firmware changelog](https://github.com/BitBoxSwiss/bitbox02-firmware/blob/master/CHANGELOG.md)); Optiga Trust M secure element (secondary source: [getbitcoin.guide](https://getbitcoin.guide/articles/bitbox02-review/)).
+- Specter DIY: STM32F469I-DISCO board ([shopping list](https://github.com/cryptoadvance/specter-diy/blob/master/docs/shopping.md)).
+- Ledger Nano S: end of life June 2022 ([Ledger policy](https://shop.ledger.com/pages/ledger-os-and-device-apps-policy)).
+- Prices: Arculus $99 ([product page](https://www.getarculus.com/products/arculus-cold-storage-wallet.html)); Tangem 2-card set $59.90 ([pricing](https://tangem.com/en/pricing/)); Bitkey ~€230 ([site](https://bitkey.world/)); ERA Wallet $226 ([products](https://era-wallet.com/products)); KeepKey ~$60 ([store](https://keepkey.com/store)); imKey Pro $109.99 ([shop](https://shop.imkey.im/)); SafePal S1 and X1 ([store](https://www.safepal.com/en/store)); Ledger Nano S+, Nano X, Gen5, Flex and Stax ([Ledger shop](https://shop.ledger.com/products/ledger-nano-s-plus)).
 
-- **ColdCard Mk4** is not sold and was replaced by the Mk5. The row now labels that status without changing the Mk4 score. [ColdCard Mk4](https://coldcard.com/mk4) (existing replacement notice) and [ColdCard's current lineup](https://coldcard.com/), read 2026-12-05.
-- **OneKey Pro 2** now lists USB-C, Bluetooth, NFC and QR in Connectivity. It remains partial data. [OneKey Pro 2](https://onekey.so/products/onekey-pro-2/), read 2026-12-05.
-- **Lead not applied:** [Ledger Atom](https://shop.ledger.com/pages/ledger-atom) is still in development and not on sale.
-- **Update 2026-12-24:** [Ledger Atom](https://shop.ledger.com/pages/ledger-atom) is still in development but now takes reservations: $100 deposit today and $749 at shipping, estimated for mid-2027. Not added to the table.
-
-## Recheck log (2026-10-17, pass 3)
-
-| Item | Result | Source |
-|------|--------|--------|
-| Arculus price | ~$100 (UNVERIFIED) -> ~$60. Product page "Arculus Cold Storage Wallet" shows $59.76 current price and $99.00 non-sale price (page metadata `product:price:amount` and `og:price:standard_amount`), in stock. Fetched with headless Chromium after plain fetches returned 403. The sale price can end; list is $99. Score 39 -> 41. Superseded 2026-12-24: list price $99 kept, score 39. | https://www.getarculus.com/products/arculus-cold-storage-wallet.html |
-| ColdCard Mk4 price | Still unresolved, ~$160 kept with ‡. coldcard.com/mk4 says "COLDCARD Mk4 has been replaced by Mk5"; the Coinkite store lists Mk4 only as a compatible-device note on an accessory, with no Mk4 product price. | https://coldcard.com/mk4, https://store.coinkite.com/store |
-
-## Fact check 2026-12-24
-
-- **ColdCard:** Mk5 display is OLED ([coldcard.com](https://coldcard.com/)). Connectivity includes USB-C on Mk4, Mk5 and Q, and NFC on Mk4, Mk5 and Q ([Mk4](https://coldcard.com/mk4), [Mk5](https://coldcard.com/mk5), [lineup](https://coldcard.com/), [Mk4 docs](https://coldcard.com/docs/coldcard-mk4/)).
-- **OneKey Pro:** discontinued, replaced by Pro 2 ([OneKey help](https://help.onekey.so/en/articles/17673493-onekey-product-lineup-what-s-currently-available)); QR air-gap signing, USB-C and Bluetooth ([product page](https://onekey.so/products/onekey-pro/)).
-- **OneKey Classic 1S and 1S Pure:** USB-C and Bluetooth ([Classic 1S](https://onekey.so/products/onekey-classic-1s/), [buying guide](https://onekey.so/blog/learn/hardware-wallet-buying-guide/)).
-- **OneKey Pro 2:** camera QR air-gap signing per the vendor ([product page](https://onekey.so/products/onekey-pro-2/)); safeOS 2 source not currently public ([buying guide](https://onekey.so/blog/learn/hardware-wallet-buying-guide/)).
-- **BitBox02 Nova:** Bluetooth ([firmware changelog](https://github.com/BitBoxSwiss/bitbox02-firmware/blob/master/CHANGELOG.md)); Optiga Trust M V3 secure element (secondary source: [getbitcoin.guide](https://getbitcoin.guide/articles/bitbox02-review/); BitBox's own page was not read).
-- **SafePal S1 and X1:** public GPL-3.0 firmware app repos ([S1](https://github.com/SafePalWallet/safepal-s1), [X1](https://github.com/SafePalWallet/safepal-x1)).
-- **Specter DIY:** built on the STM32F469I-DISCO board ([shopping list](https://github.com/cryptoadvance/specter-diy/blob/master/docs/shopping.md)); Bitcoin and Liquid ([README](https://github.com/cryptoadvance/specter-diy), [vendor page](https://specter.solutions/hardware/)).
-- **Ledger Nano S:** end of life June 2022 ([Ledger policy](https://shop.ledger.com/pages/ledger-os-and-device-apps-policy)).
-- **Prices:** Arculus $99 ([product page](https://www.getarculus.com/products/arculus-cold-storage-wallet.html)); Tangem 2-card set $59.90 ([pricing](https://tangem.com/en/pricing/)).
-
-## Re-check 2026-12-25
-
-No table value changed. Holiday sale prices were not applied. Prices confirmed on vendor pages: [ColdCard Mk5](https://coldcard.com/mk5) $219, [ColdCard Q](https://coldcard.com/q) $319, [SafePal S1 and X1](https://www.safepal.com/en/store), [OneKey](https://onekey.so/products/onekey-pro/) list prices, [Ledger](https://shop.ledger.com/products/ledger-nano-s-plus) Nano S+, Nano X, Gen5, Flex and Stax, [KeepKey](https://keepkey.com/store) $59.95, [imKey Pro](https://shop.imkey.im/) $109.99, [ERA Wallet](https://era-wallet.com/products) $226, [Tangem](https://tangem.com/en/pricing/) $59.90, [Arculus](https://www.getarculus.com/products/arculus-cold-storage-wallet.html) $99, [Bitkey](https://bitkey.world/) €230.
+---
 
 ## Resources
 

@@ -80,7 +80,7 @@
 
 ---
 
-> ⚠️ **Data Accuracy Note:** Re-checked 2026-10-15 against provider pages. Changes: BitPay's fee is tiered 2% + 25¢ (not 1%). NOWPayments starts at 1% (not 0.5%). YODL Pay is live in AR, BO, BR, CO, ID, PE, PH, TH and VN (Indonesia and Thailand need in-app verification), with IN and CH listed as coming soon ([yodl.me](https://yodl.me/), 2026-12-24). Its page shows no support for MY or UPI. Coinbase said the Commerce portal would close after 2026-03-31. Its current state was not verified on 2026-12-05 (official pages returned 502/403). Flexa's SPEDN consumer app shut down on 2026-03-31. **Scores are estimates and were not recomputed:** no script scores this table, so they still reflect the older inputs. Binance Pay regional columns and ordinary checkout fee, and Alchemy Pay figures, remain UNVERIFIED. Flexa publishes a 1% fee (see [December re-check](./QR_PAYMENTS_DETAILS.md#re-check-2026-12-05)).
+> ⚠️ **Data Accuracy Note:** Scores are estimates and were not recomputed. Binance Pay regional columns and ordinary checkout fee, and Alchemy Pay figures, remain UNVERIFIED. Check provider pages before integration.
 
 ---
 

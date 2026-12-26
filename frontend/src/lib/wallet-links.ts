@@ -2,7 +2,7 @@ export type TableLinkType = 'software' | 'hardware' | 'cards' | 'ramps';
 
 export const TABLE_METHOD_LINKS: Record<TableLinkType, string> = {
   software: '/docs/contributing#score-sync-workflow',
-  hardware: '/docs/hardware-wallets#-scoring-methodology',
+  hardware: '/docs/hardware-wallets#scoring-methodology',
   cards: '/docs/crypto-cards#scoring-methodology',
   ramps: '/docs/ramps#scoring-methodology',
 };
