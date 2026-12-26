@@ -4,7 +4,7 @@
 # gh_token_safe TOKEN: success when TOKEN cannot break out of the quoted curl config header.
 gh_token_safe() {
     case "${1:-}" in
-        *[!A-Za-z0-9_-]*) return 1 ;;
+        *[!A-Za-z0-9_.-]*) return 1 ;;
         *) return 0 ;;
     esac
 }
