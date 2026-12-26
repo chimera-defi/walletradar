@@ -348,7 +348,7 @@ export function ChainIcons({
       )}
       {chains.other && (
         <Tooltip content={commonTooltips.chains.other} linkHref={tooltipLinkHref} linkLabel={DETAILS_TOOLTIP_LABEL}>
-          <span className="text-xs text-muted-foreground ml-0.5">+</span>
+          <span className="ml-0.5 whitespace-nowrap text-xs text-muted-foreground">Other</span>
         </Tooltip>
       )}
     </div>
@@ -479,7 +479,7 @@ export function WalletItemCard({
         isSelected ? 'border-primary bg-primary/5' : 'border-border hover:border-primary/50'
       )}
     >
-      <div className="flex items-start justify-between mb-3">
+      <div className="flex items-start justify-between mb-2">
         <div className="flex items-center gap-3">
           <ScoreBadge
             score={item.score}
@@ -489,7 +489,7 @@ export function WalletItemCard({
           />
           <div>
             {nameSlot ?? (
-              <Link href={detailHref} className="font-semibold hover:underline max-lg:inline-flex max-lg:min-h-11 max-lg:items-center">
+              <Link href={detailHref} className="font-semibold hover:underline max-lg:inline-flex max-lg:min-h-11 max-lg:min-w-11 max-lg:items-center">
                 {item.name}
               </Link>
             )}

@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { join } from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 const root = join(__dirname, '..');
 const tables = join(root, 'data', 'tables');
@@ -15,5 +16,35 @@ describe('chain icons', () => {
 
     expect(icons.size).toBeGreaterThan(0);
     expect([...icons].filter((icon) => !existsSync(join(root, 'frontend', 'public', icon)))).toEqual([]);
+  });
+
+  it('labels the other-chains marker as Other instead of a bare plus', async () => {
+    const frontendRequire = createRequire(new URL('../frontend/package.json', import.meta.url));
+    const React = frontendRequire('react');
+    const { renderToStaticMarkup } = frontendRequire('react-dom/server');
+    const cwd = vi.spyOn(process, 'cwd').mockReturnValue(join(root, 'frontend'));
+    vi.resetModules();
+    try {
+      const { ChainIcons } = await import('../frontend/src/components/WalletBadges');
+      const html = renderToStaticMarkup(
+        React.createElement(ChainIcons, {
+          chains: {
+            evm: true,
+            bitcoin: false,
+            solana: false,
+            move: false,
+            cosmos: false,
+            polkadot: false,
+            starknet: false,
+            other: true,
+            raw: '',
+          },
+        })
+      );
+      expect(html).toContain('>Other</span>');
+      expect(html).not.toMatch(/>\+<\/span>/);
+    } finally {
+      cwd.mockRestore();
+    }
   });
 });
