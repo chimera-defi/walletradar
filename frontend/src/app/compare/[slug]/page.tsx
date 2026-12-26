@@ -6,6 +6,7 @@ import { brand } from '@/lib/brand';
 import { generateBreadcrumbSchema, generateItemListSchema, serializeJsonLd } from '@/lib/seo';
 import { FreshnessBadge } from '@/components/FreshnessBadge';
 import { ProductLink } from '@/components/ProductLink';
+import { AffiliateDisclosure } from '@/components/AffiliateDisclosure';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -53,5 +54,6 @@ export default async function ComparePage({ params }: Props) {
     </table></div>
     <div className="mt-6"><h2 className="font-semibold">Last verified</h2>{[a, b].map(card => <p key={card.id} className="mt-2">{card.name}: <FreshnessBadge lastVerified={card.lastVerified} /></p>)}</div>
     <p className="mt-6">Sources: {[a, b].map((card, i) => <span key={card.id}>{i > 0 && ' · '}{card.providerUrl ? <ProductLink className="underline" href={card.providerUrl} place="compare">{card.name}</ProductLink> : card.name}</span>)}</p>
+    <AffiliateDisclosure href={[a.providerUrl, b.providerUrl]} />
   </main>;
 }

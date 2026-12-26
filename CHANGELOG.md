@@ -2,6 +2,10 @@
 
 Status changes, recommendation changes, data corrections and docs changes. Newest first within each section.
 
+## 2026-12-26
+
+- **Affiliate disclosure on card comparison pages.** A paid link in a comparison page's Sources line now shows the commission notice under it. No paid link is on yet.
+
 ## 2026-12-25
 
 - **Vendor re-verification, hardware wallets.** No table value changed. Holiday sale prices were not applied; re-check date added to the price footnote and details.

@@ -75,3 +75,13 @@ test('every product row in a comparison table has an affiliate slot (outbound-li
   }
   expect(missing).toEqual([]);
 });
+
+test('every file that renders product links also renders the disclosure', () => {
+  const root = new URL('../frontend/src/', import.meta.url).pathname;
+  const missing = (readdirSync(root, { recursive: true }) as string[]).filter(f => {
+    if (!f.endsWith('.tsx')) return false;
+    const source = readFileSync(root + f, 'utf8');
+    return source.includes('<ProductLink') && !source.includes('<AffiliateDisclosure');
+  });
+  expect(missing).toEqual([]);
+});
