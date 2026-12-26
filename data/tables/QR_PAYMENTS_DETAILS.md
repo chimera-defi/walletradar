@@ -24,6 +24,8 @@ Fees matter for merchant adoption.
 | **Alchemy Pay** | Variable | Variable | Fiat | ACH token rewards. Verify on alchemypay.org |
 | **Noncer** (unscored) | [1% per paid mainnet checkout](https://noncer.io/accept-usdt-payments), billed monthly | Unknown | Crypto to merchant wallet | Testnet checkouts are free. The separate PDF invoice tool requires manual reconciliation. |
 
+*Noncer was submitted by someone who works for Noncer ([#449](https://github.com/chimera-defi/walletradar/pull/449)) and is not scored. Claims checked against the linked noncer.io pages on 2026-12-26; no payment was made.*
+
 > **Key Insight:** CoinGate lists 1% and NOWPayments from 1%. BitPay is tiered from 1% to 2% plus 25¢. Flexa lists 1% per payment. Binance Pay settles in crypto only.
 
 ---
@@ -215,7 +217,7 @@ The scoring system evaluates QR payment providers across multiple dimensions:
 ### Noncer Integration
 
 - **Hosted checkout.** Create a payment link in the dashboard or call `POST /v1/checkouts` with an order reference. The [checkout page](https://noncer.io/crypto-payment-gateway) shows the amount, network, payment address and QR code. Use the [API documentation](https://noncer.io/docs) to verify the signed webhook and match the confirmed payment to the order.
-- **PDF invoice.** The [invoice generator](https://noncer.io/crypto-invoice-generator) encodes only the wallet address in the QR code. The customer enters the amount and selects the network. The merchant checks the transfer in a wallet or block explorer.
+- **PDF invoice.** The [invoice generator](https://noncer.io/crypto-invoice-generator) encodes only the wallet address in the QR code. The merchant chooses the network and coin; the customer sends the amount to the address in the QR code. The merchant checks the transfer in a wallet or block explorer.
 
 ---
 
