@@ -77,9 +77,6 @@ jobs:
           node scripts/apply_activity.js --write
           # Re-scores tables and syncs the values that map cleanly into articles/*.md (never lastUpdated).
           node scripts/sync_table_scores.js --write
-          # Bot PRs run no CI, so check here: tables and articles in sync and the data smoke test passes.
-          node scripts/sync_table_scores.js
-          node frontend/scripts/smoke-test-wallet-data.js
 
       - name: Refresh prediction market metrics (DefiLlama)
         id: prediction_metrics
@@ -104,6 +101,25 @@ jobs:
         # Aborts without writing on any HTTP error, so a blip keeps last week's table; it must not block the wallet refresh.
         continue-on-error: true
         run: node scripts/refresh_perp_metrics.js
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Install test dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Install frontend test dependencies
+        working-directory: frontend
+        run: bun install --frozen-lockfile
+
+      - name: Verify tables and tests
+        # Bot PRs run no CI, so check here after every write step: scores in sync, smoke test,
+        # perp metrics and the unit tests. A failure stops the PR.
+        run: |
+          node scripts/sync_table_scores.js
+          node frontend/scripts/smoke-test-wallet-data.js
+          node scripts/validate_perp_metrics.js
+          bun x vitest run tests/
 
       - name: Check for changes
         id: check_changes
