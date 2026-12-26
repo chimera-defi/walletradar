@@ -49,8 +49,7 @@ Research covered 44 hardware rows (77 field checks). Ten checks across eight row
 
 Read 2026-12-26:
 
-- **Foundation Passport Prime:** price changed from about €381 to €420.95, in stock; table, footnote and pros/cons updated. [Foundation Passport Prime](https://foundation.xyz/products/passport-prime)
-- **BitBox02 and BitBox02 Nova:** shop now displays USD $159 and $187 before a 5% holiday sale; euro list prices in the table unchanged. [BitBox shop](https://shop.bitbox.swiss/en/)
+- **Foundation Passport Prime:** the store price depends on the ship-to country: $349 for US, €398.95 for DE, €420.95 for FI. The table now shows the USD price (it showed a euro price of about €381). [US](https://foundation.xyz/products/passport-prime?country=US), [DE](https://foundation.xyz/products/passport-prime?country=DE)
 - **No change:** [ColdCard Mk5](https://coldcard.com/mk5) $219; [Arculus](https://www.getarculus.com/products/arculus-cold-storage-wallet.html) $99, schema.org InStock; [KeepKey](https://keepkey.com/store) $59.95, in stock; [SecuX V20](https://secuxtech.com/products/v20-hardware-wallet-for-computer-mobile-user) $99, in stock; [GridPlus Lattice1](https://gridplus.io/products/grid-lattice1) $397, schema.org InStock; [Cypherock](https://www.cypherock.com/shop) $179 sale (list $209); [imKey Pro](https://shop.imkey.im/) $109.99; [Jade Core](https://store.blockstream.com/products/blockstream-jade-core) $99; [OneKey Pro 2](https://onekey.so/products/onekey-pro-2/) $299; [Keycard Shell](https://keycard.tech/products/keycard-shell) €129 sale (regular €149); [Ellipal Titan 2.0](https://www.ellipal.com/) €170 sale on the EU store.
 
 ## Re-check 2026-12-25
