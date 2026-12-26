@@ -47,7 +47,7 @@ When adding a completely new comparison category (e.g., ramps, exchanges, etc.),
 - [ ] **app/page.tsx:** Add to hero section, stats section, Top Developer Picks
 
 ### 8. SEO
-- [ ] **seo.ts:** Add OG image mappings
+- [ ] **seo.ts:** Add a `getOgImagePath` mapping only if the category needs its own OG image (table pages use the default `/og-image.png`)
 - [ ] **seo.ts:** Add keyword detection in `generateKeywords`
 - [ ] **docs/[slug]/page.tsx:** Update ItemList schema for new type
 - [ ] **frontend/scripts/generate-og-images.js:** Add generator functions

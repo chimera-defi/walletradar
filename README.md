@@ -73,7 +73,7 @@ Some provider sites block automated checks (403, 429, timeout). A headless Chrom
 
 - **Filter and compare.** Filter by platform, features (transaction simulation, scam alerts, testnets) and licence (open source, source-available, proprietary). Compare up to 4 wallets side by side.
 - **Scoring.** Security (audits, open source, simulation), GitHub activity, developer experience, platform coverage.
-- **Data updates.** A weekly GitHub Action refreshes GitHub activity data, applies it to the tables with `scripts/apply_activity.js`, re-scores them with `scripts/sync_table_scores.js`, and opens a PR that commits `data/activity.json`, `data/hardware-activity.json` and `data/tables/`. Prices, licences, audits and custody are checked by hand against primary sources and shipped through reviewed PRs. A second weekly Action regenerates the hardware wallet Merchant Center feed ([MERCHANT_FEED.md](https://github.com/chimera-defi/walletradar/blob/main/docs/MERCHANT_FEED.md)).
+- **Data updates.** A weekly GitHub Action refreshes GitHub activity data and prediction-market metrics, applies the activity to the tables with `scripts/apply_activity.js`, re-scores them with `scripts/sync_table_scores.js`, and opens a PR that commits `data/activity.json`, `data/hardware-activity.json` and `data/tables/`. Prices, licences, audits and custody are checked by hand against primary sources and shipped through reviewed PRs. A second weekly Action regenerates the hardware wallet Merchant Center feed ([MERCHANT_FEED.md](https://github.com/chimera-defi/walletradar/blob/main/docs/MERCHANT_FEED.md)).
 - **Live chain data.** TVL from DeFiLlama.
 - **UI.** Next.js static site, dark mode, responsive, structured data for SEO.
 
