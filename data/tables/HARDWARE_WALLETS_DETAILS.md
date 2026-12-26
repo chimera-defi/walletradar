@@ -70,15 +70,15 @@ Complete explanations for all table columns:
 
 | Wallet | Repository | Last Commit | Stars | Issues | Ratio | Status |
 |--------|------------|-------------|-------|--------|-------|--------|
-| **Trezor** | [trezor/trezor-firmware](https://github.com/trezor/trezor-firmware) | Dec 24, 2026 | 1,899 | 857 | 45.1% | ✅ Active |
+| **Trezor** | [trezor/trezor-firmware](https://github.com/trezor/trezor-firmware) | Dec 24, 2026 | 1,900 | 857 | 45.1% | ✅ Active |
 | **Blockstream Jade** | [Blockstream/Jade](https://github.com/Blockstream/Jade) | Dec 26, 2026 | 522 | 125 | 23.9% | ✅ Active |
-| **SeedSigner** | [SeedSigner/seedsigner](https://github.com/SeedSigner/seedsigner) | Dec 16, 2026 | 1,353 | 325 | 24.0% | ✅ Active |
+| **SeedSigner** | [SeedSigner/seedsigner](https://github.com/SeedSigner/seedsigner) | Dec 16, 2026 | 1,353 | 326 | 24.1% | ✅ Active |
 | **Specter DIY** | [cryptoadvance/specter-diy](https://github.com/cryptoadvance/specter-diy) | Dec 6, 2026 | 606 | 126 | 20.8% | ✅ Active |
 | **Krux** | [selfcustody/krux](https://github.com/selfcustody/krux) | Dec 19, 2026 | 395 | 83 | 21.0% | ✅ Active |
 | **Keystone** | [KeystoneHQ/keystone3-firmware](https://github.com/KeystoneHQ/keystone3-firmware) | Dec 25, 2026 | 233 | 164 | 70.4% | ✅ Active |
 | **BitBox02** | [BitBoxSwiss/bitbox02-firmware](https://github.com/BitBoxSwiss/bitbox02-firmware) | Dec 22, 2026 | 400 | 81 | 20.3% | ✅ Active |
 | **ColdCard** | [Coldcard/firmware](https://github.com/Coldcard/firmware) | Dec 16, 2026 | 780 | 29 | 3.7% | ✅ Active |
-| **Foundation Passport (Core)** | [Foundation-Devices/passport2](https://github.com/Foundation-Devices/passport2) | Nov 26, 2026 | 86 | 33 | 38.4% | ✅ Active repo, device discontinued |
+| **Foundation Passport (Core)** | [Foundation-Devices/passport2](https://github.com/Foundation-Devices/passport2) | Nov 26, 2026 | 86 | 35 | 40.7% | ✅ Active repo, device discontinued |
 | **Foundation Passport Prime** | [Foundation-Devices/KeyOS](https://github.com/Foundation-Devices/KeyOS) | Nov 13, 2026 | 38 | 18 | 47.4% | ⚠️ Slow |
 | **OneKey Pro** | [OneKeyHQ/firmware-pro](https://github.com/OneKeyHQ/firmware-pro) | Nov 12, 2026 | 33 | 24 | 72.7% | ⚠️ Slow |
 | **OneKey Classic 1S** | [OneKeyHQ/firmware](https://github.com/OneKeyHQ/firmware) | May 12, 2026 | 89 | 37 | 41.6% | ❌ Inactive |

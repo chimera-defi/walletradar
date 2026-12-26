@@ -64,10 +64,10 @@ Scores below are the generated scores from [SOFTWARE_WALLETS.md](./SOFTWARE_WALL
 
 | Wallet | Last Commit | Stars | Issues | Ratio | Stability |
 |--------|-------------|-------|--------|-------|-----------|
-| **Rabby** | Dec 25, 2026 | 1,955 | 146 | 7.5% | ⭐⭐⭐ |
+| **Rabby** | Dec 25, 2026 | 1,955 | 148 | 7.6% | ⭐⭐⭐ |
 | **Trust** | Dec 14, 2026 | 3,606 | 222 | 6.2% | ⭐⭐⭐ |
 | **Rainbow** | Dec 23, 2026 | 4,402 | 50 | 1.1% | ⭐⭐⭐ |
-| **Brave** | Dec 25, 2026 | 24,607 | 12,332 | 50.1% | ⭐⭐⭐⭐ |
+| **Brave** | Dec 25, 2026 | 24,610 | 12,335 | 50.1% | ⭐⭐⭐⭐ |
 | **Coinbase** | Dec 4, 2026 | 1,782 | 96 | 5.4% | ⭐⭐⭐⭐ |
 | **MetaMask** | Dec 22, 2026 | 13,312 | 2,925 | 22.0% | ⭐⭐⭐ |
 | **Phantom** | Private | - | - | - | ⭐⭐⭐ |
@@ -76,7 +76,7 @@ Scores below are the generated scores from [SOFTWARE_WALLETS.md](./SOFTWARE_WALL
 | **Enkrypt** | Nov 20, 2026 | 445 | 28 | 6.3% | ⭐⭐⭐⭐ |
 | **Ambire** | Dec 22, 2026 | 76 | 11 | 14.5% | ⭐⭐⭐⭐ |
 | **Wigwam** | Nov 20, 2026 | 86 | 0 | 0.0% | ⭐⭐⭐⭐ |
-| **Ledger Live** (now Ledger Wallet) | Dec 24, 2026 | 645 | 180 | 27.9% | ⭐⭐⭐⭐ |
+| **Ledger Live** (now Ledger Wallet) | Dec 24, 2026 | 645 | 181 | 28.1% | ⭐⭐⭐⭐ |
 | **MEW** | Dec 1, 2026 | 1,591 | 56 | 3.5% | ⭐⭐⭐⭐ |
 | **Sequence** | Dec 25, 2026 | 317 | 43 | 13.6% | ⭐⭐⭐⭐ |
 | **Daimo** | Feb 18, 2026 | 405 | 227 | 56.0% | ⭐⭐⭐ |
