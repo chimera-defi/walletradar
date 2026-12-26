@@ -16,7 +16,7 @@ describe('long articles are concise and consistent', () => {
   it('states one verdict that matches the Rabby/MetaMask table', () => {
     const text = read('rabby-vs-metamask');
     expect(text).toContain('**MetaMask (87/100) is the higher-scoring wallet and the overall winner on the table**');
-    expect(text).toContain('**Verdict: MetaMask is the overall winner on the table (87/100 to Rabby\'s 86/100; three row wins to two, four ties).**');
+    expect(text).toContain('**Verdict: MetaMask is the overall winner on the table.** Use Rabby as the primary development wallet and keep MetaMask for compatibility testing.');
     expect(text).not.toContain('Overall Winner:** 🏆 **Rabby');
     expect(text).not.toContain('Use both.');
     expect(text).not.toContain('```');

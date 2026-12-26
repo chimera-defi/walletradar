@@ -65,8 +65,8 @@ Rainbow has an NFT-friendly interface.
 
 ## Recommendations
 
-- **Higher score and compatibility testing:** MetaMask (87/100)
-- **NFT/Ethereum UX:** Rainbow (69/100)
+- **Higher score and compatibility testing:** MetaMask
+- **NFT/Ethereum UX:** Rainbow
 
 ---
 
@@ -76,7 +76,7 @@ Rainbow has an NFT-friendly interface.
 Yes, for compatibility testing across most dApps.
 
 **Is Rainbow safe?**  
-Rainbow scores 69 in the table, which lists no public audit. Check its [row](https://github.com/chimera-defi/walletradar/blob/main/data/tables/SOFTWARE_WALLETS.md) for audit and licence details.
+Rainbow's row in the table lists no public audit. Check its [row](https://github.com/chimera-defi/walletradar/blob/main/data/tables/SOFTWARE_WALLETS.md) for audit and licence details.
 
 ---
 

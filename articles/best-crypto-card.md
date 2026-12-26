@@ -69,9 +69,6 @@ Source: [crypto card table](/docs/crypto-cards/), Biz column.
 
 ## FAQ
 
-**Is there a crypto card for businesses?**  
-Yes. Meow Card (68), Reap (60) and Slash Platinum (60) are business cards. See the section above.
-
 **Which card is best for the US?**  
 See the Region column in the [crypto card table](/docs/crypto-cards/).
 

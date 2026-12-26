@@ -33,9 +33,9 @@ Source: [software wallet comparison](/docs/software-wallets/)
 | Feature | Rabby | Trust |
 |---------|-------|-------|
 | Tx simulation | ✅ | ⚠️ Supported networks |
-| Scam detection | ✅ | ✅ |
 | Chain coverage | EVM-focused | Multi-chain |
 | Release cadence | ~4/mo | ~3/mo |
+| Scam detection | ✅ | ✅ |
 | ENS support | ✅ Basic | ✅ Basic |
 
 ---
@@ -76,10 +76,7 @@ Source: [software wallet comparison](/docs/software-wallets/)
 ## FAQ
 
 **Which is safer for daily use?**  
-Rabby has stronger transaction safety features.
-
-**Which supports more chains?**  
-Trust Wallet.
+Rabby — fuller detail in [Rabby vs MetaMask](/articles/rabby-vs-metamask).
 
 ---
 

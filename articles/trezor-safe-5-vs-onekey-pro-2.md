@@ -45,11 +45,8 @@ Sources: `data/tables/HARDWARE_WALLETS.md` and the [hardware wallet table](/docs
 
 | Feature | Trezor Safe 5 | OneKey Pro 2 |
 |---------|---------------|--------------|
-| Score | 78 | 60 (partial data) |
-| Price (table) | ~$129 | ~$299 |
 | Firmware repo | [trezor-firmware](https://github.com/trezor/trezor-firmware) | TBD (none found) |
 | Open source | ✅ Full | ⚠️ Partial (safeOS 2 source not public, per OneKey's buying guide) |
-| Secure element | ✅ Optiga Trust M (EAL6+) | ✅ SE (4 × EAL 6+ per vendor; model not stated) |
 | Display | Touch Color (size not stated) | 3.54-inch colour AMOLED touchscreen, 1024 × 604 (vendor) |
 | Connectivity | USB-C | USB-C, Bluetooth, QR codes, NFC (vendor and table) |
 | Air-gap (table) | ❌ | ✅ Full (vendor claim; see note) |
@@ -57,6 +54,7 @@ Sources: `data/tables/HARDWARE_WALLETS.md` and the [hardware wallet table](/docs
 | Founded | 2013 | 2019 |
 | Funding | 🟢 SatoshiLabs | 🟡 VC |
 | Duress PIN | ❌ (details table) | Not stated (no row in details table) |
+| Secure element | ✅ Optiga Trust M (EAL6+) | ✅ SE (4 × EAL 6+ per vendor; model not stated) |
 
 Sources: `data/tables/HARDWARE_WALLETS.md`, `data/tables/HARDWARE_WALLETS_DETAILS.md`, and the [OneKey Pro 2 product page](https://onekey.so/products/onekey-pro-2/) (read 2026-12-05).
 
@@ -114,8 +112,8 @@ For reference, the original OneKey Pro (discontinued) scores 78 with a public re
 
 ## Recommendations
 
-- **Budget:** Trezor Safe 3 (77, ~$59) has the same repo and a mono OLED display.
-- **Want Bluetooth or QR signing:** OneKey Pro 2, but wait for a public firmware repo if you can. The original OneKey Pro (78) is better documented, but it is discontinued and sold only from remaining stock.
+- **Budget:** Trezor Safe 3 has the same repo and a mono OLED display.
+- **Want Bluetooth or QR signing:** OneKey Pro 2, but wait for a public firmware repo if you can. The original OneKey Pro is better documented, but it is discontinued and sold only from remaining stock.
 - **Want the strongest isolation:** the table rates the Pro 2 air-gapped (vendor claim) and the Safe 5 not; for a higher-scoring air-gapped device see [Most Secure Hardware Wallet](/articles/most-secure-hardware-wallet/).
 
 ---
@@ -123,7 +121,7 @@ For reference, the original OneKey Pro (discontinued) scores 78 with a public re
 ## Frequently Asked Questions
 
 ### Which should I buy, Trezor Safe 5 or OneKey Pro 2?
-Buy the Trezor Safe 5 for most uses. It scores 78 against 60, costs about $129 against about $299 at table prices, and has a public firmware repo. Pick the Pro 2 only for its extra connectivity and accept the missing data.
+Buy the Trezor Safe 5 for most uses — the higher-scoring, cheaper pick with a public firmware repo (see Score Snapshot). Pick the Pro 2 only for its extra connectivity and accept the missing data.
 
 ### Is the OneKey Pro 2 safe?
 Wallet Radar cannot say it is unsafe. The row is marked partial data, and no public Pro 2 firmware repo was found. OneKey says the firmware is open source and audited by SlowMist and Keylabs, but its buying guide says the safeOS 2 source is not public. We have not verified the audits.
@@ -137,11 +135,8 @@ Yes, per OneKey: USB-C, Bluetooth, QR codes and NFC. OneKey says Bluetooth and U
 ### How many secure elements does the OneKey Pro 2 have?
 OneKey states "4 × EAL 6+". The chip model is not stated.
 
-### What does the Trezor Safe 5 cost?
-The table lists ~$129. Promo pricing varies, so check the store.
-
 ### Should I pick Trezor Safe 7 instead?
-The Safe 7 scores the same 78 at ~$249 and adds Bluetooth. See [Coldcard vs Trezor Safe 7](/articles/coldcard-vs-trezor-safe-7/) and [Trezor vs Ledger](/articles/trezor-vs-ledger/).
+The Safe 7 scores the same and adds Bluetooth — see the context table in Score Snapshot, plus [Coldcard vs Trezor Safe 7](/articles/coldcard-vs-trezor-safe-7/) and [Trezor vs Ledger](/articles/trezor-vs-ledger/).
 
 ### Should I use a hardware wallet at all?
 That depends on how much you hold and how you use it. See [Hardware vs Software Wallets](/articles/hardware-vs-software-wallets/).

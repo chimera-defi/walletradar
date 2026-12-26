@@ -14,7 +14,7 @@ tags: ["comparison", "hardware-wallets", "bitcoin"]
 
 For a new Bitcoin-only air-gapped device, choose the **ColdCard Mk5 (85/100)**. The **Mk4 (86/100)** is no longer sold and is retained below for comparison. **Trezor Safe 7 (78/100)** suits users who want multi-chain support over USB-C/Bluetooth.
 
-**Security notice (2026-07-30):** ColdCard published a seed-generation advisory. Mk4/Mk5 firmware before 5.6.0 and Q firmware before 1.5.0Q used a software PRNG instead of the hardware TRNG for seed generation. Updating firmware does not repair a weak seed. Check whether your seed was generated on an affected version. If it was, create a new seed on updated firmware and migrate your funds to it. Source: coinkite.com/historical-disclosures. The Mk4 is no longer listed at the Coinkite store. The Mk5 and Q replaced it.
+**Security notice (2026-07-30):** ColdCard published a seed-generation advisory. Mk4/Mk5 firmware before 5.6.0 and Q firmware before 1.5.0Q used a software PRNG instead of the hardware TRNG for seed generation. Updating firmware does not repair a weak seed. Check whether your seed was generated on an affected version. If it was, create a new seed on updated firmware and migrate your funds to it. Source: [Coinkite advisory](https://coinkite.com/historical-disclosures). The Mk4 is no longer listed at the Coinkite store. The Mk5 and Q replaced it.
 
 ---
 
@@ -36,9 +36,9 @@ Source: `data/tables/HARDWARE_WALLETS.md`
 |---------|---------------|--------------|
 | Asset coverage | Multi-asset | Bitcoin-only |
 | Air-gap | ❌ | ✅ |
+| Usability | ✅ Beginner-friendly | ⚠️ Advanced |
 | Open source | ✅ Full | ✅ Full |
 | Secure element | ✅ | ✅ |
-| Usability | ✅ Beginner-friendly | ⚠️ Advanced |
 
 ---
 
@@ -57,7 +57,7 @@ Source: `data/tables/HARDWARE_WALLETS.md`
 ## Pros & Cons
 
 **Trezor Safe 7**
-- ✅ Ties the Safe 5 as the highest-scoring multi-chain Trezor model (78)
+- ✅ Ties the Safe 5 as the highest-scoring multi-chain Trezor model
 - ✅ Multi-asset support
 - ⚠️ Not Bitcoin-only
 
@@ -69,7 +69,7 @@ Source: `data/tables/HARDWARE_WALLETS.md`
 
 ## Recommendations
 
-- **Bitcoin maximalists:** ColdCard Mk5 (85), the current model to buy
+- **Bitcoin maximalists:** ColdCard Mk5, the current model to buy
 - **Most users:** Trezor Safe 7
 
 ---
@@ -77,7 +77,7 @@ Source: `data/tables/HARDWARE_WALLETS.md`
 ## FAQ
 
 **Is ColdCard safer than Trezor?**  
-ColdCard is a Bitcoin-only air-gapped device. Trezor Safe 7 is a multi-asset USB device.
+See the Air-gap, Open source and Secure element rows above, and [Most Secure Hardware Wallet](/articles/most-secure-hardware-wallet).
 
 **Can I hold altcoins on ColdCard?**  
-No, it is Bitcoin-only.
+No — see the Asset coverage row above and the [hardware wallet table](/docs/hardware-wallets/).

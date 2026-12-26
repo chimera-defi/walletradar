@@ -34,30 +34,30 @@ Source: [software wallet table](/docs/software-wallets/)
 ## Top Picks by Use Case
 
 ### 1) Developers + Safety
-**Rabby (86)**: Our pick for transaction simulation and safety tooling.
+**Rabby**: Our pick for transaction simulation and safety tooling.
 
 ### 2) Multi-Chain Users
-**Trust (82)**: Broad chain support with stable release cadence.
+**Trust**: Broad chain support with stable release cadence.
 
 ### 3) Ethereum UX
-**Rainbow (69)**: Ethereum/NFT focus.
+**Rainbow**: Ethereum/NFT focus.
 
 ### 4) Compatibility
-**MetaMask (87)**: Required for broad dApp coverage.
+**MetaMask**: Required for broad dApp coverage.
 
 ### 5) DeFi
-- **Rabby (86)**: best for DeFi safety. Transaction simulation and scam detection reduce costly mistakes and reveal approvals before signing.
+- **Rabby**: best for DeFi safety. Transaction simulation and scam detection reduce costly mistakes and reveal approvals before signing.
 - **Safe (75)**: best for treasuries and DAOs. A multisig standard for teams that require multi-approver security.
-- **MetaMask (87)**: best for compatibility, with the widest dApp coverage.
+- **MetaMask**: best for compatibility, with the widest dApp coverage.
 
 ### 6) NFT Collectors
-- **Rainbow (69)**: best NFT UX. Optimized for Ethereum and NFT use.
-- **Rabby (86)**: our pick for safety tooling. Transaction simulation helps avoid malicious approvals and fake collections.
-- **MetaMask (87)**: best compatibility, including older dApps.
+- **Rainbow**: best NFT UX. Optimized for Ethereum and NFT use.
+- **Rabby**: our pick for safety tooling. Transaction simulation helps avoid malicious approvals and fake collections.
+- **MetaMask**: best compatibility, including older dApps.
 
 ### 7) Multi-Chain Coverage
-- **Trust (82)**: best multi-chain coverage, with support for many chains.
-- **Rabby (86)**: best EVM safety, with transaction simulation and security features for EVM chains.
+- **Trust**: best multi-chain coverage, with support for many chains.
+- **Rabby**: best EVM safety, with transaction simulation and security features for EVM chains.
 
 Building on Ethereum? See [Best Wallet for Ethereum Developers](/articles/best-wallet-for-ethereum-developers) for developer-specific recommendations.
 
@@ -72,13 +72,10 @@ Scores come from the visible table columns. See [how scores work](/articles/how-
 ## FAQ
 
 **Do I need MetaMask?**  
-Yes, for compatibility testing.
+Yes, for compatibility testing — see [Is MetaMask still necessary in 2026?](/articles/best-wallet-for-ethereum-developers#is-metamask-still-necessary-in-2026).
 
 **Is there a single wallet for every chain?**  
 No, but Trust covers the broadest set among top-scoring wallets.
 
-**Should I keep MetaMask for DeFi or NFTs?**  
-Yes, for broad compatibility testing and older dApps.
-
 **Is Rabby safe?**  
-Rabby scores 86 on the visible columns and has built-in tx simulation. The score is not an audit.
+Rabby has built-in tx simulation; the score is not an audit.
