@@ -4,8 +4,13 @@
 
 ## Turn one on
 1. Join the vendor's program and copy the tracking link it issues.
-2. Paste it as that vendor's `link` (full `https://` URL) and open a PR. The "paid link" label, `rel="sponsored noopener"` and the disclosure line appear by themselves.
+2. Paste it as that vendor's `link` (full `https://` URL) and open a PR. The "paid link" label, `rel="sponsored noopener"` and the disclosure line appear by themselves (a new page that renders `ProductLink` must also render `AffiliateDisclosure`; a test checks it).
 3. Add a [CHANGELOG.md](../CHANGELOG.md) line.
+
+Keys that cover more than the program's own product, or that are easy to miss:
+- `shop.ledger.com` is Ledger Live and the CL Card, `ledger.com` is the hardware rows: set `shop.ledger.com` only if the program link should cover the app and card.
+- Blockstream Jade needs both `blockstream.com` and `store.blockstream.com` (Jade Plus).
+- Use `dydx.xyz` for dYdX and `pro.edgex.exchange` for edgeX: the table rows link there.
 
 Every product row in `data/tables/*.md` has an entry (`link: null` until a program is joined); `tests/outbound.test.ts` fails on a row without one, so a new product or category needs its host added here. One entry covers every product link on that host. To cover or exclude a single page, add a `host/path` entry, such as `gate.com/card`.
 
