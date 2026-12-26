@@ -34,6 +34,14 @@ describe('refresh_perp_metrics: article prose', () => {
       .toThrow(/perp article pattern not found/);
     expect(() => r.patchNewCategoriesArticle(categories.replace("Hyperliquid's own markets", 'Hyperliquid'), data, data.board, data.as_of))
       .toThrow(/perp article pattern not found/);
+
+    const unconfirmed = structuredClone(data);
+    const dydx = unconfirmed.venues.find((v: { venue: string }) => v.venue === 'dYdX');
+    dydx.open_interest = { value: dydx.open_interest.value };
+    expect(() => r.patchHyperliquidArticle(hyperliquid, unconfirmed, unconfirmed.board, data.as_of))
+      .toThrow(/dYdX open interest is UNCONFIRMED/);
+    expect(() => r.patchNewCategoriesArticle(categories, unconfirmed, unconfirmed.board, data.as_of))
+      .toThrow(/dYdX open interest is UNCONFIRMED/);
   });
 });
 

@@ -318,9 +318,18 @@ function replaceOnce(md, re, replacer, label) {
   return md.replace(re, replacer);
 }
 
-function articleFigures(data, board) {
+function articleFigures(data, board, day) {
   const byName = new Map((data.venues || []).map((v) => [v.venue, v]));
-  const value = (name) => requiredFinite(byName.get(name)?.open_interest?.value, `${name} open interest`);
+  const now = Date.parse(data.fetched_at || `${day}T23:59:59Z`);
+  // Match the table: a figure the validator fails (stale, unconfirmed, conflicting) is N/A there,
+  // so the article must not print it with a fresh date; skip the whole article instead.
+  const value = (name) => {
+    const rec = byName.get(name);
+    if (!rec) throw new Error(`perp article: missing ${name} open interest`);
+    const state = validateMetric(rec, 'open_interest', now).state;
+    if (FAIL_STATES.has(state)) throw new Error(`perp article: ${name} open interest is ${state}`);
+    return requiredFinite(rec.open_interest?.value, `${name} open interest`);
+  };
   return {
     hl: value('Hyperliquid Core'),
     tradeXyz: value('tradeXYZ'),
@@ -332,7 +341,7 @@ function articleFigures(data, board) {
 }
 
 function patchHyperliquidArticle(md, data, board, day) {
-  const { hl, tradeXyz, lighter, aster, dydx, boardOi } = articleFigures(data, board);
+  const { hl, tradeXyz, lighter, aster, dydx, boardOi } = articleFigures(data, board, day);
   const date = longDate(day);
   const sdate = shortDate(day);
   const f = (v) => render(v, 'ESTIMATED');
@@ -395,7 +404,7 @@ function patchHyperliquidArticle(md, data, board, day) {
 }
 
 function patchNewCategoriesArticle(md, data, board, day) {
-  const { hl } = articleFigures(data, board);
+  const { hl } = articleFigures(data, board, day);
   const date = longDate(day);
   return replaceOnce(
     md,
