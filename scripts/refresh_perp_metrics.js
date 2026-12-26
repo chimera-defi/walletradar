@@ -149,8 +149,10 @@ function patchTable(md, data, now) {
     const rec = byName.get(m[1]);
     if (!rec) continue;
     const cells = splitRow(lines[i]);
-    cells[idx.oi] = cellFor(rec, 'open_interest', now);
-    cells[idx.vol] = cellFor(rec, 'volume_24h', now);
+    // Vest's N/A carries the ‖ footnote that says why.
+    const mark = (v) => (v === 'N/A' && m[1] === 'Vest Markets' ? 'N/A ‖' : v);
+    cells[idx.oi] = mark(cellFor(rec, 'open_interest', now));
+    cells[idx.vol] = mark(cellFor(rec, 'volume_24h', now));
     lines[i] = `| ${cells.join(' | ')} |`;
   }
   return lines.join('\n');
@@ -264,6 +266,10 @@ async function main() {
       }
       venues.push(rec);
     }
+    // A PerpDexList layout change parses as nothing: keep last week's table instead of writing N/A everywhere.
+    // Vest has no metrics at all, so a few misses are normal.
+    const missed = venues.filter((v) => !v.open_interest?.observed_at).length;
+    if (missed > 3) throw new Error(`${missed} venue pages did not parse; nothing written`);
     // Keep any extra existing venues untouched so nothing is lost.
     for (const old of previousRaw.venues || []) {
       if (!VENUES.some((v) => v.venue === old.venue)) venues.push(old);

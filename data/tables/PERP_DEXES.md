@@ -16,7 +16,7 @@ A perp DEX lets you trade perpetual futures from your own wallet, without a cent
 | [**edgeX**](https://pro.edgex.exchange/en-US/home) | ? | 0.045% | 0.04% | 100x | USDC | Custody on Arc and Arbitrum (V2) | Order book | EDGE | Token live (airdrop done) | ~$336M | ~$516M |
 | [**GRVT**](https://grvt.io/) | ❌ | 0.045% | −0.0001% (rebate) | 50x | USDT | Deposits: Ethereum, Arbitrum, BNB Chain | Order book + RFQ | GRVT | Token live (airdrop Jul 2026) | ~$273M | ~$361M |
 | [**ApeX Omni**](https://www.apex.exchange/) | ❌ | 0.05% | 0.02% | 100x | USDT; USDC, ETH, WBTC as cross-collateral | zkLink X | Order book | APEX | Token live | ~$87M | ~$355M |
-| [**Vest Markets**](https://www.vestmarkets.com/) | ? | 0.01% | 0% | 50x | USDC | Deposits: Base, Arbitrum | Order book | ? | ? | N/A | N/A |
+| [**Vest Markets**](https://www.vestmarkets.com/) | ? | 0.01% | 0% | 50x | USDC | Deposits: Base, Arbitrum | Order book | ? | ? | N/A ‖ | N/A ‖ |
 | [**Ondo Perps**](https://ondoperps.xyz/) | ❌ | 0.05% | 0.02% | 40x | USDC, tokenized stocks | Off-chain matching; deposits Ethereum, Arbitrum | Order book | None | Points live | ~$131M | ~$479M |
 | [**Pacifica**](https://pacifica.fi/) | ❌ | 0.04% | 0.015% | 50x | USDC | Solana | Order book | Points | Points live | ~$67M | ~$396M |
 | [**Extended**](https://extended.exchange/) | ❌ | 0.035% | 0% | 50x | USDC + other assets | Arc (moved from Starknet) | Order book + RFQ | XTEN | Token live (airdrop Nov 2026) | ~$76M | ~$98M |

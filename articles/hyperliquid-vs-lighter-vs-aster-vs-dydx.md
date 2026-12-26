@@ -11,7 +11,7 @@ tags: ["comparison", "perp-dexes", "hyperliquid", "lighter", "aster", "dydx"]
 
 ## Quick Answer
 
-**Pick Hyperliquid for the most open interest, Lighter for no trading fee.** Hyperliquid Core (the default dex, without HIP-3 deployers such as tradeXYZ) had ~$5.40B of open interest on December 5, 2026, the most of any perp DEX. Lighter charges 0% on regular orders from its standard account. dYdX has the least open interest of the four (~$16M).
+**Pick Hyperliquid for the most open interest, Lighter for no trading fee.** Hyperliquid Core (the default dex, without HIP-3 deployers such as tradeXYZ) had ~$6.28B of open interest on December 26, 2026, the most of any perp DEX. Lighter charges 0% on regular orders from its standard account. dYdX has the least open interest of the four (~$38M).
 
 | | Hyperliquid | Lighter | Aster | dYdX |
 |---|---|---|---|---|
@@ -19,12 +19,12 @@ tags: ["comparison", "perp-dexes", "hyperliquid", "lighter", "aster", "dydx"]
 | **Fee on a $10,000 market order** | $4.50 | $0 | $4.00 | $5.00 |
 | **Max leverage (BTC)** | 40x | 50x | not stated | 50x |
 | **Chain** | Own L1 | Ethereum ZK rollup | Aster Chain; BNB, Ethereum, Solana, Arbitrum | Cosmos appchain |
-| **Open interest** | ~$5.40B | ~$651M | ~$1.66B | ~$16M |
+| **Open interest** | ~$6.28B | ~$729M | ~$1.63B | ~$38M |
 | **US users** | not confirmed | barred | barred | barred |
 
 - Fees: base tier, low volume. Funding, gas and spread are not included.
 - Aster: 0.04% is for crypto general markets. Group B pairs take 0.1%, RWA pairs 0.0125% (taker).
-- Open interest: [PerpDexList](https://perpdexlist.com/exchanges), December 5, 2026.
+- Open interest: [PerpDexList](https://perpdexlist.com/exchanges), December 26, 2026.
 - All 20 venues: [Perp DEX comparison](/docs/perp-dexes/).
 
 **Contents:** [Fees](#fees-what-a-trade-costs) · [Open interest](#open-interest-where-the-positions-are) · [Leverage](#leverage-and-collateral) · [Who can use them](#who-can-use-them) · [Which to choose](#which-to-choose) · [FAQ](#faq) · [Sources](#sources)
@@ -51,14 +51,14 @@ A market order pays the taker fee. Open and close a $10,000 position with market
 
 Open interest is the value of all open positions. It is a rough guide to how much a venue is used. It does not measure order-book depth or the slippage on your order.
 
-| Venue | Open interest (Dec 5, 2026) | Share of the $14.70B PerpDexList tracks |
+| Venue | Open interest (Dec 26, 2026) | Share of the $16.95B PerpDexList tracks |
 |---|---|---|
-| Hyperliquid | ~$5.40B | ~37% |
-| Aster | ~$1.66B | ~11% |
-| Lighter | ~$651M | ~4% |
-| dYdX | ~$16M | ~0.1% |
+| Hyperliquid | ~$6.28B | ~37% |
+| Aster | ~$1.63B | ~10% |
+| Lighter | ~$729M | ~4% |
+| dYdX | ~$38M | ~0.2% |
 
-tradeXYZ, second overall at ~$3.88B, runs on Hyperliquid and lists stock and index perps, not BTC.
+tradeXYZ, second overall at ~$4.57B, runs on Hyperliquid and lists stock and index perps, not BTC.
 
 ## Leverage and collateral
 
@@ -104,7 +104,7 @@ A self-custody wallet and USDC or another accepted collateral. See the [software
 
 ## Sources
 
-Read December 5, 2026.
+Read December 5, 2026; open interest December 26, 2026.
 
 - Open interest: [PerpDexList](https://perpdexlist.com/exchanges).
 - Hyperliquid: [fees](https://hyperliquid.gitbook.io/hyperliquid-docs/trading/fees); leverage from the public info API.
