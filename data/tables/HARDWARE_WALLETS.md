@@ -2,52 +2,52 @@
 
 ## Complete Hardware Wallet Comparison
 
-| Wallet | Score | GitHub | Air-Gap | Open Source | Secure Elem | Display | Price | Conn | Activity | Founded | Funding | Rec |
-|--------|-------|--------|---------|-------------|-------------|---------|-------|------|----------|---------|---------|-----|
-| [**Keystone 3 Pro**](https://keyst.one/) | 92 | [keystone3-firmware](https://github.com/KeystoneHQ/keystone3-firmware) | ✅ Full | ✅ Full | ✅ 3× SE | Touch Color | ~$149 | QR | ✅ Active | 2017 | 🟡 VC | 🟢 |
-| [**ColdCard Mk4**](https://coldcard.com/) *(not sold; replaced by Mk5)* | 86 | [firmware](https://github.com/Coldcard/firmware) | ✅ Full | ✅ Full | ✅ Dual SE | Mono LCD | ~$160‡ | USB-C/MicroSD/NFC | ✅ Active | 2012 | 🟢 Self | 🟢 |
-| [**ColdCard Mk5**](https://coldcard.com/mk5) | 85 | [firmware](https://github.com/Coldcard/firmware) | ✅ Full | ✅ Full | ✅ Dual SE | OLED | ~$219 | USB-C/MicroSD/NFC | ✅ Active | 2012 | 🟢 Self | 🟢 |
-| [**Keycard Shell**](https://keycard.tech/products/keycard-shell) | 84 | [keycard-shell](https://github.com/keycard-tech/keycard-shell) | ✅ Full | ✅ Full | ✅ SE | Color LCD + Keypad | ~€129 | QR/USB | ✅ Active | 2017 | 🟢 Status | 🟢 |
-| [**ColdCard Q**](https://coldcard.com/q) | 82 | [firmware](https://github.com/Coldcard/firmware) | ✅ Full | ✅ Full | ✅ Dual SE | LCD | ~$319 | USB-C/QR/MicroSD/NFC | ✅ Active | 2012 | 🟢 Self | 🟢 |
-| [**SafePal S1**](https://www.safepal.com/) | 79 | [safepal-s1](https://github.com/SafePalWallet/safepal-s1) | ✅ Full | ⚠️ Partial | ✅ SE | LCD | ~$50 | QR | ⚠️ Slow | 2018 | 🟢 Binance | 🟢 |
-| [**OneKey Pro**](https://onekey.so/) *(discontinued, remaining stock only; replaced by Pro 2)* | 78 | [firmware-pro](https://github.com/OneKeyHQ/firmware-pro) | ✅ Full | ✅ Full | ✅ SE | Touch Color | ~$278 | USB-C/BT/QR | ⚠️ Slow | 2019 | 🟡 VC | 🟢 |
-| [**Trezor Safe 5**](https://trezor.io/) | 78 | [trezor-firmware](https://github.com/trezor/trezor-firmware) | ❌ | ✅ Full | ✅ Optiga | Touch Color | ~$129 | USB-C | ✅ Active | 2013 | 🟢 SatoshiLabs | 🟢 |
-| [**Trezor Safe 7**](https://trezor.io/) | 78 | [trezor-firmware](https://github.com/trezor/trezor-firmware) | ❌ | ✅ Full | ✅ Tropic01 + Optiga | Touch Color | ~$249 | USB-C/BT | ✅ Active | 2013 | 🟢 SatoshiLabs | 🟢 |
-| [**Trezor Safe 3**](https://trezor.io/) | 77 | [trezor-firmware](https://github.com/trezor/trezor-firmware) | ❌ | ✅ Full | ✅ Optiga | Mono OLED | ~$59 | USB-C | ✅ Active | 2013 | 🟢 SatoshiLabs | 🟢 |
-| ~~[**Foundation Passport (Core)**](https://foundation.xyz/blog/passport-is-now-passport-core)~~ | 76 | [passport2](https://github.com/Foundation-Devices/passport2) | ✅ Full | ✅ Full | ✅ ATECC | Color LCD | ~$199* | MicroSD/QR | ❌ Inactive | 2020 | 🟡 VC | 🔴 |
-| [**Blockstream Jade**](https://blockstream.com/jade/) | 74 | [Jade](https://github.com/Blockstream/Jade) | ✅ Full | ✅ Full | ❌ None (virtual SE) | Color LCD | ~$67 | USB/BT/QR | ✅ Active | 2014 | 🟡 VC | 🟢 |
-| [**BitBox02**](https://bitbox.swiss/) | 73 | [bitbox02-firmware](https://github.com/BitBoxSwiss/bitbox02-firmware) | ❌ | ✅ Full | ✅ ATECC | Touch Edge | ~€149 | USB-C | ✅ Active | 2015 | 🟢 Self | 🟢 |
-| [**BitBox02 Nova**](https://bitbox.swiss/) | 71 | [bitbox02-firmware](https://github.com/BitBoxSwiss/bitbox02-firmware) | ❌ | ✅ Full | ✅ Optiga Trust M | Touch Edge | ~€175 | USB-C/BT | ✅ Active | 2015 | 🟢 Self | 🟢 |
-| [**Blockstream Jade Plus**](https://store.blockstream.com/products/jade-plus) | 70 | [Jade](https://github.com/Blockstream/Jade) | ✅ Full | ✅ Full | ❌ None (virtual SE) | Color LCD | ~$149 | USB/BT/QR | ✅ Active | 2014 | 🟡 VC | 🟢 |
-| [**Cypherock X1 Standard**](https://www.cypherock.com/) | 70 | [x1_wallet_firmware](https://github.com/Cypherock/x1_wallet_firmware) | ❌ | ✅ Full | ✅ ATECC + EAL6+ Cards | OLED | ~$179 | USB-C/NFC | ✅ Active | 2019 | 🟡 VC | 🟢 |
-| [**ERA Wallet**](https://era-wallet.com/) | 70 | [ERA-firmware-p](https://github.com/ERAWLT/ERA-firmware-p) | ✅ Full | ⚠️ Partial | ✅ ATECC | E-Ink Touch | ~$226 | QR/NFC | ❌ Inactive | 2022 | 🔴 DAO grant | 🔴 |
-| [**Krux**](https://selfcustody.github.io/krux/) | 70 | [krux](https://github.com/selfcustody/krux) | ✅ Full | ✅ Full | ❌ None | LCD | ~$30-100* | QR | ✅ Active | 2021 | 🔴 Community | 🟢 |
-| [**SeedSigner**](https://seedsigner.com/) | 70 | [seedsigner](https://github.com/SeedSigner/seedsigner) | ✅ Full | ✅ Full | ❌ None | LCD | ~$50 or less* | QR | ✅ Active | 2020 | 🔴 Community | 🟢 |
-| [**Specter DIY**](https://specter.solutions/hardware/) | 68 | [specter-diy](https://github.com/cryptoadvance/specter-diy) | ✅ Full | ✅ Full | ❌ None | LCD | ~$50-150* | QR | ✅ Active | 2020 | 🔴 Community | 🟢 |
-| [**Foundation Passport Prime**](https://foundation.xyz/products/passport-prime) | 67 | [KeyOS](https://github.com/Foundation-Devices/KeyOS) | ❌ | ✅ Full | ✅ SE | Touch Color | ~€381 | BT/NFC/USB-C/QR | ⚠️ Slow | 2020 | 🟡 VC | 🟢 |
-| [**Keycard**](https://keycard.tech/) | 65 | [status-keycard](https://github.com/keycard-tech/status-keycard) | ❌ | ✅ Full | ✅ CC | None | ~€29 | NFC | ✅ Active | 2017 | 🟢 Status | 🟡 |
-| [**NGRAVE ZERO**](https://www.ngrave.io/) | 65 | Private | ✅ Full | ⚠️ Partial | ✅ SE | Touch Color | ~$398 | QR | 🔒 Private | 2018 | 🟡 VC | 🟡 |
-| [**OneKey Classic 1S Pure**](https://onekey.so/) | 62 | [firmware](https://github.com/OneKeyHQ/firmware) | ❌ | ✅ Full | ✅ SE | Mono OLED | ~$79 | USB-C/BT | ❌ Inactive | 2019 | 🟡 VC | 🔴 |
-| [**SafePal X1**](https://www.safepal.com/en/store) | 62 | [safepal-x1](https://github.com/SafePalWallet/safepal-x1) | ❌ | ⚠️ Partial | ✅ SE | LCD | ~$70 | BT | ⚠️ Slow | 2018 | 🟢 Binance | 🟡 |
-| [**OneKey Classic 1S**](https://onekey.so/) | 60 | [firmware](https://github.com/OneKeyHQ/firmware) | ❌ | ✅ Full | ✅ SE | Mono OLED | ~$99 | USB-C/BT | ❌ Inactive | 2019 | 🟡 VC | 🔴 |
-| [**OneKey Pro 2**](https://onekey.so/products/onekey-pro-2/) *(partial data)* | 60 | TBD | ✅ Full | ⚠️ Partial | ✅ SE | Touch Color | ~$299 | USB-C/BT/NFC/QR | TBD | 2019 | 🟡 VC | 🟡 |
-| [**Ledger Nano S+**](https://www.ledger.com/) | 59 | Private | ❌ | ⚠️ Partial | ✅ ST33K1M5 EAL6+ | Mono OLED | ~$69 | USB | 🔒 Private | 2014 | 🟢 Ledger | 🟡 |
-| [**Blockstream Jade Core**](https://blockstream.com/jade/) | 58 | [Jade](https://github.com/Blockstream/Jade) | ❌ | ✅ Full | ❌ None (virtual SE) | Color LCD | ~$99 | USB/BT | ✅ Active | 2014 | 🟡 VC | 🟡 |
-| [**KeepKey**](https://keepkey.com/) | 58 | [keepkey-firmware](https://github.com/keepkey/keepkey-firmware) | ❌ | ✅ Full | ❌ None | OLED | ~$60 | USB | ⚠️ Slow | 2014 | 🟢 ShapeShift | 🟡 |
-| [**Bitkey**](https://bitkey.world/) | 56 | [bitkey](https://github.com/proto-at-block/bitkey) | ❌ | ✅ Full† | ❌ Not documented | OLED Touch | ~€230 | NFC/USB-C | ✅ Active | 2009 | 🟢 Block | 🟡 |
-| [**Ledger Nano Gen5**](https://www.ledger.com/) | 56 | Private | ❌ | ⚠️ Partial | ✅ ST33K1M5 EAL6+ | Mono E-Ink Touch | ~$179 | USB/BT/NFC | 🔒 Private | 2014 | 🟢 Ledger | 🟡 |
-| [**Firefly**](https://firefly.city/) *(partial data)* | 55 | [wallet](https://github.com/firefly/wallet) | ✅ Full | ✅ Full | ❌ None | OLED | ~$5* | TBD | ❌ Inactive | TBD | 🔴 Unknown | 🔴 |
-| [**Ledger Flex**](https://www.ledger.com/) | 54 | Private | ❌ | ⚠️ Partial | ✅ ST33K1M5 EAL6+ | E-Ink Touch | ~$249 | USB/BT/NFC | 🔒 Private | 2014 | 🟢 Ledger | 🔴 |
-| ~~[**Ledger Nano S**](https://www.ledger.com/)~~ | 54 | Private | ❌ | ⚠️ Partial | ✅ SE | Mono OLED | ~$59* | USB | ❌ Inactive | 2014 | 🟢 Ledger | 🔴 |
-| [**imKey Pro**](https://imkey.im/) *(partial data)* | 53 | [imkey-core](https://github.com/consenlabs/imkey-core) | TBD | ⚠️ Partial | ✅ SE EAL6+ | TBD | ~$110 | USB/BT | ❌ Inactive | 2018 | 🟢 Self | 🔴 |
-| [**Ledger Nano X**](https://www.ledger.com/) | 53 | Private | ❌ | ⚠️ Partial | ✅ ST33J2M0 EAL5+ | Mono OLED | ~$99 | USB/BT | 🔒 Private | 2014 | 🟢 Ledger | 🔴 |
-| [**Ledger Stax**](https://www.ledger.com/) | 51 | Private | ❌ | ⚠️ Partial | ✅ ST33K1M5 EAL6+ | E-Ink Touch | ~$399 | USB/BT/NFC | 🔒 Private | 2014 | 🟢 Ledger | 🔴 |
-| [**Ellipal Titan 2.0**](https://www.ellipal.com/) | 48 | Private | ✅ Full | ❌ Closed | ❌ None | Touch Color | ~$169 | QR | 🔒 Private | 2018 | 🔴 Unknown | 🔴 |
-| [**SecuX V20**](https://secuxtech.com/) | 48 | Private | ❌ | ❌ Closed | ✅ SE | Touch Color | ~$99 | USB/BT | 🔒 Private | 2018 | 🔴 Unknown | 🔴 |
-| [**Tangem Wallet**](https://tangem.com/) | 46 | Private | ❌ | ⚠️ Partial | ✅ SE | None | ~$60 | NFC | 🔒 Private | 2017 | 🟡 VC | 🔴 |
-| [**GridPlus Lattice1**](https://gridplus.io/) | 43 | Private | ❌ | ⚠️ SDK only | ✅ SE | 5" Touch | ~$397 | WiFi/USB | 🔒 Private | 2017 | 🔴 Unknown | 🔴 |
-| [**Arculus**](https://www.getarculus.com/) | 39 | Private | ❌ | ❌ Closed | ✅ SE | None | ~$99 | NFC | 🔒 Private | 2000 | 🟢 CompoSecure | 🔴 |
-| [**BC Vault**](https://bc-vault.com/) | 30 | Private | ❌ | ❌ Closed | ❌ None | OLED | ~€160 | USB | 🔒 Private | 2014 | 🔴 Unknown | 🔴 |
+| Wallet | Score | Rec | Activity | Secure Elem | Air-Gap | Open Source | Display | Price | Conn | Founded | Funding | GitHub |
+| -------- | ------- | ----- | ---------- | ------------- | --------- | ------------- | --------- | ------- | ------ | --------- | --------- | -------- |
+| [**Keystone 3 Pro**](https://keyst.one/) | 92 | 🟢 | ✅ Active | ✅ 3× SE | ✅ Full | ✅ Full | Touch Color | ~$149 | QR | 2017 | 🟡 VC | [keystone3-firmware](https://github.com/KeystoneHQ/keystone3-firmware) |
+| [**ColdCard Mk4**](https://coldcard.com/) *(not sold; replaced by Mk5)* | 86 | 🟢 | ✅ Active | ✅ Dual SE | ✅ Full | ✅ Full | Mono LCD | ~$160‡ | USB-C/MicroSD/NFC | 2012 | 🟢 Self | [firmware](https://github.com/Coldcard/firmware) |
+| [**ColdCard Mk5**](https://coldcard.com/mk5) | 85 | 🟢 | ✅ Active | ✅ Dual SE | ✅ Full | ✅ Full | OLED | ~$219 | USB-C/MicroSD/NFC | 2012 | 🟢 Self | [firmware](https://github.com/Coldcard/firmware) |
+| [**Keycard Shell**](https://keycard.tech/products/keycard-shell) | 84 | 🟢 | ✅ Active | ✅ SE | ✅ Full | ✅ Full | Color LCD + Keypad | ~€129 | QR/USB | 2017 | 🟢 Status | [keycard-shell](https://github.com/keycard-tech/keycard-shell) |
+| [**ColdCard Q**](https://coldcard.com/q) | 82 | 🟢 | ✅ Active | ✅ Dual SE | ✅ Full | ✅ Full | LCD | ~$319 | USB-C/QR/MicroSD/NFC | 2012 | 🟢 Self | [firmware](https://github.com/Coldcard/firmware) |
+| [**SafePal S1**](https://www.safepal.com/) | 79 | 🟢 | ⚠️ Slow | ✅ SE | ✅ Full | ⚠️ Partial | LCD | ~$50 | QR | 2018 | 🟢 Binance | [safepal-s1](https://github.com/SafePalWallet/safepal-s1) |
+| [**OneKey Pro**](https://onekey.so/) *(discontinued, remaining stock only; replaced by Pro 2)* | 78 | 🟢 | ⚠️ Slow | ✅ SE | ✅ Full | ✅ Full | Touch Color | ~$278 | USB-C/BT/QR | 2019 | 🟡 VC | [firmware-pro](https://github.com/OneKeyHQ/firmware-pro) |
+| [**Trezor Safe 5**](https://trezor.io/) | 78 | 🟢 | ✅ Active | ✅ Optiga | ❌ | ✅ Full | Touch Color | ~$129 | USB-C | 2013 | 🟢 SatoshiLabs | [trezor-firmware](https://github.com/trezor/trezor-firmware) |
+| [**Trezor Safe 7**](https://trezor.io/) | 78 | 🟢 | ✅ Active | ✅ Tropic01 + Optiga | ❌ | ✅ Full | Touch Color | ~$249 | USB-C/BT | 2013 | 🟢 SatoshiLabs | [trezor-firmware](https://github.com/trezor/trezor-firmware) |
+| [**Trezor Safe 3**](https://trezor.io/) | 77 | 🟢 | ✅ Active | ✅ Optiga | ❌ | ✅ Full | Mono OLED | ~$59 | USB-C | 2013 | 🟢 SatoshiLabs | [trezor-firmware](https://github.com/trezor/trezor-firmware) |
+| ~~[**Foundation Passport (Core)**](https://foundation.xyz/blog/passport-is-now-passport-core)~~ | 76 | 🔴 | ❌ Inactive | ✅ ATECC | ✅ Full | ✅ Full | Color LCD | ~$199* | MicroSD/QR | 2020 | 🟡 VC | [passport2](https://github.com/Foundation-Devices/passport2) |
+| [**Blockstream Jade**](https://blockstream.com/jade/) | 74 | 🟢 | ✅ Active | ❌ None (virtual SE) | ✅ Full | ✅ Full | Color LCD | ~$67 | USB/BT/QR | 2014 | 🟡 VC | [Jade](https://github.com/Blockstream/Jade) |
+| [**BitBox02**](https://bitbox.swiss/) | 73 | 🟢 | ✅ Active | ✅ ATECC | ❌ | ✅ Full | Touch Edge | ~€149 | USB-C | 2015 | 🟢 Self | [bitbox02-firmware](https://github.com/BitBoxSwiss/bitbox02-firmware) |
+| [**BitBox02 Nova**](https://bitbox.swiss/) | 71 | 🟢 | ✅ Active | ✅ Optiga Trust M | ❌ | ✅ Full | Touch Edge | ~€175 | USB-C/BT | 2015 | 🟢 Self | [bitbox02-firmware](https://github.com/BitBoxSwiss/bitbox02-firmware) |
+| [**Blockstream Jade Plus**](https://store.blockstream.com/products/jade-plus) | 70 | 🟢 | ✅ Active | ❌ None (virtual SE) | ✅ Full | ✅ Full | Color LCD | ~$149 | USB/BT/QR | 2014 | 🟡 VC | [Jade](https://github.com/Blockstream/Jade) |
+| [**Cypherock X1 Standard**](https://www.cypherock.com/) | 70 | 🟢 | ✅ Active | ✅ ATECC + EAL6+ Cards | ❌ | ✅ Full | OLED | ~$179 | USB-C/NFC | 2019 | 🟡 VC | [x1_wallet_firmware](https://github.com/Cypherock/x1_wallet_firmware) |
+| [**ERA Wallet**](https://era-wallet.com/) | 70 | 🔴 | ❌ Inactive | ✅ ATECC | ✅ Full | ⚠️ Partial | E-Ink Touch | ~$226 | QR/NFC | 2022 | 🔴 DAO grant | [ERA-firmware-p](https://github.com/ERAWLT/ERA-firmware-p) |
+| [**Krux**](https://selfcustody.github.io/krux/) | 70 | 🟢 | ✅ Active | ❌ None | ✅ Full | ✅ Full | LCD | ~$30-100* | QR | 2021 | 🔴 Community | [krux](https://github.com/selfcustody/krux) |
+| [**SeedSigner**](https://seedsigner.com/) | 70 | 🟢 | ✅ Active | ❌ None | ✅ Full | ✅ Full | LCD | ~$50 or less* | QR | 2020 | 🔴 Community | [seedsigner](https://github.com/SeedSigner/seedsigner) |
+| [**Specter DIY**](https://specter.solutions/hardware/) | 68 | 🟢 | ✅ Active | ❌ None | ✅ Full | ✅ Full | LCD | ~$50-150* | QR | 2020 | 🔴 Community | [specter-diy](https://github.com/cryptoadvance/specter-diy) |
+| [**Foundation Passport Prime**](https://foundation.xyz/products/passport-prime) | 67 | 🟢 | ⚠️ Slow | ✅ SE | ❌ | ✅ Full | Touch Color | ~€381 | BT/NFC/USB-C/QR | 2020 | 🟡 VC | [KeyOS](https://github.com/Foundation-Devices/KeyOS) |
+| [**Keycard**](https://keycard.tech/) | 65 | 🟡 | ✅ Active | ✅ CC | ❌ | ✅ Full | None | ~€29 | NFC | 2017 | 🟢 Status | [status-keycard](https://github.com/keycard-tech/status-keycard) |
+| [**NGRAVE ZERO**](https://www.ngrave.io/) | 65 | 🟡 | 🔒 Private | ✅ SE | ✅ Full | ⚠️ Partial | Touch Color | ~$398 | QR | 2018 | 🟡 VC | Private |
+| [**OneKey Classic 1S Pure**](https://onekey.so/) | 62 | 🔴 | ❌ Inactive | ✅ SE | ❌ | ✅ Full | Mono OLED | ~$79 | USB-C/BT | 2019 | 🟡 VC | [firmware](https://github.com/OneKeyHQ/firmware) |
+| [**SafePal X1**](https://www.safepal.com/en/store) | 62 | 🟡 | ⚠️ Slow | ✅ SE | ❌ | ⚠️ Partial | LCD | ~$70 | BT | 2018 | 🟢 Binance | [safepal-x1](https://github.com/SafePalWallet/safepal-x1) |
+| [**OneKey Classic 1S**](https://onekey.so/) | 60 | 🔴 | ❌ Inactive | ✅ SE | ❌ | ✅ Full | Mono OLED | ~$99 | USB-C/BT | 2019 | 🟡 VC | [firmware](https://github.com/OneKeyHQ/firmware) |
+| [**OneKey Pro 2**](https://onekey.so/products/onekey-pro-2/) *(partial data)* | 60 | 🟡 | TBD | ✅ SE | ✅ Full | ⚠️ Partial | Touch Color | ~$299 | USB-C/BT/NFC/QR | 2019 | 🟡 VC | TBD |
+| [**Ledger Nano S+**](https://www.ledger.com/) | 59 | 🟡 | 🔒 Private | ✅ ST33K1M5 EAL6+ | ❌ | ⚠️ Partial | Mono OLED | ~$69 | USB | 2014 | 🟢 Ledger | Private |
+| [**Blockstream Jade Core**](https://blockstream.com/jade/) | 58 | 🟡 | ✅ Active | ❌ None (virtual SE) | ❌ | ✅ Full | Color LCD | ~$99 | USB/BT | 2014 | 🟡 VC | [Jade](https://github.com/Blockstream/Jade) |
+| [**KeepKey**](https://keepkey.com/) | 58 | 🟡 | ⚠️ Slow | ❌ None | ❌ | ✅ Full | OLED | ~$60 | USB | 2014 | 🟢 ShapeShift | [keepkey-firmware](https://github.com/keepkey/keepkey-firmware) |
+| [**Bitkey**](https://bitkey.world/) | 56 | 🟡 | ✅ Active | ❌ Not documented | ❌ | ✅ Full† | OLED Touch | ~€230 | NFC/USB-C | 2009 | 🟢 Block | [bitkey](https://github.com/proto-at-block/bitkey) |
+| [**Ledger Nano Gen5**](https://www.ledger.com/) | 56 | 🟡 | 🔒 Private | ✅ ST33K1M5 EAL6+ | ❌ | ⚠️ Partial | Mono E-Ink Touch | ~$179 | USB/BT/NFC | 2014 | 🟢 Ledger | Private |
+| [**Firefly**](https://firefly.city/) *(partial data)* | 55 | 🔴 | ❌ Inactive | ❌ None | ✅ Full | ✅ Full | OLED | ~$5* | TBD | TBD | 🔴 Unknown | [wallet](https://github.com/firefly/wallet) |
+| [**Ledger Flex**](https://www.ledger.com/) | 54 | 🔴 | 🔒 Private | ✅ ST33K1M5 EAL6+ | ❌ | ⚠️ Partial | E-Ink Touch | ~$249 | USB/BT/NFC | 2014 | 🟢 Ledger | Private |
+| ~~[**Ledger Nano S**](https://www.ledger.com/)~~ | 54 | 🔴 | ❌ Inactive | ✅ SE | ❌ | ⚠️ Partial | Mono OLED | ~$59* | USB | 2014 | 🟢 Ledger | Private |
+| [**imKey Pro**](https://imkey.im/) *(partial data)* | 53 | 🔴 | ❌ Inactive | ✅ SE EAL6+ | TBD | ⚠️ Partial | TBD | ~$110 | USB/BT | 2018 | 🟢 Self | [imkey-core](https://github.com/consenlabs/imkey-core) |
+| [**Ledger Nano X**](https://www.ledger.com/) | 53 | 🔴 | 🔒 Private | ✅ ST33J2M0 EAL5+ | ❌ | ⚠️ Partial | Mono OLED | ~$99 | USB/BT | 2014 | 🟢 Ledger | Private |
+| [**Ledger Stax**](https://www.ledger.com/) | 51 | 🔴 | 🔒 Private | ✅ ST33K1M5 EAL6+ | ❌ | ⚠️ Partial | E-Ink Touch | ~$399 | USB/BT/NFC | 2014 | 🟢 Ledger | Private |
+| [**Ellipal Titan 2.0**](https://www.ellipal.com/) | 48 | 🔴 | 🔒 Private | ❌ None | ✅ Full | ❌ Closed | Touch Color | ~$169 | QR | 2018 | 🔴 Unknown | Private |
+| [**SecuX V20**](https://secuxtech.com/) | 48 | 🔴 | 🔒 Private | ✅ SE | ❌ | ❌ Closed | Touch Color | ~$99 | USB/BT | 2018 | 🔴 Unknown | Private |
+| [**Tangem Wallet**](https://tangem.com/) | 46 | 🔴 | 🔒 Private | ✅ SE | ❌ | ⚠️ Partial | None | ~$60 | NFC | 2017 | 🟡 VC | Private |
+| [**GridPlus Lattice1**](https://gridplus.io/) | 43 | 🔴 | 🔒 Private | ✅ SE | ❌ | ⚠️ SDK only | 5" Touch | ~$397 | WiFi/USB | 2017 | 🔴 Unknown | Private |
+| [**Arculus**](https://www.getarculus.com/) | 39 | 🔴 | 🔒 Private | ✅ SE | ❌ | ❌ Closed | None | ~$99 | NFC | 2000 | 🟢 CompoSecure | Private |
+| [**BC Vault**](https://bc-vault.com/) | 30 | 🔴 | 🔒 Private | ❌ None | ❌ | ❌ Closed | OLED | ~€160 | USB | 2014 | 🔴 Unknown | Private |
 
 <details>
 <summary>Table footnotes: prices, sale prices, firmware activity and ERA Wallet checks</summary>

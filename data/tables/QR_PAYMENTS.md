@@ -2,16 +2,16 @@
 
 ## Complete QR Payment Comparison (All 8 Providers)
 
-| Provider | Score | Type | QR Support | Merchant Fiat | Key Regions | Fee Model | Min Fee | Dev UX | Status | Best For |
-|----------|-------|------|------------|---------------|-------------|-----------|---------|--------|--------|----------|
-| [**Flexa**](https://flexa.co/) | 88 🟢 | Both | ✅ | ✅ | US ✅ CA ✅ EU ⚠️ APAC ❌ | Low (1%) | None | Excellent (SDK/API) | ✅ | Retail POS |
-| [**NOWPayments**](https://nowpayments.io/) | 85 🟢 | Both | ✅ | ✅ | US ✅ CA ✅ EU ✅ UK ✅ TH ✅ LATAM ✅ | Low (from 1%) | None | Excellent (API) | ✅ | Multi-Crypto |
-| [**Coinbase Commerce**](https://docs.cdp.coinbase.com/coinbase-business/checkout-apis/migrate-from-commerce/overview) | 83 🟢 | Both | ✅ | ✅ | US ✅ CA ✅ EU ✅ UK ✅ TH ✅ APAC ✅ | Low (1%, UNVERIFIED) | None | Great (SDK) | ⚠️ | Brand Trust |
-| [**BitPay**](https://bitpay.com/) | 82 🟢 | Both | ✅ | ✅ | US ✅ CA ✅ EU ✅ UK ✅ APAC ✅ | Medium (2% + 25¢, tiered) | 25¢ | Good (API) | ✅ | Bitcoin Focus |
-| [**CoinGate**](https://coingate.com/) | 80 🟢 | Both | ✅ | ✅ | EU ✅ UK ✅ US ✅ CA ✅ APAC ⚠️ | Low (1%) | None | Good (API) | ✅ | EU Merchants |
-| [**YODL Pay**](https://yodl.me/) | 78 🟢 | In-Store | ✅ | ✅ | BR ✅ AR ✅ BO ✅ CO ✅ PE ✅ PH ✅ VN ✅ TH ✅ ID ✅ IN 🔄 | None (FX spread only) | None | Good (SDK) | ✅ | Emerging Markets |
-| [**Binance Pay**](https://pay.binance.com/) | 77 🟢 | Both | ✅ | ⚠️ | EU ✅ UK ✅ APAC ✅ TH ✅ US ❌ CA ❌ | Zero (P2P); Mini Program merchants 1%; checkout fee not published | None | Good (API) | ✅ | Binance Users |
-| [**Alchemy Pay**](https://alchemypay.org/) | 75 🟢 | Both | ✅ | ✅ | APAC ✅ TH ✅ EU ✅ US ✅ CA ✅ | Variable (UNVERIFIED) | Custom | Good (SDK) | ✅ | Hybrid Fiat+Crypto |
+| Provider | Score | Best For | Key Regions | Fee Model | Min Fee | Dev UX | Merchant Fiat | Type | QR Support | Status |
+| ---------- | ------- | ---------- | ------------- | ----------- | --------- | -------- | --------------- | ------ | ------------ | -------- |
+| [**Flexa**](https://flexa.co/) | 88 🟢 | Retail POS | US ✅ CA ✅ EU ⚠️ APAC ❌ | Low (1%) | None | Excellent (SDK/API) | ✅ | Both | ✅ | ✅ |
+| [**NOWPayments**](https://nowpayments.io/) | 85 🟢 | Multi-Crypto | US ✅ CA ✅ EU ✅ UK ✅ TH ✅ LATAM ✅ | Low (from 1%) | None | Excellent (API) | ✅ | Both | ✅ | ✅ |
+| [**Coinbase Commerce**](https://docs.cdp.coinbase.com/coinbase-business/checkout-apis/migrate-from-commerce/overview) | 83 🟢 | Brand Trust | US ✅ CA ✅ EU ✅ UK ✅ TH ✅ APAC ✅ | Low (1%, UNVERIFIED) | None | Great (SDK) | ✅ | Both | ✅ | ⚠️ |
+| [**BitPay**](https://bitpay.com/) | 82 🟢 | Bitcoin Focus | US ✅ CA ✅ EU ✅ UK ✅ APAC ✅ | Medium (2% + 25¢, tiered) | 25¢ | Good (API) | ✅ | Both | ✅ | ✅ |
+| [**CoinGate**](https://coingate.com/) | 80 🟢 | EU Merchants | EU ✅ UK ✅ US ✅ CA ✅ APAC ⚠️ | Low (1%) | None | Good (API) | ✅ | Both | ✅ | ✅ |
+| [**YODL Pay**](https://yodl.me/) | 78 🟢 | Emerging Markets | BR ✅ AR ✅ BO ✅ CO ✅ PE ✅ PH ✅ VN ✅ TH ✅ ID ✅ IN 🔄 | None (FX spread only) | None | Good (SDK) | ✅ | In-Store | ✅ | ✅ |
+| [**Binance Pay**](https://pay.binance.com/) | 77 🟢 | Binance Users | EU ✅ UK ✅ APAC ✅ TH ✅ US ❌ CA ❌ | Zero (P2P); Mini Program merchants 1%; checkout fee not published | None | Good (API) | ⚠️ | Both | ✅ | ✅ |
+| [**Alchemy Pay**](https://alchemypay.org/) | 75 🟢 | Hybrid Fiat+Crypto | APAC ✅ TH ✅ EU ✅ US ✅ CA ✅ | Variable (UNVERIFIED) | Custom | Good (SDK) | ✅ | Both | ✅ | ✅ |
 
 ### Legend
 

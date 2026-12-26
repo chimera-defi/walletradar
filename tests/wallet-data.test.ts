@@ -86,9 +86,9 @@ describe('parseQRPayments merchant fiat', () => {
     const frontend = path.join(root, 'frontend');
     fs.mkdirSync(frontend);
     fs.mkdirSync(path.join(root, 'data', 'tables'), { recursive: true });
-    const header = '| Provider | Score | Type | QR Support | Merchant Fiat | Key Regions | Fee Model | Min Fee | Dev UX | Status | Best For |';
+    const header = '| Provider | Score | Best For | Key Regions | Fee Model | Min Fee | Dev UX | Merchant Fiat | Type | QR Support | Status |';
     const sep = '|---|---|---|---|---|---|---|---|---|---|---|';
-    const row = (name: string, fiat: string) => `| **${name}** | 80 🟢 | Both | ✅ | ${fiat} | US | Low | None | Good | ✅ | Best |`;
+    const row = (name: string, fiat: string) => `| **${name}** | 80 🟢 | Best | US | Low | None | Good | ${fiat} | Both | ✅ | ✅ |`;
     fs.writeFileSync(
       path.join(root, 'data', 'tables', 'QR_PAYMENTS.md'),
       ['# QR', header, sep, row('Yes', '✅'), row('Warn', '⚠️'), row('No', '❌')].join('\n') + '\n'
