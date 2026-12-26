@@ -99,6 +99,12 @@ jobs:
           fi
           exit $status
 
+      - name: Refresh perp DEX metrics (PerpDexList)
+        id: perp_metrics
+        # Aborts without writing on any HTTP error, so a blip keeps last week's table; it must not block the wallet refresh.
+        continue-on-error: true
+        run: node scripts/refresh_perp_metrics.js
+
       - name: Check for changes
         id: check_changes
         run: |

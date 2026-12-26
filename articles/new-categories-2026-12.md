@@ -21,7 +21,7 @@ Four new tables. Each links its sources. None has scores.
 
 ## Perp DEXes
 
-Hyperliquid's own markets had the most open interest (the total value of open positions): ~$5.40B on December 5, 2026, per PerpDexList. 16 of the 20 venues bar US persons in their terms (one, Nado, allows view-only access). For the other 4 we could not confirm either way. Vest Markets shows N/A for open interest and volume. PerpDexList listed $8.15B of 24h volume for it, 113 times its open interest, with 0 markets tracked, and we could not confirm that.
+Hyperliquid's own markets had the most open interest (the total value of open positions): ~$6.28B on December 26, 2026, per PerpDexList. 16 of the 20 venues bar US persons in their terms (one, Nado, allows view-only access). For the other 4 we could not confirm either way. Vest Markets shows N/A for open interest and volume. On December 5, 2026 PerpDexList listed $8.15B of 24h volume for it, 113 times the open interest it then showed, with 0 markets tracked, and we could not confirm that.
 
 ## Crypto Loans
 
