@@ -376,18 +376,17 @@ function processTable(config, { write = false, asOf = new Date() } = {}) {
 }
 
 // pending: file -> content already produced this pass, so two blocks in one file build on each other.
-function processDetailSnapshots(tableResults, { write = false, pending = new Map() } = {}) {
-  return Object.entries(DETAIL_SNAPSHOT_CONFIGS).map(([label, config]) => {
+function processDetailBlocks(tableResults, configs, { write = false, pending = new Map(), suffix = '', errorPrefix = '', syncMentions = false } = {}) {
+  return Object.entries(configs).map(([label, config]) => {
     const tableResult = tableResults.find((result) => result.label === label);
     if (!tableResult) {
-      throw new Error(`Could not find table result for ${label}`);
+      throw new Error(`Could not find table result for ${errorPrefix}${label}`);
     }
 
     const original = pending.has(config.file) ? pending.get(config.file) : fs.readFileSync(config.file, 'utf8');
     const nextBlock = config.build(tableResult.processedRows);
-    const next = syncMethodologyVersionMentions(
-      replaceGeneratedBlock(original, config.startMarker, config.endMarker, nextBlock)
-    );
+    const replaced = replaceGeneratedBlock(original, config.startMarker, config.endMarker, nextBlock);
+    const next = syncMentions ? syncMethodologyVersionMentions(replaced) : replaced;
     pending.set(config.file, next);
     const changed = next !== original;
 
@@ -396,34 +395,7 @@ function processDetailSnapshots(tableResults, { write = false, pending = new Map
     }
 
     return {
-      label: `${label}-details`,
-      file: config.file,
-      changed,
-      rows: tableResult.processedRows.length,
-      content: next,
-    };
-  });
-}
-
-function processDetailDerivedBlocks(tableResults, { write = false, pending = new Map() } = {}) {
-  return Object.entries(DETAIL_DERIVED_BLOCK_CONFIGS).map(([label, config]) => {
-    const tableResult = tableResults.find((result) => result.label === label);
-    if (!tableResult) {
-      throw new Error(`Could not find table result for derived block ${label}`);
-    }
-
-    const original = pending.has(config.file) ? pending.get(config.file) : fs.readFileSync(config.file, 'utf8');
-    const nextBlock = config.build(tableResult.processedRows);
-    const next = replaceGeneratedBlock(original, config.startMarker, config.endMarker, nextBlock);
-    pending.set(config.file, next);
-    const changed = next !== original;
-
-    if (changed && write) {
-      fs.writeFileSync(config.file, next);
-    }
-
-    return {
-      label: `${label}-details-derived`,
+      label: `${label}${suffix}`,
       file: config.file,
       changed,
       rows: tableResult.processedRows.length,
@@ -436,8 +408,8 @@ function processAllTables(options = {}) {
   const pending = new Map();
   const readOnly = { ...options, write: false, pending };
   const tableResults = TABLE_CONFIGS.map((config) => processTable(config, readOnly));
-  const detailResults = processDetailSnapshots(tableResults, readOnly);
-  const detailDerivedResults = processDetailDerivedBlocks(tableResults, readOnly);
+  const detailResults = processDetailBlocks(tableResults, DETAIL_SNAPSHOT_CONFIGS, { ...readOnly, suffix: '-details', syncMentions: true });
+  const detailDerivedResults = processDetailBlocks(tableResults, DETAIL_DERIVED_BLOCK_CONFIGS, { ...readOnly, suffix: '-details-derived', errorPrefix: 'derived block ' });
   const results = [...tableResults, ...detailResults, ...detailDerivedResults];
   if (options.write) {
     // Write each changed file once, with the last content produced for it, which holds every block.

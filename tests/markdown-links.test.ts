@@ -9,7 +9,9 @@ import {
   headingToId,
   buildAnchorMap,
   resolveMarkdownLink,
+  safeMarkdownImageSrc,
 } from '../frontend/src/lib/markdown-links';
+import { brand } from '../frontend/src/lib/brand';
 
 describe('headingToId', () => {
   it('lowercases and replaces spaces with hyphens', () => {
@@ -191,5 +193,34 @@ describe('resolveMarkdownLink', () => {
       expect(result.kind).toBe('external');
       expect((result as { kind: string; href: string }).href).toContain('INTERNAL_NOTES.md');
     });
+  });
+});
+
+const fuzzBase = new URL(brand.baseUrl);
+const fuzzOrigin = (href: string) => new URL(href, fuzzBase).origin;
+const fuzzPrefixes = ['', '/', '//', '///', '\\', '/\\', '\\/', '/\t', '\t', ' /', '/%2f', '%2f', '/\\t', '/%09', '\\t'];
+const fuzzHosts = ['evil.example', 'evil.example/x', '@evil.example', 'walletradar.org@evil.example', 'walletradar.org\\@evil.example'];
+
+describe('fuzz', () => {
+  it('internal links never resolve offsite', () => {
+    const bad: string[] = [];
+    for (const p of fuzzPrefixes) for (const h of fuzzHosts) {
+      const href = p + h;
+      const r = resolveMarkdownLink(href);
+      if (r.kind === 'internal' && fuzzOrigin(r.href) !== fuzzBase.origin) bad.push(`${JSON.stringify(href)} -> ${r.href}`);
+    }
+    expect(bad).toEqual([]);
+  });
+
+  it('kept image srcs never resolve offsite', () => {
+    const bad: string[] = [];
+    for (const p of fuzzPrefixes) for (const h of fuzzHosts) {
+      for (const mid of ['', 'frontend/public/', './frontend/public/', '../frontend/public/']) {
+        const src = p + mid + h;
+        const safe = safeMarkdownImageSrc(src);
+        if (safe && fuzzOrigin(safe) !== fuzzBase.origin && !/^[a-z][a-z0-9+.-]*:/i.test(safe)) bad.push(`${JSON.stringify(src)} -> ${safe}`);
+      }
+    }
+    expect(bad).toEqual([]);
   });
 });

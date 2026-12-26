@@ -52,6 +52,40 @@ describe('build-redirects path handling', () => {
     expect(fs.existsSync(path.join(frontend, 'out', 'old', 'index.html'))).toBe(false);
   });
 
+  const listing = (dir: string): string[] => {
+    const out: string[] = [];
+    const walk = (d: string, rel: string) => {
+      for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+        const r = path.posix.join(rel, e.name);
+        out.push(r);
+        if (e.isDirectory()) walk(path.join(d, e.name), r);
+      }
+    };
+    walk(dir, '');
+    return out.sort();
+  };
+
+  it.each([
+    [{ from: '/%2e%2e/escaped/', to: '/victim/' }],
+    [{ from: '/.%2e/escaped/', to: '/victim/' }],
+    [{ from: '/foo/%2e%2e%2fescaped/', to: '/victim/' }],
+    [{ from: '/..%5cescaped/', to: '/victim/' }],
+    [{ from: '/%00escaped/', to: '/victim/' }],
+    [{ from: '/old/', to: '/%2e%2e/escaped/' }],
+    [{ from: '/old/', to: '/victim/..%2f..%2fescaped/' }],
+    [{ from: '/old/', to: '/victim/%2e%2e/%2e%2e/escaped/' }],
+    [{ from: '/old/', to: '/%252e%252e/escaped/' }],
+    [{ from: '/old/', to: '/victim/#/../../escaped/' }],
+    [{ from: '/old/', to: '/victim/?x/../../escaped' }],
+    [{ from: '/old/', to: '/C:/escaped/' }],
+  ])('adversarial redirect entry never writes outside out/: %j', (entries) => {
+    const { result, frontend } = runRedirects(entries);
+    const outside = listing(frontend).filter((p) => !p.startsWith('out') && p !== 'redirects' && p !== 'scripts');
+    const outListing = listing(path.join(frontend, 'out'));
+    const wroteOutside = outside.filter((p) => !['redirects', 'scripts', 'redirects/test.json', 'scripts/build-redirects.js'].includes(p) && !p.startsWith('redirects/') && !p.startsWith('scripts/'));
+    expect(wroteOutside, `status=${result.status} stderr=${result.stderr} out=${outListing.join(',')}`).toEqual([]);
+  });
+
   it('still builds a normal stub and Amplify rule', () => {
     const { result, frontend } = runRedirects([{ from: '/old/', to: '/victim/#details' }]);
     expect(result.status).toBe(0);
