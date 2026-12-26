@@ -300,12 +300,6 @@ async function main() {
   }
 }
 
-if (require.main === module) {
-  main().catch((e) => {
-    console.error(e);
-    process.exit(1);
-  });
-}
 function shortDate(day) {
   const [y, m, d] = day.split('-').map(Number);
   return `${DAYS[m - 1].slice(0, 3)} ${d}, ${y}`;
@@ -416,14 +410,27 @@ const ARTICLES = [
   { file: 'articles/new-categories-2026-12.md', patch: patchNewCategoriesArticle },
 ];
 
+// A reworded article must not block the table: it is skipped, reported, and fails the run after the writes.
 function patchArticles(data, board, day) {
   return ARTICLES.map(({ file, patch }) => {
     const abs = path.join(ROOT, file);
     const before = fs.readFileSync(abs, 'utf8');
-    return { file, abs, before, after: patch(before, data, board, day) };
+    try {
+      return { file, abs, before, after: patch(before, data, board, day) };
+    } catch (error) {
+      console.error(`${file} not updated: ${error.message}`);
+      process.exitCode = 1;
+      return { file, abs, before, after: before };
+    }
   });
 }
 
+if (require.main === module) {
+  main().catch((e) => {
+    console.error(e);
+    process.exit(1);
+  });
+}
 module.exports = {
   parseUsd, parseBoard, parseVenuePage, shortUsd, longDate, shortDate, formatJson,
   patchTable, patchProse, patchMarkdown, cellFor, VENUES, COLS,
