@@ -54,6 +54,7 @@ interface ExploreContentProps {
 
 type TabType = ExploreTab;
 type ViewMode = 'grid' | 'table';
+type TabState = { filters: FilterState; sort: SortState };
 
 const MAX_COMPARE_ITEMS = 4;
 
@@ -67,6 +68,42 @@ function isViewMode(value: string | null): value is ViewMode {
 
 // Retired ids that old links still carry (data/card-lifecycle.json aliases). cryptospend now means the AU program only.
 const ID_ALIASES: Record<string, string> = { cryptospend: 'wayex-au' };
+
+const TABS: TabType[] = ['software', 'hardware', 'cards', 'ramps'];
+type SelectParam = 'sw' | 'hw' | 'cd' | 'rp';
+const SELECT_PARAM_KEYS: Record<TabType, SelectParam> = {
+  software: 'sw',
+  hardware: 'hw',
+  cards: 'cd',
+  ramps: 'rp',
+};
+
+const TAB_META = [
+  {
+    id: 'software', label: 'Software', Icon: Shield,
+    active: 'bg-indigo-500/15 text-indigo-800 border-indigo-500/60 dark:bg-indigo-500/25 dark:text-indigo-100 dark:border-indigo-400/60',
+    idle: 'bg-muted text-muted-foreground border-transparent hover:text-foreground hover:border-indigo-500/40',
+    badge: 'bg-indigo-500/20',
+  },
+  {
+    id: 'hardware', label: 'Hardware', Icon: Cpu,
+    active: 'bg-amber-500/15 text-amber-900 border-amber-500/60 dark:bg-amber-500/25 dark:text-amber-100 dark:border-amber-400/60',
+    idle: 'bg-muted text-muted-foreground border-transparent hover:text-foreground hover:border-amber-500/40',
+    badge: 'bg-amber-500/20',
+  },
+  {
+    id: 'cards', label: 'Cards', Icon: CreditCard,
+    active: 'bg-emerald-500/15 text-emerald-900 border-emerald-500/60 dark:bg-emerald-500/25 dark:text-emerald-100 dark:border-emerald-400/60',
+    idle: 'bg-muted text-muted-foreground border-transparent hover:text-foreground hover:border-emerald-500/40',
+    badge: 'bg-emerald-500/20',
+  },
+  {
+    id: 'ramps', label: 'Ramps', Icon: ArrowLeftRight,
+    active: 'bg-violet-500/15 text-violet-900 border-violet-500/60 dark:bg-violet-500/25 dark:text-violet-100 dark:border-violet-400/60',
+    idle: 'bg-muted text-muted-foreground border-transparent hover:text-foreground hover:border-violet-500/40',
+    badge: 'bg-violet-500/20',
+  },
+] as const;
 
 function parseSelectedIds(value: string | null, validIds: Set<string>): string[] {
   if (!value) return [];
@@ -178,64 +215,39 @@ export function ExploreContent({
     router.push(href, { scroll: false });
   }, [pathname, router, searchParams]);
 
-  // Filter and sort states for each tab
-  const [softwareFilters, setSoftwareFilters] = useState<FilterState>(initialFilterState);
-  const [softwareSort, setSoftwareSort] = useState<SortState>({ field: 'score', direction: 'desc' });
+  const [tabStates, setTabStates] = useState<Record<TabType, TabState>>(() => ({
+    software: { filters: initialFilterState, sort: DEFAULT_SORTS.software },
+    hardware: { filters: initialFilterState, sort: DEFAULT_SORTS.hardware },
+    cards: { filters: initialFilterState, sort: DEFAULT_SORTS.cards },
+    ramps: { filters: initialFilterState, sort: DEFAULT_SORTS.ramps },
+  }));
 
-  const [hardwareFilters, setHardwareFilters] = useState<FilterState>(initialFilterState);
-  const [hardwareSort, setHardwareSort] = useState<SortState>({ field: 'score', direction: 'desc' });
+  const idSets = useMemo<Record<TabType, Set<string>>>(() => ({
+    software: new Set(softwareWallets.map((wallet) => wallet.id)),
+    hardware: new Set(hardwareWallets.map((wallet) => wallet.id)),
+    cards: new Set(cryptoCards.map((card) => card.id)),
+    ramps: new Set(ramps.map((ramp) => ramp.id)),
+  }), [softwareWallets, hardwareWallets, cryptoCards, ramps]);
 
-  const [cardFilters, setCardFilters] = useState<FilterState>(initialFilterState);
-  const [cardSort, setCardSort] = useState<SortState>({ field: 'score', direction: 'desc' });
+  const tabParam = searchParams.get('tab');
+  const activeTab: TabType = isTabType(tabParam) ? tabParam : 'software';
+  const viewParam = searchParams.get('view');
+  const viewMode: ViewMode = isViewMode(viewParam) ? viewParam : 'grid';
+  const compareParam = searchParams.get('compare');
+  const showComparison = compareParam === '1' || compareParam === 'true';
 
-  const [rampFilters, setRampFilters] = useState<FilterState>(initialFilterState);
-  const [rampSort, setRampSort] = useState<SortState>({ field: 'score', direction: 'desc' });
-
-  const softwareIdSet = useMemo(() => new Set(softwareWallets.map((wallet) => wallet.id)), [softwareWallets]);
-  const hardwareIdSet = useMemo(() => new Set(hardwareWallets.map((wallet) => wallet.id)), [hardwareWallets]);
-  const cardIdSet = useMemo(() => new Set(cryptoCards.map((card) => card.id)), [cryptoCards]);
-  const rampIdSet = useMemo(() => new Set(ramps.map((ramp) => ramp.id)), [ramps]);
-
-  const activeTab = useMemo<TabType>(() => {
-    const tabParam = searchParams.get('tab');
-    return isTabType(tabParam) ? tabParam : 'software';
-  }, [searchParams]);
-
-  const viewMode = useMemo<ViewMode>(() => {
-    const viewParam = searchParams.get('view');
-    return isViewMode(viewParam) ? viewParam : 'grid';
-  }, [searchParams]);
-
-  const showComparison = useMemo(() => {
-    const compareParam = searchParams.get('compare');
-    return compareParam === '1' || compareParam === 'true';
-  }, [searchParams]);
-
-  const hasTypedSelections = useMemo(
-    () => searchParams.has('sw') || searchParams.has('hw') || searchParams.has('cd') || searchParams.has('rp'),
-    [searchParams]
-  );
+  const hasTypedSelections = Object.values(SELECT_PARAM_KEYS).some((key) => searchParams.has(key));
   const legacySelected = searchParams.get('selected');
 
-  const selectedSoftware = useMemo(() => {
-    if (hasTypedSelections) return parseSelectedIds(searchParams.get('sw'), softwareIdSet);
-    return activeTab === 'software' ? parseSelectedIds(legacySelected, softwareIdSet) : [];
-  }, [activeTab, hasTypedSelections, legacySelected, searchParams, softwareIdSet]);
-
-  const selectedHardware = useMemo(() => {
-    if (hasTypedSelections) return parseSelectedIds(searchParams.get('hw'), hardwareIdSet);
-    return activeTab === 'hardware' ? parseSelectedIds(legacySelected, hardwareIdSet) : [];
-  }, [activeTab, hasTypedSelections, legacySelected, searchParams, hardwareIdSet]);
-
-  const selectedCards = useMemo(() => {
-    if (hasTypedSelections) return parseSelectedIds(searchParams.get('cd'), cardIdSet);
-    return activeTab === 'cards' ? parseSelectedIds(legacySelected, cardIdSet) : [];
-  }, [activeTab, hasTypedSelections, legacySelected, searchParams, cardIdSet]);
-
-  const selectedRamps = useMemo(() => {
-    if (hasTypedSelections) return parseSelectedIds(searchParams.get('rp'), rampIdSet);
-    return activeTab === 'ramps' ? parseSelectedIds(legacySelected, rampIdSet) : [];
-  }, [activeTab, hasTypedSelections, legacySelected, searchParams, rampIdSet]);
+  const selectedByTab = useMemo<Record<TabType, string[]>>(() => {
+    const entries = TABS.map((tab) => [
+      tab,
+      hasTypedSelections
+        ? parseSelectedIds(searchParams.get(SELECT_PARAM_KEYS[tab]), idSets[tab])
+        : activeTab === tab ? parseSelectedIds(legacySelected, idSets[tab]) : [],
+    ]);
+    return Object.fromEntries(entries) as Record<TabType, string[]>;
+  }, [activeTab, hasTypedSelections, legacySelected, searchParams, idSets]);
 
   const setActiveTab = useCallback((nextTab: TabType) => {
     updateUrlParams((params) => {
@@ -279,30 +291,30 @@ export function ExploreContent({
 
     // A tab with no filter param has no filters, so reset it; otherwise back/forward cannot clear them.
     // The shared search goes to the active tab only when no tab carries its own filter param.
-    const parsed = {
-      software: parseFilterState(searchParams.get(FILTER_PARAM_KEYS.software)),
-      hardware: parseFilterState(searchParams.get(FILTER_PARAM_KEYS.hardware)),
-      cards: parseFilterState(searchParams.get(FILTER_PARAM_KEYS.cards)),
-      ramps: parseFilterState(searchParams.get(FILTER_PARAM_KEYS.ramps)),
-    };
+    const parsed = Object.fromEntries(
+      TABS.map((tab) => [tab, parseFilterState(searchParams.get(FILTER_PARAM_KEYS[tab]))])
+    );
     const hasAnyFilterParam = Object.values(parsed).some(Boolean);
-    const nextFilters = (tab: TabType) =>
-      resolveFilterState(tab, searchParams.get(FILTER_PARAM_KEYS[tab]), activeTab, searchParam, hasAnyFilterParam);
 
-    setSoftwareFilters((prev) => (equalFilterStates(prev, nextFilters('software')) ? prev : nextFilters('software')));
-    setHardwareFilters((prev) => (equalFilterStates(prev, nextFilters('hardware')) ? prev : nextFilters('hardware')));
-    setCardFilters((prev) => (equalFilterStates(prev, nextFilters('cards')) ? prev : nextFilters('cards')));
-    setRampFilters((prev) => (equalFilterStates(prev, nextFilters('ramps')) ? prev : nextFilters('ramps')));
-
-    const parsedSoftwareSort = parseSortState(searchParams.get(SORT_PARAM_KEYS.software), 'software');
-    const parsedHardwareSort = parseSortState(searchParams.get(SORT_PARAM_KEYS.hardware), 'hardware');
-    const parsedCardSort = parseSortState(searchParams.get(SORT_PARAM_KEYS.cards), 'cards');
-    const parsedRampSort = parseSortState(searchParams.get(SORT_PARAM_KEYS.ramps), 'ramps');
-
-    setSoftwareSort((prev) => (equalSortStates(prev, parsedSoftwareSort) ? prev : parsedSoftwareSort));
-    setHardwareSort((prev) => (equalSortStates(prev, parsedHardwareSort) ? prev : parsedHardwareSort));
-    setCardSort((prev) => (equalSortStates(prev, parsedCardSort) ? prev : parsedCardSort));
-    setRampSort((prev) => (equalSortStates(prev, parsedRampSort) ? prev : parsedRampSort));
+    setTabStates((prev) => {
+      let changed = false;
+      const next = { ...prev };
+      for (const tab of TABS) {
+        const filters = resolveFilterState(
+          tab,
+          searchParams.get(FILTER_PARAM_KEYS[tab]),
+          activeTab,
+          searchParam,
+          hasAnyFilterParam
+        );
+        const sort = parseSortState(searchParams.get(SORT_PARAM_KEYS[tab]), tab);
+        if (!equalFilterStates(prev[tab].filters, filters) || !equalSortStates(prev[tab].sort, sort)) {
+          next[tab] = { filters, sort };
+          changed = true;
+        }
+      }
+      return changed ? next : prev;
+    });
 
     setHydratedQuery(searchParams.toString());
   }, [activeTab, searchParams]);
@@ -311,62 +323,28 @@ export function ExploreContent({
     // On load and on back/forward the URL changes before the state does; writing now would overwrite it.
     if (hydratedQuery !== searchParams.toString()) return;
 
-    const canonicalSoftwareFilters = normalizeFilterState(softwareFilters);
-    const canonicalHardwareFilters = normalizeFilterState(hardwareFilters);
-    const canonicalCardFilters = normalizeFilterState(cardFilters);
-    const canonicalRampFilters = normalizeFilterState(rampFilters);
-
-    const canonicalSoftwareSort = normalizeSortState(softwareSort, 'software');
-    const canonicalHardwareSort = normalizeSortState(hardwareSort, 'hardware');
-    const canonicalCardSort = normalizeSortState(cardSort, 'cards');
-    const canonicalRampSort = normalizeSortState(rampSort, 'ramps');
-
     const params = new URLSearchParams(searchParams.toString());
     clearControlledQueryParams(params);
     params.set('tab', activeTab);
     if (viewMode !== 'grid') params.set('view', viewMode);
 
-    if (selectedSoftware.length) params.set('sw', selectedSoftware.join(','));
-    if (selectedHardware.length) params.set('hw', selectedHardware.join(','));
-    if (selectedCards.length) params.set('cd', selectedCards.join(','));
-    if (selectedRamps.length) params.set('rp', selectedRamps.join(','));
+    let activeSearch = '';
+    for (const tab of TABS) {
+      const selected = selectedByTab[tab];
+      if (selected.length) params.set(SELECT_PARAM_KEYS[tab], selected.join(','));
 
-    const serializedSoftwareFilters = serializeFilterState(canonicalSoftwareFilters);
-    const serializedHardwareFilters = serializeFilterState(canonicalHardwareFilters);
-    const serializedCardFilters = serializeFilterState(canonicalCardFilters);
-    const serializedRampFilters = serializeFilterState(canonicalRampFilters);
+      const canonicalFilters = normalizeFilterState(tabStates[tab].filters);
+      const serializedFilters = serializeFilterState(canonicalFilters);
+      if (serializedFilters) params.set(FILTER_PARAM_KEYS[tab], serializedFilters);
 
-    if (serializedSoftwareFilters) params.set(FILTER_PARAM_KEYS.software, serializedSoftwareFilters);
-    if (serializedHardwareFilters) params.set(FILTER_PARAM_KEYS.hardware, serializedHardwareFilters);
-    if (serializedCardFilters) params.set(FILTER_PARAM_KEYS.cards, serializedCardFilters);
-    if (serializedRampFilters) params.set(FILTER_PARAM_KEYS.ramps, serializedRampFilters);
+      const canonicalSort = normalizeSortState(tabStates[tab].sort, tab);
+      const serializedSort = serializeSortState(canonicalSort, tab);
+      if (serializedSort) params.set(SORT_PARAM_KEYS[tab], serializedSort);
 
-    const serializedSoftwareSort = serializeSortState(canonicalSoftwareSort, 'software');
-    const serializedHardwareSort = serializeSortState(canonicalHardwareSort, 'hardware');
-    const serializedCardSort = serializeSortState(canonicalCardSort, 'cards');
-    const serializedRampSort = serializeSortState(canonicalRampSort, 'ramps');
+      if (tab === activeTab) activeSearch = canonicalFilters.search;
+    }
 
-    if (serializedSoftwareSort) params.set(SORT_PARAM_KEYS.software, serializedSoftwareSort);
-    if (serializedHardwareSort) params.set(SORT_PARAM_KEYS.hardware, serializedHardwareSort);
-    if (serializedCardSort) params.set(SORT_PARAM_KEYS.cards, serializedCardSort);
-    if (serializedRampSort) params.set(SORT_PARAM_KEYS.ramps, serializedRampSort);
-
-    const hasAnySelections =
-      selectedSoftware.length > 0 ||
-      selectedHardware.length > 0 ||
-      selectedCards.length > 0 ||
-      selectedRamps.length > 0;
-    if (showComparison && hasAnySelections) params.set('compare', '1');
-
-    const activeSearch = (
-      activeTab === 'software'
-        ? canonicalSoftwareFilters.search
-        : activeTab === 'hardware'
-        ? canonicalHardwareFilters.search
-        : activeTab === 'cards'
-        ? canonicalCardFilters.search
-        : canonicalRampFilters.search
-    );
+    if (showComparison && TABS.some((tab) => selectedByTab[tab].length > 0)) params.set('compare', '1');
     if (activeSearch) params.set('search', activeSearch);
 
     const nextQuery = params.toString();
@@ -378,91 +356,52 @@ export function ExploreContent({
     activeTab,
     viewMode,
     showComparison,
-    selectedSoftware,
-    selectedHardware,
-    selectedCards,
-    selectedRamps,
-    softwareFilters,
-    hardwareFilters,
-    cardFilters,
-    rampFilters,
-    softwareSort,
-    hardwareSort,
-    cardSort,
-    rampSort,
+    selectedByTab,
+    tabStates,
     pathname,
     router,
     searchParams,
     hydratedQuery,
   ]);
 
-  // Filtered and sorted wallets
-  const filteredSoftware = useMemo(
-    () =>
-      sortWallets(
-        filterSoftwareWallets(softwareWallets, toFilterOptions(softwareFilters)),
-        softwareSort.field as SortField,
-        softwareSort.direction
-      ),
-    [softwareWallets, softwareFilters, softwareSort]
-  );
+  const allByTab = useMemo<Record<TabType, WalletData[]>>(() => ({
+    software: softwareWallets,
+    hardware: hardwareWallets,
+    cards: cryptoCards,
+    ramps: ramps,
+  }), [softwareWallets, hardwareWallets, cryptoCards, ramps]);
 
-  const filteredHardware = useMemo(
-    () =>
-      sortWallets(
-        filterHardwareWallets(hardwareWallets, toFilterOptions(hardwareFilters)),
-        hardwareSort.field as SortField,
-        hardwareSort.direction
-      ),
-    [hardwareWallets, hardwareFilters, hardwareSort]
-  );
+  const filteredByTab = useMemo<Record<TabType, WalletData[]>>(() => ({
+    software: sortWallets(
+      filterSoftwareWallets(softwareWallets, toFilterOptions(tabStates.software.filters)),
+      tabStates.software.sort.field as SortField,
+      tabStates.software.sort.direction
+    ),
+    hardware: sortWallets(
+      filterHardwareWallets(hardwareWallets, toFilterOptions(tabStates.hardware.filters)),
+      tabStates.hardware.sort.field as SortField,
+      tabStates.hardware.sort.direction
+    ),
+    cards: sortWallets(
+      filterCryptoCards(cryptoCards, toFilterOptions(tabStates.cards.filters)),
+      tabStates.cards.sort.field as SortField,
+      tabStates.cards.sort.direction
+    ),
+    ramps: sortWallets(
+      filterRamps(ramps, toFilterOptions(tabStates.ramps.filters)),
+      tabStates.ramps.sort.field as SortField,
+      tabStates.ramps.sort.direction
+    ),
+  }), [softwareWallets, hardwareWallets, cryptoCards, ramps, tabStates]);
 
-  const filteredCards = useMemo(
-    () =>
-      sortWallets(
-        filterCryptoCards(cryptoCards, toFilterOptions(cardFilters)),
-        cardSort.field as SortField,
-        cardSort.direction
-      ),
-    [cryptoCards, cardFilters, cardSort]
-  );
+  const selectedWalletsByTab = useMemo<Record<TabType, WalletData[]>>(() => ({
+    software: softwareWallets.filter((w) => selectedByTab.software.includes(w.id)),
+    hardware: hardwareWallets.filter((w) => selectedByTab.hardware.includes(w.id)),
+    cards: cryptoCards.filter((w) => selectedByTab.cards.includes(w.id)),
+    ramps: ramps.filter((w) => selectedByTab.ramps.includes(w.id)),
+  }), [softwareWallets, hardwareWallets, cryptoCards, ramps, selectedByTab]);
 
-  const filteredRamps = useMemo(
-    () =>
-      sortWallets(
-        filterRamps(ramps, toFilterOptions(rampFilters)),
-        rampSort.field as SortField,
-        rampSort.direction
-      ),
-    [ramps, rampFilters, rampSort]
-  );
-
-  // Get selected wallet objects
-  const selectedSoftwareWallets = useMemo(
-    () => softwareWallets.filter(w => selectedSoftware.includes(w.id)),
-    [softwareWallets, selectedSoftware]
-  );
-
-  const selectedHardwareWallets = useMemo(
-    () => hardwareWallets.filter(w => selectedHardware.includes(w.id)),
-    [hardwareWallets, selectedHardware]
-  );
-
-  const selectedCardWallets = useMemo(
-    () => cryptoCards.filter(w => selectedCards.includes(w.id)),
-    [cryptoCards, selectedCards]
-  );
-
-  const selectedRampWallets = useMemo(
-    () => ramps.filter(w => selectedRamps.includes(w.id)),
-    [ramps, selectedRamps]
-  );
-
-  const totalSelectedCount =
-    selectedSoftware.length +
-    selectedHardware.length +
-    selectedCards.length +
-    selectedRamps.length;
+  const totalSelectedCount = TABS.reduce((sum, tab) => sum + selectedByTab[tab].length, 0);
 
   useEffect(() => {
     if (!showComparison || totalSelectedCount > 0) return;
@@ -471,9 +410,12 @@ export function ExploreContent({
     }, 'replace');
   }, [showComparison, totalSelectedCount, updateUrlParams]);
 
-  // Toggle selection handlers
+  const updateTabState = useCallback((tab: TabType, patch: Partial<TabState>) => {
+    setTabStates((prev) => ({ ...prev, [tab]: { ...prev[tab], ...patch } }));
+  }, []);
+
   const toggleSelectionParam = useCallback((
-    param: 'sw' | 'hw' | 'cd' | 'rp',
+    param: SelectParam,
     currentIds: string[],
     id: string
   ) => {
@@ -489,102 +431,35 @@ export function ExploreContent({
     });
   }, [updateUrlParams]);
 
-  const clearSelectionParam = useCallback((param: 'sw' | 'hw' | 'cd' | 'rp') => {
+  const clearSelectionParam = useCallback((param: SelectParam) => {
     updateUrlParams((params) => {
       params.delete(param);
     });
   }, [updateUrlParams]);
 
-  const toggleSoftwareSelect = useCallback((id: string) => {
-    toggleSelectionParam('sw', selectedSoftware, id);
-  }, [selectedSoftware, toggleSelectionParam]);
+  const toggleSelect = useCallback((id: string) => {
+    toggleSelectionParam(SELECT_PARAM_KEYS[activeTab], selectedByTab[activeTab], id);
+  }, [activeTab, selectedByTab, toggleSelectionParam]);
 
-  const toggleHardwareSelect = useCallback((id: string) => {
-    toggleSelectionParam('hw', selectedHardware, id);
-  }, [selectedHardware, toggleSelectionParam]);
-
-  const toggleCardSelect = useCallback((id: string) => {
-    toggleSelectionParam('cd', selectedCards, id);
-  }, [selectedCards, toggleSelectionParam]);
-
-  const toggleRampSelect = useCallback((id: string) => {
-    toggleSelectionParam('rp', selectedRamps, id);
-  }, [selectedRamps, toggleSelectionParam]);
-
-  // Get current tab data
-  const getCurrentTabData = () => {
-    switch (activeTab) {
-      case 'software':
-        return {
-          wallets: filteredSoftware,
-          totalCount: softwareWallets.length,
-          filters: softwareFilters,
-          setFilters: setSoftwareFilters,
-          sort: softwareSort,
-          setSort: setSoftwareSort,
-          selected: selectedSoftware,
-          toggleSelect: toggleSoftwareSelect,
-          selectedWallets: selectedSoftwareWallets,
-          allWallets: softwareWallets,
-          clearSelected: () => clearSelectionParam('sw'),
-        };
-      case 'hardware':
-        return {
-          wallets: filteredHardware,
-          totalCount: hardwareWallets.length,
-          filters: hardwareFilters,
-          setFilters: setHardwareFilters,
-          sort: hardwareSort,
-          setSort: setHardwareSort,
-          selected: selectedHardware,
-          toggleSelect: toggleHardwareSelect,
-          selectedWallets: selectedHardwareWallets,
-          allWallets: hardwareWallets,
-          clearSelected: () => clearSelectionParam('hw'),
-        };
-      case 'cards':
-        return {
-          wallets: filteredCards,
-          totalCount: cryptoCards.length,
-          filters: cardFilters,
-          setFilters: setCardFilters,
-          sort: cardSort,
-          setSort: setCardSort,
-          selected: selectedCards,
-          toggleSelect: toggleCardSelect,
-          selectedWallets: selectedCardWallets,
-          allWallets: cryptoCards,
-          clearSelected: () => clearSelectionParam('cd'),
-        };
-      case 'ramps':
-        return {
-          wallets: filteredRamps,
-          totalCount: ramps.length,
-          filters: rampFilters,
-          setFilters: setRampFilters,
-          sort: rampSort,
-          setSort: setRampSort,
-          selected: selectedRamps,
-          toggleSelect: toggleRampSelect,
-          selectedWallets: selectedRampWallets,
-          allWallets: ramps,
-          clearSelected: () => clearSelectionParam('rp'),
-        };
-    }
+  const tabData = {
+    wallets: filteredByTab[activeTab],
+    totalCount: allByTab[activeTab].length,
+    filters: tabStates[activeTab].filters,
+    setFilters: (filters: FilterState) => updateTabState(activeTab, { filters }),
+    sort: tabStates[activeTab].sort,
+    setSort: (sort: SortState) => updateTabState(activeTab, { sort }),
+    selected: selectedByTab[activeTab],
+    toggleSelect,
+    selectedWallets: selectedWalletsByTab[activeTab],
+    allWallets: allByTab[activeTab],
+    clearSelected: () => clearSelectionParam(SELECT_PARAM_KEYS[activeTab]),
   };
-
-  const tabData = getCurrentTabData();
   const hasSelectedWallets = tabData.selected.length > 0;
   const activePresets = QUICK_PRESETS[activeTab];
   const resultAnnouncement = `${tabData.wallets.length} of ${tabData.totalCount} ${TAB_RESULT_LABELS[activeTab]} match current filters`;
 
   const formatTabCount = (filteredCount: number, totalCount: number) =>
     filteredCount < totalCount ? `${filteredCount}/${totalCount}` : `${totalCount}`;
-
-  const softwareTabCount = formatTabCount(filteredSoftware.length, softwareWallets.length);
-  const hardwareTabCount = formatTabCount(filteredHardware.length, hardwareWallets.length);
-  const cardsTabCount = formatTabCount(filteredCards.length, cryptoCards.length);
-  const rampsTabCount = formatTabCount(filteredRamps.length, ramps.length);
 
   const pushTabState = useCallback(
     (tab: TabType, filters: FilterState, sort: SortState) => {
@@ -615,90 +490,21 @@ export function ExploreContent({
 
   const applyPreset = useCallback((preset: PresetConfig) => {
     const nextFilters = normalizeFilterState({ ...initialFilterState, ...preset.filters });
-
-    switch (activeTab) {
-      case 'software': {
-        const nextSort = normalizeSortState(preset.sort || DEFAULT_SORTS.software, 'software');
-        setSoftwareFilters(nextFilters);
-        setSoftwareSort(nextSort);
-        pushTabState('software', nextFilters, nextSort);
-        break;
-      }
-      case 'hardware': {
-        const nextSort = normalizeSortState(preset.sort || DEFAULT_SORTS.hardware, 'hardware');
-        setHardwareFilters(nextFilters);
-        setHardwareSort(nextSort);
-        pushTabState('hardware', nextFilters, nextSort);
-        break;
-      }
-      case 'cards': {
-        const nextSort = normalizeSortState(preset.sort || DEFAULT_SORTS.cards, 'cards');
-        setCardFilters(nextFilters);
-        setCardSort(nextSort);
-        pushTabState('cards', nextFilters, nextSort);
-        break;
-      }
-      case 'ramps': {
-        const nextSort = normalizeSortState(preset.sort || DEFAULT_SORTS.ramps, 'ramps');
-        setRampFilters(nextFilters);
-        setRampSort(nextSort);
-        pushTabState('ramps', nextFilters, nextSort);
-        break;
-      }
-    }
-  }, [activeTab, pushTabState]);
+    const nextSort = normalizeSortState(preset.sort || DEFAULT_SORTS[activeTab], activeTab);
+    updateTabState(activeTab, { filters: nextFilters, sort: nextSort });
+    pushTabState(activeTab, nextFilters, nextSort);
+  }, [activeTab, pushTabState, updateTabState]);
 
   const resetActiveTab = useCallback(() => {
-    switch (activeTab) {
-      case 'software':
-        setSoftwareFilters(initialFilterState);
-        setSoftwareSort(DEFAULT_SORTS.software);
-        pushTabState('software', initialFilterState, DEFAULT_SORTS.software);
-        break;
-      case 'hardware':
-        setHardwareFilters(initialFilterState);
-        setHardwareSort(DEFAULT_SORTS.hardware);
-        pushTabState('hardware', initialFilterState, DEFAULT_SORTS.hardware);
-        break;
-      case 'cards':
-        setCardFilters(initialFilterState);
-        setCardSort(DEFAULT_SORTS.cards);
-        pushTabState('cards', initialFilterState, DEFAULT_SORTS.cards);
-        break;
-      case 'ramps':
-        setRampFilters(initialFilterState);
-        setRampSort(DEFAULT_SORTS.ramps);
-        pushTabState('ramps', initialFilterState, DEFAULT_SORTS.ramps);
-        break;
-    }
-  }, [activeTab, pushTabState]);
+    updateTabState(activeTab, { filters: initialFilterState, sort: DEFAULT_SORTS[activeTab] });
+    pushTabState(activeTab, initialFilterState, DEFAULT_SORTS[activeTab]);
+  }, [activeTab, pushTabState, updateTabState]);
 
-  const tabDefs = [
-    {
-      id: 'software' as const, label: 'Software', count: softwareTabCount, selected: selectedSoftware.length, Icon: Shield,
-      active: 'bg-indigo-500/15 text-indigo-800 border-indigo-500/60 dark:bg-indigo-500/25 dark:text-indigo-100 dark:border-indigo-400/60',
-      idle: 'bg-muted text-muted-foreground border-transparent hover:text-foreground hover:border-indigo-500/40',
-      badge: 'bg-indigo-500/20',
-    },
-    {
-      id: 'hardware' as const, label: 'Hardware', count: hardwareTabCount, selected: selectedHardware.length, Icon: Cpu,
-      active: 'bg-amber-500/15 text-amber-900 border-amber-500/60 dark:bg-amber-500/25 dark:text-amber-100 dark:border-amber-400/60',
-      idle: 'bg-muted text-muted-foreground border-transparent hover:text-foreground hover:border-amber-500/40',
-      badge: 'bg-amber-500/20',
-    },
-    {
-      id: 'cards' as const, label: 'Cards', count: cardsTabCount, selected: selectedCards.length, Icon: CreditCard,
-      active: 'bg-emerald-500/15 text-emerald-900 border-emerald-500/60 dark:bg-emerald-500/25 dark:text-emerald-100 dark:border-emerald-400/60',
-      idle: 'bg-muted text-muted-foreground border-transparent hover:text-foreground hover:border-emerald-500/40',
-      badge: 'bg-emerald-500/20',
-    },
-    {
-      id: 'ramps' as const, label: 'Ramps', count: rampsTabCount, selected: selectedRamps.length, Icon: ArrowLeftRight,
-      active: 'bg-violet-500/15 text-violet-900 border-violet-500/60 dark:bg-violet-500/25 dark:text-violet-100 dark:border-violet-400/60',
-      idle: 'bg-muted text-muted-foreground border-transparent hover:text-foreground hover:border-violet-500/40',
-      badge: 'bg-violet-500/20',
-    },
-  ];
+  const tabDefs = TAB_META.map((tab) => ({
+    ...tab,
+    count: formatTabCount(filteredByTab[tab.id].length, allByTab[tab.id].length),
+    selected: selectedByTab[tab.id].length,
+  }));
 
   const handleTabKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
     const keys = ['ArrowRight', 'ArrowLeft', 'Home', 'End'];

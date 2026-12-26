@@ -87,37 +87,40 @@ export function ScoreBadge({
   if (recommendation === 'avoid' || recommendation === 'not-for-dev') variant = 'error';
   else if (recommendation === 'recommended') variant = 'success';
 
+  const styles = {
+    success: {
+      badge: 'bg-green-100 text-green-800 ring-green-200 dark:bg-green-900/30 dark:text-green-400 dark:ring-green-800/50 dark:drop-shadow-[0_0_6px_rgba(74,222,128,0.4)]',
+      dot: 'bg-green-500 dark:bg-green-400',
+    },
+    warning: {
+      badge: 'bg-yellow-100 text-yellow-700 ring-yellow-200 dark:bg-yellow-900/30 dark:text-yellow-400 dark:ring-yellow-800/50 dark:drop-shadow-[0_0_6px_rgba(250,204,21,0.4)]',
+      dot: 'bg-yellow-500 dark:bg-yellow-400',
+    },
+    error: {
+      badge: 'bg-red-100 text-red-700 ring-red-200 dark:bg-red-900/30 dark:text-red-400 dark:ring-red-800/50 dark:drop-shadow-[0_0_6px_rgba(248,113,113,0.4)]',
+      dot: 'bg-red-500 dark:bg-red-400',
+    },
+  }[variant];
+
   const badge = (
     <div className="flex flex-col items-center gap-1">
       <div
         className={cn(
           'relative w-12 h-12 rounded-full flex items-center justify-center font-bold text-lg shadow-xs ring-1',
-          variant === 'success' && 'bg-green-100 text-green-800 ring-green-200 dark:bg-green-900/30 dark:text-green-400 dark:ring-green-800/50 dark:drop-shadow-[0_0_6px_rgba(74,222,128,0.4)]',
-          variant === 'warning' && 'bg-yellow-100 text-yellow-700 ring-yellow-200 dark:bg-yellow-900/30 dark:text-yellow-400 dark:ring-yellow-800/50 dark:drop-shadow-[0_0_6px_rgba(250,204,21,0.4)]',
-          variant === 'error' && 'bg-red-100 text-red-700 ring-red-200 dark:bg-red-900/30 dark:text-red-400 dark:ring-red-800/50 dark:drop-shadow-[0_0_6px_rgba(248,113,113,0.4)]'
+          styles.badge
         )}
       >
         <span
           className={cn(
             'absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full ring-1 ring-background/90',
-            variant === 'success' && 'bg-green-500 dark:bg-green-400',
-            variant === 'warning' && 'bg-yellow-500 dark:bg-yellow-400',
-            variant === 'error' && 'bg-red-500 dark:bg-red-400'
+            styles.dot
           )}
           aria-hidden="true"
         />
         {score}
       </div>
       <div className="w-10 h-1 rounded-full bg-muted overflow-hidden">
-        <div
-          className={cn(
-            'h-full rounded-full',
-            variant === 'success' && 'bg-green-500 dark:bg-green-400',
-            variant === 'warning' && 'bg-yellow-500 dark:bg-yellow-400',
-            variant === 'error' && 'bg-red-500 dark:bg-red-400'
-          )}
-          style={{ width: `${score}%` }}
-        />
+        <div className={cn('h-full rounded-full', styles.dot)} style={{ width: `${score}%` }} />
       </div>
     </div>
   );
@@ -355,6 +358,13 @@ export function ChainIcons({
   );
 }
 
+const DEVICE_ICONS = [
+  { key: 'mobile', Icon: Smartphone, label: 'Mobile supported', tooltip: softwareWalletTooltips.devices.mobile },
+  { key: 'browser', Icon: Globe, label: 'Browser supported', tooltip: softwareWalletTooltips.devices.browser },
+  { key: 'desktop', Icon: Monitor, label: 'Desktop supported', tooltip: softwareWalletTooltips.devices.desktop },
+  { key: 'web', Icon: LinkIcon, label: 'Web supported', tooltip: softwareWalletTooltips.devices.web },
+] as const;
+
 export function DeviceIcons({
   devices,
   tooltipLinkHref,
@@ -364,33 +374,14 @@ export function DeviceIcons({
 }) {
   return (
     <div className="flex items-center gap-1">
-      {devices.mobile && (
-        <Tooltip ariaLabel="Mobile supported" content={softwareWalletTooltips.devices.mobile} linkHref={tooltipLinkHref} linkLabel={DETAILS_TOOLTIP_LABEL}>
-          <span>
-            <Smartphone className="h-4 w-4 text-muted-foreground" />
-          </span>
-        </Tooltip>
-      )}
-      {devices.browser && (
-        <Tooltip ariaLabel="Browser supported" content={softwareWalletTooltips.devices.browser} linkHref={tooltipLinkHref} linkLabel={DETAILS_TOOLTIP_LABEL}>
-          <span>
-            <Globe className="h-4 w-4 text-muted-foreground" />
-          </span>
-        </Tooltip>
-      )}
-      {devices.desktop && (
-        <Tooltip ariaLabel="Desktop supported" content={softwareWalletTooltips.devices.desktop} linkHref={tooltipLinkHref} linkLabel={DETAILS_TOOLTIP_LABEL}>
-          <span>
-            <Monitor className="h-4 w-4 text-muted-foreground" />
-          </span>
-        </Tooltip>
-      )}
-      {devices.web && (
-        <Tooltip ariaLabel="Web supported" content={softwareWalletTooltips.devices.web} linkHref={tooltipLinkHref} linkLabel={DETAILS_TOOLTIP_LABEL}>
-          <span>
-            <LinkIcon className="h-4 w-4 text-muted-foreground" />
-          </span>
-        </Tooltip>
+      {DEVICE_ICONS.map(({ key, Icon, label, tooltip }) =>
+        devices[key] && (
+          <Tooltip key={key} ariaLabel={label} content={tooltip} linkHref={tooltipLinkHref} linkLabel={DETAILS_TOOLTIP_LABEL}>
+            <span>
+              <Icon className="h-4 w-4 text-muted-foreground" />
+            </span>
+          </Tooltip>
+        )
       )}
     </div>
   );
@@ -407,17 +398,13 @@ export function FeatureIndicator({
   tooltip?: string;
   tooltipLinkHref?: string;
 }) {
-  const getTooltipContent = () => {
-    if (tooltip) return tooltip;
-    if (typeof value === 'boolean') {
-      return value ? `${label}: Supported` : `${label}: Not supported`;
-    }
-    return `${label}: ${value}`;
-  };
+  const tooltipContent = tooltip ?? (typeof value === 'boolean'
+    ? `${label}: ${value ? 'Supported' : 'Not supported'}`
+    : `${label}: ${value}`);
 
   if (typeof value === 'boolean') {
     return (
-      <Tooltip ariaLabel={getTooltipContent()} content={getTooltipContent()} linkHref={tooltipLinkHref} linkLabel={DETAILS_TOOLTIP_LABEL}>
+      <Tooltip ariaLabel={tooltipContent} content={tooltipContent} linkHref={tooltipLinkHref} linkLabel={DETAILS_TOOLTIP_LABEL}>
         <span
           className={cn(
             'inline-flex items-center justify-center w-5 h-5 rounded-full',
@@ -434,7 +421,7 @@ export function FeatureIndicator({
   const isFull = value === 'full' || value === 'recent' || value === 'open' || value === 'active';
 
   return (
-    <Tooltip content={getTooltipContent()} linkHref={tooltipLinkHref} linkLabel={DETAILS_TOOLTIP_LABEL}>
+    <Tooltip content={tooltipContent} linkHref={tooltipLinkHref} linkLabel={DETAILS_TOOLTIP_LABEL}>
       <span
         className={cn(
           'inline-flex items-center justify-center w-5 h-5 rounded-full text-xs',

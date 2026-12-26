@@ -80,6 +80,11 @@ const LICENSE_OPTIONS = [
   { value: 'closed', label: 'Closed' },
 ];
 
+const OPEN_SOURCE_OPTIONS = LICENSE_OPTIONS.map(l => ({
+  ...l,
+  label: l.value === 'open' ? 'Fully Open' : l.value === 'partial' ? 'Partial' : 'Closed',
+}));
+
 const FEATURE_OPTIONS = [
   { value: 'txSimulation', label: 'Transaction Simulation' },
   { value: 'scamAlerts', label: 'Scam Alerts' },
@@ -174,6 +179,52 @@ const SORT_OPTIONS = {
     { value: 'score', label: 'Score' },
     { value: 'name', label: 'Name' },
   ],
+};
+
+type FilterOption = { value: string; label: string; icon?: string; color?: string };
+type MultiKey =
+  | 'recommendation' | 'platforms' | 'license' | 'features' | 'accountTypes'
+  | 'active' | 'funding' | 'openSource' | 'connectivity' | 'cardType'
+  | 'custody' | 'cardStatus' | 'verification' | 'region';
+type ToggleKey = 'airGap' | 'secureElement' | 'businessSupport' | 'noAnnualFee';
+type FilterField =
+  | { kind: 'multi'; key: MultiKey; label: string; options: FilterOption[] }
+  | { kind: 'toggle'; key: ToggleKey; label: string }
+  | { kind: 'range'; range: 'score' | 'price'; label: string; min: number; max: number; suffix?: string }
+  | { kind: 'cashback' };
+
+const COMMON_FIELDS: FilterField[] = [
+  { kind: 'range', range: 'score', label: 'Score Range', min: 0, max: 100 },
+  { kind: 'multi', key: 'recommendation', label: 'Recommendation', options: RECOMMENDATION_OPTIONS },
+  { kind: 'multi', key: 'active', label: 'Activity Status', options: ACTIVITY_OPTIONS },
+];
+
+const TYPE_FIELDS: Record<'software' | 'hardware' | 'cards' | 'ramps', FilterField[]> = {
+  software: [
+    { kind: 'multi', key: 'platforms', label: 'Platforms', options: PLATFORM_OPTIONS },
+    { kind: 'multi', key: 'license', label: 'License', options: LICENSE_OPTIONS },
+    { kind: 'multi', key: 'features', label: 'Features', options: FEATURE_OPTIONS },
+    { kind: 'multi', key: 'accountTypes', label: 'Account Types', options: ACCOUNT_TYPE_OPTIONS },
+    { kind: 'multi', key: 'funding', label: 'Funding', options: FUNDING_OPTIONS },
+  ],
+  hardware: [
+    { kind: 'toggle', key: 'airGap', label: 'Air-Gapped' },
+    { kind: 'toggle', key: 'secureElement', label: 'Secure Element' },
+    { kind: 'multi', key: 'openSource', label: 'Open Source', options: OPEN_SOURCE_OPTIONS },
+    { kind: 'multi', key: 'connectivity', label: 'Connectivity', options: CONNECTIVITY_OPTIONS },
+    { kind: 'range', range: 'price', label: 'Price Range', min: 0, max: 500, suffix: '$' },
+  ],
+  cards: [
+    { kind: 'multi', key: 'cardType', label: 'Card Type', options: CARD_TYPE_OPTIONS },
+    { kind: 'multi', key: 'custody', label: 'Custody', options: CUSTODY_OPTIONS },
+    { kind: 'multi', key: 'cardStatus', label: 'Status', options: CARD_STATUS_OPTIONS },
+    { kind: 'multi', key: 'verification', label: 'Last Verified', options: VERIFICATION_OPTIONS },
+    { kind: 'multi', key: 'region', label: 'Region', options: REGION_OPTIONS },
+    { kind: 'toggle', key: 'businessSupport', label: 'Business Support' },
+    { kind: 'toggle', key: 'noAnnualFee', label: 'No Annual Fee' },
+    { kind: 'cashback' },
+  ],
+  ramps: [],
 };
 
 // Initial filter state
@@ -401,6 +452,62 @@ export function WalletFilters({
   const activeFilterCount = useMemo(() => countActiveFilters(filters), [filters]);
 
   const sortOptions = SORT_OPTIONS[type];
+  const itemLabel = type === 'cards' ? 'cards' : type === 'ramps' ? 'ramps' : 'wallets';
+  const renderField = (field: FilterField) => {
+    if (field.kind === 'multi') {
+      return (
+        <MultiSelect
+          key={field.key}
+          label={field.label}
+          options={field.options}
+          selected={filters[field.key]}
+          onChange={values => updateFilter(field.key, values)}
+        />
+      );
+    }
+    if (field.kind === 'toggle') {
+      return (
+        <ToggleButton
+          key={field.key}
+          label={field.label}
+          value={filters[field.key]}
+          onChange={value => updateFilter(field.key, value)}
+        />
+      );
+    }
+    if (field.kind === 'range') {
+      const value: [number, number] = field.range === 'score'
+        ? [filters.minScore, filters.maxScore]
+        : [filters.priceMin, filters.priceMax];
+      return (
+        <RangeSlider
+          key={field.range}
+          label={field.label}
+          min={field.min}
+          max={field.max}
+          value={value}
+          onChange={([min, max]) => onFiltersChange(applyRangeFilter(filters, field.range, [min, max]))}
+          suffix={field.suffix}
+        />
+      );
+    }
+    return (
+      <div key="cashBackMin" className="space-y-2">
+        <label htmlFor="filter-cashback-min" className="text-sm text-muted-foreground">
+          Min Cashback: {filters.cashBackMin}%
+        </label>
+        <input
+          id="filter-cashback-min"
+          type="range"
+          min={0}
+          max={10}
+          value={filters.cashBackMin}
+          onChange={e => updateFilter('cashBackMin', parseInt(e.target.value))}
+          className="w-full max-lg:min-h-11"
+        />
+      </div>
+    );
+  };
 
   return (
     <div className={cn('space-y-3', className)}>
@@ -411,8 +518,8 @@ export function WalletFilters({
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <input
             type="search"
-            placeholder={`Search ${type === 'cards' ? 'cards' : type === 'ramps' ? 'ramps' : 'wallets'}...`}
-            aria-label={`Search ${type === 'cards' ? 'cards' : type === 'ramps' ? 'ramps' : 'wallets'}`}
+            placeholder={`Search ${itemLabel}...`}
+            aria-label={`Search ${itemLabel}`}
             value={filters.search}
             onChange={e => updateFilter('search', e.target.value)}
             className="w-full pl-10 pr-10 py-2 max-lg:min-h-11 border border-border rounded-lg bg-background text-foreground placeholder:text-muted-foreground focus:outline-hidden focus:ring-2 focus:ring-primary focus:border-transparent"
@@ -490,182 +597,25 @@ export function WalletFilters({
 
       {/* Results count */}
       <div className="text-sm text-muted-foreground">
-        Showing {resultCount} of {totalCount}{' '}
-        {type === 'cards' ? 'cards' : type === 'ramps' ? 'ramps' : 'wallets'}
+        Showing {resultCount} of {totalCount} {itemLabel}
       </div>
 
       {/* Advanced filters panel */}
       {showAdvanced && (
         <div className="p-4 border border-border rounded-lg bg-muted/30 space-y-6">
-          {/* Common filters */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {/* Score range */}
-            <RangeSlider
-              label="Score Range"
-              min={0}
-              max={100}
-              value={[filters.minScore, filters.maxScore]}
-              onChange={([min, max]) => onFiltersChange(applyRangeFilter(filters, 'score', [min, max]))}
-            />
-
-            {/* Recommendation */}
-            <MultiSelect
-              label="Recommendation"
-              options={RECOMMENDATION_OPTIONS}
-              selected={filters.recommendation}
-              onChange={values => updateFilter('recommendation', values)}
-            />
-
-            {/* Activity */}
-            <MultiSelect
-              label="Activity Status"
-              options={ACTIVITY_OPTIONS}
-              selected={filters.active}
-              onChange={values => updateFilter('active', values)}
-            />
+            {COMMON_FIELDS.map(renderField)}
           </div>
 
-          {/* Software-specific filters */}
-          {type === 'software' && (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 pt-4 border-t border-border">
-              <MultiSelect
-                label="Platforms"
-                options={PLATFORM_OPTIONS}
-                selected={filters.platforms}
-                onChange={values => updateFilter('platforms', values)}
-              />
-              <MultiSelect
-                label="License"
-                options={LICENSE_OPTIONS}
-                selected={filters.license}
-                onChange={values => updateFilter('license', values)}
-              />
-              <MultiSelect
-                label="Features"
-                options={FEATURE_OPTIONS}
-                selected={filters.features}
-                onChange={values => updateFilter('features', values)}
-              />
-              <MultiSelect
-                label="Account Types"
-                options={ACCOUNT_TYPE_OPTIONS}
-                selected={filters.accountTypes}
-                onChange={values => updateFilter('accountTypes', values)}
-              />
-              <MultiSelect
-                label="Funding"
-                options={FUNDING_OPTIONS}
-                selected={filters.funding}
-                onChange={values => updateFilter('funding', values)}
-              />
-            </div>
-          )}
-
-          {/* Hardware-specific filters */}
-          {type === 'hardware' && (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 pt-4 border-t border-border">
-              <ToggleButton
-                label="Air-Gapped"
-                value={filters.airGap}
-                onChange={value => updateFilter('airGap', value)}
-              />
-              <ToggleButton
-                label="Secure Element"
-                value={filters.secureElement}
-                onChange={value => updateFilter('secureElement', value)}
-              />
-              <MultiSelect
-                label="Open Source"
-                options={LICENSE_OPTIONS.map(l => ({
-                  ...l,
-                  label: l.value === 'open' ? 'Fully Open' : l.value === 'partial' ? 'Partial' : 'Closed',
-                }))}
-                selected={filters.openSource}
-                onChange={values => updateFilter('openSource', values)}
-              />
-              <MultiSelect
-                label="Connectivity"
-                options={CONNECTIVITY_OPTIONS}
-                selected={filters.connectivity}
-                onChange={values => updateFilter('connectivity', values)}
-              />
-              <RangeSlider
-                label="Price Range"
-                min={0}
-                max={500}
-                value={[filters.priceMin, filters.priceMax]}
-                onChange={([min, max]) => onFiltersChange(applyRangeFilter(filters, 'price', [min, max]))}
-                suffix="$"
-              />
-            </div>
-          )}
-
-          {/* Card-specific filters */}
-          {type === 'cards' && (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 pt-4 border-t border-border">
-              <MultiSelect
-                label="Card Type"
-                options={CARD_TYPE_OPTIONS}
-                selected={filters.cardType}
-                onChange={values => updateFilter('cardType', values)}
-              />
-              <MultiSelect
-                label="Custody"
-                options={CUSTODY_OPTIONS}
-                selected={filters.custody}
-                onChange={values => updateFilter('custody', values)}
-              />
-              <MultiSelect
-                label="Status"
-                options={CARD_STATUS_OPTIONS}
-                selected={filters.cardStatus}
-                onChange={values => updateFilter('cardStatus', values)}
-              />
-              <MultiSelect
-                label="Last Verified"
-                options={VERIFICATION_OPTIONS}
-                selected={filters.verification}
-                onChange={values => updateFilter('verification', values)}
-              />
-              <MultiSelect
-                label="Region"
-                options={REGION_OPTIONS}
-                selected={filters.region}
-                onChange={values => updateFilter('region', values)}
-              />
-              <ToggleButton
-                label="Business Support"
-                value={filters.businessSupport}
-                onChange={value => updateFilter('businessSupport', value)}
-              />
-              <ToggleButton
-                label="No Annual Fee"
-                value={filters.noAnnualFee}
-                onChange={value => updateFilter('noAnnualFee', value)}
-              />
-              <div className="space-y-2">
-                <label htmlFor="filter-cashback-min" className="text-sm text-muted-foreground">
-                  Min Cashback: {filters.cashBackMin}%
-                </label>
-                <input
-                  id="filter-cashback-min"
-                  type="range"
-                  min={0}
-                  max={10}
-                  value={filters.cashBackMin}
-                  onChange={e => updateFilter('cashBackMin', parseInt(e.target.value))}
-                  className="w-full max-lg:min-h-11"
-                />
-              </div>
-            </div>
-          )}
-
-          {/* Ramp-specific filters - for now just use common filters */}
-          {type === 'ramps' && (
+          {type === 'ramps' ? (
             <div className="pt-4 border-t border-border">
               <p className="text-sm text-muted-foreground">
                 Ramp filters use score range and recommendation filters above.
               </p>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 pt-4 border-t border-border">
+              {TYPE_FIELDS[type].map(renderField)}
             </div>
           )}
         </div>
