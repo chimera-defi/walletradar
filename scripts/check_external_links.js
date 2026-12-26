@@ -358,7 +358,7 @@ async function main() {
   if (strict && counts.broken) process.exit(1);
 }
 
-module.exports = { extractUrls, shouldSkip, classify, trimUrl, check, pool };
+module.exports = { extractUrls, shouldSkip, classify, check, pool };
 
 if (require.main === module) {
   main().catch((e) => {
