@@ -1,4 +1,5 @@
 import { headingToId } from './markdown-links';
+import { parseMarkdownTable } from './wallet-data';
 import fs from 'fs';
 import path from 'path';
 import matter from 'gray-matter';
@@ -281,17 +282,13 @@ export function getWalletStats(documents: MarkdownDocument[]): {
   const cryptoCardDoc = documents.find(d => d.slug === 'crypto-cards');
   const rampsDoc = documents.find(d => d.slug === 'ramps');
 
-  // Count wallets from tables by matching data rows with name + numeric score
-  // Pattern: | **Name** | Score | or | [**Name**](url) | Score 🟢 | (handles links, emojis, strikethrough)
-  // Software: | **Rabby** | 92 | ✅ |
-  const softwareCount = softwareDoc?.content.match(/^\|\s*\*\*[A-Z][^*|]+\*\*\s*\|\s*\d+\s*\|/gm)?.length || 0;
-  // Hardware: | **Trezor Safe 5** | 94 | or | ~~**Device**~~ | 50 |
-  const hardwareCount = hardwareDoc?.content.match(/^\|\s*(?:~~)?\[?\*\*[A-Z][^*|]+\*\*\]?(?:\([^)]*\))?(?:~~)?\s*\|\s*\d+\s*\|/gm)?.length || 0;
-  // Crypto cards: | [**1inch Card**](url) | 70 🟡 | (score followed by optional emoji)
-  // Using [^|]* to match any chars (including emoji) before the pipe
-  const cryptoCardCount = cryptoCardDoc?.content.match(/^\|\s*(?:~~)?\[?\*\*[A-Z0-9][^*|]+\*\*\]?(?:\([^)]*\))?(?:~~)?\s*\|\s*\d+[^|]*\|/gm)?.length || 0;
-  // Ramps: | [**Transak**](url) | 92 🟢 | (score followed by optional emoji)
-  const rampsCount = rampsDoc?.content.match(/^\|\s*(?:~~)?\[?\*\*[A-Z][^*|]+\*\*\]?(?:\([^)]*\))?(?:~~)?\s*\|\s*\d+[^|]*\|/gm)?.length || 0;
+  // Count data rows in each table's first (comparison) table, excluding the header row.
+  const countRows = (doc: MarkdownDocument | undefined) =>
+    doc ? Math.max(0, parseMarkdownTable(doc.content).length - 1) : 0;
+  const softwareCount = countRows(softwareDoc);
+  const hardwareCount = countRows(hardwareDoc);
+  const cryptoCardCount = countRows(cryptoCardDoc);
+  const rampsCount = countRows(rampsDoc);
 
   const latestUpdate = documents
     .filter(d => d.lastUpdated)
