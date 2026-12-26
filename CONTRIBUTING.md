@@ -6,14 +6,13 @@ Agents and maintainers: the commit, attribution and PR rules live in [AGENTS.md]
 
 ## Outside contributors
 
-Fixing a row, adding a product or correcting a source? You can open a PR from a fork. You do not need to follow our agent rules:
+Fixing a row, adding a product or correcting a source? You can open a PR from a fork without following our agent rules:
 
 - No agent commit format and no `Co-authored-by` trailer.
 - No agent PR template. Any clear description works (see [Pull Request Description](#pull-request-description)).
-- PRs from forks skip the **Check Commit Messages** and **Check PR Attribution** jobs (`.github/workflows/commit-message-check.yml` and `pr-attribution-check.yml`; their `if` tests `head.repo.full_name`; PR #173).
-- **Build & Lint** and **Vitest** still run. A maintainer has to approve the workflow runs for a fork PR before they start.
+- Fork PRs skip the **Check Commit Messages** and **Check PR Attribution** jobs; **Build & Lint** and **Vitest** still run. A maintainer approves the workflow runs before they start.
 - Maintainers may push fix-up commits to your branch (a score re-sync, for example). Keep "Allow edits by maintainers" on.
-- Vendors submitting their own product: say so in the PR. Every claim is checked against primary sources (official docs and site, then GitHub), and there is no pay-to-rank (see [Trust and transparency](./README.md#trust-and-transparency) in the README). PR #168 (ERA Wallet) is an example: the vendor submitted the row, and maintainers re-checked each claim and pushed fix-ups before merging.
+- Vendors submitting their own product: say so in the PR. Every claim is checked against primary sources, and there is no pay-to-rank (see [Trust and transparency](./README.md#trust-and-transparency)).
 
 Run the [checks](#before-you-open-a-pr) before you open the PR.
 
@@ -32,7 +31,7 @@ These apply to everyone, people and agents.
 
 ## Before you open a PR
 
-Data changes:
+Data changes (see [Score Sync Workflow](#score-sync-workflow)):
 
 ```bash
 bun scripts/sync_table_scores.js --write
@@ -58,35 +57,15 @@ Wallet Radar is licensed under the [Business Source License 1.1](https://github.
 
 ## Quick Links
 
-### Software Wallets (EVM)
-- **Main comparison:** [SOFTWARE_WALLETS.md](./data/tables/SOFTWARE_WALLETS.md) | [Details](./data/tables/SOFTWARE_WALLETS_DETAILS.md)
-- **Refresh script:** [scripts/refresh-github-data.sh](https://github.com/chimera-defi/walletradar/blob/main/scripts/refresh-github-data.sh)
-
-### Hardware Wallets (Cold Storage)
-- **Hardware comparison:** [HARDWARE_WALLETS.md](./data/tables/HARDWARE_WALLETS.md) | [Details](./data/tables/HARDWARE_WALLETS_DETAILS.md)
-- **Refresh script:** [scripts/refresh-hardware-wallet-data.sh](https://github.com/chimera-defi/walletradar/blob/main/scripts/refresh-hardware-wallet-data.sh)
-
-### Crypto Cards
-- **Card comparison:** [CRYPTO_CARDS.md](./data/tables/CRYPTO_CARDS.md) | [Details](./data/tables/CRYPTO_CARDS_DETAILS.md)
-
-### Ramps (On/Off-Ramp Providers)
-- **Ramp comparison:** [RAMPS.md](./data/tables/RAMPS.md) | [Details](./data/tables/RAMPS_DETAILS.md)
-
-### QR Payments
-- **QR payment comparison:** [QR_PAYMENTS.md](./data/tables/QR_PAYMENTS.md) | [Details](./data/tables/QR_PAYMENTS_DETAILS.md)
-- No sync script covers this table, so its Score column is maintained by hand (method: Scoring Methodology in the details file).
-
-### Perp DEXes
-- **Perp DEX comparison:** [PERP_DEXES.md](./data/tables/PERP_DEXES.md). Unscored; the venue list, open interest and 24h volume come from [PerpDexList](https://perpdexlist.com/exchanges). Fees, leverage and access come from each venue's docs; `?` means not stated there.
-
-### Lending
-- **Lending comparison:** [LENDING.md](./data/tables/LENDING.md). Unscored. DeFi rows are the largest lending protocols by amount borrowed in DefiLlama's lending category, used only to pick venues (DefiLlama's terms bar republishing its data, so no DefiLlama figures go on the page). Centralised rows come from Google search suggestions. Every cell comes from the lender's own site, docs, terms, address registry or on-chain settings (Coinbase's from its help text as shown in search results, as the page notes); `?` means not stated there. LTV figures name their market.
-
-### Prediction Markets
-- **Prediction markets comparison:** [PREDICTION_MARKETS.md](./data/tables/PREDICTION_MARKETS.md) | [Details](./data/tables/PREDICTION_MARKETS_DETAILS.md). Unscored; use official sources and preserve Unknown where a fact cannot be verified.
-
-### Launchpads
-- **Launchpad comparison:** [LAUNCHPADS.md](./data/tables/LAUNCHPADS.md). Unscored. Rows are the largest launchpads by 30-day fees in DefiLlama's Launchpad category, used only to pick venues (no DefiLlama figures go on the page); launchpads with no readable official docs or terms are left out. Every cell, chains included, comes from the launchpad's own docs, site or terms; `?` means not stated there.
+- **Software Wallets (EVM):** [SOFTWARE_WALLETS.md](./data/tables/SOFTWARE_WALLETS.md) | [Details](./data/tables/SOFTWARE_WALLETS_DETAILS.md) | refresh script: [scripts/refresh-github-data.sh](./scripts/refresh-github-data.sh)
+- **Hardware Wallets (Cold Storage):** [HARDWARE_WALLETS.md](./data/tables/HARDWARE_WALLETS.md) | [Details](./data/tables/HARDWARE_WALLETS_DETAILS.md) | refresh script: [scripts/refresh-hardware-wallet-data.sh](./scripts/refresh-hardware-wallet-data.sh)
+- **Crypto Cards:** [CRYPTO_CARDS.md](./data/tables/CRYPTO_CARDS.md) | [Details](./data/tables/CRYPTO_CARDS_DETAILS.md)
+- **Ramps (On/Off-Ramp Providers):** [RAMPS.md](./data/tables/RAMPS.md) | [Details](./data/tables/RAMPS_DETAILS.md)
+- **QR Payments:** [QR_PAYMENTS.md](./data/tables/QR_PAYMENTS.md) | [Details](./data/tables/QR_PAYMENTS_DETAILS.md). No sync script covers this table, so its Score column is maintained by hand (method: Scoring Methodology in the details file).
+- **Perp DEXes:** [PERP_DEXES.md](./data/tables/PERP_DEXES.md). Unscored; the venue list, open interest and 24h volume come from [PerpDexList](https://perpdexlist.com/exchanges). Fees, leverage and access come from each venue's docs; `?` means not stated there.
+- **Lending:** [LENDING.md](./data/tables/LENDING.md). Unscored. DeFi rows are the largest lending protocols by amount borrowed in DefiLlama's lending category, used only to pick venues (DefiLlama's terms bar republishing its data, so no DefiLlama figures go on the page). Centralised rows come from Google search suggestions. Every cell comes from the lender's own site, docs, terms, address registry or on-chain settings (Coinbase's from its help text as shown in search results, as the page notes); `?` means not stated there. LTV figures name their market.
+- **Prediction Markets:** [PREDICTION_MARKETS.md](./data/tables/PREDICTION_MARKETS.md) | [Details](./data/tables/PREDICTION_MARKETS_DETAILS.md). Unscored; use official sources and preserve Unknown where a fact cannot be verified.
+- **Launchpads:** [LAUNCHPADS.md](./data/tables/LAUNCHPADS.md). Unscored. Rows are the largest launchpads by 30-day fees in DefiLlama's Launchpad category, used only to pick venues (no DefiLlama figures go on the page); launchpads with no readable official docs or terms are left out. Every cell, chains included, comes from the launchpad's own docs, site or terms; `?` means not stated there.
 
 ---
 
@@ -94,7 +73,7 @@ Wallet Radar is licensed under the [Business Source License 1.1](https://github.
 
 Scores and recommendation cells are generated from the visible table columns. Do not hand-edit the score cells unless you are also changing the underlying data.
 
-Run this after any change to the comparison tables:
+After any change to the comparison tables, run:
 
 ```bash
 bun scripts/sync_table_scores.js --write
@@ -122,11 +101,64 @@ The Rec mark is a rank band, not a fixed score cutoff. `assignRecommendationBand
 
 So the same score can land in different bands in different tables, and in the same table after other rows change. Never write a Rec by hand.
 
+### Scoring weights and thresholds
+
+`frontend/src/lib/scoring.js` is the only implementation. The rules below mirror it; if you change the formula, update the code first, then rerun the sync script.
+
+#### Software wallet scoring (100 points)
+
+| Category | Max | How it scores |
+|---|---:|---|
+| Core Readiness | 20 | Core ✅ with mobile and browser device icons: 20. Core ⚠️: 10. Otherwise mobile or browser icon: 4. |
+| Release Discipline | 15 | Inactive row: 4. Releases/month unknown: 9. ≤2: 15; ≤4: 13; ≤6: 11; ≤8: 8; >8: 5. |
+| Developer Safety & Control | 24 | Tx Sim ✅ 10 / ⚠️ 5. RPC ✅ 4 / ⚠️ 2. Scam ✅ 4 / ⚠️ 2. Testnets ✅ 4. Hardware support ✅ 2 / ⚠️ 1. |
+| Ecosystem & Accounts | 15 | Chain families 6+: 5; 4-5: 4; 2-3: 3; 0-1: 1. Account types (Safe, 4337, 7702): 2+ of 3 scores 5, 1 scores 3, 0 scores 1. ENS/Naming full: 2; basic or import: 1. Device extras: desktop + web 3; desktop or web 2; mobile + browser 1. |
+| Transparency & Access | 14 | GitHub link 3. License ✅ open 4 / ⚠️ partial 2. API open 4 / public 3 / partial 2. Funding 🟢 3 / 🟡 2. |
+| Maintenance & Assurance | 12 | Activity ✅ active 7 / ⚠️ slow 4 / 🔒 private 3 / inactive 0. Audits ✅ recent 5 / 🐛 bounty 3 / ⚠️ old 2 / none 0. |
+
+Chain families count the eth, btc, sol, move, cosmos, polkadot and starknet chain icons, plus one for any of ton, tron, xrp, cardano, stellar, tezos or kadena named in the cell. A footnote mark alone does not count. Status parsing treats ✅/active as active, ⚠️/slow as slow, 🔒/private as private, `TBD` as unknown and ❌/inactive as inactive.
+
+#### Hardware wallet scoring (100 points)
+
+| Category | Max | How it scores |
+|---|---:|---|
+| Security Architecture | 34 | Air-gap ✅: 10. Secure element: Tropic01 24; dual/triple 22; Optiga/ATECC/EAL6/EAL7 20; generic SE 18; none 4. |
+| Transparency & Maintenance | 28 | GitHub: public link 8; "SDK only" 4. Open source: ✅ full 12 / ⚠️ partial 7 / SDK only 4. Activity ✅ active 8 / ⚠️ slow 5 / 🔒 private 3 / inactive 0. |
+| Usability & Value | 32 | Display: touch color 12; e-ink 10; color LCD 9; touch 8; mono OLED 7; LCD 6; none 1. Price average: ≤$80 10; ≤$120 8; ≤$180 6; ≤$260 4; ≤$350 2; higher 1; unknown 4. Connectivity: offline-only QR/MicroSD 10; QR/MicroSD with other 8; USB only 6; USB + BT 4; NFC 3; WiFi 2; unclear 3. |
+| Company Track Record | 6 | Founded year: ≤2014 4; ≤2018 3; ≤2021 2; later or unknown 1. Funding 🟢 2 / 🟡 1. |
+
+Range prices use all amounts in the cell, averaged, in USD or EUR face value. Activity uses the same status parsing as software.
+
+#### Card scoring (100 points)
+
+Raw points total 90; the final score is `raw / 90 × 100`, clamped to 0–100. An inactive card subtracts 28 raw points.
+
+| Category | Max (raw) | How it scores |
+|---|---:|---|
+| Product Model | 10 | Card type: credit 6; debit 5; business 4; other 3. Business support ✅ 4 / ⚠️ 2. |
+| Custody & Coverage | 25 | Custody 🔐 14 / 🏦 6 / other 8. Region: 🌍 11; US + EU or 10+ countries 10; US/EU/UK/CA/AU 8; other 5. |
+| Rewards Value | 25 | Cashback rate: ≥8% 15; ≥5% 13; ≥3% 10; ≥1% 6; lower 1 ("up to" takes 80% of the maximum rate). Rewards: multi/stables 10; BTC/ETH/USDC/USDT/crypto 7; none 0; other 4. |
+| Fee Friction | 20 | Annual fee: unknown 3; none 12; ≤$20 10; ≤$100 7; ≤$300 4; higher 1; unparseable 8. Monthly fees are annualised. FX fee: weekday rate 4; 0% 8; ≤1% 6; ≤2% 4; ≤3% 2; higher 1; unknown 2. |
+| Delivery Confidence | 10 | Status ✅ active 10 / verify 6 / 🔄 launching 4 / ❌ inactive 0. |
+
+Card status reads ❌/inactive/discontinued as inactive, ✅ as active, 🔄 as launching, and anything else as verify.
+
+#### Ramp scoring (100 points)
+
+| Category | Max | How it scores |
+|---|---:|---|
+| Coverage | 25 | Global 25; ≥150 countries 23; ≥100 20; ≥50 16; ≥20 12; lower 8; "US + select" or "select global" 12. |
+| Product Breadth | 15 | Type "both" with both flow ✅: 15; both flows ✅: 13; one flow ✅: 8; neither 4. |
+| Developer UX | 18 | Excellent 18; advanced 16; great 15; good 11; basic 7; other 10. |
+| Pricing Shape | 25 | Fee model: low 15; medium 11; usage-based/custom/variable 8; high 5. Minimum fee: ≤$1 10; ≤$3 8; ≤$5 6; ≤$10 4; higher 2; unknown 7; custom 5. |
+| Operational Confidence | 15 | Status ✅ active 15 / verify 9 / 🔄 launching 5 / ❌ inactive 0. |
+| Company Track Record | 2 | Founded ≤2015: 1. Funding 🟢: 1. |
+
+The Rec mark follows the [rank bands](#how-the-rec-mark-is-set) for all four scored tables.
+
 ## Adding a New Software Wallet
 
 ### Prerequisites
-
-Before adding a wallet, verify:
 
 1. ✅ It's an EVM-compatible wallet (Ethereum, Polygon, Arbitrum, etc.)
 2. ✅ It has been publicly released (not alpha/private beta)
@@ -160,34 +192,17 @@ The table header in `data/tables/SOFTWARE_WALLETS.md` (21 columns) is the contra
 | **Best For** | Your assessment of ideal use case |
 | **Rec** | Generated from the computed score and activity status |
 
-### Step 2: Fill The Scoring Inputs
+### Step 2: Add to Main Table
 
-Software wallet scores are generated from the visible columns in `frontend/src/lib/scoring.js`. The current categories are:
-
-```
-Core Readiness
-Release Discipline
-Developer Safety & Control
-Ecosystem & Accounts
-Transparency & Access
-Maintenance & Assurance
-```
-
-If you want to change the formula, update the scoring code first, then rerun the sync script.
-
-### Step 3: Add to Main Table
-
-Add your row to `data/tables/SOFTWARE_WALLETS.md`. Ordering does not need to be perfect before sync because the score script will sort rows automatically. Put `0` and `🔴` in Score and Rec; the sync script replaces them.
+Add your row to `data/tables/SOFTWARE_WALLETS.md`. Put `0` and `🔴` in Score and Rec; the sync script replaces them and sorts the rows.
 
 ```markdown
 | [**WalletName**](https://example.com/) | 0 | ✅ | ~2 | ✅ | [repo](https://github.com/org/repo) | ✅ | <img src="/chains/eth.svg" width="16" title="EVM"> | 📱🌐 | ✅ | ✅ MIT | 🌐 Public | ✅ 2024 | 🟢 Company | ✅ | ✅ | EOA | ✅ Basic | ✅ | Use Case | 🔴 |
 ```
 
-### Step 4: Update Other Sections
+### Step 3: Update Other Sections
 
-If applicable, also update:
-
-In `data/tables/SOFTWARE_WALLETS_DETAILS.md`:
+If applicable, also update in `data/tables/SOFTWARE_WALLETS_DETAILS.md`:
 
 - [ ] **GitHub Metrics**
 - [ ] **Security Audits** (if audited)
@@ -201,11 +216,11 @@ In `data/tables/SOFTWARE_WALLETS_DETAILS.md`:
 
 The "Current Top Rows" block is generated by the sync script; do not edit it.
 
-### Step 5: Add to Changelog
+### Step 4: Add to Changelog
 
 Add an entry to [CHANGELOG.md](./CHANGELOG.md). It has three kinds of entry:
 
-- **Per-item changes** (a row added, a status, score or rating change): one table row in the matching category table (Software Wallets (EVM), Hardware Wallets (Cold Storage), Crypto Credit Cards), newest first.
+- **Per-item changes** (a row added, a status, score or rating change): one table row in the matching category table (Software Wallets (EVM), Hardware Wallets (Cold Storage), Crypto Cards), newest first.
 - **Cross-cutting passes** (a data recheck, a refactor, a UI change): a bullet under the newest `## YYYY-MM-DD` heading at the top; add a new heading for a new date.
 - **Scripts and tooling:** a row in the Tooling table.
 
@@ -219,8 +234,6 @@ Add an entry to [CHANGELOG.md](./CHANGELOG.md). It has three kinds of entry:
 
 ### Prerequisites
 
-Before adding a hardware wallet, verify:
-
 1. ✅ It's an actual hardware device (not software/mobile wallet)
 2. ✅ It's commercially available (not crowdfunding/prototype)
 3. ✅ It stores private keys on device (true cold storage)
@@ -232,7 +245,7 @@ The header in `data/tables/HARDWARE_WALLETS.md` is the contract (13 columns); va
 | Column | How to Verify |
 |--------|---------------|
 | **Wallet** | `[**Name**](official-site-url)` |
-| **Score** | Generated from the visible columns after sync (see [hardware wallet scoring](#hardware-wallet-scoring)) |
+| **Score** | Generated from the visible columns after sync (see [hardware wallet scoring](#hardware-wallet-scoring-100-points)) |
 | **GitHub** | Firmware repo link, or "Private" if closed |
 | **Air-Gap** | Check if device requires USB/BT connection during signing |
 | **Open Source** | Find firmware repo on GitHub; verify it's actual firmware, not just SDK |
@@ -245,36 +258,21 @@ The header in `data/tables/HARDWARE_WALLETS.md` is the contract (13 columns); va
 | **Funding** | Research company funding and background |
 | **Rec** | Generated after sync |
 
-### Hardware Wallet Scoring
-
-Hardware scores are generated by `computeHardwareScore` in `frontend/src/lib/scoring.js` from the visible columns. Do not calculate them by hand. The categories and their maximum points (100 in total):
-
-```
-Security Architecture        34
-Transparency & Maintenance   28
-Usability & Value            32
-Company Track Record          6
-```
-
-The Founded and Funding columns feed Company Track Record, and the Price column feeds Usability & Value. The Rec mark follows the [rank bands](#how-the-rec-mark-is-set). If you want to change the formula, update the scoring code first, then rerun the sync script.
+Founded and Funding feed Company Track Record; Price feeds Usability & Value. See [Hardware wallet scoring](#hardware-wallet-scoring-100-points).
 
 ### Step 2: Add to Main Table
 
-Add your row to `data/tables/HARDWARE_WALLETS.md` in score order:
+Add your row to `data/tables/HARDWARE_WALLETS.md`:
 
 ```markdown
 | [**WalletName**](https://example.com/) | 0 | [firmware](https://github.com/org/repo) | ✅ Full | ✅ Full | ✅ Dual SE | Touch Color | ~$XXX | USB | ✅ Active | YYYY | 🟡 VC | 🔴 |
 ```
 
-Notes:
-- `Founded` and `Funding` are now required hardware scoring inputs.
-- Keep placeholder score/recommendation (`0` / `🔴`) and run `bun scripts/sync_table_scores.js --write`.
+Keep placeholder score/recommendation (`0` / `🔴`) and run `bun scripts/sync_table_scores.js --write`.
 
 ### Step 3: Update Other Sections
 
-If applicable, also update:
-
-In `data/tables/HARDWARE_WALLETS_DETAILS.md`:
+If applicable, also update in `data/tables/HARDWARE_WALLETS_DETAILS.md`:
 
 - [ ] **GitHub Metrics (Firmware Repositories)** (if open source)
 - [ ] **Security Features Comparison**
@@ -294,8 +292,6 @@ cd scripts
 
 ### Prerequisites
 
-Before adding a ramp provider, verify:
-
 1. ✅ It's a legitimate on-ramp and/or off-ramp service (not just a wallet feature)
 2. ✅ It's publicly available (not private/enterprise-only without public docs)
 3. ✅ It has developer documentation or API/SDK available
@@ -304,7 +300,7 @@ Before adding a ramp provider, verify:
 
 | Column | How to Verify |
 |--------|---------------|
-| **Score** | Generated from the visible columns after sync (see [ramp scoring](#ramp-scoring)) |
+| **Score** | Generated from the visible columns after sync (see [ramp scoring](#ramp-scoring-100-points)) |
 | **Provider** | `[**Name**](official-site-url)`; the link is the only URL, there is no URL column |
 | **Type** | Both, On-Ramp only, or Off-Ramp only |
 | **On-Ramp** | ✅ if supports fiat → crypto, ❌ otherwise |
@@ -319,21 +315,6 @@ Before adding a ramp provider, verify:
 | **Best For** | Your assessment of ideal use case |
 | **Rec** | Generated by the rank bands (see [How the Rec mark is set](#how-the-rec-mark-is-set)) |
 
-### Ramp Scoring
-
-Ramp scores are generated by `computeRampScore` in `frontend/src/lib/scoring.js` from the visible columns. Do not calculate them by hand. The categories and their maximum points (100 in total):
-
-```
-Coverage                 25
-Product Breadth          15
-Developer UX             18
-Pricing Shape            25
-Operational Confidence   15
-Company Track Record      2
-```
-
-Operational Confidence comes from the Status column: 15 for active, 9 for verify, 5 for launching, 0 otherwise. Pricing Shape adds the Fee Model and Min Fee points. The Rec mark follows the [rank bands](#how-the-rec-mark-is-set). Inactive and launching rows are handled by the band rules.
-
 ### Step 2: Add to Main Table
 
 Add your row to `data/tables/RAMPS.md` (header: 14 columns). Use `0` and `🔴` for Score and Rec; the sync script fills them in and sorts the rows (highest first):
@@ -342,13 +323,11 @@ Add your row to `data/tables/RAMPS.md` (header: 14 columns). Use `0` and `🔴` 
 | [**ProviderName**](https://provider.com/) | 0 | Both | ✅ | ✅ | ~160+ Countries | Medium | ~$5.00 | Excellent (React SDK) | ✅ | 2017 | 🟡 VC | Developers | 🔴 |
 ```
 
-**Important:** Use markdown link format `[**Name**](url)` for provider name to enable clickable links.
+Use markdown link format `[**Name**](url)` for provider name to enable clickable links.
 
 ### Step 3: Update Other Sections
 
-If applicable, also update:
-
-In `data/tables/RAMPS_DETAILS.md`:
+If applicable, also update in `data/tables/RAMPS_DETAILS.md`:
 
 - [ ] **Fee Structure Analysis**
 - [ ] **Developer Experience (DX)**
@@ -357,69 +336,7 @@ In `data/tables/RAMPS_DETAILS.md`:
 - [ ] **Verification status by provider**
 - [ ] **Changelog**: Add entry to [CHANGELOG.md](./CHANGELOG.md)
 
-### Step 4: Frontend Integration
-
-When adding a new comparison type (like ramps), you must update:
-
-#### 4a. Type Definitions (`frontend/src/types/wallets.ts`)
-- [ ] Add interface (e.g., `Ramp`) with all required fields including `url: string | null`
-- [ ] Add to `WalletData` union type
-- [ ] Use a unique `type` discriminator (existing ones: `'software'`, `'hardware'`, `'card'`, `'ramp'`, `'qr-payment'`)
-
-#### 4b. Data Parsing (`frontend/src/lib/wallet-data.ts`)
-- [ ] Add parsing function (e.g., `parseRamps()`)
-- [ ] Extract name and URL from markdown links: `[**Name**](url)`
-- [ ] Add to `getAllWalletData()` return object
-- [ ] Export parsing function
-
-#### 4c. Filtering (`frontend/src/lib/wallet-filtering.ts`)
-- [ ] Add filtering function (e.g., `filterRamps()`)
-- [ ] Map status types correctly if different from filter types
-- [ ] Export filtering function
-- [ ] Add to `wallet-data.ts` exports
-
-#### 4d. Components
-- [ ] **WalletTable.tsx:** Add item component (e.g., `RampItem`) for table/grid views
-- [ ] **ComparisonTool.tsx:** Add comparison component (e.g., `RampComparison`)
-- [ ] **WalletFilters.tsx:** Add filter and sort options if needed
-- [ ] **app/explore/ExploreContent.tsx:** Add tab, state management, filtering
-
-#### 4e. Pages
-- [ ] **explore/page.tsx:** Call parsing function, pass to ExploreContent
-- [ ] **docs/[slug]/page.tsx:** Add to `isTablePage` check
-- [ ] **sitemap.ts:** Add to `isComparisonTable` check
-
-#### 4f. Navigation
-- [ ] **Navigation.tsx:** Add to `navItems` (the same list feeds the burger menu)
-- [ ] **Footer.tsx:** Add to Comparisons section
-- [ ] **app/page.tsx:** Add to hero section, stats section, Top Developer Picks
-
-#### 4g. SEO (`frontend/src/lib/seo.ts`)
-- [ ] Add OG image mappings for table and details pages
-- [ ] Add keyword detection for new type in `generateKeywords` (e.g., ramp-specific keywords)
-- [ ] Update the ItemList schema in `frontend/src/app/docs/[slug]/page.tsx` to handle new type correctly
-
-#### 4h. OG Images (`frontend/scripts/generate-og-images.js`)
-- [ ] Add data to `WALLET_DATA` object
-- [ ] Create generator function for table image
-- [ ] Create generator function for details image
-- [ ] Add to `main()` function
-- [ ] Run `bun run generate-og` and commit PNGs
-- [ ] Add the new images to the list checked in `.github/workflows/frontend-ci.yml`
-
-#### 4i. Markdown Config (`frontend/src/lib/markdown.ts`)
-- [ ] Add file to `DOCUMENT_CONFIG`
-- [ ] Add the DETAILS file to `DETAILS_FILES` so it renders inside the category page
-
-### Step 5: Verification
-
-```bash
-cd frontend
-bun run type-check  # Verify TypeScript
-bun run lint        # Verify linting
-bun run build       # Verify build
-bun run generate-og # Regenerate OG images
-```
+Adding a whole new comparison type, including its parser, pages, navigation and OG images, has its own checklist in [docs/ADDING_A_CATEGORY.md](docs/ADDING_A_CATEGORY.md).
 
 ---
 
@@ -434,30 +351,24 @@ See existing `data/tables/CRYPTO_CARDS.md` for card-specific guidelines. Follow 
 ### Activity Status Updates
 
 **For Software Wallets:**
+
 ```bash
 cd scripts
 ./refresh-github-data.sh --markdown
 ```
 
 **For Hardware Wallets:**
+
 ```bash
 cd scripts
 ./refresh-hardware-wallet-data.sh --markdown
 ```
 
-If a wallet's status changes, update:
-1. Main table `Active` column (or strikethrough if abandoned)
-2. GitHub Metrics table
-3. Recalculate score if needed
-4. Add changelog entry to [CHANGELOG.md](./CHANGELOG.md)
+If a wallet's status changes, update the main table `Active` column (or strikethrough if abandoned), the GitHub Metrics table, rerun the sync script, and add a changelog entry to [CHANGELOG.md](./CHANGELOG.md).
 
 ### Audit Updates
 
-When a wallet publishes a new audit:
-1. Update `Audits` column in main table
-2. Update Security Audits section
-3. Recalculate score if applicable
-4. Add changelog entry to [CHANGELOG.md](./CHANGELOG.md)
+When a wallet publishes a new audit: update the `Audits` column in the main table and the Security Audits section, rerun the sync script, and add a changelog entry to [CHANGELOG.md](./CHANGELOG.md).
 
 ---
 
@@ -485,17 +396,7 @@ When a wallet publishes a new audit:
 
 ## Pull Request Description
 
-Agents and maintainers: use [.github/pull_request_template.md](./.github/pull_request_template.md). It has these sections:
-
-- **Agent:** the actual model used (required)
-- **Co-authored-by:** `Chimera <chimera_defi@protonmail.com>` (required)
-- **Summary** (required)
-- **Original Request** (required)
-- **Changes Made** (required)
-- **Testing & Verification** (required): a checklist of `bun scripts/sync_table_scores.js`, `bun run lint`, `bun run type-check`, `bun run test`, `bun run build`, the display contract, and manual QA in light and dark mode
-- **Related Issues/PRs** and **Notes** (optional)
-
-For non-fork PRs, CI (`.github/workflows/pr-attribution-check.yml`) fails if Agent, Co-authored-by or any of the four required sections is missing. The rules are in [AGENTS.md](./AGENTS.md).
+Agents and maintainers: follow [.github/pull_request_template.md](./.github/pull_request_template.md). It requires **Agent** (actual model), **Co-authored-by**, **Summary**, **Original Request**, **Changes Made** and **Testing & Verification**. For non-fork PRs, CI (`.github/workflows/pr-attribution-check.yml`) fails if any are missing. The rules are in [AGENTS.md](./AGENTS.md).
 
 Outside contributors: the template is optional. Any clear description works. For a new or changed row, include:
 
@@ -507,130 +408,14 @@ Outside contributors: the template is optional. Any clear description works. For
 
 ## Renaming Files or Changing URLs
 
-**⚠️ IMPORTANT:** Changing file names or URL slugs requires updates across the whole codebase. Follow this checklist to avoid breaking links and SEO.
+Comparison pages follow this pattern:
 
-### When to Rename
-
-Only rename files/URLs if:
-- URLs are too long or unclear (e.g., `wallet-comparison-unified-table` → `software-wallets`)
-- File names don't match the URL pattern
-- You're consolidating multiple files into a clearer structure
-
-### File Naming Convention
-
-**Comparison pages follow this pattern:**
 - **Table view:** `CATEGORY.md` → `/docs/category` (e.g., `data/tables/SOFTWARE_WALLETS.md` → `/docs/software-wallets`)
 - **Details view:** `CATEGORY_DETAILS.md` renders inside the category page at `/docs/category/#details` (e.g., `data/tables/SOFTWARE_WALLETS_DETAILS.md` → `/docs/software-wallets/#details`)
 
-**Slug generation formula:** `filename.replace('.md', '').toLowerCase().replace(/_/g, '-')`
+Slug generation: `filename.replace('.md', '').toLowerCase().replace(/_/g, '-')`.
 
-### Rename Checklist
-
-When renaming files or changing URL patterns, you MUST update:
-
-#### 1. File System
-- [ ] Rename markdown files
-- [ ] Verify files exist in correct location
-
-#### 2. Frontend Configuration (`frontend/src/lib/markdown.ts`)
-- [ ] Update `DOCUMENT_CONFIG` with new file names
-- [ ] Verify slug generation matches expected URLs
-- [ ] Update `DETAILS_FILES` (which DETAILS file renders inside which category page)
-- [ ] Update `getWalletStats()` function if it references specific slugs
-
-#### 3. SEO & Metadata (`frontend/src/lib/seo.ts`)
-- [ ] Update `getOgImagePath()` mapping for new slugs
-- [ ] Verify OG image paths are correct
-- [ ] Check that image files exist in `public/` directory
-- [ ] Add keyword detection if needed
-
-#### 4. Frontend Components
-- [ ] Update `Navigation.tsx` nav items
-- [ ] Update `Footer.tsx` links
-- [ ] Update `app/page.tsx` (homepage links and structured data)
-- [ ] Update any page-specific links (e.g., `companies/page.tsx`)
-
-#### 5. Page Logic (`frontend/src/app/docs/[slug]/page.tsx`)
-- [ ] Update table/details detection logic
-- [ ] Verify `isTablePage` detection and that `getDetailsDocument` finds the DETAILS file
-- [ ] Update `RelatedDocuments` component logic if needed
-- [ ] Update ItemList schema (the `itemListSchema` block) to handle new type correctly
-
-#### 6. Sitemap (`frontend/src/app/sitemap.ts`)
-- [ ] Update `isComparisonTable` detection logic
-- [ ] Verify priority logic still works correctly
-
-#### 7. Data Parsers (`frontend/src/lib/wallet-data.ts`)
-- [ ] Update file paths in parsing functions
-- [ ] Update any comments referencing old file names
-
-#### 8. Scripts
-- [ ] Update `frontend/scripts/generate-og-images.js` file references and comments
-- [ ] Update `frontend/scripts/smoke-test-wallet-data.js` file paths
-- [ ] Update `scripts/sync_table_scores.js` file paths
-- [ ] Verify any other scripts that reference file names
-
-#### 9. Documentation
-- [ ] Update `frontend/README.md` file mapping table
-- [ ] Update `README.md` (root) file references
-- [ ] Update internal markdown links in comparison files
-- [ ] Update `CONTRIBUTING.md` if it references specific files
-
-#### 10. Verification
-- [ ] Run verification script to check file existence
-- [ ] Verify slug generation produces expected URLs
-- [ ] Check that the details section still renders at `/docs/<slug>/#details`
-- [ ] Check for any remaining old references: `rg -n "old-name" frontend/`
-- [ ] Verify no broken internal links in markdown files
-- [ ] Run `bun run type-check`, `bun run lint`, `bun run build`
-
-### SEO Considerations
-
-**When changing URLs, be aware:**
-
-1. **Broken External Links:** Old URLs will 404 unless you add redirects
-   - Consider adding Next.js redirects in `next.config.js` if URLs are public-facing
-   - Update any social media posts or external documentation
-
-2. **OG Images:** Social media caches OG images
-   - Increment the OG image version when regenerating images: `ogImageVersion` in `frontend/src/lib/brand.ts` (default `'v5'`, or `NEXT_PUBLIC_OG_IMAGE_VERSION`) and the hardcoded `ogImageVersion` in `frontend/src/app/docs/[slug]/page.tsx`
-   - Verify OG image paths match new slugs
-
-3. **Sitemap:** Search engines need updated sitemap
-   - Sitemap auto-generates from `getAllDocuments()`, so it updates automatically
-   - Verify sitemap priorities are correct for new naming pattern
-
-4. **Structured Data:** Schema.org markup includes URLs
-   - Verify structured data URLs in `app/page.tsx` and `app/docs/[slug]/page.tsx` match new slugs
-   - Check breadcrumb and article schema URLs
-
-### Example: Complete Rename Workflow
-
-```bash
-# 1. Rename files
-mv OLD_NAME.md NEW_NAME.md
-mv OLD_NAME_DETAILS.md NEW_NAME_DETAILS.md
-
-# 2. Update frontend config
-# Edit frontend/src/lib/markdown.ts: DOCUMENT_CONFIG
-
-# 3. Update all references
-# Edit: seo.ts, Navigation.tsx, Footer.tsx, etc.
-
-# 4. Verify
-cd frontend
-bun run type-check
-bun run lint
-bun run build
-```
-
-### Testing After Rename
-
-1. **Build check:** `cd frontend && bun run build`
-2. **Type check:** `cd frontend && bun run type-check`
-3. **Lint check:** `cd frontend && bun run lint`
-4. **Smoke test:** `cd frontend && bun run test`
-5. **Manual verification:** Check that all URLs load correctly
+To rename a data file or route, follow the checklist in [AGENTS.md](./AGENTS.md) ("Gotchas") and search for leftovers with `rg -n "old-name" .`. For public URLs, add redirects as described in [docs/REDIRECTS.md](docs/REDIRECTS.md). Social networks cache OG images: bump `ogImageVersion` in `frontend/src/lib/brand.ts` (default `'v5'`, or `NEXT_PUBLIC_OG_IMAGE_VERSION`) when regenerating them. Run the [checks](#before-you-open-a-pr) after the rename.
 
 ---
 
@@ -642,11 +427,4 @@ See [docs/ADDING_A_CATEGORY.md](docs/ADDING_A_CATEGORY.md) for the checklist. Fo
 
 ## Questions?
 
-Open an issue if you're unsure about:
-- How to classify a wallet's license
-- What activity status to assign
-- How to score a particular feature
-- How to rename files without breaking links
-- How to add a new comparison type
-
-We're happy to help!
+Open an issue if you're unsure about how to classify a wallet's license, what activity status to assign, how to score a particular feature, or how to add a new comparison type. We're happy to help!

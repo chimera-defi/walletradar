@@ -4,35 +4,29 @@ A developer-focused crypto wallet comparison website generated from Markdown fil
 
 ## Features
 
-- 📊 **Markdown-to-Website**: Automatically converts Markdown files to beautiful web pages
-- 🎨 **Modern UI**: Built with Next.js 16, Tailwind CSS, and Lucide icons
-- 📱 **Responsive**: Mobile-first design with desktop optimization
-- 🔍 **SEO Optimized**: Proper metadata for all pages
-- 📚 **Table of Contents**: Auto-generated navigation for long documents
-- 🌓 **Dark Mode Ready**: CSS variables for theming
+- **Markdown-to-website:** converts Markdown files to Next.js pages with tables of contents and GFM
+- **Responsive, themeable UI:** Next.js 16, Tailwind CSS, Lucide icons and CSS-variable light/dark themes
+- **Interactive explorer:** filter and compare wallets, cards and ramps
+- **SEO:** metadata, structured data, OG images and a generated sitemap
 
 ## Quick Start
 
 ```bash
-# Install dependencies
 bun install
-
-# Set up environment variables (optional; brand profile values only)
-cp .env.example .env.local
-
-# Run development server
-bun run dev
-
-# Build for production
-bun run build
-
-# Optional: export static builds for multiple brand/domain profiles
-cp brand-exports.example.json brand-exports.json
-bun run export:brands
-
-# Preview the static export after building
-bun run start
+cp .env.example .env.local   # optional; brand profile values only
+bun run dev                  # http://localhost:3000
+bun run build                # static export to out/
+bun run start                # preview out/
 ```
+
+For multiple brand/domain profiles:
+
+```bash
+cp brand-exports.example.json brand-exports.json
+bun run export:brands        # writes out-brands/<id>/
+```
+
+Use Node.js 22 and Bun 1.3+. The static preview also needs Python 3. Stop the dev server before previewing, since both use port 3000.
 
 ## Project Structure
 
@@ -56,6 +50,7 @@ frontend/
 │   └── lib/
 │       ├── markdown.ts      # Markdown document loading
 │       ├── wallet-data.ts   # Table parsing for /explore
+│       ├── scoring.js       # Score and recommendation computation
 │       ├── seo.ts           # SEO helpers
 │       └── utils.ts         # Utility functions
 ├── scripts/                 # Build, smoke-test and OG image scripts
@@ -94,15 +89,13 @@ The frontend reads Markdown files from the repository root, `data/tables/` and `
 | `CONTRIBUTING.md` | `/docs/contributing` |
 | `CHANGELOG.md` | `/docs/changelog` |
 
-The full list and metadata live in `DOCUMENT_CONFIG` in `src/lib/markdown.ts`. The `*_DETAILS.md` files are mapped by `DETAILS_FILES` in the same file and render inside their category page.
+The full list and metadata live in `DOCUMENT_CONFIG` in `src/lib/markdown.ts`; `DETAILS_FILES` maps `*_DETAILS.md` files rendered inside their category page.
 
 ### Wallet data tables (used by `/explore`)
 
-The interactive explorer reads **markdown tables** from `data/tables/` via `src/lib/wallet-data.ts`.
+The exploratory pages parse the **markdown tables** in `data/tables/` via `src/lib/wallet-data.ts`. The header row of each file is the parser contract. If you change a table's column order, update the parser, run the score sync and tests described in [CONTRIBUTING.md](../CONTRIBUTING.md#score-sync-workflow), and check column meanings in "Column Definitions" in `SOFTWARE_WALLETS_DETAILS.md` and `HARDWARE_WALLETS_DETAILS.md` and in the Legend of the cards, ramps and QR tables.
 
-Scores and recommendations are generated from the visible markdown-table columns via `scripts/sync_table_scores.js` (repo root) for the software, hardware, cards and ramps tables. QR payments is the exception: its Score column is maintained by hand. That same script also refreshes the generated snapshot blocks near the top of the matching `*_DETAILS.md` files.
-
-If you change a table's column order, update the parser, resync the tables and run the tests. The columns are the header row of each file; the score formula is in [CONTRIBUTING.md](../CONTRIBUTING.md), and column meanings are in "Column Definitions" in `SOFTWARE_WALLETS_DETAILS.md` and `HARDWARE_WALLETS_DETAILS.md`, and in the Legend of the cards, ramps and QR tables.
+Tables parsed by `/explore`:
 
 - `data/tables/SOFTWARE_WALLETS.md`
 - `data/tables/HARDWARE_WALLETS.md`
@@ -110,11 +103,11 @@ If you change a table's column order, update the parser, resync the tables and r
 - `data/tables/RAMPS.md`
 - `data/tables/QR_PAYMENTS.md`
 
-`bun run test` runs a lightweight smoke test in `frontend/scripts/smoke-test-wallet-data.js` to catch table header/structure drift.
+`bun run test` runs the lightweight smoke test in `frontend/scripts/smoke-test-wallet-data.js` for table header/structure drift.
 
 ### Adding New Documents
 
-1. Add a new Markdown file (datasets in `data/tables/`, site pages in `docs/site/`)
+1. Add a new Markdown file (datasets in `data/tables/`, site pages in `docs/site/`).
 2. Update `DOCUMENT_CONFIG` in `src/lib/markdown.ts`:
 
 ```typescript
@@ -122,65 +115,34 @@ If you change a table's column order, update the parser, resync the tables and r
   title: 'Page Title',
   description: 'Brief description',
   category: 'comparison' | 'research' | 'guide' | 'other',
-  order: 6, // Display order
+  order: 6,
 },
 ```
 
-3. Rebuild the site
+3. Rebuild the site.
 
-For a new comparison category, follow [CONTRIBUTING.md](../CONTRIBUTING.md) and [docs/ADDING_A_CATEGORY.md](../docs/ADDING_A_CATEGORY.md).
+For a new comparison category, follow [docs/ADDING_A_CATEGORY.md](../docs/ADDING_A_CATEGORY.md).
 
-## AWS Amplify Deployment
+## Deployment
 
-This project is configured for AWS Amplify deployment. The `amplify.yml` in the repo root handles:
+The site is a static export (`out/`) deployed to GitHub Pages by `.github/workflows/pages.yml` on merge to `main`. `amplify.yml` and `customHttp.yml` remain for an Amplify rollback. Pages sends no custom headers, so the CSP and referrer policy are `<meta>` tags in `src/app/layout.tsx` (keep them in step with `customHttp.yml`) and an inline frame-buster replaces `X-Frame-Options`; see [AGENTS.md](../AGENTS.md) ("Gotchas").
 
-1. Installing dependencies
-2. Building the Next.js app
-3. Deploying the static output
-
-Security headers for the exported site should be configured at the hosting layer. Next.js runtime headers are not applied to files emitted by static export.
-
-### Manual Deployment
-
-```bash
-# Build for production
-bun run build
-
-# Static export output is in out/
-```
-
-### Multi-Brand Deployment (Static Export)
-
-This app supports build-time branding via environment variables:
-
-- `NEXT_PUBLIC_BRAND_NAME`
-- `NEXT_PUBLIC_BRAND_SHORT_NAME`
-- `NEXT_PUBLIC_BASE_URL`
-- `NEXT_PUBLIC_UTM_SOURCE`
-- optional link overrides (`NEXT_PUBLIC_GITHUB_URL`, etc.)
-
-For multiple domains, use `brand-exports.json` +:
-
-```bash
-bun run export:brands
-```
-
-Each brand build is exported to `out-brands/<id>/`.
+Build-time branding uses environment variables: `NEXT_PUBLIC_BRAND_NAME`, `NEXT_PUBLIC_BRAND_SHORT_NAME`, `NEXT_PUBLIC_BASE_URL`, `NEXT_PUBLIC_UTM_SOURCE`, and optional overrides such as `NEXT_PUBLIC_GITHUB_URL`. See `amplify.yml` and `.env.example`. `bun run export:brands` exports each profile to `out-brands/<id>/`.
 
 ## Technology Stack
 
-- **Framework**: Next.js 16 (App Router)
-- **Styling**: Tailwind CSS
-- **Markdown**: react-markdown + remark-gfm + rehype plugins
-- **Icons**: Lucide React
-- **TypeScript**: Full type safety
+- **Framework:** Next.js 16 (App Router)
+- **Styling:** Tailwind CSS
+- **Markdown:** react-markdown + remark-gfm + rehype plugins
+- **Icons:** Lucide React
+- **TypeScript:** full type safety
 
 ## Scripts
 
 | Command | Description |
 |---------|-------------|
 | `bun run dev` | Start development server |
-| `bun run build` | Build the static export for production |
+| `bun run build` | Build the static export for production (includes compare images and redirects) |
 | `bun run export:brands` | Build and export one static artifact per brand profile |
 | `bun run start` | Preview the static export locally |
 | `bun run lint` | Run ESLint |
@@ -189,6 +151,8 @@ Each brand build is exported to `out-brands/<id>/`.
 | `bun run generate-og` | Generate page-specific OG images |
 | `bun run generate-image-sizes` | Write `src/lib/article-image-sizes.json` from the PNGs in `public/articles/` |
 | `bun run check-links` | Check internal links, assets and anchors in the static export (`out/`) |
+
+The unit tests use the root package's dependencies. Run `bun install` and `bunx vitest run tests/` from the repository root.
 
 ## Customization
 
@@ -214,16 +178,15 @@ Update `navItems` in `src/components/Navigation.tsx` to change the header menu.
 
 ## Analytics & Privacy
 
-### Google Analytics 4
-
 Google Analytics 4 (GA4) is integrated with lazy-loaded scripts and event tracking:
 
-- **Measurement ID**: `G-L6ZV569CMN`, hardcoded in `layout.tsx` and `lib/analytics.ts` (`NEXT_PUBLIC_GA_MEASUREMENT_ID` in `.env.example` is not read by the code)
-- **Config**: `layout.tsx` — gtag + config with `lazyOnload`; initial page_view + `referral_detected` event
-- **Route tracking**: `GoogleAnalytics.tsx` — page_view on client-side navigation (SPA)
-- **Events**: `lib/analytics.ts` — search, outbound link clicks, share, copy_link
+- **Measurement ID:** `G-L6ZV569CMN`, hardcoded in `layout.tsx` and `lib/analytics.ts` (`NEXT_PUBLIC_GA_MEASUREMENT_ID` in `.env.example` is not read by the code)
+- **Config:** `layout.tsx` — gtag + config with `lazyOnload`; initial page_view + `referral_detected` event
+- **Route tracking:** `GoogleAnalytics.tsx` — page_view on client-side navigation (SPA)
+- **Events:** `lib/analytics.ts` — search, outbound link clicks, share, copy_link, product_click
 
 **Tracked events:**
+
 | Event | Trigger | Params |
 |-------|---------|--------|
 | page_view | Initial load (config) + route change | page_path |
@@ -232,69 +195,39 @@ Google Analytics 4 (GA4) is integrated with lazy-loaded scripts and event tracki
 | click (outbound) | External link click | event_category, event_label, link_url, link_text |
 | share | Social share button | method, content_type, item_id |
 | copy_link | Copy link button | link_url |
+| product_click | Product or sponsor link click | link_domain, link_place |
 
 ## SEO Features
 
-### Implemented SEO
+| Feature | Notes |
+|---------|-------|
+| Meta tags | Title, description, keywords |
+| Open Graph and Twitter Cards | Full OG tags, summary large image cards |
+| Structured Data | Organization, WebSite, FAQPage, Article, BreadcrumbList, ItemList, DefinedTermSet, product schemas |
+| Sitemap and robots.txt | Dynamic generation via `sitemap.ts`, `robots.ts` |
+| Canonical URLs | Trailing slashes enabled |
+| Dynamic keywords | Content-based keyword generation |
+| Reading time | Calculated from content |
+| DNS prefetch hints | Google Analytics domains |
+| Lazy loading | Images in markdown content |
+| Search/filter | Client-side doc filtering |
 
-| Feature | Status | Notes |
-|---------|--------|-------|
-| Meta tags | ✅ | Title, description, keywords |
-| Open Graph | ✅ | Full OG tags for social sharing |
-| Twitter Cards | ✅ | Summary large image cards |
-| Structured Data | ✅ | Organization, WebSite, FAQPage, Article, BreadcrumbList, ItemList, DefinedTermSet, product schemas |
-| Sitemap | ✅ | Dynamic generation via `sitemap.ts` |
-| robots.txt | ✅ | Proper crawl directives |
-| Canonical URLs | ✅ | Trailing slashes enabled |
-| Dynamic Keywords | ✅ | Content-based keyword generation |
-| Reading Time | ✅ | Calculated from content |
-| DNS prefetch hints | ✅ | Google Analytics domains |
-| Lazy Loading | ✅ | Images in markdown content |
-| Search/Filter | ✅ | Client-side doc filtering |
-
-### SEO Utilities
-
-The `src/lib/seo.ts` file provides utilities:
-
-The exports are in `src/lib/seo.ts`. The main ones:
-
-```typescript
-// Get page-specific OG image path
-getOgImagePath(slug: string): string
-
-// Get social sharing URLs for all platforms
-getSocialShareUrls(pageUrl: string, title: string, description?: string): {...}
-
-// Calculate reading time
-calculateReadingTime(content: string): number
-
-// Format reading time for display
-formatReadingTime(minutes: number): string
-
-// Optimize meta descriptions (160 chars by default)
-optimizeMetaDescription(text: string, maxLength?: number): string
-
-// Generate dynamic keywords
-generateKeywords(title: string, category: string, content: string): string[]
-```
-
-Structured-data helpers (`generateBreadcrumbSchema`, `generateFAQSchema`, `generateWalletProductSchema`) and `generateWalletKeywords` are in the same file.
+`src/lib/seo.ts` exports `getOgImagePath`, `getSocialShareUrls`, `calculateReadingTime`, `formatReadingTime`, `optimizeMetaDescription`, `generateKeywords`, `generateWalletKeywords`, structured-data helpers (`generateBreadcrumbSchema`, `generateFAQSchema`, `generateItemListSchema`, `generateWalletProductSchema`) and plain-text/FAQ helpers.
 
 ## Social Sharing & Ads
 
 ### OG Images
 
-Pages share one OG image: `/og-image.png`. Articles can have their own image under `/og/articles/`; `getOgImagePath` in `src/lib/seo.ts` holds the map, and unmapped slugs fall back to `/og-image.png`. Social networks skip SVG, so each article SVG is rendered to a PNG of the same name.
-
-`bun run generate-og` writes these PNGs to `public/`, except the default `/og-image.png`, which is only written when missing or with `--force`. The root README embeds three (`og-image.png`, `og-software-wallets-table.png`, `og-explore.png`), and CI (`.github/workflows/frontend-ci.yml`) fails if a PNG on its list is missing (the QR table PNG is not on it):
+`bun run generate-og` writes page PNGs to `public/`; the default `/og-image.png` is only written when missing or with `--force`. Pages use `/og-image.png` unless `getOgImagePath` in `src/lib/seo.ts` maps the slug. Articles can have their own image under `/og/articles/`; each article SVG is rendered to a PNG of the same name. Commit what changes. `.github/workflows/frontend-ci.yml` fails if a PNG on its list is missing (the QR table PNG is not on it):
 
 | Image | File |
-|------|----------|
+|------|------|
 | Software Wallets (table) | `/og-software-wallets-table.png` |
 | Hardware Wallets (table) | `/og-hardware-wallets-table.png` |
 | Crypto Cards (table) | `/og-crypto-cards-table.png` |
 | Ramps (table) | `/og-ramps-table.png` |
 | QR Payments (table) | `/og-qr-payments-table.png` |
+| Prediction Markets (table) | `/og-prediction-markets-table.png` |
 | Explore | `/og-explore.png` |
 | Default | `/og-image.png` |
 | Article: How Wallet Radar works | `/og/articles/how-wallet-radar-works.png` |
@@ -304,58 +237,26 @@ Run it after changing table data or adding a category, and commit the PNGs it ch
 
 ### Social Sharing Component
 
-The `<SocialShare>` component is included on all document pages with:
-- Twitter/X share button
-- Facebook share button
-- LinkedIn share button
-- Email share button
-- Copy link button
+The `<SocialShare>` component is included on all document pages with Twitter/X, Facebook, LinkedIn, Email and Copy link buttons.
 
-### Twitter Card Validation
+### Validators and Campaign URLs
 
-After building, test with the official validators:
+After building, test pages with the official validators:
+
 - Twitter: https://cards-dev.twitter.com/validator
 - Facebook: https://developers.facebook.com/tools/debug/
 - LinkedIn: https://www.linkedin.com/post-inspector/
 
-### Creating Twitter/X Ads with Rich Previews
-
-The generated table PNGs show the data tables and can be used as ad creatives. Shared page links show `og-image.png` or the article PNG.
-
-#### Generate OG Images
-
-```bash
-# Regenerate all OG images
-bun run generate-og
-
-# Force regenerate the default image too
-bun run generate-og -- --force
-```
-
-#### Validate Before Posting
-
-Test with the official validators:
-- **Twitter**: https://cards-dev.twitter.com/validator
-- **Facebook**: https://developers.facebook.com/tools/debug/
-- **LinkedIn**: https://www.linkedin.com/post-inspector/
-
-#### UTM Parameters for Campaign Tracking
-
-Add the parameters manually (the build-time default `utm_source` comes from `NEXT_PUBLIC_UTM_SOURCE` in `src/lib/brand.ts`):
+The generated table PNGs show the data tables and can be used as ad creatives. Add UTM parameters manually (the build-time default `utm_source` comes from `NEXT_PUBLIC_UTM_SOURCE` in `src/lib/brand.ts`):
 
 ```
 https://walletradar.org/docs/software-wallets/?utm_source=twitter&utm_medium=social&utm_campaign=software_dec2025
 ```
 
----
-
-## Future SEO Enhancements
-
-For server deployments (non-static export), you can enable:
-
-1. **Dynamic OG Images**: Use `@vercel/og` in an API route
-2. **Server-Side Search**: Add a real search endpoint for SearchAction schema
-3. **Incremental Static Regeneration**: For more frequent content updates
+```bash
+bun run generate-og              # regenerate all OG images
+bun run generate-og -- --force   # also force the default image
+```
 
 ## License
 
