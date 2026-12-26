@@ -158,15 +158,21 @@ describe('real catalog after the 2026-12-11 audit', () => {
       'fold-card': { score: 66, rec: 'situational', est: { kind: 'uncomputable', reason: 'Cashback caps or tier requirements are incomplete'} },
       'kolo': { score: 60, rec: 'avoid', est: { kind: 'uncomputable', reason: 'Annual fee is TBD or not in USD'} },
     };
+    // Fact check 2026-12-26: Avici and Kraken FX cells and Bitget status/region corrected from issuer pages.
+    const factCheck1226: Record<string, { score: number; rec: string; est?: unknown }> = {
+      'avici-money': { score: 76, rec: 'recommended', est: { kind: 'uncomputable', reason: 'FX fee is TBD or not a plain rate' } },
+      'kraken-card': { score: 76, rec: 'recommended', est: { kind: 'uncomputable', reason: 'FX fee is TBD or not a plain rate' } },
+      'bitget-wallet-card': { score: 78, rec: 'recommended' },
+    };
     const bandMoves: Record<string, string> = { 'coinbase-card': 'situational', 'bitpay-card': 'avoid' };
     for (const old of baseline) {
       if (audited.has(old.id)) continue;
       const now = cards.find((c) => c.id === old.id)!;
-      const expected = factCheck1225[old.id] ?? factCheck1224[old.id] ?? scoringUpdates[old.id];
+      const expected = factCheck1226[old.id] ?? factCheck1225[old.id] ?? factCheck1224[old.id] ?? scoringUpdates[old.id];
       expect(now.score, old.id).toBe(expected?.score ?? old.score);
       // PR #267 pairs MetaMask's annual fee with its matching reward tier; new users now only get the free 1% virtual card.
       // Rows whose short cells omitted documented conditions are uncomputable.
-      const blocked: Record<string, string> = Object.fromEntries(['ethena-pay', 'bleap', 'plasma-one', 'bitget-wallet-card', 'kraken-card', 'plutus-card', 'binance-card'].map(id => [id, 'Cashback caps or tier requirements are incomplete']));
+      const blocked: Record<string, string> = Object.fromEntries(['ethena-pay', 'bleap', 'plasma-one', 'bitget-wallet-card', 'plutus-card', 'binance-card'].map(id => [id, 'Cashback caps or tier requirements are incomplete']));
       blocked['lava-card'] = 'Base rate differs for US and non-US users';
       blocked['plutus-card'] = 'Annual fee is TBD or not in USD';
       const est = old.id === 'metamask-card'
