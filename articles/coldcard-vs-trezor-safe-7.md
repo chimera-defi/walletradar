@@ -36,9 +36,9 @@ Source: `data/tables/HARDWARE_WALLETS.md`
 |---------|---------------|--------------|
 | Asset coverage | Multi-asset | Bitcoin-only |
 | Air-gap | ❌ | ✅ |
+| Usability | ✅ Beginner-friendly | ⚠️ Advanced |
 | Open source | ✅ Full | ✅ Full |
 | Secure element | ✅ | ✅ |
-| Usability | ✅ Beginner-friendly | ⚠️ Advanced |
 
 ---
 
@@ -57,7 +57,7 @@ Source: `data/tables/HARDWARE_WALLETS.md`
 ## Pros & Cons
 
 **Trezor Safe 7**
-- ✅ Ties the Safe 5 as the highest-scoring multi-chain Trezor model (78)
+- ✅ Ties the Safe 5 as the highest-scoring multi-chain Trezor model
 - ✅ Multi-asset support
 - ⚠️ Not Bitcoin-only
 
@@ -69,7 +69,7 @@ Source: `data/tables/HARDWARE_WALLETS.md`
 
 ## Recommendations
 
-- **Bitcoin maximalists:** ColdCard Mk5 (85), the current model to buy
+- **Bitcoin maximalists:** ColdCard Mk5, the current model to buy
 - **Most users:** Trezor Safe 7
 
 ---
@@ -77,7 +77,7 @@ Source: `data/tables/HARDWARE_WALLETS.md`
 ## FAQ
 
 **Is ColdCard safer than Trezor?**  
-ColdCard is a Bitcoin-only air-gapped device. Trezor Safe 7 is a multi-asset USB device.
+See the Air-gap, Open source and Secure element rows above, and [Most Secure Hardware Wallet](/articles/most-secure-hardware-wallet).
 
 **Can I hold altcoins on ColdCard?**  
-No, it is Bitcoin-only.
+No — see the Asset coverage row above and the [hardware wallet table](/docs/hardware-wallets/).
