@@ -158,6 +158,19 @@ it('catches article drift and reports affected claims without rewriting them', (
   expect(clean.stdout).not.toContain('drift');
 });
 
+it('flags stale prose prices while --write syncs price cells', () => {
+  const { root, script, spawnSync } = copySyncRepo();
+  const asOf = ['--as-of', '2026-12-18T00:00:00Z'];
+  changeTableCell(root, 'HARDWARE_WALLETS.md', '**Trezor Safe 7**', 'Price', '~$999');
+  const write = spawnSync(process.execPath, [script, '--write', ...asOf], { encoding: 'utf8' });
+  expect(write.status).toBe(0);
+  expect(write.stdout).toContain('review article:trezor-vs-ledger.md line 17:');
+  const article = fs.readFileSync(path.join(root, 'articles', 'trezor-vs-ledger.md'), 'utf8');
+  expect(article).toContain('lower table price (~$129 vs ~$249)');
+  const hardware = fs.readFileSync(path.join(root, 'articles', 'most-secure-hardware-wallet.md'), 'utf8');
+  expect(hardware).toContain('| **Price** | ~$999 | ~$219 | ~$149 |');
+});
+
 // Every lowered prose score must come back (including markdown-link mentions) or be left as a review line.
 it('restores linked prose scores and reports unparseable score mentions', () => {
   const { root, script, spawnSync } = copySyncRepo();
