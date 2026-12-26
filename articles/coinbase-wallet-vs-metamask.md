@@ -62,7 +62,7 @@ Source: [software wallet table](/docs/software-wallets/)
 
 Coinbase also runs an exchange, which is a different product from Coinbase Wallet.
 
-- **Coinbase exchange account:** Coinbase holds the crypto for you. You sign in to an account, and there is no seed phrase.
+- **Coinbase exchange account:** Coinbase holds the crypto for you. You sign in to an account, and there is no seed phrase ([MetaMask: self-custodial vs custodial](https://metamask.com/news/crypto-trading-explained-self-custodial-vs-custodial), read 2026-12-26).
 - **MetaMask and Coinbase Wallet:** self-custody. You control the keys, backed up by a seed phrase or, in some setups, a passkey or social login. The wallet maker cannot move your funds or restore your access on its own.
 
 A common setup is to buy on the exchange, then withdraw to MetaMask or another self-custody wallet. See the [on/off-ramp comparison](/docs/ramps/) for other ways to buy.

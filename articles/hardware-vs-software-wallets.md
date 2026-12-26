@@ -14,7 +14,7 @@ tags: ["comparison", "hardware-wallets", "software-wallets", "security"]
 **Use a hardware wallet** for long-term storage and large balances.  
 **Use a software wallet** for daily transactions, DeFi, and testing.
 
-A hardware wallet is a **cold wallet**: its keys never leave the device. It signs inside the device, and the connected computer only broadcasts the signed transaction. A software wallet is a **hot wallet**: its keys live on an internet-connected phone or computer.
+A hardware wallet is a **cold wallet**: its keys never leave the device. It signs inside the device, and the connected computer only broadcasts the signed transaction ([Trezor: what is a hardware wallet](https://trezor.io/learn/basics/what-is-a-hardware-wallet), read 2026-12-26). A software wallet is a **hot wallet**: its keys live on an internet-connected phone or computer.
 
 ---
 

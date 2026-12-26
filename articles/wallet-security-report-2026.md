@@ -15,7 +15,7 @@ tags: ["security", "hardware-wallet", "software-wallet", "open-source", "audits"
 
 ## Scope
 
-These are counts of rows in the Wallet Radar [software wallet table](/docs/software-wallets/) and [hardware wallet table](/docs/hardware-wallets/). Counts include every row, including inactive, discontinued and partial-data rows. Values follow the legends in each table. A count shows what a table records, not a security test.
+These are counts of rows in the Wallet Radar [software wallet table](https://github.com/chimera-defi/walletradar/blob/main/data/tables/SOFTWARE_WALLETS.md) ([site view](/docs/software-wallets/)) and [hardware wallet table](https://github.com/chimera-defi/walletradar/blob/main/data/tables/HARDWARE_WALLETS.md) ([site view](/docs/hardware-wallets/)). Counts include every row, including inactive, discontinued and partial-data rows. Values follow the legends in each table. A count shows what a table records, not a security test.
 
 ## Open Source
 

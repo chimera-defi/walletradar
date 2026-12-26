@@ -21,7 +21,7 @@ Four new tables. Each links its sources. None has scores.
 
 ## Perp DEXes
 
-Hyperliquid's own markets had the most open interest (the total value of open positions): ~$6.28B on December 26, 2026, per PerpDexList. 16 of the 20 venues bar US persons in their terms (one, Nado, allows view-only access). For the other 4 we could not confirm either way. Vest Markets shows N/A for open interest and volume. On December 5, 2026 PerpDexList listed $8.15B of 24h volume for it, 113 times the open interest it then showed, with 0 markets tracked, and we could not confirm that.
+Hyperliquid's own markets had the most open interest (the total value of open positions): ~$6.28B on December 26, 2026, per [PerpDexList](https://perpdexlist.com/exchanges). 16 of the 20 venues bar US persons in their terms (one, Nado, allows view-only access). For the other 4 we could not confirm either way. Vest Markets shows N/A for open interest and volume. On December 5, 2026 PerpDexList listed $8.15B of 24h volume for it, 113 times the open interest it then showed, with 0 markets tracked, and we could not confirm that.
 
 ## Crypto Loans
 
@@ -33,7 +33,7 @@ The eight launchpads are pump.fun, Flap, Montra, Pons, Raydium LaunchLab, StonkF
 
 ## Prediction Markets
 
-Kalshi has the highest 30-day volume in the table, ~$20.6B, followed by Polymarket at ~$2.25B (DefiLlama, as of December 21, 2026). Polymarket's international site bars US persons; polymarket.us is a separate venue. Manifold uses play money, and Azuro is paused (read December 10, 2026).
+Kalshi has the highest 30-day volume in the table, ~$20.6B, followed by Polymarket at ~$2.25B ([DefiLlama](https://defillama.com/protocols/prediction%20market), as of December 21, 2026). Polymarket's international site bars US persons; polymarket.us is a separate venue. Manifold uses play money, and Azuro is paused (read December 10, 2026).
 
 ## FAQ
 
