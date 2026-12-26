@@ -26,7 +26,7 @@ const TABLE_CONFIGS = [
     label: 'software',
     file: path.join(TABLES, 'SOFTWARE_WALLETS.md'),
     nameHeader: 'Wallet',
-    header: '| Wallet | Score | Core | Rel/Mo | RPC | GitHub | Active | Chains | Devices | Testnets | License | API | Audits | Funding | Tx Sim | Scam | Account | ENS/Naming | HW | Best For | Rec |',
+    header: '| Wallet | Score | Rec | Best For | Active | Chains | Devices | Core | RPC | License | API | Audits | Tx Sim | Account | Rel/Mo | Testnets | Scam | ENS/Naming | HW | Funding | GitHub |',
     compute: computeSoftwareScore,
     updateCells: (row, scoreInfo) => {
       row['Score'] = String(scoreInfo.score);
@@ -38,7 +38,7 @@ const TABLE_CONFIGS = [
     label: 'hardware',
     file: path.join(TABLES, 'HARDWARE_WALLETS.md'),
     nameHeader: 'Wallet',
-    header: '| Wallet | Score | GitHub | Air-Gap | Open Source | Secure Elem | Display | Price | Conn | Activity | Founded | Funding | Rec |',
+    header: '| Wallet | Score | Rec | Activity | Secure Elem | Air-Gap | Open Source | Display | Price | Conn | Founded | Funding | GitHub |',
     compute: computeHardwareScore,
     updateCells: (row, scoreInfo) => {
       row['Score'] = String(scoreInfo.score);
@@ -52,10 +52,10 @@ const TABLE_CONFIGS = [
     nameHeader: 'Card',
     // Lifecycle (data/card-lifecycle.json): closed-signup cards leave the band pool; after the cutoff the row becomes discontinued.
     prepare: (row, { asOf }) => prepareCardRow(row, asOf, loadLifecycle()),
-    header: '| Card | Score | Type | Custody | Biz | Region | Cash Back | Annual Fee | FX Fee | Rewards | Status | Best For | Rec |',
-    separator: '| ---- | ----- | ---- | ------- | --- | ------ | --------- | ---------- | ------ | ------- | ------ | -------- | --- |',
+    header: '| Card | Score | Rec | Best For | Status | Region | Type | Custody | Cash Back | FX Fee | Rewards | Annual Fee | Biz |',
+    separator: '| ---- | ----- | --- | -------- | ------ | ------ | ---- | ------- | --------- | ------ | ------- | ---------- | --- |',
     legacyHeaders: [
-      '| Card | Score | Type | Custody | Biz | Region | Cash Back | Annual Fee | FX Fee | Rewards | Status | Best For |',
+      '| Card | Score | Best For | Status | Region | Type | Custody | Cash Back | FX Fee | Rewards | Annual Fee | Biz |',
     ],
     compute: computeCardScore,
     updateCells: (row, scoreInfo) => {
@@ -68,10 +68,10 @@ const TABLE_CONFIGS = [
     label: 'ramps',
     file: path.join(TABLES, 'RAMPS.md'),
     nameHeader: 'Provider',
-    header: '| Provider | Score | Type | On-Ramp | Off-Ramp | Coverage | Fee Model | Min Fee | Dev UX | Status | Founded | Funding | Best For | Rec |',
-    separator: '| -------- | ----- | ---- | ------- | -------- | -------- | --------- | ------- | ------ | ------ | ------- | ------- | -------- | --- |',
+    header: '| Provider | Score | Rec | Best For | Coverage | Fee Model | Min Fee | Dev UX | Type | On-Ramp | Off-Ramp | Status | Founded | Funding |',
+    separator: '| -------- | ----- | --- | -------- | -------- | --------- | ------- | ------ | ---- | ------- | -------- | ------ | ------- | ------- |',
     legacyHeaders: [
-      '| Provider | Score | Type | On-Ramp | Off-Ramp | Coverage | Fee Model | Min Fee | Dev UX | Status | Founded | Funding | Best For |',
+      '| Provider | Score | Best For | Coverage | Fee Model | Min Fee | Dev UX | Type | On-Ramp | Off-Ramp | Status | Founded | Funding |',
     ],
     compute: computeRampScore,
     updateCells: (row, scoreInfo) => {

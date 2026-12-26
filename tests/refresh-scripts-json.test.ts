@@ -24,15 +24,15 @@ afterEach(() => {
 });
 
 const SOFTWARE_TABLE = `# x
-| Wallet | Score | Core | Rel/Mo | RPC | GitHub | Active | Chains | Devices | Testnets | License | API | Audits | Funding | Tx Sim | Scam | Account | ENS/Naming | HW | Best For | Rec |
+| Wallet | Score | Rec | Best For | Active | Chains | Devices | Core | RPC | License | API | Audits | Tx Sim | Account | Rel/Mo | Testnets | Scam | ENS/Naming | HW | Funding | GitHub |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| [**Gone**](https://x) | 1 | ✅ Full | 1 | ✅ Full | [repo](https://github.com/o/x) | ✅ Active | /chains/eth | 📱 | ✅ | ✅ MIT | ✅ Open | ✅ 2026 | 🟢 Self | ✅ | ✅ Full | EOA | Full | ✅ | test | 🟢 |
+| [**Gone**](https://x) | 1 | 🟢 | test | ✅ Active | /chains/eth | 📱 | ✅ Full | ✅ Full | ✅ MIT | ✅ Open | ✅ 2026 | ✅ | EOA | 1 | ✅ | ✅ Full | Full | ✅ | 🟢 Self | [repo](https://github.com/o/x) |
 `;
 
 const HARDWARE_TABLE = `# x
-| Wallet | Score | GitHub | Air-Gap | Open Source | Secure Elem | Display | Price | Conn | Activity | Founded | Funding | Rec |
+| Wallet | Score | Rec | Activity | Secure Elem | Air-Gap | Open Source | Display | Price | Conn | Founded | Funding | GitHub |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| [**GoneHW**](https://x) | 1 | [repo](https://github.com/o/x) | ✅ Full | ✅ Full | ✅ SE | LCD | ~$1 | QR | ✅ Active | 2020 | 🟢 Self | 🟢 |
+| [**GoneHW**](https://x) | 1 | 🟢 | ✅ Active | ✅ SE | ✅ Full | ✅ Full | LCD | ~$1 | QR | 2020 | 🟢 Self | [repo](https://github.com/o/x) |
 `;
 
 const FAKE_CURL = `#!/bin/sh
@@ -278,9 +278,9 @@ describe('refresh-hardware-wallet-data JSON output', () => {
     fs.copyFileSync(hardwareScript, path.join(dir, 'scripts', 'refresh-hardware-wallet-data.sh'));
     fs.copyFileSync(path.resolve(__dirname, '../scripts/lib/github-refresh.sh'), path.join(dir, 'scripts', 'lib', 'github-refresh.sh'));
     fs.writeFileSync(path.join(dir, 'data', 'tables', 'HARDWARE_WALLETS.md'), `# x
-| Wallet | Score | GitHub | Air-Gap | Open Source | Secure Elem | Display | Price | Conn | Activity | Founded | Funding | Rec |
+| Wallet | Score | Rec | Activity | Secure Elem | Air-Gap | Open Source | Display | Price | Conn | Founded | Funding | GitHub |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| [**Keystone 3 Pro**](https://keyst.one/) | 92 | [keystone3-firmware](https://github.com/KeystoneHQ/keystone3-firmware) | ✅ Full | ✅ Full | ✅ 3× SE | Touch Color | ~$149 | QR | ✅ Active | 2017 | 🟡 VC | 🟢 |
+| [**Keystone 3 Pro**](https://keyst.one/) | 92 | 🟢 | ✅ Active | ✅ 3× SE | ✅ Full | ✅ Full | Touch Color | ~$149 | QR | 2017 | 🟡 VC | [keystone3-firmware](https://github.com/KeystoneHQ/keystone3-firmware) |
 `);
     const bin = path.join(dir, 'bin');
     fs.mkdirSync(bin);
@@ -312,15 +312,15 @@ echo '{}'
 });
 
 const FAIL_SOFTWARE_TABLE = `# x
-| Wallet | Score | Core | Rel/Mo | RPC | GitHub | Active | Chains | Devices | Testnets | License | API | Audits | Funding | Tx Sim | Scam | Account | ENS/Naming | HW | Best For | Rec |
+| Wallet | Score | Rec | Best For | Active | Chains | Devices | Core | RPC | License | API | Audits | Tx Sim | Account | Rel/Mo | Testnets | Scam | ENS/Naming | HW | Funding | GitHub |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| [**Rabby**](https://rabby.io/) | 86 | ✅ | ~4 | ✅ | [Rabby](https://github.com/RabbyHub/Rabby) | ✅ | x | x | x | x | x | x | x | x | x | x | x | x | x | x |
+| [**Rabby**](https://rabby.io/) | 86 | x | x | ✅ | x | x | ✅ | ✅ | x | x | x | x | x | ~4 | x | x | x | x | x | [Rabby](https://github.com/RabbyHub/Rabby) |
 `;
 
 const FAIL_HARDWARE_TABLE = `# x
-| Wallet | Score | GitHub | Air-Gap | Open Source | Secure Elem | Display | Price | Conn | Activity | Founded | Funding | Rec |
+| Wallet | Score | Rec | Activity | Secure Elem | Air-Gap | Open Source | Display | Price | Conn | Founded | Funding | GitHub |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| [**Keystone 3 Pro**](https://keyst.one/) | 92 | [keystone3-firmware](https://github.com/KeystoneHQ/keystone3-firmware) | ✅ Full | ✅ Full | ✅ 3× SE | Touch Color | ~$149 | QR | ✅ Active | 2017 | 🟡 VC | 🟢 |
+| [**Keystone 3 Pro**](https://keyst.one/) | 92 | 🟢 | ✅ Active | ✅ 3× SE | ✅ Full | ✅ Full | Touch Color | ~$149 | QR | 2017 | 🟡 VC | [keystone3-firmware](https://github.com/KeystoneHQ/keystone3-firmware) |
 `;
 
 const FAILED_API = `#!/bin/sh

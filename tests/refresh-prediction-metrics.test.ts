@@ -9,10 +9,10 @@ const TABLE = [
   '',
   '> Facts were read on December 10, 2026.',
   '',
-  '| Venue | Type | Chain or region | Collateral | US access | Status |',
-  '|-------|------|-----|-----|-----|--------|',
-  '| [**Polymarket**](https://polymarket.com) | On-chain | Polygon | USDC | Barred | Live |',
-  '| [**Manifold**](https://manifold.markets) | Play-money | - | Mana | Unknown | Live |',
+  '| Venue | US access | Status | Type | Chain or region | Collateral |',
+  '|-------|----------|--------|------|-----------------|-----------|',
+  '| [**Polymarket**](https://polymarket.com) | Barred | Live | On-chain | Polygon | USDC |',
+  '| [**Manifold**](https://manifold.markets) | Unknown | Live | Play-money | - | Mana |',
   '',
 ].join('\n');
 
@@ -66,11 +66,11 @@ describe('refresh_prediction_metrics: patchTable', () => {
     const md = r.patchTable(TABLE, { Polymarket: polymarket }, '2026-12-18');
     const lines = md.split('\n');
     expect(lines.find((l: string) => l.startsWith('| Venue |'))).toBe(
-      '| Venue | Type | Chain or region | Collateral | US access | Status | 24h Vol | 30d Vol | All-time Vol | Listed | Latest raise |');
+      '| Venue | US access | Status | Type | Chain or region | Collateral | 24h Vol | 30d Vol | All-time Vol | Listed | Latest raise |');
     expect(lines.find((l: string) => l.startsWith('|---'))!.split('|').length).toBe(13);
     expect(lines.find((l: string) => l.includes('Polymarket'))).toBe(
-      '| [**Polymarket**](https://polymarket.com) | On-chain | Polygon | USDC | Barred | Live | ~$30.2M | ~$1.81B | ~$52.2B | 2021-10 | ~$600M Series D, ~$9B valuation (2026-03) |');
-    expect(lines.find((l: string) => l.includes('Manifold'))).toMatch(/\| Live \| - \| - \| - \| - \| - \|$/);
+      '| [**Polymarket**](https://polymarket.com) | Barred | Live | On-chain | Polygon | USDC | ~$30.2M | ~$1.81B | ~$52.2B | 2021-10 | ~$600M Series D, ~$9B valuation (2026-03) |');
+    expect(lines.find((l: string) => l.includes('Manifold'))).toMatch(/\| Mana \| - \| - \| - \| - \| - \|$/);
     expect(md).toMatch(/> Facts were read on December 10, 2026\.\n\n> \*\*Metrics:\*\*.* as of 2026-12-18\./);
   });
 
@@ -87,7 +87,7 @@ describe('refresh_prediction_metrics: patchTable', () => {
     const twice = r.patchTable(once, { Polymarket: { ...polymarket, vol24h: 5 } }, '2026-12-19');
     const header = (md: string) => md.split('\n').filter((l: string) => l.startsWith('| Venue |') || l.startsWith('|---'));
     expect(header(twice)).toEqual(header(once));
-    expect(twice).toContain('| Live | ~$5 | ~$1.81B |');
+    expect(twice).toContain('| USDC | ~$5 | ~$1.81B |');
     expect(twice.match(/\*\*Metrics:\*\*/g)).toHaveLength(1);
     expect(twice).toContain('as of 2026-12-19.');
   });

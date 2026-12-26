@@ -370,25 +370,25 @@ function run() {
   const softwareExpectedHeader = [
     'Wallet',
     'Score',
-    'Core',
-    'Rel/Mo',
-    'RPC',
-    'GitHub',
+    'Rec',
+    'Best For',
     'Active',
     'Chains',
     'Devices',
-    'Testnets',
+    'Core',
+    'RPC',
     'License',
-    'API',        // NEW: API openness column
+    'API',
     'Audits',
-    'Funding',
     'Tx Sim',
-    'Scam',
     'Account',
+    'Rel/Mo',
+    'Testnets',
+    'Scam',
     'ENS/Naming',
     'HW',
-    'Best For',
-    'Rec',
+    'Funding',
+    'GitHub',
   ];
   const softwareScoreInfos = softwareRows.map((row) => computeSoftwareScore(rowByHeader(softwareTable.header, row)));
   const softwareExpectedRecommendations = assignRecommendationBands('software', softwareScoreInfos).recommendations;
@@ -442,17 +442,17 @@ function run() {
   const hardwareExpectedHeader = [
     'Wallet',
     'Score',
-    'GitHub',
+    'Rec',
+    'Activity',
+    'Secure Elem',
     'Air-Gap',
     'Open Source',
-    'Secure Elem',
     'Display',
     'Price',
     'Conn',
-    'Activity',
     'Founded',
     'Funding',
-    'Rec',
+    'GitHub',
   ];
   const hardwareScoreInfos = hardwareRows.map((row) => computeHardwareScore(rowByHeader(hardwareTable.header, row)));
   const hardwareExpectedRecommendations = assignRecommendationBands('hardware', hardwareScoreInfos).recommendations;
@@ -674,17 +674,17 @@ function run() {
   const cardsExpectedHeader = [
     'Card',
     'Score',
-    'Type',
-    'Custody',    // Custody column added Jan 2026
-    'Biz',
+    'Rec',
+    'Best For',
+    'Status',
     'Region',
+    'Type',
+    'Custody',
     'Cash Back',
-    'Annual Fee',
     'FX Fee',
     'Rewards',
-    'Status',
-    'Best For',
-    'Rec',
+    'Annual Fee',
+    'Biz',
   ];
   // Closed-signup cards leave the band pool (data/card-lifecycle.json); after a cutoff the table must be regenerated.
   const cardLifecycle = validateLifecycle(JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'data', 'card-lifecycle.json'), 'utf8')));
@@ -771,18 +771,18 @@ function run() {
   const rampsExpectedHeader = [
     'Provider',
     'Score',
-    'Type',
-    'On-Ramp',
-    'Off-Ramp',
+    'Rec',
+    'Best For',
     'Coverage',
     'Fee Model',
     'Min Fee',
     'Dev UX',
+    'Type',
+    'On-Ramp',
+    'Off-Ramp',
     'Status',
     'Founded',
     'Funding',
-    'Best For',
-    'Rec',
   ];
   const rampsScoreInfos = rampsRows.map((row) => computeRampScore(rowByHeader(rampsTable.header, row)));
   const rampsExpectedRecommendations = assignRecommendationBands('ramps', rampsScoreInfos).recommendations;
