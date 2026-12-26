@@ -43,11 +43,13 @@ describe('hardware wallet companies', () => {
       .filter((line) => line.startsWith('| **'))
       .map((line) => {
         const cells = line.split('|').slice(1, -1).map((cell) => cell.trim());
+        const header = ['Company', 'Aggregated Score', 'Wallet Count', 'Wallets'];
+        const row = Object.fromEntries(header.map((name, index) => [name, cells[index]]));
         return {
-          name: cells[0].replace(/\*\*/g, ''),
-          score: cells[1],
-          count: Number(cells[2]),
-          wallets: cells[3].split(',').map((wallet) => wallet.trim()),
+          name: row.Company.replace(/\*\*/g, ''),
+          score: row['Aggregated Score'],
+          count: Number(row['Wallet Count']),
+          wallets: row.Wallets.split(',').map((wallet) => wallet.trim()),
         };
       });
 

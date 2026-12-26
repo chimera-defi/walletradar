@@ -14,7 +14,7 @@ const {
   recommendationEmoji,
 } = require('../frontend/src/lib/scoring.js');
 
-const { splitRow: parseRow, isSeparatorLine, tableEnd } = require('../frontend/src/lib/table-parse.js');
+const { splitRow: parseRow, isSeparatorLine, tableEnd, rowByHeader, cellsByHeader } = require('../frontend/src/lib/table-parse.js');
 
 const { prepareCardRow, validateLifecycle } = require('../frontend/src/lib/card-lifecycle.js');
 
@@ -25,57 +25,59 @@ const TABLE_CONFIGS = [
   {
     label: 'software',
     file: path.join(TABLES, 'SOFTWARE_WALLETS.md'),
+    nameHeader: 'Wallet',
     header: '| Wallet | Score | Core | Rel/Mo | RPC | GitHub | Active | Chains | Devices | Testnets | License | API | Audits | Funding | Tx Sim | Scam | Account | ENS/Naming | HW | Best For | Rec |',
     compute: computeSoftwareScore,
-    updateCells: (cells, scoreInfo) => {
-      cells[1] = String(scoreInfo.score);
-      cells[20] = recommendationEmoji(scoreInfo.recommendation);
-      return cells;
+    updateCells: (row, scoreInfo) => {
+      row['Score'] = String(scoreInfo.score);
+      row['Rec'] = recommendationEmoji(scoreInfo.recommendation);
+      return row;
     },
   },
   {
     label: 'hardware',
     file: path.join(TABLES, 'HARDWARE_WALLETS.md'),
+    nameHeader: 'Wallet',
     header: '| Wallet | Score | GitHub | Air-Gap | Open Source | Secure Elem | Display | Price | Conn | Activity | Founded | Funding | Rec |',
     compute: computeHardwareScore,
-    updateCells: (cells, scoreInfo) => {
-      cells[1] = String(scoreInfo.score);
-      cells[12] = recommendationEmoji(scoreInfo.recommendation);
-      return cells;
+    updateCells: (row, scoreInfo) => {
+      row['Score'] = String(scoreInfo.score);
+      row['Rec'] = recommendationEmoji(scoreInfo.recommendation);
+      return row;
     },
   },
   {
     label: 'cards',
     file: path.join(TABLES, 'CRYPTO_CARDS.md'),
+    nameHeader: 'Card',
     // Lifecycle (data/card-lifecycle.json): closed-signup cards leave the band pool; after the cutoff the row becomes discontinued.
-    prepare: (cells, { asOf }) => prepareCardRow(cells, asOf, loadLifecycle()),
+    prepare: (row, { asOf }) => prepareCardRow(row, asOf, loadLifecycle()),
     header: '| Card | Score | Type | Custody | Biz | Region | Cash Back | Annual Fee | FX Fee | Rewards | Status | Best For | Rec |',
     separator: '| ---- | ----- | ---- | ------- | --- | ------ | --------- | ---------- | ------ | ------- | ------ | -------- | --- |',
     legacyHeaders: [
       '| Card | Score | Type | Custody | Biz | Region | Cash Back | Annual Fee | FX Fee | Rewards | Status | Best For |',
     ],
     compute: computeCardScore,
-    updateCells: (cells, scoreInfo) => {
-      while (cells.length < 13) cells.push('');
-      cells[1] = String(scoreInfo.score);
-      cells[12] = recommendationEmoji(scoreInfo.recommendation);
-      return cells;
+    updateCells: (row, scoreInfo) => {
+      row['Score'] = String(scoreInfo.score);
+      row['Rec'] = recommendationEmoji(scoreInfo.recommendation);
+      return row;
     },
   },
   {
     label: 'ramps',
     file: path.join(TABLES, 'RAMPS.md'),
+    nameHeader: 'Provider',
     header: '| Provider | Score | Type | On-Ramp | Off-Ramp | Coverage | Fee Model | Min Fee | Dev UX | Status | Founded | Funding | Best For | Rec |',
     separator: '| -------- | ----- | ---- | ------- | -------- | -------- | --------- | ------- | ------ | ------ | ------- | ------- | -------- | --- |',
     legacyHeaders: [
       '| Provider | Score | Type | On-Ramp | Off-Ramp | Coverage | Fee Model | Min Fee | Dev UX | Status | Founded | Funding | Best For |',
     ],
     compute: computeRampScore,
-    updateCells: (cells, scoreInfo) => {
-      while (cells.length < 14) cells.push('');
-      cells[1] = String(scoreInfo.score);
-      cells[13] = recommendationEmoji(scoreInfo.recommendation);
-      return cells;
+    updateCells: (row, scoreInfo) => {
+      row['Score'] = String(scoreInfo.score);
+      row['Rec'] = recommendationEmoji(scoreInfo.recommendation);
+      return row;
     },
   },
 ];
@@ -89,7 +91,7 @@ const DETAIL_SNAPSHOT_CONFIGS = {
       const topRows = rows.slice(0, 5);
       const summary = joinSummaryItems(
         topRows.slice(0, 4).map((row) => (
-          `${extractName(row.cells[0])} (${row.score}, ${row.cells[19]}, ${recommendationEmoji(row.scoreInfo.recommendation)})`
+          `${row.name} (${row.score}, ${row.row['Best For']}, ${recommendationEmoji(row.scoreInfo.recommendation)})`
         ))
       );
 
@@ -101,7 +103,7 @@ const DETAIL_SNAPSHOT_CONFIGS = {
         '| Rank | Wallet | Score | Best For | Rec |',
         '| ---- | ------ | ----- | -------- | --- |',
         ...topRows.map((row, index) => (
-          `| ${index + 1} | **${extractName(row.cells[0])}** | ${row.score} | ${row.cells[19]} | ${recommendationEmoji(row.scoreInfo.recommendation)} |`
+          `| ${index + 1} | **${row.name}** | ${row.score} | ${row.row['Best For']} | ${recommendationEmoji(row.scoreInfo.recommendation)} |`
         )),
         this.endMarker,
       ].join('\n');
@@ -115,7 +117,7 @@ const DETAIL_SNAPSHOT_CONFIGS = {
       const topRows = rows.slice(0, 5);
       const summary = joinSummaryItems(
         topRows.slice(0, 4).map((row) => (
-          `${extractName(row.cells[0])} (${row.score}, ${row.cells[9]}, ${recommendationEmoji(row.scoreInfo.recommendation)})`
+          `${row.name} (${row.score}, ${row.row['Activity']}, ${recommendationEmoji(row.scoreInfo.recommendation)})`
         ))
       );
 
@@ -127,7 +129,7 @@ const DETAIL_SNAPSHOT_CONFIGS = {
         '| Rank | Wallet | Score | Activity | Rec |',
         '| ---- | ------ | ----- | -------- | --- |',
         ...topRows.map((row, index) => (
-          `| ${index + 1} | **${extractName(row.cells[0])}** | ${row.score} | ${row.cells[9]} | ${recommendationEmoji(row.scoreInfo.recommendation)} |`
+          `| ${index + 1} | **${row.name}** | ${row.score} | ${row.row['Activity']} | ${recommendationEmoji(row.scoreInfo.recommendation)} |`
         )),
         this.endMarker,
       ].join('\n');
@@ -141,7 +143,7 @@ const DETAIL_SNAPSHOT_CONFIGS = {
       const topRows = rows.slice(0, 5);
       const summary = joinSummaryItems(
         topRows.slice(0, 4).map((row) => (
-          `${extractName(row.cells[0])} (${row.score}, ${row.cells[11]}, ${recommendationEmoji(row.scoreInfo.recommendation)})`
+          `${row.name} (${row.score}, ${row.row['Best For']}, ${recommendationEmoji(row.scoreInfo.recommendation)})`
         ))
       );
 
@@ -153,7 +155,7 @@ const DETAIL_SNAPSHOT_CONFIGS = {
         '| Rank | Card | Score | Best For | Rec |',
         '| ---- | ---- | ----- | -------- | --- |',
         ...topRows.map((row, index) => (
-          `| ${index + 1} | **${extractName(row.cells[0])}** | ${row.score} | ${row.cells[11]} | ${recommendationEmoji(row.scoreInfo.recommendation)} |`
+          `| ${index + 1} | **${row.name}** | ${row.score} | ${row.row['Best For']} | ${recommendationEmoji(row.scoreInfo.recommendation)} |`
         )),
         this.endMarker,
       ].join('\n');
@@ -167,7 +169,7 @@ const DETAIL_SNAPSHOT_CONFIGS = {
       const topRows = rows.slice(0, 5);
       const summary = joinSummaryItems(
         topRows.slice(0, 4).map((row) => (
-          `${extractName(row.cells[0])} (${row.score}, ${row.cells[12]}, ${recommendationEmoji(row.scoreInfo.recommendation)})`
+          `${row.name} (${row.score}, ${row.row['Best For']}, ${recommendationEmoji(row.scoreInfo.recommendation)})`
         ))
       );
 
@@ -179,7 +181,7 @@ const DETAIL_SNAPSHOT_CONFIGS = {
         '| Rank | Provider | Score | Best For | Rec |',
         '| ---- | -------- | ----- | -------- | --- |',
         ...topRows.map((row, index) => (
-          `| ${index + 1} | **${extractName(row.cells[0])}** | ${row.score} | ${row.cells[12]} | ${recommendationEmoji(row.scoreInfo.recommendation)} |`
+          `| ${index + 1} | **${row.name}** | ${row.score} | ${row.row['Best For']} | ${recommendationEmoji(row.scoreInfo.recommendation)} |`
         )),
         this.endMarker,
       ].join('\n');
@@ -301,7 +303,11 @@ function processTable(config, { write = false, asOf = new Date() } = {}) {
     throw new Error(`Could not find table separator for ${config.label}: ${config.file}`);
   }
   const endIndex = tableEnd(lines, headerIndex);
-  const expectedColumns = parseRow(lines[headerIndex]).length;
+  const sourceHeader = parseRow(lines[headerIndex]);
+  const outputHeader = parseRow(config.header);
+  const nameHeader = config.nameHeader || sourceHeader.find((name) => ['Wallet', 'Card', 'Provider', 'Venue'].includes(name));
+  if (!nameHeader) throw new Error(`${config.file}: no name column in header`);
+  const expectedColumns = sourceHeader.length;
 
   const bodyLines = lines.slice(headerIndex + 2, endIndex).filter((line) => line.trim().startsWith('|') && !isSeparatorLine(line));
   if (bodyLines.length === 0) {
@@ -314,16 +320,17 @@ function processTable(config, { write = false, asOf = new Date() } = {}) {
     if (parsedCells.length !== expectedColumns) {
       throw new Error(`${config.file}: row has ${parsedCells.length} columns, expected ${expectedColumns}: ${line}`);
     }
-    const prepared = config.prepare ? config.prepare(parsedCells, { asOf }) : { cells: parsedCells, signals: {} };
-    const originalCells = prepared.cells;
-    const computed = config.compute(originalCells);
+    const row = rowByHeader(sourceHeader, parsedCells);
+    const prepared = config.prepare ? config.prepare(row, { asOf }) : { row, signals: {} };
+    const originalRow = prepared.row;
+    const computed = config.compute(originalRow);
     const scoreInfo = { ...computed, signals: { ...computed.signals, ...prepared.signals } };
     return {
       sourceLine: line,
-      originalCells,
+      originalRow,
       scoreInfo,
       score: scoreInfo.score,
-      name: extractName(originalCells[0]),
+      name: extractName(originalRow[nameHeader]),
     };
   }));
 
@@ -338,12 +345,14 @@ function processTable(config, { write = false, asOf = new Date() } = {}) {
         ...row.scoreInfo,
         recommendation: recommendations[index] || row.scoreInfo.recommendation,
       };
-      const nextCells = config.updateCells([...row.originalCells], scoreInfo);
+      const nextRow = config.updateCells({ ...row.originalRow }, scoreInfo);
+      const nextCells = cellsByHeader(outputHeader, nextRow);
       return {
         line: formatRow(nextCells),
         score: scoreInfo.score,
-        name: extractName(nextCells[0]),
+        name: extractName(nextRow[nameHeader]),
         changed: row.sourceLine.trim() !== formatRow(nextCells).trim(),
+        row: nextRow,
         cells: nextCells,
         scoreInfo,
       };

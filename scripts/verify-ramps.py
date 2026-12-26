@@ -306,20 +306,20 @@ def load_casp_index(url: str = ESMA_CASP_URL, timeout: int = 30) -> dict[str, li
 
 def parse_ramps_table(md_text: str) -> list[tuple[str, str]]:
     rows = []
-    in_table = False
+    header: list[str] | None = None
     for line in md_text.splitlines():
         if line.startswith("| Provider |"):
-            in_table = True
+            header = [p.strip() for p in line.strip("|").split("|")]
             continue
-        if in_table and line.startswith("|---"):
-            continue
-        if in_table:
+        if header is not None:
             if not line.startswith("|"):
                 break
-            parts = [p.strip() for p in line.strip("|").split("|")]
-            if not parts or len(parts) < 1:
+            if line.startswith("|---"):
                 continue
-            provider_cell = parts[0]
+            parts = [p.strip() for p in line.strip("|").split("|")]
+            if len(parts) != len(header) or "Provider" not in header:
+                continue
+            provider_cell = parts[header.index("Provider")]
             match = re.search(r"\*\*(.+?)\*\*", provider_cell)
             name = match.group(1).strip() if match else provider_cell
             url_match = re.search(r"\((https?://[^)]+)\)", provider_cell)

@@ -11,7 +11,7 @@
 const { createCanvas, loadImage } = require('canvas');
 const fs = require('fs');
 const path = require('path');
-const { splitRow, parseTable, stripMarkdown } = require('../src/lib/table-parse.js');
+const { parseTable, stripMarkdown, rowByHeader } = require('../src/lib/table-parse.js');
 
 const BRAND_NAME = process.env.NEXT_PUBLIC_BRAND_NAME || 'Wallet Radar';
 const BRAND_BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || 'https://walletradar.org';
@@ -60,15 +60,17 @@ const ROOT_DIR = path.join(__dirname, '../..');
 const TABLES_DIR = path.join(ROOT_DIR, 'data', 'tables');
 
 /** First pipe table of a data/tables markdown file -> [{ ...cells by header, _struck }] */
-function loadTable(file) {
+function loadTable(file, nameKey) {
   const lines = fs.readFileSync(path.join(TABLES_DIR, file), 'utf8').split('\n');
   const start = lines.findIndex((l) => l.startsWith('| ') && l.includes('Score'));
   if (start < 0) throw new Error(`No table with a Score column in ${file}`);
   const { header: headers, rows: raws } = parseTable(lines, start);
+  const nameIndex = headers.indexOf(nameKey);
+  if (nameIndex === -1) throw new Error(`No "${nameKey}" column in ${file}`);
   const rows = [];
   for (const raw of raws) {
     if (raw.length !== headers.length) continue;
-    const row = { _struck: raw[0].includes('~~') };
+    const row = { _struck: raw[nameIndex].includes('~~') };
     headers.forEach((h, idx) => { row[h] = stripMarkdown(raw[idx]); });
     row.score = parseInt(row.Score, 10);
     rows.push(row);
@@ -78,7 +80,7 @@ function loadTable(file) {
 
 /** Active rows (not struck through), best score first. Ties keep table order. */
 function ranked(file, nameKey) {
-  return loadTable(file)
+  return loadTable(file, nameKey)
     .filter((r) => !r._struck && Number.isFinite(r.score))
     .map((r, i) => ({ r, i }))
     .sort((x, y) => y.r.score - x.r.score || x.i - y.i)
@@ -183,13 +185,12 @@ const STATUS_COLORS = {
   '🟢': '#22c55e', '✅': '#22c55e', '🟡': '#eab308', '⚠️': '#eab308', '🔴': '#f87171', '❌': '#f87171', '⚪': '#e2e8f0',
 };
 
+const NAME_HEADERS = new Set(['Wallet', 'Card', 'Provider', 'Venue']);
+
 function drawTable(ctx, headers, data, startY) {
   const startX = 50;
   const rowHeight = 50;
-  const colWidths = headers.map((_, i) => {
-    if (i === 0) return 220; // Name column
-    return 140; // Other columns
-  });
+  const colWidths = headers.map((header) => (NAME_HEADERS.has(header) ? 220 : 140));
   
   // Table background
   const tableWidth = colWidths.reduce((a, b) => a + b, 0);
@@ -227,9 +228,10 @@ function drawTable(ctx, headers, data, startY) {
     const y = startY + 70 + rowIndex * rowHeight;
     x = startX;
     
-    Object.values(row).forEach((value, colIndex) => {
+    headers.forEach((header, colIndex) => {
+      const value = row[header];
       // Special styling for score column
-      if (colIndex === 1 && typeof value === 'number') {
+      if (header === 'Score' && typeof value === 'number') {
         // Score with color coding
         if (value >= 90) {
           ctx.fillStyle = COLORS.accent;
@@ -241,7 +243,7 @@ function drawTable(ctx, headers, data, startY) {
           ctx.fillStyle = '#f87171'; // Red
         }
         ctx.font = 'bold 18px Arial, sans-serif';
-      } else if (colIndex === 0) {
+      } else if (NAME_HEADERS.has(header)) {
         ctx.fillStyle = COLORS.text;
         ctx.font = 'bold 18px Arial, sans-serif';
       } else {
@@ -249,7 +251,7 @@ function drawTable(ctx, headers, data, startY) {
         ctx.font = '16px Arial, sans-serif';
       }
       
-      if (headers[colIndex] === 'Status') {
+      if (header === 'Status') {
         const dot = STATUS_COLORS[String(value).trim()];
         if (dot) {
           ctx.fillStyle = dot;
@@ -318,7 +320,10 @@ function generateSoftwareWalletsImage() {
   
   // Table
   const headers = ['Wallet', 'Score', 'License', 'Funding', 'Status'];
-  drawTable(ctx, headers, WALLET_DATA.software, 230);
+  const data = WALLET_DATA.software.map((r) => ({
+    Wallet: r.name, Score: r.score, License: r.license, Funding: r.funding, Status: r.status,
+  }));
+  drawTable(ctx, headers, data, 230);
   
   // Footer
   drawFooter(ctx, [
@@ -348,7 +353,10 @@ function generateHardwareWalletsImage() {
   
   // Table
   const headers = ['Wallet', 'Score', 'Price', 'Security', 'Status'];
-  drawTable(ctx, headers, WALLET_DATA.hardware, 230);
+  const data = WALLET_DATA.hardware.map((r) => ({
+    Wallet: r.name, Score: r.score, Price: r.price, Security: r.security, Status: r.status,
+  }));
+  drawTable(ctx, headers, data, 230);
   
   // Footer
   drawFooter(ctx, [
@@ -378,7 +386,10 @@ function generateCryptoCardsImage() {
   
   // Table
   const headers = ['Card', 'Score', 'Cashback', 'Type', 'Region', 'Status'];
-  drawTable(ctx, headers, WALLET_DATA.cards, 230);
+  const data = WALLET_DATA.cards.map((r) => ({
+    Card: r.name, Score: r.score, Cashback: r.cashback, Type: r.type, Region: r.region, Status: r.status,
+  }));
+  drawTable(ctx, headers, data, 230);
   
   // Footer
   drawFooter(ctx, [
@@ -464,13 +475,13 @@ function generateRampsImage() {
   
   // Table
   const headers = ['Provider', 'Score', 'Type', 'Coverage', 'Dev UX'];
-  const rampTableData = WALLET_DATA.ramps.map(r => [
-    r.name,
-    r.score.toString(),
-    r.type,
-    r.coverage,
-    r.devUx,
-  ]);
+  const rampTableData = WALLET_DATA.ramps.map(r => ({
+    Provider: r.name,
+    Score: r.score.toString(),
+    Type: r.type,
+    Coverage: r.coverage,
+    'Dev UX': r.devUx,
+  }));
   drawTable(ctx, headers, rampTableData, 230);
   
   // Footer
@@ -501,13 +512,13 @@ function generateQRPaymentsImage() {
 
   // Table
   const headers = ['Provider', 'Score', 'Type', 'Fee', 'Dev UX'];
-  const qrTableData = WALLET_DATA.qrPayments.map(p => [
-    p.name,
-    p.score.toString(),
-    p.type,
-    p.feeModel,
-    p.devUx,
-  ]);
+  const qrTableData = WALLET_DATA.qrPayments.map(p => ({
+    Provider: p.name,
+    Score: p.score.toString(),
+    Type: p.type,
+    Fee: p.feeModel,
+    'Dev UX': p.devUx,
+  }));
   drawTable(ctx, headers, qrTableData, 230);
 
   // Footer
@@ -637,10 +648,13 @@ function generateExploreImage() {
 function generateHowItWorksImage() {
   const { computeSoftwareScore } = require('../src/lib/scoring.js');
   const tablePath = path.join(__dirname, '../../data/tables/SOFTWARE_WALLETS.md');
-  const row = fs.readFileSync(tablePath, 'utf8').split('\n').find((line) => line.includes('**Rabby**'));
-  if (!row) throw new Error('Rabby row not found in SOFTWARE_WALLETS.md');
-  const cells = splitRow(row);
-  const info = computeSoftwareScore(cells);
+  const lines = fs.readFileSync(tablePath, 'utf8').split('\n');
+  const start = lines.findIndex((line) => line.startsWith('| Wallet |'));
+  if (start === -1) throw new Error('Software wallet table not found in SOFTWARE_WALLETS.md');
+  const { header, rows } = parseTable(lines, start);
+  const cells = rows.find((row) => row.some((cell) => cell.includes('**Rabby**')));
+  if (!cells) throw new Error('Rabby row not found in SOFTWARE_WALLETS.md');
+  const info = computeSoftwareScore(rowByHeader(header, cells));
 
   const canvas = createCanvas(WIDTH, HEIGHT);
   const ctx = canvas.getContext('2d');
@@ -738,10 +752,10 @@ function generatePredictionMarketsImage() {
   ctx.font = '20px Arial, sans-serif';
   ctx.fillText('Compare type, collateral, access and status', 50, 195);
   drawTable(ctx, ['Venue', 'Type', 'Chain'], [
-    ['Polymarket', 'On-chain order book', 'Polygon'],
-    ['Kalshi', 'Exchange', 'US'],
-    ['Manifold', 'Play-money', 'n/a'],
-    ['Limitless', 'On-chain', 'Base'],
+    { Venue: 'Polymarket', Type: 'On-chain order book', Chain: 'Polygon' },
+    { Venue: 'Kalshi', Type: 'Exchange', Chain: 'US' },
+    { Venue: 'Manifold', Type: 'Play-money', Chain: 'n/a' },
+    { Venue: 'Limitless', Type: 'On-chain', Chain: 'Base' },
   ], 230);
   drawFooter(ctx, [{ value: '8', label: 'Venues' }, { value: 'Unscored', label: 'Comparison' }]);
   return canvas;

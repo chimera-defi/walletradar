@@ -4,6 +4,7 @@ import path from 'path';
 import type { CardAttributes, CryptoCard, HardwareWallet, JurisdictionStatus, QRPayment, Ramp, SoftwareWallet, SourcedAttribute, WalletAttributes, WalletData } from '@/types/wallets';
 import scoring from '@/lib/scoring';
 import cardLifecycle from '@/lib/card-lifecycle';
+import { rowByHeader } from '@/lib/table-parse';
 
 const {
   computeSoftwareScore,
@@ -247,13 +248,14 @@ export function parseMarkdownTable(content: string): string[][] {
   return rows;
 }
 
-function loadTableDataRows(fileName: string, notFoundLabel: string): string[][] {
+function loadTableDataRows(fileName: string, notFoundLabel: string): Record<string, string>[] {
   const filePath = path.join(TABLES_DIR, fileName);
   if (!fs.existsSync(filePath)) {
     console.error(`${notFoundLabel} file not found:`, filePath);
     return [];
   }
-  return parseMarkdownTable(fs.readFileSync(filePath, 'utf-8')).slice(1);
+  const [header = [], ...rows] = parseMarkdownTable(fs.readFileSync(filePath, 'utf-8'));
+  return rows.map((cells) => rowByHeader(header, cells));
 }
 
 function parseLinkedName(cell: string | undefined): { name: string; url: string | null } {
@@ -363,44 +365,41 @@ function finalizeProducts<T extends { name: string; score: number; id: string; r
 export function parseSoftwareWallets(): SoftwareWallet[] {
   const dataRows = loadTableDataRows('SOFTWARE_WALLETS.md', 'Software wallet');
 
-  const parsed = dataRows.map(cells => {
-    const { name } = parseLinkedName(cells[0]);
+  const parsed = dataRows.map(row => {
+    const { name } = parseLinkedName(row['Wallet']);
 
-    const license = parseLicense(cells[10] || '');
-    const funding = parseFunding(cells[13] || '');
-    const scoreInfo = computeSoftwareScore(cells);
+    const license = parseLicense(row['License'] || '');
+    const funding = parseFunding(row['Funding'] || '');
+    const scoreInfo = computeSoftwareScore(row);
 
-    // 0=Wallet, 1=Score, 2=Core, 3=Rel/Mo, 4=RPC, 5=GitHub, 6=Active,
-    // 7=Chains, 8=Devices, 9=Testnets, 10=License, 11=API, 12=Audits,
-    // 13=Funding, 14=TxSim, 15=Scam, 16=Account, 17=ENS, 18=HW, 19=BestFor, 20=Rec
     const wallet: SoftwareWallet = {
       id: cardLifecycle.slug(name),
       name,
-      partialData: /\(partial data\)/i.test(cells[0] || '') || undefined,
+      partialData: /\(partial data\)/i.test(row['Wallet'] || '') || undefined,
       attributes: walletAttributesFor(name),
       score: scoreInfo.score,
       methodologyVersion: scoreInfo.methodologyVersion,
       scoreBreakdown: scoreInfo.breakdown,
-      core: parsePartial(cells[2] || '') as 'full' | 'partial' | 'none',
-      releasesPerMonth: parseReleasesPerMonth(cells[3] || ''),
-      rpc: parsePartial(cells[4] || '') as 'full' | 'partial' | 'none',
-      github: extractGitHubUrl(cells[5] || ''),
-      active: parseStatus(cells[6] || ''),
-      chains: parseSupportedChains(cells[7] || ''),
-      devices: parseDevices(cells[8] || ''),
-      testnets: parseBoolean(cells[9] || ''),
+      core: parsePartial(row['Core'] || '') as 'full' | 'partial' | 'none',
+      releasesPerMonth: parseReleasesPerMonth(row['Rel/Mo'] || ''),
+      rpc: parsePartial(row['RPC'] || '') as 'full' | 'partial' | 'none',
+      github: extractGitHubUrl(row['GitHub'] || ''),
+      active: parseStatus(row['Active'] || ''),
+      chains: parseSupportedChains(row['Chains'] || ''),
+      devices: parseDevices(row['Devices'] || ''),
+      testnets: parseBoolean(row['Testnets'] || ''),
       license: license.status,
       licenseType: license.type,
-      apiOpenness: parseApiOpenness(cells[11] || ''),
-      audits: parseAudits(cells[12] || ''),
+      apiOpenness: parseApiOpenness(row['API'] || ''),
+      audits: parseAudits(row['Audits'] || ''),
       funding: funding.status,
       fundingSource: funding.source,
-      txSimulation: parseBoolean(cells[14] || ''),
-      scamAlerts: parsePartial(cells[15] || '') as 'full' | 'partial' | 'none',
-      accountTypes: parseAccountTypes(cells[16] || ''),
-      ensNaming: parseEnsNaming(cells[17] || ''),
-      hardwareSupport: parseBoolean(cells[18] || ''),
-      bestFor: cells[19]?.replace(/[~*]/g, '').trim() || '',
+      txSimulation: parseBoolean(row['Tx Sim'] || ''),
+      scamAlerts: parsePartial(row['Scam'] || '') as 'full' | 'partial' | 'none',
+      accountTypes: parseAccountTypes(row['Account'] || ''),
+      ensNaming: parseEnsNaming(row['ENS/Naming'] || ''),
+      hardwareSupport: parseBoolean(row['HW'] || ''),
+      bestFor: row['Best For']?.replace(/[~*]/g, '').trim() || '',
       recommendation: scoreInfo.recommendation,
       type: 'software' as const,
     };
@@ -415,37 +414,34 @@ export function parseHardwareWallets(): HardwareWallet[] {
 
   const dataRows = loadTableDataRows('HARDWARE_WALLETS.md', 'Hardware wallet');
 
-  const parsed = dataRows.map(cells => {
-    const { name, url } = parseLinkedName(cells[0]);
+  const parsed = dataRows.map(row => {
+    const { name, url } = parseLinkedName(row['Wallet']);
 
-    // Table columns (HARDWARE_WALLETS.md):
-    // Wallet(0) Score(1) GitHub(2) Air-Gap(3) Open Source(4) Secure Elem(5)
-    // Display(6) Price(7) Conn(8) Activity(9) Founded(10) Funding(11) Rec(12)
-    const price = parsePrice(cells[7] || '');
+    const price = parsePrice(row['Price'] || '');
     const priceLastChecked = pricing[name]?.last_checked ?? null;
-    const foundedYear = parseInt(cells[10] || '', 10);
-    const funding = parseFunding(cells[11] || '');
-    const scoreInfo = computeHardwareScore(cells);
+    const foundedYear = parseInt(row['Founded'] || '', 10);
+    const funding = parseFunding(row['Funding'] || '');
+    const scoreInfo = computeHardwareScore(row);
 
     const wallet: HardwareWallet = {
       id: cardLifecycle.slug(name),
       name,
-      partialData: /\(partial data\)/i.test(cells[0] || '') || undefined,
+      partialData: /\(partial data\)/i.test(row['Wallet'] || '') || undefined,
       score: scoreInfo.score,
       methodologyVersion: scoreInfo.methodologyVersion,
       scoreBreakdown: scoreInfo.breakdown,
-      github: extractGitHubUrl(cells[2] || ''),
-      airGap: parseBoolean(cells[3] || ''),
-      openSource: parseClosedPartialFull(cells[4] || ''),
-      secureElement: parseBoolean(cells[5] || ''),
-      secureElementType: cells[5]?.includes('✅') ? cells[5].replace(/✅\s*/, '').trim() || null : null,
-      display: cells[6]?.trim() || 'Unknown',
+      github: extractGitHubUrl(row['GitHub'] || ''),
+      airGap: parseBoolean(row['Air-Gap'] || ''),
+      openSource: parseClosedPartialFull(row['Open Source'] || ''),
+      secureElement: parseBoolean(row['Secure Elem'] || ''),
+      secureElementType: row['Secure Elem']?.includes('✅') ? row['Secure Elem'].replace(/✅\s*/, '').trim() || null : null,
+      display: row['Display']?.trim() || 'Unknown',
       price: price.value,
       priceEur: price.euro,
       priceText: price.text,
       priceLastChecked,
-      connectivity: parseConnectivity(cells[8] || ''),
-      active: parseStatus(cells[9] || ''),
+      connectivity: parseConnectivity(row['Conn'] || ''),
+      active: parseStatus(row['Activity'] || ''),
       foundedYear: Number.isFinite(foundedYear) ? foundedYear : null,
       funding: funding.status,
       fundingSource: funding.source,
@@ -496,19 +492,17 @@ function usAvailabilityFor(id: string, name: string): JurisdictionStatus {
 export function parseCryptoCards(asOf: Date = process.env.CARD_AS_OF ? new Date(process.env.CARD_AS_OF) : new Date()): CryptoCard[] {
   const dataRows = loadTableDataRows('CRYPTO_CARDS.md', 'Crypto card');
 
-  // Card(0) Score(1) Type(2) Custody(3) Biz(4) Region(5) CashBack(6)
-  // AnnualFee(7) FxFee(8) Rewards(9) Status(10) BestFor(11) Rec(12)
   const lifecycleData = loadCardLifecycle();
-  const parsed = dataRows.map(rawCells => {
-    const prepared = cardLifecycle.prepareCardRow(rawCells, asOf, lifecycleData);
-    const cells = prepared.cells;
-    const { name, url: cardUrl } = parseLinkedName(cells[0]);
-    const scoreInfo = computeCardScore(cells);
+  const parsed = dataRows.map(rawRow => {
+    const prepared = cardLifecycle.prepareCardRow(rawRow, asOf, lifecycleData);
+    const row = prepared.row;
+    const { name, url: cardUrl } = parseLinkedName(row['Card']);
+    const scoreInfo = computeCardScore(row);
     scoreInfo.signals = { ...scoreInfo.signals, ...prepared.signals };
 
     const cardId = cardLifecycle.slug(name);
     const usAvailability = usAvailabilityFor(cardId, name);
-    const region = parseRegion(cells[5] || '');
+    const region = parseRegion(row['Region'] || '');
     const regionCodes = usAvailability === 'supported'
       ? (region.codes.includes('US') ? region.codes : [...region.codes, 'US'])
       : region.codes.filter(code => code !== 'US');
@@ -520,23 +514,23 @@ export function parseCryptoCards(asOf: Date = process.env.CARD_AS_OF ? new Date(
       score: scoreInfo.score,
       methodologyVersion: scoreInfo.methodologyVersion,
       scoreBreakdown: scoreInfo.breakdown,
-      cardType: parseCardType(cells[2] || ''),
-      custody: parseCustodyType(cells[3] || ''),
-      businessSupport: parseBusinessSupport(cells[4] || ''),
+      cardType: parseCardType(row['Type'] || ''),
+      custody: parseCustodyType(row['Custody'] || ''),
+      businessSupport: parseBusinessSupport(row['Biz'] || ''),
       region: region.region,
       regionCode: regionCodes[0] ?? 'Unknown',
       regionCodes,
       usAvailability,
       lastVerified: cardLastVerified(name),
-      cashBack: cells[6]?.trim() || 'TBD',
-      cashBackMax: parseCashbackMax(cells[6] || ''),
-      annualFee: cells[7]?.trim() || 'TBD',
-      fxFee: cells[8]?.trim() || 'TBD',
-      rewards: cells[9]?.trim() || 'None',
+      cashBack: row['Cash Back']?.trim() || 'TBD',
+      cashBackMax: parseCashbackMax(row['Cash Back'] || ''),
+      annualFee: row['Annual Fee']?.trim() || 'TBD',
+      fxFee: row['FX Fee']?.trim() || 'TBD',
+      rewards: row['Rewards']?.trim() || 'None',
       provider: name,
       providerUrl: cardUrl,
-      status: parseCardStatus(cells[10] || ''),
-      bestFor: cells[11]?.replace(/~~/g, '').trim() || '',
+      status: parseCardStatus(row['Status'] || ''),
+      bestFor: row['Best For']?.replace(/~~/g, '').trim() || '',
       recommendation: scoreInfo.recommendation as 'recommended' | 'situational' | 'avoid',
       type: 'card' as const,
     };
@@ -566,15 +560,12 @@ function parseRampType(cell: string): 'both' | 'on-ramp' | 'off-ramp' {
 export function parseRamps(): Ramp[] {
   const dataRows = loadTableDataRows('RAMPS.md', 'Ramp');
 
-  // Table columns (RAMPS.md):
-  // Provider(0) Score(1) Type(2) On-Ramp(3) Off-Ramp(4) Coverage(5) Fee Model(6)
-  // Min Fee(7) Dev UX(8) Status(9) Founded(10) Funding(11) Best For(12) Rec(13)
-  const parsed = dataRows.map(cells => {
-    const { name, url } = parseLinkedName(cells[0]);
+  const parsed = dataRows.map(row => {
+    const { name, url } = parseLinkedName(row['Provider']);
 
-    const scoreInfo = computeRampScore(cells);
-    const foundedYear = parseInt(cells[10] || '', 10);
-    const funding = parseFunding(cells[11] || '');
+    const scoreInfo = computeRampScore(row);
+    const foundedYear = parseInt(row['Founded'] || '', 10);
+    const funding = parseFunding(row['Funding'] || '');
 
     const ramp: Ramp = {
       id: cardLifecycle.slug(name),
@@ -582,18 +573,18 @@ export function parseRamps(): Ramp[] {
       score: scoreInfo.score,
       methodologyVersion: scoreInfo.methodologyVersion,
       scoreBreakdown: scoreInfo.breakdown,
-      rampType: parseRampType(cells[2] || ''),
-      onRamp: parseBoolean(cells[3] || ''),
-      offRamp: parseBoolean(cells[4] || ''),
-      coverage: cells[5]?.trim() || 'Unknown',
-      feeModel: cells[6]?.trim() || 'Unknown',
-      minFee: cells[7]?.trim() || 'Custom',
-      devUx: cells[8]?.trim() || 'Good',
-      status: parseCardStatus(cells[9] || ''),
+      rampType: parseRampType(row['Type'] || ''),
+      onRamp: parseBoolean(row['On-Ramp'] || ''),
+      offRamp: parseBoolean(row['Off-Ramp'] || ''),
+      coverage: row['Coverage']?.trim() || 'Unknown',
+      feeModel: row['Fee Model']?.trim() || 'Unknown',
+      minFee: row['Min Fee']?.trim() || 'Custom',
+      devUx: row['Dev UX']?.trim() || 'Good',
+      status: parseCardStatus(row['Status'] || ''),
       foundedYear: Number.isFinite(foundedYear) ? foundedYear : null,
       funding: funding.status,
       fundingSource: funding.source,
-      bestFor: cells[12]?.replace(/~~/g, '').trim() || '',
+      bestFor: row['Best For']?.replace(/~~/g, '').trim() || '',
       recommendation: scoreInfo.recommendation as 'recommended' | 'situational' | 'avoid',
       url,
       type: 'ramp' as const,
@@ -619,10 +610,10 @@ export function parseQRRecommendation(cell: string): 'recommended' | 'situationa
 export function parseQRPayments(): QRPayment[] {
   const dataRows = loadTableDataRows('QR_PAYMENTS.md', 'QR payments');
 
-  return dataRows.map(cells => {
-    const { name, url } = parseLinkedName(cells[0]);
+  return dataRows.map(row => {
+    const { name, url } = parseLinkedName(row['Provider']);
 
-    const scoreMatch = cells[1]?.match(/(\d+)/);
+    const scoreMatch = row['Score']?.match(/(\d+)/);
     const score = scoreMatch ? parseInt(scoreMatch[1], 10) : 0;
 
     return {
@@ -631,16 +622,16 @@ export function parseQRPayments(): QRPayment[] {
       score,
       methodologyVersion: '1.0',
       scoreBreakdown: [],
-      paymentType: parseQRPaymentType(cells[2] || ''),
-      qrSupport: parseBoolean(cells[3] || ''),
-      merchantFiat: parseBoolean(cells[4] || ''),
-      coverage: cells[5]?.trim() || 'Unknown',
-      feeModel: cells[6]?.trim() || 'Unknown',
-      minFee: cells[7]?.trim() || 'None',
-      devUx: cells[8]?.trim() || 'Good',
-      status: parseCardStatus(cells[9] || ''),
-      bestFor: cells[10]?.replace(/~~/g, '').trim() || '',
-      recommendation: parseQRRecommendation(cells[1] || ''),
+      paymentType: parseQRPaymentType(row['Type'] || ''),
+      qrSupport: parseBoolean(row['QR Support'] || ''),
+      merchantFiat: parseBoolean(row['Merchant Fiat'] || ''),
+      coverage: row['Key Regions']?.trim() || 'Unknown',
+      feeModel: row['Fee Model']?.trim() || 'Unknown',
+      minFee: row['Min Fee']?.trim() || 'None',
+      devUx: row['Dev UX']?.trim() || 'Good',
+      status: parseCardStatus(row['Status'] || ''),
+      bestFor: row['Best For']?.replace(/~~/g, '').trim() || '',
+      recommendation: parseQRRecommendation(row['Score'] || ''),
       url,
       type: 'qr-payment' as const,
     };

@@ -223,13 +223,15 @@ describe('real CRYPTO_CARDS.md cells', () => {
     fs.mkdirSync(path.join(root, 'data', 'tables'), { recursive: true });
     fs.copyFileSync(path.join(__dirname, '..', 'data', 'card-lifecycle.json'), path.join(root, 'data', 'card-lifecycle.json'));
     const table = fs.readFileSync(path.join(__dirname, '..', 'data', 'tables', 'CRYPTO_CARDS.md'), 'utf8');
-    const row = table.split('\n').find((line) => line.startsWith('| [**EtherFi Cash**]'))!;
-    const cells = row.split('|');
-    cells[8] = ' ';
-    cells[9] = ' ';
+    const tableLines = table.split('\n');
+    const header = tableLines.find((line) => line.startsWith('| Card | Score |'))!.split('|').slice(1, -1).map((cell) => cell.trim());
+    const row = tableLines.find((line) => line.startsWith('| [**EtherFi Cash**]'))!;
+    const cells = row.split('|').slice(1, -1).map((cell) => cell.trim());
+    cells[header.indexOf('Annual Fee')] = ' ';
+    cells[header.indexOf('FX Fee')] = ' ';
     fs.writeFileSync(
       path.join(root, 'data', 'tables', 'CRYPTO_CARDS.md'),
-      table.replace(row, cells.join('|')),
+      table.replace(row, `| ${cells.join(' | ')} |`),
     );
     const cwd = vi.spyOn(process, 'cwd').mockReturnValue(frontend);
     vi.resetModules();

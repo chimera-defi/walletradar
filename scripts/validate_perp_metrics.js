@@ -300,11 +300,16 @@ function checkTable(markdown, data, results) {
   if (h < 0) return ['no comparison table'];
   const { header, rows } = parseTable(lines, h);
   const labels = header.map(stripMarkdown);
-  const badCols = ['Open Interest', '24h Volume'].filter((name) => labels.filter((c) => c === name).length !== 1);
+  const venueLabel = labels.includes('Venue') ? 'Venue' : 'Name';
+  const badCols = [venueLabel, 'Open Interest', '24h Volume'].filter((name) => labels.filter((c) => c === name).length !== 1);
   if (badCols.length) return [`missing or duplicate metric column: ${badCols.join(', ')}`];
-  const idx = { open_interest: labels.indexOf('Open Interest'), volume_24h: labels.indexOf('24h Volume') };
+  const idx = {
+    venue: labels.indexOf(venueLabel),
+    open_interest: labels.indexOf('Open Interest'),
+    volume_24h: labels.indexOf('24h Volume'),
+  };
   const errors = [];
-  const isRowFor = (row, venue) => stripMarkdown(row[0]) === venue || stripMarkdown(row[0]).startsWith(`${venue} `);
+  const isRowFor = (row, venue) => stripMarkdown(row[idx.venue]) === venue || stripMarkdown(row[idx.venue]).startsWith(`${venue} `);
   // A row belongs to the longest venue name it matches, so "Foo Pro" is not read as a second "Foo" row.
   const named = data.venues.filter((v) => v && typeof v.venue === 'string' && v.venue);
   const venueFor = (row) => named.filter((v) => isRowFor(row, v.venue)).sort((a, b) => b.venue.length - a.venue.length)[0];
@@ -316,7 +321,7 @@ function checkTable(markdown, data, results) {
     if (matches.length > 1) errors.push(`${v.venue}: ${matches.length} table rows, expected one`);
     const res = results.find((r) => r.venue === v.venue);
     if (!res) { errors.push(`${v.venue}: no validation result`); continue; }
-    for (const key of Object.keys(idx)) {
+    for (const key of ['open_interest', 'volume_24h']) {
       const got = parseCell(row[idx[key]]);
       const failed = FAIL_STATES.has(res[key].state);
       const recorded = v[key] && v[key].value;
@@ -326,7 +331,7 @@ function checkTable(markdown, data, results) {
     }
   }
   for (const row of rows) {
-    if (!named.some((v) => isRowFor(row, v.venue))) errors.push(`${stripMarkdown(row[0])}: no recorded metrics`);
+    if (!named.some((v) => isRowFor(row, v.venue))) errors.push(`${stripMarkdown(row[idx.venue])}: no recorded metrics`);
   }
   return errors;
 }

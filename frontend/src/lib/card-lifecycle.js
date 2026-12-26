@@ -80,23 +80,23 @@ function resolveLifecycle(id, asOf, data) {
 }
 
 /**
- * Table cells for a card row as of `asOf`. Name strike-through and the Status cell are set from asOf (struck and
+ * Card row (keyed by header name) as of `asOf`. Name strike-through and the Status cell are set from asOf (struck and
  * discontinued from the cutoff, plain and wind-down before it), whatever the stored Markdown says.
- * Returns { cells, lifecycle, signals }; signals goes onto scoreInfo.signals for assignRecommendationBands.
+ * Returns { row, lifecycle, signals }; signals goes onto scoreInfo.signals for assignRecommendationBands.
  */
-function prepareCardRow(cells, asOf, data) {
-  const lifecycle = resolveLifecycle(slug(nameOf(cells[0])), asOf, data);
-  if (!lifecycle) return { cells, lifecycle: null, signals: {} };
-  const next = [...cells];
-  const struck = /^~~.*~~$/.test(next[0]);
+function prepareCardRow(row, asOf, data) {
+  const lifecycle = resolveLifecycle(slug(nameOf(row.Card)), asOf, data);
+  if (!lifecycle) return { row, lifecycle: null, signals: {} };
+  const next = { ...row };
+  const struck = /^~~.*~~$/.test(next.Card);
   if (lifecycle.discontinued) {
-    if (!struck) next[0] = `~~${next[0]}~~`;
-    next[10] = lifecycle.discontinuedStatus;
+    if (!struck) next.Card = `~~${next.Card}~~`;
+    next.Status = lifecycle.discontinuedStatus;
   } else {
-    if (struck) next[0] = next[0].slice(2, -2);
-    if (lifecycle.activeStatus) next[10] = lifecycle.activeStatus;
+    if (struck) next.Card = next.Card.slice(2, -2);
+    if (lifecycle.activeStatus) next.Status = lifecycle.activeStatus;
   }
-  return { cells: next, lifecycle, signals: { closedSignup: lifecycle.closedSignup } };
+  return { row: next, lifecycle, signals: { closedSignup: lifecycle.closedSignup } };
 }
 
 /** Old ids that now resolve to another id (the Wayex split keeps cryptospend on the AU program). */

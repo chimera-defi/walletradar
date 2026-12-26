@@ -7,13 +7,14 @@ import { estimateEarnings } from '../frontend/src/lib/card-economics';
 const require = createRequire(import.meta.url);
 const { resolveLifecycle, prepareCardRow, resolveAlias, validateLifecycle } = require('../frontend/src/lib/card-lifecycle.js');
 const { computeCardScore, assignRecommendationBands } = require('../frontend/src/lib/scoring.js');
-const { splitRow } = require('../frontend/src/lib/table-parse.js');
+const { splitRow, rowByHeader } = require('../frontend/src/lib/table-parse.js');
 const { processAllTables } = require('../scripts/sync_table_scores.js');
 
 const root = path.resolve(__dirname, '..');
 const data = JSON.parse(fs.readFileSync(path.join(root, 'data', 'card-lifecycle.json'), 'utf8'));
 const table = fs.readFileSync(path.join(root, 'data', 'tables', 'CRYPTO_CARDS.md'), 'utf8').split('\n');
-const row = (name: string) => splitRow(table.find((l) => l.startsWith(`| [**${name}**]`) || l.startsWith(`| ~~[**${name}**]`))!);
+const header = splitRow(table.find((l) => l.startsWith('| Card |'))!);
+const row = (name: string) => rowByHeader(header, splitRow(table.find((l) => l.startsWith(`| [**${name}**]`) || l.startsWith(`| ~~[**${name}**]`))!));
 
 const BEFORE = new Date('2026-12-20T23:58:59Z');
 const AT = new Date('2026-12-20T23:59:00Z');
@@ -32,17 +33,17 @@ describe('card lifecycle clock', () => {
   });
   // Both stored shapes: the Markdown as it is before the cutoff write, and as the weekly refresh writes it after.
   const stored = row('Gnosis Pay');
-  const plain = (() => { const c = [...stored]; c[0] = c[0].replace(/^~~|~~$/g, ''); c[10] = data.lifecycle['gnosis-pay'].activeStatus; return c; })();
-  const struck = (() => { const c = [...plain]; c[0] = `~~${c[0]}~~`; c[10] = data.lifecycle['gnosis-pay'].discontinuedStatus; return c; })();
+  const plain = { ...stored, Card: stored.Card.replace(/^~~|~~$/g, ''), Status: data.lifecycle['gnosis-pay'].activeStatus };
+  const struck = { ...plain, Card: `~~${plain.Card}~~`, Status: data.lifecycle['gnosis-pay'].discontinuedStatus };
   it.each([['pre-cutoff stored row', plain], ['post-cutoff stored row', struck]])('replays Gnosis identically from the %s: 58 red before the cutoff, 20 red at it', (_n, cells) => {
     const before = prepareCardRow(cells, BEFORE, data);
-    expect(before.cells).toEqual(plain);
-    expect(computeCardScore(before.cells).score).toBe(58);
+    expect(before.row).toEqual(plain);
+    expect(computeCardScore(before.row).score).toBe(58);
     const after = prepareCardRow(cells, AT, data);
-    expect(after.cells).toEqual(struck);
-    expect(after.cells[10]).toBe('❌ Discontinued 2026-12-20 23:59 UTC');
-    expect(computeCardScore(after.cells)).toMatchObject({ score: 20, recommendation: 'avoid' });
-    expect(prepareCardRow(after.cells, AFTER, data).cells).toEqual(after.cells);
+    expect(after.row).toEqual(struck);
+    expect(after.row.Status).toBe('❌ Discontinued 2026-12-20 23:59 UTC');
+    expect(computeCardScore(after.row)).toMatchObject({ score: 20, recommendation: 'avoid' });
+    expect(prepareCardRow(after.row, AFTER, data).row).toEqual(after.row);
   });
   it('sync replay does not depend on the stored shape: a repeat pass is identical, only Gnosis differs between asOf values, and writing at the cutoff is then in sync', () => {
     const a = cardsAt(AT);
@@ -64,7 +65,7 @@ describe('card lifecycle clock', () => {
     expect(bad((d) => { d.lifecycle['gnosis-pay'].applicationStatus = 'close'; })).toThrow(/applicationStatus/);
     expect(bad((d) => { d.aliases.cryptospend = 'nope'; })).toThrow(/alias/);
     expect(() => validateLifecycle({})).toThrow();
-    const ids = new Set(table.filter((l) => l.startsWith('| ')).map((l) => require('../frontend/src/lib/card-lifecycle.js').slug(require('../frontend/src/lib/card-lifecycle.js').nameOf(splitRow(l)[0]))));
+    const ids = new Set(table.filter((l) => l.startsWith('| ')).map((l) => require('../frontend/src/lib/card-lifecycle.js').slug(require('../frontend/src/lib/card-lifecycle.js').nameOf(rowByHeader(header, splitRow(l)).Card))));
     for (const id of [...Object.keys(data.lifecycle), ...Object.keys(data.estimateBlocks)]) expect(ids.has(id), id).toBe(true);
   });
   it('a closed 99-point card is never green and never shifts the pool', () => {

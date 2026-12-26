@@ -283,24 +283,24 @@ function recommendationEmoji(recommendation) {
   return '🔴';
 }
 
-function computeSoftwareScore(cells) {
-  const core = parsePartialLevel(cells[2]);
-  const releases = extractInteger(cells[3]);
-  const rpc = parsePartialLevel(cells[4]);
-  const githubPublic = hasMarkdownLink(cells[5]);
-  const activity = parseStatusCell(cells[6]);
-  const chainBreadth = parseChainBreadth(cells[7]);
-  const devices = parseDeviceFlags(cells[8]);
-  const testnets = parseBooleanCell(cells[9]);
-  const license = parseLicenseLevel(cells[10]);
-  const api = parseApiOpenness(cells[11]);
-  const audits = parseAuditLevel(cells[12]);
-  const funding = parseFundingLevel(cells[13]);
-  const txSimulation = parsePartialLevel(cells[14]);
-  const scamProtection = parsePartialLevel(cells[15]);
-  const accountTypes = parseAccountTypes(cells[16]);
-  const ensNaming = parseEnsLevel(cells[17]);
-  const hardwareSupport = parsePartialLevel(cells[18]);
+function computeSoftwareScore(row) {
+  const core = parsePartialLevel(row['Core']);
+  const releases = extractInteger(row['Rel/Mo']);
+  const rpc = parsePartialLevel(row['RPC']);
+  const githubPublic = hasMarkdownLink(row['GitHub']);
+  const activity = parseStatusCell(row['Active']);
+  const chainBreadth = parseChainBreadth(row['Chains']);
+  const devices = parseDeviceFlags(row['Devices']);
+  const testnets = parseBooleanCell(row['Testnets']);
+  const license = parseLicenseLevel(row['License']);
+  const api = parseApiOpenness(row['API']);
+  const audits = parseAuditLevel(row['Audits']);
+  const funding = parseFundingLevel(row['Funding']);
+  const txSimulation = parsePartialLevel(row['Tx Sim']);
+  const scamProtection = parsePartialLevel(row['Scam']);
+  const accountTypes = parseAccountTypes(row['Account']);
+  const ensNaming = parseEnsLevel(row['ENS/Naming']);
+  const hardwareSupport = parsePartialLevel(row['HW']);
 
   let coreReadiness = 0;
   if (core === 'full' && devices.mobile && devices.browser) coreReadiness = 20;
@@ -552,17 +552,17 @@ function parseHardwareCompanyAgeScore(cell) {
   return { score: 1, note: 'Newer company track record.' };
 }
 
-function computeHardwareScore(cells) {
-  const githubCell = String(cells[2] || '');
-  const airGap = parseBooleanCell(cells[3]);
-  const openSource = parseHardwareOpenSource(cells[4]);
-  const secureElement = parseSecureElementScore(cells[5]);
-  const display = parseHardwareDisplayScore(cells[6]);
-  const price = parseHardwarePriceScore(cells[7]);
-  const connectivity = parseHardwareConnectivityScore(cells[8]);
-  const activity = parseStatusCell(cells[9]);
-  const companyAge = parseHardwareCompanyAgeScore(cells[10]);
-  const funding = parseFundingLevel(cells[11]);
+function computeHardwareScore(row) {
+  const githubCell = String(row['GitHub'] || '');
+  const airGap = parseBooleanCell(row['Air-Gap']);
+  const openSource = parseHardwareOpenSource(row['Open Source']);
+  const secureElement = parseSecureElementScore(row['Secure Elem']);
+  const display = parseHardwareDisplayScore(row['Display']);
+  const price = parseHardwarePriceScore(row['Price']);
+  const connectivity = parseHardwareConnectivityScore(row['Conn']);
+  const activity = parseStatusCell(row['Activity']);
+  const companyAge = parseHardwareCompanyAgeScore(row['Founded']);
+  const funding = parseFundingLevel(row['Funding']);
 
   const githubScore =
     githubCell.toLowerCase().includes('sdk only') ? 4 :
@@ -725,24 +725,24 @@ function parseCardStatus(cell) {
   return 'verify';
 }
 
-function computeCardScore(cells) {
-  const status = parseCardStatus(cells[10]);
+function computeCardScore(row) {
+  const status = parseCardStatus(row['Status']);
 
   const productModel =
-    parseCardTypeScore(cells[2]) +
-    parseBusinessScore(cells[4]);
+    parseCardTypeScore(row['Type']) +
+    parseBusinessScore(row['Biz']);
 
   const custodyCoverage =
-    parseCustodyScore(cells[3]) +
-    parseRegionScore(cells[5]);
+    parseCustodyScore(row['Custody']) +
+    parseRegionScore(row['Region']);
 
   const rewardsValue =
-    parseCashbackScore(cells[6]) +
-    parseRewardsScore(cells[9]);
+    parseCashbackScore(row['Cash Back']) +
+    parseRewardsScore(row['Rewards']);
 
   const feeFriction =
-    parseAnnualFeeScore(cells[7]) +
-    parseFxFeeScore(cells[8]);
+    parseAnnualFeeScore(row['Annual Fee']) +
+    parseFxFeeScore(row['FX Fee']);
 
   const deliveryConfidence =
     status === 'active' ? 10 :
@@ -871,15 +871,15 @@ function parseRampCompanyAgeScore(cell) {
   return { score: 0, note: 'Newer provider track record.' };
 }
 
-function computeRampScore(cells) {
-  const status = parseCardStatus(cells[9]);
-  const companyAge = parseRampCompanyAgeScore(cells[10]);
-  const funding = parseFundingLevel(cells[11]);
+function computeRampScore(row) {
+  const status = parseCardStatus(row['Status']);
+  const companyAge = parseRampCompanyAgeScore(row['Founded']);
+  const funding = parseFundingLevel(row['Funding']);
 
-  const coverage = parseRampCoverageScore(cells[5]);
-  const typeBreadth = parseRampTypeScore(cells[2], cells[3], cells[4]);
-  const devUx = parseDevUxScore(cells[8]);
-  const price = parseFeeModelScore(cells[6]) + parseMinimumFeeScore(cells[7]);
+  const coverage = parseRampCoverageScore(row['Coverage']);
+  const typeBreadth = parseRampTypeScore(row['Type'], row['On-Ramp'], row['Off-Ramp']);
+  const devUx = parseDevUxScore(row['Dev UX']);
+  const price = parseFeeModelScore(row['Fee Model']) + parseMinimumFeeScore(row['Min Fee']);
   const companyTrackRecord =
     companyAge.score +
     (funding === 'sustainable' ? 1 : 0);

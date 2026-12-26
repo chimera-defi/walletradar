@@ -27,16 +27,22 @@ DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 def parse_hardware_wallet_names() -> set[str]:
     content = HARDWARE_TABLE.read_text(encoding="utf-8").splitlines()
     names: set[str] = set()
+    header: list[str] | None = None
     for line in content:
         if not line.strip().startswith("|"):
             continue
         cells = [c.strip() for c in line.strip().strip("|").split("|")]
-        if not cells or cells[0].lower() == "wallet":
+        if header is None:
+            header = cells
             continue
-        name = re.sub(r"\[?\*\*([^*\]]+)\*\*\]?\(?[^)]*\)?", r"\1", cells[0]).strip()
-        name = name.replace("~~", "").strip()
-        if name:
-            names.add(name)
+        if not all(re.match(r"^:?-+:?$", c) for c in cells):
+            if "Wallet" not in header or len(cells) != len(header):
+                continue
+            wallet_cell = cells[header.index("Wallet")]
+            name = re.sub(r"\[?\*\*([^*\]]+)\*\*\]?\(?[^)]*\)?", r"\1", wallet_cell).strip()
+            name = name.replace("~~", "").strip()
+            if name:
+                names.add(name)
     return names
 
 

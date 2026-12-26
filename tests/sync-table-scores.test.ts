@@ -25,8 +25,8 @@ it('reaches its fixed point in one --write pass', () => {
     label: 'ramps',
     file,
     header,
-    compute: (cells: string[]) => ({ score: Number(cells[1]), recommendation: 'situational', signals: { status: 'active' } }),
-    updateCells: (cells: string[], info: { recommendation: string }) => { cells[2] = recommendationEmoji(info.recommendation); return cells; },
+    compute: (row: Record<string, string>) => ({ score: Number(row.Score), recommendation: 'situational', signals: { status: 'active' } }),
+    updateCells: (row: Record<string, string>, info: { recommendation: string }) => { row.Rec = recommendationEmoji(info.recommendation); return row; },
   };
   processTable(config, { write: true });
   const once = fs.readFileSync(file, 'utf8');
@@ -46,8 +46,8 @@ it('refuses a malformed row with the wrong column count without touching the fil
     label: 'ramps',
     file,
     header,
-    compute: (cells: string[]) => ({ score: Number(cells[1]), recommendation: 'situational', signals: { status: 'active' } }),
-    updateCells: (cells: string[], info: { recommendation: string }) => { cells[2] = recommendationEmoji(info.recommendation); return cells; },
+    compute: (row: Record<string, string>) => ({ score: Number(row.Score), recommendation: 'situational', signals: { status: 'active' } }),
+    updateCells: (row: Record<string, string>, info: { recommendation: string }) => { row.Rec = recommendationEmoji(info.recommendation); return row; },
   };
   expect(() => processTable(config, { write: true })).toThrow(/2 columns, expected 3/);
   expect(fs.readFileSync(file, 'utf8')).toBe(original);
@@ -63,8 +63,8 @@ it('rejects a header with no separator instead of silently reporting zero rows',
     label: 'ramps',
     file,
     header,
-    compute: (cells: string[]) => ({ score: Number(cells[1]), recommendation: 'situational', signals: { status: 'active' } }),
-    updateCells: (cells: string[], info: { recommendation: string }) => { cells[2] = recommendationEmoji(info.recommendation); return cells; },
+    compute: (row: Record<string, string>) => ({ score: Number(row.Score), recommendation: 'situational', signals: { status: 'active' } }),
+    updateCells: (row: Record<string, string>, info: { recommendation: string }) => { row.Rec = recommendationEmoji(info.recommendation); return row; },
   };
   expect(() => processTable(config, { write: true })).toThrow(/separator/);
   expect(fs.readFileSync(file, 'utf8')).toBe(`${header}\n`);
