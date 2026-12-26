@@ -432,7 +432,7 @@ No host match (not verified either way): Stripe, Changelly, Sardine, Guardarian,
 
 ---
 
-**Last Updated:** December 24, 2026
+**Last Updated:** December 26, 2026
 
 **Verification Notes:**
 - Sources are cited inline.
