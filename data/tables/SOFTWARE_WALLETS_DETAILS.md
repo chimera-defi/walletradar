@@ -796,7 +796,7 @@ What data each wallet collects affects user privacy and regulatory compliance:
 | **WalletBeat** | [walletbeat.fyi](https://walletbeat.fyi) ([GitHub](https://github.com/walletbeat/walletbeat)) | Technical features | License, devices, ENS, testnets, security, backup, RPC |
 | Ethereum.org | [ethereum.org/wallets/find-wallet](https://ethereum.org/en/wallets/find-wallet/) | Consumer features | Filtering by features |
 | WalletConnect | [walletguide.walletconnect.com](https://walletguide.walletconnect.com/) | Wallet registry | WalletConnect support |
-| CoinGecko | [coingecko.com/en/wallets](https://www.coingecko.com/en/wallets) | User reviews | Popularity, ratings |
+| CoinGecko | [coingecko.com/en/wallets](https://www.coingecko.com/en/wallets) (link returns 404 on 2026-12-26; not reachable) | User reviews | Popularity, ratings |
 | ChainList | [chainlist.org](https://chainlist.org) | RPC endpoints | Chain RPC configs |
 
 ### WalletBeat Data Categories
