@@ -240,6 +240,10 @@ function assertAllRowsComputed(
 function assertScoredColumnContract(fileLabel, header, rowCells, computeScore, mutatorsByHeader) {
   let failures = 0;
   const row = rowByHeader(header, rowCells);
+  // Probe from an active baseline: an inactive row masks status and release-cadence mutators.
+  for (const [column, value] of Object.entries({ Active: '✅ Active', Activity: '✅ Active', Status: '✅' })) {
+    if (Object.hasOwn(row, column)) row[column] = value;
+  }
   const baseline = computeScore(row);
 
   for (const [headerName, mutate] of Object.entries(mutatorsByHeader)) {
