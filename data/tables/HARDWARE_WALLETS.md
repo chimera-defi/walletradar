@@ -34,11 +34,11 @@
 | [**Ledger Nano S+**](https://www.ledger.com/) | 59 | 🟡 | 🔒 Private | ✅ ST33K1M5 EAL6+ | ❌ | ⚠️ Partial | Mono OLED | ~$69 | USB | 2014 | 🟢 Ledger | Private |
 | [**Blockstream Jade Core**](https://blockstream.com/jade/) | 58 | 🟡 | ✅ Active | ❌ None (virtual SE) | ❌ | ✅ Full | Color LCD | ~$99 | USB/BT | 2014 | 🟡 VC | [Jade](https://github.com/Blockstream/Jade) |
 | [**KeepKey**](https://keepkey.com/) | 58 | 🟡 | ⚠️ Slow | ❌ None | ❌ | ✅ Full | OLED | ~$60 | USB | 2014 | 🟢 ShapeShift | [keepkey-firmware](https://github.com/keepkey/keepkey-firmware) |
-| [**Bitkey**](https://bitkey.world/) | 56 | 🟡 | ✅ Active | ❌ Not documented | ❌ | ✅ Full† | OLED Touch | ~€230 | NFC/USB-C | 2009 | 🟢 Block | [bitkey](https://github.com/proto-at-block/bitkey) |
 | [**Ledger Nano Gen5**](https://www.ledger.com/) | 56 | 🟡 | 🔒 Private | ✅ ST33K1M5 EAL6+ | ❌ | ⚠️ Partial | Mono E-Ink Touch | ~$179 | USB/BT/NFC | 2014 | 🟢 Ledger | Private |
 | [**Firefly**](https://firefly.city/) *(partial data)* | 55 | 🔴 | ❌ Inactive | ❌ None | ✅ Full | ✅ Full | OLED | ~$5* | TBD | TBD | 🔴 Unknown | [wallet](https://github.com/firefly/wallet) |
-| [**Ledger Flex**](https://www.ledger.com/) | 54 | 🔴 | 🔒 Private | ✅ ST33K1M5 EAL6+ | ❌ | ⚠️ Partial | E-Ink Touch | ~$249 | USB/BT/NFC | 2014 | 🟢 Ledger | Private |
+| [**Ledger Flex**](https://www.ledger.com/) | 54 | 🟡 | 🔒 Private | ✅ ST33K1M5 EAL6+ | ❌ | ⚠️ Partial | E-Ink Touch | ~$249 | USB/BT/NFC | 2014 | 🟢 Ledger | Private |
 | ~~[**Ledger Nano S**](https://www.ledger.com/)~~ | 54 | 🔴 | ❌ Inactive | ✅ SE | ❌ | ⚠️ Partial | Mono OLED | ~$59* | USB | 2014 | 🟢 Ledger | Private |
+| [**Bitkey**](https://bitkey.world/) | 53 | 🔴 | ⚠️ Slow | ❌ Not documented | ❌ | ✅ Full† | OLED Touch | ~€230 | NFC/USB-C | 2009 | 🟢 Block | [bitkey](https://github.com/proto-at-block/bitkey) |
 | [**imKey Pro**](https://imkey.im/) *(partial data)* | 53 | 🔴 | ❌ Inactive | ✅ SE EAL6+ | TBD | ⚠️ Partial | TBD | ~$110 | USB/BT | 2018 | 🟢 Self | [imkey-core](https://github.com/consenlabs/imkey-core) |
 | [**Ledger Nano X**](https://www.ledger.com/) | 53 | 🔴 | 🔒 Private | ✅ ST33J2M0 EAL5+ | ❌ | ⚠️ Partial | Mono OLED | ~$99 | USB/BT | 2014 | 🟢 Ledger | Private |
 | [**Ledger Stax**](https://www.ledger.com/) | 51 | 🔴 | 🔒 Private | ✅ ST33K1M5 EAL6+ | ❌ | ⚠️ Partial | E-Ink Touch | ~$399 | USB/BT/NFC | 2014 | 🟢 Ledger | Private |
