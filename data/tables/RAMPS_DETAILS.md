@@ -1,6 +1,6 @@
 # Crypto On/Off-Ramp Comparison - Full Documentation
 
-> **Source of truth note:** Current `Score` values are generated from the visible columns in [RAMPS.md](./RAMPS.md) via `scripts/sync_table_scores.js` (`2026-04-visible-columns-v3`). If a long-form section below mentions older rankings or approximate scores, trust the main comparison table.
+> **Source of truth note:** Current `Score` values are generated from the visible columns in [RAMPS.md](./RAMPS.md); trust the main comparison table for current rankings.
 
 > **TL;DR:** The generated snapshot below mirrors the main table's order and scores. Use it for the latest rankings. The sections after it explain fee structures, geographic coverage and integration tradeoffs.
 
@@ -17,21 +17,11 @@
 | 5 | **Changelly** | 85 | Exchange | 🟢 |
 <!-- GENERATED_RAMPS_SNAPSHOT_END -->
 
-**Data Sources:** Provider fee pages, developer docs, ESMA MiCA CASP register, company press releases. Re-checked 2026-10-15. Anything not re-checked is listed under "Verification status by provider" below.
-
-**Verification Status:** Re-checked 2026-10-15 against provider pages fetched that day. Where a page blocked the fetch (HTTP 403) or published no figure, the value is marked UNVERIFIED rather than guessed. Values marked "~" are approximate.
-
-### Ramps URL Verification (Automated)
-
-Ran `scripts/verify-ramps.py` on 2026-10-15 and again on 2026-10-17 (the licence table below is unchanged) (direct fetch, `r.jina.ai` fallback, ESMA MiCA CASP register lookup).
-
-**Direct FAIL + proxy OK:** Coinbase Pay, Banxa, Simplex  
-**Bot/Access flags:** Sardine, Mercuryo, Transak, MoonPay, Modern Treasury (access denied); MoonPay and Modern Treasury also return "not found" text. CoinGate and CoinSwitch fail only through the proxy.  
-**Other notable:** `ramp.network` now 301-redirects to `rampnetwork.com` and `utorg.pro` to `utorg.com`; the table links were updated. Transak and the Coinbase help centre return 403 to automated fetches.
+**Data Sources:** Provider fee pages, developer docs, ESMA MiCA CASP register, company press releases. Where a page blocked the fetch (HTTP 403) or published no figure, the value is marked UNVERIFIED rather than guessed. Values marked "~" are approximate.
 
 ---
 
-## 💰 Fee Structure Analysis
+## Fee Structure Analysis
 
 Fees are the biggest friction point for users. They typically consist of three parts:
 1.  **Processing Fee:** charged by the ramp (e.g., 1% - 3.5%).
@@ -76,7 +66,7 @@ Fees are the biggest friction point for users. They typically consist of three p
 
 ---
 
-## 🟢 Recommendation Guide
+## Recommendation Guide
 
 ### "I need..."
 
@@ -97,7 +87,7 @@ Fees are the biggest friction point for users. They typically consist of three p
 
 ---
 
-## ⚠️ Implementation Checklist
+## Implementation Checklist
 1.  **Webhooks:** Set up webhooks to listen for `ORDER_COMPLETED` or `ORDER_FAILED` events to update your UI.
 2.  **Environment:** Always test in `STAGING` / `SANDBOX` mode first. Real money testing is painful.
 3.  **Geo-Blocking:** Handle unsupported regions (e.g., New York, Texas, Crimea) gracefully in your UI if the widget doesn't auto-detect them.
@@ -106,7 +96,7 @@ Fees are the biggest friction point for users. They typically consist of three p
 
 ## Scoring Methodology
 
-Scores are generated from visible columns in [RAMPS.md](./RAMPS.md) by `scripts/sync_table_scores.js`, using `computeRampScore` from `frontend/src/lib/scoring.js`.
+Scores are generated from the visible columns in [RAMPS.md](./RAMPS.md) using the weights below.
 
 Current category weights (100 total):
 
@@ -407,7 +397,7 @@ Why this model:
 
 ## Licences (ESMA MiCA CASP register)
 
-`scripts/verify-ramps.py` matched table hosts against the ESMA CASP register (`esma.europa.eu/sites/default/files/2024-12/CASPS.csv`, entries last updated up to 2026-09-21) on 2026-10-15. Re-checked against the same ESMA CASPS.csv on 2026-12-24: all nine rows still match on entity, home state and authorisation date. "No host match" only means no entry under that web domain. It does not mean the provider is unlicensed.
+The table matches provider hosts to the ESMA CASP register (`esma.europa.eu/sites/default/files/2024-12/CASPS.csv`, entries last updated up to 2026-09-21; checked 2026-10-15 and 2026-12-24: all nine rows match on entity, home state and authorisation date). "No host match" only means no entry under that web domain. It does not mean the provider is unlicensed.
 
 | Provider | Register entity | Home state | Authorised |
 |----------|-----------------|------------|------------|
@@ -423,56 +413,16 @@ Why this model:
 
 No host match (not verified either way): Stripe, Changelly, Sardine, Guardarian, Alchemy Pay, Mercuryo, Transak, CoinSwitch, onesafe, Utorg, Modern Treasury, Reap, Coinmama. Utorg's own site says "Aligned with MiCA" without naming an authorisation. The register lists an entity-level match only; product and region scope were not checked.
 
-## Re-check 2026-12-05
+## Sources
 
-Research covered 22 ramp rows (110 field checks). Five checks were blocked, all for Alchemy Pay (no readable content; the docs host also returned ENOTFOUND). The refresh marked Coinify temporarily unavailable, documented Coinmama's SEPA-only European off-ramp and Reap's Mexico-only SPEI-to-USDC on-ramp, and updated Transak's method-specific EUR minimum fees and onesafe's 0.15% fiat fee. The issuer links and read dates are in the provider and fee notes above.
-
-**Lead not applied:** [Offramp's reported shutdown](https://www.offramp.xyz/blog/were-shutting-down-offramp/) was a news lead only. The official post was not read and Offramp is not a table provider.
-
-## Verification status by provider (2026-10-15)
-
-| Provider | Checked and updated | UNVERIFIED (reason) |
-|----------|--------------------|---------------------|
-| Coinbase Pay | Fees 2.5% debit card / 1% ACH (2026-12-24), countries, payment methods, rename, guest-checkout deprecation (docs.cdp.coinbase.com) | Table min fee (~$1.00 had no source, now "Not published"); limits not published |
-| CoinGate | 1% fee, 180+ payout countries, MiCA licence (coingate.com) | Min fee ~€0.01 (only crypto payout €0.50 + 0.5% found) |
-| BitPay | Merchant fee tiers, NYDFS licence mention, coins (bitpay.com/pricing) | Ramp-specific min fee and country list (not published) |
-| Stripe | Link moved from stripe.com/docs/crypto (redirects) to docs.stripe.com/stablecoins on 2026-10-17: the page covers stablecoin payouts (160+ countries) and accepting crypto payments; the fiat-to-crypto onramp (public preview, application needed; Stripe is merchant of record) is documented separately at docs.stripe.com/crypto/onramp | Fees, countries, tokens (docs publish none); fiat off-ramp product (the stablecoins page lists wallet payouts and an onramp, but no fiat off-ramp product); third-party claims not used |
-| Ramp | Fees, min fee €2.49, 150+ countries, 120+ assets, payment methods (rampnetwork.com) | Founded/funding |
-| Changelly | none | FAQ page published no fees or countries |
-| Sardine | 80+ countries for on-ramp and off-ramp; US except New York and Alaska (docs.payments.sardine.ai, 2026-12-24) | Fees and limits not published |
-| Guardarian | 170+ countries, 1000+ coins, 20+ payment methods | Min fee ~€5.00 (site says "zero extra costs") |
-| Alchemy Pay | 173 countries for fiat-crypto purchases (alchemypay.org, 2026-10-17) | Fees (no figures published) |
-| Mercuryo | Homepage says 150+ countries, 70+ coins, 10+ payment methods | Fees not published; table says Global |
-| Banxa | OSL take-private effective 2026-01-02; MiCA authorisation stated on site | Fees ("flexible, customised"), country count (counter showed 0) |
-| Simplex | 190+ countries, payment methods | Fees, limits (not published) |
-| Transak | Production KYC country API (api.transak.com/api/v2/countries) lists 26 allowed countries on 2026-10-17; fees page not published (headless Chromium reached transak.com, no fee figure); re-tried 2026-10-17 pass 3: transak.com/pricing renders without a fee figure, docs.transak.com guides say only that Transak's baseline fee varies by payment method (plus a partner fee up to 5%) and point to a Notion page that does not load, and the public quote API needs a partner key, so fees stay UNVERIFIED | Fees;  sources conflict on country count (26+ on global-coverage page, 162+ elsewhere), so ~64 is unchanged |
-| CoinSwitch | Still operating as an India crypto exchange; minimum entry ₹100 | Ramp fees, API product details |
-| MoonPay | Card fee up to 4.5%, min fee up to $3.99 / $4.50; countries: 170 allow buying, 101 allow selling ([countries API](https://api.moonpay.com/v3/countries), 2026-12-25; moonpay.com/business advertises 180+ across products and was not used) | Token count |
-| onesafe | none | Not re-fetched |
-| Utorg | 130+ countries, 0% widget service fee, 30+ payment methods | Min fee ~$5.00 |
-| Coinify | 170+ countries, MiCA authorisation (register) | Fees, payment methods |
-| Modern Treasury | Stablecoin on/off-ramp orchestration product exists | Fees, countries |
-| Reap | Card issuing, payments in 200+ countries, licensed in Hong Kong and Mexico | Off-ramp-only label; "ramps" listed as a module; no fees |
-| Robinhood Connect | Debit card and bank account 0.0-1.5%, no fee from Robinhood buying power or for crypto transfers; the participating platform may add its own fee; all US states except New York, plus DC, Puerto Rico and the US Virgin Islands; a Robinhood account is required (robinhood.com support, read 2026-12-24) | none |
-| Coinmama | 190+ countries (buying), payouts in 180 countries, $50 minimum | Off-ramp availability, ~$30 min fee |
-
-New providers: none added. No candidate had primary-source figures for every column this run.
-
----
-
-## Fact check 2026-12-24
-
-Read 2026-12-24:
-
-- Robinhood Connect buys and sells: [support page](https://robinhood.com/us/en/support/articles/robinhood-connect/)
-- Coinbase Onramp fees: [FAQ](https://docs.cdp.coinbase.com/onramp/additional-resources/faq)
-- CoinSwitch eligibility: [terms](https://coinswitch.co/bc/terms-of-use)
-- Sardine coverage: [supported geos](https://docs.payments.sardine.ai/coverage/supported_geos)
-- KYC tiers: [Ramp pricing policy](https://rampnetwork.com/pricing-policy)
-- Merchant of Record: [Coinmama fees](https://www.coinmama.com/fees), [CoinGate](https://coingate.com/)
-- Changelly widget and Fiat API: [Changelly business](https://changelly.com/business)
-
----
+- **Changelly:** widget and Fiat API ([Changelly business](https://changelly.com/business)).
+- **Coinbase Onramp:** fees FAQ ([FAQ](https://docs.cdp.coinbase.com/onramp/additional-resources/faq)).
+- **Coinmama:** fees and Merchant of Record ([Coinmama fees](https://www.coinmama.com/fees)).
+- **CoinSwitch:** eligibility terms ([terms](https://coinswitch.co/bc/terms-of-use)).
+- **Offramp:** reported shutdown, not a table provider ([Offramp blog](https://www.offramp.xyz/blog/were-shutting-down-offramp/)).
+- **Ramp:** KYC tiers and pricing policy ([pricing policy](https://rampnetwork.com/pricing-policy)).
+- **Robinhood Connect:** buys and sells ([support page](https://robinhood.com/us/en/support/articles/robinhood-connect/)).
+- **Sardine:** supported geographies ([supported geos](https://docs.payments.sardine.ai/coverage/supported_geos)).
 
 ## Related Resources
 
@@ -485,6 +435,6 @@ Read 2026-12-24:
 **Last Updated:** December 24, 2026
 
 **Verification Notes:**
-- Re-checked 2026-10-15. Sources are cited inline and in the section below.
+- Sources are cited inline.
 - Coverage counts, fees and limits change often. Check the provider before integrating.
 - Values marked with "~" are approximate. UNVERIFIED means the provider page was blocked or published no figure.

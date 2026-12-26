@@ -136,54 +136,6 @@
 
 **🇺🇸 US-Available Cards:** Ledger CL (per Ledger page), Coinbase, Rizon, Peanut, Ethena Pay (31 states), Avici (31 states), Oobit, Ready (community cards), Fold, Gemini, Uphold, Kraken (Krak US card, 2026-08-18), Crypto.com, Wirex, Revolut, Hi Card, EtherFi (select states), Wayex (USD) (per issuer), Slash Platinum, Meow Card, Tuyo, Fuse Wallet Card, Jupiter Card (31 states), Phantom Cash Card (not New York), Gate US Card, Tangem Pay (some states excluded)
 
-### Changelog
-
-**Methodology Update (April 2026):**
-- Scores are generated directly from the table columns, not from manual bonus / penalty overrides.
-- The score comes from card type, business support, status, custody model, region coverage, rewards, annual fee and FX fee.
-- To change a score, update the data columns and rerun `scripts/sync_table_scores.js --write`.
-- Custody labels classify the **card spend path**, not the provider's broader wallet marketing. If a product offers a non-custodial wallet but requires loading, converting, or transferring funds into a card/issuer/partner balance before spend, it belongs in **📋 CeFi**. The exception is when official card docs say funds remain user-controlled until authorization or purchase.
-
-**Update (2026-12-11):** EtherFi is scored on Core; Wayex AU and USD are separate programs; Reap’s one-time offer is excluded from recurring rewards; Gnosis Pay is closed to new signups and its legacy card stopped on 2026-12-20 23:59 UTC. [Evidence](./CRYPTO_CARDS_DETAILS.md#re-check-2026-12-11).
-
-**Market sweep (October 17, 2026):** web research for launches, changes and shutdowns since about 2026-07-15. Sources and open items are in [CRYPTO_CARDS_DETAILS.md](./CRYPTO_CARDS_DETAILS.md#market-sweep-2026-10-17).
-- **Added** (new to the table; fields the issuer page does not state are TBD or marked secondary): Ledger CL Card, Xplace Platinum, COCA, Oobit, Deblock, Lava Card.
-- **Updated**: Wirex (legacy app discontinued for EEA 2026-09-30), Gnosis Pay (cashback ended 2026-09-30, secondary), Plutus (status set to Verify), link fixes for Payy, Amp Pay and CryptoSpend.
-
-**Recheck (October 15, 2026):** issuer pages re-fetched. The full log with sources is in [CRYPTO_CARDS_DETAILS.md](./CRYPTO_CARDS_DETAILS.md#recheck-2026-10-15).
-- **Gnosis Pay**: consumer card and web app are being wound down in favour of partner cards (issuer blog 2026-09-03). Press gives 2026-12-20 as the end date. Status set to ⚠️.
-- **Ready Card** and **Solflare Card**: issuer Kulipa wound down in late July 2026. Ready is marked Discontinued. Solflare cards are still paused on 2026-10-15 (return "expected in August" not met).
-- **Cypher Card**: marked Discontinued (cards cancelled 2026-08-08, service ended 2026-09-06).
-- **Wirex Card**: issuer page now advertises Wirex One with up to 8% cashback in USD. The old monthly fee range is no longer stated and is TBD. The Wirex-issued Cardano Card ends 2026-10-31 (secondary).
-- **Added**: Bleap, Tangem Pay, Phantom Cash Card. **Updated**: Kraken (Krak US Visa card launched 2026-08-18; UK/EEA Mastercard), OKX FX 0%, Nummus annual fee, Gemini and Bitget reward assets, region asterisks removed for Tuyo, Fuse and Jupiter (US availability stated on their pages).
-
-**Key corrections:**
-- **Wirex Card vs Wirex One (December 22, 2026):** official wirex.one pages describe one current product, Wirex One; "Wirex Card" is the card inside Wirex One (official FAQ), with no separate current Wirex Card programme. Status set to ✅, annual fee $0, FX 0%, cashback 0.5-8% USD by membership tier, Biz ✅; legacy Wirex app discontinued 2026-10-29 in most markets outside UK/El Salvador (status.wirexapp.com).
-- **Custody recheck (June 2026):** KAST changed from **🔐 Self** to **📋 CeFi** because official KAST terms say transferred virtual assets are sold to KAST and managed through a custodian for KAST. CryptoSpend/Wayex and Spendly also moved from **🔐 Self** to **📋 CeFi** because official materials describe custodial/prepaid top-up models rather than user-controlled keys through card spend.
-- **Second-pass custody review (June 2026):** Jupiter Card changed from **🔐 Self** to **📋 CeFi** because official Jupiter docs say Spend/card balances are managed by regulated financial partners. Bitget Wallet Card changed from **🔐 Self** to **📋 CeFi** because card terms authorize program access/liquidation of wallet assets and DCS card prepayments are not held for the user. Nummus Wallet Card returned to **📋 CeFi** because the card is issued/managed by external financial providers even though Nummus can integrate a non-custodial crypto wallet.
-- **OKX custody (superseded, Oct 2026):** a June 2026 note moved OKX Card to Self. The Oct 2026 review returned it to **🏦 Exch** because OKX Pay holds the balance. OKX's own explainer is ambiguous.
-- **Wirex custody note (June 2026):** Wirex stays **📋 CeFi** in this table. The self-custody evidence found during review maps to Wirex One / Wirex BaaS, not clearly to the legacy Wirex Card row.
-- **Gnosis Pay**: The former regional listing is historical; direct signups are closed and the legacy card stopped on 2026-12-20 23:59 UTC.
-- **MetaMask Card**: Available in most of the EU/EEA, UK, Switzerland, Canada, select LATAM, Japan, New Zealand, Thailand, Vietnam, Bahrain and Oman. **US signups temporarily closed**. New Metal card orders are closed (existing cards keep 3% cashback until they expire); the virtual card pays 1%.
-- **Binance Card**: Region changed from Global to **🇧🇷 Brazil only** - verified via binance.com January 2026; FX fee is 1-2%
-- **RedotPay**: Region clarified to **🌍 Global\*** (US and Singapore unavailable per official issuance restrictions); annual fee corrected to **$0** with one-time card issuance fees tracked separately
-- Ready Card: relaunched as esports community cards that earn points, not cashback (checked 2026-12-24)
-- Binance Card: Max cash back is **3%** (was incorrectly listed as "Up to 8%")
-- Crypto.com Visa: Base tier has **0%** cash back (requires $400+ CRO stake for rewards); US now has **Visa Signature® Credit Card** with different tier structure
-- Nexo Card: Has **FX fees on weekdays** (was listed as 0%)
-- **Hi Card**: Website shows 2021-2022 copyright, card product status uncertain ⚠️
-- **Kontigo**: ❌ Card program shut down by Rain in January 2026. The company had a $340K USDC hack affecting 1,005 users
-- **Tuyo**: Available in 41 countries (US, Spain, EU, LATAM) but NOT Australia; correct URL is tuyo.com/card
-- **Fuse Wallet Card**: "available in over 18 countries" (excluded US states: NY, AK); virtual prepaid Visa issued by Lead Bank, program manager Bridge Ventures (fusewallet.com)
-- **Solflare Card**: 46 countries and territories, not the US (checked 2026-12-24); up to 1.5% cashback capped at $50/mo (read 2026-12-05). Earlier: no cashback, raffle rewards until Feb 2026
-- **Bybit Card**: 2-10% by tier/VIP level on crypto-funded spend (help centre, checked 2026-12-24); free issuance, $100 ATM withdrawals free then 2% fee; product is not available to EEA customers and supports USD fiat + BTC/ETH/XRP/TON/USDT/USDC/MNT/BNB.
-- **Swissborg Card**: Card page is [swissborg.com/crypto-debit-card](https://swissborg.com/crypto-debit-card) (checked 2026-12-24)
-- **Uphold Card**: Card pages `/card` and `/debit-card` could not be retrieved at check time; product status uncertain
-- **Slash Platinum Card**: Verified on slash.com corporate cards page (April 2026): up to 2% cashback, free/pro pricing tiers ($0 or $25/month), and 1% foreign transaction fee (min $0.4). Card issued by Column N.A. (Member FDIC), Slash is fintech not bank.
-- **Meow Card**: Verified on meow.com/cards (April 2026): unlimited virtual/physical cards, no annual fee, no credit checks, global regions listed, and up to 1.5% cashback with variable rewards disclosures. Meow is fintech; card issued by Lead Bank.
-- **ToonPay Card**: Verified on toonpay.io (April 2026): Web2-to-Web3 debit card messaging, up to 15% cashback headline (and up to 30% via activated cashback plans), with published baseline plan fees showing 2% FX + 2% processing, $12 KYC, and $80 basic physical card.
-- **Nummus Wallet Card**: App Store listing (April 2026) confirms offshore accounts + virtual/physical cards + ATM withdrawals + fiat/crypto transfers. June 2026 terms confirm non-custodial wallet integration, but card issuance and financial accounts are controlled by external financial service providers, so custody remains **📋 CeFi** for card spend.
-
 > ⚠️ **Data Accuracy Note:** Rates, fees, and availability change frequently. Always verify on official card websites before applying.
 
 ---
@@ -194,9 +146,9 @@
 
 ## Quick Summary
 
-> **🔐 Self-Custody Spend-Path Cards:** EtherFi Cash, Tria*, MetaMask Card, ThorWallet*, Payy*, Avici Money, Plasma One, Ethena Pay (beta; collateral can be liquidated), Tuyo, Solflare, Ready Card, Solayer Pay, Solid, Rizon, Peanut, Fuse Wallet Card and Amp Pay Black Card. *Official card terms not fully retrievable; see the Oct 2026 verification log in [CRYPTO_CARDS_DETAILS.md](./CRYPTO_CARDS_DETAILS.md#verification-log-october-2026). OKX Card is Exch (OKX Pay holds the balance); 1inch Card is CeFi (prepaid Mastercard, Monavate/Baanx).
+> **🔐 Self-Custody Spend-Path Cards:** EtherFi Cash, Tria*, MetaMask Card, ThorWallet*, Payy*, Avici Money, Plasma One, Ethena Pay (beta; collateral can be liquidated), Tuyo, Solflare, Ready Card, Solayer Pay, Solid, Rizon, Peanut, Fuse Wallet Card and Amp Pay Black Card. *Official card terms not fully retrievable; each card's issuer, key-holder and source are in the detailed reviews. OKX Card is Exch (OKX Pay holds the balance); 1inch Card is CeFi (prepaid Mastercard, Monavate/Baanx).
 
-**Last Updated:** December 24, 2026 | [December re-check](./CRYPTO_CARDS_DETAILS.md#re-check-2026-12-11) | [Scoring Methodology](./CRYPTO_CARDS_DETAILS.md#scoring-methodology) | [Custody Model Taxonomy](./CRYPTO_CARDS_DETAILS.md#custody-model-taxonomy) | [Card Categories](./CRYPTO_CARDS_DETAILS.md#card-categories)
+**Last Updated:** December 24, 2026 | [Scoring Methodology](./CRYPTO_CARDS_DETAILS.md#scoring-methodology) | [Custody Model Taxonomy](./CRYPTO_CARDS_DETAILS.md#custody-model-taxonomy) | [Card Categories](./CRYPTO_CARDS_DETAILS.md#card-categories)
 
 **Related:** See [Software Wallet Comparison](./SOFTWARE_WALLETS.md) and [Hardware Wallet Comparison](./HARDWARE_WALLETS.md) for wallet recommendations.
 
@@ -212,7 +164,7 @@
 
 ### Which crypto cards have a self-custody spend path?
 
-The `Custody` column marks self-custody cards 🔐 Self. The verification log gives each card's issuer, key-holder and source. KAST, 1inch, Jupiter, CryptoSpend/Wayex, OKX, Bitget Wallet Card and Nummus are not treated as self-custodial.
+The `Custody` column marks self-custody cards 🔐 Self. Each card's issuer, key-holder and source are in the detailed reviews. KAST, 1inch, Jupiter, CryptoSpend/Wayex, OKX, Bitget Wallet Card and Nummus are not treated as self-custodial.
 
 ### What is the best crypto card for the US?
 

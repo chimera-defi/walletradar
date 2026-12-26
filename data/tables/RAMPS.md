@@ -34,7 +34,7 @@
 | [**onesafe**](https://onesafe.io/) | 66 | Both | ✅ | ✅ | Select Global | 0.15% (fiat deposits/withdrawals); +0.25% on FX deposits | Custom | Good (API) | ✅ | 2022 | 🔴 Unknown | Enterprise | 🔴 |
 | [**Coinmama**](https://www.coinmama.com/) | 62 | On-Ramp | ✅ | ⚠️ Europe (SEPA banks only) | ~190+ Countries | High | ~$30.00 ‡ | Basic (Widget) | ✅ | 2013 | 🟢 Revenue | Simple on-ramp | 🔴 |
 
-> **‡ UNVERIFIED:** the cell was not confirmed from a primary source on 2026-10-15 (see [RAMPS_DETAILS.md](./RAMPS_DETAILS.md#verification-status-by-provider-2026-10-15)). It still feeds the generated score.
+> **‡ UNVERIFIED:** the cell was not confirmed from a primary source on 2026-10-15. It still feeds the generated score.
 
 > **Robinhood Connect:** selling needs a Robinhood investing account; proceeds land there ([robinhood.com support](https://robinhood.com/us/en/support/articles/robinhood-connect/), read 2026-12-24).
 
