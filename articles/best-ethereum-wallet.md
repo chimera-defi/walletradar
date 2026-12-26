@@ -14,7 +14,7 @@ tags: ["guide", "ethereum", "wallets", "defi", "nft", "multi-chain"]
 - **Best for developers:** **Rabby (86)** ([rabby.io](https://rabby.io/))
 - **Best multi-chain stability:** **Trust (82)** ([trustwallet.com](https://trustwallet.com/))
 - **NFT and Ethereum focus:** **Rainbow (69)** ([software wallet table](/docs/software-wallets/))
-- **Widest compatibility:** **MetaMask (87)** ([metamask.com](https://metamask.com/))
+- **Highest score / compatibility:** **MetaMask (87)** ([metamask.com](https://metamask.com/))
 
 Source: [software wallet table](https://github.com/chimera-defi/walletradar/blob/main/data/tables/SOFTWARE_WALLETS.md) ([site view](/docs/software-wallets/))
 
