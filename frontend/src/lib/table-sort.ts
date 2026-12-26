@@ -43,7 +43,7 @@ function statusRank(cell: string): number | null {
 // Unknown cells ("TBD", "?", "-", empty) carry no value and sort last in both directions.
 const UNKNOWN_CELL = /^(tbd|\?|-|—|–)?$/i;
 
-export function isUnknownCell(cell: string): boolean {
+function isUnknownCell(cell: string): boolean {
   const t = cell.trim().replace(/[†‡§*‖¶]/g, '').trim();
   if (!t) return true;
   if (/^(tbd|unknown|n\/a)(?![a-z])/i.test(t)) return true;

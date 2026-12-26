@@ -284,7 +284,7 @@ function drawFooter(ctx, stats) {
   ctx.font = '16px Arial, sans-serif';
   
   let x = 50;
-  stats.forEach((stat, i) => {
+  stats.forEach((stat) => {
     ctx.fillStyle = COLORS.text;
     ctx.font = 'bold 20px Arial, sans-serif';
     ctx.fillText(stat.value, x, y + 5);
