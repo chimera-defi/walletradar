@@ -8,15 +8,11 @@ Where our data comes from, and how to check a link is safe.
 
 ### Official product sites
 
-Examples: trezor.io, ledger.com, coldcard.com, keyst.one, bitbox.swiss.
-
-Use these links to verify features, download from the official source and identify fake sites. We avoid redirect URLs, shortened links, look-alike domains and unofficial mirrors.
+Examples: trezor.io, ledger.com, coldcard.com, keyst.one, bitbox.swiss. Use these to verify features, download from the official source and identify fake sites. We avoid redirect URLs, shortened links, look-alike domains and unofficial mirrors.
 
 ### GitHub repositories
 
-Examples: trezor-firmware, ledger-live, rainbow, metamask-extension.
-
-We link them to check open-source claims, track commits and releases, and show community activity (stars, issues, forks). GitHub is the canonical source for open-source code.
+Examples: trezor-firmware, ledger-live, rainbow, metamask-extension. We link them to check open-source claims, track commits and releases, and show community activity (stars, issues, forks). GitHub is the canonical source for open-source code.
 
 ### Security audits and certifications
 
@@ -65,12 +61,9 @@ Official accounts, GitHub profiles and forums. We link them as alternative ways 
 
 ## Link attribution: utm_source
 
-External links may carry `utm_source=walletradar&utm_medium=comparison`.
+External links may carry `utm_source=walletradar&utm_medium=comparison`. For example, you see `https://trezor.io/`, and your browser opens `https://trezor.io/?utm_source=walletradar&utm_medium=comparison`.
 
-- You see `https://trezor.io/`.
-- Your browser opens `https://trezor.io/?utm_source=walletradar&utm_medium=comparison`.
-
-Why: the site you visit can see the traffic came from Wallet Radar, and we do not hide that we are the referrer. The parameters are visible in the address bar, collect no personal data, and you can delete them without breaking the page.
+The site you visit can see the traffic came from Wallet Radar, and we do not hide that we are the referrer. The parameters are visible in the address bar, collect no personal data, and you can delete them without breaking the page.
 
 If a link ever has a commercial relationship, we disclose it on the page. It never affects method, ranking or inclusion.
 

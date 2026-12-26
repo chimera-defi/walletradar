@@ -4,9 +4,7 @@
 
 ## Our Mission
 
-Wallet Radar is an **independent, educational research platform**. It compares crypto access products, payment rails and blockchain tools.
-
-No product provider, exchange or financial institution owns or controls us. We publish source-linked research for developers and crypto users.
+Wallet Radar is an **independent, educational research platform** comparing crypto access products, payment rails and blockchain tools. No product provider, exchange or financial institution owns or controls us. We publish source-linked research for developers and crypto users.
 
 ## What We Do
 
