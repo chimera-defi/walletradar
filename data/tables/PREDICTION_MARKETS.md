@@ -12,11 +12,11 @@ Prediction markets offer contracts on events. Manifold uses play money. Venues a
 
 | Venue | US access | Status | Type | Chain or region | Collateral | 24h Vol | 30d Vol | All-time Vol | Listed | Latest raise |
 | ------- | ----------- | -------- | ------ | ----------------------- | ------------ | ------------ | ------------ | ----------------- | -------------------- | -------------- |
-| [**Kalshi**](https://kalshi.com) | Unknown | Live | CFTC-regulated exchange | US; open to many other countries | USD | ~$589M | ~$19.6B | ~$136B | - | ~$1B Series G, ~$40B valuation (2026-10) |
-| [**Polymarket**](https://polymarket.com) | Barred on the international site; separate US venue | Live | On-chain order book | Polygon | pUSD (fee page says USDC) | ~$49.2M | ~$2.1B | ~$53.4B | 2021-10 | ~$600M (2026-03) |
-| [**Opinion**](https://opinion.trade) | Barred | Live | On-chain | BNB Chain | Unknown | ~$63.6K | ~$826K | ~$6.34B | 2025-10 | ~$20M Series A (2026-02) |
-| [**Limitless**](https://limitless.exchange) | Barred | Live | On-chain | Base | USDC | ~$2.83K | ~$246K | ~$1.47B | 2024-09 | ~$9M Seed (2025-10) |
-| [**Myriad**](https://myriad.markets) | Unknown | Live | On-chain book and AMM | BNB Chain; other EVM | USD1; some USDT | $0 | ~$12.9K | ~$235M | 2025-09 | - |
+| [**Kalshi**](https://kalshi.com) | Unknown | Live | CFTC-regulated exchange | US; open to many other countries | USD | ~$706M | ~$20.3B | ~$137B | - | ~$1B Series G, ~$40B valuation (2026-10) |
+| [**Polymarket**](https://polymarket.com) | Barred on the international site; separate US venue | Live | On-chain order book | Polygon | pUSD (fee page says USDC) | ~$52.5M | ~$2.1B | ~$53.4B | 2021-10 | ~$600M (2026-03) |
+| [**Opinion**](https://opinion.trade) | Barred | Live | On-chain | BNB Chain | Unknown | ~$28.8K | ~$826K | ~$6.34B | 2025-10 | ~$20M Series A (2026-02) |
+| [**Limitless**](https://limitless.exchange) | Barred | Live | On-chain | Base | USDC | ~$2.87K | ~$246K | ~$1.47B | 2024-09 | ~$9M Seed (2025-10) |
+| [**Myriad**](https://myriad.markets) | Unknown | Live | On-chain book and AMM | BNB Chain; other EVM | USD1; some USDT | ~$42 | ~$12.9K | ~$235M | 2025-09 | - |
 | [**Azuro**](https://azuro.org) | Unknown | Paused | On-chain protocol | EVM chains | Unknown | $0 | $0 | ~$9.58M | 2022-07 | ~$3.5M Private (2024-04) |
 | [**Manifold**](https://manifold.markets) | Unknown | Live | Play-money | - | Mana (no cash value) | - | - | - | - | - |
 | [**PredictIt**](https://www.predictit.org) | Unknown | Live | US exchange | US | USD | - | - | - | - | - |
