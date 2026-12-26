@@ -11,7 +11,7 @@ tags: ["comparison", "perp-dexes", "hyperliquid", "lighter", "aster", "dydx"]
 
 ## Quick Answer
 
-**Pick Hyperliquid for the most open interest, Lighter for no trading fee.** Hyperliquid Core (the default dex, without HIP-3 deployers such as tradeXYZ) had ~$6.28B of open interest on December 26, 2026, the most of any perp DEX. Lighter charges 0% on regular orders from its standard account. dYdX has the least open interest of the four (~$38M).
+**Pick Hyperliquid for the most open interest, Lighter for no trading fee.** Hyperliquid Core (the default dex, without HIP-3 deployers such as tradeXYZ) had ~$6.30B of open interest on December 26, 2026, the most of any perp DEX. Lighter charges 0% on regular orders from its standard account. dYdX has the least open interest of the four (~$38M).
 
 | | Hyperliquid | Lighter | Aster | dYdX |
 |---|---|---|---|---|
@@ -19,7 +19,7 @@ tags: ["comparison", "perp-dexes", "hyperliquid", "lighter", "aster", "dydx"]
 | **Fee on a $10,000 market order** | $4.50 | $0 | $4.00 | $5.00 |
 | **Max leverage (BTC)** | 40x | 50x | not stated | 50x |
 | **Chain** | Own L1 | Ethereum ZK rollup | Aster Chain; BNB, Ethereum, Solana, Arbitrum | Cosmos appchain |
-| **Open interest** | ~$6.28B | ~$729M | ~$1.63B | ~$38M |
+| **Open interest** | ~$6.30B | ~$745M | ~$1.64B | ~$38M |
 | **US users** | not confirmed | barred | barred | barred |
 
 - Fees: base tier, low volume. Funding, gas and spread are not included.
@@ -51,11 +51,11 @@ A market order pays the taker fee. Open and close a $10,000 position with market
 
 Open interest is the value of all open positions. It is a rough guide to how much a venue is used. It does not measure order-book depth or the slippage on your order.
 
-| Venue | Open interest (Dec 26, 2026) | Share of the $16.95B PerpDexList tracks |
+| Venue | Open interest (Dec 26, 2026) | Share of the $17.00B PerpDexList tracks |
 |---|---|---|
-| Hyperliquid | ~$6.28B | ~37% |
-| Aster | ~$1.63B | ~10% |
-| Lighter | ~$729M | ~4% |
+| Hyperliquid | ~$6.30B | ~37% |
+| Aster | ~$1.64B | ~10% |
+| Lighter | ~$745M | ~4% |
 | dYdX | ~$38M | ~0.2% |
 
 tradeXYZ, second overall at ~$4.57B, runs on Hyperliquid and lists stock and index perps, not BTC.
