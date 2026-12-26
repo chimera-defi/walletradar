@@ -141,7 +141,6 @@ function buildScoreDeltaVsNext(values: { score: number; name: string }[]) {
   });
 }
 
-// Comparison row component
 function ComparisonRow({
   label,
   values,
@@ -215,7 +214,6 @@ function ComparisonRow({
                 {value}
               </span>
             ) : React.isValidElement(value) ? (
-              // Render React elements (like links) directly
               value
             ) : value ? (
               <span>{String(value)}</span>
@@ -229,7 +227,6 @@ function ComparisonRow({
   );
 }
 
-// Section header
 function SectionHeader({
   title,
   isOpen,
@@ -256,7 +253,6 @@ function SectionHeader({
   );
 }
 
-// ─── Generic comparison table scaffold ──────────────────────────────────────
 interface BaseItem {
   id: string;
   name: string;
@@ -264,41 +260,45 @@ interface BaseItem {
   scoreBreakdown: ScoreBreakdownEntry[];
 }
 
-type SectionMap<S extends string> = Record<S | 'breakdown', boolean>;
+type SectionMap = Record<string, boolean>;
+type RowValue = string | number | boolean | null | undefined | React.ReactNode;
 
-interface ComparisonTableScaffoldProps<T extends BaseItem, S extends string> {
-  items: T[];
-  onRemove: (id: string) => void;
-  sectionKeys: readonly S[];
-  breakdownPrefix: string;
-  renderItemName?: (item: T) => React.ReactNode;
-  renderSections: (
-    sections: SectionMap<S>,
-    toggle: (key: S | 'breakdown') => void,
-    colSpan: number,
-    items: T[],
-    breakdownRows: ScoreBreakdownRow[]
-  ) => React.ReactNode;
+interface ComparisonRowSpec<T> {
+  label: string;
+  values: (items: T[]) => RowValue[];
+  highlight?: boolean;
+  isBoolean?: boolean;
 }
 
-function ComparisonTableScaffold<T extends BaseItem, S extends string>({
+interface ComparisonSectionSpec<T> {
+  key: string;
+  title: string;
+  rows: ComparisonRowSpec<T>[];
+  footer?: (colSpan: number) => React.ReactNode;
+}
+
+interface ComparisonTableScaffoldProps<T extends BaseItem> {
+  items: T[];
+  onRemove: (id: string) => void;
+  sections: ComparisonSectionSpec<T>[];
+  breakdownPrefix: string;
+  renderItemName?: (item: T) => React.ReactNode;
+}
+
+function ComparisonTableScaffold<T extends BaseItem>({
   items,
   onRemove,
-  sectionKeys,
+  sections: sectionSpecs,
   breakdownPrefix,
   renderItemName,
-  renderSections,
-}: ComparisonTableScaffoldProps<T, S>) {
-  const initial = {} as SectionMap<S>;
-  ([...sectionKeys, 'breakdown'] as (S | 'breakdown')[]).forEach((k) => {
-    (initial as Record<string, boolean>)[k] = true;
-  });
+}: ComparisonTableScaffoldProps<T>) {
+  const [sections, setSections] = useState<SectionMap>(() =>
+    Object.fromEntries([...sectionSpecs.map(s => s.key), 'breakdown'].map(k => [k, true]))
+  );
 
-  const [sections, setSections] = useState<SectionMap<S>>(initial);
-
-  const toggle = useCallback((section: S | 'breakdown') => {
-    setSections(prev => ({ ...prev, [section]: !prev[section as keyof SectionMap<S>] }));
-  }, []);
+  const toggle = (section: string) => {
+    setSections(prev => ({ ...prev, [section]: !prev[section] }));
+  };
 
   const colSpan = items.length + 1;
   const breakdownRows = useMemo(() => buildScoreBreakdownRows(items), [items]);
@@ -341,7 +341,28 @@ function ComparisonTableScaffold<T extends BaseItem, S extends string>({
         </tr>
       </thead>
       <tbody>
-        {renderSections(sections, toggle, colSpan, items, breakdownRows)}
+        {sectionSpecs.map(section => {
+          const isOpen = sections[section.key];
+          return (
+            <React.Fragment key={section.key}>
+              <SectionHeader title={section.title} isOpen={isOpen} onToggle={() => toggle(section.key)} colSpan={colSpan} />
+              {isOpen && (
+                <>
+                  {section.rows.map(row => (
+                    <ComparisonRow
+                      key={row.label}
+                      label={row.label}
+                      values={row.values(items)}
+                      highlight={row.highlight}
+                      isBoolean={row.isBoolean}
+                    />
+                  ))}
+                  {section.footer?.(colSpan)}
+                </>
+              )}
+            </React.Fragment>
+          );
+        })}
         <SectionHeader
           title="Score Breakdown"
           isOpen={sections.breakdown}
@@ -368,239 +389,92 @@ function ComparisonTableScaffold<T extends BaseItem, S extends string>({
   );
 }
 
-// ─── Software wallet comparison ──────────────────────────────────────────────
-function SoftwareWalletComparison({
-  wallets,
-  onRemove,
-}: {
-  wallets: SoftwareWallet[];
-  onRemove: (id: string) => void;
-}) {
-  return (
-    <ComparisonTableScaffold
-      items={wallets}
-      onRemove={onRemove}
-      sectionKeys={['general', 'security', 'features', 'development'] as const}
-      breakdownPrefix="software"
-      renderSections={(sections, toggle, colSpan, items) => (
-        <>
-          <SectionHeader title="General" isOpen={sections.general} onToggle={() => toggle('general')} colSpan={colSpan} />
-          {sections.general && (
-            <>
-              <ComparisonRow label="Score Delta (vs next)" values={buildScoreDeltaVsNext(items)} />
-              <ComparisonRow label="Score" values={items.map(w => w.score)} highlight />
-              <ComparisonRow label="Recommendation" values={items.map(w => w.recommendation)} />
-              <ComparisonRow label="Best For" values={items.map(w => w.bestFor)} />
-              <ComparisonRow label="Chain Support" values={items.map(w => <ChainSupportDisplay key={w.id} chains={w.chains} />)} />
-              <ComparisonRow label="Mobile App" values={items.map(w => w.devices.mobile)} isBoolean />
-              <ComparisonRow label="Browser Extension" values={items.map(w => w.devices.browser)} isBoolean />
-              <ComparisonRow label="Desktop App" values={items.map(w => w.devices.desktop)} isBoolean />
-            </>
-          )}
-          <SectionHeader title="Security & Trust" isOpen={sections.security} onToggle={() => toggle('security')} colSpan={colSpan} />
-          {sections.security && (
-            <>
-              <ComparisonRow label="License" values={items.map(w => w.licenseType)} />
-              <ComparisonRow label="Open Source" values={items.map(w => w.license)} />
-              <ComparisonRow label="Security Audits" values={items.map(w => w.audits)} />
-              <ComparisonRow label="Funding" values={items.map(w => `${w.funding} (${w.fundingSource})`)} />
-              <ComparisonRow label="Tx Simulation" values={items.map(w => w.txSimulation)} isBoolean />
-              <ComparisonRow label="Scam Alerts" values={items.map(w => w.scamAlerts)} />
-            </>
-          )}
-          <SectionHeader title="Features" isOpen={sections.features} onToggle={() => toggle('features')} colSpan={colSpan} />
-          {sections.features && (
-            <>
-              <ComparisonRow label="Custom RPC" values={items.map(w => w.rpc)} />
-              <ComparisonRow label="Testnet Support" values={items.map(w => w.testnets)} isBoolean />
-              <ComparisonRow label="Account Types" values={items.map(w => w.accountTypes.join(', '))} />
-              <ComparisonRow label="ENS/Naming" values={items.map(w => w.ensNaming)} />
-              <ComparisonRow label="Hardware Wallet Support" values={items.map(w => w.hardwareSupport)} isBoolean />
-            </>
-          )}
-          <SectionHeader title="Development Activity" isOpen={sections.development} onToggle={() => toggle('development')} colSpan={colSpan} />
-          {sections.development && (
-            <>
-              <ComparisonRow label="Activity Status" values={items.map(w => w.active)} />
-              <ComparisonRow label="Releases/Month" values={items.map(w => w.releasesPerMonth)} />
-              <ComparisonRow
-                label="GitHub"
-                values={items.map(w =>
-                  w.github ? (
-                    <a key={w.id} href={w.github} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline inline-flex items-center gap-1">
-                      <Github className="h-4 w-4" />View
-                    </a>
-                  ) : 'Private'
-                )}
-              />
-            </>
-          )}
-        </>
-      )}
-    />
-  );
+function githubValue(item: { id: string; github: string | null }) {
+  return item.github ? (
+    <a key={item.id} href={item.github} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline inline-flex items-center gap-1">
+      <Github className="h-4 w-4" />View
+    </a>
+  ) : 'Private';
 }
 
-// ─── Hardware wallet comparison ──────────────────────────────────────────────
-function HardwareWalletComparison({
-  wallets,
-  onRemove,
-}: {
-  wallets: HardwareWallet[];
-  onRemove: (id: string) => void;
-}) {
-  return (
-    <ComparisonTableScaffold
-      items={wallets}
-      onRemove={onRemove}
-      sectionKeys={['general', 'security', 'features'] as const}
-      breakdownPrefix="hardware"
-      renderSections={(sections, toggle, colSpan, items) => (
-        <>
-          <SectionHeader title="General" isOpen={sections.general} onToggle={() => toggle('general')} colSpan={colSpan} />
-          {sections.general && (
-            <>
-              <ComparisonRow label="Score Delta (vs next)" values={buildScoreDeltaVsNext(items)} />
-              <ComparisonRow label="Score" values={items.map(w => w.score)} highlight />
-              <ComparisonRow label="Recommendation" values={items.map(w => w.recommendation)} />
-              <ComparisonRow label="Price" values={items.map(w => w.priceText)} />
-              <ComparisonRow label="Display" values={items.map(w => w.display)} />
-              <ComparisonRow label="Connectivity" values={items.map(w => w.connectivity.join(', '))} />
-            </>
-          )}
-          <SectionHeader title="Security" isOpen={sections.security} onToggle={() => toggle('security')} colSpan={colSpan} />
-          {sections.security && (
-            <>
-              <ComparisonRow label="Air-Gapped" values={items.map(w => w.airGap)} isBoolean />
-              <ComparisonRow label="Secure Element" values={items.map(w => w.secureElement)} isBoolean />
-              <ComparisonRow label="SE Type" values={items.map(w => w.secureElementType || '-')} />
-              <ComparisonRow label="Open Source" values={items.map(w => w.openSource)} />
-            </>
-          )}
-          <SectionHeader title="Development" isOpen={sections.features} onToggle={() => toggle('features')} colSpan={colSpan} />
-          {sections.features && (
-            <>
-              <ComparisonRow label="Activity Status" values={items.map(w => w.active)} />
-              <ComparisonRow
-                label="GitHub"
-                values={items.map(w =>
-                  w.github ? (
-                    <a key={w.id} href={w.github} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline inline-flex items-center gap-1">
-                      <Github className="h-4 w-4" />View
-                    </a>
-                  ) : 'Private'
-                )}
-              />
-              <ComparisonRow
-                label="Website"
-                values={items.map(w =>
-                  w.url ? (
-                    <ProductLink key={w.id} href={w.url} place="compare" className="text-primary hover:underline inline-flex items-center gap-1">
-                      <ExternalLink className="h-4 w-4" />Visit
-                    </ProductLink>
-                  ) : '-'
-                )}
-              />
-            </>
-          )}
-        </>
-      )}
-    />
-  );
+function websiteValue(item: { id: string; url: string | null }) {
+  return item.url ? (
+    <ProductLink key={item.id} href={item.url} place="compare" className="text-primary hover:underline inline-flex items-center gap-1">
+      <ExternalLink className="h-4 w-4" />Visit
+    </ProductLink>
+  ) : '-';
 }
 
-// ─── Crypto card comparison ───────────────────────────────────────────────────
-function CryptoCardComparison({
-  cards,
-  onRemove,
-}: {
-  cards: CryptoCard[];
-  onRemove: (id: string) => void;
-}) {
-  const [spendText, setSpendText] = useState('1000');
-  const [foreignText, setForeignText] = useState('20');
-  const monthlySpend = Math.min(1000000, Math.max(0, Number(spendText) || 0));
-  const foreignSharePct = Math.min(100, Math.max(0, Number(foreignText) || 0));
-  return (
-    <>
-    <div className="flex flex-wrap items-end gap-4 mb-3 text-sm">
-      <label className="flex flex-col gap-1">
-        <span className="text-muted-foreground">Monthly spend (USD)</span>
-        <input
-          type="number" min={0} max={1000000} step={100} value={spendText}
-          onChange={e => setSpendText(e.target.value)}
-          className="w-32 rounded-md border border-border bg-card px-2 py-1 text-foreground"
-        />
-      </label>
-      <label className="flex flex-col gap-1">
-        <span className="text-muted-foreground" title="Share of spend in a currency other than the card's own settlement currency. It describes currency, not geography.">Non-settlement-currency spend (%)</span>
-        <input
-          type="number" min={0} max={100} step={5} value={foreignText}
-          onChange={e => setForeignText(e.target.value)}
-          className="w-24 rounded-md border border-border bg-card px-2 py-1 text-foreground"
-        />
-      </label>
-    </div>
-    <ComparisonTableScaffold
-      items={cards}
-      onRemove={onRemove}
-      sectionKeys={['general', 'rewards', 'fees'] as const}
-      breakdownPrefix="cards"
-      renderSections={(sections, toggle, colSpan, items) => (
-        <>
-          <SectionHeader title="General" isOpen={sections.general} onToggle={() => toggle('general')} colSpan={colSpan} />
-          {sections.general && (
-            <>
-              <ComparisonRow label="Score Delta (vs next)" values={buildScoreDeltaVsNext(items)} />
-              <ComparisonRow label="Score" values={items.map(c => c.score)} highlight />
-              <ComparisonRow label="Card Type" values={items.map(c => c.cardType)} />
-              <ComparisonRow label="Custody" values={items.map(c => c.custody)} />
-              <ComparisonRow label="Region" values={items.map(c => c.region)} />
-              <ComparisonRow label="Business Support" values={items.map(c => c.businessSupport === 'yes')} isBoolean />
-              <ComparisonRow label="Status" values={items.map(c => c.status)} />
-              <ComparisonRow label="Last verified" values={items.map(c => <FreshnessBadge key={c.id} lastVerified={c.lastVerified} />)} />
-            </>
-          )}
-          <SectionHeader title="Rewards" isOpen={sections.rewards} onToggle={() => toggle('rewards')} colSpan={colSpan} />
-          {sections.rewards && (
-            <>
-              <ComparisonRow label="Cashback" values={items.map(c => c.cashBack)} />
-              <ComparisonRow label="Max Cashback %" values={items.map(c => c.cashBackMax)} highlight />
-              <ComparisonRow label="Reward Token" values={items.map(c => c.rewards)} />
-              <ComparisonRow label="Best For" values={items.map(c => c.bestFor)} />
-              <ComparisonRow
-                label="Est. net per year (USD)"
-                values={items.map(c => formatEstimate(estimateEarnings(c, { monthlySpend, foreignSharePct })))}
-                highlight
-              />
-              <tr><td colSpan={colSpan} className="px-4 py-2 text-xs text-muted-foreground">{EARNINGS_CAVEAT}</td></tr>
-            </>
-          )}
-          <SectionHeader title="Fees" isOpen={sections.fees} onToggle={() => toggle('fees')} colSpan={colSpan} />
-          {sections.fees && (
-            <>
-              <ComparisonRow label="Annual Fee" values={items.map(c => c.annualFee)} />
-              <ComparisonRow label="FX Fee" values={items.map(c => c.fxFee)} />
-              <ComparisonRow
-                label="Apply"
-                values={items.map(c => {
-                  // Closed signups never show Apply; the link, if any, is the migration notice.
-                  const closed = c.applicationStatus === 'closed';
-                  const href = closed ? c.noticeUrl : c.providerUrl;
-                  return href ? (
-                    <ProductLink key={c.id} href={href} place="compare" className="text-primary hover:underline inline-flex items-center gap-1">
-                      <ExternalLink className="h-4 w-4" />{closed ? (c.noticeLabel ?? 'Migration notice') : 'Apply'}
-                    </ProductLink>
-                  ) : '-';
-                })}
-              />
-            </>
-          )}
-        </>
-      )}
-    />
-    </>
-  );
+const section = <T,>(
+  key: string,
+  title: string,
+  rows: ComparisonRowSpec<T>[],
+  footer?: (colSpan: number) => React.ReactNode
+): ComparisonSectionSpec<T> => ({ key, title, rows, footer });
+
+type ComparisonProps<T> = { items: T[]; onRemove: (id: string) => void };
+
+const SOFTWARE_SECTIONS: ComparisonSectionSpec<SoftwareWallet>[] = [
+  section<SoftwareWallet>('general', 'General', [
+    { label: 'Score Delta (vs next)', values: items => buildScoreDeltaVsNext(items) },
+    { label: 'Score', values: items => items.map(w => w.score), highlight: true },
+    { label: 'Recommendation', values: items => items.map(w => w.recommendation) },
+    { label: 'Best For', values: items => items.map(w => w.bestFor) },
+    { label: 'Chain Support', values: items => items.map(w => <ChainSupportDisplay key={w.id} chains={w.chains} />) },
+    { label: 'Mobile App', values: items => items.map(w => w.devices.mobile), isBoolean: true },
+    { label: 'Browser Extension', values: items => items.map(w => w.devices.browser), isBoolean: true },
+    { label: 'Desktop App', values: items => items.map(w => w.devices.desktop), isBoolean: true },
+  ]),
+  section<SoftwareWallet>('security', 'Security & Trust', [
+    { label: 'License', values: items => items.map(w => w.licenseType) },
+    { label: 'Open Source', values: items => items.map(w => w.license) },
+    { label: 'Security Audits', values: items => items.map(w => w.audits) },
+    { label: 'Funding', values: items => items.map(w => `${w.funding} (${w.fundingSource})`) },
+    { label: 'Tx Simulation', values: items => items.map(w => w.txSimulation), isBoolean: true },
+    { label: 'Scam Alerts', values: items => items.map(w => w.scamAlerts) },
+  ]),
+  section<SoftwareWallet>('features', 'Features', [
+    { label: 'Custom RPC', values: items => items.map(w => w.rpc) },
+    { label: 'Testnet Support', values: items => items.map(w => w.testnets), isBoolean: true },
+    { label: 'Account Types', values: items => items.map(w => w.accountTypes.join(', ')) },
+    { label: 'ENS/Naming', values: items => items.map(w => w.ensNaming) },
+    { label: 'Hardware Wallet Support', values: items => items.map(w => w.hardwareSupport), isBoolean: true },
+  ]),
+  section<SoftwareWallet>('development', 'Development Activity', [
+    { label: 'Activity Status', values: items => items.map(w => w.active) },
+    { label: 'Releases/Month', values: items => items.map(w => w.releasesPerMonth) },
+    { label: 'GitHub', values: items => items.map(githubValue) },
+  ]),
+];
+
+function SoftwareWalletComparison({ items, onRemove }: ComparisonProps<SoftwareWallet>) {
+  return <ComparisonTableScaffold items={items} onRemove={onRemove} sections={SOFTWARE_SECTIONS} breakdownPrefix="software" />;
+}
+
+const HARDWARE_SECTIONS: ComparisonSectionSpec<HardwareWallet>[] = [
+  section<HardwareWallet>('general', 'General', [
+    { label: 'Score Delta (vs next)', values: items => buildScoreDeltaVsNext(items) },
+    { label: 'Score', values: items => items.map(w => w.score), highlight: true },
+    { label: 'Recommendation', values: items => items.map(w => w.recommendation) },
+    { label: 'Price', values: items => items.map(w => w.priceText) },
+    { label: 'Display', values: items => items.map(w => w.display) },
+    { label: 'Connectivity', values: items => items.map(w => w.connectivity.join(', ')) },
+  ]),
+  section<HardwareWallet>('security', 'Security', [
+    { label: 'Air-Gapped', values: items => items.map(w => w.airGap), isBoolean: true },
+    { label: 'Secure Element', values: items => items.map(w => w.secureElement), isBoolean: true },
+    { label: 'SE Type', values: items => items.map(w => w.secureElementType || '-') },
+    { label: 'Open Source', values: items => items.map(w => w.openSource) },
+  ]),
+  section<HardwareWallet>('features', 'Development', [
+    { label: 'Activity Status', values: items => items.map(w => w.active) },
+    { label: 'GitHub', values: items => items.map(githubValue) },
+    { label: 'Website', values: items => items.map(websiteValue) },
+  ]),
+];
+
+function HardwareWalletComparison({ items, onRemove }: ComparisonProps<HardwareWallet>) {
+  return <ComparisonTableScaffold items={items} onRemove={onRemove} sections={HARDWARE_SECTIONS} breakdownPrefix="hardware" />;
 }
 
 function formatEstimate(e: EarningsEstimate): string {
@@ -611,19 +485,118 @@ function formatEstimate(e: EarningsEstimate): string {
   return range + (e.minRateUnstated ? ' (min assumes 0% rewards)' : '') + (e.oneOffExcluded ? ' + excl. one-off fees' : '');
 }
 
-// ─── Ramp comparison ──────────────────────────────────────────────────────────
-function RampComparison({
-  ramps,
-  onRemove,
-}: {
-  ramps: Ramp[];
-  onRemove: (id: string) => void;
-}) {
+function cardSections(monthlySpend: number, foreignSharePct: number): ComparisonSectionSpec<CryptoCard>[] {
+  return [
+    section<CryptoCard>('general', 'General', [
+      { label: 'Score Delta (vs next)', values: items => buildScoreDeltaVsNext(items) },
+      { label: 'Score', values: items => items.map(c => c.score), highlight: true },
+      { label: 'Card Type', values: items => items.map(c => c.cardType) },
+      { label: 'Custody', values: items => items.map(c => c.custody) },
+      { label: 'Region', values: items => items.map(c => c.region) },
+      { label: 'Business Support', values: items => items.map(c => c.businessSupport === 'yes'), isBoolean: true },
+      { label: 'Status', values: items => items.map(c => c.status) },
+      { label: 'Last verified', values: items => items.map(c => <FreshnessBadge key={c.id} lastVerified={c.lastVerified} />) },
+    ]),
+    section<CryptoCard>('rewards', 'Rewards', [
+      { label: 'Cashback', values: items => items.map(c => c.cashBack) },
+      { label: 'Max Cashback %', values: items => items.map(c => c.cashBackMax), highlight: true },
+      { label: 'Reward Token', values: items => items.map(c => c.rewards) },
+      { label: 'Best For', values: items => items.map(c => c.bestFor) },
+      {
+        label: 'Est. net per year (USD)',
+        values: items => items.map(c => formatEstimate(estimateEarnings(c, { monthlySpend, foreignSharePct }))),
+        highlight: true,
+      },
+    ], colSpan => (
+      <tr><td colSpan={colSpan} className="px-4 py-2 text-xs text-muted-foreground">{EARNINGS_CAVEAT}</td></tr>
+    )),
+    section<CryptoCard>('fees', 'Fees', [
+      { label: 'Annual Fee', values: items => items.map(c => c.annualFee) },
+      { label: 'FX Fee', values: items => items.map(c => c.fxFee) },
+      {
+        label: 'Apply',
+        values: items => items.map(c => {
+          // Closed signups never show Apply; the link, if any, is the migration notice.
+          const closed = c.applicationStatus === 'closed';
+          const href = closed ? c.noticeUrl : c.providerUrl;
+          return href ? (
+            <ProductLink key={c.id} href={href} place="compare" className="text-primary hover:underline inline-flex items-center gap-1">
+              <ExternalLink className="h-4 w-4" />{closed ? (c.noticeLabel ?? 'Migration notice') : 'Apply'}
+            </ProductLink>
+          ) : '-';
+        }),
+      },
+    ]),
+  ];
+}
+
+function CryptoCardComparison({ items, onRemove }: ComparisonProps<CryptoCard>) {
+  const [spendText, setSpendText] = useState('1000');
+  const [foreignText, setForeignText] = useState('20');
+  const monthlySpend = Math.min(1000000, Math.max(0, Number(spendText) || 0));
+  const foreignSharePct = Math.min(100, Math.max(0, Number(foreignText) || 0));
+  return (
+    <>
+      <div className="flex flex-wrap items-end gap-4 mb-3 text-sm">
+        <label className="flex flex-col gap-1">
+          <span className="text-muted-foreground">Monthly spend (USD)</span>
+          <input
+            type="number" min={0} max={1000000} step={100} value={spendText}
+            onChange={e => setSpendText(e.target.value)}
+            className="w-32 rounded-md border border-border bg-card px-2 py-1 text-foreground"
+          />
+        </label>
+        <label className="flex flex-col gap-1">
+          <span className="text-muted-foreground" title="Share of spend in a currency other than the card's own settlement currency. It describes currency, not geography.">Non-settlement-currency spend (%)</span>
+          <input
+            type="number" min={0} max={100} step={5} value={foreignText}
+            onChange={e => setForeignText(e.target.value)}
+            className="w-24 rounded-md border border-border bg-card px-2 py-1 text-foreground"
+          />
+        </label>
+      </div>
+      <ComparisonTableScaffold
+        items={items}
+        onRemove={onRemove}
+        sections={cardSections(monthlySpend, foreignSharePct)}
+        breakdownPrefix="cards"
+      />
+    </>
+  );
+}
+
+const RAMP_SECTIONS: ComparisonSectionSpec<Ramp>[] = [
+  section<Ramp>('general', 'General', [
+    { label: 'Score Delta (vs next)', values: items => buildScoreDeltaVsNext(items) },
+    { label: 'Score', values: items => items.map(r => r.score), highlight: true },
+    { label: 'Recommendation', values: items => items.map(r => r.recommendation) },
+    { label: 'Type', values: items => items.map(r => r.rampType) },
+    { label: 'On-Ramp', values: items => items.map(r => r.onRamp), isBoolean: true },
+    { label: 'Off-Ramp', values: items => items.map(r => r.offRamp), isBoolean: true },
+    { label: 'Coverage', values: items => items.map(r => r.coverage) },
+    { label: 'Founded', values: items => items.map(r => r.foundedYear ?? '-') },
+    { label: 'Funding', values: items => items.map(r => `${r.funding} (${r.fundingSource})`) },
+    { label: 'Best For', values: items => items.map(r => r.bestFor) },
+  ]),
+  section<Ramp>('features', 'Features', [
+    { label: 'Dev UX', values: items => items.map(r => r.devUx) },
+    { label: 'Status', values: items => items.map(r => r.status) },
+  ]),
+  section<Ramp>('fees', 'Fees', [
+    { label: 'Fee Model', values: items => items.map(r => r.feeModel) },
+    { label: 'Min Fee', values: items => items.map(r => r.minFee) },
+  ]),
+  section<Ramp>('links', 'Links', [
+    { label: 'Website', values: items => items.map(websiteValue) },
+  ]),
+];
+
+function RampComparison({ items, onRemove }: ComparisonProps<Ramp>) {
   return (
     <ComparisonTableScaffold
-      items={ramps}
+      items={items}
       onRemove={onRemove}
-      sectionKeys={['general', 'features', 'fees', 'links'] as const}
+      sections={RAMP_SECTIONS}
       breakdownPrefix="ramps"
       renderItemName={(item) =>
         item.url ? (
@@ -634,54 +607,6 @@ function RampComparison({
           <span className="font-bold">{item.name}</span>
         )
       }
-      renderSections={(sections, toggle, colSpan, items) => (
-        <>
-          <SectionHeader title="General" isOpen={sections.general} onToggle={() => toggle('general')} colSpan={colSpan} />
-          {sections.general && (
-            <>
-              <ComparisonRow label="Score Delta (vs next)" values={buildScoreDeltaVsNext(items)} />
-              <ComparisonRow label="Score" values={items.map(r => r.score)} highlight />
-              <ComparisonRow label="Recommendation" values={items.map(r => r.recommendation)} />
-              <ComparisonRow label="Type" values={items.map(r => r.rampType)} />
-              <ComparisonRow label="On-Ramp" values={items.map(r => r.onRamp)} isBoolean />
-              <ComparisonRow label="Off-Ramp" values={items.map(r => r.offRamp)} isBoolean />
-              <ComparisonRow label="Coverage" values={items.map(r => r.coverage)} />
-              <ComparisonRow label="Founded" values={items.map(r => r.foundedYear ?? '-')} />
-              <ComparisonRow label="Funding" values={items.map(r => `${r.funding} (${r.fundingSource})`)} />
-              <ComparisonRow label="Best For" values={items.map(r => r.bestFor)} />
-            </>
-          )}
-          <SectionHeader title="Features" isOpen={sections.features} onToggle={() => toggle('features')} colSpan={colSpan} />
-          {sections.features && (
-            <>
-              <ComparisonRow label="Dev UX" values={items.map(r => r.devUx)} />
-              <ComparisonRow label="Status" values={items.map(r => r.status)} />
-            </>
-          )}
-          <SectionHeader title="Fees" isOpen={sections.fees} onToggle={() => toggle('fees')} colSpan={colSpan} />
-          {sections.fees && (
-            <>
-              <ComparisonRow label="Fee Model" values={items.map(r => r.feeModel)} />
-              <ComparisonRow label="Min Fee" values={items.map(r => r.minFee)} />
-            </>
-          )}
-          <SectionHeader title="Links" isOpen={sections.links} onToggle={() => toggle('links')} colSpan={colSpan} />
-          {sections.links && (
-            <>
-              <ComparisonRow
-                label="Website"
-                values={items.map(r =>
-                  r.url ? (
-                    <ProductLink key={r.id} href={r.url} place="compare" className="text-primary hover:underline inline-flex items-center gap-1">
-                      <ExternalLink className="h-4 w-4" />Visit
-                    </ProductLink>
-                  ) : '-'
-                )}
-              />
-            </>
-          )}
-        </>
-      )}
     />
   );
 }
@@ -790,6 +715,13 @@ export function generateComparisonCsv(wallets: WalletData[], type: ComparisonToo
   return rows.map((row) => row.map(toCsvCell).join(',')).join('\n');
 }
 
+const PRODUCT_NOUNS: Record<ComparisonToolProps['type'], { one: string; many: string }> = {
+  software: { one: 'wallet', many: 'wallets' },
+  hardware: { one: 'wallet', many: 'wallets' },
+  cards: { one: 'card', many: 'cards' },
+  ramps: { one: 'ramp', many: 'ramps' },
+};
+
 export function ComparisonTool({
   type,
   selectedWallets,
@@ -803,12 +735,12 @@ export function ComparisonTool({
   const [copyStatus, setCopyStatus] = useState<'idle' | 'success' | 'error'>('idle');
   const comparisonContainerRef = useRef<HTMLDivElement | null>(null);
 
+  const noun = PRODUCT_NOUNS[type];
   const selectedIds = selectedWallets.map(w => w.id);
   const availableWallets = allWallets.filter(w => !selectedIds.includes(w.id));
   // Duplicate selected ids (hand-edited compare URLs) must not render duplicate columns.
   const uniqueSelected = useMemo(() => uniqueWalletsById(selectedWallets), [selectedWallets]);
 
-  // Auto-hide copied notification
   useEffect(() => {
     if (copyStatus === 'idle') return;
     const timer = setTimeout(() => setCopyStatus('idle'), 2500);
@@ -868,10 +800,10 @@ export function ComparisonTool({
     return (
       <div className="text-center py-12 border border-dashed border-border rounded-lg">
         <p className="text-lg text-muted-foreground mb-2">
-          No {type === 'cards' ? 'cards' : type === 'ramps' ? 'ramps' : 'wallets'} selected for comparison
+          No {noun.many} selected for comparison
         </p>
         <p className="text-sm text-muted-foreground">
-          Click the + button on any {type === 'cards' ? 'card' : type === 'ramps' ? 'ramp' : 'wallet'} to add it to the comparison
+          Click the + button on any {noun.one} to add it to the comparison
         </p>
       </div>
     );
@@ -879,11 +811,10 @@ export function ComparisonTool({
 
   return (
     <div ref={comparisonContainerRef} tabIndex={0} onKeyDown={handleKeyDown} className="space-y-4 outline-hidden">
-      {/* Toolbar */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-sm text-muted-foreground">
-            Comparing {uniqueSelected.length} {type === 'cards' ? 'cards' : type === 'ramps' ? 'ramps' : 'wallets'}
+            Comparing {uniqueSelected.length} {noun.many}
           </span>
           {uniqueSelected.length < 4 && availableWallets.length > 0 && (
             <button
@@ -932,7 +863,6 @@ export function ComparisonTool({
         </div>
       </div>
 
-      {/* Comparison table */}
       {type !== 'software' && <AffiliateDisclosure />}
       <p className="text-xs text-muted-foreground sm:hidden">
         Swipe horizontally to compare all columns.
@@ -940,31 +870,30 @@ export function ComparisonTool({
       <div className="max-h-[70vh] overflow-x-auto overflow-y-auto overscroll-contain [WebkitOverflowScrolling:touch] border border-border rounded-lg sm:max-h-none sm:overflow-visible">
         {type === 'software' && (
           <SoftwareWalletComparison
-            wallets={uniqueSelected as SoftwareWallet[]}
+            items={uniqueSelected as SoftwareWallet[]}
             onRemove={onRemove}
           />
         )}
         {type === 'hardware' && (
           <HardwareWalletComparison
-            wallets={uniqueSelected as HardwareWallet[]}
+            items={uniqueSelected as HardwareWallet[]}
             onRemove={onRemove}
           />
         )}
         {type === 'cards' && (
           <CryptoCardComparison
-            cards={uniqueSelected as CryptoCard[]}
+            items={uniqueSelected as CryptoCard[]}
             onRemove={onRemove}
           />
         )}
         {type === 'ramps' && (
           <RampComparison
-            ramps={uniqueSelected as Ramp[]}
+            items={uniqueSelected as Ramp[]}
             onRemove={onRemove}
           />
         )}
       </div>
 
-      {/* Add modal */}
       {showAddModal && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
           <div className="bg-background border border-border rounded-lg p-6 max-w-md w-full max-h-[80vh] overflow-y-auto">

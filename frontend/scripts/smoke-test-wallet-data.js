@@ -641,7 +641,7 @@ function run() {
 
   const comparisonToolPath = path.join(FRONTEND_DIR, 'src', 'components', 'ComparisonTool.tsx');
   const comparisonToolContent = readFileOrFail(comparisonToolPath);
-  const hasComparisonCustodyRow = comparisonToolContent.includes('ComparisonRow label="Custody"');
+  const hasComparisonCustodyRow = comparisonToolContent.includes("{ label: 'Custody', values: items => items.map(c => c.custody) }");
   const hasLegacyComparisonProviderRow = comparisonToolContent.includes('ComparisonRow label="Provider"');
   const hasComparisonCsvCustodyHeader = comparisonToolContent.includes("'Name', 'Score', 'CardType', 'Custody'");
   if (!hasComparisonCustodyRow || hasLegacyComparisonProviderRow || !hasComparisonCsvCustodyHeader) {
