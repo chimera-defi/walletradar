@@ -4,11 +4,11 @@
 
 **Data Sources:** Developer Documentation, Fee Schedules, Integration Guides (re-checked 2026-10-15).
 
-**Verification Status:** Re-checked 2026-10-15. Items that could not be confirmed from a primary page are marked UNVERIFIED. Scores live only in the main table [QR_PAYMENTS.md](./QR_PAYMENTS.md). They are older estimates, and no script computes QR scores, so they were not recomputed. Values marked with "~" are approximate. Check them on official provider websites before integration.
+**Verification Status:** Items that could not be confirmed from a primary page are marked UNVERIFIED. Scores are older estimates and were not recomputed. Values marked with "~" are approximate; check them on official provider websites before integration.
 
 ---
 
-## 💰 Fee Structure Analysis
+## Fee Structure Analysis
 
 Fees matter for merchant adoption.
 
@@ -27,7 +27,7 @@ Fees matter for merchant adoption.
 
 ---
 
-## 🔲 QR Payment Technology
+## QR Payment Technology
 
 ### How QR Payments Work
 
@@ -46,7 +46,7 @@ Fees matter for merchant adoption.
 
 ---
 
-## 🛠️ Developer Experience (DX)
+## Developer Experience (DX)
 
 ### 1. Integration Methods
 
@@ -87,7 +87,7 @@ Fees matter for merchant adoption.
 
 ---
 
-## 🟢 Recommendation Guide
+## Recommendation Guide
 
 ### "I need..."
 
@@ -117,7 +117,7 @@ Fees matter for merchant adoption.
 
 ---
 
-## ⚠️ Implementation Checklist
+## Implementation Checklist
 
 1. **Choose Settlement Preference:** Decide if you want to settle in crypto, fiat, or both
 2. **KYC/KYB Onboarding:** Complete merchant verification with chosen provider
@@ -310,37 +310,12 @@ The scoring system evaluates QR payment providers across multiple dimensions:
 
 ---
 
-## Re-check 2026-12-05
+## Sources
 
-Research covered 8 QR provider rows (24 field checks). Six checks were blocked across two rows: Coinbase Commerce (HTTP 502 at the portal, 403 on Coinbase's other pages) and Alchemy Pay (unreadable JS pages).
+- BitPay: fees and daily fiat settlement ([pricing](https://bitpay.com/pricing/)).
+- Binance Pay: merchant fee not published ([API docs](https://developers.binance.com/docs/binance-pay/introduction)).
 
-- **Flexa** published a 1% fee per payment ([Flexa Payments](https://flexa.co/payments), read 2026-12-05), replacing the unverified fee estimate.
-- **YODL Pay**, **Binance Pay** and **Alchemy Pay** are now 🟢 to match the [table legend](./QR_PAYMENTS.md#legend) for scores of 75 and higher. Scores are unchanged.
-- **Coinbase Commerce:** Coinbase said the Commerce portal would close after 2026-03-31; current state not verified 2026-12-05. Status stays ⚠️. [Commerce portal](https://commerce.coinbase.com/) and [Coinbase Commerce page](https://www.coinbase.com/commerce), attempted 2026-12-05 (HTTP 502 and 403).
-
-## Recheck log (2026-10-17, pass 3)
-
-Items below remained UNVERIFIED at the time; the Flexa fee entry is superseded.
-
-| Item | Result | Source |
-|------|--------|--------|
-| Coinbase Commerce status | coinbase.com/commerce now serves the "Coinbase Business" page (available in the US and Singapore). It does not mention Commerce, so the retirement date is not confirmed by a page we reached. commerce.coinbase.com still returns 502, help.coinbase.com a bot check, docs.cdp.coinbase.com/commerce a 404. Row keeps the Verify mark. | https://www.coinbase.com/commerce, https://commerce.coinbase.com/ |
-| Flexa fee | Superseded by the 2026-12-05 re-check: Flexa publishes a 1% fee per payment. | https://flexa.co/ |
-| Binance Pay merchant fee | pay.binance.com and binance.com help pages render empty in headless Chromium; developers.binance.com Binance Pay docs carry no fee figure. Stays UNVERIFIED. | https://developers.binance.com/docs/binance-pay/introduction |
-
-## Fact check 2026-12-24
-
-Read 2026-12-24:
-
-- YODL Pay countries and SDK: [yodl.me](https://yodl.me/), [SDK](https://yodl.me/sdk/)
-- Binance Pay fees: [FAQ](https://www.binance.com/en/support/faq/binance-pay-fees-6ff1944867e54b9a9576bce3109c7f7a)
-- Flexa channels: [Flexa Payments](https://flexa.co/payments)
-- BitPay settlement: [pricing](https://bitpay.com/pricing/)
-- Coinbase Commerce link: [migration guide](https://docs.cdp.coinbase.com/coinbase-business/checkout-apis/migrate-from-commerce/overview)
-
-## Fact check 2026-12-25
-
-CoinGate's settlement time was "Same day"; its pricing page lists weekly automatic settlements on Standard and weekly or on-request on Enterprise ([pricing](https://coingate.com/pricing), read 2026-12-25). Pages for Flexa, NOWPayments, BitPay, CoinGate and YODL Pay read the same day showed no change to the fees and coverage checked. The Binance Pay pages returned HTTP 202 with an empty body and alchemypay.org serves only a title without JavaScript, so those rows were not re-checked. The Coinbase migration guide read that day gives no closure date for the Commerce portal.
+---
 
 ## Related Resources
 
@@ -352,14 +327,3 @@ CoinGate's settlement time was "Same day"; its pricing page lists weekly automat
 ---
 
 **Last Updated:** December 25, 2026
-
-**Verification Notes:**
-- Re-checked 2026-10-15 from provider pages. UNVERIFIED items are listed in QR_PAYMENTS.md and below
-- Check fee structures and coverage with providers before integration
-- Values marked with "~" are approximate
-- Emerging providers may have limited documentation
-
-### Notes from the 2026-10-15 check
-
-- **Coinbase Commerce:** A Coinbase help-centre search result reported that the portal would close after 2026-03-31 and that the replacement, Coinbase Business, was open to US or Singapore businesses only. The official pages were not readable. See the [December re-check](#re-check-2026-12-05).
-- **Not re-checked (no primary figure found):** Binance Pay merchant fee and regions (pay.binance.com and the merchant fee FAQ returned an empty page to headless Chromium on 2026-10-17; Binance's own post lists seven LATAM and Asia QR countries for tourist payments: Argentina, Bolivia, Brazil, Colombia, Peru, Philippines, Vietnam); Alchemy Pay QR fees and rewards. (CoinGate settlement time was checked 2026-12-25, see the fact check above.)

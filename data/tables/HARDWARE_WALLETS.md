@@ -54,8 +54,6 @@
 
 *\* DIY wallets: the price varies with the components bought. Self-assembly required.*
 *‡ Price UNVERIFIED on 2026-10-17: ColdCard Mk4 is not sold any more (coldcard.com/mk4: "replaced by Mk5") and has no current price, so ~$160 is the previous value.*
-*Prices re-checked 2026-12-05 during Black Friday sales; list prices kept.*
-*Re-checked 2026-12-25 during holiday sales; list prices kept.*
 *Prices are USD from official stores on 2026-10-15. BitBox02, BitBox02 Nova, Cypherock X1 Standard, imKey Pro, Jade Core and OneKey Pro 2 were read on 2026-10-17. A cell shows € when the store sells in euros and no USD price was available: Keycard, Passport Prime, Bitkey, BC Vault, BitBox02 and BitBox02 Nova. Arculus ($99, getarculus.com) and Tangem (2-card set $59.90, tangem.com/en/pricing) were read on 2026-12-24. BitBox02 and Nova are €149 and €175 on shop.bitbox.swiss. A euro price is scored by face value, like a USD amount. Blockstream Jade is on sale at $67 (list $79). Jade Plus is $149 plastic, $169 metal.*
 *Cypherock X1 Standard $179 is the sale price (list $209, cypherock.com/shop). Keycard Shell €129 is the sale price (regular €149, keycard.tech). imKey Pro is $109.99 (shop.imkey.im). Jade Core is $99 on blockstream.com/jade and store.blockstream.com/products/blockstream-jade-core. The page lists USB-C, Bluetooth and a 1.9" LCD but no camera or air-gap feature, so Air-Gap reads ❌. OneKey Pro 2 ($299, onekey.so/products/onekey-pro-2/) is partial data. The page lists 4 EAL6+ secure elements, Bluetooth, NFC, USB-C and Air-Gap, and says all software and firmware are open source. No public Pro 2 firmware repo was identified, so GitHub and Activity are TBD. The vendor spec table lists camera-based QR signing, so Air-Gap reads ✅ Full (vendor claim, not tested). Open Source reads ⚠️ Partial: the product page says all software and firmware are open source, but OneKey's [buying guide](https://onekey.so/blog/learn/hardware-wallet-buying-guide/) says the safeOS 2 source is not currently public (read 2026-12-24).*
 *Coinkite's [about page](https://coldcard.com/about) says Coinkite was founded in 2012, and [seedsigner.com](https://seedsigner.com/) says a SeedSigner can be built "for less than $50" (both read 2026-12-24).*
@@ -100,7 +98,7 @@
 **Scoring & Recommendation:**
 | Symbol | Meaning |
 |--------|---------|
-| **Score** | 0-100 weighted score ([methodology](./HARDWARE_WALLETS_DETAILS.md#-scoring-methodology)) |
+| **Score** | 0-100 weighted score ([methodology](./HARDWARE_WALLETS_DETAILS.md#scoring-methodology)) |
 | **Rec** | 🟢 Top half of active rows · 🟡 Middle quartile · 🔴 Bottom quartile or inactive |
 
 **Security Features:**
@@ -141,7 +139,7 @@
 
 > **TL;DR:** Use **Keystone 3 Pro** (92) for the top air-gapped multi-asset option. Use **ColdCard Mk5 / Q** (85 / 82) for Bitcoin-first security, and read the July 2026 seed-generation advisory first. Use **Keycard Shell** (84) or **Blockstream Jade** (74) for open QR-capable setups. Use **Trezor Safe 7 / 5 / 3** (78 / 78 / 77) for a USB-first open-source workflow with mainstream wallet integrations. The original Foundation Passport is discontinued.
 
-**Last Updated:** December 25, 2026 | [Scoring Methodology](./HARDWARE_WALLETS_DETAILS.md#-scoring-methodology) | [GitHub Activity Data](./HARDWARE_WALLETS_DETAILS.md#github-metrics-firmware-repositories) | [View Company Aggregates](./HARDWARE_WALLETS_DETAILS.md#company-aggregates-derived)
+**Last Updated:** December 25, 2026 | [Scoring Methodology](./HARDWARE_WALLETS_DETAILS.md#scoring-methodology) | [GitHub Activity Data](./HARDWARE_WALLETS_DETAILS.md#github-metrics-firmware-repositories) | [View Company Aggregates](./HARDWARE_WALLETS_DETAILS.md#company-aggregates-derived)
 
 **Related:** See [Software Wallet Comparison](./SOFTWARE_WALLETS.md) for EVM wallet recommendations and integration details.
 **Companies:** See [Hardware Wallet Companies](./HARDWARE_WALLETS_DETAILS.md#company-aggregates-derived) for aggregated scores and wallet counts by manufacturer.
