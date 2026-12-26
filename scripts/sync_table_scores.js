@@ -347,11 +347,18 @@ function processTable(config, { write = false, asOf = new Date() } = {}) {
       };
       const nextRow = config.updateCells({ ...row.originalRow }, scoreInfo);
       const nextCells = cellsByHeader(outputHeader, nextRow);
+      const changedFields = new Set();
+      for (const column of Object.keys(row.originalRow)) {
+        if (String(row.originalRow[column]) === String(nextRow[column])) continue;
+        const field = sourceFieldForColumn(column);
+        if (field) changedFields.add(field);
+      }
       return {
         line: formatRow(nextCells),
         score: scoreInfo.score,
         name: extractName(nextRow[nameHeader]),
         changed: row.sourceLine.trim() !== formatRow(nextCells).trim(),
+        changedFields: [...changedFields],
         row: nextRow,
         cells: nextCells,
         scoreInfo,
@@ -513,7 +520,12 @@ function buildArticleIndex(tableResults) {
     for (const processed of result.processedRows) {
       const name = processed.name;
       const extras = (ARTICLE_ALIASES[result.label] || {})[name] || [];
-      addEntry({ label: result.label, name, row: processed.row }, [name, ...extras]);
+      addEntry({
+        label: result.label,
+        name,
+        row: processed.row,
+        sourceChangedFields: processed.changedFields || [],
+      }, [name, ...extras]);
     }
   }
   for (const rowInfo of loadPerpSource()) {
@@ -568,6 +580,7 @@ function targetFieldForLabel(label) {
   if (cleaned === 'score' || cleaned === 'score (table)') return 'score';
   if (cleaned === 'price' || cleaned === 'price (table)') return 'price';
   if (['rel/mo', 'releases/mo', 'releases per month', 'release cadence', 'release frequency'].includes(cleaned)) return 'release';
+  if (cleaned === 'cash back' || cleaned === 'cashback') return 'cashBack';
   if (cleaned === 'fx fee') return 'fxFee';
   if (cleaned === 'annual fee') return 'annualFee';
   if (cleaned === 'min fee') return 'minFee';
@@ -577,12 +590,27 @@ function targetFieldForLabel(label) {
   return null;
 }
 
+function sourceFieldForColumn(column) {
+  const cleaned = cleanArticleName(column).toLowerCase();
+  if (cleaned === 'score') return 'score';
+  if (cleaned === 'price') return 'price';
+  if (cleaned === 'rel/mo') return 'release';
+  if (cleaned === 'cash back' || cleaned === 'cashback') return 'cashBack';
+  if (cleaned === 'fx fee') return 'fxFee';
+  if (cleaned === 'annual fee') return 'annualFee';
+  if (cleaned === 'min fee') return 'minFee';
+  if (cleaned === 'fee model') return 'feeModel';
+  if (cleaned === 'taker' || cleaned === 'maker') return 'takerMakerFee';
+  return null;
+}
+
 function getSourceField(entry, field) {
   if (!entry || !entry.row) return null;
   const row = entry.row;
   if (field === 'score') return row.Score != null ? String(row.Score).trim() : null;
   if (field === 'price') return row.Price != null ? String(row.Price).trim() : null;
   if (field === 'release') return row['Rel/Mo'] != null ? String(row['Rel/Mo']).trim() : null;
+  if (field === 'cashBack') return row['Cash Back'] != null ? String(row['Cash Back']).trim() : null;
   if (field === 'fxFee') return row['FX Fee'] != null ? String(row['FX Fee']).trim() : null;
   if (field === 'annualFee') return row['Annual Fee'] != null ? String(row['Annual Fee']).trim() : null;
   if (field === 'minFee') return row['Min Fee'] != null ? String(row['Min Fee']).trim() : null;
@@ -678,6 +706,24 @@ function syncReleaseCell(current, sourceValue) {
   return `${prefix}${nextInner}${suffix}`;
 }
 
+function primaryCashbackToken(value) {
+  const cleaned = stripFootnotes(value).replace(/^\*\*|\*\*$/g, '').trim();
+  const match = cleaned.match(/^(?:(?:up to|from)\s+)?~?\s*\d[\d.,]*(?:\s*[-–]\s*~?\s*\d[\d.,]*)?\s*%(?:\s*\/\s*(?:mo|month|yr|year))?|TBD|None|N\/A|[A-Za-z]+/i);
+  return match ? match[0].replace(/\s+/g, ' ').trim() : null;
+}
+
+function syncCashbackCell(current, sourceValue) {
+  const expected = primaryCashbackToken(sourceValue);
+  if (!expected) return null;
+  const { prefix, inner, suffix } = splitOuterBold(current);
+  const match = inner.match(/^(?:(?:up to|from)\s+)?~?\s*\d[\d.,]*(?:\s*[-–]\s*~?\s*\d[\d.,]*)?\s*%(?:\s*\/\s*(?:mo|month|yr|year))?|TBD|None|N\/A|[A-Za-z]+/i);
+  if (!match) return `${prefix}${expected}${suffix}`;
+  const currentToken = match[0].replace(/\s+/g, ' ').trim();
+  if (currentToken.toLowerCase() === expected.toLowerCase()) return current;
+  const nextInner = `${expected}${inner.slice(match[0].length)}`;
+  return `${prefix}${nextInner}${suffix}`;
+}
+
 function syncTakerMakerFeeCell(current, sourceValue) {
   const expected = stripFootnotes(sourceValue).replace(/\s*\/\s*/g, ' / ').trim();
   if (!expected) return null;
@@ -694,6 +740,7 @@ function syncCellValue(current, sourceValue, field) {
   if (field === 'score') return syncScoreCell(current, sourceValue);
   if (field === 'price') return syncPriceCell(current, sourceValue);
   if (field === 'release') return syncReleaseCell(current, sourceValue);
+  if (field === 'cashBack') return syncCashbackCell(current, sourceValue);
   if (field === 'fxFee' || field === 'annualFee' || field === 'minFee' || field === 'feeModel' || field === 'fee') return syncFeeCell(current, sourceValue);
   if (field === 'takerMakerFee') return syncTakerMakerFeeCell(current, sourceValue);
   return null;
@@ -869,6 +916,119 @@ function collectArticleReports(lines, changedProducts, index) {
   return reports;
 }
 
+const FEE_SOURCE_FIELDS = ['fxFee', 'annualFee', 'minFee', 'feeModel', 'takerMakerFee', 'fee'];
+const REPORT_PRICE_RE = /(?:[$€£]\s*~?\s*\d|~\s*[$€£]\s*\d|\b(?:price|prices|costs?)\b[^.\n]{0,80}(?:[$€£]|USD|EUR|GBP|\d))/i;
+const REPORT_FEE_RE = /%|\bfees?\b|\bfee model\b|\bmin(?:imum)?\b|\bannual\b|\bfx\b|\btaker\b|\bmaker\b|\bspread\b|\$10,000\b/i;
+const REPORT_CASHBACK_RE = /cash\s*back|cashback/i;
+const REPORT_RELEASE_RE = /\breleases?\b|\brel\/mo\b|~\s*\d+(?:\.\d+)?\s*\/\s*(?:mo|month)\b|\bper month\b/i;
+const REPORT_RANK_RE = /\b(?:rank|ranks|ranked|ranking)\b|#\d|\btop\s+\d+\b/i;
+const REPORT_VERDICT_STRONG_RE = /\b(?:winner|wins?|winning|highest[- ]scoring|higher[- ]scoring|highest score|lower scores?|scores? higher|scores? lower|overall winner|runner[- ]up|verdict|recommended workflow|best overall|level on score)\b|🏆|⚖️/i;
+const REPORT_VERDICT_WEAK_RE = /\b(?:overall|top (?:overall|score|pick|choice)|our pick|picks?|recommend(?:ed|ation|s)?|choose|self-custody:|for a business|best for|leads?|leading|takes?)\b/i;
+const REPORT_VERDICT_SECTION_RE = /quick answer|verdict|conclusion|recommend|who should choose|pick by need/i;
+
+function articleAliasesForEntry(entry, index) {
+  const aliases = [];
+  for (const [alias, entries] of index.aliasEntries.entries()) {
+    if (entries.includes(entry)) aliases.push(alias);
+  }
+  if (cleanArticleName(entry.name).startsWith('Ledger ')) aliases.push('Ledger');
+  return [...new Set(aliases)].sort((a, b) => b.length - a.length);
+}
+
+function articleMentionsEntry(text, entry, index) {
+  const aliases = articleAliasesForEntry(entry, index);
+  if (aliases.length === 0) return false;
+  const pattern = aliases.map((alias) => alias.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
+  return new RegExp(`(?<![A-Za-z0-9])(?:${pattern})(?![A-Za-z0-9])`).test(text);
+}
+
+function tableContextsByLine(lines) {
+  const contexts = new Map();
+  for (let i = 0; i < lines.length - 1; i += 1) {
+    if (!/^\s*\|/.test(lines[i]) || !isSeparatorLine(lines[i + 1])) continue;
+    const header = parseRow(lines[i]);
+    contexts.set(i, { header, isHeader: true, isSeparator: false });
+    contexts.set(i + 1, { header, isHeader: false, isSeparator: true });
+    let j = i + 2;
+    while (j < lines.length && /^\s*\|/.test(lines[j])) {
+      contexts.set(j, { header, isHeader: false, isSeparator: false });
+      j += 1;
+    }
+    i = j - 1;
+  }
+  return contexts;
+}
+
+// Values that cannot be rewritten safely in prose (price, fee, cashback, release, rank, verdict)
+// are reported for review when a table row they depend on changed.
+function collectMentionReports(lines, activeEntries, index) {
+  if (!activeEntries || activeEntries.size === 0) return [];
+  const articleText = lines.join('\n');
+  const fields = new Set();
+  const matchedAliases = new Set();
+  let matched = false;
+  for (const [entry, entryFields] of activeEntries.entries()) {
+    if (!articleMentionsEntry(articleText, entry, index)) continue;
+    matched = true;
+    for (const field of entryFields) fields.add(field);
+    for (const alias of articleAliasesForEntry(entry, index)) matchedAliases.add(alias);
+  }
+  if (!matched || fields.size === 0) return [];
+  const aliasPattern = [...matchedAliases].sort((a, b) => b.length - a.length)
+    .map((alias) => alias.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+    .join('|');
+  const lineMentionsActive = (line) => Boolean(aliasPattern) && new RegExp(`(?<![A-Za-z0-9])(?:${aliasPattern})(?![A-Za-z0-9])`).test(line);
+
+  const broad = fields.has('score');
+  const hasPrice = broad || fields.has('price');
+  const hasFee = broad || FEE_SOURCE_FIELDS.some((field) => fields.has(field));
+  const hasCashback = broad || fields.has('cashBack');
+  const hasRelease = broad || fields.has('release');
+  const hasScore = broad || fields.has('score');
+  const tableContexts = tableContextsByLine(lines);
+  const reports = [];
+  let section = '';
+
+  for (let i = 0; i < lines.length; i += 1) {
+    const line = lines[i];
+    if (!line || !line.trim()) continue;
+    if (/^#{1,6}\s+/.test(line)) section = line.replace(/^#{1,6}\s+/, '').trim();
+    if (/^\s*!\[/.test(line) || /^\*\*Contents:\*\*/.test(line)) continue;
+    if (/^\s*(?:---+|\*\*(?:Related|Data Sources|Table data last (?:re)?checked|Sources?|Contents):?\*\*)/i.test(line)) continue;
+    if (/^\s*[-*]\s*\[[^\]]+\]\([^)]+\)/.test(line)) continue;
+    const meta = tableContexts.get(i);
+    if (meta && (meta.isHeader || meta.isSeparator)) continue;
+    const header = meta ? meta.header : [];
+    const headerHas = (re) => header.some((cell) => re.test(cleanArticleName(cell)));
+    const inPriceTable = Boolean(meta && headerHas(/\bprice\b/i));
+    const inFeeTable = Boolean(meta && headerHas(/\bfees?\b|\bfee model\b|\bmin fee\b|\btaker\b|\bmaker\b|open \+ close/i));
+    const inCashbackTable = Boolean(meta && headerHas(/cash\s*back|cashback/i));
+    const inReleaseTable = Boolean(meta && headerHas(/release|rel\/mo/i));
+    const inRankTable = Boolean(meta && headerHas(/\brank\b/i));
+
+    let hit = false;
+    if (hasPrice && (inPriceTable || (/\b(?:price|prices|pricing|costs?)\b/i.test(line) && REPORT_PRICE_RE.test(line)))) hit = true;
+    if (hasFee && (inFeeTable || REPORT_FEE_RE.test(line))) hit = true;
+    if (hasCashback && (inCashbackTable || REPORT_CASHBACK_RE.test(line))) hit = true;
+    if (hasRelease && (inReleaseTable || REPORT_RELEASE_RE.test(line))) hit = true;
+    if (hasScore && lineMentionsActive(line)) {
+      if (inRankTable || REPORT_RANK_RE.test(line)) hit = true;
+      const slashRange = /\b\d{1,3}\s*[-–]\s*\d{1,3}\s*\/\s*100\b/.test(line);
+      const bareRange = /(?<![\d./-])\d{1,3}\s*[-–]\s*\d{1,3}(?![\d./-])/.test(line)
+        && /\b(?:scores?|scoring|models?|wallets?|ranked?|range)\b/i.test(line);
+      if (slashRange || bareRange) hit = true;
+    }
+    if (!/^#{1,6}\s/.test(line)) {
+      const verdictStrong = REPORT_VERDICT_STRONG_RE.test(line);
+      const verdictWeak = REPORT_VERDICT_WEAK_RE.test(line);
+      const verdictSection = REPORT_VERDICT_SECTION_RE.test(section);
+      if (verdictStrong || ((verdictSection || verdictWeak) && lineMentionsActive(line))) hit = true;
+    }
+    if (hit) reports.push(`line ${i + 1}: ${line.trim()}`);
+  }
+  return reports;
+}
+
 function processArticle(file, index, { write = false } = {}) {
   const original = fs.readFileSync(file, 'utf8');
   const lines = original.split('\n');
@@ -889,8 +1049,22 @@ function processArticle(file, index, { write = false } = {}) {
   const next = lines.join('\n');
   const changed = next !== original;
   const reports = changed ? collectArticleReports(lines, [...changedProducts.values()], index) : [];
+  const seen = new Set(reports);
+  const activeEntries = new Map();
+  const addActive = (entry, fields) => {
+    if (!activeEntries.has(entry)) activeEntries.set(entry, new Set());
+    for (const field of fields) activeEntries.get(entry).add(field);
+  };
+  for (const changedProduct of changedProducts.values()) addActive(changedProduct.entry, changedProduct.fields);
+  for (const entry of index.entries) {
+    if (entry.sourceChangedFields && entry.sourceChangedFields.length > 0) addActive(entry, entry.sourceChangedFields);
+  }
+  for (const report of collectMentionReports(lines, activeEntries, index)) {
+    if (seen.has(report)) continue;
+    seen.add(report);
+    reports.push(report);
+  }
   if (changed && unresolvedLines.length > 0) {
-    const seen = new Set(reports);
     for (const idx of unresolvedLines) {
       const line = lines[idx];
       if (!line) continue;
