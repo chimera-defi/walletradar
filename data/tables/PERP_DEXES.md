@@ -20,7 +20,7 @@ A perp DEX lets you trade perpetual futures from your own wallet, without a cent
 | [**Ondo Perps**](https://ondoperps.xyz/) | ❌ | 0.05% | 0.02% | 40x | USDC, tokenized stocks | Off-chain matching; deposits Ethereum, Arbitrum | Order book | None | Points live | ~$72M | ~$99M |
 | [**Pacifica**](https://pacifica.fi/) | ❌ | 0.04% | 0.015% | 50x | USDC | Solana | Order book | Points | Points live | ~$61M | ~$501M |
 | [**Extended**](https://extended.exchange/) | ❌ | 0.035% | 0% | 50x | USDC + other assets | Arc (moved from Starknet) | Order book + RFQ | XTEN | Token live (airdrop Nov 2026) | ~$56M | ~$218M |
-| [**Veranta**](https://www.veranta.xyz/) (formerly Avantis) | ❌ | 0.045% § | 0.01% § | 1000x (Upside Perps) § | USDC | Base | Pool | AVNT | Token live (airdrop done) | ~$56M | ~$178M |
+| [**Veranta**](https://www.veranta.xyz/) (formerly Avantis) | ❌ | 0.045% § | 0.01% § | 50x (Upside Perps 1000x) § | USDC | Base | Pool | AVNT | Token live (airdrop done) | ~$56M | ~$178M |
 | [**Nado**](https://nado.xyz/) | ❌ (view only) | 0.035% | 0.01% | 50x | USDT0 + other assets | Ink | Order book + vault | Points | Points ended | ~$48M | ~$549M |
 | [**Phoenix**](https://www.phoenix.trade/) | ❌ | 0.035% | 0.005% | 40x | USDC (SOL, cbBTC count) | Solana | Order book | None | None stated | ~$45M | ~$45M |
 | [**GMX**](https://gmx.io/) | ? | 0.04–0.06% | 0.04–0.06% | Up to 100x | Multi-asset | Arbitrum, Avalanche, MegaETH, Solana | Pool | GMX | Token live | ~$23M | ~$203M |
