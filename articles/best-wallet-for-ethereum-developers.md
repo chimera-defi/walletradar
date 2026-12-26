@@ -64,7 +64,7 @@ Safe offers:
 - Multi-signature security (require 2+ approvals for transactions)
 - Team management (shared treasury management)
 - Transaction batching (execute multiple txs atomically)
-- An audit trail (complete transaction history)
+- A transaction history in the Safe interface (Transactions > History), exportable as CSV; zero-value contract interactions are excluded ([Safe help](https://help.safe.global/articles/7125131043-how-to-export-your-transaction-history-as-a-csv), read 2026-12-26)
 
 **Use cases:**
 

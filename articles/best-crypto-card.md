@@ -59,9 +59,9 @@ These three cards are issued to companies, not people. All three are custodial (
 | **Reap** | 60 | Hong Kong, Mexico | TBD | 2% | TBD |
 | **Slash Platinum** | 60 | US | Up to 2% | 1% (min $0.40) | USD cash |
 
-- **Meow:** no credit check, unlimited virtual and physical cards.
+- **Meow:** unlimited virtual and physical card issuance ([Meow Cards](https://www.meow.com/cards), read 2026-12-26).
 - **Reap:** Hong Kong and Mexico issuance, with KYB eligibility varying; Reap also runs a business off-ramp (72 in the [ramp table](/docs/ramps/)).
-- **Slash Platinum:** free or $25 a month; issued by Column N.A.
+- **Slash Platinum:** free or $25 a month; issued by Column N.A. ([Slash corporate cards](https://www.slash.com/products/corporate-cards), [pricing](https://www.slash.com/pricing), read 2026-12-26).
 
 Source: [crypto card table](/docs/crypto-cards/), Biz column.
 

@@ -12,7 +12,7 @@ tags: ["guide", "hardware-wallets", "software-wallets", "setup"]
 ## Quick Answer
 
 1. Get the wallet from its official site or app store listing, or buy a hardware wallet from the maker.
-2. Create a new wallet and back up its recovery method. For a seed phrase, write it on paper, offline. Some wallets use a passkey or social login instead. Set that up before you deposit.
+2. Create a new wallet and back up its recovery method. For a seed phrase, write it on paper, offline ([Trezor wallet backups](https://trezor.io/learn/security-privacy/personal-security-standards/understanding-trezor-wallet-backups-12-20-or-24-words), read 2026-12-26). Some wallets use a passkey or social login instead. Set that up before you deposit.
 3. Lock it with a PIN or biometrics.
 4. Send a small amount in, then out, before you move more.
 
@@ -91,4 +91,4 @@ Yes, separate daily funds from long-term storage.
 
 **Can I set up a crypto wallet on Coinbase or Revolut?**
 
-Not with a Coinbase exchange or Revolut account. That crypto is held for you, and you get no seed phrase. Coinbase Wallet is a separate self-custody wallet. To hold your own keys, set up a self-custody wallet as above and withdraw to its address. Send a small test withdrawal first.
+Not with a Coinbase exchange or Revolut account. That crypto is held for you, and you get no seed phrase. Coinbase Wallet is a separate self-custody wallet ([MetaMask: self-custodial vs custodial](https://metamask.com/news/crypto-trading-explained-self-custodial-vs-custodial), read 2026-12-26). To hold your own keys, set up a self-custody wallet as above and withdraw to its address. Send a small test withdrawal first.
