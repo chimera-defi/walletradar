@@ -66,6 +66,7 @@ if (fs.existsSync(compareDir)) {
 
 const seen = new Set();
 const rules = [];
+const pendingStubs = [];
 for (const e of entries) {
   const tag = `${e.file}[${e.i}]`;
   if (typeof e.from !== 'string' || typeof e.to !== 'string' || !e.from.endsWith('/')) {
@@ -108,8 +109,7 @@ for (const e of entries) {
 `;
   const dest = pagePath(e.from);
   if (!dest) { errors.push(`${tag}: "from" resolves outside out/`); continue; }
-  fs.mkdirSync(path.dirname(dest), { recursive: true });
-  fs.writeFileSync(dest, html);
+  pendingStubs.push({ dest, html });
   const bare = e.from.replace(/\/+$/, '');
   rules.push({ source: bare, target: e.to, status: '301' });
   rules.push({ source: e.from, target: e.to, status: '301' });
@@ -118,6 +118,10 @@ for (const e of entries) {
 if (errors.length) {
   console.error('build-redirects failed:\n  ' + errors.join('\n  '));
   process.exit(1);
+}
+for (const { dest, html } of pendingStubs) {
+  fs.mkdirSync(path.dirname(dest), { recursive: true });
+  fs.writeFileSync(dest, html);
 }
 fs.writeFileSync(path.join(out, 'amplify-redirects.json'), JSON.stringify(rules, null, 2) + '\n');
 console.log(`build-redirects: ${seen.size} stub(s), ${rules.length} Amplify rule(s)`);
