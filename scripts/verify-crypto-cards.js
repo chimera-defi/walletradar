@@ -9,8 +9,6 @@
  *   node verify-crypto-cards.js all
  */
 
-const { chromium } = require('playwright');
-
 // Card configurations with URLs to check
 const CARDS = {
   'gnosis-pay': {
@@ -368,6 +366,18 @@ async function verifyCard(browser, cardKey) {
 
 async function main() {
   const args = process.argv.slice(2);
+  if (args.includes('--help') || args.includes('-h')) {
+    console.log('Usage: node scripts/verify-crypto-cards.js [card-name|all]');
+    return;
+  }
+  let chromium;
+  try {
+    ({ chromium } = require('playwright'));
+  } catch (error) {
+    console.error('Playwright is required: bun add --no-save playwright && bunx playwright install chromium');
+    process.exitCode = 1;
+    return;
+  }
   const cardFilter = args[0] || 'gnosis-pay';
   
   console.log('🔍 Crypto Card Verification Script');
