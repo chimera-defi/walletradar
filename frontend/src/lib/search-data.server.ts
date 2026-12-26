@@ -1,3 +1,4 @@
+import { getCardPairs } from './card-comparisons';
 import { getAllWalletData } from './wallet-data';
 import { getAllDocuments, getGlossaryDocument } from './markdown';
 import { getAllArticles } from './articles';
@@ -84,7 +85,23 @@ function generateSearchData(): SearchItem[] {
   if (glossary) documents.push(glossary);
   const articles = getAllArticles();
 
+  const pages = [
+    ['/explore', 'Explore & Compare Crypto Products', 'Filter wallets, cards and ramps side by side.'],
+    ['/companies', 'Hardware Wallet Companies', 'Compare manufacturers by average wallet score.'],
+    ['/articles', 'Articles', 'Browse guides and product comparisons.'],
+    ['/docs', 'Documentation', 'Browse comparison tables, guides and scoring methods.'],
+    ...getCardPairs().map(({ a, b, slug }) => [
+      `/compare/${slug}`, `${a.name} vs ${b.name}`, 'Compare crypto card scores, fees, rewards and availability.',
+    ]),
+  ];
+
   return [
+    ...pages.map(([url, title, description]): SearchItem => ({
+      id: `page-${url.slice(1)}`,
+      title, description, url,
+      content: `${title} ${description}`.toLowerCase(),
+      type: 'page',
+    })),
     ...software.map((wallet): SearchItem => ({
       id: `software-${wallet.id}`,
       title: wallet.name,

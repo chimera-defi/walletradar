@@ -1,6 +1,6 @@
 # QR Payment Crypto Providers - Full Documentation
 
-> **TL;DR:** **Flexa** leads for retail POS, with guaranteed settlement; **NOWPayments** has the widest stated asset support. **NOWPayments** offers payments from 1% (0.5% on some third-party reports, UNVERIFIED) with 300+ cryptos. **Coinbase Commerce** has published integration documentation, but its current availability is unverified. **YODL Pay** enables QR payments in emerging markets where merchants receive local fiat.
+> **TL;DR:** **Flexa** leads for retail POS, with guaranteed settlement; **NOWPayments** has the widest stated asset support. **NOWPayments** offers payments from 1% (0.5% on some third-party reports, UNVERIFIED) with 300+ cryptos. **Coinbase Commerce** is listed for historical comparison. Coinbase set a [March 31, 2026 transition deadline](https://help.coinbase.com/en/transitioning-from-coinbase-commerce-to-coinbase-business) for merchants to keep accepting payments. **YODL Pay** enables QR payments in emerging markets where merchants receive local fiat.
 
 **Data Sources:** Developer Documentation, Fee Schedules, Integration Guides (re-checked 2026-10-15).
 
@@ -16,7 +16,7 @@ Fees matter for merchant adoption.
 |----------|---------------------|--------|------------|-------|
 | **Flexa** | 1% | Low | Guaranteed | No chargebacks. [Flexa Payments](https://flexa.co/payments), read 2026-12-05 |
 | **NOWPayments** | 1% starting fee, "even smaller" at higher volume (nowpayments.io, 2026-10-15). Third-party reviews cite 0.5% for same-coin payments; not on the official pages fetched | Low | Crypto or Fiat | Non-custodial option |
-| **Coinbase Commerce** | 1% UNVERIFIED (third-party only) | Low | Fiat or Crypto | Portal closure announced; current state not verified |
+| **Coinbase Commerce** | 1% UNVERIFIED (third-party only) | Low | Fiat or Crypto | Legacy service, transition deadline passed |
 | **BitPay** | 2% + 25¢ under $500k/month; 1.5% + 25¢ to $1M; 1% + 25¢ above (bitpay.com/pricing, 2026-10-15) | Low | Fiat (daily) or Crypto | Higher rates for high-risk industries |
 | **CoinGate** | 1% | Low | Fiat or Crypto | EU compliant. Verify on coingate.com |
 | **YODL Pay** | None ("no Yodl payment fee") | FX spread plus gas | Local Fiat via licensed local partner | yodl.me, 2026-10-15; Yodl does not custody or settle |
@@ -68,7 +68,7 @@ Fees matter for merchant adoption.
 
 - **Flexa:** Works with most major wallets (docs list 112 payment currencies across 19 network labels, including Lightning; docs.flexa.co/payments/currencies, 2026-10-17)
 - **NOWPayments:** Compatible with all standard crypto wallets
-- **Coinbase Commerce:** Optimized for Coinbase Wallet, supports all
+- **Coinbase Commerce:** Legacy integration optimized for Coinbase Wallet
 - **BitPay:** BitPay Wallet optimized, supports all Bitcoin wallets
 - **CoinGate:** Universal wallet support
 - **YODL Pay:** MetaMask, Ledger, Coinbase Wallet, Trust Wallet
@@ -100,8 +100,8 @@ Fees matter for merchant adoption.
 * **...the widest crypto support:**
     * 👉 **NOWPayments**. from 1%, 300+ cryptocurrencies, non-custodial option.
 
-* **...brand recognition and easy integration:**
-    * 👉 **Coinbase Commerce**. Trusted brand, good documentation, Shopify/WooCommerce plugins. Coinbase said the Commerce portal would close after 2026-03-31; current state not verified 2026-12-05.
+* **...to migrate a Coinbase Commerce integration:**
+    * Coinbase set March 31, 2026 as the date after which the Commerce portal becomes inaccessible. See the [migration guide](#coinbase-commerce-integration) for the Coinbase Business Checkouts API.
 
 * **...Bitcoin-focused payments:**
     * 👉 **BitPay**. Established Bitcoin payment processor, daily fiat settlement.
@@ -173,6 +173,7 @@ The scoring system evaluates QR payment providers across multiple dimensions:
 - **Key Feature:** Non-custodial option, 300+ cryptos
 
 ### Coinbase Commerce Integration
+- **Legacy integration.** Coinbase directed merchants to switch by March 31, 2026.
 - **Website:** [Coinbase's Commerce migration guide](https://docs.cdp.coinbase.com/coinbase-business/checkout-apis/migrate-from-commerce/overview) (commerce.coinbase.com returned 502 on 2026-12-24)
 - **Method:** Hosted checkout, embedded, or API
 - **Documentation:** Good documentation
@@ -245,7 +246,7 @@ The scoring system evaluates QR payment providers across multiple dimensions:
 - Full custody of payments
 - Easy Shopify/WooCommerce integration
 - Supports major cryptocurrencies
-- Good for mainstream merchant adoption
+- These features describe the legacy service.
 
 ### BitPay
 - **Website:** [bitpay.com](https://bitpay.com/)
@@ -299,7 +300,7 @@ The scoring system evaluates QR payment providers across multiple dimensions:
 - Instant local fiat settlement
 
 ### E-Commerce
-- **Recommended:** NOWPayments. Coinbase said the Commerce portal would close after March 31, 2026, so check its status first
+- **Recommended:** NOWPayments. The Coinbase Commerce transition deadline passed on March 31, 2026.
 - Easy plugin integration
 - Wide crypto support
 - Good documentation
