@@ -81,7 +81,7 @@ Tangem is a card-shaped wallet that signs over NFC with a phone. In the [hardwar
 - **Price:** Tangem ~$60 (2-card set); Trezor Safe 3 ~$59.
 - **Screen:** Tangem has none, so you confirm transactions on the phone. Every Trezor shows them on the device.
 - **Code:** Tangem's GitHub is private and its open-source status is partial. Trezor's firmware is public.
-- **Both** use a secure element. In July 2026, Ledger Donjon showed a laser attack that resets the password on a Tangem card. It needs the card itself and lab equipment, affects all cards in circulation and cannot be patched.
+- **Both** use a secure element. In July 2026, [Ledger Donjon](https://donjon.ledger.com/blog/bypassing-tangem-card-security-with-laser-attack/) showed a laser attack that resets the password on a Tangem card. It needs the card itself and lab equipment, affects all cards in circulation and cannot be patched.
 
 Choose Tangem for a card you can carry in a wallet. Choose Trezor to check each transaction on a trusted screen.
 

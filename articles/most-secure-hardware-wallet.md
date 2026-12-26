@@ -14,7 +14,7 @@ tags: ["hardware-wallet", "security", "cold-storage", "bitcoin"]
 
 **Keystone 3 Pro (92/100)** tops the Wallet Radar table. For Bitcoin-only buyers, the current ColdCard pick is the **Mk5 (85/100)**, which replaces the discontinued Mk4 (86/100). Keystone and ColdCard can sign offline via QR and MicroSD, respectively. **Trezor Safe 7 (78/100)** adds the Tropic01 + Optiga secure elements and fully open source firmware.
 
-**Security notice (2026-07-30):** ColdCard disclosed that Mk4/Mk5 firmware before 5.6.0 (Q before 1.5.0Q) used a software PRNG instead of the hardware TRNG during seed generation. Check your firmware version and seed origin (coinkite.com/historical-disclosures). Updating does not repair a seed made on affected firmware: create a new seed on fixed firmware and move your funds to it. The Mk4 is no longer listed at the Coinkite store.
+**Security notice (2026-07-30):** ColdCard disclosed that Mk4/Mk5 firmware before 5.6.0 (Q before 1.5.0Q) used a software PRNG instead of the hardware TRNG during seed generation. Check your firmware version and seed origin ([Coinkite advisory](https://coinkite.com/historical-disclosures)). Updating does not repair a seed made on affected firmware: create a new seed on fixed firmware and move your funds to it. The Mk4 is no longer listed at the Coinkite store.
 
 **Top 3 Most Secure:**
 
@@ -41,7 +41,7 @@ tags: ["hardware-wallet", "security", "cold-storage", "bitcoin"]
 
 - **QR code air-gap:** signs transactions via QR codes, works with mobile and desktop, and needs no USB, Bluetooth, or NFC connection.
 - **Large touchscreen verification:** the color touchscreen shows transaction details, lets you verify addresses visually, and makes phishing harder.
-- **Triple secure element:** three SE chips (Microchip ATECC608B, Maxim DS28S60, Maxim MAX32520, per Keystone's blog, 2025-09-25). Keystone does not state an EAL level for them. They are tamper-resistant and tamper-evident. Update to firmware 2.4.0 or later: it fixed a USB flaw that could have let an attacker with the device and its PIN extract the seed; QR signing avoids that path.
+- **Triple secure element:** three SE chips (Microchip ATECC608B, Maxim DS28S60, Maxim MAX32520, per [Keystone](https://keyst.one/), 2025-09-25). Keystone does not state an EAL level for them. They are tamper-resistant and tamper-evident. Update to firmware 2.4.0 or later: it fixed a USB flaw that could have let an attacker with the device and its PIN extract the seed ([OneKey Anzen](https://onekey.so/blog/learn/usb-sdk-vulnerability-hardware-wallet-seed-extraction/), [Keystone 2.4.0 release](https://github.com/KeystoneHQ/keystone3-firmware/releases/tag/2.4.0)); QR signing avoids that path.
 
 **Price:** ~$149
 **Best For:** Multi-chain users wanting air-gap security, large portfolio holders
@@ -106,9 +106,9 @@ The feature breakdown below describes the older Mk4. For a new purchase, choose 
 
 **Details:**
 
-- **Post-quantum boot and updates:** Trezor says Safe 7 uses post-quantum cryptography for firmware updates, device authentication and the boot process (trezor.io/trezor-safe-7). This does not protect coins on existing addresses against a future quantum computer; that depends on the blockchain, not the wallet.
+- **Post-quantum boot and updates:** Trezor says Safe 7 uses post-quantum cryptography for firmware updates, device authentication and the boot process ([trezor.io/trezor-safe-7](https://trezor.io/trezor-safe-7)). This does not protect coins on existing addresses against a future quantum computer; that depends on the blockchain, not the wallet.
 - **Full open source firmware:** 100% code transparency, independent security audits, and community verification.
-- **Tamper-resistant hardware:** the secure element protects private keys and detects physical tampering. A lab laser attack on the Tropic01 chip was disclosed on June 3, 2026. Firmware cannot fix it; Trezor says funds, PIN and backups are not exposed and no action is needed.
+- **Tamper-resistant hardware:** the secure element protects private keys and detects physical tampering. A lab laser attack on the Tropic01 chip was disclosed on June 3, 2026. Firmware cannot fix it; Trezor says funds, PIN and backups are not exposed and no action is needed ([Trezor blog](https://trezor.io/blog/news/Trezor-response-TROPIC01-chip-disclosure-no-impact-to-your-funds)).
 - **Active security updates:** regular firmware updates, fast response to discovered vulnerabilities, and 13 years of security research (Trezor founded 2013).
 
 **Price:** ~$249
@@ -167,8 +167,8 @@ No single wallet wins for every threat model. Keystone 3 Pro leads the table at 
 
 **Winner:** None; check the device before use. All three are fully open source and community verifiable.
 
-- **Keystone:** the key behind its genuine-device check was stolen in October 2026. Keystone says a device received after October 20 with the old key could be counterfeit even if it passes the check, and not to use it until its support confirms it.
-- **Trezor:** hidden implants were found in three Safe 5 units from the reseller CryptoBilis.
+- **Keystone:** the key behind its genuine-device check was stolen in October 2026. Keystone says a device received after October 20 with the old key could be counterfeit even if it passes the check, and not to use it until its support confirms it ([Keystone statement](https://x.com/KeystoneWallet/status/2114719318722404578), [The Hacker News](https://thehackernews.com/2026/10/keystone-to-destroy-18835-hardware.html)).
+- **Trezor:** hidden implants were found in three Safe 5 units from the reseller CryptoBilis ([Trezor update](https://trezor.io/blog/news/our-cryptobilis-investigation-what-we-found-and-what-weve-changed)).
 
 ---
 
