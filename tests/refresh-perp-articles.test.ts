@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { createRequire } from 'node:module';
 import fs from 'node:fs';
+import { execFileSync } from 'node:child_process';
 
 const require = createRequire(import.meta.url);
 const r = require('../scripts/refresh_perp_metrics.js');
@@ -15,13 +16,15 @@ describe('refresh_perp_metrics: article prose', () => {
     expect(r.patchNewCategoriesArticle(categories, data, data.board, data.as_of)).toBe(categories);
 
     const next = structuredClone(data);
-    next.venues.find((v: { venue: string }) => v.venue === 'Hyperliquid Core').open_interest.value = 6.31e9;
+    const values: Record<string, number> = { 'Hyperliquid Core': 6.31e9, tradeXYZ: 2e9, Lighter: 7e8, Aster: 1.5e9, dYdX: 4e7 };
+    for (const v of next.venues) if (v.venue in values) v.open_interest.value = values[v.venue];
+    next.board.open_interest = 1.8e10;
     const updated = r.patchHyperliquidArticle(hyperliquid, next, next.board, '2026-12-27');
     expect(updated).toContain('had ~$6.31B of open interest on December 27, 2026');
-    expect(updated).toContain('| **Open interest** | ~$6.31B | ~$745M | ~$1.64B | ~$38M |');
+    expect(updated).toContain('| **Open interest** | ~$6.31B | ~$700M | ~$1.50B | ~$40M |');
     expect(updated).toContain('- Open interest: [PerpDexList](https://perpdexlist.com/exchanges), December 27, 2026.');
-    expect(updated).toContain('| Venue | Open interest (Dec 27, 2026) | Share of the $17.00B PerpDexList tracks |');
-    expect(updated).toContain('| Hyperliquid | ~$6.31B | ~37% |');
+    expect(updated).toContain('| Venue | Open interest (Dec 27, 2026) | Share of the $18.00B PerpDexList tracks |');
+    expect(updated).toContain('| Hyperliquid | ~$6.31B | ~35% |');
     expect(updated).toContain('Read December 5, 2026; open interest December 27, 2026.');
     expect(r.patchNewCategoriesArticle(categories, next, next.board, '2026-12-27')).toContain(
       "most open interest (the total value of open positions): ~$6.31B on December 27, 2026, per [PerpDexList]",
@@ -32,4 +35,8 @@ describe('refresh_perp_metrics: article prose', () => {
     expect(() => r.patchNewCategoriesArticle(categories.replace("Hyperliquid's own markets", 'Hyperliquid'), data, data.board, data.as_of))
       .toThrow(/perp article pattern not found/);
   });
+});
+
+it('runs from the command line', () => {
+  expect(() => execFileSync('node', ['scripts/refresh_perp_metrics.js', '--from-json', '--dry'], { stdio: 'pipe' })).not.toThrow();
 });
