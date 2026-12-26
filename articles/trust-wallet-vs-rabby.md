@@ -76,7 +76,7 @@ Source: [software wallet comparison](/docs/software-wallets/)
 ## FAQ
 
 **Which is safer for daily use?**  
-Rabby — fuller detail in [Rabby vs MetaMask](/articles/rabby-vs-metamask).
+Rabby has stronger transaction safety features — fuller detail in [Rabby vs MetaMask](/articles/rabby-vs-metamask).
 
 ---
 

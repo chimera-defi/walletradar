@@ -54,7 +54,7 @@ Source: [software wallet table](/docs/software-wallets/)
 
 ### 3) Release Cadence
 - **MetaMask:** Higher churn (~5 rel/mo).
-- **Coinbase:** The app's release rate is not public. Its SDK was last released in June 2025.
+- **Coinbase:** The app's release rate is not public. Its SDK was last released in June 2025. The two cannot be compared on stability from this.
 
 ---
 
