@@ -120,9 +120,10 @@ it('validates every activity file before writing any table', () => {
   const tmp = cliFixture();
   const softwarePath = path.join(tmp, 'data', 'tables', 'SOFTWARE_WALLETS.md');
   const lines = fs.readFileSync(softwarePath, 'utf8').split('\n');
+  const header = lines.find((line) => line.startsWith('| Wallet | Score |'))!.split('|').slice(1, -1).map((cell) => cell.trim());
   const rowIndex = lines.findIndex((line) => line.startsWith('| [**Rabby'));
   const cells = lines[rowIndex].split('|').slice(1, -1).map((cell) => cell.trim());
-  cells[6] = '❌';
+  cells[header.indexOf('Active')] = '❌';
   lines[rowIndex] = `| ${cells.join(' | ')} |`;
   fs.writeFileSync(softwarePath, lines.join('\n'));
   const drifted = fs.readFileSync(softwarePath, 'utf8');

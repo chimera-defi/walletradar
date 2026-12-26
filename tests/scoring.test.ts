@@ -14,76 +14,63 @@ const {
   formatScoreBreakdownTooltip,
 } = require('../frontend/src/lib/scoring');
 
-// cells[0] and cells[1] are not read by any scorer (name + logo columns)
-const PAD = ['', ''];
+const SOFTWARE_ACTIVE = {
+  Core: '✅ Full',
+  'Rel/Mo': '3',
+  RPC: '✅ Full',
+  GitHub: '[GitHub](https://github.com/t/t)',
+  Active: '✅ Active',
+  Chains: '/chains/eth /chains/btc /chains/sol /chains/move /chains/cosmos /chains/polkadot /chains/starknet',
+  Devices: '📱🌐💻🔗',
+  Testnets: '✅',
+  License: '✅',
+  API: '✅ open',
+  Audits: '✅ 2024',
+  Funding: '🟢',
+  'Tx Sim': '✅',
+  Scam: '✅',
+  Account: 'Safe 4337 7702',
+  'ENS/Naming': 'full',
+  HW: '✅',
+};
 
-const SOFTWARE_ACTIVE = [
-  ...PAD,
-  '✅ Full',       // [2] core = full
-  '3',                 // [3] releases (3 per cycle, <=4 -> 13pts)
-  '✅ Full',       // [4] rpc = full
-  '[GitHub](https://github.com/t/t)', // [5] hasMarkdownLink
-  '✅ Active',     // [6] activity = active
-  '/chains/eth /chains/btc /chains/sol /chains/move /chains/cosmos /chains/polkadot /chains/starknet', // [7] 7 chains
-  '📱🌐💻🔗', // [8] 📱🌐💻🔗
-  '✅',            // [9] testnets
-  '✅',            // [10] license = open
-  '✅ open',       // [11] api = open
-  '✅ 2024',       // [12] audits = recent
-  '🟢',      // [13] 🟢 funding = sustainable
-  '✅',            // [14] txSimulation = full
-  '✅',            // [15] scamProtection = full
-  'Safe 4337 7702',    // [16] three account types
-  'full',              // [17] ens = full
-  '✅',            // [18] hardware = full
-];
+const HARDWARE_CELLS = {
+  GitHub: '[GitHub](https://github.com/t/t)',
+  'Air-Gap': '✅',
+  'Open Source': '✅',
+  'Secure Elem': 'Custom Tropic01 chip',
+  Display: 'touch color',
+  Price: '$ 79',
+  Conn: 'QR',
+  Activity: '✅ Active',
+  Founded: '2014',
+  Funding: '🟢',
+};
 
-const SOFTWARE_INACTIVE = [...SOFTWARE_ACTIVE];
-SOFTWARE_INACTIVE[6] = '❌ inactive';
+const CARD_ACTIVE = {
+  Type: 'Debit',
+  Custody: '🔐',
+  Biz: '✅',
+  Region: '🌍',
+  'Cash Back': '4%',
+  'Annual Fee': '$ 0',
+  'FX Fee': '0%',
+  Rewards: 'ETH, BTC',
+  Status: '✅',
+};
 
-const HARDWARE_CELLS = [
-  ...PAD,
-  '[GitHub](https://github.com/t/t)', // [2] github link
-  '✅',                           // [3] airGap
-  '✅',                           // [4] openSource = full
-  'Custom Tropic01 chip',             // [5] secureElement = tropic -> 24
-  'touch color',                      // [6] display -> 12
-  '$ 79',                             // [7] price <=80 -> 10
-  'QR',                               // [8] QR-only offline -> 10
-  '✅ Active',                    // [9] activity = active
-  '2014',                             // [10] company age <=2014 -> 4
-  '🟢',                     // [11] 🟢 funding = sustainable
-];
-
-const CARD_ACTIVE = [
-  ...PAD,
-  'Debit',            // [2] cardType = debit -> 5
-  '🔐',     // [3] 🔐 custody -> 14
-  '✅',           // [4] business -> 4
-  '🌍',     // [5] 🌍 region = global -> 11
-  '4%',               // [6] cashback 4% -> 10
-  '$ 0',              // [7] annualFee = 0 -> 12
-  '0%',               // [8] fxFee = 0% -> 8
-  'ETH, BTC',         // [9] rewards -> 7
-  '✅',           // [10] status = active
-];
-
-const CARD_INACTIVE = [...CARD_ACTIVE];
-CARD_INACTIVE[10] = '❌ inactive';
-
-const RAMP_CELLS = [
-  ...PAD,
-  'Both',             // [2] rampType
-  '✅',           // [3] onRamp
-  '✅',           // [4] offRamp
-  'Global',           // [5] coverage = global -> 25
-  'Low',              // [6] feeModel = low -> 15
-  '$ 1',              // [7] minimumFee <=1 -> 10
-  'Excellent',        // [8] devUx -> 18
-  '✅ Active',    // [9] status = active
-  '2015',             // [10] companyAge <=2015 -> 1
-  '🟢',     // [11] 🟢 funding = sustainable
-];
+const RAMP_CELLS = {
+  Type: 'Both',
+  'On-Ramp': '✅',
+  'Off-Ramp': '✅',
+  Coverage: 'Global',
+  'Fee Model': 'Low',
+  'Min Fee': '$ 1',
+  'Dev UX': 'Excellent',
+  Status: '✅ Active',
+  Founded: '2015',
+  Funding: '🟢',
+};
 
 describe('formatScoreBreakdownTooltip', () => {
   it('formats the score header and breakdown entries, and handles an empty breakdown', () => {
@@ -100,17 +87,16 @@ describe('formatScoreBreakdownTooltip', () => {
   });
 });
 
-const inactiveAt = (cells: string[], i: number) => {
-  const copy = [...cells];
-  copy[i] = '❌ inactive';
-  return copy;
-};
+const inactiveAt = (row: Record<string, string>, column: string) => ({
+  ...row,
+  [column]: '❌ inactive',
+});
 
 describe.each([
-  ['software', computeSoftwareScore, SOFTWARE_ACTIVE, SOFTWARE_INACTIVE, 98],
-  ['hardware', computeHardwareScore, HARDWARE_CELLS, inactiveAt(HARDWARE_CELLS, 9), 100],
-  ['card', computeCardScore, CARD_ACTIVE, CARD_INACTIVE, null],
-  ['ramp', computeRampScore, RAMP_CELLS, inactiveAt(RAMP_CELLS, 9), 100],
+  ['software', computeSoftwareScore, SOFTWARE_ACTIVE, inactiveAt(SOFTWARE_ACTIVE, 'Active'), 98],
+  ['hardware', computeHardwareScore, HARDWARE_CELLS, inactiveAt(HARDWARE_CELLS, 'Activity'), 100],
+  ['card', computeCardScore, CARD_ACTIVE, inactiveAt(CARD_ACTIVE, 'Status'), null],
+  ['ramp', computeRampScore, RAMP_CELLS, inactiveAt(RAMP_CELLS, 'Status'), 100],
 ])('compute%sScore', (_kind, compute, active, inactive, expectedScore) => {
   it('scores an active row with strong signals as recommended, within 0-100', () => {
     const result = compute(active);
@@ -128,11 +114,7 @@ describe.each([
 });
 
 describe('software chain breadth', () => {
-  const score = (chains: string) => {
-    const cells = [...SOFTWARE_ACTIVE];
-    cells[7] = chains;
-    return computeSoftwareScore(cells).score;
-  };
+  const score = (chains: string) => computeSoftwareScore({ ...SOFTWARE_ACTIVE, Chains: chains }).score;
 
   it('counts chain icons and named chains, not footnote marks', () => {
     expect(score('/chains/eth /chains/btc /chains/sol ⁶')).toBe(score('/chains/eth /chains/btc'));
@@ -141,11 +123,7 @@ describe('software chain breadth', () => {
 });
 
 describe('computeHardwareScore price parsing', () => {
-  const row = (price: string) => {
-    const cells = [...HARDWARE_CELLS];
-    cells[7] = price;
-    return cells;
-  };
+  const row = (price: string) => ({ ...HARDWARE_CELLS, Price: price });
 
   it('scores a EUR price the same as the same USD amount', () => {
     expect(computeHardwareScore(row('~€129')).score).toBe(computeHardwareScore(row('~$129')).score);
@@ -158,16 +136,11 @@ describe('computeHardwareScore price parsing', () => {
 
 describe('currency and comma parsing in fee cells', () => {
   const feesScore = (annualFee: string) => {
-    const cells = [...CARD_ACTIVE];
-    cells[7] = annualFee;
-    const result = computeCardScore(cells);
+    const result = computeCardScore({ ...CARD_ACTIVE, 'Annual Fee': annualFee });
     return result.breakdown.find((entry: { key: string }) => entry.key === 'fees').score;
   };
-  const rampPricingScore = (minFee: string) => {
-    const cells = [...RAMP_CELLS];
-    cells[7] = minFee;
-    return computeRampScore(cells).breakdown.find((entry: { key: string }) => entry.key === 'pricing').score;
-  };
+  const rampPricingScore = (minFee: string) =>
+    computeRampScore({ ...RAMP_CELLS, 'Min Fee': minFee }).breakdown.find((entry: { key: string }) => entry.key === 'pricing').score;
 
   it('reads thousands separators so a $10,000 fee scores below a $299 fee', () => {
     expect(feesScore('$0-$10,000/yr')).toBeLessThan(feesScore('$0-$299/yr'));

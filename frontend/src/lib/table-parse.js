@@ -18,6 +18,23 @@ function parseTable(lines, headerIndex) {
   return { header: splitRow(lines[headerIndex]), rows: body.filter((l) => !isSeparatorLine(l)).map(splitRow) };
 }
 
+/** Index of a named column in a table header; throws when the header has no such column. */
+function columnIndex(header, name) {
+  const index = header.findIndex((cell) => String(cell).trim() === name);
+  if (index === -1) throw new Error(`Missing column "${name}" in table header: ${header.join(' | ')}`);
+  return index;
+}
+
+/** Row cells as an object keyed by header name. */
+function rowByHeader(header, cells) {
+  return Object.fromEntries(header.map((name, index) => [String(name).trim(), cells[index] ?? '']));
+}
+
+/** Row object back to cells in the given header order. */
+function cellsByHeader(header, row) {
+  return header.map((name) => row[String(name).trim()] ?? '');
+}
+
 /** Drop strike-through, bold, links (keep text), HTML tags and extra whitespace. */
 const stripMarkdown = (cell) => String(cell)
   .replace(/~~|\*\*/g, '')
@@ -26,4 +43,4 @@ const stripMarkdown = (cell) => String(cell)
   .replace(/\s+/g, ' ')
   .trim();
 
-module.exports = { splitRow, isSeparatorLine, isFirstTableHeader, tableEnd, parseTable, stripMarkdown };
+module.exports = { splitRow, isSeparatorLine, isFirstTableHeader, tableEnd, parseTable, stripMarkdown, columnIndex, rowByHeader, cellsByHeader };

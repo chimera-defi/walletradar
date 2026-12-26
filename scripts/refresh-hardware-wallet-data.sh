@@ -37,6 +37,7 @@ import sys
 
 table_path = pathlib.Path(sys.argv[1])
 in_table = False
+header = None
 seen_repos = set()
 
 def display_name(wallet_name: str) -> str:
@@ -64,6 +65,7 @@ for raw_line in table_path.read_text(encoding="utf-8").splitlines():
     line = raw_line.strip()
     if line.startswith("| Wallet | Score |"):
         in_table = True
+        header = [cell.strip() for cell in line.strip("|").split("|")]
         continue
     if not in_table:
         continue
@@ -72,12 +74,16 @@ for raw_line in table_path.read_text(encoding="utf-8").splitlines():
     if re.match(r"^\|[\s:-]+\|$", line):
         continue
 
-    cells = [cell.strip() for cell in line.strip("|").split("|")]
-    if len(cells) < 5:
+    if not header:
+        header = [cell.strip() for cell in line.strip("|").split("|")]
         continue
+    cells = [cell.strip() for cell in line.strip("|").split("|")]
+    if len(cells) != len(header):
+        continue
+    row = dict(zip(header, cells))
 
-    github_cell = cells[2]
-    open_source_cell = cells[4]
+    github_cell = row.get("GitHub", "")
+    open_source_cell = row.get("Open Source", "")
     if "✅" not in open_source_cell:
         continue
     if "sdk only" in github_cell.lower():
@@ -91,11 +97,11 @@ for raw_line in table_path.read_text(encoding="utf-8").splitlines():
         continue
     seen_repos.add(repo)
 
-    name_match = re.search(r"\*\*([^*]+)\*\*", cells[0])
+    name_match = re.search(r"\*\*([^*]+)\*\*", row.get("Wallet", ""))
     if name_match:
         name = name_match.group(1)
     else:
-        name = re.sub(r"\[[^\]]+\]\([^)]+\)", "", cells[0]).strip("*~ ")
+        name = re.sub(r"\[[^\]]+\]\([^)]+\)", "", row.get("Wallet", "")).strip("*~ ")
     name = name.replace("~~", "").strip()
 
     print(f"{display_name(name)}\t{repo}")

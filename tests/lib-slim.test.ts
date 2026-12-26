@@ -9,8 +9,8 @@ describe('shared parsers and removed dead branches', () => {
     const walletData = read('frontend/src/lib/wallet-data.ts');
     expect(walletData).toContain('parsePartialLevel: parsePartial,');
     expect(walletData).toContain('parseBooleanCell: parseBoolean,');
-    expect(walletData).toContain('const { name } = parseLinkedName(cells[0]);');
-    expect(walletData.match(/parseLinkedName\(cells\[0\]\)/g)).toHaveLength(5);
+    expect(walletData).toContain("const { name } = parseLinkedName(row['Wallet']);");
+    expect(walletData.match(/parseLinkedName\(row\['(?:Wallet|Card|Provider)'\]\)/g)).toHaveLength(5);
     expect(walletData).toContain('function finalizeProducts<');
     expect(walletData.match(/return finalizeProducts\(parsed, '/g)).toHaveLength(4);
   });

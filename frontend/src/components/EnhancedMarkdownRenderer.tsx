@@ -468,7 +468,7 @@ function SearchableTable({ tableContent, title, productLinks, wideTables = false
                       : 0;
 
                     return (
-                      <td key={cellIndex} className="px-3 py-2">
+                      <td key={cellIndex} className="px-3 py-2" data-column={parsedTable.headers[cellIndex]}>
                         <div className={cn(isScoreCell && 'flex items-center gap-2', isScoreCell && scoreTextClass)}>
                           {isScoreCell && row.scoreTone && (
                             <span

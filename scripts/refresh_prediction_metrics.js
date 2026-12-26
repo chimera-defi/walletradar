@@ -9,6 +9,7 @@
  */
 const fs = require('node:fs');
 const path = require('node:path');
+const { splitRow } = require('../frontend/src/lib/table-parse.js');
 
 const ROOT = path.join(__dirname, '..');
 const MD = path.join(ROOT, 'data/tables/PREDICTION_MARKETS.md');
@@ -124,39 +125,48 @@ async function fetchVenue(slug) {
 
 /** Add the metric columns to the venue table and fill each venue's cells; a venue with no data gets dashes. */
 function patchTable(md, venues, day) {
-  const cells = (m) =>
-    m
-      ? [usd(m.vol24h), usd(m.vol30d), usd(m.volAll), m.listedAt ? month(m.listedAt) : '-', raiseText(m.raises)]
-      : ['-', '-', '-', '-', '-'];
-
-  const lines = md.split('\n').map((line, i, all) => {
-    if (line.startsWith('| Venue |')) return line.includes(COLS[0]) ? line : `${line} ${COLS.join(' | ')} |`;
-    if (/^\|(?:\s*:?-{3,}:?\s*\|)+\s*$/.test(line)) {
-      const header = all[i - 1] || '';
-      if (!header.startsWith('| Venue |') || header.includes(COLS[0])) return line;
-      if (line.trimEnd().split('|').length !== header.trimEnd().split('|').length) return line;
-      return `${line.trimEnd()}${COLS.map((c) => '-'.repeat(c.length + 2)).join('|')}|`;
-    }
-    const m = line.match(/^\| \[\*\*([^*]+)\*\*\]/);
-    if (!m) return line;
-    const base = line.replace(/\|\s*$/, '').split(' | ').slice(0, 6).map((c) => c.trim());
-    return `${base.join(' | ')} | ${cells(venues[m[1]]).join(' | ')} |`;
+  const cells = (m) => ({
+    '24h Vol': m ? usd(m.vol24h) : '-',
+    '30d Vol': m ? usd(m.vol30d) : '-',
+    'All-time Vol': m ? usd(m.volAll) : '-',
+    Listed: m && m.listedAt ? month(m.listedAt) : '-',
+    'Latest raise': m ? raiseText(m.raises) : '-',
   });
 
+  const lines = md.split('\n');
   const start = lines.findIndex((line) => line.startsWith('| Venue |'));
   if (start === -1) return lines.join('\n');
   let end = start + 2;
   while (end < lines.length && lines[end].startsWith('|')) end++;
-  const rows = [];
+
+  const oldHeader = splitRow(lines[start]);
+  const missing = COLS.filter((name) => !oldHeader.includes(name));
+  const nextHeader = [...oldHeader, ...missing];
+  lines[start] = `| ${nextHeader.join(' | ')} |`;
+  if (missing.length) {
+    lines[start + 1] = `${lines[start + 1].trimEnd()}${missing.map((name) => '-'.repeat(name.length + 2)).join('|')}|`;
+  }
+
+  const updatedRows = [];
   for (let i = start + 2; i < end; i++) {
     const m = lines[i].match(ROW_RE);
-    if (m) rows.push({ line: lines[i], venue: m[1], index: i });
+    if (!m) continue;
+    const oldCells = splitRow(lines[i]);
+    const row = Object.fromEntries(oldHeader.map((name, index) => [name, oldCells[index] ?? '']));
+    const metricCells = cells(venues[m[1]]);
+    COLS.forEach((name) => { row[name] = metricCells[name]; });
+    updatedRows.push({
+      line: `| ${nextHeader.map((name) => row[name] ?? '').join(' | ')} |`,
+      venue: m[1],
+      index: i,
+    });
   }
+
   const volume = (name) => {
     const v = venues[name]?.vol30d;
     return typeof v === 'number' && Number.isFinite(v) ? v : null;
   };
-  rows.sort((a, b) => {
+  const rows = [...updatedRows].sort((a, b) => {
     const av = volume(a.venue);
     const bv = volume(b.venue);
     if (av === null && bv === null) return a.index - b.index;

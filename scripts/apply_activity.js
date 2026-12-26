@@ -75,13 +75,15 @@ function statusCell(old, emoji) {
 /** New cell values for one row, or null when the row has no match. */
 function updateRow(cells, header, byRepo, byName) {
   if (!Array.isArray(cells) || cells.length === 0 || cells.length !== header.length) return null;
+  const nameIndex = header.indexOf('Wallet');
+  if (nameIndex === -1) return null;
   const line = cells.join('|');
-  if (cells[0].includes('~~')) return null;
+  if (cells[nameIndex].includes('~~')) return null;
   const repos = [...line.matchAll(/github\.com\/([\w.-]+\/[\w.-]+)/g)].map((m) => m[1].toLowerCase());
   const repo = repos.find((r) => byRepo.has(r));
   let w = repo && byRepo.get(repo);
   if (!w && repos.length === 0 && header.includes('Stars')) {
-    const name = (/^\*\*([^*]+)\*\*/.exec(cells[0]) || [])[1];
+    const name = (/^\*\*([^*]+)\*\*/.exec(cells[nameIndex]) || [])[1];
     w = name && byName.get(name.trim());
   }
   if (!w) return null;

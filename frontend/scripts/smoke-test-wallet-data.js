@@ -12,7 +12,7 @@
  */
 const fs = require('fs');
 const path = require('path');
-const { isFirstTableHeader, parseTable } = require('../src/lib/table-parse.js');
+const { isFirstTableHeader, parseTable, rowByHeader } = require('../src/lib/table-parse.js');
 const { prepareCardRow, validateLifecycle } = require('../src/lib/card-lifecycle.js');
 const {
   SCORING_METHODOLOGY_VERSION,
@@ -141,58 +141,58 @@ function assertHeaders(fileLabel, actualHeader, expectedHeader) {
   ok(`${fileLabel}: headers match (${expectedHeader.length} columns)`);
 }
 
-function findRowByFirstCellSubstring(rows, needle) {
+const NAME_HEADERS = ['Wallet', 'Card', 'Provider', 'Venue'];
+const rowLabel = (header, row) => {
+  const index = header.findIndex((cell) => NAME_HEADERS.includes(cell));
+  return index === -1 ? '<unknown>' : (row[index] || '<unknown>');
+};
+
+function findRowByHeader(rows, header, nameHeader, needle) {
+  const nameIndex = header.indexOf(nameHeader);
+  if (nameIndex === -1) return null;
   const n = needle.toLowerCase();
-  return rows.find((r) => String(r[0] || '').toLowerCase().includes(n)) || null;
+  return rows.find((r) => String(r[nameIndex] || '').toLowerCase().includes(n)) || null;
 }
 
 function assertComputedScore(
   fileLabel,
-  row,
+  header,
+  rowCells,
   computeScore,
-  scoreIndex,
-  recommendationIndex = null,
   expectedRecommendation = null
 ) {
+  const row = rowByHeader(header, rowCells);
   const scoreInfo = computeScore(row);
-  const scoreCell = String(row[scoreIndex] || '');
+  const scoreCell = String(row.Score || '');
   const expectedScore = String(scoreInfo.score);
 
   if (!scoreCell.includes(expectedScore)) {
-    fail(`${fileLabel}: computed score drift for "${row[0]}". Expected "${expectedScore}" in "${scoreCell}"`);
+    fail(`${fileLabel}: computed score drift for "${rowLabel(header, rowCells)}". Expected "${expectedScore}" in "${scoreCell}"`);
     return;
   }
 
   const recommendation = expectedRecommendation || scoreInfo.recommendation;
   const expectedRec = recommendationEmoji(recommendation);
-
-  if (recommendationIndex !== null) {
-    const recCell = String(row[recommendationIndex] || '');
-    if (!recCell.includes(expectedRec)) {
-      fail(`${fileLabel}: computed recommendation drift for "${row[0]}". Expected "${expectedRec}" in "${recCell}"`);
-      return;
-    }
-  } else {
-    if (!scoreCell.includes(expectedRec)) {
-      fail(`${fileLabel}: score emoji drift for "${row[0]}". Expected "${expectedRec}" in "${scoreCell}"`);
-      return;
-    }
+  const recCell = String(row.Rec || '');
+  if (!recCell.includes(expectedRec)) {
+    fail(`${fileLabel}: computed recommendation drift for "${rowLabel(header, rowCells)}". Expected "${expectedRec}" in "${recCell}"`);
+    return;
   }
 
-  ok(`${fileLabel}: computed score matches for ${row[0]}`);
+  ok(`${fileLabel}: computed score matches for ${rowLabel(header, rowCells)}`);
 }
 
 function assertAllRowsColumnShape(fileLabel, header, rows) {
   let failures = 0;
   for (const row of rows) {
     if (row.length !== header.length) {
-      fail(`${fileLabel}: row has ${row.length} columns, expected ${header.length}: ${row[0] || '<unknown>'}`);
+      fail(`${fileLabel}: row has ${row.length} columns, expected ${header.length}: ${rowLabel(header, row)}`);
       failures += 1;
       continue;
     }
     const emptyIndex = row.findIndex((cell) => cell.trim().length === 0);
     if (emptyIndex !== -1) {
-      fail(`${fileLabel}: empty cell at column ${emptyIndex + 1} in row ${row[0] || '<unknown>'}`);
+      fail(`${fileLabel}: empty cell at column ${emptyIndex + 1} in row ${rowLabel(header, row)}`);
       failures += 1;
     }
   }
@@ -204,35 +204,30 @@ function assertAllRowsColumnShape(fileLabel, header, rows) {
 
 function assertAllRowsComputed(
   fileLabel,
+  header,
   rows,
   computeScore,
-  scoreIndex,
-  recommendationIndex = null,
   expectedRecommendations = []
 ) {
   let failures = 0;
 
   for (let i = 0; i < rows.length; i += 1) {
-    const row = rows[i];
+    const row = rowByHeader(header, rows[i]);
     const scoreInfo = computeScore(row);
-    const scoreCell = String(row[scoreIndex] || '');
+    const scoreCell = String(row.Score || '');
     const expectedScore = String(scoreInfo.score);
+    const label = rowLabel(header, rows[i]);
     if (!scoreCell.includes(expectedScore)) {
-      fail(`${fileLabel}: score drift in row ${row[0]}. Expected "${expectedScore}" in "${scoreCell}"`);
+      fail(`${fileLabel}: score drift in row ${label}. Expected "${expectedScore}" in "${scoreCell}"`);
       failures += 1;
       continue;
     }
 
     const recommendation = expectedRecommendations[i] || scoreInfo.recommendation;
     const expectedRec = recommendationEmoji(recommendation);
-    if (recommendationIndex !== null) {
-      const recCell = String(row[recommendationIndex] || '');
-      if (!recCell.includes(expectedRec)) {
-        fail(`${fileLabel}: recommendation drift in row ${row[0]}. Expected "${expectedRec}" in "${recCell}"`);
-        failures += 1;
-      }
-    } else if (!scoreCell.includes(expectedRec)) {
-      fail(`${fileLabel}: score emoji drift in row ${row[0]}. Expected "${expectedRec}" in "${scoreCell}"`);
+    const recCell = String(row.Rec || '');
+    if (!recCell.includes(expectedRec)) {
+      fail(`${fileLabel}: recommendation drift in row ${label}. Expected "${expectedRec}" in "${recCell}"`);
       failures += 1;
     }
   }
@@ -242,23 +237,19 @@ function assertAllRowsComputed(
   }
 }
 
-function assertScoredColumnContract(fileLabel, header, row, computeScore, mutatorsByHeader) {
+function assertScoredColumnContract(fileLabel, header, rowCells, computeScore, mutatorsByHeader) {
   let failures = 0;
+  const row = rowByHeader(header, rowCells);
   const baseline = computeScore(row);
 
   for (const [headerName, mutate] of Object.entries(mutatorsByHeader)) {
-    const columnIndex = header.findIndex(
-      (cell) => normalizeHeaderCell(cell) === normalizeHeaderCell(headerName)
-    );
-
-    if (columnIndex === -1) {
+    if (!Object.hasOwn(row, headerName)) {
       fail(`${fileLabel}: scorer contract references missing header "${headerName}"`);
       failures += 1;
       continue;
     }
 
-    const mutatedRow = [...row];
-    mutatedRow[columnIndex] = mutate(String(mutatedRow[columnIndex] || ''));
+    const mutatedRow = { ...row, [headerName]: mutate(String(row[headerName] || '')) };
     const mutated = computeScore(mutatedRow);
 
     if (mutated.score === baseline.score && mutated.recommendation === baseline.recommendation) {
@@ -275,25 +266,27 @@ function assertScoredColumnContract(fileLabel, header, row, computeScore, mutato
   }
 }
 
-function assertCompanyColumns(fileLabel, rows, foundedIndex, fundingIndex) {
+function assertCompanyColumns(fileLabel, header, rows) {
   let failures = 0;
 
-  for (const row of rows) {
-    const founded = String(row[foundedIndex] || '').trim();
-    const funding = String(row[fundingIndex] || '').trim();
+  for (const cells of rows) {
+    const row = rowByHeader(header, cells);
+    const founded = String(row.Founded || '').trim();
+    const funding = String(row.Funding || '').trim();
+    const label = rowLabel(header, cells);
     if (!/^(\d{4}|TBD)$/.test(founded)) {
-      fail(`${fileLabel}: founded year must be YYYY or TBD in row ${row[0]}, got "${founded}"`);
+      fail(`${fileLabel}: founded year must be YYYY or TBD in row ${label}, got "${founded}"`);
       failures += 1;
     } else {
       const year = parseInt(founded, 10);
       if (year < 1990 || year > CURRENT_YEAR) {
-        fail(`${fileLabel}: founded year out of range in row ${row[0]}, got "${founded}"`);
+        fail(`${fileLabel}: founded year out of range in row ${label}, got "${founded}"`);
         failures += 1;
       }
     }
 
     if (!/^(🟢|🟡|🔴)\s+/.test(funding)) {
-      fail(`${fileLabel}: funding cell must start with 🟢/🟡/🔴 in row ${row[0]}, got "${funding}"`);
+      fail(`${fileLabel}: funding cell must start with 🟢/🟡/🔴 in row ${label}, got "${funding}"`);
       failures += 1;
     }
   }
@@ -397,32 +390,31 @@ function run() {
     'Best For',
     'Rec',
   ];
-  const softwareScoreInfos = softwareRows.map((row) => computeSoftwareScore(row));
+  const softwareScoreInfos = softwareRows.map((row) => computeSoftwareScore(rowByHeader(softwareTable.header, row)));
   const softwareExpectedRecommendations = assignRecommendationBands('software', softwareScoreInfos).recommendations;
   assertHeaders('Software wallets table', softwareTable.header, softwareExpectedHeader);
   assertAllRowsColumnShape('Software wallets table', softwareTable.header, softwareRows);
   assertAllRowsComputed(
     'Software wallets table',
+    softwareTable.header,
     softwareRows,
     computeSoftwareScore,
-    1,
-    20,
     softwareExpectedRecommendations
   );
 
-  const rabbyRow = findRowByFirstCellSubstring(softwareRows, 'rabby');
+  const rabbyRow = findRowByHeader(softwareRows, softwareTable.header, 'Wallet', 'rabby');
   if (!rabbyRow) {
     fail('Software wallets table: could not find Rabby row.');
   } else {
-    const chains = rabbyRow[7] || '';
-    const license = rabbyRow[10] || '';
+    const rabby = rowByHeader(softwareTable.header, rabbyRow);
+    const chains = rabby.Chains || '';
+    const license = rabby.License || '';
     const rabbyIndex = softwareRows.indexOf(rabbyRow);
     assertComputedScore(
       'Software wallets table',
+      softwareTable.header,
       rabbyRow,
       computeSoftwareScore,
-      1,
-      20,
       softwareExpectedRecommendations[rabbyIndex]
     );
     // Chains now uses HTML img tags for chain logos
@@ -462,33 +454,32 @@ function run() {
     'Funding',
     'Rec',
   ];
-  const hardwareScoreInfos = hardwareRows.map((row) => computeHardwareScore(row));
+  const hardwareScoreInfos = hardwareRows.map((row) => computeHardwareScore(rowByHeader(hardwareTable.header, row)));
   const hardwareExpectedRecommendations = assignRecommendationBands('hardware', hardwareScoreInfos).recommendations;
   assertHeaders('Hardware wallets table', hardwareTable.header, hardwareExpectedHeader);
   assertAllRowsColumnShape('Hardware wallets table', hardwareTable.header, hardwareRows);
-  assertCompanyColumns('Hardware wallets table', hardwareRows, 10, 11);
+  assertCompanyColumns('Hardware wallets table', hardwareTable.header, hardwareRows);
   assertAllRowsComputed(
     'Hardware wallets table',
+    hardwareTable.header,
     hardwareRows,
     computeHardwareScore,
-    1,
-    12,
     hardwareExpectedRecommendations
   );
 
-  const trezorSafe5Row = findRowByFirstCellSubstring(hardwareRows, 'trezor safe 5');
+  const trezorSafe5Row = findRowByHeader(hardwareRows, hardwareTable.header, 'Wallet', 'trezor safe 5');
   if (!trezorSafe5Row) {
     fail('Hardware wallets table: could not find Trezor Safe 5 row.');
   } else {
-    const display = trezorSafe5Row[6] || '';
-    const price = trezorSafe5Row[7] || '';
+    const trezorSafe5 = rowByHeader(hardwareTable.header, trezorSafe5Row);
+    const display = trezorSafe5.Display || '';
+    const price = trezorSafe5.Price || '';
     const trezorSafe5Index = hardwareRows.indexOf(trezorSafe5Row);
     assertComputedScore(
       'Hardware wallets table',
+      hardwareTable.header,
       trezorSafe5Row,
       computeHardwareScore,
-      1,
-      12,
       hardwareExpectedRecommendations[trezorSafe5Index]
     );
     if (/\$/.test(display)) {
@@ -497,10 +488,12 @@ function run() {
     if (!/\$/.test(price)) {
       fail(`Hardware table: Price cell missing "$" (expected ~$...), got: "${price}"`);
     }
-    const degradedCompanySignals = [...trezorSafe5Row];
-    degradedCompanySignals[10] = String(CURRENT_YEAR);
-    degradedCompanySignals[11] = '🔴 Unknown';
-    const baseScore = computeHardwareScore(trezorSafe5Row).score;
+    const degradedCompanySignals = {
+      ...trezorSafe5,
+      Founded: String(CURRENT_YEAR),
+      Funding: '🔴 Unknown',
+    };
+    const baseScore = computeHardwareScore(trezorSafe5).score;
     const degradedScore = computeHardwareScore(degradedCompanySignals).score;
     if (degradedScore >= baseScore) {
       fail(
@@ -520,22 +513,21 @@ function run() {
   }
 
   // Regression check: "inactive" must not be misclassified as "active".
-  const ledgerNanoSRow =
-    hardwareRows.find((row) => String(row[0] || '').toLowerCase().includes('ledger nano s**')) || null;
+  const ledgerNanoSRow = findRowByHeader(hardwareRows, hardwareTable.header, 'Wallet', 'ledger nano s**');
   if (!ledgerNanoSRow) {
     fail('Hardware wallets table: could not find Ledger Nano S row.');
   } else {
+    const ledgerNanoS = rowByHeader(hardwareTable.header, ledgerNanoSRow);
     const ledgerNanoSIndex = hardwareRows.indexOf(ledgerNanoSRow);
     assertComputedScore(
       'Hardware wallets table',
+      hardwareTable.header,
       ledgerNanoSRow,
       computeHardwareScore,
-      1,
-      12,
       hardwareExpectedRecommendations[ledgerNanoSIndex]
     );
-    const activity = ledgerNanoSRow[9] || '';
-    const rec = ledgerNanoSRow[12] || '';
+    const activity = ledgerNanoS.Activity || '';
+    const rec = ledgerNanoS.Rec || '';
     let hasFailure = false;
     if (!/inactive/i.test(activity)) {
       fail(`Hardware wallets table: expected Ledger Nano S activity to be inactive, got "${activity}"`);
@@ -553,10 +545,10 @@ function run() {
   // Also verify the parser is still reading the hardware "Price" from the right column.
   const parserPath = path.join(FRONTEND_DIR, 'src', 'lib', 'wallet-data.ts');
   const parserContent = readFileOrFail(parserPath);
-  if (!parserContent.includes('parsePrice(cells[7]')) {
-    fail('wallet-data.ts: expected hardware price parsing from cells[7] (Price column).');
+  if (!parserContent.includes("parsePrice(row['Price']")) {
+    fail("wallet-data.ts: expected hardware price parsing from row['Price'] (Price column).");
   } else {
-    ok('wallet-data.ts: hardware price parsing uses cells[7] (Price column)');
+    ok("wallet-data.ts: hardware price parsing uses row['Price'] (Price column)");
   }
 
   const inactiveStatusPos = parserContent.indexOf('/\\binactive\\b/.test(lower)');
@@ -696,9 +688,9 @@ function run() {
   ];
   // Closed-signup cards leave the band pool (data/card-lifecycle.json); after a cutoff the table must be regenerated.
   const cardLifecycle = validateLifecycle(JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'data', 'card-lifecycle.json'), 'utf8')));
-  const cardsScoreInfos = cardsRows.map((row) => {
-    const prepared = prepareCardRow(row, AS_OF, cardLifecycle);
-    const info = computeCardScore(prepared.cells);
+  const cardsScoreInfos = cardsRows.map((cells) => {
+    const prepared = prepareCardRow(rowByHeader(cardsTable.header, cells), AS_OF, cardLifecycle);
+    const info = computeCardScore(prepared.row);
     return { ...info, signals: { ...info.signals, ...prepared.signals } };
   });
   const cardsExpectedRecommendations = assignRecommendationBands('cards', cardsScoreInfos).recommendations;
@@ -706,29 +698,28 @@ function run() {
   assertAllRowsColumnShape('Crypto cards table', cardsTable.header, cardsRows);
   assertAllRowsComputed(
     'Crypto cards table',
+    cardsTable.header,
     cardsRows,
     computeCardScore,
-    1,
-    12,
     cardsExpectedRecommendations
   );
 
   // Spot-check EtherFi Cash (top-ranked card after Jan 2026 recalculation)
   // Card column now contains both name and URL: [**Card Name**](url)
-  const etherfiRow = findRowByFirstCellSubstring(cardsRows, 'etherfi cash');
+  const etherfiRow = findRowByHeader(cardsRows, cardsTable.header, 'Card', 'etherfi cash');
   if (!etherfiRow) {
     fail('Crypto cards table: could not find EtherFi Cash row.');
   } else {
-    const card = etherfiRow[0] || '';
-    const custody = etherfiRow[3] || '';
-    const status = etherfiRow[10] || '';     // Status column at index 10 after removing Provider
+    const etherfi = rowByHeader(cardsTable.header, etherfiRow);
+    const card = etherfi.Card || '';
+    const custody = etherfi.Custody || '';
+    const status = etherfi.Status || '';
     const etherfiIndex = cardsRows.indexOf(etherfiRow);
     assertComputedScore(
       'Crypto cards table',
+      cardsTable.header,
       etherfiRow,
       computeCardScore,
-      1,
-      12,
       cardsExpectedRecommendations[etherfiIndex]
     );
     if (!/Self/.test(custody)) fail(`EtherFi Cash custody drifted (expected Self), got: "${custody}"`);
@@ -746,20 +737,20 @@ function run() {
   }
 
   // Spot-check Plasma One (self-custody spend path, Oct 2026 verification)
-  const plasmaRow = findRowByFirstCellSubstring(cardsRows, 'plasma one');
+  const plasmaRow = findRowByHeader(cardsRows, cardsTable.header, 'Card', 'plasma one');
   if (!plasmaRow) {
     fail('Crypto cards table: could not find Plasma One row.');
   } else {
-    const card = plasmaRow[0] || '';
-    const custody = plasmaRow[3] || '';
-    const cashback = plasmaRow[6] || '';  // Cash Back column
+    const plasma = rowByHeader(cardsTable.header, plasmaRow);
+    const card = plasma.Card || '';
+    const custody = plasma.Custody || '';
+    const cashback = plasma['Cash Back'] || '';
     const plasmaIndex = cardsRows.indexOf(plasmaRow);
     assertComputedScore(
       'Crypto cards table',
+      cardsTable.header,
       plasmaRow,
       computeCardScore,
-      1,
-      12,
       cardsExpectedRecommendations[plasmaIndex]
     );
     if (!/Self/.test(custody)) fail(`Plasma One custody drifted (expected Self), got: "${custody}"`);
@@ -793,37 +784,38 @@ function run() {
     'Best For',
     'Rec',
   ];
-  const rampsScoreInfos = rampsRows.map((row) => computeRampScore(row));
+  const rampsScoreInfos = rampsRows.map((row) => computeRampScore(rowByHeader(rampsTable.header, row)));
   const rampsExpectedRecommendations = assignRecommendationBands('ramps', rampsScoreInfos).recommendations;
   assertHeaders('Ramps table', rampsTable.header, rampsExpectedHeader);
   assertAllRowsColumnShape('Ramps table', rampsTable.header, rampsRows);
-  assertCompanyColumns('Ramps table', rampsRows, 10, 11);
+  assertCompanyColumns('Ramps table', rampsTable.header, rampsRows);
   assertAllRowsComputed(
     'Ramps table',
+    rampsTable.header,
     rampsRows,
     computeRampScore,
-    1,
-    13,
     rampsExpectedRecommendations
   );
 
-  const transakRow = findRowByFirstCellSubstring(rampsRows, 'transak');
+  const transakRow = findRowByHeader(rampsRows, rampsTable.header, 'Provider', 'transak');
   if (!transakRow) {
     fail('Ramps table: could not find Transak row.');
   } else {
+    const transak = rowByHeader(rampsTable.header, transakRow);
     const transakIndex = rampsRows.indexOf(transakRow);
     assertComputedScore(
       'Ramps table',
+      rampsTable.header,
       transakRow,
       computeRampScore,
-      1,
-      13,
       rampsExpectedRecommendations[transakIndex]
     );
-    const improvedCompanySignals = [...transakRow];
-    improvedCompanySignals[10] = '2010';
-    improvedCompanySignals[11] = '🟢 Revenue';
-    const baseScore = computeRampScore(transakRow).score;
+    const improvedCompanySignals = {
+      ...transak,
+      Founded: '2010',
+      Funding: '🟢 Revenue',
+    };
+    const baseScore = computeRampScore(transak).score;
     const improvedScore = computeRampScore(improvedCompanySignals).score;
     if (improvedScore <= baseScore) {
       fail(
