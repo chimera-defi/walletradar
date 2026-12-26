@@ -218,7 +218,7 @@ Google Analytics 4 (GA4) is integrated with lazy-loaded scripts and event tracki
 
 ### OG Images
 
-`bun run generate-og` writes page PNGs to `public/`; the default `/og-image.png` is only written when missing or with `--force`. Pages use `/og-image.png` unless `getOgImagePath` in `src/lib/seo.ts` maps the slug. Articles can have their own image under `/og/articles/`; each article SVG is rendered to a PNG of the same name. Commit what changes. `.github/workflows/frontend-ci.yml` fails if a PNG on its list is missing (the QR table PNG is not on it):
+`bun run generate-og` writes page PNGs to `public/`; the default `/og-image.png` is only written when missing or with `--force`. Pages use `/og-image.png` unless `getOgImagePath` in `src/lib/seo.ts` maps the slug. Articles can have their own image under `/og/articles/`; each article SVG is rendered to a PNG of the same name. Commit what changes. `.github/workflows/frontend-ci.yml` fails if a PNG on its list is missing (the QR table PNG and the How Wallet Radar works PNG are not on it):
 
 | Image | File |
 |------|------|

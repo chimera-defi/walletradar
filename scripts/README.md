@@ -194,7 +194,7 @@ Two GitHub Actions run every Monday. Both open a PR; a human reviews and merges.
 
 | Workflow | Time (UTC) | What it does |
 |---|---|---|
-| `.github/workflows/refresh-wallet-data.yml` | 09:00 | Runs both refresh scripts, applies the result with `apply_activity.js`, re-scores with `sync_table_scores.js --write`, then checks the tables are in sync and the smoke test passes. It opens a PR (branch `auto/refresh-wallet-data`) committing `data/activity.json`, `data/hardware-activity.json` and `data/tables/`. The Markdown reports go to the run's job summary and are not committed. The workflow itself runs these scripts with `node`. |
+| `.github/workflows/refresh-wallet-data.yml` | 09:00 | Runs both GitHub refresh scripts and `refresh_prediction_metrics.js`, applies the activity with `apply_activity.js`, re-scores with `sync_table_scores.js --write`, then checks the tables are in sync and the smoke test passes. It opens a PR (branch `auto/refresh-wallet-data`) committing `data/activity.json`, `data/hardware-activity.json` and `data/tables/` (including `prediction_markets_metrics.json`). The Markdown reports go to the run's job summary and are not committed. The workflow itself runs these scripts with `node`. |
 | `.github/workflows/generate-merchant-feed.yml` | 10:00 | Regenerates and validates `frontend/public/merchant-center.xml`, then opens a PR if it changed. |
 
 Table values (prices, licences, audits, custody) are checked by hand against primary sources. See `docs/VERIFICATION.md`.
