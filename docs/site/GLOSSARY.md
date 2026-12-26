@@ -5,7 +5,6 @@ Terms used across the Wallet Radar comparisons.
 - [Accounts](#accounts)
 - [Safety](#safety)
 - [Wallets and services](#wallets-and-services)
-- [Site and SEO](#site-and-seo)
 
 ## Accounts
 
@@ -51,11 +50,3 @@ The loan as a share of the collateral's value.
 
 **Perp DEX**  
 A place to trade perpetual futures from your own wallet, without a centralised exchange holding your funds.
-
-## Site and SEO
-
-**Canonical URL**  
-The primary URL that search engines should index for a page.
-
-**JSON-LD**  
-Structured data format used for SEO schemas (e.g., FAQPage, Product).
