@@ -35,6 +35,10 @@ export const metadata: Metadata = {
   },
 };
 
+function JsonLd({ schema }: { schema: object }) {
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(schema) }} />;
+}
+
 export default function ArticlesPage() {
   const articles = getAllArticles();
   const comparisonArticles = articles.filter(a => a.category === 'comparison');
@@ -72,14 +76,8 @@ export default function ArticlesPage() {
 
   return (
     <div className="container mx-auto px-4 py-8 max-w-7xl">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(itemListSchema) }}
-      />
+      <JsonLd schema={breadcrumbSchema} />
+      <JsonLd schema={itemListSchema} />
       <Breadcrumbs
         items={[
           { label: 'Home', href: '/' },
@@ -87,7 +85,6 @@ export default function ArticlesPage() {
         ]}
       />
 
-      {/* Header */}
       <div className="mt-6 mb-12">
         <h1 className="text-3xl md:text-4xl font-bold mb-4 text-foreground">Wallet Comparison Articles</h1>
         <p className="text-lg text-muted-foreground max-w-3xl">
@@ -96,13 +93,10 @@ export default function ArticlesPage() {
         </p>
       </div>
 
-      {/* Comparison Articles */}
       {comparisonArticles.length > 0 && renderArticleSection('Comparisons', comparisonArticles, 'mb-16')}
 
-      {/* Guide Articles */}
       {guideArticles.length > 0 && renderArticleSection('Guides', guideArticles)}
 
-      {/* No articles fallback */}
       {articles.length === 0 && (
         <div className="text-center py-12">
           <p className="text-muted-foreground">No articles available yet. Check back soon!</p>

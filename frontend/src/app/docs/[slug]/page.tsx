@@ -4,7 +4,7 @@ import { cn } from '@/lib/utils';
 import { ArrowLeft, Clock, BookOpen, ExternalLink, Rss } from 'lucide-react';
 import Link from 'next/link';
 import { getAllDocuments, getDocumentBySlug, getDocumentSlugs, extractTableOfContents, getDetailsDocument } from '@/lib/markdown';
-import { calculateReadingTime, formatReadingTime, optimizeMetaDescription, generateKeywords, getOgImagePath, markdownToPlainText, extractFAQsFromMarkdown, generateFAQSchema, generateBreadcrumbSchema, serializeJsonLd } from '@/lib/seo';
+import { calculateReadingTime, formatReadingTime, optimizeMetaDescription, generateKeywords, getOgImagePath, markdownToPlainText, extractFAQsFromMarkdown, generateFAQSchema, generateBreadcrumbSchema, generateArticleSchema, serializeJsonLd } from '@/lib/seo';
 import { EnhancedMarkdownRenderer } from '@/components/EnhancedMarkdownRenderer';
 import { TableOfContents } from '@/components/TableOfContents';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
@@ -30,6 +30,28 @@ const comparisonItemTypes: Partial<Record<string, string>> = {
   'prediction-markets': 'Service',
 };
 
+function getDocumentDescription(document: { title: string; description?: string; category: string }): string {
+  const rawDescription = document.description ||
+    `${document.title}. ${document.title.includes('Comparison') ? 'Wallets, cards, ramps and related products compared by score, security and developer experience.' : `A ${document.category} page for developers.`}`;
+  return optimizeMetaDescription(rawDescription);
+}
+
+function parseDate(dateStr?: string): string {
+  if (!dateStr) return new Date().toISOString();
+  const date = new Date(dateStr);
+  return Number.isNaN(date.getTime()) ? new Date().toISOString() : date.toISOString();
+}
+
+function JsonLd({ id, schema }: { id: string; schema: object }) {
+  return (
+    <script
+      id={id}
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: serializeJsonLd(schema) }}
+    />
+  );
+}
+
 // Generate static params for all documents
 export async function generateStaticParams() {
   const slugs = getDocumentSlugs();
@@ -48,15 +70,8 @@ export async function generateMetadata({ params: paramsPromise }: PageProps): Pr
   }
 
   const pageUrl = `${brand.baseUrl}/docs/${params.slug}/`;
-  const rawDescription = document.description || 
-    `${document.title}. ${document.title.includes('Comparison') ? 'Wallets, cards, ramps and related products compared by score, security and developer experience.' : `A ${document.category} page for developers.`}`;
-  const enhancedDescription = optimizeMetaDescription(rawDescription);
-
-  // Generate dynamic keywords based on content
+  const enhancedDescription = getDocumentDescription(document);
   const dynamicKeywords = generateKeywords(document.title, document.category, document.content);
-
-  // Get page-specific OG image with cache-busting version parameter
-  // Increment ogImageVersion when images are updated to bust Twitter/social media caches
   const ogImagePath = getOgImagePath(params.slug);
   const ogImageUrl = `${brand.baseUrl}${ogImagePath}?${brand.ogImageVersion}`;
 
@@ -123,31 +138,13 @@ export default async function DocumentPage({ params: paramsPromise }: PageProps)
   // FAQ schema and reading time cover the whole page, details included.
   const fullContent = detailsContent ? `${document.content}\n\n${detailsContent}` : document.content;
 
-  // Page URL and description
   const pageUrl = `${brand.baseUrl}/docs/${params.slug}/`;
-  const rawDescription = document.description || 
-    `${document.title}. ${document.title.includes('Comparison') ? 'Wallets, cards, ramps and related products compared by score, security and developer experience.' : `A ${document.category} page for developers.`}`;
-  const enhancedDescription = optimizeMetaDescription(rawDescription);
+  const enhancedDescription = getDocumentDescription(document);
   const summaryText = document.description || enhancedDescription;
 
   const isTablePage = ['software-wallets', 'hardware-wallets', 'crypto-cards', 'ramps'].includes(document.slug);
   const hasWideTable = ['prediction-markets', 'perp-dexes', 'lending', 'launchpads'].includes(document.slug);
 
-  // Parse lastUpdated to ISO format
-  const parseDate = (dateStr?: string): string => {
-    if (!dateStr) return new Date().toISOString();
-    try {
-      const date = new Date(dateStr);
-      if (!isNaN(date.getTime())) {
-        return date.toISOString();
-      }
-    } catch {
-      // Fallback to current date if parsing fails
-    }
-    return new Date().toISOString();
-  };
-
-  // Breadcrumb structured data - use helper for consistency
   const breadcrumbSchema = generateBreadcrumbSchema([
     { label: 'Home', href: '/' },
     { label: 'Docs', href: '/docs' },
@@ -168,33 +165,19 @@ export default async function DocumentPage({ params: paramsPromise }: PageProps)
     },
   };
 
-  // Article structured data for comparison pages
-  const articleSchema = document.category === 'comparison' ? {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: document.title,
+  const articleSchema = document.category === 'comparison' ? generateArticleSchema({
+    title: document.title,
     description: enhancedDescription,
+    pageUrl,
+    datePublished: parseDate(document.lastUpdated),
+    dateModified: parseDate(document.lastUpdated),
     articleBody: markdownToPlainText(document.content),
     author: {
       '@type': 'Organization',
       name: 'Chimera DeFi',
       url: `${brand.baseUrl}/`,
     },
-    publisher: {
-      '@type': 'Organization',
-      name: brand.displayName,
-      logo: {
-        '@type': 'ImageObject',
-        url: `${brand.baseUrl}/logo.svg`,
-      },
-    },
-    datePublished: parseDate(document.lastUpdated),
-    dateModified: parseDate(document.lastUpdated),
-    mainEntityOfPage: {
-      '@type': 'WebPage',
-      '@id': pageUrl,
-    },
-  } : null;
+  }) : null;
 
   // Use only primary-table data rows for both the items and their count.
   const itemType = comparisonItemTypes[document.slug];
@@ -218,37 +201,11 @@ export default async function DocumentPage({ params: paramsPromise }: PageProps)
 
   return (
     <>
-      <script
-        id="breadcrumb-schema"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchema) }}
-      />
-      {articleSchema && (
-        <script
-          id="article-schema"
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: serializeJsonLd(articleSchema) }}
-        />
-      )}
-      {itemListSchema && (
-        <script
-          id="itemlist-schema"
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: serializeJsonLd(itemListSchema) }}
-        />
-      )}
-      {faqSchema && (
-        <script
-          id="faq-schema"
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqSchema) }}
-        />
-      )}
-      <script
-        id="speakable-schema"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(speakableSchema) }}
-      />
+      <JsonLd id="breadcrumb-schema" schema={breadcrumbSchema} />
+      {articleSchema && <JsonLd id="article-schema" schema={articleSchema} />}
+      {itemListSchema && <JsonLd id="itemlist-schema" schema={itemListSchema} />}
+      {faqSchema && <JsonLd id="faq-schema" schema={faqSchema} />}
+      <JsonLd id="speakable-schema" schema={speakableSchema} />
       <div className="container mx-auto px-4 py-8">
       {/* Breadcrumb Navigation */}
       <Breadcrumbs
@@ -339,17 +296,15 @@ export default async function DocumentPage({ params: paramsPromise }: PageProps)
               </summary>
               <div className="p-4 border-t border-border text-sm text-muted-foreground space-y-2">
                 {document.slug === 'hardware-wallets' ? (
-                  <>
-                    <p>
-                      <a href={`${brand.baseUrl}/merchant-center.xml`} className="text-sky-700 dark:text-sky-400 hover:text-sky-300 underline">
-                        merchant-center.xml
-                      </a>
-                      {': verified USD pricing for hardware wallets. Exclusions: '}
-                      <a href="https://github.com/chimera-defi/walletradar/blob/main/docs/MERCHANT_FEED.md" className="text-sky-700 dark:text-sky-400 hover:text-sky-300 underline" target="_blank" rel="noopener noreferrer">
-                        MERCHANT_FEED.md
-                      </a>
-                    </p>
-                  </>
+                  <p>
+                    <a href={`${brand.baseUrl}/merchant-center.xml`} className="text-sky-700 dark:text-sky-400 hover:text-sky-300 underline">
+                      merchant-center.xml
+                    </a>
+                    {': verified USD pricing for hardware wallets. Exclusions: '}
+                    <a href="https://github.com/chimera-defi/walletradar/blob/main/docs/MERCHANT_FEED.md" className="text-sky-700 dark:text-sky-400 hover:text-sky-300 underline" target="_blank" rel="noopener noreferrer">
+                      MERCHANT_FEED.md
+                    </a>
+                  </p>
                 ) : (
                   <p>
                     Merchant feed not available for this category. The feed covers hardware wallets only.{' '}
@@ -439,60 +394,23 @@ export default async function DocumentPage({ params: paramsPromise }: PageProps)
 function RelatedDocuments({ currentSlug }: { currentSlug: string }) {
   const documents = getAllDocuments();
   const currentDoc = documents.find(d => d.slug === currentSlug);
-  
-  // Smart related document selection
-  const getRelatedDocs = () => {
-    const candidates = documents.filter((doc) => {
-      // Exclude current document
-      if (doc.slug === currentSlug) return false;
-      return true;
-    });
+  const currentIsHardware = currentSlug.includes('hardware');
 
-    // Score documents by relevance
-    const scored = candidates.map(doc => {
+  const related = documents
+    .filter((doc) => doc.slug !== currentSlug)
+    .map(doc => {
       let score = 0;
-      
-      // Same category = high relevance
-      if (currentDoc && doc.category === currentDoc.category) {
-        score += 10;
-      }
-      
-      // Hardware/software matching
-      const currentIsHardware = currentSlug.includes('hardware');
-      const docIsHardware = doc.slug.includes('hardware');
-      if (currentIsHardware === docIsHardware) {
-        score += 5;
-      }
-      
-      // Comparison pages should link to guides and vice versa
-      if (currentDoc?.category === 'comparison' && doc.category === 'guide') {
-        score += 3;
-      }
-      if (currentDoc?.category === 'guide' && doc.category === 'comparison') {
-        score += 3;
-      }
-      
-      // Research pages are always relevant
-      if (doc.category === 'research') {
-        score += 2;
-      }
-      
-      // Boost by order (lower order = more important)
+      if (currentDoc && doc.category === currentDoc.category) score += 10;
+      if (currentIsHardware === doc.slug.includes('hardware')) score += 5;
+      if ((currentDoc?.category === 'comparison' && doc.category === 'guide') ||
+          (currentDoc?.category === 'guide' && doc.category === 'comparison')) score += 3;
+      if (doc.category === 'research') score += 2;
       score += Math.max(0, 5 - doc.order);
-      
       return { doc, score };
-    });
-
-    // Sort by score descending, then by order
-    scored.sort((a, b) => {
-      if (b.score !== a.score) return b.score - a.score;
-      return a.doc.order - b.doc.order;
-    });
-
-    return scored.slice(0, 5).map(s => s.doc);
-  };
-
-  const related = getRelatedDocs();
+    })
+    .sort((a, b) => b.score - a.score || a.doc.order - b.doc.order)
+    .slice(0, 5)
+    .map(s => s.doc);
 
   return (
     <ul className="space-y-2">

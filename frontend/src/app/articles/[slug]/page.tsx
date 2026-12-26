@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import { ArrowLeft, Clock, User, Calendar, Tag } from 'lucide-react';
 import Link from 'next/link';
 import { getArticleBySlug, getArticleSlugs, getRelatedArticles } from '@/lib/articles';
-import { calculateReadingTime, formatReadingTime, optimizeMetaDescription, extractFAQsFromMarkdown, generateFAQSchema, generateBreadcrumbSchema, getOgImagePath, serializeJsonLd } from '@/lib/seo';
+import { calculateReadingTime, formatReadingTime, optimizeMetaDescription, extractFAQsFromMarkdown, generateFAQSchema, generateBreadcrumbSchema, generateArticleSchema, getOgImagePath, serializeJsonLd } from '@/lib/seo';
 import { EnhancedMarkdownRenderer } from '@/components/EnhancedMarkdownRenderer';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { SponsorSlot } from '@/components/SponsorSlot';
@@ -16,13 +16,21 @@ interface PageProps {
   }>;
 }
 
-// Generate static params for all articles
 export async function generateStaticParams() {
   const slugs = getArticleSlugs();
   return slugs.map((slug) => ({ slug }));
 }
 
-// Generate metadata for each article
+function JsonLd({ id, schema }: { id: string; schema: object }) {
+  return (
+    <script
+      id={id}
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: serializeJsonLd(schema) }}
+    />
+  );
+}
+
 export async function generateMetadata({ params: paramsPromise }: PageProps): Promise<Metadata> {
   const params = await paramsPromise;
   const article = getArticleBySlug(params.slug);
@@ -37,7 +45,6 @@ export async function generateMetadata({ params: paramsPromise }: PageProps): Pr
 
   const pageUrl = `${brand.baseUrl}/articles/${params.slug}/`;
   const enhancedDescription = optimizeMetaDescription(article.description);
-
   const ogImagePath = getOgImagePath(article.slug);
   const ogImageUrl = `${brand.baseUrl}${ogImagePath}?${brand.ogImageVersion}`;
 
@@ -92,66 +99,35 @@ export default async function ArticlePage({ params: paramsPromise }: PageProps) 
   const enhancedDescription = optimizeMetaDescription(article.description);
   const relatedArticles = getRelatedArticles(params.slug, 3);
 
-  // Generate breadcrumb schema
   const breadcrumbSchema = generateBreadcrumbSchema([
     { label: 'Home', href: '/' },
     { label: 'Articles', href: '/articles' },
     { label: article.title, href: `/articles/${params.slug}` },
   ], brand.baseUrl);
 
-  // Extract and generate FAQ schema
   const faqs = extractFAQsFromMarkdown(article.content);
   const faqSchema = faqs.length > 0 ? generateFAQSchema(faqs) : null;
 
-  // Article structured data
-  const articleSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: article.title,
+  const articleSchema = generateArticleSchema({
+    title: article.title,
     description: enhancedDescription,
+    pageUrl,
+    datePublished: article.lastUpdated,
+    dateModified: article.lastUpdated,
     author: {
       '@type': 'Organization',
       name: article.author,
     },
-    publisher: {
-      '@type': 'Organization',
-      name: brand.displayName,
-      logo: {
-        '@type': 'ImageObject',
-        url: `${brand.baseUrl}/logo.svg`,
-      },
-    },
-    datePublished: article.lastUpdated,
-    dateModified: article.lastUpdated,
-    mainEntityOfPage: {
-      '@type': 'WebPage',
-      '@id': pageUrl,
-    },
     keywords: [...(article.wallets || []), ...(article.tags || [])].join(', '),
-  };
+  });
 
   return (
     <>
-      <script
-        id="breadcrumb-schema"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchema) }}
-      />
-      <script
-        id="article-schema"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(articleSchema) }}
-      />
-      {faqSchema && (
-        <script
-          id="faq-schema"
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqSchema) }}
-        />
-      )}
+      <JsonLd id="breadcrumb-schema" schema={breadcrumbSchema} />
+      <JsonLd id="article-schema" schema={articleSchema} />
+      {faqSchema && <JsonLd id="faq-schema" schema={faqSchema} />}
 
       <div className="container mx-auto px-4 py-8">
-        {/* Breadcrumb Navigation */}
         <Breadcrumbs
           items={[
             { label: 'Articles', href: '/articles' },
@@ -160,9 +136,7 @@ export default async function ArticlePage({ params: paramsPromise }: PageProps) 
         />
 
         <div className="lg:grid lg:grid-cols-[1fr_250px] lg:gap-8 mt-6">
-          {/* Main Content */}
           <article className="min-w-0">
-            {/* Header */}
             <header className="mb-8 pb-6 border-b border-border">
               <div className="flex items-center gap-3 text-sm text-muted-foreground mb-3 flex-wrap">
                 <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-primary/10 text-primary font-medium capitalize">
@@ -185,7 +159,6 @@ export default async function ArticlePage({ params: paramsPromise }: PageProps) 
               <h1 className="text-3xl md:text-4xl font-bold mb-4">{article.title}</h1>
               <p className="text-lg text-muted-foreground mb-4">{article.description}</p>
 
-              {/* Tags */}
               {article.tags && article.tags.length > 0 && (
                 <div className="flex items-center gap-2 flex-wrap mb-4">
                   <Tag className="h-4 w-4 text-muted-foreground" />
@@ -200,7 +173,6 @@ export default async function ArticlePage({ params: paramsPromise }: PageProps) 
                 </div>
               )}
 
-              {/* Social Sharing */}
               <SocialShare
                 url={pageUrl}
                 title={article.title}
@@ -209,14 +181,12 @@ export default async function ArticlePage({ params: paramsPromise }: PageProps) 
               />
             </header>
 
-            {/* Content */}
             <EnhancedMarkdownRenderer
               content={article.content.trimStart()}
               showExpandableSections={false}
               skipFirstH1={true}
             />
 
-            {/* Footer */}
             <footer className="mt-12 pt-8 border-t border-border">
               <div className="mb-6">
                 <SocialShare
@@ -238,10 +208,8 @@ export default async function ArticlePage({ params: paramsPromise }: PageProps) 
             <div className="mt-8"><SponsorSlot place="article" /></div>
           </article>
 
-          {/* Sidebar */}
           <aside className="hidden lg:block">
             <div className="sticky top-24 space-y-6">
-              {/* Author Card */}
               <div className="rounded-lg border border-border p-4">
                 <h3 className="font-semibold text-sm mb-2">About the Author</h3>
                 <p className="text-sm text-muted-foreground">
@@ -249,7 +217,6 @@ export default async function ArticlePage({ params: paramsPromise }: PageProps) 
                 </p>
               </div>
 
-              {/* Related Articles */}
               {relatedArticles.length > 0 && (
                 <div className="rounded-lg border border-border p-4">
                   <h3 className="font-semibold text-sm mb-3">Related Articles</h3>
@@ -271,7 +238,6 @@ export default async function ArticlePage({ params: paramsPromise }: PageProps) 
                 </div>
               )}
 
-              {/* Featured Wallets */}
               {article.wallets && article.wallets.length > 0 && (
                 <div className="rounded-lg border border-border p-4">
                   <h3 className="font-semibold text-sm mb-3">Featured Wallets</h3>
