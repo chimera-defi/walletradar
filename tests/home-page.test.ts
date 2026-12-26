@@ -29,9 +29,10 @@ describe('home page top picks and FAQ', () => {
     expect(html).toContain('id="top-picks-schema"');
   });
 
-  it('keeps the full card best-for text, caveats included', () => {
-    expect(html).toContain('47 listed jurisdictions');
-    expect(html).toContain('US card terms allow');
+  it('shows a short card best-for line and keeps the full text off the home page', () => {
+    expect(html).toContain('>AVAX-cashback spend card<');
+    expect(html).not.toContain('47 listed jurisdictions');
+    expect(html).not.toContain('US card terms allow');
   });
 
   it('renders each FAQ badge inline with its question', () => {
