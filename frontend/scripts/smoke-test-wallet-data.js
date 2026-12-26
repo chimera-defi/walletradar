@@ -581,7 +581,7 @@ function run() {
   const hasRecommendationSuccessVariant = /else if \(recommendation === 'recommended'\) variant = 'success';/.test(walletBadgesContent);
   const hasBandingTooltipCopy = /Banding: 🟢 top half, 🟡 middle quartile, 🔴 bottom quartile or inactive\./.test(walletBadgesContent);
   const hasBelowMedianCopy = /Below median/.test(walletTableContent);
-  const hasExplicitScoreHeader = /HeaderTooltip label="Score"/.test(walletTableContent);
+  const hasExplicitScoreHeader = walletTableContent.includes("['Score', commonTooltips.score]");
   if (!hasRecommendationErrorVariant || !hasRecommendationSuccessVariant || !hasBandingTooltipCopy) {
     fail('WalletTable.tsx: score badge must color by recommendation bands and keep score column wired.');
   } else if (hasBelowMedianCopy) {
@@ -596,23 +596,19 @@ function run() {
   }
 
   const cardHeaderSnapshot = [
-    'HeaderTooltip label="Custody"',
-    'HeaderTooltip label="Region"',
-    'HeaderTooltip label="Cashback"',
-    'HeaderTooltip label="FX Fee"',
-    'HeaderTooltip label="Rewards"',
-    'HeaderTooltip label="Annual Fee"',
-    'HeaderTooltip label="Business"',
-    'HeaderTooltip label="Status"',
+    "['Custody', cryptoCardTooltips.headers.custody]",
+    "['Region', cryptoCardTooltips.headers.region]",
+    "['Cashback', cryptoCardTooltips.headers.cashback]",
+    "['FX Fee', cryptoCardTooltips.headers.fxFee]",
+    "['Rewards', cryptoCardTooltips.headers.rewards]",
+    "['Annual Fee', cryptoCardTooltips.headers.annualFee]",
+    "['Business', cryptoCardTooltips.headers.business]",
+    "['Status', cryptoCardTooltips.headers.status]",
   ];
-  const cardsHeaderBlock = Array.from(
-    walletTableContent.matchAll(/\{type === 'cards' && \(\s*<>\s*([\s\S]*?)<\/>\s*\)\}/g)
-  )
-    .map((match) => match[1])
-    .join('\n');
-  const hasCardTypeHeader = walletTableContent.includes('HeaderTooltip label="Type" tooltip={cryptoCardTooltips.headers.cardType}');
+  const cardsHeaderBlock = (walletTableContent.match(/cards: \[([\s\S]*?)\n  \],/) || ['', ''])[1];
+  const hasCardTypeHeader = walletTableContent.includes("['Type', cryptoCardTooltips.headers.cardType]");
   if (!hasCardTypeHeader) {
-    fail('WalletTable.tsx: cards display header contract drift (HeaderTooltip label="Type" tooltip={cryptoCardTooltips.headers.cardType})');
+    fail('WalletTable.tsx: cards display header contract drift (Type -> cryptoCardTooltips.headers.cardType)');
   }
   const missingCardHeaders = cardHeaderSnapshot.filter((token) => !cardsHeaderBlock.includes(token));
   if (missingCardHeaders.length > 0) {
@@ -653,9 +649,9 @@ function run() {
   const walletFiltersPath = path.join(FRONTEND_DIR, 'src', 'components', 'WalletFilters.tsx');
   const walletFiltersContent = readFileOrFail(walletFiltersPath);
   const cardsFilterToHeaderParity = [
-    { filterToken: 'label="Custody"', headerToken: 'HeaderTooltip label="Custody"' },
-    { filterToken: 'label="Status"', headerToken: 'HeaderTooltip label="Status"' },
-    { filterToken: 'label="Business Support"', headerToken: 'HeaderTooltip label="Business"' },
+    { filterToken: "label: 'Custody'", headerToken: "['Custody', cryptoCardTooltips.headers.custody]" },
+    { filterToken: "label: 'Status'", headerToken: "['Status', cryptoCardTooltips.headers.status]" },
+    { filterToken: "label: 'Business Support'", headerToken: "['Business', cryptoCardTooltips.headers.business]" },
   ];
   const parityDrift = cardsFilterToHeaderParity
     .filter(({ filterToken }) => walletFiltersContent.includes(filterToken))
