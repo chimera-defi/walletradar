@@ -58,9 +58,9 @@ Ideal for:
 Keep MetaMask for compatibility testing:
 
 - Many dApps support it, your users probably use it, and some have MetaMask-specific code, so if it does not work in MetaMask, users will complain.
-- It has the widest WalletConnect support (more mobile wallet options, better documented integration patterns).
+- MetaMask Mobile can act as a signer in WalletConnect flows ([MetaMask docs](https://metamask.github.io/mm-docs-v2/62-tabs/wallet/how-to/use-mobile/), read 2026-12-26).
 - The most third-party integrations (analytics, debugging, larger community, better documented edge cases).
-- Institutional custody accounts built into the extension plus compliance features for regulated entities.
+- Institutional custody accounts can be managed in the Extension under Settings > Preferences and display > Manage Institutional Wallets; signing stays with the custodian ([MetaMask support](https://support.metamask.com/configure/wallet/how-to-use-institutional-wallets/), read 2026-12-26).
 
 Ideal for:
 
@@ -138,7 +138,7 @@ Yes, Rabby can import MetaMask seed phrases (and vice versa). Both use standard 
 
 ### Does Rabby work with Ledger and Trezor?
 
-Yes, Rabby supports both Ledger and Trezor hardware wallets. Connect via USB or Bluetooth (depending on device) and sign transactions with your hardware wallet while using Rabby's interface.
+Yes. Rabby supports Ledger and Trezor, and other hardware wallets. The browser extension connects Ledger via USB; the mobile app connects Ledger and Trezor via Bluetooth ([Rabby hardware wallet support](https://support.rabby.io/en/articles/14120665-supported-hardware-wallets), [Ledger setup](https://support.rabby.io/en/articles/14195191-connecting-your-ledger), read 2026-12-26).
 
 ### Which wallet do most developers use?
 

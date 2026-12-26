@@ -12,8 +12,8 @@ tags: ["comparison", "software-wallets", "multi-chain"]
 
 ## Quick Answer
 
-- **Developers: Rabby (86/100).** Transaction simulation and stability.
-- **Many chains, mainstream use: Trust Wallet (82/100).**
+- **Developers: Rabby (86/100).** Transaction simulation and stability ([rabby.io](https://rabby.io/)).
+- **Many chains, mainstream use: Trust Wallet (82/100)** ([trustwallet.com](https://trustwallet.com/)).
 
 ---
 
@@ -21,10 +21,10 @@ tags: ["comparison", "software-wallets", "multi-chain"]
 
 | Wallet | Score | Best For |
 |--------|-------|----------|
-| **Rabby** | **86** | Development + security |
-| **Trust** | 82 | Multi-chain + mainstream |
+| **Rabby** ([site](https://rabby.io/), [code](https://github.com/RabbyHub/Rabby)) | **86** | Development + security |
+| **Trust** ([site](https://trustwallet.com/), [code](https://github.com/trustwallet/wallet-core)) | 82 | Multi-chain + mainstream |
 
-Source: [software wallet comparison](/docs/software-wallets/)
+Source: [software wallet table](https://github.com/chimera-defi/walletradar/blob/main/data/tables/SOFTWARE_WALLETS.md) ([site comparison](/docs/software-wallets/))
 
 ---
 
