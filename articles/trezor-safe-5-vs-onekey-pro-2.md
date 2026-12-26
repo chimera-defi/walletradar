@@ -135,9 +135,6 @@ Yes, per OneKey: USB-C, Bluetooth, QR codes and NFC. OneKey says Bluetooth and U
 ### How many secure elements does the OneKey Pro 2 have?
 OneKey states "4 × EAL 6+". The chip model is not stated.
 
-### What does the Trezor Safe 5 cost?
-The table lists ~$129; promo pricing varies, so check the store.
-
 ### Should I pick Trezor Safe 7 instead?
 The Safe 7 scores the same and adds Bluetooth — see the context table in Score Snapshot, plus [Coldcard vs Trezor Safe 7](/articles/coldcard-vs-trezor-safe-7/) and [Trezor vs Ledger](/articles/trezor-vs-ledger/).
 
