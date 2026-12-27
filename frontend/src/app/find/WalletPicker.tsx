@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import type { HardwareWallet, SoftwareWallet } from '@/types/wallets';
@@ -10,10 +10,14 @@ import {
   CONNECTIVITY_OPTIONS,
   HARDWARE_PRIORITY_OPTIONS,
   KIND_OPTIONS,
+  PICKER_PARAM_KEYS,
   PLATFORM_OPTIONS,
   SOFTWARE_PRIORITY_OPTIONS,
+  getPickerDropOptions,
   getPickerResult,
   isPickerComplete,
+  parsePickerAnswers,
+  pickerAnswersToQuery,
   type PickerAnswers,
   type PickerOption,
 } from '@/lib/wallet-picker';
@@ -62,12 +66,30 @@ function PickerQuestion<T extends string>({
 
 export function WalletPicker({ softwareWallets, hardwareWallets }: WalletPickerProps) {
   const [answers, setAnswers] = useState<PickerAnswers>({});
+  const [ready, setReady] = useState(false);
   const complete = isPickerComplete(answers);
-  const result = useMemo(
-    () => getPickerResult(answers, { softwareWallets, hardwareWallets }),
-    [answers, softwareWallets, hardwareWallets]
+  const data = useMemo(() => ({ softwareWallets, hardwareWallets }), [softwareWallets, hardwareWallets]);
+  const result = useMemo(() => getPickerResult(answers, data), [answers, data]);
+  const dropOptions = useMemo(
+    () => (result?.empty ? getPickerDropOptions(answers, data) : []),
+    [answers, data, result]
   );
   const update = (patch: Partial<PickerAnswers>) => setAnswers((prev) => ({ ...prev, ...patch }));
+
+  useEffect(() => {
+    setAnswers(parsePickerAnswers(new URLSearchParams(window.location.search)));
+    setReady(true);
+  }, []);
+
+  useEffect(() => {
+    if (!ready) return;
+    const params = new URLSearchParams(window.location.search);
+    PICKER_PARAM_KEYS.forEach((key) => params.delete(key));
+    new URLSearchParams(pickerAnswersToQuery(answers)).forEach((value, key) => params.set(key, value));
+    const query = params.toString();
+    const next = `${window.location.pathname}${query ? `?${query}` : ''}${window.location.hash}`;
+    window.history.replaceState(window.history.state, '', next);
+  }, [answers, ready]);
 
   return (
     <div className="space-y-8">
@@ -122,9 +144,28 @@ export function WalletPicker({ softwareWallets, hardwareWallets }: WalletPickerP
         {!complete || !result ? (
           <p className="text-sm text-muted-foreground">Answer the questions to see matches.</p>
         ) : result.empty ? (
-          <div className="space-y-2">
-            <p className="font-medium text-foreground">0 matching {TAB_RESULT_LABELS[result.tab]}</p>
-            <p className="text-sm text-muted-foreground">No products match these answers. Change an answer.</p>
+          <div className="space-y-3">
+            <div className="space-y-2">
+              <p className="font-medium text-foreground">0 matching {TAB_RESULT_LABELS[result.tab]}</p>
+              <p className="text-sm text-muted-foreground">No products match these answers. Drop an answer or change one.</p>
+            </div>
+            {dropOptions.length > 0 && (
+              <div className="flex flex-wrap gap-2">
+                {dropOptions.map((option) => (
+                  <button
+                    key={option.key}
+                    type="button"
+                    onClick={() => setAnswers(option.answers)}
+                    className="min-h-11 rounded-lg border border-border bg-card px-4 py-2 text-sm font-medium text-foreground transition-colors hover:border-primary/50"
+                  >
+                    Drop {option.answer}
+                    <span className="ml-1 text-muted-foreground">
+                      ({option.count} {option.count === 1 ? 'match' : 'matches'})
+                    </span>
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
         ) : (
           <div className="flex flex-wrap items-center justify-between gap-4">
