@@ -3,6 +3,7 @@ import { getAllDocuments } from '@/lib/markdown';
 import { getAllWalletData } from '@/lib/wallet-data';
 import { getAllArticles } from '@/lib/articles';
 import { getCardPairs } from '@/lib/card-comparisons';
+import { getHardwarePairs } from '@/lib/hardware-comparisons';
 import { brand } from '@/lib/brand';
 
 const baseUrl = brand.baseUrl;
@@ -106,6 +107,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...documentRoutes,
     ...walletRoutes,
     ...getCardPairs().map(({ slug }) => ({ url: `${baseUrl}/compare/${slug}/`, lastModified: tableDate('crypto-cards'), changeFrequency: 'weekly' as const, priority: 0.8 })),
+    ...getHardwarePairs().map(({ slug }) => ({ url: `${baseUrl}/compare/${slug}/`, lastModified: tableDate('hardware-wallets'), changeFrequency: 'weekly' as const, priority: 0.8 })),
     { url: `${baseUrl}/cards/find/`, lastModified: tableDate('crypto-cards'), changeFrequency: 'weekly' as const, priority: 0.7 },
     { url: `${baseUrl}/find/`, changeFrequency: 'weekly' as const, priority: 0.8 },
   ];
