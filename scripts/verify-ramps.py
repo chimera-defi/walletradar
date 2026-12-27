@@ -35,7 +35,6 @@ from urllib.error import URLError, HTTPError
 ROOT = Path(__file__).resolve().parents[1]
 RAMPS_MD = ROOT / "data" / "tables" / "RAMPS.md"
 ARTIFACTS = ROOT / "artifacts"
-ARTIFACTS.mkdir(parents=True, exist_ok=True)
 
 
 @dataclass
@@ -409,6 +408,7 @@ def main() -> int:
         )
         time.sleep(1)
 
+    ARTIFACTS.mkdir(parents=True, exist_ok=True)
     out_json = ARTIFACTS / "ramps-url-checks.json"
     out_txt = ARTIFACTS / "ramps-url-checks.txt"
 

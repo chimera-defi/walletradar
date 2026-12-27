@@ -17,7 +17,7 @@
 | 5 | **Bybit Card** | 79 | $100 ATM free then 2% | 🟢 |
 <!-- GENERATED_CARDS_SNAPSHOT_END -->
 
-**Last Updated:** 2026-12-22. Custody: KAST, 1inch, Jupiter, CryptoSpend/Wayex, CoinJar, Spendly, Bitget Wallet Card, and Nummus Wallet Card are CeFi/card-platform; OKX Card is Exch because OKX Pay holds the balance.
+**Last Updated:** 2026-12-26. Custody: KAST, 1inch, Jupiter, CryptoSpend/Wayex, CoinJar, Spendly, Bitget Wallet Card, and Nummus Wallet Card are CeFi/card-platform; OKX Card is Exch because OKX Pay holds the balance.
 
 ---
 
@@ -190,6 +190,7 @@ Hybrid products should be classified by the actual card spend path. If a product
 
 #### Global (Multi-Region)
 - Crypto.com Visa Card
+- Plasma One (150+ countries; US supported)
 - Wirex Card
 - Bleap (EEA, Mexico, Brazil, Colombia; listed for completeness)
 - Hi Card
@@ -833,9 +834,9 @@ The MetaMask Card is a self-custodial Mastercard debit card developed by MetaMas
 
 ### Tria Card
 
-**Website:** [tria.so](https://tria.so)
+**Website:** [tria.so](https://tria.so) (card docs read 2026-12-26)
 
-**Status:** ⚠️ Verify
+**Status:** ⚠️ Verify (invite-only beta per Tria FAQ)
 
 **Overview:**
 Tria Card is a self-custodial Visa prepaid card. It spends from 1,000+ cryptocurrencies while the user keeps full control of private keys. It is part of Tria's cross-chain neobank platform, which has gas-free transactions.
@@ -861,8 +862,8 @@ Tria Card is a self-custodial Visa prepaid card. It spends from 1,000+ cryptocur
 **Important:** Cashback is paid in USDT on Arbitrum.
 
 **Fees:**
-- Annual Fee: From $20/yr (Lite); Pro/Max TBD
-- Foreign Transaction Fee: TBD
+- Annual Fee: From $20/yr (Lite); Pro/Max TBD. Card terms (2026-01-09) list $25 virtual / $109 plastic / $250 metal
+- Foreign Transaction Fee: Up to 3% (US and international card terms); international terms add up to 1% international transactions and up to 1% USDC settlement/deposit
 - Deposits/Withdrawals/Top-ups: $0 (promotional)
 
 **Requirements:**
@@ -994,7 +995,7 @@ Kast is a stablecoin banking platform. Its Visa debit cards let users spend USDT
 **Status:** ✅ Active (Basic; Premium coming soon). Available to residents of 175+ countries; exclusions include Bulgaria, China, India, Kenya, Nigeria, Russia and Vietnam ([ThorWallet](https://thorwallet.org/cards), read 2026-12-24).
 
 **Overview:**
-ThorWallet offers Mastercard debit cards that spend directly from your non-custodial DeFi wallet, with Swiss IBAN access and fee-free USDC top-ups. A new card program is launching in 2026.
+ThorWallet offers Mastercard debit cards that spend directly from your non-custodial DeFi wallet, with Swiss IBAN access. The [Basic virtual card](https://thorwallet.org/cards) has no top-up fee for USDC on Ethereum.
 
 **Business Support:** ❌ Personal only
 
@@ -1277,7 +1278,7 @@ Spendly was a service offering instant no-KYC virtual prepaid cards funded with 
 
 ### Avici Money Card
 
-**Website:** [avici.money](https://avici.money)
+**Website:** [avici.money](https://avici.money) (docs read 2026-12-26)
 
 **Status:** ✅ Active (3 years operating, turned 3 on Jan 3, 2026)
 
@@ -1305,8 +1306,7 @@ Avici is a self-custodial neobank with a collateral-backed Visa credit card. Use
 
 **Fees:**
 - Annual Fee: Platinum $0 recurring (one-time $15 virtual / $50 physical); Signature $30 first year then $20/yr (virtual) ([fees](https://docs.avici.money/getting-started/secured-credit-cards/fees-and-limits.md))
-- FX Fee: 1% (promotional), up to 3% standard
-- Cross-border fees: Up to 3%
+- FX Fee: 0% forex markup; Visa may charge 0.4-1% cross-border on non-USD transactions ([fees](https://docs.avici.money/getting-started/secured-credit-cards/fees-and-limits.md))
 - ATM withdrawal fees: Apply
 - Penalty fees: Late payment, returned payment, liquidation events
 
@@ -1321,7 +1321,7 @@ Avici is a self-custodial neobank with a collateral-backed Visa credit card. Use
 - Users comfortable with collateral risk
 
 **Limitations:**
-- 1-3% FX fees (higher than competitors)
+- Visa cross-border fee of 0.4-1% on non-USD transactions (issuer charges no FX markup)
 - Liquidation risk if collateral drops
 - Multiple potential penalty fees
 - No cashback rewards
@@ -1421,9 +1421,9 @@ Mastercard debit card on an MPC wallet. Issuer entity: Bleap SIA (Latvia), MiCA 
 
 ### Kraken Card (Krak)
 
-**Website:** [kraken.com/app/crypto-card](https://www.kraken.com/app/crypto-card); US launch post [blog.kraken.com/product/krak/us-launch](https://blog.kraken.com/product/krak/us-launch) (fetched 2026-10-15)
+**Website:** [kraken.com/app/crypto-card](https://www.kraken.com/app/crypto-card); US launch post [blog.kraken.com/product/krak/us-launch](https://blog.kraken.com/product/krak/us-launch); [Krak Debit Card FAQ](https://support.krak.app/articles/krak-card-faqs) and [pricing](https://krak.app/pricing) (read 2026-12-26)
 
-- **UK/EEA:** virtual Mastercard debit card issued by Monavate; up to 2% back in BTC or EUR (0.5% from EUR 200, 1% from EUR 1,000, 1.5% from EUR 10,000, 2% from EUR 50,000 average balance); "no transaction, FX or ATM withdrawal fees" (a variable spread applies when spending across assets).
+- **UK/EEA:** virtual and physical Mastercard debit card for UK and EEA residents, issued by UAB Monavate. Up to 2% back in BTC or local currency (EEA tiers 0.5% from EUR 200, 1% from EUR 1,000, 1.5% from EUR 10,000, 2% from EUR 50,000 average balance; Starter below EUR 200 earns 0%). No annual, monthly, transaction or FX fees; Mastercard rate passed on without markup, with a variable spread when spending crypto.
 - **US:** Visa debit card issued by Lead Bank (Stripe technology), launched 2026-08-18; up to 2% in USD or BTC; "No hidden fees, monthly fees, or annual fees"; FX fee not stated. Support page (support.krak.app/articles/us-krak-card-cashback-overview) lists 0.5% / 1% / 1.5% / 2% at USD 200 / 1,000 / 10,000 / 50,000, but the US cashback terms (krak.app/legal/us-card-cashback-terms) list 1% / 1.5% / 1.75% / 2% at USD 1,000 / 10,000 / 75,000 / 150,000 and say tiers may change. The two Kraken pages conflict; only "up to 2%" is consistent.
 
 ---

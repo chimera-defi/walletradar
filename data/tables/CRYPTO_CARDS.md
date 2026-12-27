@@ -16,16 +16,16 @@
 | [**Bleap**](https://bleap.finance) | 83 | 🟢 | MPC self-custodial wallet, Mastercard (custody labelled CeFi: issuing bank and card funding path not stated); rates above 1% apply to listed categories only | ✅ | 🇪🇺 EEA, MX, BR, CO | Debit | 📋 CeFi | Up to 20% (1% base) | 0% | USDC | $0 | ⚠️ |
 | [**Bybit Card**](https://www.bybit.com/en/cards/) | 79 | 🟢 | $100 ATM free then 2% | ⚠️ | 🌍 Non-EEA | Debit | 🏦 Exch | 2-10% (tier/VIP level; crypto-funded spend only; capped at $5-$600/mo) | TBD | Multi | $0 | ✅ |
 | [**Gemini Card**](https://www.gemini.com/credit-card) | 79 | 🟢 | Credit building; 4% is a category rate (gas, EV, transit) on the first $300 of spend/mo, then 1% | ✅ | 🇺🇸 US | Credit | 🏦 Exch | Up to 4% (1% base) | 0% | Multi (BTC, 50+ cryptos) | $0 | ❌ |
+| [**Bitget Wallet Card**](https://web3.bitget.com/card) | 78 | 🟢 | Bitget Wallet users; 3% upgrade tier | ✅ | 50+ countries (EEA/UK, LatAm, APAC, Africa, South Asia) | Debit | 📋 CeFi | 2-3% | 0-1.7% | Multi (BTC, gold, stocks, USDC) | $0 ($10 activation) | ❌ |
 | [**EtherFi Cash**](https://ether.fi/cash) | 78 | 🟢 | Core cashback uses progressive monthly bands; business and paid-tier terms differ | ✅ | 🇺🇸🇪🇺🇨🇦 Select jurisdictions; US personal state limits | Credit | 🔐 Self | Up to 3% (Core) | 1-1.5% non-USD (Core, international agreement; US rate not stated) | ETHFI | $0 (Core) | ✅ |
 | [**Solflare Card**](https://solflare.com/card) (@solflare_wallet) | 77 | 🟢 | Virtual Visa card (issued by Rain) spending USDC from your own Solflare wallet; cashback only in eligible countries | ✅ | 🇪🇺🇬🇧 46 countries (9 EU states, UK, Serbia, LATAM, APAC, UAE; not US) | Debit | 🔐 Self | Up to 1.5% (cashback capped at $50/mo) | USD: 1% Visa cross-border; other currencies: 2% | USDC | $0 | ❌ |
-| [**Bitget Wallet Card**](https://web3.bitget.com/card) | 74 | 🟢 | Bitget Wallet users; 3% upgrade tier | ⚠️ | 🌍 Global* | Debit | 📋 CeFi | 2-3% | 0-1.7% | Multi (BTC, gold, stocks, USDC) | $0 ($10 activation) | ❌ |
+| [**Avici Money**](https://avici.money) (@AviciMoney) | 76 | 🟢 | Collateral-backed | ✅ | 🇺🇸 48 listed countries + 31 US states (no EU or UK) | Credit | 🔐 Self | 0% | 0% (Visa cross-border 0.4-1%) | Multi | $0-$30/yr ($15 virtual / $50 physical Platinum card issuance) | ✅ |
+| [**Kraken Card**](https://www.kraken.com/app/crypto-card) | 76 | 🟢 | Krak/Kraken card: UK/EEA Mastercard (Monavate); US Visa (Lead Bank), launched 2026-08-18; rate tiered by balance | ✅ | 🇺🇸🇪🇺 US/EU | Debit | 🏦 Exch | 0.5-2% | 0% UK/EEA (variable crypto spread); US not stated | Multi | $0 | ❌ |
 | [**MetaMask Card**](https://metamask.com/card) (@MetaMask) | 74 | 🟢 | Self-custodial spending (US signups paused); free virtual card pays 1% in mUSD; Metal card closed to new orders (existing cards work until they expire) | ⚠️ | 🌍 Global* | Debit | 🔐 Self | 1% | 0% | mUSD | $0 | ❌ |
 | [**ToonPay Card**](https://www.toonpay.io/) (@ToonPayOfficial) | 74 | 🟢 | High-cashback community spend | ✅ | 🌍 Global | Debit | 📋 CeFi | 1-15%* | Up to 4% (2% + 2% processing) | $TOON | $0 annual ($12 KYC, $80 card) | ❌ |
-| [**Kraken Card**](https://www.kraken.com/app/crypto-card) | 73 | 🟢 | Krak/Kraken card: UK/EEA Mastercard (Monavate); US Visa (Lead Bank), launched 2026-08-18; rate tiered by balance | ✅ | 🇺🇸🇪🇺 US/EU | Debit | 🏦 Exch | 0.5-2% | 0-1% | Multi | $0 | ❌ |
 | [**Oobit**](https://oobit.com) | 73 | 🟢 | Apple/Google Pay spend of crypto on Visa; 1% fee on card payments (issuer fees page); custody not stated | ⚠️ | 🇺🇸 80+ countries incl. the US (issuer claim) | Debit | 📋 CeFi | Up to 10% | Up to 2.5% (1.5% on non-USD payments + 1% purchase fee) | OOB, USDT | $0 | ❌ |
 | [**Payy**](https://payy.network) (@payy_link) | 72 | 🟢 | Privacy-focused | ⚠️ | 🌍 Global | Debit | 🔐 Self | 0% | 0% | USDC | $0 | ❌ |
 | [**Tuyo**](https://tuyo.com/card) (@itstuyo) | 72 | 🟢 | USDC on Base | ✅ | 🌍 Global (excl. UK) | Prepaid | 🔐 Self | 1.5% | 1% FX + 1% abroad (up to 2% combined) | USD cash | $0 | ❌ |
-| [**Avici Money**](https://avici.money) (@AviciMoney) | 71 | 🟢 | Collateral-backed | ✅ | 🇺🇸 48 listed countries + 31 US states (no EU or UK) | Credit | 🔐 Self | 0% | 1-3% | Multi | $0-$30/yr ($15 virtual / $50 physical Platinum card issuance) | ✅ |
 | [**ThorWallet**](https://thorwallet.org) (@THORWalletORG) | 71 | 🟢 | Cross-chain DeFi | ✅ | 175+ countries (excl. e.g. BG, CN, IN, KE, NG, RU, VN) | Debit | 🔐 Self | 0.5% (Premium, coming soon) | 1.5% | USDC (Premium, coming soon) | $0 ($0-$124 one-off) | ❌ |
 | [**Amp Pay Black Card**](https://www.getamppay.com/amp-black-card) (@GetAmpPay) | 70 | 🟢 | Solana payments; issuer site is getamppay.com | ✅ | 🌍 Global | Debit | 🔐 Self | TBD | 1% non-USD (US terms); up to 3% (international terms) | USDC/SOL | $0 | ❌ |
 | [**Bitpanda Card**](https://www.bitpanda.com/en/card) | 70 | 🟢 | Bitpanda users (euro-area residents) | ✅ | 🇪🇺 Euro area | Debit | 🏦 Exch | 1% | 0% | Crypto | $0 | ❌ |
@@ -41,7 +41,7 @@
 | [**Meow Card**](https://www.meow.com/cards) (@meow) | 68 | 🟢 | Global startup finance ops | ✅ | 🌍 Global | Business | 📋 CeFi | Up to 2.5% (OpenAI/Anthropic; 1.5% most other spend) | TBD (avg ~2% savings) | USD cash | $0 | ✅ |
 | [**Solayer Pay**](https://solayer.org/product/solayer-pay) | 68 | 🟢 | Crypto-native Visa card; spend stablecoins directly from wallet with on-chain settlement; virtual and physical cards; Apple/Google Pay; annual $0 per solayer.org/solayer-travel; FX/cashback not stated on product page | ✅ | 🌍 Global (supported regions TBD) | Debit | 🔐 Self | TBD | TBD | Points | $0 (zero annual fees per issuer travel page) | ⚠️ |
 | [**Jupiter Card**](https://jup.ag/rewards) | 67 | 🟢 | Solana/Jupiter users | ⚠️ | 🌍 Global | Debit | 📋 CeFi | 2% | 1-1.8% | USDC | $0 | ❌ |
-| [**Tria**](https://tria.so) (@useTria) | 67 | 🟢 | USDT cashback | ⚠️ | 🌍 Global | Prepaid | 🔐 Self | Up to 6% | TBD | Stables | From $20/yr (Lite); Pro/Max TBD | ❌ |
+| [**Tria**](https://tria.so) (@useTria) | 67 | 🟢 | USDT cashback | ⚠️ | 🌍 Global | Prepaid | 🔐 Self | Up to 6% | Up to 3% | Stables | From $20/yr (Lite); Pro/Max TBD | ❌ |
 | [**Fold Card**](https://foldapp.com) | 66 | 🟡 | Bitcoin rewards; tiered by Fold Reserve (3% needs $100,000) | ✅ | 🇺🇸 US | Debit | 📋 CeFi | Up to 3% (0.25% base) | 0-3% | BTC | $0 | ❌ |
 | [**Coinbase Card**](https://www.coinbase.com/card) | 64 | 🟡 | Coinbase users | ✅ | 🇺🇸 US | Debit | 🏦 Exch | TBD | 0% | BTC, ETH | $0 | ❌ |
 | [**Rizon**](https://www.getrizon.com/card) | 64 | 🟡 | Non-custodial Visa Platinum virtual/physical cards (metal coming soon); 2.5% cashback + RizPoints; 122+ countries claimed; card issuance priced in app | ✅ | US + LatAm (site footer); 122+ countries claimed | Debit | 🔐 Self | Up to 2.5% | 1.7% + $0.10 (1.02% with Emerald) | Cashback, RizPoints | TBD (no annual-fee line on fees page; issuance priced in app; account maintenance free) | ⚠️ |
@@ -50,7 +50,7 @@
 | [**Swissborg Card**](https://swissborg.com/crypto-debit-card) | 63 | 🟡 | SwissBorg app users; virtual Mastercard debit that sells crypto at purchase (exchange fee applies; part rebated in BORG by loyalty rank) | ✅ | 🇪🇺🇬🇧🇨🇭 EEA, UK, CH | Debit | 📋 CeFi | 0% (BORG rebate on exchange fee only) | 0% added (exchange fee applies) | BORG | $0 | ❌ |
 | [**Uphold Card**](https://uphold.com) | 63 | 🟡 | US relaunch 2025-10 (secondary) | ⚠️ | 🇺🇸🇪🇺 US/EU | Debit | 📋 CeFi | 1-4% | TBD | XRP, BTC | $0-$99.99/yr | ⚠️ |
 | [**Hi Card**](https://hi.com) | 62 | 🟡 | Card rewards suspended (hi help center) | ⚠️ | 🌍 Global | Debit | 📋 CeFi | 0% (debit card rewards suspended) | 0% | HI | $0 | ❌ |
-| [**Plasma One**](https://www.plasma.org/personal) | 62 | 🟡 | USDT spend card; 1%, 2% and 3% tiers | ✅ | 🌍 Global* | Debit | 🔐 Self | Up to 3% | 0-1.5% | XPL | $0-$2,500/yr | ❌ |
+| [**Plasma One**](https://www.plasma.org/personal) | 62 | 🟡 | USDT spend card; 1%, 2% and 3% tiers | ✅ | 🌍 Global (150+ countries; US supported) | Debit | 🔐 Self | Up to 3% | 0-1.5% | XPL | $0-$2,500/yr | ❌ |
 | [**Pulsar Money**](https://pulsar.money) | 62 | 🟡 | USD/EUR accounts funded 1:1 with USDT/USDC/EURC; virtual Visa; direct ETH spend not supported; 73 card-eligible countries | ✅ | 🇪🇺🇬🇧 73 countries (43 in Europe; also Asia, Middle East, LATAM, Africa, AU/NZ; not US) | Debit | 📋 CeFi | Up to 5% (points; tier and spend band) | 0% same-currency; 1% cross-currency | Points | $0 (Free); $120-$1,200/yr (PRO/Ultra) | ⚠️ |
 | [**Kast**](https://kast.xyz) (@kastxyz) | 61 | 🟡 | Stablecoin banking (custodial terms) | ✅ | 🌍 Global | Debit | 📋 CeFi | 1.5-3% | Up to 2-3% | USD cash | $0-$10,000/yr | ✅ |
 | [**KuCard**](https://www.kucoin.com/kucard/home/eea) | 61 | 🟡 | KuCoin users | ✅ | 🇪🇺 EEA | Debit | 🏦 Exch | Up to 1% | TBD | Multi | $0 (€9.99 issuance) | ❌ |
@@ -134,7 +134,7 @@
 | 🌍 | Global (200+ countries) |
 | **\*** | Not available in US |
 
-**🇺🇸 US-Available Cards:** Ledger CL (per Ledger page), Coinbase, Rizon, Peanut, Ethena Pay (31 states), Avici (31 states), Oobit, Ready (community cards), Fold, Gemini, Uphold, Kraken (Krak US card, 2026-08-18), Crypto.com, Wirex, Revolut, Hi Card, EtherFi (select states), Wayex (USD) (per issuer), Slash Platinum, Meow Card, Tuyo, Fuse Wallet Card, Jupiter Card (31 states), Phantom Cash Card (not New York), Gate US Card, Tangem Pay (some states excluded)
+**🇺🇸 US-Available Cards:** Ledger CL (per Ledger page), Coinbase, Rizon, Peanut, Ethena Pay (31 states), Avici (31 states), Oobit, Ready (community cards), Fold, Gemini, Uphold, Kraken (Krak US card, 2026-08-18), Crypto.com, Wirex, Revolut, Hi Card, EtherFi (select states), Wayex (USD) (per issuer), Slash Platinum, Meow Card, Tuyo, Fuse Wallet Card, Jupiter Card (31 states), Phantom Cash Card (not New York), Gate US Card, Plasma One, Tangem Pay (some states excluded)
 
 > ⚠️ **Data Accuracy Note:** Rates, fees, and availability change frequently. Always verify on official card websites before applying.
 
@@ -148,7 +148,7 @@
 
 > **🔐 Self-Custody Spend-Path Cards:** EtherFi Cash, Tria*, MetaMask Card, ThorWallet*, Payy*, Avici Money, Plasma One, Ethena Pay (beta; collateral can be liquidated), Tuyo, Solflare, Ready Card, Solayer Pay, Solid, Rizon, Peanut, Fuse Wallet Card and Amp Pay Black Card. *Official card terms not fully retrievable; each card's issuer, key-holder and source are in the detailed reviews. OKX Card is Exch (OKX Pay holds the balance); 1inch Card is CeFi (prepaid Mastercard, Monavate/Baanx).
 
-**Last Updated:** December 24, 2026 | [Scoring Methodology](./CRYPTO_CARDS_DETAILS.md#scoring-methodology) | [Custody Model Taxonomy](./CRYPTO_CARDS_DETAILS.md#custody-model-taxonomy) | [Card Categories](./CRYPTO_CARDS_DETAILS.md#card-categories)
+**Last Updated:** December 26, 2026 | [Scoring Methodology](./CRYPTO_CARDS_DETAILS.md#scoring-methodology) | [Custody Model Taxonomy](./CRYPTO_CARDS_DETAILS.md#custody-model-taxonomy) | [Card Categories](./CRYPTO_CARDS_DETAILS.md#card-categories)
 
 **Related:** See [Software Wallet Comparison](./SOFTWARE_WALLETS.md) and [Hardware Wallet Comparison](./HARDWARE_WALLETS.md) for wallet recommendations.
 

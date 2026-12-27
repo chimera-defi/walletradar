@@ -150,7 +150,9 @@ it('catches article drift and reports affected claims without rewriting them', (
   const after = fs.readFileSync(article, 'utf8');
   expect(after).not.toBe(before);
   expect(after).not.toContain('Rabby Wallet (86/100)');
-  expect(after).toContain('lastUpdated: "2026-12-24"');
+  const originalDate = before.match(/^lastUpdated: .+$/m)?.[0];
+  expect(originalDate).toBeTruthy();
+  expect(after.match(/^lastUpdated: .+$/m)?.[0]).toBe(originalDate);
   expect(after).toContain(verdictLine);
 
   const clean = spawnSync(process.execPath, [script, ...asOf], { encoding: 'utf8' });

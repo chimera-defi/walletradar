@@ -2,7 +2,7 @@
 title: "Rabby Wallet vs MetaMask: Which is Better for Developers in 2026?"
 description: "Comparison of Rabby Wallet (86/100) and MetaMask (87/100) for Ethereum developers. Compare transaction simulation, security, release frequency, and developer experience."
 category: comparison
-lastUpdated: "2026-12-24"
+lastUpdated: "2026-12-26"
 author: "Wallet Radar"
 wallets: ["Rabby", "MetaMask"]
 tags: ["comparison", "ethereum", "developer-tools", "web3"]
@@ -30,7 +30,7 @@ tags: ["comparison", "ethereum", "developer-tools", "web3"]
 | **Transaction Simulation** | ✅ Full preview | ✅ Built-in | ⚖️ Tie |
 | **Scam Detection** | ✅ Yes | ✅ Yes (Blockaid) | ⚖️ Tie |
 | **Hardware Wallet Support** | ✅ Ledger, Trezor | ✅ Ledger, Trezor | ⚖️ Tie |
-| **Mobile + Desktop** | ✅ Both platforms | ✅ Both platforms | ⚖️ Tie |
+| **Mobile + Desktop** | Mobile app and extension ([desktop app archived](https://github.com/RabbyHub/RabbyDesktop)) | [Mobile app and desktop browser extension](https://metamask.com/download) | ⚖️ Tie |
 
 ---
 

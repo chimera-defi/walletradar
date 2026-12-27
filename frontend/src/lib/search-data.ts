@@ -1,4 +1,4 @@
-export type SearchResultType = 'wallet' | 'doc' | 'article' | 'faq';
+export type SearchResultType = 'wallet' | 'doc' | 'article' | 'faq' | 'page';
 
 export interface SearchItem {
   id: string;

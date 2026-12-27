@@ -17,7 +17,9 @@ describe('short article line edits', () => {
 
   it('keeps verdicts aligned with the scores in each table', () => {
     expect(read('metamask-vs-rainbow.md')).toContain('**MetaMask (87/100)** is the pick: it scores higher than Rainbow (69/100)');
-    expect(read('best-ethereum-wallet.md')).toContain('- **Highest score / compatibility:** **MetaMask (87)**');
+    const ethereum = read('best-ethereum-wallet.md');
+    expect(ethereum).toContain('- **Highest software table score:** **Ambire (88)**');
+    expect(ethereum).toContain('- **Compatibility:** **MetaMask (87)**');
     expect(read('best-crypto-onramp.md')).toContain('- **Highest scores:** **CoinGate (93)**, then **BitPay (89)**');
   });
 

@@ -12,23 +12,23 @@
       "source_url": "https://pay.ethena.fi/"
     },
     "Bleap": {
-      "last_verified": "2026-10-15",
-      "source": "Row added 2026-10-15 from bleap.finance (fetched 2026-10-15)",
-      "source_url": "https://bleap.finance"
+      "last_verified": "2026-12-26",
+      "source": "bleap.finance/card (2026-12-26): EEA and Brazil/Mexico/Colombia, 0% FX, 1-20% USDC, no card/monthly fee",
+      "source_url": "https://bleap.finance/card"
     },
     "Plasma One": {
-      "last_verified": "2026-10-15",
-      "source": "Recheck (2026-10-15) 'Checked and unchanged (primary page matched the table)'",
-      "source_url": "https://www.plasma.org/personal"
+      "last_verified": "2026-12-26",
+      "source": "plasma.org personal, compare and standard (2026-12-26): $0/$600/$2500 tiers, 1/2/3% cashback, FX 0-1.5%, US residents supported via Bridge Building Inc.",
+      "source_url": "https://www.plasma.org/compare"
     },
     "Gemini Card": {
-      "last_verified": "2026-10-15",
-      "source": "Recheck (2026-10-15) table: gemini.com/credit-card fetched",
+      "last_verified": "2026-12-26",
+      "source": "gemini.com/credit-card (2026-12-26): $0 annual, 0% FX, 4% gas/EV/transit up to $300/mo then 1%, 3% dining, 2% groceries, BTC or 50+ cryptos, WebBank",
       "source_url": "https://www.gemini.com/credit-card"
     },
     "OKX Card": {
-      "last_verified": "2026-10-15",
-      "source": "Recheck (2026-10-15) table: my.okx.com/pay fetched (FX 0%)",
+      "last_verified": "2026-12-26",
+      "source": "my.okx.com/pay (2026-12-26): 0% transaction and FX fees (0.1% conversion spread), 2-10% crypto cashback, EUR/EEA",
       "source_url": "https://my.okx.com/pay"
     },
     "MetaMask Card": {
@@ -37,32 +37,32 @@
       "source_url": "https://metamask.com/card"
     },
     "Avici Money": {
-      "last_verified": "2026-10-10",
-      "source": "Verification Log (October 2026), issuer pages retrieved 2026-10-10: docs.avici.money secured credit cards docs; not in the 2026-10-15 recheck",
-      "source_url": "https://docs.avici.money/getting-started/secured-credit-cards.md"
+      "last_verified": "2026-12-26",
+      "source": "docs.avici.money fees-and-limits and regions-and-prohibitions (2026-12-26): Forex markups 0% (Visa cross-border 0.4-1%); 48 listed countries + 31 US states",
+      "source_url": "https://docs.avici.money/getting-started/secured-credit-cards/fees-and-limits.md"
     },
     "Kraken Card": {
-      "last_verified": "2026-10-15",
-      "source": "Per-card section: kraken.com/features/crypto-card and US launch post fetched 2026-10-15; US FX and cashback tiers unverified (pages disagree)",
-      "source_url": "https://www.kraken.com/features/crypto-card"
+      "last_verified": "2026-12-26",
+      "source": "Krak card FAQ and pricing (2026-12-26): $0 annual, 0.5-2% tiers; no FX fees stated for the UK/EEA card (Mastercard rate, variable crypto spread), US FX fee not stated",
+      "source_url": "https://support.krak.app/articles/krak-card-faqs"
     },
     "Bitget Wallet Card": {
-      "last_verified": "2026-10-15",
-      "source": "Recheck (2026-10-15) table: web3.bitget.com/en/card fetched; activation fee and FX range unverified",
-      "source_url": "https://web3.bitget.com/en/card"
+      "last_verified": "2026-12-26",
+      "source": "web3.bitget.com/card (2026-12-26): 0 annual fee, 2-3% assetback, 50+ listed countries; FX range and $10 activation not restated",
+      "source_url": "https://web3.bitget.com/card"
     },
     "Payy": {
       "last_verified": null,
       "source": "No primary-source check dated in the repo; 2026-10-15 recheck lists Payy card terms as unverified"
     },
     "ToonPay Card": {
-      "last_verified": "2026-10-15",
-      "source": "Recheck (2026-10-15) 'Checked and unchanged (primary page matched the table)'",
+      "last_verified": "2026-12-26",
+      "source": "toonpay.io (2026-12-26): up to 15% cashback, Starter 1%, FX 2% + 2% processing, $12 KYC, $80 physical card, $0 virtual",
       "source_url": "https://www.toonpay.io/"
     },
     "Crypto.com Visa": {
-      "last_verified": "2026-10-10",
-      "source": "Verification Log (October 2026), issuer pages retrieved 2026-10-10: help.crypto.com US fees and limits page",
+      "last_verified": "2026-12-26",
+      "source": "US fees and limits page updated 2026-09-01 (2026-12-26): FX 3% Midnight/Ruby/Jade/Indigo, 0% Rose/Icy/Obsidian; CRO rewards 0-4.5%; annual fee $0",
       "source_url": "https://help.crypto.com/en/articles/5966563-crypto-com-visa-card-fees-and-limits-united-states"
     },
     "Kast": {
@@ -120,9 +120,9 @@
       "source_url": "https://thorwallet.org/cards"
     },
     "Tria": {
-      "last_verified": "2026-10-10",
-      "source": "tria.so fetched 2026-10-10 (Changes table); card terms unretrievable and card terms still unverified 2026-10-15",
-      "source_url": "https://tria.so"
+      "last_verified": "2026-12-26",
+      "source": "docs.tria.so card, FAQ, card terms (US and international), cashback terms and memberships blog (2026-12-26): FX up to 3%; cashback 1.5/4.5/6%; annual terms list $25/$109/$250, blog lists Lite $20/yr",
+      "source_url": "https://docs.tria.so/card"
     },
     "Wirex Card": {
       "last_verified": "2026-12-22",

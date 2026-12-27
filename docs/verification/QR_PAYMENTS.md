@@ -38,6 +38,15 @@ Read 2026-12-24:
 - BitPay settlement: [pricing](https://bitpay.com/pricing/)
 - Coinbase Commerce link: [migration guide](https://docs.cdp.coinbase.com/coinbase-business/checkout-apis/migrate-from-commerce/overview)
 
+## Fact check 2026-12-26
+
+Read 2026-12-26. No QR table value changed.
+
+- **Coinbase Commerce:** [migration overview](https://docs.cdp.coinbase.com/coinbase-business/checkout-apis/migrate-from-commerce/overview) and [FAQ](https://docs.cdp.coinbase.com/coinbase-business/checkout-apis/migrate-from-commerce/faq) give no portal closure date; commerce.coinbase.com returned HTTP 502 and coinbase.com/commerce HTTP 403/Cloudflare. Status stays ⚠️.
+- **Binance Pay:** pay.binance.com and the fee FAQ returned HTTP 202 with an empty body. Unverified cells unchanged.
+- **Alchemy Pay:** alchemypay.org returned only the page title without JavaScript. Unverified cells unchanged.
+- **No change:** [Flexa](https://flexa.co/payments) 1% fee; [NOWPayments](https://nowpayments.io/) from 1%; [BitPay](https://bitpay.com/pricing/) tiered 2% + 25¢ down to 1% + 25¢; [CoinGate](https://coingate.com/pricing) and [YODL Pay](https://yodl.me/) pages showed no change to checked cells.
+
 ## Fact check 2026-12-25
 
 CoinGate's settlement time was "Same day"; its pricing page lists weekly automatic settlements on Standard and weekly or on-request on Enterprise ([pricing](https://coingate.com/pricing), read 2026-12-25). Pages for Flexa, NOWPayments, BitPay, CoinGate and YODL Pay read the same day showed no change to the fees and coverage checked. The Binance Pay pages returned HTTP 202 with an empty body and alchemypay.org serves only a title without JavaScript, so those rows were not re-checked. The Coinbase migration guide read that day gives no closure date for the Commerce portal.

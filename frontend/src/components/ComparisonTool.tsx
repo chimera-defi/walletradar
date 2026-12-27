@@ -12,6 +12,7 @@ import { estimateEarnings, EARNINGS_CAVEAT, type EarningsEstimate } from '@/lib/
 import { FreshnessBadge } from '@/components/FreshnessBadge';
 import { AffiliateDisclosure } from '@/components/AffiliateDisclosure';
 import { ProductLink } from '@/components/ProductLink';
+import { hasRowDifferences } from '@/lib/compare-differences';
 import type { CryptoCard, HardwareWallet, Ramp, ScoreBreakdownEntry, SoftwareWallet, SupportedChains, WalletData } from '@/types/wallets';
 
 function ChainSupportDisplay({ chains }: { chains: SupportedChains }) {
@@ -283,6 +284,7 @@ interface ComparisonTableScaffoldProps<T extends BaseItem> {
   sections: ComparisonSectionSpec<T>[];
   breakdownPrefix: string;
   renderItemName?: (item: T) => React.ReactNode;
+  showDifferences?: boolean;
 }
 
 function ComparisonTableScaffold<T extends BaseItem>({
@@ -291,6 +293,7 @@ function ComparisonTableScaffold<T extends BaseItem>({
   sections: sectionSpecs,
   breakdownPrefix,
   renderItemName,
+  showDifferences = false,
 }: ComparisonTableScaffoldProps<T>) {
   const [sections, setSections] = useState<SectionMap>(() =>
     Object.fromEntries([...sectionSpecs.map(s => s.key), 'breakdown'].map(k => [k, true]))
@@ -302,6 +305,29 @@ function ComparisonTableScaffold<T extends BaseItem>({
 
   const colSpan = items.length + 1;
   const breakdownRows = useMemo(() => buildScoreBreakdownRows(items), [items]);
+  const filtering = showDifferences && items.length >= 2;
+  const visibleSections = useMemo(() => {
+    if (!filtering) return sectionSpecs;
+    return sectionSpecs
+      .map(spec => ({ ...spec, rows: spec.rows.filter(row => hasRowDifferences(row.values(items))) }))
+      .filter(spec => spec.rows.length > 0);
+  }, [filtering, sectionSpecs, items]);
+  const breakdownDisplayRows = useMemo(
+    () => breakdownRows.map(row => ({
+      row,
+      values: row.values.map((entry, idx) => (
+        <ScoreBreakdownValue
+          key={`${breakdownPrefix}-breakdown-${row.key}-${items[idx]?.id || idx}`}
+          entry={entry}
+        />
+      )),
+    })),
+    [breakdownRows, breakdownPrefix, items]
+  );
+  const visibleBreakdownRows = filtering
+    ? breakdownDisplayRows.filter(row => hasRowDifferences(row.values))
+    : breakdownDisplayRows;
+  const showBreakdownSection = !filtering || visibleBreakdownRows.length > 0;
 
   return (
     <table className="w-full">
@@ -341,7 +367,7 @@ function ComparisonTableScaffold<T extends BaseItem>({
         </tr>
       </thead>
       <tbody>
-        {sectionSpecs.map(section => {
+        {visibleSections.map(section => {
           const isOpen = sections[section.key];
           return (
             <React.Fragment key={section.key}>
@@ -363,25 +389,22 @@ function ComparisonTableScaffold<T extends BaseItem>({
             </React.Fragment>
           );
         })}
-        <SectionHeader
-          title="Score Breakdown"
-          isOpen={sections.breakdown}
-          onToggle={() => toggle('breakdown')}
-          colSpan={colSpan}
-        />
-        {sections.breakdown && (
+        {showBreakdownSection && (
+          <SectionHeader
+            title="Score Breakdown"
+            isOpen={sections.breakdown}
+            onToggle={() => toggle('breakdown')}
+            colSpan={colSpan}
+          />
+        )}
+        {showBreakdownSection && sections.breakdown && (
           <ScoreBreakdownLegendRow breakdown={items[0]?.scoreBreakdown ?? []} valueColSpan={items.length} />
         )}
-        {sections.breakdown && breakdownRows.map((row) => (
+        {showBreakdownSection && sections.breakdown && visibleBreakdownRows.map(({ row, values }) => (
           <ComparisonRow
             key={`${breakdownPrefix}-breakdown-${row.key}`}
             label={getScoreBreakdownShortLabel(row.label)}
-            values={row.values.map((entry, idx) => (
-              <ScoreBreakdownValue
-                key={`${breakdownPrefix}-breakdown-${row.key}-${items[idx]?.id || idx}`}
-                entry={entry}
-              />
-            ))}
+            values={values}
           />
         ))}
       </tbody>
@@ -412,7 +435,7 @@ const section = <T,>(
   footer?: (colSpan: number) => React.ReactNode
 ): ComparisonSectionSpec<T> => ({ key, title, rows, footer });
 
-type ComparisonProps<T> = { items: T[]; onRemove: (id: string) => void };
+type ComparisonProps<T> = { items: T[]; onRemove: (id: string) => void; showDifferences?: boolean };
 
 const SOFTWARE_SECTIONS: ComparisonSectionSpec<SoftwareWallet>[] = [
   section<SoftwareWallet>('general', 'General', [
@@ -447,8 +470,8 @@ const SOFTWARE_SECTIONS: ComparisonSectionSpec<SoftwareWallet>[] = [
   ]),
 ];
 
-function SoftwareWalletComparison({ items, onRemove }: ComparisonProps<SoftwareWallet>) {
-  return <ComparisonTableScaffold items={items} onRemove={onRemove} sections={SOFTWARE_SECTIONS} breakdownPrefix="software" />;
+function SoftwareWalletComparison({ items, onRemove, showDifferences }: ComparisonProps<SoftwareWallet>) {
+  return <ComparisonTableScaffold items={items} onRemove={onRemove} sections={SOFTWARE_SECTIONS} breakdownPrefix="software" showDifferences={showDifferences} />;
 }
 
 const HARDWARE_SECTIONS: ComparisonSectionSpec<HardwareWallet>[] = [
@@ -473,8 +496,8 @@ const HARDWARE_SECTIONS: ComparisonSectionSpec<HardwareWallet>[] = [
   ]),
 ];
 
-function HardwareWalletComparison({ items, onRemove }: ComparisonProps<HardwareWallet>) {
-  return <ComparisonTableScaffold items={items} onRemove={onRemove} sections={HARDWARE_SECTIONS} breakdownPrefix="hardware" />;
+function HardwareWalletComparison({ items, onRemove, showDifferences }: ComparisonProps<HardwareWallet>) {
+  return <ComparisonTableScaffold items={items} onRemove={onRemove} sections={HARDWARE_SECTIONS} breakdownPrefix="hardware" showDifferences={showDifferences} />;
 }
 
 function formatEstimate(e: EarningsEstimate): string {
@@ -530,7 +553,7 @@ function cardSections(monthlySpend: number, foreignSharePct: number): Comparison
   ];
 }
 
-function CryptoCardComparison({ items, onRemove }: ComparisonProps<CryptoCard>) {
+function CryptoCardComparison({ items, onRemove, showDifferences }: ComparisonProps<CryptoCard>) {
   const [spendText, setSpendText] = useState('1000');
   const [foreignText, setForeignText] = useState('20');
   const monthlySpend = Math.min(1000000, Math.max(0, Number(spendText) || 0));
@@ -560,6 +583,7 @@ function CryptoCardComparison({ items, onRemove }: ComparisonProps<CryptoCard>) 
         onRemove={onRemove}
         sections={cardSections(monthlySpend, foreignSharePct)}
         breakdownPrefix="cards"
+        showDifferences={showDifferences}
       />
     </>
   );
@@ -591,13 +615,14 @@ const RAMP_SECTIONS: ComparisonSectionSpec<Ramp>[] = [
   ]),
 ];
 
-function RampComparison({ items, onRemove }: ComparisonProps<Ramp>) {
+function RampComparison({ items, onRemove, showDifferences }: ComparisonProps<Ramp>) {
   return (
     <ComparisonTableScaffold
       items={items}
       onRemove={onRemove}
       sections={RAMP_SECTIONS}
       breakdownPrefix="ramps"
+      showDifferences={showDifferences}
       renderItemName={(item) =>
         item.url ? (
           <ProductLink href={item.url} place="compare" className="font-bold text-foreground hover:text-primary hover:underline">
@@ -732,6 +757,7 @@ export function ComparisonTool({
   onClose,
 }: ComparisonToolProps) {
   const [showAddModal, setShowAddModal] = useState(false);
+  const [showDifferences, setShowDifferences] = useState(false);
   const [copyStatus, setCopyStatus] = useState<'idle' | 'success' | 'error'>('idle');
   const comparisonContainerRef = useRef<HTMLDivElement | null>(null);
 
@@ -816,6 +842,16 @@ export function ComparisonTool({
           <span className="text-sm text-muted-foreground">
             Comparing {uniqueSelected.length} {noun.many}
           </span>
+          <label className={cn('inline-flex items-center gap-2 text-sm', uniqueSelected.length < 2 && 'opacity-50')}>
+            <input
+              type="checkbox"
+              checked={uniqueSelected.length >= 2 && showDifferences}
+              disabled={uniqueSelected.length < 2}
+              onChange={event => setShowDifferences(event.target.checked)}
+              className="h-4 w-4"
+            />
+            <span>Only show differences</span>
+          </label>
           {uniqueSelected.length < 4 && availableWallets.length > 0 && (
             <button
               onClick={() => setShowAddModal(true)}
@@ -872,24 +908,28 @@ export function ComparisonTool({
           <SoftwareWalletComparison
             items={uniqueSelected as SoftwareWallet[]}
             onRemove={onRemove}
+            showDifferences={showDifferences}
           />
         )}
         {type === 'hardware' && (
           <HardwareWalletComparison
             items={uniqueSelected as HardwareWallet[]}
             onRemove={onRemove}
+            showDifferences={showDifferences}
           />
         )}
         {type === 'cards' && (
           <CryptoCardComparison
             items={uniqueSelected as CryptoCard[]}
             onRemove={onRemove}
+            showDifferences={showDifferences}
           />
         )}
         {type === 'ramps' && (
           <RampComparison
             items={uniqueSelected as Ramp[]}
             onRemove={onRemove}
+            showDifferences={showDifferences}
           />
         )}
       </div>

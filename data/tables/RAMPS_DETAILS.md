@@ -307,7 +307,7 @@ Why this model:
 ### Mercuryo
 - **Website:** [mercuryo.io](https://mercuryo.io/)
 - B2B focused
-- Global coverage
+- 150+ countries per [mercuryo.io/on-ramp](https://mercuryo.io/on-ramp) (read 2026-12-26)
 - Medium fees
 - Good for enterprise
 
@@ -432,7 +432,7 @@ No host match (not verified either way): Stripe, Changelly, Sardine, Guardarian,
 
 ---
 
-**Last Updated:** December 24, 2026
+**Last Updated:** December 26, 2026
 
 **Verification Notes:**
 - Sources are cited inline.

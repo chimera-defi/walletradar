@@ -24,6 +24,7 @@ const typeMeta: Record<SearchResultType, { icon: React.ReactNode; label: string;
   wallet: { icon: <Wallet className="h-4 w-4" />, label: 'Wallet', iconClass: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400' },
   doc: { icon: <FileText className="h-4 w-4" />, label: 'Documentation', iconClass: 'bg-sky-500/10 text-sky-700 dark:text-sky-400' },
   article: { icon: <BookOpen className="h-4 w-4" />, label: 'Article', iconClass: 'bg-violet-500/10 text-violet-700 dark:text-violet-400' },
+  page: { icon: <FileText className="h-4 w-4" />, label: 'Page', iconClass: 'bg-muted text-foreground' },
   faq: { icon: <HelpCircle className="h-4 w-4" />, label: 'FAQ', iconClass: 'bg-amber-500/10 text-amber-700 dark:text-amber-400' },
 };
 

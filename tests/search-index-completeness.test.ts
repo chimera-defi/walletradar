@@ -17,6 +17,7 @@ let index: Index;
 let wallets: ReturnType<WalletData['getAllWalletData']>;
 let docSlugs: string[];
 let articleSlugs: Set<string>;
+let pageUrls: Set<string>;
 let items: ReturnType<Index['getSearchData']>;
 
 beforeAll(async () => {
@@ -28,6 +29,8 @@ beforeAll(async () => {
   wallets = wd.getAllWalletData();
   docSlugs = md.getDocumentSlugs();
   articleSlugs = new Set(articles.getAllArticles().map((a) => a.slug));
+  const { getCardPairs } = await import('../frontend/src/lib/card-comparisons');
+  pageUrls = new Set(['/explore', '/find', '/companies', '/articles', '/docs', '/cards/find', ...getCardPairs().map(p => `/compare/${p.slug}`)]);
   items = index.getSearchData();
   spy.mockRestore();
 });
@@ -53,6 +56,8 @@ function isWholeRoute(item: SearchItem): boolean {
       const match = item.url.match(/^\/articles\/([^/]+)$/);
       return match !== null && articleSlugs.has(match[1]);
     }
+    case 'page':
+      return pageUrls.has(item.url);
     case 'faq':
       return item.url === '/#faq';
     default:
@@ -61,6 +66,10 @@ function isWholeRoute(item: SearchItem): boolean {
 }
 
 describe('search index', () => {
+  it('indexes the navigation pages and every published card comparison', () => {
+    expect(new Set(items.filter(i => i.type === 'page').map(i => i.url))).toEqual(pageUrls);
+  });
+
   it('indexes every wallet table row, by category', () => {
     const count = (prefix: string) => items.filter((i) => i.id.startsWith(prefix)).length;
     expect(count('software-')).toBe(wallets.software.length);
