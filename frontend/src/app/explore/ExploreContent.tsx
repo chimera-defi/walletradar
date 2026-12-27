@@ -3,6 +3,7 @@
 import { useState, useMemo, useCallback, useEffect, useRef } from 'react';
 import { Shield, Cpu, CreditCard, ArrowLeftRight, LayoutGrid, List, GitCompare, Share2, ArrowUp } from 'lucide-react';
 import dynamic from 'next/dynamic';
+import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { cn } from '@/lib/utils';
 import {
@@ -39,6 +40,7 @@ import {
   type ExploreTab,
 } from '@/lib/explore-url-state';
 import { QUICK_PRESETS, TAB_RESULT_LABELS, type PresetConfig } from '@/lib/explore-presets';
+import { getFinderLink } from '@/lib/finder-links';
 
 const ComparisonTool = dynamic(
   () => import('@/components/ComparisonTool').then((module) => module.ComparisonTool),
@@ -456,6 +458,7 @@ export function ExploreContent({
   };
   const hasSelectedWallets = tabData.selected.length > 0;
   const activePresets = QUICK_PRESETS[activeTab];
+  const finderLink = getFinderLink(activeTab);
   const resultAnnouncement = `${tabData.wallets.length} of ${tabData.totalCount} ${TAB_RESULT_LABELS[activeTab]} match current filters`;
 
   const formatTabCount = (filteredCount: number, totalCount: number) =>
@@ -637,6 +640,17 @@ export function ExploreContent({
             onClose={() => setShowComparison(false)}
           />
         </div>
+      )}
+
+      {finderLink && (
+        <p className="text-sm">
+          <Link
+            href={finderLink.href}
+            className="inline-flex items-center gap-1 whitespace-nowrap font-medium text-primary hover:underline"
+          >
+            {finderLink.label} <span aria-hidden="true">&rarr;</span>
+          </Link>
+        </p>
       )}
 
       <div className="glass-card p-3 md:p-5">
