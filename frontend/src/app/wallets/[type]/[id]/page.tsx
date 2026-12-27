@@ -18,6 +18,7 @@ import { getCardPairs } from '@/lib/card-comparisons';
 import { WALLET_METHOD_LINKS } from '@/lib/wallet-links';
 import { buildCompareLinkHref } from '@/lib/compare-link';
 import { getRelatedWallets } from '@/lib/related-wallets';
+import { tableDate } from '@/lib/table-date';
 import { ActiveAlternatives } from '@/components/ActiveAlternatives';
 import { getActiveAlternatives, isProductUnavailable } from '@/lib/alternatives';
 import type { CryptoCard, HardwareWallet, QRPayment, Ramp, SoftwareWallet, WalletData } from '@/types/wallets';
@@ -36,6 +37,14 @@ const typeDocs: Record<WalletType, { href: string; label: string }> = {
   cards: { href: '/docs/crypto-cards', label: 'Crypto Card Comparison' },
   ramps: { href: '/docs/ramps', label: 'Ramp Provider Comparison' },
   'qr-payments': { href: '/docs/qr-payments', label: 'QR Payment Provider Comparison' },
+};
+
+const typeTableSlugs: Record<WalletType, string> = {
+  software: 'software-wallets',
+  hardware: 'hardware-wallets',
+  cards: 'crypto-cards',
+  ramps: 'ramps',
+  'qr-payments': 'qr-payments',
 };
 
 const typeIcons: Record<WalletType, React.JSX.Element> = {
@@ -280,6 +289,7 @@ export default async function WalletDetailPage({ params: paramsPromise }: { para
   const compareHref = buildCompareLinkHref(params.type, [wallet.id, ...relatedWallets.map(({ item }) => item.id)]);
   const totalBreakdownMax = wallet.scoreBreakdown.reduce((sum, entry) => sum + entry.max, 0) || 1;
   const methodologyHref = WALLET_METHOD_LINKS[params.type];
+  const sourceTableDate = tableDate(typeTableSlugs[params.type]);
 
   const breadcrumbSchema = generateBreadcrumbSchema([
     { label: 'Home', href: '/' },
@@ -313,6 +323,11 @@ export default async function WalletDetailPage({ params: paramsPromise }: { para
           </div>
           <h1 className="text-3xl md:text-4xl font-bold mb-4">{wallet.name}</h1>
           <p className="text-lg text-muted-foreground max-w-2xl">{description}</p>
+          {sourceTableDate && (
+            <p className="mt-2 text-xs text-muted-foreground">
+              Comparison table last updated: <time dateTime={sourceTableDate}>{sourceTableDate}</time>
+            </p>
+          )}
         </div>
 
         <div className="flex flex-col gap-3 w-full sm:max-w-xs">
