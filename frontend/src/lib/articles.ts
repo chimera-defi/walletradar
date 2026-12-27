@@ -13,6 +13,7 @@ export interface Article {
   content: string;
   category: 'comparison' | 'guide' | 'tutorial' | 'news';
   lastUpdated: string;
+  hasExplicitLastUpdated: boolean;
   author: string;
   wallets?: string[];
   tags?: string[];
@@ -38,6 +39,16 @@ export function getArticleSlugs(): string[] {
 }
 
 const articleCache = new Map<string, Article | null>();
+function getExplicitLastUpdated(value: unknown): string | null {
+  if (value instanceof Date && !Number.isNaN(value.getTime())) {
+    return value.toISOString().slice(0, 10);
+  }
+  if (typeof value === 'string' && value.trim()) {
+    return value.trim();
+  }
+  return null;
+}
+
 function isSafeArticleSlug(slug: string): boolean {
   if (typeof slug !== 'string' || !slug || slug === '.' || slug === '..') return false;
   if (slug.includes('\0') || slug.includes('/') || slug.includes('\\')) return false;
@@ -74,6 +85,7 @@ export function getArticleBySlug(slug: string): Article | null {
 
     const fileContents = fs.readFileSync(filePath, 'utf8');
     const { data, content } = matter(fileContents);
+    const explicitLastUpdated = getExplicitLastUpdated(data.lastUpdated);
 
     const article: Article = {
       slug,
@@ -81,7 +93,8 @@ export function getArticleBySlug(slug: string): Article | null {
       description: data.description || '',
       content,
       category: data.category || 'guide',
-      lastUpdated: data.lastUpdated || new Date().toISOString().split('T')[0],
+      lastUpdated: explicitLastUpdated || new Date().toISOString().split('T')[0],
+      hasExplicitLastUpdated: explicitLastUpdated !== null,
       author: data.author || brand.displayName,
       wallets: data.wallets || [],
       tags: data.tags || [],

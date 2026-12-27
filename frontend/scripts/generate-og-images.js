@@ -761,6 +761,116 @@ function generatePredictionMarketsImage() {
   return canvas;
 }
 
+/**
+ * Generate Find My Wallet page OG Image
+ */
+function generateFindImage() {
+  const { canvas, ctx } = createGradientCanvas([[0, '#0f172a'], [1, '#1e3a5f']]);
+
+  ctx.fillStyle = COLORS.text;
+  ctx.font = 'bold 48px Arial, sans-serif';
+  ctx.fillText('Find My Wallet', 50, 170);
+
+  ctx.fillStyle = COLORS.textMuted;
+  ctx.font = '22px Arial, sans-serif';
+  ctx.fillText('Answer a few questions to match software and hardware wallets', 50, 210);
+
+  const steps = [
+    { title: 'Platform', desc: 'Desktop, mobile or hardware' },
+    { title: 'Priorities', desc: 'Security, open source, chains' },
+    { title: 'Budget', desc: 'Free tools to paid devices' },
+  ];
+  const cardWidth = 350;
+  const cardHeight = 170;
+  const gap = 25;
+  steps.forEach((step, i) => {
+    const x = 50 + i * (cardWidth + gap);
+    const y = 290;
+    ctx.fillStyle = COLORS.backgroundAlt;
+    roundRect(ctx, x, y, cardWidth, cardHeight, 12);
+    ctx.fill();
+    ctx.strokeStyle = COLORS.border;
+    ctx.lineWidth = 1;
+    roundRect(ctx, x, y, cardWidth, cardHeight, 12);
+    ctx.stroke();
+
+    ctx.fillStyle = COLORS.accent;
+    ctx.font = 'bold 20px Arial, sans-serif';
+    ctx.fillText(`Step ${i + 1}`, x + 25, y + 45);
+
+    ctx.fillStyle = COLORS.text;
+    ctx.font = 'bold 30px Arial, sans-serif';
+    ctx.fillText(step.title, x + 25, y + 90);
+
+    ctx.fillStyle = COLORS.textMuted;
+    ctx.font = '17px Arial, sans-serif';
+    ctx.fillText(step.desc, x + 25, y + 130);
+  });
+
+  drawFooter(ctx, [
+    { value: String(SOFTWARE_ROWS.length), label: 'Software Wallets' },
+    { value: String(HARDWARE_ROWS.length), label: 'Hardware Wallets' },
+    { value: 'Guided', label: 'Picker' },
+  ]);
+
+  return canvas;
+}
+
+/**
+ * Generate Crypto Card Finder page OG Image
+ */
+function generateCardsFindImage() {
+  const { canvas, ctx } = createGradientCanvas([[0, '#0f172a'], [1, '#312e81']]);
+
+  ctx.fillStyle = COLORS.text;
+  ctx.font = 'bold 48px Arial, sans-serif';
+  ctx.fillText('Crypto Card Finder', 50, 170);
+
+  ctx.fillStyle = COLORS.textMuted;
+  ctx.font = '22px Arial, sans-serif';
+  ctx.fillText('Rank crypto cards by region, spend and foreign-currency share', 50, 210);
+
+  const inputs = [
+    { title: 'Region', desc: 'Where you live and spend' },
+    { title: 'Monthly Spend', desc: 'Estimated card usage' },
+    { title: 'FX Share', desc: 'Foreign-currency exposure' },
+  ];
+  const cardWidth = 350;
+  const cardHeight = 170;
+  const gap = 25;
+  inputs.forEach((item, i) => {
+    const x = 50 + i * (cardWidth + gap);
+    const y = 290;
+    ctx.fillStyle = COLORS.backgroundAlt;
+    roundRect(ctx, x, y, cardWidth, cardHeight, 12);
+    ctx.fill();
+    ctx.strokeStyle = COLORS.border;
+    ctx.lineWidth = 1;
+    roundRect(ctx, x, y, cardWidth, cardHeight, 12);
+    ctx.stroke();
+
+    ctx.fillStyle = COLORS.accent;
+    ctx.font = 'bold 20px Arial, sans-serif';
+    ctx.fillText(`Input ${i + 1}`, x + 25, y + 45);
+
+    ctx.fillStyle = COLORS.text;
+    ctx.font = 'bold 30px Arial, sans-serif';
+    ctx.fillText(item.title, x + 25, y + 90);
+
+    ctx.fillStyle = COLORS.textMuted;
+    ctx.font = '17px Arial, sans-serif';
+    ctx.fillText(item.desc, x + 25, y + 130);
+  });
+
+  drawFooter(ctx, [
+    { value: String(CARD_ROWS.length), label: 'Cards Ranked' },
+    { value: 'Yearly Value', label: 'Estimate' },
+    { value: 'Guided', label: 'Finder' },
+  ]);
+
+  return canvas;
+}
+
 async function main() {
   if (process.argv.includes('--only=how-wallet-radar-works')) {
     const articleDir = path.join(OUTPUT_DIR, 'og', 'articles');
@@ -796,6 +906,10 @@ async function main() {
 
   console.log('\n🔍 Generating explore page image...');
   saveCanvas(generateExploreImage(), 'og-explore.png');
+
+  console.log('\n🧭 Generating finder page images...');
+  saveCanvas(generateFindImage(), 'og-find.png');
+  saveCanvas(generateCardsFindImage(), 'og-cards-find.png');
 
   // Only generate default image if it doesn't exist or --force flag is passed
   console.log('\n🏠 Checking default homepage image...');
