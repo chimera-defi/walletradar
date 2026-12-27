@@ -87,6 +87,7 @@ function generateSearchData(): SearchItem[] {
 
   const pages = [
     ['/explore', 'Explore & Compare Crypto Products', 'Filter wallets, cards and ramps side by side.'],
+    ['/find', 'Find My Wallet', 'Answer a few questions to see matching software and hardware wallets.'],
     ['/companies', 'Hardware Wallet Companies', 'Compare manufacturers by average wallet score.'],
     ['/articles', 'Articles', 'Browse guides and product comparisons.'],
     ['/docs', 'Documentation', 'Browse comparison tables, guides and scoring methods.'],
