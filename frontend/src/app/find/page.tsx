@@ -7,7 +7,7 @@ import { WalletPicker } from './WalletPicker';
 const pageTitle = 'Find My Wallet';
 const pageDescription = 'Answer a few questions to filter software and hardware wallets by platform, connectivity, priorities and budget.';
 const pageUrl = `${brand.baseUrl}/find/`;
-const ogImageUrl = `${brand.baseUrl}/og-image.png?${brand.ogImageVersion}`;
+const ogImageUrl = `${brand.baseUrl}/og-find.png?${brand.ogImageVersion}`;
 
 export const metadata: Metadata = {
   title: pageTitle,

@@ -24,6 +24,8 @@ export interface PickerAnswers {
   budget?: HardwareBudget;
 }
 
+export const PICKER_PARAM_KEYS = ['kind', 'platform', 'connectivity', 'priority', 'budget'] as const;
+
 export interface PickerData {
   softwareWallets: SoftwareWallet[];
   hardwareWallets: HardwareWallet[];
@@ -72,26 +74,73 @@ export function isPickerComplete(answers: PickerAnswers): boolean {
   return false;
 }
 
-export function answersToFilters(answers: PickerAnswers): Partial<FilterState> | null {
+function partialFilters(answers: PickerAnswers): Partial<FilterState> | null {
   if (answers.kind === 'software') {
-    if (!answers.platform || !answers.softwarePriority) return null;
-    const filters: Partial<FilterState> = { platforms: [answers.platform] };
+    const filters: Partial<FilterState> = {};
+    if (answers.platform) filters.platforms = [answers.platform];
     if (answers.softwarePriority === 'open') filters.license = ['open'];
     if (answers.softwarePriority === 'simulation') filters.features = ['txSimulation'];
     if (answers.softwarePriority === 'smart-accounts') filters.accountTypes = ['EIP-4337', 'EIP-7702'];
     return filters;
   }
   if (answers.kind === 'hardware') {
-    if (!answers.connectivity || !answers.hardwarePriority || !answers.budget) return null;
-    const filters: Partial<FilterState> = { connectivity: [answers.connectivity] };
+    const filters: Partial<FilterState> = {};
+    if (answers.connectivity) filters.connectivity = [answers.connectivity];
     if (answers.hardwarePriority === 'open') filters.openSource = ['open'];
     if (answers.hardwarePriority === 'airgap') filters.airGap = true;
     if (answers.hardwarePriority === 'secure') filters.secureElement = true;
-    if (answers.budget === 'under-100') Object.assign(filters, { priceMin: 0, priceMax: 100 });
+    if (answers.budget === 'under-100') Object.assign(filters, { priceMin: 0, priceMax: 99 });
     if (answers.budget === '100-200') Object.assign(filters, { priceMin: 100, priceMax: 200 });
     return filters;
   }
   return null;
+}
+
+export function answersToFilters(answers: PickerAnswers): Partial<FilterState> | null {
+  if (!isPickerComplete(answers)) return null;
+  return partialFilters(answers);
+}
+
+function optionValue<T extends string>(options: PickerOption<T>[], value: string | null): T | undefined {
+  return options.find((option) => option.value === value)?.value;
+}
+
+export function parsePickerAnswers(params: { get(name: string): string | null }): PickerAnswers {
+  const kind = optionValue(KIND_OPTIONS, params.get('kind'));
+  if (kind === 'software') {
+    const answers: PickerAnswers = { kind };
+    const platform = optionValue(PLATFORM_OPTIONS, params.get('platform'));
+    const priority = optionValue(SOFTWARE_PRIORITY_OPTIONS, params.get('priority'));
+    if (platform) answers.platform = platform;
+    if (priority) answers.softwarePriority = priority;
+    return answers;
+  }
+  if (kind === 'hardware') {
+    const answers: PickerAnswers = { kind };
+    const connectivity = optionValue(CONNECTIVITY_OPTIONS, params.get('connectivity'));
+    const priority = optionValue(HARDWARE_PRIORITY_OPTIONS, params.get('priority'));
+    const budget = optionValue(BUDGET_OPTIONS, params.get('budget'));
+    if (connectivity) answers.connectivity = connectivity;
+    if (priority) answers.hardwarePriority = priority;
+    if (budget) answers.budget = budget;
+    return answers;
+  }
+  return {};
+}
+
+export function pickerAnswersToQuery(answers: PickerAnswers): string {
+  const params = new URLSearchParams();
+  if (answers.kind) params.set('kind', answers.kind);
+  if (answers.kind === 'software') {
+    if (answers.platform) params.set('platform', answers.platform);
+    if (answers.softwarePriority) params.set('priority', answers.softwarePriority);
+  }
+  if (answers.kind === 'hardware') {
+    if (answers.connectivity) params.set('connectivity', answers.connectivity);
+    if (answers.hardwarePriority) params.set('priority', answers.hardwarePriority);
+    if (answers.budget) params.set('budget', answers.budget);
+  }
+  return params.toString();
 }
 
 function toFilterOptions(filters: Partial<FilterState>): FilterOptions {
@@ -131,13 +180,58 @@ export interface PickerResult {
   empty: boolean;
 }
 
+function countMatches(kind: PickerKind, filters: Partial<FilterState>, data: PickerData): number {
+  const options = toFilterOptions(filters);
+  return kind === 'software'
+    ? filterSoftwareWallets(data.softwareWallets, options).length
+    : filterHardwareWallets(data.hardwareWallets, options).length;
+}
+
 export function getPickerResult(answers: PickerAnswers, data: PickerData): PickerResult | null {
   const filters = answersToFilters(answers);
   if (!filters || (answers.kind !== 'software' && answers.kind !== 'hardware')) return null;
-  const options = toFilterOptions(filters);
-  const count = answers.kind === 'software'
-    ? filterSoftwareWallets(data.softwareWallets, options).length
-    : filterHardwareWallets(data.hardwareWallets, options).length;
+  const count = countMatches(answers.kind, filters, data);
   const tab: ExploreTab = answers.kind;
   return { tab, filters, count, href: exploreHref(tab, filters), empty: count === 0 };
+}
+
+export interface PickerDropOption {
+  key: keyof PickerAnswers;
+  question: string;
+  answer: string;
+  answers: PickerAnswers;
+  count: number;
+}
+
+export function getPickerDropOptions(answers: PickerAnswers, data: PickerData): PickerDropOption[] {
+  if (answers.kind !== 'software' && answers.kind !== 'hardware') return [];
+  const kind = answers.kind;
+  const fields: { key: keyof PickerAnswers; question: string; options: PickerOption<string>[]; selected?: string }[] =
+    kind === 'software'
+      ? [
+          { key: 'platform', question: 'usage', options: PLATFORM_OPTIONS, selected: answers.platform },
+          { key: 'softwarePriority', question: 'priority', options: SOFTWARE_PRIORITY_OPTIONS, selected: answers.softwarePriority },
+        ]
+      : [
+          { key: 'connectivity', question: 'connectivity', options: CONNECTIVITY_OPTIONS, selected: answers.connectivity },
+          { key: 'hardwarePriority', question: 'priority', options: HARDWARE_PRIORITY_OPTIONS, selected: answers.hardwarePriority },
+          { key: 'budget', question: 'budget', options: BUDGET_OPTIONS, selected: answers.budget },
+        ];
+
+  return fields.flatMap((field) => {
+    if (!field.selected) return [];
+    const selectedOption = field.options.find((option) => option.value === field.selected);
+    if (!selectedOption) return [];
+    const nextAnswers = { ...answers };
+    delete nextAnswers[field.key];
+    const filters = partialFilters(nextAnswers);
+    if (!filters) return [];
+    return [{
+      key: field.key,
+      question: field.question,
+      answer: selectedOption.label,
+      answers: nextAnswers,
+      count: countMatches(kind, filters, data),
+    }];
+  });
 }

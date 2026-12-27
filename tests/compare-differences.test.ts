@@ -34,7 +34,8 @@ describe('hasRowDifferences', () => {
   it('compares rendered elements by displayed content', () => {
     const el = (props: Record<string, unknown>) => ({ $$typeof: Symbol.for('react.element'), type: 'a', props });
     const visit = (href: string) => el({ href, children: 'Visit' });
-    expect(hasRowDifferences([visit('https://a.example'), visit('https://b.example')])).toBe(false);
+    expect(hasRowDifferences([visit('https://a.example'), visit('https://b.example')])).toBe(true);
+    expect(hasRowDifferences([visit('https://a.example'), visit('https://a.example')])).toBe(false);
     expect(hasRowDifferences([visit('https://a.example'), '-'])).toBe(true);
   });
 
