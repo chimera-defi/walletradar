@@ -79,7 +79,9 @@ function getWalletDescription(type: WalletType, wallet: WalletData): string {
   if (type === 'cards') {
     const card = wallet as CryptoCard;
     const cashback = card.cashBack.replace(/^up to\s+/i, '');
-    return `${card.name} scores ${card.score}/100 with up to ${cashback} cashback. ${card.bestFor || 'See coverage, custody model, and business support.'}`;
+    // "up to 2-10%" reads wrong: a range or a tier list already states its ceiling.
+    const upTo = /^[\d.]+%?\s*[-\/]\s*[\d.]+%/.test(cashback) ? '' : 'up to ';
+    return `${card.name} scores ${card.score}/100 with ${upTo}${cashback} cashback. ${card.bestFor || 'See coverage, custody model, and business support.'}`;
   }
   if (type === 'qr-payments') {
     const qr = wallet as QRPayment;
