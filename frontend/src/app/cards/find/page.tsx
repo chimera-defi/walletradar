@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import { parseCryptoCards } from '@/lib/wallet-data';
 import { brand, withBrand } from '@/lib/brand';
@@ -6,6 +7,7 @@ import { CardFinder } from './CardFinder';
 
 const title = 'Crypto Card Finder';
 const description = 'Pick your region, monthly spend and foreign-currency share to rank crypto cards by estimated yearly value.';
+const ogImageUrl = `${brand.baseUrl}/og-cards-find.png?${brand.ogImageVersion}`;
 
 export const metadata: Metadata = {
   title,
@@ -17,7 +19,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: `${brand.baseUrl}/og-image.png?${brand.ogImageVersion}`,
+        url: ogImageUrl,
         width: 1200,
         height: 630,
         alt: title,
@@ -30,7 +32,7 @@ export const metadata: Metadata = {
     description,
     creator: brand.twitterHandle,
     site: brand.twitterHandle,
-    images: [`${brand.baseUrl}/og-image.png?${brand.ogImageVersion}`],
+    images: [ogImageUrl],
   },
   alternates: {
     canonical: `${brand.baseUrl}/cards/find/`,
@@ -55,7 +57,9 @@ export default function CardFinderPage() {
         <h1 className="mb-2 text-3xl font-bold text-foreground">{title}</h1>
         <p className="text-muted-foreground">{description}</p>
       </div>
-      <CardFinder cards={cards} />
+      <Suspense fallback={<p className="text-sm text-muted-foreground" role="status">Loading card finder...</p>}>
+        <CardFinder cards={cards} />
+      </Suspense>
     </div>
   );
 }

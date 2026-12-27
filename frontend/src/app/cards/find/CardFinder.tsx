@@ -1,11 +1,18 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { EARNINGS_CAVEAT } from '@/lib/card-economics';
 import {
+  CARD_FINDER_LIMITS,
+  DEFAULT_CARD_FINDER_INPUT,
   findCards,
   formatEstimateRange,
+  normalizeCardFinderInput,
+  parseCardFinderParams,
+  serializeCardFinderParams,
+  type CardFinderInput,
   type FinderRegion,
   type RangeEstimate,
 } from '@/lib/card-finder';
@@ -19,12 +26,45 @@ function estimateNote(estimate: RangeEstimate): string {
 }
 
 export function CardFinder({ cards }: { cards: CryptoCard[] }) {
-  const [region, setRegion] = useState<FinderRegion>('US');
-  const [spendText, setSpendText] = useState('1000');
-  const [foreignText, setForeignText] = useState('20');
+  const pathname = usePathname();
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const lastQueryRef = useRef<string | null>(null);
+  const [region, setRegion] = useState<FinderRegion>(DEFAULT_CARD_FINDER_INPUT.region);
+  const [spendText, setSpendText] = useState(String(DEFAULT_CARD_FINDER_INPUT.monthlySpend));
+  const [foreignText, setForeignText] = useState(String(DEFAULT_CARD_FINDER_INPUT.foreignSharePct));
 
-  const monthlySpend = Math.min(1000000, Math.max(0, Number(spendText) || 0));
-  const foreignSharePct = Math.min(100, Math.max(0, Number(foreignText) || 0));
+  const monthlySpend = Math.min(
+    CARD_FINDER_LIMITS.monthlySpend.max,
+    Math.max(CARD_FINDER_LIMITS.monthlySpend.min, Number(spendText) || 0),
+  );
+  const foreignSharePct = Math.min(
+    CARD_FINDER_LIMITS.foreignSharePct.max,
+    Math.max(CARD_FINDER_LIMITS.foreignSharePct.min, Number(foreignText) || 0),
+  );
+
+  const writeQuery = (next: CardFinderInput) => {
+    const query = serializeCardFinderParams(next);
+    lastQueryRef.current = query;
+    if (query === searchParams.toString()) return;
+    router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
+  };
+
+  useEffect(() => {
+    const currentQuery = searchParams.toString();
+    if (currentQuery === lastQueryRef.current) return;
+    const parsed = parseCardFinderParams(searchParams);
+    const normalized = normalizeCardFinderInput(parsed);
+    const normalizedQuery = serializeCardFinderParams(normalized);
+    setRegion(normalized.region);
+    setSpendText(String(normalized.monthlySpend));
+    setForeignText(String(normalized.foreignSharePct));
+    lastQueryRef.current = normalizedQuery;
+    if (currentQuery && currentQuery !== normalizedQuery) {
+      router.replace(`${pathname}?${normalizedQuery}`, { scroll: false });
+    }
+  }, [searchParams, pathname, router]);
+
   const result = useMemo(
     () => findCards(cards, { region, monthlySpend, foreignSharePct }),
     [cards, region, monthlySpend, foreignSharePct],
@@ -37,7 +77,11 @@ export function CardFinder({ cards }: { cards: CryptoCard[] }) {
           <span className="font-medium text-foreground">Region</span>
           <select
             value={region}
-            onChange={e => setRegion(e.target.value as FinderRegion)}
+            onChange={e => {
+              const nextRegion = e.target.value as FinderRegion;
+              setRegion(nextRegion);
+              writeQuery({ region: nextRegion, monthlySpend, foreignSharePct });
+            }}
             className="rounded-md border border-border bg-background px-3 py-2 text-foreground"
           >
             <option value="US">United States</option>
@@ -52,7 +96,15 @@ export function CardFinder({ cards }: { cards: CryptoCard[] }) {
             max={1000000}
             step={100}
             value={spendText}
-            onChange={e => setSpendText(e.target.value)}
+            onChange={e => {
+              const nextText = e.target.value;
+              setSpendText(nextText);
+              const nextSpend = Math.min(
+                CARD_FINDER_LIMITS.monthlySpend.max,
+                Math.max(CARD_FINDER_LIMITS.monthlySpend.min, Number(nextText) || 0),
+              );
+              writeQuery({ region, monthlySpend: nextSpend, foreignSharePct });
+            }}
             className="w-40 rounded-md border border-border bg-background px-3 py-2 text-foreground"
           />
         </label>
@@ -64,7 +116,15 @@ export function CardFinder({ cards }: { cards: CryptoCard[] }) {
             max={100}
             step={5}
             value={foreignText}
-            onChange={e => setForeignText(e.target.value)}
+            onChange={e => {
+              const nextText = e.target.value;
+              setForeignText(nextText);
+              const nextForeign = Math.min(
+                CARD_FINDER_LIMITS.foreignSharePct.max,
+                Math.max(CARD_FINDER_LIMITS.foreignSharePct.min, Number(nextText) || 0),
+              );
+              writeQuery({ region, monthlySpend, foreignSharePct: nextForeign });
+            }}
             className="w-40 rounded-md border border-border bg-background px-3 py-2 text-foreground"
           />
         </label>
