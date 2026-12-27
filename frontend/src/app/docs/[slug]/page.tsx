@@ -287,6 +287,14 @@ export default async function DocumentPage({ params: paramsPromise }: PageProps)
             </section>
           )}
 
+          {document.slug === 'crypto-cards' && (
+            <div className="mt-8 rounded-lg border border-border bg-card p-4">
+              <Link href="/cards/find/" className="inline-flex items-center gap-2 font-medium text-primary hover:underline">
+                Crypto Card Finder: rank cards by estimated yearly value
+              </Link>
+            </div>
+          )}
+
           {/* Merchant feed: only hardware wallets have one */}
           {document.slug === 'hardware-wallets' && (
             <details className="md-section mt-8 rounded-lg border border-border bg-card/50 overflow-hidden" id="merchant-feed">
