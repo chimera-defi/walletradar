@@ -5,19 +5,19 @@
 > **Source of truth note:** Current `Score` values are generated from the visible columns in [CRYPTO_CARDS.md](./CRYPTO_CARDS.md); trust the main comparison table for current rankings.
 
 <!-- GENERATED_CARDS_SNAPSHOT_START -->
-> **Current generated snapshot:** Ethena Pay (86, AVAX-cashback spend card (47 listed jurisdictions plus 31 US states; EU coming soon); US card terms allow up to 3% FX and up to 3% cross-border; rate falls by monthly-spend band, 🟢), Wirex Card (86, Wirex One card (official FAQ: "What is the Wirex Card?"); 0.5-8% USD cashback by portfolio-size + WPAY membership tier; no annual/monthly fee or subscription; 0% FX in 150+ countries; Visa/Mastercard virtual/physical and Visa Signature Metal; legacy Wirex app discontinued 2026-10-29 in most markets outside UK/El Salvador (status.wirexapp.com), 🟢), OKX Card (84, OKX Pay EU users, 🟢), and Bleap (83, MPC self-custodial wallet, Mastercard (custody labelled CeFi: issuing bank and card funding path not stated); rates above 1% apply to listed categories only, 🟢). Regenerated from [CRYPTO_CARDS.md](./CRYPTO_CARDS.md) by `scripts/sync_table_scores.js` using methodology `2026-04-visible-columns-v3`.
+> **Current generated snapshot:** Ethena Pay (86, AVAX-cashback spend card (47 listed jurisdictions plus 31 US states); Standard 4% up to $2,500/mo then 1% to $4,000 then 0%; Pro 4.5% up to $8,000/mo; VIP 5% up to $20,000/mo; no cashback cap; $0 recurring fee; ~1% Visa FX pass-through, no cross-border fee (pay.ethena.fi/pricing, read 2026-12-27), 🟢), Wirex Card (86, Wirex One card (official FAQ: "What is the Wirex Card?"); 0.5-8% USD cashback by portfolio-size + WPAY membership tier; no annual/monthly fee or subscription; 0% FX in 150+ countries; Visa/Mastercard virtual/physical and Visa Signature Metal; legacy Wirex app discontinued 2026-10-29 in most markets outside UK/El Salvador (status.wirexapp.com); no monthly cashback caps (wirex.one, read 2026-12-27), 🟢), OKX Card (84, OKX Pay EU users; 2-10% USDG cashback by VIP level with monthly caps EUR 50-1,000; top 10% requires VIP 4+ (EUR 1,000/mo cap; USDG-funded purchases only, EUR spend excluded); 0.1% conversion spread (OKX help, read 2026-12-27), 🟢), and Bleap (83, MPC self-custodial wallet, Mastercard (custody labelled CeFi: issuing bank and card funding path not stated); rates above 1% apply to listed categories only, 🟢). Regenerated from [CRYPTO_CARDS.md](./CRYPTO_CARDS.md) by `scripts/sync_table_scores.js` using methodology `2026-04-visible-columns-v3`.
 
 ### Current Top Rows (generated)
 | Rank | Card | Score | Best For | Rec |
 | ---- | ---- | ----- | -------- | --- |
-| 1 | **Ethena Pay** | 86 | AVAX-cashback spend card (47 listed jurisdictions plus 31 US states; EU coming soon); US card terms allow up to 3% FX and up to 3% cross-border; rate falls by monthly-spend band | 🟢 |
-| 2 | **Wirex Card** | 86 | Wirex One card (official FAQ: "What is the Wirex Card?"); 0.5-8% USD cashback by portfolio-size + WPAY membership tier; no annual/monthly fee or subscription; 0% FX in 150+ countries; Visa/Mastercard virtual/physical and Visa Signature Metal; legacy Wirex app discontinued 2026-10-29 in most markets outside UK/El Salvador (status.wirexapp.com) | 🟢 |
-| 3 | **OKX Card** | 84 | OKX Pay EU users | 🟢 |
+| 1 | **Ethena Pay** | 86 | AVAX-cashback spend card (47 listed jurisdictions plus 31 US states); Standard 4% up to $2,500/mo then 1% to $4,000 then 0%; Pro 4.5% up to $8,000/mo; VIP 5% up to $20,000/mo; no cashback cap; $0 recurring fee; ~1% Visa FX pass-through, no cross-border fee (pay.ethena.fi/pricing, read 2026-12-27) | 🟢 |
+| 2 | **Wirex Card** | 86 | Wirex One card (official FAQ: "What is the Wirex Card?"); 0.5-8% USD cashback by portfolio-size + WPAY membership tier; no annual/monthly fee or subscription; 0% FX in 150+ countries; Visa/Mastercard virtual/physical and Visa Signature Metal; legacy Wirex app discontinued 2026-10-29 in most markets outside UK/El Salvador (status.wirexapp.com); no monthly cashback caps (wirex.one, read 2026-12-27) | 🟢 |
+| 3 | **OKX Card** | 84 | OKX Pay EU users; 2-10% USDG cashback by VIP level with monthly caps EUR 50-1,000; top 10% requires VIP 4+ (EUR 1,000/mo cap; USDG-funded purchases only, EUR spend excluded); 0.1% conversion spread (OKX help, read 2026-12-27) | 🟢 |
 | 4 | **Bleap** | 83 | MPC self-custodial wallet, Mastercard (custody labelled CeFi: issuing bank and card funding path not stated); rates above 1% apply to listed categories only | 🟢 |
 | 5 | **Bybit Card** | 79 | $100 ATM free then 2% | 🟢 |
 <!-- GENERATED_CARDS_SNAPSHOT_END -->
 
-**Last Updated:** 2026-12-26. Custody: KAST, 1inch, Jupiter, CryptoSpend/Wayex, CoinJar, Spendly, Bitget Wallet Card, and Nummus Wallet Card are CeFi/card-platform; OKX Card is Exch because OKX Pay holds the balance.
+**Last Updated:** 2026-12-27. Custody: KAST, 1inch, Jupiter, CryptoSpend/Wayex, CoinJar, Spendly, Bitget Wallet Card, and Nummus Wallet Card are CeFi/card-platform; OKX Card is Exch because OKX Pay holds the balance.
 
 ---
 
@@ -264,8 +264,9 @@ The Crypto.com Visa Card is a prepaid debit card with tiered rewards based on CR
 - Prepaid debit card
 
 **Rewards Structure:**
-- 0-4.5% cash back by card tier and CRO stake; 0% base
-- Per-tier rates: TBD
+- 0% Basic (Midnight); Plus (Ruby) 1.5% on the first $750/mo; Pro (Jade/Indigo) 2.5% on the first $1,500/mo; Icy/Rose 3.5% on the first $3,000/mo then 0.5%; Obsidian 4.5% on the first $5,000/mo then 1% ([Rewards & Benefits](https://help.crypto.com/en/articles/2742447-crypto-com-prepaid-visa-card-rewards-benefits), read 2026-12-27; [US fees and limits](https://help.crypto.com/en/articles/5966563-crypto-com-prepaid-visa-card-fees-and-limits-united-states), read 2026-12-27)
+- Rewards require a 12-month CRO lockup/stake or a Level Up subscription; cardholders who do not participate in Level Up are not eligible; monthly caps reset at 00:00 UTC on the first day of the month.
+- Per-tier rates: now listed above; excluded merchant categories apply.
 
 **Additional Perks (Higher Tiers):**
 - Netflix/Spotify rebates
@@ -275,7 +276,8 @@ The Crypto.com Visa Card is a prepaid debit card with tiered rewards based on CR
 
 **Fees:**
 - Annual Fee: $0
-- Foreign Transaction Fee: 0-3%
+- Foreign Transaction Fee: 3% on non-USD purchases and ATM withdrawals for Midnight, Ruby, Jade and Indigo; 0% for Rose, Icy and Obsidian ([US fees and limits](https://help.crypto.com/en/articles/5966563-crypto-com-prepaid-visa-card-fees-and-limits-united-states), read 2026-12-27)
+- ATM: 2% above the monthly free limit; inactivity $5.95/month after 12 months (from 2026-09-01); Midnight physical issuance $4.99, Ruby $29.99 unless waived ([US fees and limits](https://help.crypto.com/en/articles/5966563-crypto-com-prepaid-visa-card-fees-and-limits-united-states), read 2026-12-27)
 - Staking Lock: 12 months (US, for staking tiers)
 
 **Requirements:**
@@ -437,7 +439,7 @@ The Binance Card is a debit card linked to your Binance account. It pays cashbac
 - Apple Pay and Google Pay, 50% subscription rebates capped at the standard plan price
 
 **Rewards Structure:**
-- 0.5%-8% cashback in USD depending on membership tier; every eligible purchase earns between 0.5% and 8%, credited to the Rewards Balance on transaction clearance and redeemable (wirex.one card FAQ, 2026-12-22). Older "Cryptoback" in WXT and paid subscription tiers are superseded.
+- 0.5%-8% cashback in USD depending on membership tier; every eligible purchase earns between 0.5% and 8%, credited to the Rewards Balance on transaction clearance and redeemable (wirex.one card FAQ, 2026-12-22; wirex.one read 2026-12-27 says no monthly cashback caps). Older "Cryptoback" in WXT and paid subscription tiers are superseded.
 - Subscription rebates: 50% refunded in USD monthly for eligible subscriptions (Uber One, ChatGPT Plus, Claude Pro, Perplexity Pro, Whoop, Bloomberg, Financial Times), capped at the standard plan price and tier-gated.
 
 **Fees:**
@@ -764,11 +766,21 @@ The separate USD program is a custodial prepaid Visa issued by Lead Bank with Br
 
 ---
 
+### Ethena Pay
+
+**Website:** [pay.ethena.fi](https://pay.ethena.fi); [Pricing](https://pay.ethena.fi/pricing); [Card Terms](https://pay.ethena.fi/card-terms) (read 2026-12-27)
+
+Ethena Pay is a self-custody spend-path credit card issued by Third National with Rain as program manager; collateral stays in the user's wallet but the issuer holds a security interest and can liquidate it. Rewards are paid in AVAX by user tier and progressive calendar-month spend bands: Standard 4% on $0-$2,500 then 1% to $4,000 then 0%; Pro 4.5% on $0-$8,000, 2% to $10,000, 1% to $12,000, 0.5% after; VIP 5% on $0-$20,000, 2% to $30,000, 1% to $40,000, 0.5% after. The pricing page states there is no separate monthly, annual or lifetime cashback cap; purchases under $1 earn nothing and categories such as cash advances, ATM withdrawals, crypto/stablecoin/NFT/securities purchases, gambling and government payments are excluded.
+
+Fees: no recurring account or card fee, free virtual issuance and replacement. Non-USD purchases pass through Visa's conversion fee at cost, typically around 1%, with no issuer markup and no cross-border fee; USD purchases have no conversion cost. ATM withdrawal costs $1.00 plus 0.65% of the amount where available. [Pricing](https://pay.ethena.fi/pricing) (effective 2026-09-01, read 2026-12-27) · [Card Terms](https://pay.ethena.fi/card-terms) (effective 2026-06-01, read 2026-12-27).
+
+---
+
 ### EtherFi Cash
 
 EtherFi Cash is a self-custody spend-path credit card with business support. Its score is 78 on Core terms, below Ethena Pay and Wirex Card at 86, OKX Card at 84 and Bleap at 83. Eligibility is restricted by jurisdiction; US personal accounts have state limits. [Retail eligibility](https://help.ether.fi/en/articles/758780-in-which-countries-is-the-ether-fi-card-available) · [Business eligibility](https://help.ether.fi/en/articles/909315-in-which-countries-are-business-accounts-available) · [Cash product](https://etherfi.gitbook.io/etherfi/products/cash.md).
 
-Core standard spend earns 3% on the first US$2,000 monthly, 1% on the next $1,000 and 0.5% thereafter. EUR/CHF purchases use US$800 and $1,500 equivalent bands, then 0.1%; one progressive monthly counter applies and merchant currency determines the rate. Cashback is claimable in ETHFI. Business terms differ. Core rates change for new members on 2027-01-08 and existing members on 2027-02-08. [Cashback schedule](https://help.ether.fi/en/articles/262374-how-does-cashback-work).
+Core standard spend earns 3% on the first US$2,000 monthly, 1% on the next $1,000 and 0.5% thereafter. EUR/CHF purchases use US$800 and $1,500 equivalent bands, then 0.1%; one progressive monthly counter applies and merchant currency determines the rate. Cashback is claimable in ETHFI; there is no separate monthly cashback cap, only the spend bands. Business terms differ. Core rates change for new members on 2027-01-08 and existing members on 2027-02-08. [Cashback schedule](https://help.ether.fi/en/articles/262374-how-does-cashback-work) (read 2026-12-27).
 
 Core has no recurring fee. On non-USD purchases Core FX is 1-1.5% under the international cardholder agreement (1% base plus up to 0.5%; US rate not stated); the FX help page lists a 0.5% added fee outside USD/EUR. Core virtual issuance costs $10 per card, including the first, in Argentina, Bangladesh, Bolivia, Colombia, Ecuador, Malaysia, Mexico, Nigeria, Peru, Philippines, South Africa and Thailand. Optional paid upgrades and other tiers have different terms. [Membership](https://help.ether.fi/en/articles/303625-how-do-membership-levels-work) · [FX](https://help.ether.fi/en/articles/304414-what-s-the-foreign-exchange-fx-rate-used-on-cash-transactions) · [Issuance](https://help.ether.fi/en/articles/833743-why-is-there-a-10-fee-for-my-virtual-cash-card).
 
@@ -1140,13 +1152,14 @@ Tuyo Card is a self-custodial Visa prepaid card for spending USDC on the Base bl
 - **Cashback:** 1.5% on every eligible purchase
 
 **Rewards Structure:**
-- 1.5% cashback on every eligible purchase, credited instantly ([Tuyo](https://tuyo.com/card), read 2026-12-24)
+- 1.5% cashback on every eligible purchase, credited instantly; issuer states no reward cap (refunds and declined payments do not earn; euro purchases earn 1.5% of the dollars charged) ([Tuyo](https://tuyo.com/card), read 2026-12-27)
 
 **Fees:**
 - Issuance Fee: $0
-- Monthly Fee: $0
-- USD transactions: $0
-- FX and abroad fees: 1% FX plus 1% abroad, up to 2% combined ([Tuyo](https://tuyo.com/card), read 2026-12-05).
+- Monthly / yearly Fee: $0
+- USD transactions within the US: 0% fee
+- FX and purchases outside the US: 1% FX (non-USD) + 1% outside the US, up to 2% total ([Tuyo](https://tuyo.com/card), read 2026-12-27).
+- Daily spending limit: up to $50,000/day to start, rising to $100,000 then $200,000 as spending grows ([Tuyo](https://tuyo.com/card), read 2026-12-27).
 
 **Requirements:**
 - Tuyo account
@@ -1278,7 +1291,7 @@ Spendly was a service offering instant no-KYC virtual prepaid cards funded with 
 
 ### Avici Money Card
 
-**Website:** [avici.money](https://avici.money) (docs read 2026-12-26)
+**Website:** [avici.money](https://avici.money) (docs read 2026-12-26; fees read 2026-12-27)
 
 **Status:** ✅ Active (3 years operating, turned 3 on Jan 3, 2026)
 
@@ -1305,7 +1318,7 @@ Avici is a self-custodial neobank with a collateral-backed Visa credit card. Use
 - Focus on crypto preservation rather than rewards
 
 **Fees:**
-- Annual Fee: Platinum $0 recurring (one-time $15 virtual / $50 physical); Signature $30 first year then $20/yr (virtual) ([fees](https://docs.avici.money/getting-started/secured-credit-cards/fees-and-limits.md))
+- Annual Fee: Platinum $0 recurring (one-time $15 first virtual card then $10, $50 physical); Signature $30 first year then $20/yr (virtual) or $75 physical then $20/yr from year two ([fees](https://docs.avici.money/getting-started/secured-credit-cards/fees-and-limits.md), read 2026-12-27)
 - FX Fee: 0% forex markup; Visa may charge 0.4-1% cross-border on non-USD transactions ([fees](https://docs.avici.money/getting-started/secured-credit-cards/fees-and-limits.md))
 - ATM withdrawal fees: Apply
 - Penalty fees: Late payment, returned payment, liquidation events
@@ -1419,12 +1432,33 @@ Mastercard debit card on an MPC wallet. Issuer entity: Bleap SIA (Latvia), MiCA 
 
 ---
 
+### OKX Card
+
+**Website:** [okx.com/card](https://www.okx.com/card); [Cashback FAQ](https://www.okx.com/en-eu/help/okx-card-eea-ongoing-cashback-faq) (updated 2026-12-25, read 2026-12-27); [Card Terms addendum](https://www.okx.com/en-eu/help/eea-regional-addendum-to-pay-wallet-terms)
+
+The OKX Card is an EEA debit card funded from OKX Pay. Ongoing cashback (effective 2026-09-01) ranges from 2% to 10% by VIP level and is paid in USDG only on USDG-funded purchases; EUR-funded spending earns no cashback. Monthly cashback caps are calculated on a calendar-month basis and reset at the start of each month: Non-VIP 2% capped at EUR 50/mo (full at EUR 2,500 spend), VIP 1 4% cap EUR 300 (EUR 7,500), VIP 2 4.5% cap EUR 450 (EUR 10,000), VIP 3 5% cap EUR 1,000 (EUR 20,000), VIP 4+ 10% cap EUR 1,000 (EUR 10,000). The top 10% rate therefore requires VIP 4+, a EUR 1,000/month cashback cap, and USDG-funded purchases. VIP status depends on OKX activity/assets such as account balance and trading volume. Excluded merchant categories (MCC list) do not earn, and refunded purchases claw back cashback.
+
+Fees: the card page states no transaction or FX fees, with a 0.1% market-rate conversion spread when converting crypto to fiat at purchase ([OKX Card](https://www.okx.com/card), read 2026-12-27). Cashback is credited in USDG to the OKX Pay account within 72 hours of settlement. [Cashback FAQ](https://www.okx.com/en-eu/help/okx-card-eea-ongoing-cashback-faq) (read 2026-12-27).
+
+---
+
+### Oobit
+
+**Website:** [oobit.com/crypto-card](https://www.oobit.com/crypto-card); [Fees](https://www.oobit.com/fees); [5X Reward Terms](https://www.oobit.com/legal/5x-reward-terms) (last updated 2026-10-19, read 2026-12-27)
+
+Oobit is a Visa card funded from a connected wallet or stablecoin balance; the card page FAQ says card purchases earn 10% cashback with OOB and 5% with USDT, and the 5X Reward Terms set the caps: stablecoin rewards are 5% of eligible transactions paid in USDT or USDC, capped at a maximum spend of USD 200; token rewards are 10% on eligible transactions paid with OOB tokens, capped at a maximum spend of USD 1,000. ATM withdrawals and transfers are not eligible; points are a separate programme (1,000 points = USD 1). The card page also lists "Do I earn rewards when I spend?" as 10% OOB / 5% USDT.
+
+Fees: no fee to get the card and no monthly card fee. Card payments carry a 1% fee; the card is denominated in USD and payments in other currencies may incur a 0-1.5% conversion fee; ATM withdrawals carry a 2.5% fee ([Fees](https://www.oobit.com/fees), read 2026-12-27). Swap crypto 1.10%. Custody is not stated on the issuer card/fees pages, so the table labels CeFi.
+
+---
+
 ### Kraken Card (Krak)
 
-**Website:** [kraken.com/app/crypto-card](https://www.kraken.com/app/crypto-card); US launch post [blog.kraken.com/product/krak/us-launch](https://blog.kraken.com/product/krak/us-launch); [Krak Debit Card FAQ](https://support.krak.app/articles/krak-card-faqs) and [pricing](https://krak.app/pricing) (read 2026-12-26)
+**Website:** [kraken.com/app/crypto-card](https://www.kraken.com/app/crypto-card); US launch post [blog.kraken.com/product/krak/us-launch](https://blog.kraken.com/product/krak/us-launch); [Krak Debit Card FAQ](https://support.krak.app/articles/krak-card-faqs), [pricing](https://krak.app/pricing) and [US cashback terms](https://krak.app/legal/us-card-cashback-terms) (read 2026-12-27)
 
 - **UK/EEA:** virtual and physical Mastercard debit card for UK and EEA residents, issued by UAB Monavate. Up to 2% back in BTC or local currency (EEA tiers 0.5% from EUR 200, 1% from EUR 1,000, 1.5% from EUR 10,000, 2% from EUR 50,000 average balance; Starter below EUR 200 earns 0%). No annual, monthly, transaction or FX fees; Mastercard rate passed on without markup, with a variable spread when spending crypto.
-- **US:** Visa debit card issued by Lead Bank (Stripe technology), launched 2026-08-18; up to 2% in USD or BTC; "No hidden fees, monthly fees, or annual fees"; FX fee not stated. Support page (support.krak.app/articles/us-krak-card-cashback-overview) lists 0.5% / 1% / 1.5% / 2% at USD 200 / 1,000 / 10,000 / 50,000, but the US cashback terms (krak.app/legal/us-card-cashback-terms) list 1% / 1.5% / 1.75% / 2% at USD 1,000 / 10,000 / 75,000 / 150,000 and say tiers may change. The two Kraken pages conflict; only "up to 2%" is consistent.
+- **US:** Visa debit card issued by Lead Bank (Stripe technology), launched 2026-08-18; up to 2% in USD or BTC; "No hidden fees, monthly fees, or annual fees"; FX fee not stated. US cashback terms (krak.app/legal/us-card-cashback-terms, read 2026-12-27) list Starter below $1,000 0%, Lite $1,000 1%, Pro $10,000 1.5%, Elite $75,000 1.75% and Max $150,000 2% (30-day average assets), with no daily or monthly cashback caps; tiers may change. The support page (support.krak.app/articles/us-krak-card-cashback-overview) lists different thresholds (0.5% / 1% / 1.5% / 2% at USD 200 / 1,000 / 10,000 / 50,000); the two pages conflict above Starter, only "up to 2%" is consistent.
+- **Conversion fees besides FX (all regions):** card crypto spend adds a variable spread to the conversion; separately, an Instant Buy/Sell/Convert order before transfer carries a fixed 1% trading fee plus a spread (Small Balance Conversions below the minimum order size: fixed 3%) ([Krak pricing](https://krak.app/pricing), read 2026-12-27).
 
 ---
 
@@ -1693,10 +1727,10 @@ See the Foreign Fee column in [CRYPTO_CARDS.md](./CRYPTO_CARDS.md) (FX Fee).
 - **Bleap:** card page ([bleap.finance](https://www.bleap.finance/card)).
 - **Bybit Card:** rewards introduction ([bybit.com](https://www.bybit.com/en/help-center/article/Introduction-to-Bybit-Card-Rewards)).
 - **COCA:** card availability, cashback rules and fees ([COCA](https://coca.xyz), [cashback docs](https://docs.coca.xyz/coca/membership-and-rewards/8-cashback.md), [fees and limits](https://help.coca.xyz/support/solutions/articles/205000075586-coca-fees-and-limits)).
-- **Crypto.com Visa:** US card fees and limits ([prepaid card fees](https://help.crypto.com/en/articles/5966563-crypto-com-prepaid-visa-card-fees-and-limits-united-states), [visa card fees](https://help.crypto.com/en/articles/5966563-crypto-com-visa-card-fees-and-limits-united-states)).
+- **Crypto.com Visa:** US fees and limits and rewards/benefits ([fees and limits](https://help.crypto.com/en/articles/5966563-crypto-com-prepaid-visa-card-fees-and-limits-united-states), [rewards and benefits](https://help.crypto.com/en/articles/2742447-crypto-com-prepaid-visa-card-rewards-benefits)).
 - **Cypher Card:** wind-down page, notice of termination and Nium acquisition ([wind-down](https://www.cypherhq.io/wind-down-support/what-is-happening-to-cypher), [notice](https://www.cypherhq.io/notice-of-termination), [Nium](https://www.nium.com/newsroom/nium-acquires-cypher)).
 - **Deblock:** cards and pricing plans ([cards](https://deblock.com/en/cards), [pricing](https://deblock.com/en/pricing-plans)).
-- **Ethena Pay:** card terms and general terms ([card terms](https://pay.ethena.fi/card-terms), [terms](https://pay.ethena.fi/terms)).
+- **Ethena Pay:** pricing, card terms and general terms ([pricing](https://pay.ethena.fi/pricing), [card terms](https://pay.ethena.fi/card-terms), [terms](https://pay.ethena.fi/terms)).
 - **EtherFi Cash:** international cardholder agreement ([international agreement](https://etherfi.gitbook.io/etherfi/legal/ether.fi-legal/ether.fi-cash-cardholder-agreement-inc.-international.md)).
 - **Fold Card:** terms and conditions ([terms](https://foldapp.com/legal/terms-and-conditions)).
 - **Gate Card:** international card page ([Gate Card](https://www.gate.com/card)); 40+ markets report ([crypto.news](https://crypto.news/gate-lets-users-spend-crypto-with-visa-in-40-markets/)).
@@ -1705,7 +1739,7 @@ See the Foreign Fee column in [CRYPTO_CARDS.md](./CRYPTO_CARDS.md) (FX Fee).
 - **Hi Card:** debit card rewards suspension ([help center](https://help.hi.com/en/articles/7992716-membership-benefits-at-hi)).
 - **Jupiter Card:** card docs ([Jupiter docs](https://docs.jup.ag/user-docs/global/spend/jupiter-card)).
 - **Kast:** rewards programme terms ([terms](https://kast.xyz/en/legal/rewards-program-terms-and-conditions)).
-- **Kraken:** card FAQs ([Kraken support](https://support.krak.app/articles/krak-card-faqs)).
+- **Kraken:** card FAQs, pricing and US cashback terms ([Kraken support](https://support.krak.app/articles/krak-card-faqs), [pricing](https://krak.app/pricing), [US terms](https://krak.app/legal/us-card-cashback-terms)).
 - **KuCard:** terms of use ([terms](https://www.kucoin.com/announcement/KuCard-Terms-of-Use)).
 - **Kulipa:** CEO denies insolvency ([The Condia](https://thecondia.com/kulipa-ceo-denies-insolvency/)).
 - **Lava Card:** card page ([lava.xyz/card](https://lava.xyz/card), [www.lava.xyz/card](https://www.lava.xyz/card)).
@@ -1714,8 +1748,8 @@ See the Foreign Fee column in [CRYPTO_CARDS.md](./CRYPTO_CARDS.md) (FX Fee).
 - **MetaMask Card:** card FAQ, Metal card and what-is-MetaMask-Card pages ([card FAQ](https://support.metamask.com/trade/metamask-card/card-faq/), [Metal card](https://support.metamask.com/trade/metamask-card/metal-card/), [what is MetaMask Card](https://support.metamask.com/trade/metamask-card/what-is-metamask-card/)).
 - **MEXC Global Card:** card page, cashback terms, discontinuation notice and APAC report ([MEXC Card](https://www.mexc.com/buy-crypto/mexc-card), [MEXC learn](https://www.mexc.com/learn/article/what-is-the-mexc-global-card-cashback-7-apr-fees-limits-and-how-to-apply/1), [MEXC notice](https://x.com/MEXC/status/2122954741085040696), [cryptonewsz](https://www.cryptonewsz.com/mexc-global-card-service-shut-down/)).
 - **Nummus Wallet Card:** plans ([Nummus Wallet](https://nummuswallet.com/)).
-- **OKX Card:** OKX Pay and Europe explainer ([OKX Pay](https://my.okx.com/pay), [OKX explainer](https://www.okx.com/learn/okx-card-europe-explained)).
-- **Oobit:** card page, fees and rewards ([oobit.com](https://oobit.com), [crypto card](https://www.oobit.com/crypto-card), [fees](https://www.oobit.com/fees)).
+- **OKX Card:** card page, cashback FAQ and card terms addendum ([OKX Card](https://www.okx.com/card), [cashback FAQ](https://www.okx.com/en-eu/help/okx-card-eea-ongoing-cashback-faq), [terms](https://www.okx.com/en-eu/help/eea-regional-addendum-to-pay-wallet-terms)).
+- **Oobit:** card page, fees and 5X reward terms ([crypto card](https://www.oobit.com/crypto-card), [fees](https://www.oobit.com/fees), [5X reward terms](https://www.oobit.com/legal/5x-reward-terms)).
 - **Pionex Card:** fee schedule and card review ([fee schedule](https://help.pionex.com/en/articles/14616381-visa-card-fees-schedule), [Pionex blog](https://www.pionex.com/blog/pionex-card-review/)).
 - **Plasma One:** plans and cashback ([plasma.org compare](https://www.plasma.org/compare), [Plasma Personal](https://www.plasma.org/personal)).
 - **Plutus Card:** migration FAQ, fees, UK terms and plans ([migration FAQ](https://www.plutus.it/blog/plutus-q1-migration-faq), [fees](https://www.plutus.it/fees), [UK terms](https://www.plutus.it/legal/terms-and-conditions/gbp), [plans](https://www.plutus.it/plans)).
