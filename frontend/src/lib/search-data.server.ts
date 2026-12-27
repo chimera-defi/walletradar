@@ -90,6 +90,7 @@ function generateSearchData(): SearchItem[] {
     ['/companies', 'Hardware Wallet Companies', 'Compare manufacturers by average wallet score.'],
     ['/articles', 'Articles', 'Browse guides and product comparisons.'],
     ['/docs', 'Documentation', 'Browse comparison tables, guides and scoring methods.'],
+    ['/cards/find', 'Crypto Card Finder', 'Rank crypto cards by estimated yearly value for your region, spend and foreign-currency share.'],
     ...getCardPairs().map(({ a, b, slug }) => [
       `/compare/${slug}`, `${a.name} vs ${b.name}`, 'Compare crypto card scores, fees, rewards and availability.',
     ]),
