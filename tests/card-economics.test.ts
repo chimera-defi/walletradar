@@ -7,6 +7,7 @@ import {
   parseAnnualFee,
   parseFxFee,
   estimateEarnings,
+  formatCashbackPhrase,
 } from '../frontend/src/lib/card-economics';
 
 const tmpDirs: string[] = [];
@@ -33,6 +34,24 @@ describe('parseCashback', () => {
     ['2% and 3%', null],
   ])('%s', (cell, want) => expect(parseCashback(cell)).toEqual(want));
   it('max handles decimals', () => expect(parseCashbackMax('1-1.5%')).toBe(1.5));
+});
+
+describe('formatCashbackPhrase (#481)', () => {
+  it.each([
+    ['2-10%', '2-10%'],
+    ['0.5-8% USD', '0.5-8% USD'],
+    ['2-10% (tier/VIP level)', '2-10% (tier/VIP level)'],
+    ['Up to 5% (1% base)', 'up to 5% (1% base)'],
+    ['Up to 10%', 'up to 10%'],
+  ])('%s -> %s', (cell, want) => expect(formatCashbackPhrase(cell)).toBe(want));
+  it('never writes "up to" before a real card cashback range', () => {
+    const lines = fs.readFileSync(path.join(__dirname, '..', 'data', 'tables', 'CRYPTO_CARDS.md'), 'utf8').split('\n');
+    for (const line of lines) {
+      if (!line.startsWith('| [')) continue;
+      const cell = line.split('|')[9].trim();
+      expect(formatCashbackPhrase(cell), cell).not.toMatch(/^up to\s+[\d.]+%?\s*[-\/]\s*[\d.]+%/i);
+    }
+  });
 });
 
 describe('parseAnnualFee', () => {

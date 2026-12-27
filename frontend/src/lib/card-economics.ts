@@ -22,6 +22,13 @@ interface CashbackRate {
 const clean = (cell: string) => cell.replace(/~~/g, '').replace(/,/g, '').trim();
 const NUM = /\d+(?:\.\d+)?/g;
 
+/** Cashback phrase for product page copy; a range or tier list already states its ceiling, so no "up to". */
+export function formatCashbackPhrase(cell: string): string {
+  const cashback = cell.replace(/^up to\s+/i, '');
+  const upTo = /^[\d.]+%?\s*[-\/]\s*[\d.]+%/.test(cashback) ? '' : 'up to ';
+  return `${upTo}${cashback}`;
+}
+
 /** Largest percentage in a cashback cell (1-1.5% -> 1.5, Up to 20% (1% base) -> 20). Null if none. */
 export function parseCashbackMax(cell: string): number | null {
   // A cell that mentions a one-time welcome or new-customer offer is unknown, never a sortable recurring maximum.

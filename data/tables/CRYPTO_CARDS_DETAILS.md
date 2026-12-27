@@ -5,13 +5,13 @@
 > **Source of truth note:** Current `Score` values are generated from the visible columns in [CRYPTO_CARDS.md](./CRYPTO_CARDS.md); trust the main comparison table for current rankings.
 
 <!-- GENERATED_CARDS_SNAPSHOT_START -->
-> **Current generated snapshot:** Ethena Pay (86, Tiered AVAX cashback; US card terms allow up to 3% FX + 3% cross-border, 🟢), Wirex Card (86, Wirex One card (official FAQ: "What is the Wirex Card?"); 0.5-8% USD cashback by portfolio-size + WPAY membership tier; no annual/monthly fee or subscription; 0% FX in 150+ countries; Visa/Mastercard virtual/physical and Visa Signature Metal; legacy Wirex app discontinued 2026-10-29 in most markets outside UK/El Salvador (status.wirexapp.com), 🟢), OKX Card (84, OKX Pay EU users; higher rates need VIP tiers and USDG-funded spend, 🟢), and Bleap (83, MPC self-custodial wallet, Mastercard (custody labelled CeFi: issuing bank and card funding path not stated); rates above 1% apply to listed categories only, 🟢). Regenerated from [CRYPTO_CARDS.md](./CRYPTO_CARDS.md) by `scripts/sync_table_scores.js` using methodology `2026-04-visible-columns-v3`.
+> **Current generated snapshot:** Ethena Pay (86, Tiered AVAX cashback; US card terms allow up to 3% FX + 3% cross-border, 🟢), Wirex Card (86, Wirex One card; tiered USD cashback, 🟢), OKX Card (84, OKX Pay EU users; higher rates need VIP tiers and USDG-funded spend, 🟢), and Bleap (83, MPC self-custodial wallet, Mastercard (custody labelled CeFi: issuing bank and card funding path not stated); rates above 1% apply to listed categories only, 🟢). Regenerated from [CRYPTO_CARDS.md](./CRYPTO_CARDS.md) by `scripts/sync_table_scores.js` using methodology `2026-04-visible-columns-v3`.
 
 ### Current Top Rows (generated)
 | Rank | Card | Score | Best For | Rec |
 | ---- | ---- | ----- | -------- | --- |
 | 1 | **Ethena Pay** | 86 | Tiered AVAX cashback; US card terms allow up to 3% FX + 3% cross-border | 🟢 |
-| 2 | **Wirex Card** | 86 | Wirex One card (official FAQ: "What is the Wirex Card?"); 0.5-8% USD cashback by portfolio-size + WPAY membership tier; no annual/monthly fee or subscription; 0% FX in 150+ countries; Visa/Mastercard virtual/physical and Visa Signature Metal; legacy Wirex app discontinued 2026-10-29 in most markets outside UK/El Salvador (status.wirexapp.com) | 🟢 |
+| 2 | **Wirex Card** | 86 | Wirex One card; tiered USD cashback | 🟢 |
 | 3 | **OKX Card** | 84 | OKX Pay EU users; higher rates need VIP tiers and USDG-funded spend | 🟢 |
 | 4 | **Bleap** | 83 | MPC self-custodial wallet, Mastercard (custody labelled CeFi: issuing bank and card funding path not stated); rates above 1% apply to listed categories only | 🟢 |
 | 5 | **Bybit Card** | 79 | $100 ATM free then 2% | 🟢 |
@@ -421,6 +421,25 @@ The Binance Card is a debit card linked to your Binance account. It pays cashbac
 - Availability varies by region
 - Requires Binance account
 - Debit card (no credit building)
+
+---
+
+### Bybit Card
+
+**Website:** [Bybit Card](https://www.bybit.com/en/cards/)
+
+**Overview:** Bybit Card cashback is 2-10% by tier/VIP level on crypto-funded spend only, capped at $5-$600/mo (Bybit help centre rewards introduction). $100 ATM withdrawals free, then 2% fee. Not available to EEA customers.
+
+**Business Support:** ✅ Yes.
+
+**Rewards Structure:**
+- 2-10% cashback by tier/VIP level, crypto-funded spend only, capped at $5-$600/mo
+
+**Fees:**
+- ATM: $100 free, then 2%
+
+**Best For:**
+- $100 ATM free then 2%
 
 ---
 
