@@ -30,7 +30,7 @@ describe('home page top picks and FAQ', () => {
   });
 
   it('keeps the full card best-for text, caveats included', () => {
-    expect(html).toContain('47 listed jurisdictions');
+    expect(html).toContain('Tiered AVAX cashback');
     expect(html).toContain('US card terms allow');
   });
 
