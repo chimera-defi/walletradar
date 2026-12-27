@@ -7,6 +7,7 @@ import { CardFinder } from './CardFinder';
 
 const title = 'Crypto Card Finder';
 const description = 'Pick your region, monthly spend and foreign-currency share to rank crypto cards by estimated yearly value.';
+const ogImageUrl = `${brand.baseUrl}/og-cards-find.png?${brand.ogImageVersion}`;
 
 export const metadata: Metadata = {
   title,
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: `${brand.baseUrl}/og-image.png?${brand.ogImageVersion}`,
+        url: ogImageUrl,
         width: 1200,
         height: 630,
         alt: title,
@@ -31,7 +32,7 @@ export const metadata: Metadata = {
     description,
     creator: brand.twitterHandle,
     site: brand.twitterHandle,
-    images: [`${brand.baseUrl}/og-image.png?${brand.ogImageVersion}`],
+    images: [ogImageUrl],
   },
   alternates: {
     canonical: `${brand.baseUrl}/cards/find/`,
