@@ -17,6 +17,8 @@ import { STALE_AFTER_DAYS } from '@/lib/card-freshness';
 import { getCardPairs } from '@/lib/card-comparisons';
 import { WALLET_METHOD_LINKS } from '@/lib/wallet-links';
 import { buildCompareLinkHref } from '@/lib/compare-link';
+import { ActiveAlternatives } from '@/components/ActiveAlternatives';
+import { getActiveAlternatives, isProductUnavailable } from '@/lib/alternatives';
 import type { CryptoCard, HardwareWallet, QRPayment, Ramp, SoftwareWallet, WalletData } from '@/types/wallets';
 
 const typeLabels: Record<WalletType, string> = {
@@ -279,6 +281,9 @@ export default async function WalletDetailPage({ params: paramsPromise }: { para
       ? nearestWallets.filter((entry) => entry.delta < 10)
       : nearestWallets
   ).slice(0, 3);
+  const alternatives = isProductUnavailable(wallet)
+    ? getActiveAlternatives(params.type, getWalletsByType(params.type), wallet.id)
+    : [];
   const compareHref = buildCompareLinkHref(params.type, [wallet.id, ...relatedWallets.map(({ item }) => item.id)]);
   const totalBreakdownMax = wallet.scoreBreakdown.reduce((sum, entry) => sum + entry.max, 0) || 1;
   const methodologyHref = WALLET_METHOD_LINKS[params.type];
@@ -334,6 +339,8 @@ export default async function WalletDetailPage({ params: paramsPromise }: { para
           </Link>
         </div>
       </div>
+
+      <ActiveAlternatives type={params.type} alternatives={alternatives} />
 
       <section className="mt-10 grid grid-cols-1 lg:grid-cols-[2fr_1fr] gap-8">
         <div>
