@@ -1,4 +1,4 @@
-const IGNORED_PROPS = new Set(['key', 'className', 'href', 'place', 'target', 'rel', 'style', 'aria-hidden']);
+const IGNORED_PROPS = new Set(['key', 'className', 'place', 'target', 'rel', 'style', 'aria-hidden']);
 
 function stableObjectKey(value: Record<string, unknown>): string {
   return Object.keys(value)
@@ -24,7 +24,8 @@ function elementKey(element: ElementLike): string {
       ? props.children.map(displayValueKey).join('|')
       : displayValueKey(props.children);
     const title = props.title !== undefined ? `|t:${displayValueKey(props.title)}` : '';
-    return `e:${childrenKey}${title}`;
+    const href = props.href !== undefined ? `|h:${displayValueKey(props.href)}` : '';
+    return `e:${childrenKey}${title}${href}`;
   }
   const entries = Object.keys(props)
     .filter(key => !IGNORED_PROPS.has(key))
