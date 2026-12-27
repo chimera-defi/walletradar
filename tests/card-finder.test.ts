@@ -1,6 +1,12 @@
 import path from 'path';
 import { describe, expect, it, vi } from 'vitest';
-import { findCards, type FinderRegion } from '../frontend/src/lib/card-finder';
+import {
+  DEFAULT_CARD_FINDER_INPUT,
+  findCards,
+  parseCardFinderParams,
+  serializeCardFinderParams,
+  type FinderRegion,
+} from '../frontend/src/lib/card-finder';
 import type { CryptoCard } from '../frontend/src/types/wallets';
 
 function card(overrides: Partial<CryptoCard>): CryptoCard {
@@ -92,5 +98,26 @@ describe('card finder', () => {
     const values = (r: ReturnType<typeof findCards>) => new Map(r.ranked.map(x => [x.card.id, x.estimate.best]));
     const smallValues = values(us);
     expect(bigger.ranked.some(x => smallValues.get(x.card.id) !== x.estimate.best)).toBe(true);
+  });
+
+  it('parses and serializes finder params as a round trip', () => {
+    const input = { region: 'EU' as FinderRegion, monthlySpend: 2500, foreignSharePct: 35 };
+    const query = serializeCardFinderParams(input);
+    expect(query).toBe('region=EU&spend=2500&foreign=35');
+    expect(parseCardFinderParams(query)).toEqual(input);
+    expect(parseCardFinderParams(new URLSearchParams(query))).toEqual(input);
+    expect(parseCardFinderParams(serializeCardFinderParams(DEFAULT_CARD_FINDER_INPUT))).toEqual(DEFAULT_CARD_FINDER_INPUT);
+  });
+
+  it('falls back to defaults for missing or invalid finder params', () => {
+    expect(parseCardFinderParams('')).toEqual(DEFAULT_CARD_FINDER_INPUT);
+    expect(parseCardFinderParams('region=XX&spend=abc&foreign=-5')).toEqual(DEFAULT_CARD_FINDER_INPUT);
+    expect(parseCardFinderParams('region=US&spend=-1&foreign=101')).toEqual(DEFAULT_CARD_FINDER_INPUT);
+    expect(parseCardFinderParams('region=EU&spend=0&foreign=100')).toEqual({
+      region: 'EU', monthlySpend: 0, foreignSharePct: 100,
+    });
+    expect(parseCardFinderParams('region=eu&spend=Infinity&foreign=20.5')).toEqual({
+      region: 'US', monthlySpend: 1000, foreignSharePct: 20.5,
+    });
   });
 });

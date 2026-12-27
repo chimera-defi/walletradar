@@ -315,34 +315,36 @@ Feature comparison across account types, hardware wallet support, ENS, and brows
 
 ### Account Type Support
 
-| Wallet | Default | EOA | Safe | EIP-4337 | EIP-7702 | MPC | Notes |
-|--------|---------|-----|------|----------|----------|-----|-------|
-| **MetaMask** | EOA | ✅ | ❌ | ❌ | ✅ | ❌ | First major wallet with EIP-7702 |
-| **Rabby** | EOA | ✅ | ✅ | ❌ | ❌ | ❌ | Can connect to existing Safes |
-| **Trust** | EOA | ✅ | ❌ | ❌ | ✅ | ❌ | [7702 support added](https://beincrypto.com/trust-wallet-ethereum-eip7702-support/) |
-| **Safe** | Safe | ❌ | ✅ | ✅ | ❌ | ❌ | Native multi-sig wallet |
-| **Coinbase** | EOA | ✅ | ❌ | ✅ | ❌ | ❌ | Smart wallet option |
-| **Rainbow** | EOA | ✅ | ❌ | ❌ | ❌ | ❌ | Standard EOA |
-| **Ambire** | 7702 | ✅ | ✅ | ✅ | ✅ | ❌ | [Hybrid AA + EIP-7702](https://blog.ambire.com/eip-7702-wallet/); imports and manages existing Safes |
-| **OKX** | EOA | ✅ | ❌ | ❌ | ✅ | ❌ | [7702 support](https://web3.okx.com/help/okx-wallet-to-support-eip-7702) |
-| **Sequence** | 4337 | ❌ | ❌ | ✅ | ❌ | ❌ | Native smart wallet |
-| **Daimo** | 4337 | ❌ | ❌ | ✅ | ❌ | ❌ | Payments-focused |
-| **Phantom** | EOA | ✅ | ❌ | ❌ | ❌ | ❌ | Solana-first |
-| **Enkrypt** | EOA | ✅ | ❌ | ❌ | ❌ | ❌ | Standard EOA |
-| **MEW** | EOA | ✅ | ❌ | ❌ | ❌ | ❌ | Classic Ethereum |
-| **Brave** | EOA | ✅ | ❌ | ❌ | ❌ | ❌ | Standard EOA |
-| **Ledger Live** | EOA | ✅ | ❌ | ❌ | ❌ | ❌ | Hardware companion |
-| **Uniswap** | EOA | ✅ | ❌ | ❌ | ❌ | ❌ | DeFi-focused |
-| **Taho** | EOA | ✅ | ❌ | ❌ | ❌ | ❌ | Community wallet |
-| **Zerion** | EOA | ✅ | ❌ | ❌ | ❌ | ❌ | Portfolio tracker |
-| **Wigwam** | EOA | ✅ | ❌ | ❌ | ❌ | ❌ | EVM-focused |
-| **Argent** | 4337 | ❌ | ❌ | ✅ | ❌ | ❌ | Starknet-focused |
-| **Frame** | EOA | ✅ | ❌ | ❌ | ❌ | ❌ | Desktop-only |
-| **1inch** | EOA | ✅ | ❌ | ❌ | ❌ | ❌ | Mobile-only |
-| **imToken** | EOA | ✅ | ❌ | ❌ | ❌ | ❌ | Standard EOA |
-| **Block** | EOA | ✅ | ❌ | ❌ | ❌ | ❌ | Standard EOA |
+| Wallet | Default | EOA | Safe | EIP-4337 | EIP-7702 | Notes |
+|--------|---------|-----|------|----------|----------|-------|
+| **MetaMask** | EOA | ✅ | ❌ | ❌ | ✅ | First major wallet with EIP-7702 |
+| **Rabby** | EOA | ✅ | ✅ | ❌ | ❌ | Can connect to existing Safes |
+| **Trust** | EOA | ✅ | ❌ | ❌ | ✅ | [7702 support added](https://beincrypto.com/trust-wallet-ethereum-eip7702-support/) |
+| **Safe** | Safe | ❌ | ✅ | ✅ | ❌ | Native multi-sig wallet |
+| **Coinbase** | EOA | ✅ | ❌ | ✅ | ❌ | Smart wallet option |
+| **Rainbow** | EOA | ✅ | ❌ | ❌ | ❌ | Standard EOA |
+| **Ambire** | 7702 | ✅ | ✅ | ✅ | ✅ | [Hybrid AA + EIP-7702](https://blog.ambire.com/eip-7702-wallet/); imports and manages existing Safes |
+| **OKX** | EOA | ✅ | ❌ | ❌ | ✅ | [7702 support](https://web3.okx.com/help/okx-wallet-to-support-eip-7702) |
+| **Sequence** | 4337 | ❌ | ❌ | ✅ | ❌ | Native smart wallet |
+| **Daimo** | 4337 | ❌ | ❌ | ✅ | ❌ | Payments-focused |
+| **Phantom** | EOA | ✅ | ❌ | ❌ | ❌ | Solana-first |
+| **Enkrypt** | EOA | ✅ | ❌ | ❌ | ❌ | Standard EOA |
+| **MEW** | EOA | ✅ | ❌ | ❌ | ❌ | Classic Ethereum |
+| **Brave** | EOA | ✅ | ❌ | ❌ | ❌ | Standard EOA |
+| **Ledger Live** | EOA | ✅ | ❌ | ❌ | ❌ | Hardware companion |
+| **Uniswap** | EOA | ✅ | ❌ | ❌ | ❌ | DeFi-focused |
+| **Taho** | EOA | ✅ | ❌ | ❌ | ❌ | Community wallet |
+| **Zerion** | EOA | ✅ | ❌ | ❌ | ❌ | Portfolio tracker |
+| **Wigwam** | EOA | ✅ | ❌ | ❌ | ❌ | EVM-focused |
+| **Argent** | 4337 | ❌ | ❌ | ✅ | ❌ | Starknet-focused |
+| **Frame** | EOA | ✅ | ❌ | ❌ | ❌ | Desktop-only |
+| **1inch** | EOA | ✅ | ❌ | ❌ | ❌ | Mobile-only |
+| **imToken** | EOA | ✅ | ❌ | ❌ | ❌ | Standard EOA |
+| **Block** | EOA | ✅ | ❌ | ❌ | ❌ | Standard EOA |
 
-**Account Types:** EOA = Standard Externally Owned Account | Safe = Multi-sig | 4337 = Smart Account (EIP-4337) | 7702 = Upgraded EOA (EIP-7702) | MPC = Multi-Party Computation
+None of these wallets offers MPC (multi-party computation) accounts.
+
+**Account Types:** EOA = Standard Externally Owned Account | Safe = Multi-sig | 4337 = Smart Account (EIP-4337) | 7702 = Upgraded EOA (EIP-7702)
 
 #### Hardware Wallet Support
 
@@ -379,34 +381,36 @@ See [Hardware Wallet Comparison](./HARDWARE_WALLETS.md) for detailed hardware wa
 
 ### ENS & Address Resolution
 
-| Wallet | Mainnet ENS | Subdomains | Offchain | L2 ENS | Custom Domains | Notes |
-|--------|-------------|------------|----------|--------|----------------|-------|
-| **MetaMask** | ✅ | ✅ | ✅ | ❌ | ❌ | Full ENS support |
-| **Coinbase** | ✅ | ✅ | ✅ | ❌ | ✅ (cb.id) | Full ENS + cb.id domains |
-| **Rainbow** | ✅ | ✅ | ❌ | ❌ | ❌ | Full ENS support |
-| **Safe** | ✅ | ✅ | ❌ | ❌ | ❌ | Full ENS support |
-| **MEW** | ✅ | ✅ | ❌ | ❌ | ❌ | Full ENS support |
-| **Trust** | ✅ | ❌ | ❌ | ❌ | ❌ | Basic ENS (mainnet only) |
-| **Rabby** | ✅ | ❌ | ❌ | ❌ | ❌ | Basic ENS (plain names in the send screen) |
-| **Enkrypt** | ✅ | ❌ | ❌ | ❌ | ❌ | Basic ENS (mainnet only) |
-| **Ambire** | ✅ | ❌ | ❌ | ❌ | ❌ | Basic ENS (mainnet only) |
-| **Daimo** | ✅ | ❌ | ❌ | ❌ | ❌ | Basic ENS (mainnet only) |
-| **Zerion** | ✅ | ❌ | ❌ | ❌ | ❌ | Basic ENS (mainnet only) |
-| **imToken** | ✅ | ❌ | ❌ | ❌ | ❌ | Basic ENS (mainnet only) |
-| **Phantom** | ❌ | ❌ | ❌ | ❌ | ❌ | No ENS support |
-| **OKX** | ❌ | ❌ | ❌ | ❌ | ❌ | No ENS support |
-| **Sequence** | ❌ | ❌ | ❌ | ❌ | ❌ | No ENS support |
-| **Uniswap** | ✅ | ❌ | ❌ | ❌ | ❌ | Basic ENS; issues uni.eth usernames |
-| **Taho** | ✅ | ❌ | ❌ | ❌ | ❌ | Basic ENS |
-| **Wigwam** | ❌ | ❌ | ❌ | ❌ | ❌ | No ENS support |
-| **Argent** | ❌ | ❌ | ❌ | ❌ | ❌ | No ENS support |
-| **Frame** | ❌ | ❌ | ❌ | ❌ | ❌ | No ENS support |
-| **Brave** | ✅ | ❌ | ✅ | ❌ | ❌ | Basic ENS (ETH sends; offchain lookup asks first by default) |
-| **Ledger Live** | ✅ | ❌ | ❌ | ❌ | ❌ | Basic ENS |
-| **1inch** | ✅ | ❌ | ❌ | ❌ | ❌ | Basic ENS |
-| **Block** | ✅ | ❌ | ❌ | ❌ | ❌ | Basic ENS |
+| Wallet | Mainnet ENS | Subdomains | Offchain | Notes |
+|--------|-------------|------------|----------|-------|
+| **MetaMask** | ✅ | ✅ | ✅ | Full ENS support |
+| **Coinbase** | ✅ | ✅ | ✅ | Full ENS + cb.id domains |
+| **Rainbow** | ✅ | ✅ | ❌ | Full ENS support |
+| **Safe** | ✅ | ✅ | ❌ | Full ENS support |
+| **MEW** | ✅ | ✅ | ❌ | Full ENS support |
+| **Trust** | ✅ | ❌ | ❌ | Basic ENS (mainnet only) |
+| **Rabby** | ✅ | ❌ | ❌ | Basic ENS (plain names in the send screen) |
+| **Enkrypt** | ✅ | ❌ | ❌ | Basic ENS (mainnet only) |
+| **Ambire** | ✅ | ❌ | ❌ | Basic ENS (mainnet only) |
+| **Daimo** | ✅ | ❌ | ❌ | Basic ENS (mainnet only) |
+| **Zerion** | ✅ | ❌ | ❌ | Basic ENS (mainnet only) |
+| **imToken** | ✅ | ❌ | ❌ | Basic ENS (mainnet only) |
+| **Phantom** | ❌ | ❌ | ❌ | No ENS support |
+| **OKX** | ❌ | ❌ | ❌ | No ENS support |
+| **Sequence** | ❌ | ❌ | ❌ | No ENS support |
+| **Uniswap** | ✅ | ❌ | ❌ | Basic ENS; issues uni.eth usernames |
+| **Taho** | ✅ | ❌ | ❌ | Basic ENS |
+| **Wigwam** | ❌ | ❌ | ❌ | No ENS support |
+| **Argent** | ❌ | ❌ | ❌ | No ENS support |
+| **Frame** | ❌ | ❌ | ❌ | No ENS support |
+| **Brave** | ✅ | ❌ | ✅ | Basic ENS (ETH sends; offchain lookup asks first by default) |
+| **Ledger Live** | ✅ | ❌ | ❌ | Basic ENS |
+| **1inch** | ✅ | ❌ | ❌ | Basic ENS |
+| **Block** | ✅ | ❌ | ❌ | Basic ENS |
 
-**ENS Support Levels:** ✅ Full = Mainnet + subdomains + offchain + L2s | ✅ Basic = Mainnet ENS only | ⚠️ Import only = Can import but not send to .eth | ❌ = No ENS support
+None of these wallets resolves L2 ENS names. Only Coinbase resolves custom domains (cb.id).
+
+**ENS Support Levels:** ✅ Full = Mainnet + subdomains + offchain | ✅ Basic = Mainnet ENS only | ⚠️ Import only = Can import but not send to .eth | ❌ = No ENS support
 
 ### Browser Integration
 
@@ -450,28 +454,30 @@ See [Hardware Wallet Comparison](./HARDWARE_WALLETS.md) for detailed hardware wa
 
 Detailed EIP support for developers building dApps:
 
-| Wallet | EIP-712 | EIP-2612 | EIP-4337 | EIP-5792 | EIP-7702 | Typed Data |
-|--------|---------|----------|----------|----------|----------|------------|
-| **MetaMask** | ✅ | ✅ | ⚠️ Snap | ⚠️ Partial | ✅ | ✅ v4 |
-| **Rabby** | ✅ | ✅ | ❌ | ❌ | ❌ | ✅ v4 |
-| **Safe** | ✅ | ✅ | ✅ | ⚠️ Partial | ❌ | ✅ v4 |
-| **Rainbow** | ✅ | ✅ | ❌ | ❌ | ❌ | ✅ v4 |
-| **Coinbase** | ✅ | ✅ | ✅ | ⚠️ Partial | ❌ | ✅ v4 |
-| **Trust** | ✅ | ✅ | ❌ | ❌ | ✅ | ✅ v4 |
-| **Ambire** | ✅ | ✅ | ✅ | ❌ | ✅ | ✅ v4 |
-| **Brave** | ✅ | ✅ | ❌ | ❌ | ❌ | ✅ v4 |
-| **Ledger Live** | ✅ | ✅ | ❌ | ❌ | ❌ | ✅ v4 |
-| **Sequence** | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ v4 |
-| **Uniswap** | ✅ | ✅ | ❌ | ❌ | ❌ | ✅ v4 |
-| **Enkrypt** | ✅ | ✅ | ❌ | ❌ | ❌ | ✅ v4 |
-| **MEW** | ✅ | ✅ | ❌ | ❌ | ❌ | ✅ v4 |
-| **Phantom** | ✅ | ✅ | ❌ | ❌ | ❌ | ✅ v4 |
-| **Daimo** | ✅ | ✅ | ✅ | ❌ | ❌ | ✅ v4 |
-| **Frame** | ✅ | ✅ | ❌ | ❌ | ❌ | ✅ v4 |
-| **OKX** | ✅ | ✅ | ❌ | ⚠️ Partial | ✅ | ✅ v4 |
-| **Zerion** | ✅ | ✅ | ❌ | ❌ | ❌ | ✅ v4 |
-| **Taho** | ✅ | ✅ | ❌ | ❌ | ❌ | ✅ v4 |
-| **Argent** | ✅ | ✅ | ✅ | ⚠️ Partial | ❌ | ✅ v4 |
+| Wallet | EIP-4337 | EIP-5792 | EIP-7702 |
+|--------|----------|----------|----------|
+| **MetaMask** | ⚠️ Snap | ⚠️ Partial | ✅ |
+| **Rabby** | ❌ | ❌ | ❌ |
+| **Safe** | ✅ | ⚠️ Partial | ❌ |
+| **Rainbow** | ❌ | ❌ | ❌ |
+| **Coinbase** | ✅ | ⚠️ Partial | ❌ |
+| **Trust** | ❌ | ❌ | ✅ |
+| **Ambire** | ✅ | ❌ | ✅ |
+| **Brave** | ❌ | ❌ | ❌ |
+| **Ledger Live** | ❌ | ❌ | ❌ |
+| **Sequence** | ✅ | ✅ | ❌ |
+| **Uniswap** | ❌ | ❌ | ❌ |
+| **Enkrypt** | ❌ | ❌ | ❌ |
+| **MEW** | ❌ | ❌ | ❌ |
+| **Phantom** | ❌ | ❌ | ❌ |
+| **Daimo** | ✅ | ❌ | ❌ |
+| **Frame** | ❌ | ❌ | ❌ |
+| **OKX** | ❌ | ⚠️ Partial | ✅ |
+| **Zerion** | ❌ | ❌ | ❌ |
+| **Taho** | ❌ | ❌ | ❌ |
+| **Argent** | ✅ | ⚠️ Partial | ❌ |
+
+Every wallet in this matrix supports EIP-712 typed-data signing. Every one also supports EIP-2612 permit signatures. All of them sign `eth_signTypedData` v4.
 
 **EIP Definitions:**
 - **EIP-712:** Typed structured data hashing and signing (common for permits, orders). Foundational standard for human-readable message signing
@@ -484,7 +490,6 @@ Detailed EIP support for developers building dApps:
 
 **Clear Signing & Safety Features:**
 - **Clear Signing** means the wallet shows structured data in human-readable form when users sign messages or transactions, instead of opaque hexadecimal strings
-- **EIP-712** is the foundational standard for human-readable message signing. All modern wallets support it
 - **EIP-7730** builds on EIP-712 by adding formatting metadata for better display (especially important for hardware wallets like Ledger)
 - **Enhanced clear signing:** Rabby adds domain verification and address highlighting (via EIP-712)
 - **Safety features:** All wallets include phishing protection; Rabby and several others also have transaction simulation (see [Security Features](#security-features-tx-simulation--scam-protection))
@@ -503,8 +508,7 @@ Detailed EIP support for developers building dApps:
 - **Sequence:** ✅ Full support. Native implementation of EIP-5792 `wallet_sendCalls` API
 
 **Developer Notes:**
-- All modern wallets support EIP-712. Use it for permits and orders
-- EIP-2612 (permit) is widely supported. Prefer gasless approvals
+- Use EIP-712 for permits and orders, and prefer gasless approvals (EIP-2612)
 - EIP-4337 requires bundler infrastructure, so it is only relevant for smart wallets
 - EIP-5792 is new (2024). Sequence has full support. MetaMask, Coinbase, OKX, Safe and Argent have partial support. It standardizes `wallet_sendCalls` for atomic batch transactions.
 - EIP-7702 is supported by MetaMask, Ambire, Trust and OKX ([source](https://github.com/fireblocks-labs/awesome-eip-7702#wallets-support-updates))
