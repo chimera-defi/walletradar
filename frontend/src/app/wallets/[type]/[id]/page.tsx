@@ -15,6 +15,7 @@ import { ProductLink } from '@/components/ProductLink';
 import { SponsorSlot } from '@/components/SponsorSlot';
 import { STALE_AFTER_DAYS } from '@/lib/card-freshness';
 import { getCardPairs } from '@/lib/card-comparisons';
+import { formatCashbackPhrase } from '@/lib/card-economics';
 import { WALLET_METHOD_LINKS } from '@/lib/wallet-links';
 import { buildCompareLinkHref } from '@/lib/compare-link';
 import { getRelatedWallets } from '@/lib/related-wallets';
@@ -78,10 +79,7 @@ function getWalletDescription(type: WalletType, wallet: WalletData): string {
   }
   if (type === 'cards') {
     const card = wallet as CryptoCard;
-    const cashback = card.cashBack.replace(/^up to\s+/i, '');
-    // "up to 2-10%" reads wrong: a range or a tier list already states its ceiling.
-    const upTo = /^[\d.]+%?\s*[-\/]\s*[\d.]+%/.test(cashback) ? '' : 'up to ';
-    return `${card.name} scores ${card.score}/100 with ${upTo}${cashback} cashback. ${card.bestFor || 'See coverage, custody model, and business support.'}`;
+    return `${card.name} scores ${card.score}/100 with ${formatCashbackPhrase(card.cashBack)} cashback. ${card.bestFor || 'See coverage, custody model, and business support.'}`;
   }
   if (type === 'qr-payments') {
     const qr = wallet as QRPayment;
