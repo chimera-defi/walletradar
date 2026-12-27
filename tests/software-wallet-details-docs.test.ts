@@ -30,6 +30,16 @@ describe('software wallet details page cleanup', () => {
     expect(verification).toContain('*Last updated: October 17, 2026');
   });
 
+  it('states columns that barely differ as one sentence instead', () => {
+    const headers = details.split('\n').filter((line) => line.startsWith('| Wallet |'));
+    for (const column of ['MPC', 'L2 ENS', 'Custom Domains', 'EIP-712', 'EIP-2612', 'Typed Data']) {
+      expect(headers.filter((line) => line.includes(`| ${column} |`))).toEqual([]);
+    }
+    expect(details).toContain('None of these wallets offers MPC');
+    expect(details).toContain('Only Coinbase resolves custom domains (cb.id).');
+    expect(details).toContain('All of them sign `eth_signTypedData` v4.');
+  });
+
   it('keeps emoji out of headings and updates links to the new anchors', () => {
     const headings = details.split('\n').filter((line) => /^#{1,6}\s/.test(line));
     expect(headings.filter((line) => /\p{Extended_Pictographic}/u.test(line))).toEqual([]);
