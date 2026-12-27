@@ -17,6 +17,7 @@ import { STALE_AFTER_DAYS } from '@/lib/card-freshness';
 import { getCardPairs } from '@/lib/card-comparisons';
 import { WALLET_METHOD_LINKS } from '@/lib/wallet-links';
 import { buildCompareLinkHref } from '@/lib/compare-link';
+import { getRelatedWallets } from '@/lib/related-wallets';
 import { ActiveAlternatives } from '@/components/ActiveAlternatives';
 import { getActiveAlternatives, isProductUnavailable } from '@/lib/alternatives';
 import type { CryptoCard, HardwareWallet, QRPayment, Ramp, SoftwareWallet, WalletData } from '@/types/wallets';
@@ -272,15 +273,7 @@ export default async function WalletDetailPage({ params: paramsPromise }: { para
   const pageUrl = `${brand.baseUrl}/wallets/${params.type}/${params.id}/`;
   const description = optimizeMetaDescription(getWalletDescription(params.type, wallet));
   const highlights = getWalletHighlights(params.type, wallet);
-  const nearestWallets = getWalletsByType(params.type)
-    .filter(item => item.id !== wallet.id)
-    .map((item) => ({ item, delta: Math.abs(item.score - wallet.score) }))
-    .sort((a, b) => a.delta - b.delta || b.item.score - a.item.score);
-  const relatedWallets = (
-    nearestWallets.some((entry) => entry.delta < 10)
-      ? nearestWallets.filter((entry) => entry.delta < 10)
-      : nearestWallets
-  ).slice(0, 3);
+  const relatedWallets = getRelatedWallets(params.type, wallet, getWalletsByType(params.type));
   const alternatives = isProductUnavailable(wallet)
     ? getActiveAlternatives(params.type, getWalletsByType(params.type), wallet.id)
     : [];
