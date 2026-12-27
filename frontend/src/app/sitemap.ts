@@ -4,6 +4,7 @@ import { getAllWalletData } from '@/lib/wallet-data';
 import { getAllArticles } from '@/lib/articles';
 import { getCardPairs } from '@/lib/card-comparisons';
 import { brand } from '@/lib/brand';
+import { normalizeTableDate, tableDate } from '@/lib/table-date';
 
 const baseUrl = brand.baseUrl;
 
@@ -12,15 +13,6 @@ export const dynamic = 'force-static';
 export default function sitemap(): MetadataRoute.Sitemap {
   const documents = getAllDocuments();
   const articles = getAllArticles();
-  const lastModifiedFor = (date: string | undefined) => {
-    if (!date) return undefined;
-    // Table dates are calendar days, independent of the build host's timezone.
-    const parsed = new Date(/^\d{4}-/.test(date) ? date : date + ' UTC');
-    return Number.isNaN(parsed.getTime()) ? undefined : parsed.toISOString().slice(0, 10);
-  };
-  const tableDate = (slug: string) =>
-    lastModifiedFor(documents.find(doc => doc.slug === slug)?.lastUpdated);
-
   // Static pages with high priority
   const staticRoutes: MetadataRoute.Sitemap = [
     {
@@ -62,7 +54,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
     return {
       url: `${baseUrl}/articles/${article.slug}/`,
-      lastModified: lastModifiedFor(article.lastUpdated),
+      lastModified: normalizeTableDate(article.lastUpdated),
       changeFrequency: 'monthly' as const,
       priority,
     };
@@ -78,7 +70,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
     return {
       url: `${baseUrl}/docs/${doc.slug}/`,
-      lastModified: lastModifiedFor(doc.lastUpdated),
+      lastModified: normalizeTableDate(doc.lastUpdated),
       changeFrequency,
       priority: isComparisonTable ? 0.9 : 0.7,
     };
