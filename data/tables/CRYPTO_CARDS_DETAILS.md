@@ -5,13 +5,13 @@
 > **Source of truth note:** Current `Score` values are generated from the visible columns in [CRYPTO_CARDS.md](./CRYPTO_CARDS.md); trust the main comparison table for current rankings.
 
 <!-- GENERATED_CARDS_SNAPSHOT_START -->
-> **Current generated snapshot:** Ethena Pay (86, AVAX-cashback spend card (47 listed jurisdictions plus 31 US states); Standard 4% up to $2,500/mo then 1% to $4,000 then 0%; Pro 4.5% up to $8,000/mo; VIP 5% up to $20,000/mo; no cashback cap; $0 recurring fee; ~1% Visa FX pass-through, no cross-border fee (pay.ethena.fi/pricing, read 2026-12-27), 🟢), Wirex Card (86, Wirex One card (official FAQ: "What is the Wirex Card?"); 0.5-8% USD cashback by portfolio-size + WPAY membership tier; no annual/monthly fee or subscription; 0% FX in 150+ countries; Visa/Mastercard virtual/physical and Visa Signature Metal; legacy Wirex app discontinued 2026-10-29 in most markets outside UK/El Salvador (status.wirexapp.com); no monthly cashback caps (wirex.one, read 2026-12-27), 🟢), OKX Card (84, OKX Pay EU users; 2-10% USDG cashback by VIP level with monthly caps EUR 50-1,000; top 10% requires VIP 4+ (EUR 1,000/mo cap; USDG-funded purchases only, EUR spend excluded); 0.1% conversion spread (OKX help, read 2026-12-27), 🟢), and Bleap (83, MPC self-custodial wallet, Mastercard (custody labelled CeFi: issuing bank and card funding path not stated); rates above 1% apply to listed categories only, 🟢). Regenerated from [CRYPTO_CARDS.md](./CRYPTO_CARDS.md) by `scripts/sync_table_scores.js` using methodology `2026-04-visible-columns-v3`.
+> **Current generated snapshot:** Ethena Pay (86, AVAX-cashback spend card (47 listed jurisdictions plus 31 US states); Standard 4% up to $2,500/mo then 1% to $4,000 then 0%; Pro 4.5% up to $8,000/mo; VIP 5% up to $20,000/mo; no cashback cap; $0 recurring fee; non-US terms: ~1% Visa FX pass-through, no cross-border fee (pay.ethena.fi/pricing); US card terms allow up to 3% FX and up to 3% cross-border (pay.ethena.fi/us-card-terms, updated 2026-12-17, read 2026-12-27), 🟢), Wirex Card (86, Wirex One card (official FAQ: "What is the Wirex Card?"); 0.5-8% USD cashback by portfolio-size + WPAY membership tier; no annual/monthly fee or subscription; 0% FX in 150+ countries; Visa/Mastercard virtual/physical and Visa Signature Metal; legacy Wirex app discontinued 2026-10-29 in most markets outside UK/El Salvador (status.wirexapp.com), 🟢), OKX Card (84, OKX Pay EU users; 2-10% USDG cashback by VIP level with monthly caps EUR 50-1,000; top 10% requires VIP 4+ (EUR 1,000/mo cap; USDG-funded purchases only, EUR spend excluded); 0.1% conversion spread (OKX help, read 2026-12-27), 🟢), and Bleap (83, MPC self-custodial wallet, Mastercard (custody labelled CeFi: issuing bank and card funding path not stated); rates above 1% apply to listed categories only, 🟢). Regenerated from [CRYPTO_CARDS.md](./CRYPTO_CARDS.md) by `scripts/sync_table_scores.js` using methodology `2026-04-visible-columns-v3`.
 
 ### Current Top Rows (generated)
 | Rank | Card | Score | Best For | Rec |
 | ---- | ---- | ----- | -------- | --- |
-| 1 | **Ethena Pay** | 86 | AVAX-cashback spend card (47 listed jurisdictions plus 31 US states); Standard 4% up to $2,500/mo then 1% to $4,000 then 0%; Pro 4.5% up to $8,000/mo; VIP 5% up to $20,000/mo; no cashback cap; $0 recurring fee; ~1% Visa FX pass-through, no cross-border fee (pay.ethena.fi/pricing, read 2026-12-27) | 🟢 |
-| 2 | **Wirex Card** | 86 | Wirex One card (official FAQ: "What is the Wirex Card?"); 0.5-8% USD cashback by portfolio-size + WPAY membership tier; no annual/monthly fee or subscription; 0% FX in 150+ countries; Visa/Mastercard virtual/physical and Visa Signature Metal; legacy Wirex app discontinued 2026-10-29 in most markets outside UK/El Salvador (status.wirexapp.com); no monthly cashback caps (wirex.one, read 2026-12-27) | 🟢 |
+| 1 | **Ethena Pay** | 86 | AVAX-cashback spend card (47 listed jurisdictions plus 31 US states); Standard 4% up to $2,500/mo then 1% to $4,000 then 0%; Pro 4.5% up to $8,000/mo; VIP 5% up to $20,000/mo; no cashback cap; $0 recurring fee; non-US terms: ~1% Visa FX pass-through, no cross-border fee (pay.ethena.fi/pricing); US card terms allow up to 3% FX and up to 3% cross-border (pay.ethena.fi/us-card-terms, updated 2026-12-17, read 2026-12-27) | 🟢 |
+| 2 | **Wirex Card** | 86 | Wirex One card (official FAQ: "What is the Wirex Card?"); 0.5-8% USD cashback by portfolio-size + WPAY membership tier; no annual/monthly fee or subscription; 0% FX in 150+ countries; Visa/Mastercard virtual/physical and Visa Signature Metal; legacy Wirex app discontinued 2026-10-29 in most markets outside UK/El Salvador (status.wirexapp.com) | 🟢 |
 | 3 | **OKX Card** | 84 | OKX Pay EU users; 2-10% USDG cashback by VIP level with monthly caps EUR 50-1,000; top 10% requires VIP 4+ (EUR 1,000/mo cap; USDG-funded purchases only, EUR spend excluded); 0.1% conversion spread (OKX help, read 2026-12-27) | 🟢 |
 | 4 | **Bleap** | 83 | MPC self-custodial wallet, Mastercard (custody labelled CeFi: issuing bank and card funding path not stated); rates above 1% apply to listed categories only | 🟢 |
 | 5 | **Bybit Card** | 79 | $100 ATM free then 2% | 🟢 |
@@ -439,7 +439,7 @@ The Binance Card is a debit card linked to your Binance account. It pays cashbac
 - Apple Pay and Google Pay, 50% subscription rebates capped at the standard plan price
 
 **Rewards Structure:**
-- 0.5%-8% cashback in USD depending on membership tier; every eligible purchase earns between 0.5% and 8%, credited to the Rewards Balance on transaction clearance and redeemable (wirex.one card FAQ, 2026-12-22; wirex.one read 2026-12-27 says no monthly cashback caps). Older "Cryptoback" in WXT and paid subscription tiers are superseded.
+- 0.5%-8% cashback in USD depending on membership tier; every eligible purchase earns between 0.5% and 8%, credited to the Rewards Balance on transaction clearance and redeemable (wirex.one card FAQ, 2026-12-22). Older "Cryptoback" in WXT and paid subscription tiers are superseded.
 - Subscription rebates: 50% refunded in USD monthly for eligible subscriptions (Uber One, ChatGPT Plus, Claude Pro, Perplexity Pro, Whoop, Bloomberg, Financial Times), capped at the standard plan price and tier-gated.
 
 **Fees:**
@@ -772,7 +772,7 @@ The separate USD program is a custodial prepaid Visa issued by Lead Bank with Br
 
 Ethena Pay is a self-custody spend-path credit card issued by Third National with Rain as program manager; collateral stays in the user's wallet but the issuer holds a security interest and can liquidate it. Rewards are paid in AVAX by user tier and progressive calendar-month spend bands: Standard 4% on $0-$2,500 then 1% to $4,000 then 0%; Pro 4.5% on $0-$8,000, 2% to $10,000, 1% to $12,000, 0.5% after; VIP 5% on $0-$20,000, 2% to $30,000, 1% to $40,000, 0.5% after. The pricing page states there is no separate monthly, annual or lifetime cashback cap; purchases under $1 earn nothing and categories such as cash advances, ATM withdrawals, crypto/stablecoin/NFT/securities purchases, gambling and government payments are excluded.
 
-Fees: no recurring account or card fee, free virtual issuance and replacement. Non-USD purchases pass through Visa's conversion fee at cost, typically around 1%, with no issuer markup and no cross-border fee; USD purchases have no conversion cost. ATM withdrawal costs $1.00 plus 0.65% of the amount where available. [Pricing](https://pay.ethena.fi/pricing) (effective 2026-09-01, read 2026-12-27) · [Card Terms](https://pay.ethena.fi/card-terms) (effective 2026-06-01, read 2026-12-27).
+Fees: no recurring account or card fee, free virtual issuance and replacement. The US card terms differ: they allow up to 3.00% foreign exchange fee and up to 3.00% cross-border fee ([US card terms](https://pay.ethena.fi/us-card-terms), updated 2026-12-17, read 2026-12-27). Under the non-US terms, non-USD purchases pass through Visa's conversion fee at cost, typically around 1%, with no issuer markup and no cross-border fee; USD purchases have no conversion cost. ATM withdrawal costs $1.00 plus 0.65% of the amount where available. [Pricing](https://pay.ethena.fi/pricing) (effective 2026-09-01, read 2026-12-27) · [Card Terms](https://pay.ethena.fi/card-terms) (effective 2026-06-01, read 2026-12-27).
 
 ---
 
@@ -1152,7 +1152,7 @@ Tuyo Card is a self-custodial Visa prepaid card for spending USDC on the Base bl
 - **Cashback:** 1.5% on every eligible purchase
 
 **Rewards Structure:**
-- 1.5% cashback on every eligible purchase, credited instantly; issuer states no reward cap (refunds and declined payments do not earn; euro purchases earn 1.5% of the dollars charged) ([Tuyo](https://tuyo.com/card), read 2026-12-27)
+- 1.5% cashback on every eligible purchase, credited instantly (refunds and declined payments do not earn; euro purchases earn 1.5% of the dollars charged) ([Tuyo](https://tuyo.com/card), read 2026-12-27)
 
 **Fees:**
 - Issuance Fee: $0
@@ -1446,8 +1446,7 @@ Fees: the card page states no transaction or FX fees, with a 0.1% market-rate co
 
 **Website:** [oobit.com/crypto-card](https://www.oobit.com/crypto-card); [Fees](https://www.oobit.com/fees); [5X Reward Terms](https://www.oobit.com/legal/5x-reward-terms) (last updated 2026-10-19, read 2026-12-27)
 
-Oobit is a Visa card funded from a connected wallet or stablecoin balance; the card page FAQ says card purchases earn 10% cashback with OOB and 5% with USDT, and the 5X Reward Terms set the caps: stablecoin rewards are 5% of eligible transactions paid in USDT or USDC, capped at a maximum spend of USD 200; token rewards are 10% on eligible transactions paid with OOB tokens, capped at a maximum spend of USD 1,000. ATM withdrawals and transfers are not eligible; points are a separate programme (1,000 points = USD 1). The card page also lists "Do I earn rewards when I spend?" as 10% OOB / 5% USDT.
-
+Oobit is a Visa card funded from a connected wallet or stablecoin balance; the 5X Reward Terms set the rates and caps: stablecoin rewards are 5% of eligible transactions paid in USDT or USDC, capped at a maximum spend of USD 200; token rewards are 10% on eligible transactions paid with OOB tokens, capped at a maximum spend of USD 1,000. ATM withdrawals and transfers are not eligible; points are a separate programme (1,000 points = USD 1).
 Fees: no fee to get the card and no monthly card fee. Card payments carry a 1% fee; the card is denominated in USD and payments in other currencies may incur a 0-1.5% conversion fee; ATM withdrawals carry a 2.5% fee ([Fees](https://www.oobit.com/fees), read 2026-12-27). Swap crypto 1.10%. Custody is not stated on the issuer card/fees pages, so the table labels CeFi.
 
 ---

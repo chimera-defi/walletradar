@@ -172,7 +172,7 @@ describe('real catalog after the 2026-12-11 audit', () => {
       expect(now.score, old.id).toBe(expected?.score ?? old.score);
       // PR #267 pairs MetaMask's annual fee with its matching reward tier; new users now only get the free 1% virtual card.
       // Rows whose short cells omitted documented conditions are uncomputable.
-      const blocked: Record<string, string> = Object.fromEntries(['ethena-pay', 'bleap', 'plasma-one', 'bitget-wallet-card', 'plutus-card', 'binance-card'].map(id => [id, 'Cashback caps or tier requirements are incomplete']));
+      const blocked: Record<string, string> = Object.fromEntries(['ethena-pay', 'bleap', 'plasma-one', 'bitget-wallet-card', 'plutus-card', 'binance-card', 'okx-card'].map(id => [id, 'Cashback caps or tier requirements are incomplete']));
       blocked['lava-card'] = 'Base rate differs for US and non-US users';
       blocked['plutus-card'] = 'Annual fee is TBD or not in USD';
       const est = old.id === 'metamask-card'
