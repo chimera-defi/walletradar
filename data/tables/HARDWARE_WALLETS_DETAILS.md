@@ -19,7 +19,7 @@
 | 5 | **ColdCard Q** | 82 | ✅ Active | 🟢 |
 <!-- GENERATED_HARDWARE_SNAPSHOT_END -->
 
-**Last Updated:** December 26, 2026 | [Scoring Methodology](#scoring-methodology) | [GitHub Activity Data](#github-metrics-firmware-repositories) | [Company Aggregates](#company-aggregates-derived)
+**Last Updated:** December 27, 2026 | [Scoring Methodology](#scoring-methodology) | [GitHub Activity Data](#github-metrics-firmware-repositories) | [Company Aggregates](#company-aggregates-derived)
 
 **Related:** See [Software Wallet Comparison](./SOFTWARE_WALLETS.md) for EVM wallet recommendations and integration details.
 **Companies:** See [Company Aggregates](#company-aggregates-derived) for aggregated scores and wallet counts by manufacturer.
@@ -133,7 +133,7 @@ Frequent updates can indicate instability in a software wallet. Hardware wallet 
 | **Bitcoin Only** | ColdCard Mk5 | 85 | Blockstream Jade Plus (70) | Blockstream Jade (~$67) |
 | **Air-Gapped** | Keystone 3 Pro | 92 | ColdCard Q (82) | SafePal S1 (~$50) |
 | **Best Value** | Trezor Safe 3 | 77 | Blockstream Jade (74) | SafePal S1 (~$50) |
-| **Beginners** | Trezor Safe 5 | 78 | BitBox02 (73, ~€149) | Blockstream Jade (~$67) |
+| **Beginners** | Trezor Safe 5 | 78 | BitBox02 (73, ~$152) | Blockstream Jade (~$67) |
 | **DIY/Self-Build** | SeedSigner | 70 | Specter DIY (68) | Krux (~$30-100, UNVERIFIED) |
 
 ### DIY Signing Devices
