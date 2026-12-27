@@ -25,6 +25,10 @@ function findTablesDir(): string | null {
   return candidates.find((dir) => fs.existsSync(dir)) ?? null;
 }
 
+export function getDiscontinuedNames(type: string): ReadonlySet<string> | undefined {
+  return loadDiscontinuedNames().get(type);
+}
+
 function loadDiscontinuedNames(): Map<string, Set<string>> {
   if (discontinuedByType) return discontinuedByType;
   discontinuedByType = new Map();

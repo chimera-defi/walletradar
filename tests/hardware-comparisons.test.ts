@@ -1,4 +1,5 @@
-import { describe, expect, it } from 'vitest';
+import path from 'node:path';
+import { describe, expect, it, vi } from 'vitest';
 import { selectHardwarePairs } from '../frontend/src/lib/hardware-comparisons';
 import type { HardwareWallet } from '../frontend/src/types/wallets';
 
@@ -20,5 +21,20 @@ describe('hardware comparisons', () => {
   it('ignores inactive wallets even when they score higher', () => {
     const pairs = selectHardwarePairs([wallet('off', 99, 'inactive'), wallet('x', 10), wallet('y', 9)]);
     expect(pairs.map(p => p.slug)).toEqual(['x-vs-y']);
+  });
+  it('ignores wallets the table marks not sold even when still active', () => {
+    const pairs = selectHardwarePairs([wallet('old', 99), wallet('x', 10), wallet('y', 9)], new Set(['old']));
+    expect(pairs.map(p => p.slug)).toEqual(['x-vs-y']);
+  });
+  it('leaves ColdCard Mk4 out of the pairs built from the real table', async () => {
+    const spy = vi.spyOn(process, 'cwd').mockReturnValue(path.resolve(__dirname, '../frontend'));
+    vi.resetModules();
+    const { getHardwarePairs } = await import('../frontend/src/lib/hardware-comparisons');
+    const { parseHardwareWallets } = await import('../frontend/src/lib/wallet-data');
+    expect(parseHardwareWallets().map(w => w.id)).toContain('coldcard-mk4');
+    const pairs = getHardwarePairs();
+    spy.mockRestore();
+    expect(pairs).toHaveLength(6);
+    expect(pairs.map(p => p.slug).join(' ')).not.toContain('coldcard-mk4');
   });
 });
