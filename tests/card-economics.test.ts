@@ -39,6 +39,8 @@ describe('parseCashback', () => {
 describe('formatCashbackPhrase (#481)', () => {
   it.each([
     ['2-10%', '2-10%'],
+    ['2–10%', '2–10%'],
+    ['2—10%', '2—10%'],
     ['0.5-8% USD', '0.5-8% USD'],
     ['2-10% (tier/VIP level)', '2-10% (tier/VIP level)'],
     ['Up to 5% (1% base)', 'up to 5% (1% base)'],
@@ -49,7 +51,7 @@ describe('formatCashbackPhrase (#481)', () => {
     for (const line of lines) {
       if (!line.startsWith('| [')) continue;
       const cell = line.split('|')[9].trim();
-      expect(formatCashbackPhrase(cell), cell).not.toMatch(/^up to\s+[\d.]+%?\s*[-\/]\s*[\d.]+%/i);
+      expect(formatCashbackPhrase(cell), cell).not.toMatch(/^up to\s+[\d.]+%?\s*[-–—\/]\s*[\d.]+%/i);
     }
   });
 });

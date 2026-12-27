@@ -428,7 +428,7 @@ The Binance Card is a debit card linked to your Binance account. It pays cashbac
 
 **Website:** [Bybit Card](https://www.bybit.com/en/cards/)
 
-**Overview:** Bybit Card cashback is 2-10% by tier/VIP level on crypto-funded spend only, capped at $5-$600/mo (Bybit help centre rewards introduction). $100 ATM withdrawals free, then 2% fee. Not available to EEA customers.
+**Overview:** Bybit Card cashback is 2-10% by tier/VIP level on crypto-funded spend only, capped at $5-$600/mo (Bybit help centre rewards introduction). $100 ATM withdrawals free, then 2% fee. This global card is not available to EEA customers; eligible EEA residents can apply for the separate Bybit EU Card through Bybit EU ([Bybit FAQ](https://www.bybit.com/en/help-center/article/FAQ-Changes-to-Bybit-Card-Services-in-the-EEA-CH-region), read 2026-12-27).
 
 **Business Support:** ✅ Yes.
 

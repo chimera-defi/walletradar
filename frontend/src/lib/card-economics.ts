@@ -25,7 +25,7 @@ const NUM = /\d+(?:\.\d+)?/g;
 /** Cashback phrase for product page copy; a range or tier list already states its ceiling, so no "up to". */
 export function formatCashbackPhrase(cell: string): string {
   const cashback = cell.replace(/^up to\s+/i, '');
-  const upTo = /^[\d.]+%?\s*[-\/]\s*[\d.]+%/.test(cashback) ? '' : 'up to ';
+  const upTo = /^[\d.]+%?\s*[-–—\/]\s*[\d.]+%/.test(cashback) ? '' : 'up to ';
   return `${upTo}${cashback}`;
 }
 
