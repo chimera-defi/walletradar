@@ -107,5 +107,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...walletRoutes,
     ...getCardPairs().map(({ slug }) => ({ url: `${baseUrl}/compare/${slug}/`, lastModified: tableDate('crypto-cards'), changeFrequency: 'weekly' as const, priority: 0.8 })),
     { url: `${baseUrl}/cards/find/`, lastModified: tableDate('crypto-cards'), changeFrequency: 'weekly' as const, priority: 0.7 },
+    { url: `${baseUrl}/find/`, changeFrequency: 'weekly' as const, priority: 0.8 },
   ];
 }

@@ -275,13 +275,21 @@ export default function HomePage() {
             <p className="text-lg text-muted-foreground max-w-xl speakable-summary">
               {brand.displayName} compares wallets, cards, ramps, perp DEXes, lenders, prediction markets, launchpads and QR payments. The sources are linked.
             </p>
-            <Link
-              href="/explore"
-              className="group inline-flex items-center gap-3 border border-primary text-primary hover:bg-muted font-medium px-5 py-3 rounded-lg transition-colors"
-            >
-              Start Comparison
-              <ArrowRight className="h-4 w-4 motion-safe:transition-transform motion-safe:group-hover:translate-x-1" />
-            </Link>
+            <div className="flex flex-wrap gap-3">
+              <Link
+                href="/explore"
+                className="group inline-flex items-center gap-3 border border-primary text-primary hover:bg-muted font-medium px-5 py-3 rounded-lg transition-colors"
+              >
+                Start Comparison
+                <ArrowRight className="h-4 w-4 motion-safe:transition-transform motion-safe:group-hover:translate-x-1" />
+              </Link>
+              <Link
+                href="/find"
+                className="inline-flex items-center gap-2 border border-border text-foreground hover:text-primary hover:border-primary font-medium px-5 py-3 rounded-lg transition-colors"
+              >
+                Find My Wallet
+              </Link>
+            </div>
             <dl className="grid w-full grid-cols-3 gap-4 pt-5 mt-2 border-t border-border">
               {[
                 ['Wallets, Cards & Ramps', allTracked.length],
