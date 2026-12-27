@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import { parseCryptoCards } from '@/lib/wallet-data';
 import { brand, withBrand } from '@/lib/brand';
@@ -56,7 +57,9 @@ export default function CardFinderPage() {
         <h1 className="mb-2 text-3xl font-bold text-foreground">{title}</h1>
         <p className="text-muted-foreground">{description}</p>
       </div>
-      <CardFinder cards={cards} />
+      <Suspense fallback={<p className="text-sm text-muted-foreground" role="status">Loading card finder...</p>}>
+        <CardFinder cards={cards} />
+      </Suspense>
     </div>
   );
 }

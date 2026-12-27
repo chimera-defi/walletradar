@@ -4,6 +4,7 @@ Status changes, recommendation changes, data corrections and docs changes. Newes
 
 ## 2026-12-26
 
+- **Software wallet details: six columns became sentences.** MPC, L2 ENS, Custom Domains, EIP-712, EIP-2612 and Typed Data said the same thing for every wallet (Coinbase's cb.id is the one exception). No wallet value or score changed.
 - **Affiliate disclosure on card comparison pages.** A paid link in a comparison page's Sources line now shows the commission notice under it. No paid link is on yet.
 
 ## 2026-12-25
