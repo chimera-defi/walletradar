@@ -41,14 +41,14 @@ const COLORS = {
   border: '#334155',
 };
 
-function createGradientCanvas(stops) {
+function createGradientCanvas(stops, mark) {
   const canvas = createCanvas(WIDTH, HEIGHT);
   const ctx = canvas.getContext('2d');
   const gradient = ctx.createLinearGradient(0, 0, WIDTH, HEIGHT);
   stops.forEach(([offset, color]) => gradient.addColorStop(offset, color));
   ctx.fillStyle = gradient;
   ctx.fillRect(0, 0, WIDTH, HEIGHT);
-  drawBranding(ctx);
+  drawBranding(ctx, mark);
   return { canvas, ctx };
 }
 
@@ -165,11 +165,11 @@ function roundRect(ctx, x, y, width, height, radius) {
 /**
  * Draw the Wallet Radar logo/branding
  */
-function drawBranding(ctx) {
+function drawBranding(ctx, mark = '📡 ') {
   // Logo area (left side)
   ctx.fillStyle = COLORS.text;
   ctx.font = 'bold 36px Arial, sans-serif';
-  ctx.fillText(`📡 ${BRAND_NAME}`, 50, 55);
+  ctx.fillText(`${mark}${BRAND_NAME}`, 50, 55);
   
   // Tagline
   ctx.fillStyle = COLORS.textMuted;
@@ -765,7 +765,7 @@ function generatePredictionMarketsImage() {
  * Generate Find My Wallet page OG Image
  */
 function generateFindImage() {
-  const { canvas, ctx } = createGradientCanvas([[0, '#0f172a'], [1, '#1e3a5f']]);
+  const { canvas, ctx } = createGradientCanvas([[0, '#0f172a'], [1, '#1e3a5f']], '');
 
   ctx.fillStyle = COLORS.text;
   ctx.font = 'bold 48px Arial, sans-serif';
@@ -820,7 +820,7 @@ function generateFindImage() {
  * Generate Crypto Card Finder page OG Image
  */
 function generateCardsFindImage() {
-  const { canvas, ctx } = createGradientCanvas([[0, '#0f172a'], [1, '#312e81']]);
+  const { canvas, ctx } = createGradientCanvas([[0, '#0f172a'], [1, '#312e81']], '');
 
   ctx.fillStyle = COLORS.text;
   ctx.font = 'bold 48px Arial, sans-serif';
@@ -876,6 +876,12 @@ async function main() {
     const articleDir = path.join(OUTPUT_DIR, 'og', 'articles');
     fs.mkdirSync(articleDir, { recursive: true });
     saveCanvas(generateHowItWorksImage(), 'og/articles/how-wallet-radar-works.png');
+    return;
+  }
+
+  if (process.argv.includes('--only=finders')) {
+    saveCanvas(generateFindImage(), 'og-find.png');
+    saveCanvas(generateCardsFindImage(), 'og-cards-find.png');
     return;
   }
 
