@@ -70,19 +70,6 @@
       <g:product_type>Hardware Wallet</g:product_type>
     </item>
     <item>
-      <g:id>hardware-bitkey</g:id>
-      <g:title>Bitkey</g:title>
-      <g:description>Bitkey - Hardware Wallet listed on Wallet Radar.</g:description>
-      <g:link>https://walletradar.org/wallets/hardware/bitkey/</g:link>
-      <g:image_link>https://walletradar.org/og-hardware-wallets-table.png</g:image_link>
-      <g:availability>in stock</g:availability>
-      <g:condition>new</g:condition>
-      <g:price>230 EUR</g:price>
-      <g:brand>Bitkey</g:brand>
-      <g:google_product_category>Electronics</g:google_product_category>
-      <g:product_type>Hardware Wallet</g:product_type>
-    </item>
-    <item>
       <g:id>hardware-ledger-nano-gen5</g:id>
       <g:title>Ledger Nano Gen5</g:title>
       <g:description>Ledger Nano Gen5 - Hardware Wallet listed on Wallet Radar.</g:description>
@@ -105,6 +92,19 @@
       <g:condition>new</g:condition>
       <g:price>249 USD</g:price>
       <g:brand>Ledger</g:brand>
+      <g:google_product_category>Electronics</g:google_product_category>
+      <g:product_type>Hardware Wallet</g:product_type>
+    </item>
+    <item>
+      <g:id>hardware-bitkey</g:id>
+      <g:title>Bitkey</g:title>
+      <g:description>Bitkey - Hardware Wallet listed on Wallet Radar.</g:description>
+      <g:link>https://walletradar.org/wallets/hardware/bitkey/</g:link>
+      <g:image_link>https://walletradar.org/og-hardware-wallets-table.png</g:image_link>
+      <g:availability>in stock</g:availability>
+      <g:condition>new</g:condition>
+      <g:price>230 EUR</g:price>
+      <g:brand>Bitkey</g:brand>
       <g:google_product_category>Electronics</g:google_product_category>
       <g:product_type>Hardware Wallet</g:product_type>
     </item>
