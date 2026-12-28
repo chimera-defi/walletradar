@@ -270,7 +270,7 @@ function validateAll(data, now, history = {}) {
     }
     const missing = [];
     const parts = names.map((n) => {
-      const venue = data.venues.find((v) => v.venue === n);
+      const venue = data.venues.find((v) => v && v.venue === n);
       const metric = venue && venue[a.key];
       if (!metric || !finiteNonNegative(metric.value)) { missing.push(n); return 0; }
       return metric.value;

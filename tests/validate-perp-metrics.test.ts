@@ -188,6 +188,11 @@ describe('validate_perp_metrics', () => {
     const table = '| Name | Open Interest | 24h Volume |\n|---|---|---|\n| X | ~$72M | ~$100M |';
     expect(v.checkTable(table, data, results).filter((e: string) => /malformed venue entry/.test(e)).length).toBe(2);
   });
+  it('checks aggregates without crashing when a malformed venue record precedes the constituent', () => {
+    const data = { venues: [null, rec()], aggregates: [{ name: 'all', key: 'open_interest', total: 100e6, venues: ['X'] }] } as any;
+    expect(() => v.validateAll(data, NOW)).not.toThrow();
+    expect(v.validateAll(data, NOW).aggregateIssues.join()).toMatch(/FAIL all open_interest: total/);
+  });
   it('namespaces: a venue name may appear only once', () => {
     const a = rec({ venue: 'Dup', namespace: { platform: 'a', namespace: '', parent: null } });
     const b = rec({ venue: 'Dup', namespace: { platform: 'b', namespace: '', parent: null } });
