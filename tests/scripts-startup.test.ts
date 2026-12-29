@@ -45,6 +45,7 @@ const JS_CASES: Record<string, Run> = {
   'refresh_perp_metrics.js': { cmd: 'node', args: ['scripts/refresh_perp_metrics.js', '--from-json', '--dry'] },
   'refresh_prediction_metrics.js': { cmd: 'node', args: ['scripts/refresh_prediction_metrics.js', '--from-json', '--dry'] },
   'sync_table_scores.js': { cmd: 'node', args: ['scripts/sync_table_scores.js'], allowed: [0, 1] },
+  'tier_drift.js': { cmd: 'node', args: ['scripts/tier_drift.js', '--dry-run'] },
   'validate_perp_metrics.js': { cmd: 'node', args: ['scripts/validate_perp_metrics.js'], allowed: [0, 1] },
   'verify-crypto-cards.js': { cmd: 'node', args: ['scripts/verify-crypto-cards.js', '--help'] },
 };
