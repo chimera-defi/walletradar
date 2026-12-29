@@ -322,7 +322,7 @@ The scoring system evaluates QR payment providers across multiple dimensions:
 ## Sources
 
 - BitPay: fees and daily fiat settlement ([pricing](https://bitpay.com/pricing/)).
-- Binance Pay: [fees FAQ](https://www.binance.com/en/support/faq/binance-pay-fees-6ff1944867e54b9a9576bce3109c7f7a) (HTTP 202 empty body on 2026-12-29); [Product Disclosure Statement](https://bin.bnbstatic.com/static/cms/cg08ou2ak0tn7mcplvfg/file/eaef6fc1cdc12e57ab07d42942de96950f911fffd5ee40c5ecb64c7f4f536794.pdf) (merchant MDR variable per agreement; payouts 0.80% capped at USD 5).
+- Binance Pay: [API docs](https://developers.binance.com/docs/binance-pay/introduction) (no fee figure; redirects to an HTTP 202 empty page on 2026-12-29); [fees FAQ](https://www.binance.com/en/support/faq/binance-pay-fees-6ff1944867e54b9a9576bce3109c7f7a) (HTTP 202 empty body on 2026-12-29); [Product Disclosure Statement](https://bin.bnbstatic.com/static/cms/cg08ou2ak0tn7mcplvfg/file/eaef6fc1cdc12e57ab07d42942de96950f911fffd5ee40c5ecb64c7f4f536794.pdf) (merchant MDR variable per agreement; payouts 0.80% capped at USD 5).
 
 ---
 
