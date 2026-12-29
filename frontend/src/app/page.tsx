@@ -12,6 +12,7 @@ import { ScoreBreakdownBar, getScoreBreakdownShortLabel } from '@/components/Sco
 import { aboutBrandLabel, brand, withBrand } from '@/lib/brand';
 import { serializeJsonLd } from '@/lib/seo';
 import { getWalletDetailHref } from '@/lib/wallet-links';
+import { getDiscontinuedNames, isInactiveOrDiscontinued } from '@/lib/related-wallets';
 import type { WalletData } from '@/types/wallets';
 
 const baseUrl = brand.baseUrl;
@@ -220,6 +221,21 @@ export default function HomePage() {
   ].filter((pick): pick is Exclude<typeof pick, undefined> => Boolean(pick));
 
   // ItemList schema for Top Picks
+  const pickOffer = (() => {
+    if (!topHardware) return undefined;
+    if (typeof topHardware.priceText === 'string' && topHardware.priceText.includes('‡')) return undefined;
+    const price = topHardware.price ?? topHardware.priceEur;
+    if (!price) return undefined;
+    const offer: Record<string, unknown> = {
+      '@type': 'Offer',
+      price: price.toString(),
+      priceCurrency: topHardware.price === undefined && topHardware.priceEur !== undefined ? 'EUR' : 'USD',
+    };
+    const unavailable = isInactiveOrDiscontinued(topHardware, getDiscontinuedNames('hardware'));
+    if (unavailable) offer.availability = 'https://schema.org/OutOfStock';
+    else if (topHardware.active === 'active' || topHardware.active === 'slow') offer.availability = 'https://schema.org/InStock';
+    return offer as object;
+  })();
   const topPicksSchema = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
@@ -229,13 +245,14 @@ export default function HomePage() {
       '@type': 'ListItem',
       position: index + 1,
       item: {
-        '@type': pick.category === 'Software' ? 'SoftwareApplication' : 'Product',
+        '@type': pick.category === 'Software' ? 'SoftwareApplication' : pick.category === 'Hardware' && pickOffer ? 'Product' : 'Thing',
         name: pick.name,
         category: pick.category,
         applicationCategory: pick.category === 'Software' ? 'FinanceApplication' : undefined,
         operatingSystem: pick.category === 'Software' ? 'Web, Desktop, Mobile' : undefined,
         url: `${baseUrl}${pick.href}/`,
         description: `Score ${pick.score}: ${pick.summary}.`,
+        ...(pick.category === 'Hardware' && pickOffer ? { offers: pickOffer } : {}),
       },
     })),
   };
