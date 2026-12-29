@@ -26,7 +26,7 @@ The DeFi rows are the largest lending protocols by amount borrowed in [DefiLlama
 | [**Figure**](https://www.figure.com/crypto-backed-loan/) | ✅ (most states) | Lender | US | BTC, ETH, SOL | Cash or crypto | Fixed | Up to 75% at start | Qualified custodian, not rehypothecated | None |
 | [**Kraken Borrow**](https://www.kraken.com/app/borrow) | ✅ (48 states; not New York or Maine) | Exchange loan | Kraken | BTC, ETH and other assets held on Kraken | USD buying power to buy crypto | Variable | Up to 3× eligible collateral value; asset-specific weightings | Kraken | None |
 | [**Ledn**](https://ledn.io/bitcoin-backed-loans) | ✅ (some states) | Lender | Depends on country, state or province | BTC | USD, USDC, USDT or local currency | Fixed for the loan term | Typically 50% at start, liquidation at 80% | Ledn or partners ¶ | None |
-| [**Nexo**](https://nexo.com/borrow) | ? | Lender | Not in some jurisdictions | 100+ assets | Cash in several currencies to a bank account, or USDT/USDC | ? | BTC and ETH 50% max; USDT and USDC 90% | Nexo (your Nexo account) | NEXO |
+| [**Nexo**](https://nexo.com/borrow) | ✅ (US page; Bakkt partnership) | Lender | Not in some jurisdictions | 100+ assets | Cash in several currencies to a bank account, or USDT/USDC | Variable | BTC and ETH 50% max; USDT and USDC 90% | Nexo (your Nexo account) | NEXO |
 | [**Strike**](https://strike.me/) | ✅ (some states) | Lender | US (some states), EEA | BTC | Cash | Fixed for the loan term; variable on the line of credit | 50% at start, margin call at 70% (Strike's example) | The lender | None |
 
 ### Legend

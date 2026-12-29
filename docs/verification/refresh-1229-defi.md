@@ -28,3 +28,6 @@ Scope: every cell in `data/tables/PERP_DEXES.md`, `data/tables/LENDING.md` and `
 | Kraken Borrow | Rate | ? | Variable (no fixed term; global terms: open-ended loan interest rate is variable) | https://www.kraken.com/legal/global-terms | 2026-12-29 |
 | Kraken Borrow | LTV | ? | Up to 3× eligible collateral value; asset-specific weightings (page example: $10,000 at 5% haircut gives $28,500 buying power) | https://www.kraken.com/app/borrow | 2026-12-29 |
 | Ledn | Rate | ? | Fixed for the loan term (12-month term; rate held until maturity, then renewal uses current tiered rate) | https://help.ledn.io/hc/en-us/articles/38694140344727-Understanding-Ledn-s-Tiered-Loan-Rates | 2026-12-29 |
+| Nexo | US Users | ? | ✅ (US page "Crypto Loans USA", offered in partnership with Bakkt) | https://nexo.com/en-us/borrow | 2026-12-29 |
+| Nexo | Rate | ? | Variable (rates subject to change and vary by region, loyalty tier and other factors; interest charged daily and compounds) | https://nexo.com/borrow | 2026-12-29 |
+| Montra | Creator Gets | On the 2% tier, 1.6% per trade below the LP line, 1.3% past it ‡ | unchanged: 2% tier pays creator side 1.6% below LP line and 1.3% past it, with 0.4% to Montra; note ‡ stands | https://montramarkets.xyz/docs/fees | 2026-12-29 |
