@@ -159,6 +159,8 @@ function ComparisonRow({
   const rankedValues = numericValues.filter((v): v is number => v !== null);
   const maxValue = rankedValues.length ? Math.max(...rankedValues) : null;
   const minValue = rankedValues.length ? Math.min(...rankedValues) : null;
+  const hasBest = maxValue !== null && minValue !== null && maxValue > minValue && maxValue > 0;
+  const hasWorst = minValue !== null && maxValue !== null && minValue < maxValue;
 
   return (
     <tr className={cn('border-b border-border', highlight && 'bg-muted/30')}>
@@ -171,8 +173,8 @@ function ComparisonRow({
         {label}
       </td>
       {values.map((value, idx) => {
-        const isMax = maxValue !== null && numericValues[idx] === maxValue && maxValue > 0;
-        const isMin = minValue !== null && numericValues[idx] === minValue && !isMax && minValue < (maxValue ?? minValue);
+        const isMax = hasBest && numericValues[idx] === maxValue;
+        const isMin = hasWorst && numericValues[idx] === minValue;
 
         return (
           <td
