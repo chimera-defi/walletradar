@@ -220,7 +220,7 @@ export default async function DocumentPage({ params: paramsPromise }: PageProps)
         '@type': 'ListItem',
         position: index + 1,
         item: {
-          '@type': offers ? itemType : 'Thing',
+          '@type': itemType === 'Product' ? (offers ? itemType : 'Thing') : itemType,
           name: markdownToPlainText(nameCell?.match(/\*\*([^*]+)\*\*/)?.[1] ?? nameCell ?? ''),
           description: `Featured in ${document.title}`,
           ...(offers ? { offers } : {}),
