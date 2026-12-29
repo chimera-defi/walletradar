@@ -12,6 +12,7 @@ const { createCanvas, loadImage } = require('canvas');
 const fs = require('fs');
 const path = require('path');
 const { parseTable, stripMarkdown, rowByHeader } = require('../src/lib/table-parse.js');
+const { assertSafeOutputPath } = require('./safe-output-path.js');
 
 const BRAND_NAME = process.env.NEXT_PUBLIC_BRAND_NAME || 'Wallet Radar';
 const BRAND_BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || 'https://walletradar.org';
@@ -452,14 +453,7 @@ function generateDefaultImage() {
  */
 function saveCanvas(canvas, filename) {
   const buffer = canvas.toBuffer('image/png');
-  const filepath = path.join(OUTPUT_DIR, filename);
-  try {
-    if (fs.lstatSync(filepath).isSymbolicLink()) {
-      throw new Error(`Refusing to write through symlink: ${filepath}`);
-    }
-  } catch (err) {
-    if (err.code !== 'ENOENT') throw err;
-  }
+  const filepath = assertSafeOutputPath(path.join(OUTPUT_DIR, filename), OUTPUT_DIR);
   fs.writeFileSync(filepath, buffer);
   console.log(`✅ Generated: ${filepath}`);
 }
@@ -735,12 +729,13 @@ function generateHowItWorksImage() {
  * Titles come from the SVG <text> elements; edit the SVG, then re-run.
  */
 async function generateArticleImages() {
-  const articleDir = path.join(OUTPUT_DIR, 'og', 'articles');
+  const articleDir = assertSafeOutputPath(path.join(OUTPUT_DIR, 'og', 'articles'), OUTPUT_DIR);
   for (const file of fs.readdirSync(articleDir, { withFileTypes: true })
     .filter((entry) => entry.isFile() && entry.name.endsWith('.svg'))
     .map((entry) => entry.name).sort()) {
+    const svgPath = assertSafeOutputPath(path.join(articleDir, file), OUTPUT_DIR);
     const canvas = createCanvas(WIDTH, HEIGHT);
-    canvas.getContext('2d').drawImage(await loadImage(path.join(articleDir, file)), 0, 0, WIDTH, HEIGHT);
+    canvas.getContext('2d').drawImage(await loadImage(svgPath), 0, 0, WIDTH, HEIGHT);
     saveCanvas(canvas, `og/articles/${file.replace(/\.svg$/, '.png')}`);
   }
 }
