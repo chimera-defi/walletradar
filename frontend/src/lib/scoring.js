@@ -146,7 +146,7 @@ function parseStatusCell(cell) {
   if (text.includes('🔒') || /\bprivate\b/.test(lower)) return 'private';
   if (text.includes('⚠️') || /\bslow\b/.test(lower)) return 'slow';
   if (text.includes('✅') || /\bactive\b/.test(lower)) return 'active';
-  return 'inactive';
+  return 'unknown';
 }
 
 function parseLicenseLevel(cell) {
