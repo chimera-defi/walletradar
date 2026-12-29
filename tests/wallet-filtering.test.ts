@@ -33,6 +33,22 @@ describe('filterCryptoCards common filters (live data)', () => {
   });
 });
 
+describe('extractGitHubUrl', () => {
+  it('only accepts https links whose host is github.com, not lookalikes carrying the name', async () => {
+    const { extractGitHubUrl } = await import('../frontend/src/lib/wallet-data');
+    expect(extractGitHubUrl('[GitHub](https://github.com/RabbyHub/Rabby)')).toBe('https://github.com/RabbyHub/Rabby');
+    for (const cell of [
+      '[GitHub](data:text/html,<script>alert(1)</script>#github.com)',
+      '[GitHub](javascript:alert%28document.domain%29//github.com)',
+      '[GitHub](https://github.com@evil.example/x)',
+      '[GitHub](https://evil.example/github.com/x)',
+      '[GitHub](http://github.com/RabbyHub/Rabby)',
+    ]) {
+      expect(extractGitHubUrl(cell), cell).toBeNull();
+    }
+  });
+});
+
 // ── fixtures ────────────────────────────────────────────────────────────────
 
 const SW = (overrides: Partial<SoftwareWallet> = {}): SoftwareWallet => ({

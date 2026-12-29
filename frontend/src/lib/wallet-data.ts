@@ -58,12 +58,17 @@ function parseDevices(cell: string): { mobile: boolean; browser: boolean; deskto
   };
 }
 
-function extractGitHubUrl(cell: string): string | null {
+export function extractGitHubUrl(cell: string): string | null {
   const match = cell.match(/\[([^\]]+)\]\(([^)]+)\)/);
-  if (match && match[2].includes('github.com')) {
-    return match[2];
+  if (!match) return null;
+  try {
+    const url = new URL(match[2].trim());
+    // The result is rendered as a raw href, so a substring check is not enough:
+    // require an https URL actually hosted on github.com.
+    return url.protocol === 'https:' && url.hostname === 'github.com' ? match[2].trim() : null;
+  } catch {
+    return null;
   }
-  return null;
 }
 
 function parseReleasesPerMonth(cell: string): number | null {

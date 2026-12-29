@@ -230,6 +230,9 @@ function parseCell(cell) {
 
 /** history = { "<venue>": { open_interest|volume_24h: { value, observed_at } } } from the prior day; absent = no jump check. */
 function validateAll(data, now, history = {}) {
+  if (!data || typeof data !== 'object' || Array.isArray(data) || !Array.isArray(data.venues)) {
+    return { results: [], namespaceIssues: ['FAIL venues must be an array'], aggregateIssues: [] };
+  }
   const hist = history && typeof history === 'object' && !Array.isArray(history) ? history : {};
   const results = data.venues.map((v) => {
     const prev = (v && hist[v.venue]) || {};
@@ -295,6 +298,7 @@ function validateAll(data, now, history = {}) {
 
 /** The published table must show N/A exactly where the validator fails, and the recorded value (within 10%) elsewhere. */
 function checkTable(markdown, data, results) {
+  if (!data || typeof data !== 'object' || !Array.isArray(data.venues) || !Array.isArray(results)) return ['malformed venue data'];
   const lines = markdown.split('\n');
   const h = lines.findIndex((l, i) => l.startsWith('|') && /^\|[\s:|-]+\|$/.test((lines[i + 1] || '').trim()));
   if (h < 0) return ['no comparison table'];
