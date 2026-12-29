@@ -669,17 +669,17 @@ function syncPriceCell(current, sourceValue) {
 
 function primaryFeeToken(value) {
   const cleaned = stripFootnotes(value).replace(/^\*\*|\*\*$/g, '').trim();
-  const match = cleaned.match(/^(?:~?\s*[$€£]?\s*\d[\d.,]*(?:\s*[-–]\s*~?\s*[$€£]?\s*\d[\d.,]*)*(?:\s*%|\s*\/mo)?|TBD|Free|None|[A-Za-z]+)/i);
-  return match ? match[0].replace(/\s+/g, '') : null;
+  const match = cleaned.match(/^(?:(?:up to|from)\s+)?(?:~?\s*[$€£]?\s*\d[\d.,]*(?:\s*[-–]\s*~?\s*[$€£]?\s*\d[\d.,]*)*(?:\s*%|\s*\/mo)?|TBD|Free|None|[A-Za-z]+)/i);
+  return match ? match[0].replace(/\s+/g, ' ').trim() : null;
 }
 
 function syncFeeCell(current, sourceValue) {
   const expected = primaryFeeToken(sourceValue);
   if (!expected) return null;
   const { prefix, inner, suffix } = splitOuterBold(current);
-  const match = inner.match(/^(~?\s*[$€£]?\s*\d[\d.,]*(?:\s*[-–]\s*~?\s*[$€£]?\s*\d[\d.,]*)*(?:\s*%|\s*\/mo)?|TBD|Free|None|[A-Za-z]+)/i);
+  const match = inner.match(/^(?:(?:up to|from)\s+)?(?:~?\s*[$€£]?\s*\d[\d.,]*(?:\s*[-–]\s*~?\s*[$€£]?\s*\d[\d.,]*)*(?:\s*%|\s*\/mo)?|TBD|Free|None|[A-Za-z]+)/i);
   if (!match) return `${prefix}${expected}${suffix}`;
-  const currentToken = match[0].replace(/\s+/g, '');
+  const currentToken = match[0].replace(/\s+/g, ' ').trim();
   if (currentToken === expected) return current;
   const nextInner = `${expected}${inner.slice(match[0].length)}`;
   return `${prefix}${nextInner}${suffix}`;
