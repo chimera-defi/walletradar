@@ -18,8 +18,8 @@ Prediction markets offer contracts on events. Manifold uses play money. Venues a
 | [**Limitless**](https://limitless.exchange) | Barred | Live | On-chain | Base | USDC | ~$3.58K | ~$234K | ~$1.47B | 2024-09 | ~$9M Seed (2025-10) |
 | [**Myriad**](https://myriad.markets) | Unknown | Live | On-chain book and AMM | BNB Chain; other EVM | USD1; some USDT | ~$241 | ~$12.9K | ~$235M | 2025-09 | - |
 | [**Azuro**](https://azuro.org) | Barred | Paused | On-chain protocol | EVM chains | USDT; WETH; WXDAI (chain-dependent) | $0 | $0 | ~$9.58M | 2022-07 | ~$3.5M Private (2024-04) |
-| [**Manifold**](https://manifold.markets) | Unknown | Live | Play-money | - | Mana (no cash value) | - | - | - | - | - |
-| [**PredictIt**](https://www.predictit.org) | Unknown | Live | US exchange | US | USD | - | - | - | - | - |
+| [**Manifold**](https://manifold.markets) | Yes; open globally (play money) | Live | Play-money | - | Mana (no cash value) | - | - | - | - | - |
+| [**PredictIt**](https://www.predictit.org) | Yes; US persons only | Live | US exchange | US | USD | - | - | - | - | - |
 
 **Fact check 2026-12-24:** Kalshi says you can trade from many countries, subject to its member agreement ([help page](https://help.kalshi.com/en/articles/14026044-can-i-trade-on-kalshi-from-outside-the-united-states)).
 
