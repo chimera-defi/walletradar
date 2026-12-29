@@ -44,7 +44,15 @@ function span(s) {
 function skewMinutes(a, b) {
   const x = span(a); const y = span(b);
   if (!x || !y) return Infinity;
-  return Math.max(0, x[0] - y[1], y[0] - x[1]) / 60000;
+  const gapMs = Math.max(0, x[0] - y[1], y[0] - x[1]);
+  if (gapMs > 0 && (x[1] > x[0] || y[1] > y[0])) {
+    // closest edges may hug a UTC day boundary: a date-only span's end edge sits at
+    // 23:59:59, so the gap to next-morning point understates a cross-day skew
+    const left = x[0] - y[1] >= y[0] - x[1] ? [x[0], y[1]] : [y[0], x[1]];
+    const day = (t) => Math.floor(t / DAY);
+    if (day(left[0]) !== day(left[1])) return Infinity;
+  }
+  return gapMs / 60000;
 }
 const rel = (v, ref) => (ref === 0 ? (v === 0 ? 0 : Infinity) : Math.abs(v - ref) / ref);
 const finiteNonNegative = (v) => typeof v === 'number' && Number.isFinite(v) && v >= 0;

@@ -154,4 +154,24 @@ describe('scripts entrypoints start without crashing', () => {
     const out = runRefreshFixture('refresh-hardware-wallet-data.sh', 'HARDWARE_WALLETS.md', HARDWARE_TABLE);
     expect(JSON.parse(out.stdout).wallets).toHaveLength(1);
   });
+
+  it('verify-crypto-cards.js rejects inherited card keys', () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'startup-cards-'));
+    try {
+      fs.mkdirSync(path.join(dir, 'playwright'), { recursive: true });
+      fs.writeFileSync(
+        path.join(dir, 'playwright', 'index.js'),
+        "module.exports = { chromium: { launch: async () => ({ close: async () => {} }) } };\n"
+      );
+      const out = run({
+        cmd: 'node',
+        args: ['scripts/verify-crypto-cards.js', 'constructor'],
+        env: { NODE_PATH: dir },
+      });
+      expect(out.stdout).toContain('Unknown card: constructor');
+      expect(out.stdout).not.toContain('Verifying: Object');
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
 });
