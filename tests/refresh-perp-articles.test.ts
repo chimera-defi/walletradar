@@ -48,6 +48,19 @@ describe('refresh_perp_metrics: article prose', () => {
   });
 });
 
+it('enforces the response size cap when the body has no stream reader', async () => {
+  const originalFetch = globalThis.fetch;
+  const fake = (body: string) => (async () => ({ ok: true, body: null, text: async () => body })) as unknown as typeof fetch;
+  try {
+    globalThis.fetch = fake('x');
+    expect(await r.get('https://example.test/small')).toBe('x');
+    globalThis.fetch = fake('x'.repeat(10 * 1024 * 1024 + 1));
+    await expect(r.get('https://example.test/huge')).rejects.toThrow(/response exceeds/);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
 it('runs from the command line', () => {
   expect(() => execFileSync('node', ['scripts/refresh_perp_metrics.js', '--from-json', '--dry'], { stdio: 'pipe' })).not.toThrow();
 });
