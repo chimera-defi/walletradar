@@ -20,3 +20,11 @@ Scope: every cell in `data/tables/PERP_DEXES.md`, `data/tables/LENDING.md` and `
 | Fluid | US Users | ? | Not named * (terms bar sanctioned jurisdictions, do not name the US; added to note *) | https://fluid.io/terms | 2026-12-29 |
 | Fluid | Rate | ? | Variable (borrow rate adjusts with utilization/kinks and wstETH lending rate) | https://fluid.guides.instadapp.io/vault-protocol/miscellaneous/eth-borrow-rate-management.md | 2026-12-29 |
 | Fluid | Token | ? | FLUID ($FLUID shown in official governance proposals) | https://gov.fluid.io/ | 2026-12-29 |
+| Binance Loans | US Users | ? | blocked: loan page returned HTTP 202 with an empty body (anti-bot challenge) | https://www.binance.com/en/loan | 2026-12-29 |
+| Binance Loans | Collateral | ? | blocked: loan page returned HTTP 202 with an empty body (anti-bot challenge) | https://www.binance.com/en/loan | 2026-12-29 |
+| Binance Loans | You Borrow | ? | blocked: loan page returned HTTP 202 with an empty body (anti-bot challenge) | https://www.binance.com/en/loan | 2026-12-29 |
+| Binance Loans | LTV | ? | blocked: loan page returned HTTP 202 with an empty body (anti-bot challenge) | https://www.binance.com/en/loan | 2026-12-29 |
+| Binance Loans | Collateral Held By | ? | blocked: loan page returned HTTP 202 with an empty body (anti-bot challenge) | https://www.binance.com/en/loan | 2026-12-29 |
+| Kraken Borrow | Rate | ? | Variable (no fixed term; global terms: open-ended loan interest rate is variable) | https://www.kraken.com/legal/global-terms | 2026-12-29 |
+| Kraken Borrow | LTV | ? | Up to 3× eligible collateral value; asset-specific weightings (page example: $10,000 at 5% haircut gives $28,500 buying power) | https://www.kraken.com/app/borrow | 2026-12-29 |
+| Ledn | Rate | ? | Fixed for the loan term (12-month term; rate held until maturity, then renewal uses current tiered rate) | https://help.ledn.io/hc/en-us/articles/38694140344727-Understanding-Ledn-s-Tiered-Loan-Rates | 2026-12-29 |
