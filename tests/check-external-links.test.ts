@@ -30,6 +30,11 @@ describe('shouldSkip', () => {
     }
     expect(shouldSkip('https://rabby.io')).toBe(false);
   });
+
+  it('skips deprecated site-local IPv6 hosts', () => {
+    expect(shouldSkip('http://[fec0::1]/x')).toBe(true);
+    expect(shouldSkip('https://rabby.io')).toBe(false);
+  });
 });
 
 describe('classify', () => {
