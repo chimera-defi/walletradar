@@ -2,7 +2,7 @@
 
 A perp DEX lets you trade perpetual futures from your own wallet, without a centralised exchange holding your funds. **Hyperliquid has the most open interest**: about $6.39B of the $17.17B across the 47 venues [PerpDexList](https://perpdexlist.com/) tracked on December 28, 2026. **Lighter, Variational and Paradex (Retail)** charge 0% on regular orders on their standard accounts. **Ondo Perps and tradeXYZ** list stock and index perps.
 
-> **Credit:** The venue list, the open-interest and 24h volume figures (December 26, 2026) come from [PerpDexList](https://perpdexlist.com/exchanges). It tracks volume, open interest, funding and execution cost across 47 perpetual venues. Fees, chains, leverage and access rules were read from each venue's own docs on December 5, 2026 (links under [Sources](#sources)).
+> **Credit:** The venue list, the open-interest and 24h volume figures (December 28, 2026) come from [PerpDexList](https://perpdexlist.com/exchanges). It tracks volume, open interest, funding and execution cost across 47 perpetual venues. Fees, chains, leverage and access rules were read from each venue's own docs on December 5, 2026 (links under [Sources](#sources)).
 
 ## Perp DEX comparison (20 venues)
 
