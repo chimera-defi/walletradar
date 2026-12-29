@@ -6,7 +6,7 @@ Scope: every cell in `data/tables/RAMPS.md` and `data/tables/RAMPS_DETAILS.md` m
 
 | Product | Field | Old | New / unchanged / blocked | Source URL | Date checked |
 |---------|-------|-----|---------------------------|------------|--------------|
-| BitPay | Min Fee (RAMPS.md) | ~$1.00 ‡ | 2% + $0.25 (merchant; no consumer minimum published) | https://bitpay.com/pricing | 2026-12-29 |
+| BitPay | Min Fee (RAMPS.md) | ~$1.00 ‡ | Not published (merchant fee 2% + $0.25 is not a consumer minimum) | https://bitpay.com/pricing | 2026-12-29 |
 | Changelly | Min Fee (RAMPS.md) | ~$5.00 ‡ | Not published (no end-user minimum fee on business page) | https://changelly.com/business | 2026-12-29 |
 | Guardarian | Min Fee (RAMPS.md) | ~€5.00 ‡ | Not published (zero extra costs; no minimum fee; daily minimum amount €15) | https://guardarian.com/ | 2026-12-29 |
 | Simplex | Min Fee (RAMPS.md) | ~$10.00 ‡ | Not published (official site gives no fee figure) | https://www.simplex.com/ | 2026-12-29 |
@@ -20,7 +20,12 @@ Scope: every cell in `data/tables/RAMPS.md` and `data/tables/RAMPS_DETAILS.md` m
 
 - Blocked pages on this batch: https://www.bitpay.com/buy-crypto (403), https://changelly.com/buy/btc (403), https://support.simplex.com/hc/en-gb/search?query=fees (403), https://coinswitch.co/fees (404), https://www.simplex.com/fees (404), https://changelly.com/fees (404). The official pricing/home/business pages above returned 200 and were used where possible.
 - Coinify's fees URL https://www.coinify.com/trade?targetPage=fees returned 200 but served a generic marketing page with no fee schedule; home banner says services are temporarily unavailable.
-- `node scripts/sync_table_scores.js --write` moved scores: Changelly 85->86, Guardarian 85->86, Simplex 81->84, Utorg 78->79 (funding plus min fee), Coinify 77->78, Coinmama 62->67, Transak 85->81 (coverage 64->25), and re-sorted the table. The generated edit to `articles/best-crypto-onramp.md` is included because the frontend smoke test fails on score drift if it is reverted.
+- `node scripts/sync_table_scores.js --write` moved scores: Changelly 85->86, Guardarian 85->86, Simplex 81->84, Utorg 78->79 (funding plus min fee), Coinify 77->78, Coinmama 62->67, BitPay 89->86 (Min Fee is Not published), Transak 85->81 (coverage 64->25), and re-sorted the table. The generated edit to `articles/best-crypto-onramp.md` is included because the frontend smoke test fails on score drift if it is reverted.
+
+## Reviewer fixes (rv-wr-d-ramps-1229b)
+
+- BitPay's Min Fee cell held its merchant processing fee (`2% + $0.25`) despite the report saying no consumer minimum is published; changed to `Not published`, which rescores BitPay 89->86 and reorders the table and generated snapshots.
+- Updated the article's stale Transak country count (~64 -> ~25, API with site claim), dates/lastUpdated, prose/ranking for BitPay 86, and the matching public `llms.txt` description.
 
 ## Batch 2 (Transak, spread cells, onesafe, Coinbase Commerce)
 

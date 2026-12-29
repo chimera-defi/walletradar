@@ -12,9 +12,9 @@
 | Provider | Score | Rec | Best For | Coverage | Fee Model | Min Fee | Dev UX | Type | On-Ramp | Off-Ramp | Status | Founded | Funding |
 | -------- | ----- | --- | -------- | -------- | --------- | ------- | ------ | ---- | ------- | -------- | ------ | ------- | ------- |
 | [**CoinGate**](https://coingate.com/) | 93 | 🟢 | Low fees | Global | Low | €0.50 + 0.5% (crypto payouts) | Good (API) | Both | ✅ | ✅ | ✅ | 2014 | 🟢 Self |
-| [**BitPay**](https://bitpay.com/) | 89 | 🟢 | Bitcoin focus | Global | Medium | 2% + $0.25 (merchant) | Good (API) | Both | ✅ | ✅ | ✅ | 2011 | 🟢 Revenue |
 | [**Stripe**](https://docs.stripe.com/stablecoins) | 88 | 🟢 | Trust | Global | Usage Based | Custom | Excellent (SDK) | Both | ✅ | ✅ | ✅ | 2010 | 🟢 PublicCo |
 | [**Ramp**](https://rampnetwork.com/) | 87 | 🟢 | EU / Speed | ~150+ Countries | Low/Medium | ~€2.49 | Good (SDK) | Both | ✅ | ✅ | ✅ | 2017 | 🟡 VC |
+| [**BitPay**](https://bitpay.com/) | 86 | 🟢 | Bitcoin focus | Global | Medium | Not published | Good (API) | Both | ✅ | ✅ | ✅ | 2011 | 🟢 Revenue |
 | [**Changelly**](https://changelly.com/) | 86 | 🟢 | Exchange | Global | Medium | Not published | Good (API) | Both | ✅ | ✅ | ✅ | 2015 | 🟢 Revenue |
 | [**Guardarian**](https://guardarian.com/) | 86 | 🟢 | EU focus | ~170+ Countries | Low/Medium | Not published (zero extra costs) | Good (Widget) | Both | ✅ | ✅ | ✅ | 2017 | 🟡 VC |
 | [**Coinbase Pay**](https://docs.cdp.coinbase.com/onramp/introduction/welcome) | 84 | 🟢 | Coinbase users | ~90+ Countries | Medium | Not published | Excellent (SDK) | Both | ✅ | ✅ | ✅ | 2012 | 🟢 Coinbase |
