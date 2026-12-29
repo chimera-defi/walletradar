@@ -1,6 +1,6 @@
 ---
 title: "Best Crypto On-Ramp and Off-Ramp in 2026"
-description: "Wallet Radar picks for on- and off-ramps by table score: CoinGate (93), BitPay (89), Stripe (88), Ramp (87), Guardarian (85), Coinbase Pay (84), and which ramps cash out crypto to a bank."
+description: "Wallet Radar picks for on- and off-ramps by table score: CoinGate (93), BitPay (89), Stripe (88), Ramp (87), Guardarian (86), Coinbase Pay (84), and which ramps cash out crypto to a bank."
 category: comparison
 lastUpdated: "2026-12-26"
 author: "Wallet Radar"
@@ -28,8 +28,8 @@ Source: [ramp table](/docs/ramps/), last updated 2026-12-26. Scores are generate
 | **BitPay** | **89** | Merchant fee 2% + 25 cents under $500k/month, tiered down to 1% ([pricing](https://bitpay.com/pricing)) |
 | **Stripe** | **88** | Mainstream brand, fees not published in docs |
 | **Ramp** | **87** | Up to 1.40% bank transfer, up to 3.9% card (USD/EUR/GBP) |
-| **Guardarian** | 85 | 170+ countries, 1000+ coins per its site (2026-10-15) |
-| **Transak** | 85 | SDK; published minimums vary by method, from €1 for SEPA on-ramp. ~64 countries (sources conflict). |
+| **Guardarian** | 86 | 170+ countries, 1000+ coins per its site (2026-10-15) |
+| **Transak** | 81 | SDK; published minimums vary by method, from €1 for SEPA on-ramp. ~64 countries (sources conflict). |
 | **Coinbase Pay** | 84 | Coinbase ecosystem, all Coinbase countries except Japan |
 | **MoonPay** | 79 | Card fee up to 4.5%, minimum up to $3.99 |
 | **Sardine** | 75 | Card and bank-transfer purchases; 80+ countries; fees not published |
@@ -42,10 +42,10 @@ An off-ramp sells your crypto and pays the money to your bank account or card. 2
 
 The other two providers have regional restrictions on one direction.
 
-- **Coinmama (62):** buying is available in ~190+ countries; selling is available only through European banks that support SEPA transfers.
+- **Coinmama (67):** buying is available in ~190+ countries; selling is available only through European banks that support SEPA transfers.
 - **Reap (72):** the reverse, a business off-ramp. Buying is limited to Mexico (SPEI to USDC).
 
-For a personal cash-out, the consumer ramps with the highest scores are **Ramp (87)**, **Changelly (85)**, **Guardarian (85)**, **Transak (85)** and **Coinbase Pay (84)**. CoinGate and BitPay score higher but are built for merchants who settle payments to a bank.
+For a personal cash-out, the consumer ramps with the highest scores are **Ramp (87)**, **Changelly (86)**, **Guardarian (86)**, **Transak (81)** and **Coinbase Pay (84)**. CoinGate and BitPay score higher but are built for merchants who settle payments to a bank.
 
 **How a cash-out works:**
 1. Open the provider's sell flow and pick your currency and bank or card.
