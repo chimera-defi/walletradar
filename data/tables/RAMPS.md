@@ -26,7 +26,7 @@
 | [**MoonPay**](https://www.moonpay.com/) | 79 | 🟡 | Coverage | ~170 Countries | High (Spread + Fee) | ~$3.99 | Great (Widget) | Both | ✅ | ✅ | ✅ | 2019 | 🟡 VC |
 | [**Utorg**](https://utorg.com/) | 79 | 🟡 | Multi-chain | ~130+ Countries | Medium | 0% service fee | Good (Widget) | Both | ✅ | ✅ | ✅ | 2020 | 🟡 VC |
 | [**Coinify**](https://www.coinify.com/) | 78 | 🟡 | EU | ~170+ Countries | Medium | Not published (service temporarily unavailable) | Good (API) | Both | ✅ | ✅ | ⚠️ | 2014 | 🟢 Revenue |
-| [**Sardine**](https://www.sardine.ai/) | 75 | 🟡 | US / Fraud | US + ~80 Countries | Variable (Risk based) | Custom | Advanced (API/SDK) | Both | ✅ | ✅ | ✅ | 2020 | 🟡 VC |
+| [**Sardine**](https://www.sardine.ai/) | 75 | 🟡 | US / Fraud | US + 80+ Countries (excl. NY, AK) | Variable (Risk based) | Custom | Advanced (API/SDK) | Both | ✅ | ✅ | ✅ | 2020 | 🟡 VC |
 | [**Modern Treasury**](https://www.moderntreasury.com/) | 73 | 🔴 | Enterprise | US + Select | Usage Based | Custom | Excellent (API) | Both | ✅ | ✅ | ✅ | 2018 | 🟡 VC |
 | [**Robinhood Connect**](https://robinhood.com/us/en/on-ramp/) | 73 | 🟡 | US dapps | US (ex-NY) | Low (0.0-1.5%) | None stated | Good (Widget) | Both | ✅ | ✅ | ✅ | 2013 | 🟢 PublicCo |
 | [**Reap**](https://reap.global/) | 72 | 🔴 | Business off-ramp | Global | Variable | Custom | Good (API) | Off-Ramp | ⚠️ Mexico (SPEI → USDC); virtual IBAN in other markets | ✅ | ✅ | 2018 | 🟡 VC |
@@ -36,7 +36,7 @@
 
 > **‡ UNVERIFIED:** the cell was not confirmed from a primary source on 2026-10-15. It still feeds the generated score.
 
-> **Robinhood Connect:** selling needs a Robinhood investing account; proceeds land there ([robinhood.com support](https://robinhood.com/us/en/support/articles/robinhood-connect/), read 2026-12-24).
+> **Robinhood Connect:** selling needs a Robinhood investing account; proceeds land there ([robinhood.com support](https://robinhood.com/us/en/support/articles/robinhood-connect/), read 2026-12-29).
 
 > **Scoring:** `Score` and `Rec` come only from the columns above, with no manual adjustments (methodology `2026-04-visible-columns-v3`).
 

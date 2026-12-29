@@ -20,3 +20,37 @@ Scope: every product in `data/tables/RAMPS.md` / `RAMPS_DETAILS.md` that `docs/v
 | Mercuryo | Country note date (RAMPS_DETAILS.md) | read 2026-12-26 | updated read date 2026-12-26 -> 2026-12-29 | https://mercuryo.io/on-ramp | 2026-12-29 |
 
 Status: CoinGate verified; Stripe verified; Alchemy Pay verified; Banxa verified; Mercuryo verified.
+
+## Batch 2 (Sardine, Modern Treasury, Robinhood Connect, Reap)
+
+| Product | Field | Old | New / result | Source URL | Date checked |
+|---------|-------|-----|--------------|------------|--------------|
+| Sardine | Coverage (RAMPS.md) | US + ~80 Countries | US + ~80 Countries -> US + 80+ Countries (excl. NY, AK) (docs: 80+ countries; US all states except NY and AK; NY/AK listed) | https://docs.payments.sardine.ai/coverage/supported_geos | 2026-12-29 |
+| Sardine | Fee Model / Min Fee / Dev UX / Type / Status (RAMPS.md) | Variable (Risk based); Custom; Advanced (API/SDK); Both; ✅ | unchanged: pricing quote-based by payment method, region and volume; on/off-ramp products both documented | https://docs.payments.sardine.ai/overview/pricing ; https://docs.payments.sardine.ai/llms.txt | 2026-12-29 |
+| Sardine | Notes (RAMPS_DETAILS.md) | no coverage/pricing detail | added coverage (US + 80+ countries, NY/AK excluded) and pricing note, read 2026-12-29 | https://docs.payments.sardine.ai/coverage/supported_geos ; https://docs.payments.sardine.ai/overview/pricing | 2026-12-29 |
+| Modern Treasury | Coverage / Fee Model / Min Fee / Dev UX / Type / Status (RAMPS.md) | US + Select; Usage Based; Custom; Excellent (API); Both; ✅ | unchanged: pricing FAQ confirms US rails plus stablecoins, on- and off-ramps with fiat rail fee + conversion fee; usage-based pricing | https://www.moderntreasury.com/pricing ; https://www.moderntreasury.com/ | 2026-12-29 |
+| Modern Treasury | Notes (RAMPS_DETAILS.md) | no pricing detail | added usage-based and on/off-ramp fee composition note, read 2026-12-29 | https://www.moderntreasury.com/pricing | 2026-12-29 |
+| Robinhood Connect | Coverage / Fee Model / Min Fee / Type / Status (RAMPS.md) | US (ex-NY); Low (0.0-1.5%); None stated; Both; ✅ | unchanged: available all US states plus USVI, PR and DC except NY (NC/HI/PR need brokerage account); debit/bank 0.0-1.5%, no fee on buying power/transfers; both buy and sell | https://robinhood.com/us/en/support/articles/robinhood-connect/ | 2026-12-29 |
+| Robinhood Connect | Selling note date (RAMPS.md) | read 2026-12-24 | updated read date 2026-12-24 -> 2026-12-29; support page confirms selling requires a Robinhood investing account | https://robinhood.com/us/en/support/articles/robinhood-connect/ | 2026-12-29 |
+| Reap | Coverage / Fee Model / Min Fee / Dev UX / Type / On-Ramp / Off-Ramp / Status / Founded (RAMPS.md) | Global; Variable; Custom; Good (API); Off-Ramp; ⚠️ MX only (SPEI → USDC); ✅; ✅; 2018 | unchanged: on-ramp FAQ says Mexico today (MXN over SPEI to USDC), other markets on roadmap; off-ramp documented; founded 2018 per site | https://reap.global/products/on-ramp ; https://reap.global/products/off-ramp ; https://reap.global/ | 2026-12-29 |
+| Reap | Partial on-ramp note date (RAMPS_DETAILS.md) | read 2026-12-05 | updated read date 2026-12-05 -> 2026-12-29 | https://reap.global/products/on-ramp | 2026-12-29 |
+
+Status: Sardine verified; Modern Treasury verified; Robinhood Connect verified; Reap verified.
+
+## Totals
+
+- Verified: 9 (CoinGate, Stripe, Alchemy Pay, Banxa, Mercuryo, Sardine, Modern Treasury, Robinhood Connect, Reap).
+- Blocked: 0. Notes: Alchemy Pay's direct site is JS-only and was read via `r.jina.ai`; direct `docs.alchemypay.org` returned a transport error. Stripe's Off-Ramp cell is not documented on `docs.stripe.com` (llms index lists only onramp; `/crypto/offramp` 404) and was left unchanged rather than guessed. Sardine's direct `/pricing/` returned 404; its docs pricing page was used.
+
+## Edits
+
+- `data/tables/RAMPS.md`: Alchemy Pay Founded 2018 -> 2017; Sardine Coverage `US + ~80 Countries` -> `US + 80+ Countries (excl. NY, AK)`; CoinGate MoR note and Robinhood Connect note dates updated to 2026-12-29.
+- `data/tables/RAMPS_DETAILS.md`: Stripe/CoinGate source dates, Mercuryo/Reap read dates and Banxa acquisition date updated; Sardine, Modern Treasury and Banxa notes added/dated.
+- `scripts/sync_table_scores.js --write` (run with `node` because Bun is not installed on this host): ramps/ramps-details clean; no score changes.
+- `freshness-1229.md` and `CHANGELOG.md` untouched.
+
+## Verification
+
+- `node frontend/scripts/smoke-test-wallet-data.js`: passed (all tables and score sync clean).
+- `node_modules/.bin/vitest run tests/ --testTimeout=60000`: 96 files / 717 tests passed. (Bun is absent; `npm ci` was run in `frontend/` first so the root tests could resolve frontend dependencies. This does not exercise live provider pages.)
+- Not run: `bun scripts/sync_table_scores.js --write` (Bun absent; equivalent `node scripts/sync_table_scores.js --write` run instead); full `frontend` lint/build (not required for data-only edits in this host environment).

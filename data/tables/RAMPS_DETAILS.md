@@ -273,6 +273,7 @@ Why this model:
 
 ### Sardine
 - **Website:** [sardine.ai](https://www.sardine.ai/)
+- Coverage: US + 80+ countries, with NY and AK excluded ([supported geos](https://docs.payments.sardine.ai/coverage/supported_geos), read 2026-12-29); pricing is quote-based by payment method, region and volume ([pricing](https://docs.payments.sardine.ai/overview/pricing), read 2026-12-29)
 - Best for US market
 - Instant ACH settlement
 - Advanced fraud detection
@@ -297,6 +298,7 @@ Why this model:
 
 ### Modern Treasury
 - **Website:** [moderntreasury.com](https://www.moderntreasury.com/)
+- Usage-based pricing across rails; on/off-ramp includes a fiat rail fee plus a conversion fee ([pricing](https://www.moderntreasury.com/pricing), read 2026-12-29)
 - Enterprise payment infrastructure
 - Strong API and developer tools
 - US-focused with select global
