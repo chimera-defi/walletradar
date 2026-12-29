@@ -70,13 +70,19 @@ export function parseAnnualFee(cell: string): AnnualFee | null {
   // Prefixed dollars (A$ AU$ C$ CA$ NZ$ HK$ S$ etc.) are not USD; US$ and bare $ are.
   const foreignDollar = /\b(?:AU|CA|NZ|NT|MX|HK|A|C|S|R)\$/i;
   const hasUsd = /\$|\bUSD\b/i.test(main.replace(/\b(?:AU|CA|NZ|NT|MX|HK|A|C|S|R)\$/gi, ' '));
-  const hasForeign =
-    /[£€¥₹₩₽]/.test(main) ||
-    foreignDollar.test(main) ||
-    /\b(?:EUR|GBP|CAD|AUD|CHF|JPY|INR|NZD|HKD|SGD|MXN|BRL)\b/i.test(main);
+  const foreignIn = (s: string) =>
+    /[£€¥₹₩₽]/.test(s) ||
+    foreignDollar.test(s) ||
+    /\b(?:EUR|GBP|CAD|AUD|CHF|JPY|INR|NZD|HKD|SGD|MXN|BRL)\b/i.test(s);
+  const hasForeign = foreignIn(main);
   if (hasUsd && hasForeign) return null;
   // A non-USD symbol on a non-zero amount is not a USD fee (zero is currency-neutral).
   if (hasForeign && [...main.matchAll(NUM)].some(m => parseFloat(m[0]) !== 0)) return null;
+  // Recurring non-USD fees in parentheses are not one-off notes and cannot be priced in USD.
+  const foreignParenthetical = [...text.matchAll(/\((.*?)\)/g)].some(([, note]) =>
+    !/one-off|issuance|activation|setup|\bKYC\b/i.test(note) &&
+    foreignIn(note) && [...note.matchAll(NUM)].some(m => parseFloat(m[0]) !== 0));
+  if (foreignParenthetical) return null;
   const nums = [...main.matchAll(NUM)].map(m => parseFloat(m[0]));
   if (!nums.length) return null;
   const mult = /(?:\/|\bper\b)\s*mo/i.test(main) ? 12 : 1;

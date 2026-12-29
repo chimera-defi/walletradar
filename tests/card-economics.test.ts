@@ -94,6 +94,10 @@ describe('parseAnnualFee', () => {
       expect(got.oneOffExcluded).toBe(want.oneOffExcluded);
     } else expect(got).toEqual(want);
   });
+  it('rejects a recurring non-USD fee in parentheses but keeps one-off notes', () => {
+    expect(parseAnnualFee('$0 (€9.99/yr)')).toBeNull();
+    expect(parseAnnualFee('$0 (€9.99 issuance)')).toEqual({ min: 0, max: 0, oneOffExcluded: true });
+  });
 });
 
 describe('parseFxFee', () => {
