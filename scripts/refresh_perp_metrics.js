@@ -344,8 +344,14 @@ function articleFigures(data, board, day) {
     lighter: value('Lighter'),
     aster: value('Aster'),
     dydx: value('dYdX'),
-    boardOi: requiredFinite(board?.open_interest, 'board open interest'),
+    boardOi: positiveBoardOi(board),
   };
+}
+
+function positiveBoardOi(board) {
+  const boardOi = requiredFinite(board?.open_interest, 'board open interest');
+  if (!(boardOi > 0)) throw new Error('perp article: board open interest is not positive');
+  return boardOi;
 }
 
 function patchHyperliquidArticle(md, data, board, day) {
