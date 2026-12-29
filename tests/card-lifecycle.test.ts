@@ -168,8 +168,11 @@ describe('real catalog after the 2026-12-11 audit', () => {
     const factCheck1229: Record<string, { score: number; rec: string; est?: unknown }> = {
       'bybit-card': { score: 78, rec: 'recommended', est: { kind: 'uncomputable', reason: 'FX fee is TBD or not a plain rate' } },
       'plutus-card': { score: 63, rec: 'situational' },
+      'kast': { score: 63, rec: 'situational' },
+      'fuse-wallet-card': { score: 73, rec: 'recommended' },
+      'jupiter-card': { score: 71, rec: 'recommended' },
     };
-    const bandMoves: Record<string, string> = { 'coinbase-card': 'situational', 'bitpay-card': 'avoid', 'jupiter-card': 'situational', 'tria': 'situational', 'slash-platinum-card': 'avoid' };
+    const bandMoves: Record<string, string> = { 'coinbase-card': 'situational', 'bitpay-card': 'avoid', 'tria': 'situational', 'slash-platinum-card': 'avoid', 'coca': 'situational' };
     for (const old of baseline) {
       if (audited.has(old.id)) continue;
       const now = cards.find((c) => c.id === old.id)!;

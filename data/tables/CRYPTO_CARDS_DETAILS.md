@@ -1014,7 +1014,7 @@ Kast is a stablecoin banking platform. Its Visa debit cards let users spend USDT
 
 **Fees:**
 - Annual Fee: $0 (Standard) to $10,000/year (Private)
-- Foreign Transaction Fee: 2% (on non-USD transactions)
+- Foreign Transaction Fee: 0.5-1.75% on non-USD transactions (can vary) ([KAST fees](https://www.kast.xyz/blog/learn/what-are-zero-fees-in-crypto-every-kast-fee-explained), read 2026-12-29)
 - Standard Physical Card: Free (pay shipping $40)
 - ATM Withdrawal: $3 + 2% (USD), additional 2% FX fee (non-USD)
 - Small transaction fee: $0.25 per transaction under $20
@@ -1228,7 +1228,7 @@ Tuyo Card is a self-custodial Visa prepaid card for spending USDC on the Base bl
 
 **Website:** [fusewallet.com](https://fusewallet.com)
 
-**Status:** ⚠️ Verify (fusewallet.com advertises the card; card terms not read)
+**Status:** ✅ Active (virtual Visa prepaid; available in the US excluding NY and AK plus 17 listed countries; issuer support page read 2026-12-29)
 
 **Overview:**
 Fuse Pay is a virtual Visa prepaid card built into the Fuse Solana smart wallet. It spends stablecoins directly from your wallet. It partners with Bridge for payment processing.
