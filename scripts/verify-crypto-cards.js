@@ -264,7 +264,7 @@ const CARDS = {
 };
 
 async function verifyCard(browser, cardKey) {
-  const card = CARDS[cardKey];
+  const card = Object.prototype.hasOwnProperty.call(CARDS, cardKey) ? CARDS[cardKey] : null;
   if (!card) {
     console.log(`Unknown card: ${cardKey}`);
     return null;
@@ -400,7 +400,7 @@ async function main() {
     const results = {};
     
     for (const cardKey of cardsToVerify) {
-      if (CARDS[cardKey]) {
+      if (Object.prototype.hasOwnProperty.call(CARDS, cardKey)) {
         results[cardKey] = await verifyCard(browser, cardKey);
       } else {
         console.log(`⚠️ Unknown card: ${cardKey}`);

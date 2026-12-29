@@ -21,9 +21,11 @@ rows = (
 )
 raw = b"\\xef\\xbb\\xbf" + (hdr + rows).encode("utf-8")
 idx = vr.parse_casp_csv(vr.decode_casp_csv(raw))
+latin_raw = b"\\xef\\xbb\\xbf" + "ae_website\\nhttps://bitpanda.com,Café GmbH\\n".encode("latin-1")
 today = date(2026, 10, 10)
 out = {
   "hosts": sorted(idx),
+  "latin_bom": sorted(vr.parse_casp_csv(vr.decode_casp_csv(latin_raw))),
   "norm": vr.normalise_host("HTTPS://WWW.Bitpanda.com/path/"),
   "hit": vr.mica_lookup("https://bitpanda.com", idx, today)[0],
   "sub": vr.mica_lookup("https://pay.bitpanda.com/x", idx, today)[1]["match"],
@@ -42,6 +44,7 @@ describe('verify-ramps MiCA CASP check', () => {
   it('normalises hosts, indexes the BOM CSV and reports authorised / ended / missing statuses', () => {
     expect(out.norm).toBe('bitpanda.com');
     expect(out.hosts).toEqual(['bitpanda.com', 'coinbase.com', 'old.example']);
+    expect(out.latin_bom).toEqual(['bitpanda.com']);
     expect(out.hit).toBe('authorised');
     expect(out.sub).toBe('parent_domain');
     expect(out.ended).toBe('authorisation_ended');
