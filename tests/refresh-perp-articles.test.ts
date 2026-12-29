@@ -48,6 +48,17 @@ describe('refresh_perp_metrics: article prose', () => {
   });
 });
 
+it('fails closed before any write when the board open interest is zero', () => {
+  const data = JSON.parse(fs.readFileSync('data/tables/perp_metrics.json', 'utf8'));
+  const md = fs.readFileSync('data/tables/PERP_DEXES.md', 'utf8');
+  const zero = structuredClone(data.board);
+  zero.open_interest = 0;
+  const article = fs.readFileSync('articles/hyperliquid-vs-lighter-vs-aster-vs-dydx.md', 'utf8');
+  expect(() => r.patchMarkdown(md, data, zero, data.as_of, data.fetched_at, Date.parse(data.fetched_at))).toThrow(/not positive; nothing written/);
+  expect(() => r.patchHyperliquidArticle(article, data, zero, data.as_of)).toThrow(/board open interest is not positive/);
+  expect(r.patchMarkdown(md, data, data.board, data.as_of, data.fetched_at, Date.parse(data.fetched_at))).toBeTypeOf('string');
+});
+
 it('enforces the response size cap when the body has no stream reader', async () => {
   const originalFetch = globalThis.fetch;
   const fake = (body: string) => (async () => ({ ok: true, body: null, text: async () => body })) as unknown as typeof fetch;

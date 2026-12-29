@@ -177,11 +177,13 @@ function patchProse(md, data, board, day, fetchedAt) {
       /(\*\*Hyperliquid has the most open interest\*\*: about )\$[\d.]+[KMB]( of the )\$[\d.]+[KMB]( across the )\d+( venues \[PerpDexList\]\(https:\/\/perpdexlist\.com\/\) tracked on )[A-Z][a-z]+ \d{1,2}, \d{4}\./,
       (_m, a, b, c, d) => `${a}${shortUsd(hl)}${b}${shortUsd(boardOi)}${c}${venueCount}${d}${date}.`,
     );
-    const pct = Math.round((hl / boardOi) * 100);
-    out = out.replace(
-      /(- \*\*Deepest liquidity:\*\* Hyperliquid, with about )\d+%( of the open interest PerpDexList tracks\. tradeXYZ, second at )~?\$[\d.]+[KMB](,)/,
-      (_m, a, b, c) => `${a}${pct}%${b}${Number.isFinite(xyz) ? render(xyz, 'ESTIMATED') : 'N/A'}${c}`,
-    );
+    const pct = boardOi > 0 ? Math.round((hl / boardOi) * 100) : null;
+    if (pct !== null) {
+      out = out.replace(
+        /(- \*\*Deepest liquidity:\*\* Hyperliquid, with about )\d+%( of the open interest PerpDexList tracks\. tradeXYZ, second at )~?\$[\d.]+[KMB](,)/,
+        (_m, a, b, c) => `${a}${pct}%${b}${Number.isFinite(xyz) ? render(xyz, 'ESTIMATED') : 'N/A'}${c}`,
+      );
+    }
     out = out.replace(
       /(\*\*Hyperliquid Core\*\* has the most open interest in the table, at about \*\*)\$[\d.]+[KMB](\*\* of the \*\*)\$[\d.]+[KMB](\*\* tracked across )\d+( venues on )[A-Z][a-z]+ \d{1,2}, \d{4}\.( \*\*tradeXYZ\*\* is second at about \*\*)\$[\d.]+[KMB](\*\*\.)/,
       (_m, a, b, c, d, e, f) => `${a}${shortUsd(hl)}${b}${shortUsd(boardOi)}${c}${venueCount}${d}${date}.${e}${Number.isFinite(xyz) ? shortUsd(xyz) : 'N/A'}${f}`,
@@ -232,6 +234,8 @@ function formatJson(out) {
 }
 
 function patchMarkdown(md, data, board, day, fetchedAt, now) {
+  // A zero board total would write $0.00 totals beside stale shares: refuse before any write.
+  if (!(board?.open_interest > 0)) throw new Error('PerpDexList board open interest is not positive; nothing written');
   const withTable = patchTable(md, data, now);
   return patchProse(withTable, data, board, day, fetchedAt);
 }
@@ -340,8 +344,14 @@ function articleFigures(data, board, day) {
     lighter: value('Lighter'),
     aster: value('Aster'),
     dydx: value('dYdX'),
-    boardOi: requiredFinite(board?.open_interest, 'board open interest'),
+    boardOi: positiveBoardOi(board),
   };
+}
+
+function positiveBoardOi(board) {
+  const boardOi = requiredFinite(board?.open_interest, 'board open interest');
+  if (!(boardOi > 0)) throw new Error('perp article: board open interest is not positive');
+  return boardOi;
 }
 
 function patchHyperliquidArticle(md, data, board, day) {
@@ -384,13 +394,15 @@ function patchHyperliquidArticle(md, data, board, day) {
     (_m, a, b, c) => `${a}${sdate}${b}${shortUsd(boardOi)}${c}`,
     'open interest section heading',
   );
-  for (const [name, v] of [['Hyperliquid', hl], ['Aster', aster], ['Lighter', lighter], ['dYdX', dydx]]) {
-    out = replaceOnce(
-      out,
-      new RegExp(`^(\\| ${name} \\| )~?\\$[\\d.,]+[KMB]?( \\| )~?[\\d.]+%( \\|)$`, 'm'),
-      (_m, a, b, c) => `${a}${f(v)}${b}~${pct(v)}${c}`,
-      `open interest section row ${name}`,
-    );
+  if (boardOi > 0) {
+    for (const [name, v] of [['Hyperliquid', hl], ['Aster', aster], ['Lighter', lighter], ['dYdX', dydx]]) {
+      out = replaceOnce(
+        out,
+        new RegExp(`^(\\| ${name} \\| )~?\\$[\\d.,]+[KMB]?( \\| )~?[\\d.]+%( \\|)$`, 'm'),
+        (_m, a, b, c) => `${a}${f(v)}${b}~${pct(v)}${c}`,
+        `open interest section row ${name}`,
+      );
+    }
   }
   out = replaceOnce(
     out,
