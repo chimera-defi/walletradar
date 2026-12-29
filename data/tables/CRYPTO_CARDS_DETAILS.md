@@ -14,7 +14,7 @@
 | 2 | **Wirex Card** | 86 | Wirex One card; tiered USD cashback | 🟢 |
 | 3 | **OKX Card** | 84 | OKX Pay EU users; higher rates need VIP tiers and USDG-funded spend | 🟢 |
 | 4 | **Bleap** | 83 | MPC self-custodial wallet, Mastercard (custody labelled CeFi: issuing bank and card funding path not stated); rates above 1% apply to listed categories only | 🟢 |
-| 5 | **Bybit Card** | 79 | $100 ATM free then 2% | 🟢 |
+| 5 | **EtherFi Cash** | 80 | Core cashback uses progressive monthly bands; business and paid-tier terms differ | 🟢 |
 <!-- GENERATED_CARDS_SNAPSHOT_END -->
 
 **Last Updated:** 2026-12-27. Custody: KAST, 1inch, Jupiter, CryptoSpend/Wayex, CoinJar, Spendly, Bitget Wallet Card, and Nummus Wallet Card are CeFi/card-platform; OKX Card is Exch because OKX Pay holds the balance.
@@ -531,7 +531,7 @@ The Fold Card is a Bitcoin rewards debit card available in the US, with reserve-
 
 **Website:** [plutus.it](https://plutus.it)
 
-**Status:** ⚠️ Verify
+**Status:** ✅ Active (issuer fees/plans pages live; free virtual card advertised)
 
 **Overview:**
 The Plutus Card is a debit card available in the UK that pays PLU token rewards. The base rate is 3% and can climb to 9% via loyalty tiers.
@@ -803,7 +803,7 @@ EtherFi Cash is a self-custody spend-path credit card with business support. Its
 
 Core standard spend earns 3% on the first US$2,000 monthly, 1% on the next $1,000 and 0.5% thereafter. EUR/CHF purchases use US$800 and $1,500 equivalent bands, then 0.1%; one progressive monthly counter applies and merchant currency determines the rate. Cashback is claimable in ETHFI; there is no separate monthly cashback cap, only the spend bands. Business terms differ. Core rates change for new members on 2027-01-08 and existing members on 2027-02-08. [Cashback schedule](https://help.ether.fi/en/articles/262374-how-does-cashback-work) (read 2026-12-27).
 
-Core has no recurring fee. On non-USD purchases Core FX is 1-1.5% under the international cardholder agreement (1% base plus up to 0.5%; US rate not stated); the FX help page lists a 0.5% added fee outside USD/EUR. Core virtual issuance costs $10 per card, including the first, in Argentina, Bangladesh, Bolivia, Colombia, Ecuador, Malaysia, Mexico, Nigeria, Peru, Philippines, South Africa and Thailand. Optional paid upgrades and other tiers have different terms. [Membership](https://help.ether.fi/en/articles/303625-how-do-membership-levels-work) · [FX](https://help.ether.fi/en/articles/304414-what-s-the-foreign-exchange-fx-rate-used-on-cash-transactions) · [Issuance](https://help.ether.fi/en/articles/833743-why-is-there-a-10-fee-for-my-virtual-cash-card).
+Core has no recurring fee. On non-USD/EUR purchases Core FX adds a 0.5% fee on top of the FX base rate (Luxe 0.25%, Pinnacle/VIP none; EUR and CHF purchases carry 0% FX per the issuer's FX articles); the international cardholder agreement gives 1% base plus up to 0.5% for non-USD, and the help-page tier table states the added fee for US accounts: Core 0.5%. Core virtual issuance costs $10 per card, including the first, in Argentina, Bangladesh, Bolivia, Colombia, Ecuador, Malaysia, Mexico, Nigeria, Peru, Philippines, South Africa and Thailand. Optional paid upgrades and other tiers have different terms. [Membership](https://help.ether.fi/en/articles/303625-how-do-membership-levels-work) · [FX](https://help.ether.fi/en/articles/304414-what-s-the-foreign-exchange-fx-rate-used-on-cash-transactions) · [Issuance](https://help.ether.fi/en/articles/833743-why-is-there-a-10-fee-for-my-virtual-cash-card).
 
 ---
 
