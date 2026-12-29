@@ -18,7 +18,7 @@ import { getCardPairs } from '@/lib/card-comparisons';
 import { formatCashbackPhrase } from '@/lib/card-economics';
 import { WALLET_METHOD_LINKS } from '@/lib/wallet-links';
 import { buildCompareLinkHref } from '@/lib/compare-link';
-import { getRelatedWallets } from '@/lib/related-wallets';
+import { getDiscontinuedNames, getRelatedWallets } from '@/lib/related-wallets';
 import { tableDate } from '@/lib/table-date';
 import { ActiveAlternatives } from '@/components/ActiveAlternatives';
 import { getActiveAlternatives, isProductUnavailable } from '@/lib/alternatives';
@@ -188,6 +188,7 @@ function getStructuredData(type: WalletType, wallet: WalletData, pageUrl: string
       priceEur: hardware.priceEur ?? undefined,
       priceText: hardware.priceText,
       active: hardware.active,
+      discontinued: getDiscontinuedNames('hardware')?.has(hardware.name.trim().toLowerCase()) ?? false,
       priceUnverified: typeof hardware.priceText === 'string' && hardware.priceText.includes('‡'),
       openSource: hardware.openSource,
       secureElement: hardware.secureElement,

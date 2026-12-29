@@ -1,5 +1,4 @@
 import { brand } from './brand';
-import { getDiscontinuedNames } from './related-wallets';
 
 /** Prevent JSON-LD content from closing its enclosing HTML script element. */
 export function serializeJsonLd(schema: object): string {
@@ -379,6 +378,8 @@ interface WalletSchemaData {
   active?: 'active' | 'slow' | 'inactive' | 'private';
   /** Price cell carries the unverified marker, so no real offer exists. */
   priceUnverified?: boolean;
+  /** Product is marked discontinued/not sold in the table, so it is not in stock. */
+  discontinued?: boolean;
 }
 
 function parsePriceRange(priceText?: string) {
@@ -450,11 +451,7 @@ export function generateWalletProductSchema(
         '@type': 'Thing',
       };
     }
-    const discontinuedNames = getDiscontinuedNames('hardware');
-    const discontinued = discontinuedNames
-      ? discontinuedNames.has((wallet.name ?? '').trim().toLowerCase())
-      : false;
-    const inStock = !discontinued && wallet.active !== 'inactive';
+    const inStock = !wallet.discontinued && wallet.active !== 'inactive';
     return {
       ...baseSchema,
       '@type': 'Product',
