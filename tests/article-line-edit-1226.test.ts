@@ -20,7 +20,7 @@ describe('short article line edits', () => {
     const ethereum = read('best-ethereum-wallet.md');
     expect(ethereum).toContain('- **Highest software table score:** **Ambire (88)**');
     expect(ethereum).toContain('- **Compatibility:** **MetaMask (87)**');
-    expect(read('best-crypto-onramp.md')).toContain('- **Highest scores:** **CoinGate (93)**, then **BitPay (89)**');
+    expect(read('best-crypto-onramp.md')).toContain('- **Highest scores:** **CoinGate (93)**, then **Stripe (88)** and **Ramp (87)**');
   });
 
   it('turns one-item lists into sentences and keeps Quick Checklists', () => {
