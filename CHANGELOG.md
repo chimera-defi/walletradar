@@ -2,6 +2,13 @@
 
 Status changes, recommendation changes, data corrections and docs changes. Newest first within each section.
 
+## 2026-12-29
+
+- **Table refreshes 2026-12-29.** Flagged cells re-fetched per table from primary pages or APIs, or blocked with the reason; per-cell logs in `docs/verification/refresh-1229-*.md` (software, hardware, cards, ramps, QR, defi, predict). Scores regenerated with `bun scripts/sync_table_scores.js --write`.
+- **Five new crypto card rows** from issuer pages read 2026-12-29: SafePal Card (59), Exa Card (68), Coinbase One Card (79), Hyperbeat Pay (82) and Xapo Bank Card (73), each with a detailed review and custody row in `CRYPTO_CARDS_DETAILS.md`. Holyheld and Mercuryo were checked and not added: Holyheld publishes no current consumer card product page, and Mercuryo's `/card` redirects to a B2B branded-card platform.
+- **Card band pool grew 63 -> 68** with the additions; Jupiter Card and Tria move 🟢 -> 🟡, Slash Platinum Card 🟡 -> 🔴. README counts re-counted from the tables: 75 cards, 175 products.
+- **Freshness log 2026-12-29** per product per table in `docs/verification/freshness-1229.md`; cells that need a signed-in or real browser are listed there as URL | field | result file (GitHub issue 20).
+
 ## 2026-12-26
 
 - **Software wallet details: six columns became sentences.** MPC, L2 ENS, Custom Domains, EIP-712, EIP-2612 and Typed Data said the same thing for every wallet (Coinbase's cb.id is the one exception). No wallet value or score changed.

@@ -19,7 +19,7 @@
 
 ## What is Wallet Radar?
 
-Wallet Radar compares crypto access products so a developer can pick one fast. It tracks **170 products** (software wallets, hardware wallets, crypto cards, on/off-ramps; the home page counts the same four tables) and scores each from columns you can see in the tables. QR payment providers are listed separately and are not in that count.
+Wallet Radar compares crypto access products so a developer can pick one fast. It tracks **175 products** (software wallets, hardware wallets, crypto cards, on/off-ramps; the home page counts the same four tables) and scores each from columns you can see in the tables. QR payment providers are listed separately and are not in that count.
 
 For software wallets, the goal is a MetaMask alternative with a mobile app and a browser extension, stable enough for daily development. Fewer releases per month means fewer surprise breaking changes.
 
@@ -36,15 +36,15 @@ What you get:
 |----------|-------|----------------|
 | Software wallets | 34 | Browser extensions, mobile apps, desktop wallets |
 | Hardware wallets | 44 | Cold storage devices and secure element details |
-| Crypto cards | 70 | Crypto-backed credit and debit cards |
+| Crypto cards | 75 | Crypto-backed credit and debit cards |
 | On/off-ramps | 22 | Fiat-to-crypto providers |
-| QR payments | 8 | QR payment providers, counted apart from the 170 |
-| Perp DEXes | 20 | Perpetual futures DEXes, unscored, counted apart from the 170 (added 2026-12-05) |
-| Lending | 15 | DeFi protocols and centralised crypto lenders, unscored, counted apart from the 170 (added 2026-12-05) |
-| Prediction markets | 8 | Event markets, unscored, counted apart from the 170 (added 2026-12-10) |
-| Launchpads | 8 | Token launchpads, unscored, counted apart from the 170 (added 2026-12-05) |
+| QR payments | 8 | QR payment providers, counted apart from the 175 |
+| Perp DEXes | 20 | Perpetual futures DEXes, unscored, counted apart from the 175 (added 2026-12-05) |
+| Lending | 15 | DeFi protocols and centralised crypto lenders, unscored, counted apart from the 175 (added 2026-12-05) |
+| Prediction markets | 8 | Event markets, unscored, counted apart from the 175 (added 2026-12-10) |
+| Launchpads | 8 | Token launchpads, unscored, counted apart from the 175 (added 2026-12-05) |
 
-Counts are table rows as of 2026-12-25, including discontinued and partial-data rows. QR payment providers are in [QR_PAYMENTS.md](./data/tables/QR_PAYMENTS.md).
+Counts are table rows as of 2026-12-29, including discontinued and partial-data rows. QR payment providers are in [QR_PAYMENTS.md](./data/tables/QR_PAYMENTS.md).
 
 <details>
 <summary>Old file links</summary>
@@ -158,7 +158,7 @@ Commit refreshed data through a PR after review. Full script docs: [scripts/READ
 
 - [SOFTWARE_WALLETS.md](./data/tables/SOFTWARE_WALLETS.md): software wallets (34 rows)
 - [HARDWARE_WALLETS.md](./data/tables/HARDWARE_WALLETS.md): hardware wallets (44 rows)
-- [CRYPTO_CARDS.md](./data/tables/CRYPTO_CARDS.md): crypto cards (70 rows)
+- [CRYPTO_CARDS.md](./data/tables/CRYPTO_CARDS.md): crypto cards (75 rows)
 - [RAMPS.md](./data/tables/RAMPS.md): on/off-ramps (22 rows)
 - [QR_PAYMENTS.md](./data/tables/QR_PAYMENTS.md): QR payment providers
 - [PERP_DEXES.md](./data/tables/PERP_DEXES.md): perp DEXes (20 rows, unscored)

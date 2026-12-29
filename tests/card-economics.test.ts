@@ -201,7 +201,7 @@ describe('real CRYPTO_CARDS.md cells', () => {
     const cards = parseCryptoCards(new Date('2026-12-11T00:00:00Z'));
     const input = { monthlySpend: 1000, foreignSharePct: 20 };
     const count = cards.filter(card => estimateEarnings(card, input).kind === 'range').length;
-    expect(count).toBe(11); // Hi Card: rewards suspended, a plain 0% since 2026-12-25; OKX Card now carries VIP caps and USDG-only conditions
+    expect(count).toBe(13); // Hi Card: rewards suspended, a plain 0% since 2026-12-25; OKX Card now carries VIP caps and USDG-only conditions
     for (const id of ['ethena-pay', 'bleap', 'okx-card', 'plasma-one', 'bitget-wallet-card', 'kraken-card', 'plutus-card', 'binance-card', 'lava-card']) {
       expect(estimateEarnings(cards.find(c => c.id === id)!, input).kind, id).toBe('uncomputable');
     }

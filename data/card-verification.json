@@ -343,6 +343,31 @@
       "last_verified": "2026-12-22",
       "source": "Solayer Pay product page, site search index and solayer-travel fetched 2026-12-22: crypto-native Visa card, stablecoins directly from wallet, virtual and physical cards with 45,000+ cardholders, Apple/Google Pay; zero annual fees per solayer-travel; FX, cashback rate and issuer not stated on product page",
       "source_url": "https://solayer.org/product/solayer-pay"
+    },
+    "SafePal Card": {
+      "last_verified": "2026-12-29",
+      "source": "Issuer bank page, fee/tier articles, regions page and gateway regions API read 2026-12-29: Master debit card jointly issued with Fiat24 (Swiss IBAN), 61 countries by getCountry, US not listed; fee rates article: 1% non-USD FX, $0 account fees; tiers article: points unlock top-up fee rebates only, no card cashback",
+      "source_url": "https://www.safepal.com/en/bank"
+    },
+    "Exa Card": {
+      "last_verified": "2026-12-29",
+      "source": "Issuer card page, help collections and card terms read 2026-12-29: Visa Signature credit card US-issued via Rain/Third National, pay now in USDC or 1-9 installments; availability article allow-list plus prohibited-countries article; fees article: 1.5% FX + 1% cross-border; terms effective 2026-12-22: $0 annual, no general cashback, Exa Business Card exists",
+      "source_url": "https://www.exactly.app/exa-card"
+    },
+    "Coinbase One Card": {
+      "last_verified": "2026-12-29",
+      "source": "Issuer creditcard page read 2026-12-29: Amex issued by First Electronic Bank for Coinbase One members; rewards tiered by Coinbase assets 2-4% (2.5-4% capped $10K purchases/mo, 5% travel portal), 0% FX, rewards BTC/crypto/cash/stocks; $0 card, paid Coinbase One membership from $49.99/yr annual; consumer card only",
+      "source_url": "https://www.coinbase.com/creditcard"
+    },
+    "Hyperbeat Pay": {
+      "last_verified": "2026-12-29",
+      "source": "Issuer credit-card and fees pages read 2026-12-29: Visa with Cash Mode (debit) or Credit Mode against BTC/ETH/SOL/HYPE/beHYPE/USD+ collateral in self-custodial passkey wallet on HyperEVM; cashback 0.20% base up to 1% with four boosters up to 12% with trading-volume tiers paid in HYPE; FX 0.4-1% on Visa rate; $0 first virtual card, $5 each extra; business card page not read",
+      "source_url": "https://hyperbeat.org/credit-card"
+    },
+    "Xapo Bank Card": {
+      "last_verified": "2026-12-29",
+      "source": "Issuer transact, FAQ and membership pages read 2026-12-29: metal debit card Visa/Mastercard, instant virtual card; card accepted in 100+ countries, membership eligibility varies; 2% BTC cashback on qualifying spend capped at 20% of average USD balance; 0% FX, BTC conversion spread 0.29%; $1,000/yr annual membership; consumer card only",
+      "source_url": "https://www.xapobank.com/en/banking/transact"
     }
   }
 }

@@ -14,10 +14,10 @@
 | 2 | **Wirex Card** | 86 | Wirex One card; tiered USD cashback | 🟢 |
 | 3 | **OKX Card** | 84 | OKX Pay EU users; higher rates need VIP tiers and USDG-funded spend | 🟢 |
 | 4 | **Bleap** | 83 | MPC self-custodial wallet, Mastercard (custody labelled CeFi: issuing bank and card funding path not stated); rates above 1% apply to listed categories only | 🟢 |
-| 5 | **Gemini Card** | 79 | Credit building; 4% is a category rate (gas, EV, transit) on the first $300 of spend/mo, then 1% | 🟢 |
+| 5 | **Hyperbeat Pay** | 82 | Self-custodial HyperEVM wallet; Visa; Cash Mode (debit) or Credit Mode against crypto collateral | 🟢 |
 <!-- GENERATED_CARDS_SNAPSHOT_END -->
 
-**Last Updated:** 2026-12-27. Custody: KAST, 1inch, Jupiter, CryptoSpend/Wayex, CoinJar, Spendly, Bitget Wallet Card, and Nummus Wallet Card are CeFi/card-platform; OKX Card is Exch because OKX Pay holds the balance.
+**Last Updated:** 2026-12-29. Custody: KAST, 1inch, Jupiter, CryptoSpend/Wayex, CoinJar, Spendly, Bitget Wallet Card, Nummus Wallet Card, SafePal Card and Xapo Bank Card are CeFi/card-platform; OKX Card and Coinbase One Card are Exch (OKX Pay holds the balance; Coinbase One rewards and assets on Coinbase).
 
 ---
 
@@ -88,6 +88,11 @@ Hybrid products should be classified by the actual card spend path. If a product
 | OKX Card | Exch | "OKX Pay holds the USDC or USDG balance" | n/a |
 | Bitpanda Card | Exch | Spend path is the Bitpanda account: crypto sold to EUR in the user EUR wallet | Transact Payments Malta Limited (named on the card page, 2026-10-10) |
 | Cypher Card | TBD (not verified from a primary page) | Discontinued; own notice: Service End Date 2026-09-06, card deactivated then | Nium (acquirer) |
+| SafePal Card | CeFi | Fiat24 Swiss IBAN account, KYC by Fiat24; balances recorded as EUR24/USD24/CHF24 on Arbitrum behind an account NFT; issuer handles compliance | Fiat24 jointly with SafePal (Mastercard) |
+| Exa Card | Self | Non-custodial smart contracts; user transfers funds to a self-custodial wallet; cards issued by licensed third parties | Nimbus LLC d/b/a Third National; Rain |
+| Coinbase One Card | Exch | Rewards and assets on Coinbase; card offered via Coinbase/Cardless | First Electronic Bank (Amex) |
+| Hyperbeat Pay | Self | Self-custodial smart wallet on HyperEVM controlled by passkey; collateral stays in user wallet; operator authorized for settlement | Visa (issuer not named) |
+| Xapo Bank Card | CeFi | Xapo Bank Limited, regulated Gibraltar credit institution; crypto via Xapo VASP MPC custody, crypto deposits not under GDGS | Visa/Mastercard metal debit, Xapo Bank Limited |
 | 1inch, Jupiter, Wayex, Nexo, Plutus, Shakepay, Reap, CoinJar | CeFi | Prepaid/partner-held balances | Monavate; Rain+DCS; Lead Bank/Bridge; Lead Bank; DiPocket; Modulr; Peoples Trust; Reap (Visa principal); EML |
 
 ---
@@ -101,6 +106,9 @@ Hybrid products should be classified by the actual card spend path. If a product
 - **Gemini Credit Card** - Traditional credit card with crypto rewards
 - **Nexo Card** - Crypto-backed credit line
 - **Avici Money** - Collateral-backed Visa credit card
+- **Exa Card** - Collateral-backed Visa Signature credit card (US via Rain/Third National)
+- **Coinbase One Card** - Amex credit card for Coinbase One members
+- **Hyperbeat Pay** - Visa credit mode against crypto collateral
 
 #### Debit Cards
 - **MetaMask Card** - Self-custodial Mastercard debit card
@@ -118,6 +126,8 @@ Hybrid products should be classified by the actual card spend path. If a product
 - **Swissborg Card** - EEA/UK/CH debit card
 - **Fold Card** - Bitcoin rewards debit card
 - **CoinJar Card** - Australia rewards points card
+- **SafePal Card** - Master debit card with Swiss IBAN via Fiat24 (virtual)
+- **Xapo Bank Card** - Metal debit card for Xapo Bank members
 - ~~**Kontigo Card**~~ - USDC neobank card (Discontinued Jan 2026)
 
 #### Prepaid Cards
@@ -135,6 +145,7 @@ Hybrid products should be classified by the actual card spend path. If a product
 #### Bitcoin Rewards
 - Fold Card
 - Shakepay Card
+- Xapo Bank Card (2% BTC, qualifying spend capped at 20% of avg USD balance)
 - ~~Kontigo~~ (10% BTC - Discontinued)
 - ~~BitPay Card~~ (discontinued)
 
@@ -147,6 +158,7 @@ Hybrid products should be classified by the actual card spend path. If a product
 - Gemini Card (BTC or 50+ cryptos)
 - Wirex Card (USD cashback)
 - Uphold Card (XRP, BTC, ETH, others)
+- Coinbase One Card (BTC, crypto, cash or stocks)
 
 #### Stablecoin-Focused (No Traditional Rewards)
 - Kast Card (USD cashback - 1.5-3% by tier)
@@ -157,12 +169,15 @@ Hybrid products should be classified by the actual card spend path. If a product
 - Tuyo Card (1.5% cashback)
 - ~~Spendly Card~~ (No rewards; discontinued)
 - Avici Money (No rewards - collateral model)
+- Exa Card (None; invitation/promo offers only)
+- SafePal Card (None; SFP tier points unlock fee rebates only)
 
 #### Token-Specific Rewards
 - Crypto.com Visa (CRO)
 - Nexo Card (NEXO or BTC)
 - Plutus Card (PLU)
 - Swissborg Card (BORG)
+- Hyperbeat Pay (HYPE)
 
 ### Geographic Availability
 
@@ -170,6 +185,7 @@ Hybrid products should be classified by the actual card spend path. If a product
 - Coinbase Card
 - Gemini Credit Card
 - Fold Card
+- Coinbase One Card
 
 #### EU/UK
 - Nexo Card (EU, UK)
@@ -187,6 +203,8 @@ Hybrid products should be classified by the actual card spend path. If a product
 - EtherFi Cash (US personal state limits)
 - Wayex (AU) (Australia)
 - Wayex (USD) (US and select markets)
+- SafePal Card (61 countries by gateway regions API; US not listed)
+- Exa Card (select countries + 30 US states; EU/UK/CA not listed)
 
 #### Global (Multi-Region)
 - Crypto.com Visa Card
@@ -197,6 +215,8 @@ Hybrid products should be classified by the actual card spend path. If a product
 - KuCard (EEA only; listed for completeness)
 - Revolut Crypto
 - RedotPay
+- Hyperbeat Pay (Europe, LatAm, Africa, AU/NZ, JP, HK, SG, MY, TH, PH, PK, BD, UAE, most US states)
+- Xapo Bank Card (card accepted in 100+ countries; membership eligibility varies)
 
 #### Regional Notes
 - Uphold Card - US/EU regions ⚠️ (card pages time out)
@@ -1527,6 +1547,36 @@ Fetched 2026-12-22. Rizon offers virtual, physical and (coming soon) metal Visa 
 **Website:** [solayer.org/product/solayer-pay](https://solayer.org/product/solayer-pay)
 
 Fetched 2026-12-22. Solayer Pay is a crypto-native Visa card that spends stablecoins directly from the wallet with on-chain settlement, available as virtual and physical cards, with Apple Pay / Google Pay and P2P transfers at 0% fees; the site says 45,000+ cardholders. The product page says it works globally at Visa merchants and mentions yield on eligible balances and a points system, but does not state card cashback or FX fee (the travel page states zero annual fees), issuer, supported-region list or business support; those stay **TBD** rather than using secondary snippets. An official @Solayer_Pay X post indexed in search says 2% cashback for everyone and 3% for new cardholders on the first $1,000, but the post was not fetched, so it is not applied.
+
+### SafePal Card
+
+**Website:** [safepal.com/en/bank](https://www.safepal.com/en/bank); [Fee Rates for the SafePal Fiat Gateway and Mastercard](https://safepalsupport.zendesk.com/hc/en-us/articles/22647224575643-Fee-Rates-for-the-SafePal-Fiat-Gateway-and-Mastercard); [FAQs](https://safepalsupport.zendesk.com/hc/en-us/articles/22646856800027-FAQs-about-the-SafePal-Fiat-Gateway-and-Mastercard); [Account Tiers, Points and Privileges](https://safepalsupport.zendesk.com/hc/en-us/articles/22646881975195-Introducing-the-Account-Tiers-Points-and-Privileges-of-the-SafePal-Fiat-Gateway-Services)
+
+Fetched 2026-12-29. SafePal Card is a virtual Master debit card jointly issued by SafePal and Fiat24, tied to a Swiss IBAN account with KYC by Fiat24 (**CeFi**); balances are recorded as EUR24/USD24/CHF24 on Arbitrum behind an account NFT and the issuer handles compliance. No account opening or management fees, 1% FX on non-USD, and no card cashback: SFP tier points only unlock top-up fee rebates and referral tiers, so Rewards is None (SFP tier points). Eligibility covers 61 countries listed by the gateway regions API (`getCountry`), with the US not listed; `/en/bank/regions` is JS-rendered and its `getMasterCountries` API returned empty data. Personal IBAN and card only, so Biz is ❌. Page title metadata says "Visa cards" but the page FAQ and support articles say Mastercard jointly issued with Fiat24, which the row follows.
+
+### Exa Card
+
+**Website:** [exactly.app/exa-card](https://www.exactly.app/exa-card); [About the Exa Card](https://help.exactly.app/en/articles/8977122-about-the-exa-card); [Card availability and usage](https://help.exactly.app/en/articles/8979641-card-availability-and-usage); [Where is the Exa Card issued](https://help.exactly.app/en/articles/10209480-where-is-the-exa-card-issued); [Fees](https://help.exactly.app/en/articles/9055779-exa-card-associated-fees-and-costs); [Terms and conditions](https://help.exactly.app/en/articles/10707672-exa-card-terms-and-conditions)
+
+Fetched 2026-12-29. Exa Card is a collateral-backed Visa Signature credit card issued in the US via Rain/Third National (Nimbus LLC d/b/a Third National); users transfer funds to a self-custodial wallet and the card runs on non-custodial smart contracts (**Self**), with cards issued by licensed third parties. Pay now in USDC or in 1-9 installments at 0% APR under terms effective 2026-12-22. Fees: 1.5% foreign exchange plus 1% cross-border; no general cashback (invitation/promo offers only), Rewards None, annual fee $0 ("The Exa Card comes 100% free with your Exa Wallet"). Region follows the current allow-list of select countries plus 30 US states (EU/UK/CA not listed; a separate prohibited-countries list applies) — an older help article's "180+ countries" was superseded by the updated allow-list. Exa Business Card exists, so Biz ✅.
+
+### Coinbase One Card
+
+**Website:** [coinbase.com/creditcard](https://www.coinbase.com/creditcard)
+
+Fetched 2026-12-29. Coinbase One Card is an American Express network credit card issued by First Electronic Bank and offered via Coinbase/Cardless for Coinbase One members (**Exch**: rewards and assets sit on Coinbase). US only, excluding U.S. territories, and the security-deposit variant is not available in DC. Cash back is tiered by Coinbase assets: 2% up to $10K assets, 2.5% at $10K-50K, 3% at $50K-200K and 4% at $200K+, with 2.5-4% capped at $10K purchases per month and 5% on the travel portal; FX 0% ("no foreign transaction fees"). Rewards pay BTC, crypto, cash or stocks, with USD cash back to the Coinbase USD Wallet. The card itself is $0 but requires a paid Coinbase One membership (annual plan from $49.99/yr). Consumer card only, Biz ❌.
+
+### Hyperbeat Pay
+
+**Website:** [hyperbeat.org/credit-card](https://hyperbeat.org/credit-card); [hyperbeat.org/fees](https://hyperbeat.org/fees)
+
+Fetched 2026-12-29. Hyperbeat Pay is a Visa card for self-custodial HyperEVM wallets (**Self**): a passkey-controlled smart wallet keeps collateral in the user wallet while the operator is authorized for settlement. Cash Mode spends beatUSD like a debit card; Credit Mode borrows beatUSD against BTC/ETH/SOL/HYPE/beHYPE/USD+ collateral. Cash back is 0.20% base, up to 1.0% with four boosters (uncapped) and up to 12% with trading-volume tiers on capped spend, paid in HYPE; FX is 0.4% to 1% on the Visa exchange rate; Rewards HYPE. First virtual card free, $5 each additional card, no annual fee. Region covers Europe, much of Latin America and Africa, Australia, New Zealand, Japan, Hong Kong, Singapore, Malaysia, Thailand, Philippines, Pakistan, Bangladesh, UAE and most US states, with an excluded list on help. Business Banking nav lists Cards but no business card page was read, so Biz ⚠️.
+
+### Xapo Bank Card
+
+**Website:** [xapobank.com/en/banking/transact](https://www.xapobank.com/en/banking/transact); [FAQ payments](https://www.xapobank.com/en/help/faq/payments-and-global-transfers); [Membership](https://www.xapobank.com/en/membership)
+
+Fetched 2026-12-29. Xapo Bank Card is a metal Visa/Mastercard debit card (instant virtual card also available) for Xapo Bank members (**CeFi**: Xapo Bank Limited, a regulated Gibraltar credit institution; crypto services via Xapo VASP Limited MPC custody, crypto deposits not under GDGS). The card is accepted for purchases and ATM in 100+ countries, while membership eligibility varies and no issuer page lists eligible countries, so Region records the acceptance reach with eligibility varies. Cash back is 2% in BTC on qualifying card spend, capped so qualifying spend is limited to 20% of the average USD balance; FX 0% with unlimited free FX at card scheme rates (BTC conversion spread 0.29%); Rewards BTC. Membership costs $1,000/yr, which the row records as the annual fee; other card fees: ATM over $100/month 2%, replacement card $25. Consumer membership card only, Biz ❌.
 
 ---
 

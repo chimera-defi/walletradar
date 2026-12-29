@@ -2,7 +2,7 @@
 
 Maintainer notes. Tables in `data/tables/*.md` are the source of truth; this file records where values came from, what is still unverified, and what we decided not to do.
 
-Contents: [Data refresh 2026-10-15](#data-refresh-2026-10-15) | [Open items and won't-do](#open-items-and-wont-do) | [How to verify](#how-to-verify) | [Card custody decisions](#card-custody-decisions) | [WalletBeat additions](#walletbeat-additions-2026-10-10) | [Card notes](#card-notes) | [Competitors and data sources](#competitors-and-data-sources)
+Contents: [Data refresh 2026-10-15](#data-refresh-2026-10-15) | [Data refresh 2026-12-29](#data-refresh-2026-12-29) | [Open items and won't-do](#open-items-and-wont-do) | [How to verify](#how-to-verify) | [Card custody decisions](#card-custody-decisions) | [WalletBeat additions](#walletbeat-additions-2026-10-10) | [Card notes](#card-notes) | [Competitors and data sources](#competitors-and-data-sources)
 
 ## Data refresh 2026-10-15
 
@@ -53,7 +53,7 @@ Each item below keeps its old value and carries a mark or a note in the data.
 - **Hardware wallets (‡ marks):** ColdCard Mk4 price (replaced by Mk5, no longer priced). BitBox02, Nova, Cypherock, imKey and Arculus prices were resolved on 2026-10-17. Also: Ledger Nano S price (not in shop), DIY prices (Krux, SeedSigner, Specter, Firefly), Passport Prime USD, Bitkey USD, BC Vault currency (EUR assumed from shop `currency_code`), Keycard USD. Per-wallet chains and audit cells were not re-fetched; 338 unchanged cells were not individually re-checked.
 - **Cards:** EtherFi cashback and fees (429 and a Vercel checkpoint), Coinbase, Revolut, Uphold (403), Bybit (timeout), 1inch cashback and regions, Wayex 1% cashback, Reap 0%/2% FX, Hi Card, BitPay status, Amp Pay (expired certificate), Payy, Tria, Kontigo, Spendly, Bitget $10 activation and FX range, Plutus annual fee and region, Kraken US FX and tiers (two Kraken pages conflict), Gnosis 2026-12-20 date (secondary source), Ready shutdown (secondary source), Wirex monthly fee, Bleap and Tangem region and custody (labelled CeFi).
 - **Ramps and QR:** Transak fees (re-tried 2026-10-17: no figure on transak.com or docs, quote API needs a partner key), Binance Pay merchant fee (Binance pages render empty, API docs list no fee), Flexa fee (network count resolved 2026-10-17; no fee on flexa.co or docs), Coinbase Commerce status (coinbase.com/commerce now serves Coinbase Business without mentioning Commerce; portal 502, help page bot check; marked Verify).
-- **Not added, no primary page:** Coinbase One Card, Fold credit card, Crypto.com US credit card, Binance CIS relaunch, Moonwell card.
+- **Not added, no primary page:** Fold credit card, Crypto.com US credit card, Binance CIS relaunch, Moonwell card. Coinbase One Card landed 2026-12-29 from coinbase.com/creditcard read that day.
 
 ### Known blockers (cannot be verified from an agent)
 
@@ -61,6 +61,10 @@ Each item below keeps its old value and carries a mark or a note in the data.
 - Secondary-only facts: Gnosis Pay end date (the 2026-09-03 Gnosis Pay blog announces the consumer web app sunset with no date), Ready shutdown (ready.co does not mention it), Solflare pause detail, Ledger Global-e incident (added to the hardware incident table 2026-12-24, marked news) and BitBox Dixence update (not added).
 - Legacy score narratives in `data/tables/SOFTWARE_WALLETS_DETAILS.md` were removed in the docs cleanup. Table scores are the only scores.
 - Out-of-slice drift reported by the hardware pass: `data/merchant_pricing.json` (Ledger Nano S+ 59 vs 69, Jade 79 vs 67 list/sale, Bitkey 150 vs €230; resolved: `data/merchant_pricing.json` and `frontend/public/merchant-center.xml` now match) and `frontend/scripts/generate-og-images.js` hardware prices (resolved: the script now reads prices from `data/tables/HARDWARE_WALLETS.md`); OG PNGs need regenerating after the UI pass.
+
+## Data refresh 2026-12-29
+
+Every flagged cell in scope was re-fetched from a primary page or API on 2026-12-29, or marked blocked with the reason. Per-cell tables: `docs/verification/refresh-1229-software.md`, `refresh-1229-hardware.md`, `refresh-1229-cards.md`, `refresh-1229-ramps.md`, `refresh-1229-qr.md`, `refresh-1229-defi.md`, `refresh-1229-predict.md`. Scores were regenerated with `bun scripts/sync_table_scores.js --write`, never by hand. Card additions from issuer pages read 2026-12-29: SafePal Card (59), Exa Card (68), Coinbase One Card (79), Hyperbeat Pay (82) and Xapo Bank Card (73); Holyheld and Mercuryo were checked and not added (no consumer card page published). README counts re-counted from the tables: 75 cards, 175 products. Freshness per product is logged in `docs/verification/freshness-1229.md`; cells that need a signed-in or real browser are listed there as URL | field | result file.
 
 ## Open items and won't-do
 
@@ -73,7 +77,7 @@ Each item below keeps its old value and carries a mark or a note in the data.
 | `EXTRACT_STUB_PLAN.md` (split wallets out of the mono-repo; file since removed, kept here as history) | Split and push done; link cleanup done. The mono-repo stub commit is out of scope here. |
 | Legacy `WALLET_COMPARISON_UNIFIED`, `HARDWARE_WALLET_COMPARISON`, `CRYPTO_CREDIT_CARD_COMPARISON` docs | Stay deleted. Everything useful is in the `*_DETAILS.md` files. The old card scoring handicaps (exchange -3, Crypto.com -20, unverified -5) are obsolete. |
 | `npm audit` high finding (js-yaml via gray-matter, build-time only) | Open. Fix in a dependency PR. |
-| Cards to add once a primary page confirms custody and region (Ledger CL and Oobit landed 2026-10-17): SafePal Card, Exa, Holyheld, Coinbase One | Open. |
+| Cards to add once a primary page confirms custody and region (Ledger CL and Oobit landed 2026-10-17): SafePal Card, Exa, Holyheld, Coinbase One | SafePal Card, Exa and Coinbase One landed 2026-12-29 (issuer pages read that day). Holyheld still open: its site presents business/individual accounts and on/off-ramp only, no current consumer card product page, fees, regions or cashback published. |
 | ColdCard Mk4 and other ‡ prices | Open until a source page shows a price. |
 | Wallets WalletBeat lists but we do not: Family, Base App, Elytro | Open. Family has too few sourced fields. Base App duplicates the Coinbase row. Elytro's site returned HTTP 402 on 2026-10-10. |
 | `TODO` or `FIXME` markers in docs and code | None. The remaining `- [ ]` lines are PR and contributor checklist templates, not open work. |

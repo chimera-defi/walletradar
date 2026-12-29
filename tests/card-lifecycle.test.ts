@@ -82,13 +82,13 @@ describe('card lifecycle clock', () => {
 describe('real catalog after the 2026-12-11 audit', () => {
   it('has 70 rows, the audited scores, and 63 cards in the band pool', () => {
     const { processedRows } = cardsAt(new Date('2026-12-11T00:00:00Z'));
-    expect(processedRows.length).toBe(70);
+    expect(processedRows.length).toBe(75);
     const byName = Object.fromEntries(processedRows.map((r: { name: string; score: number }) => [r.name, r]));
     expect([byName['EtherFi Cash'], byName['Wayex (AU)'], byName['Reap'], byName['Wayex (USD)'], byName['Gnosis Pay']].map((r) => r.score)).toEqual([78, 61, 60, 59, 58]);
     expect(byName['EtherFi Cash'].scoreInfo.recommendation).toBe('recommended');
     expect(byName['Gnosis Pay'].scoreInfo.recommendation).toBe('avoid');
     const pool = processedRows.filter((r: { scoreInfo: { signals: { status: string; closedSignup?: boolean } } }) => r.scoreInfo.signals.status !== 'inactive' && !r.scoreInfo.signals.closedSignup);
-    expect(pool.length).toBe(63); // MEXC Global Card discontinued 2026-11-18
+    expect(pool.length).toBe(68); // MEXC Global Card discontinued 2026-11-18; five 2026-12-29 additions active
   });
   it('matches the 7f06b22 baseline except the audited rows, the fee-parsing score corrections and the Coinbase band move', async () => {
     const cwd = vi.spyOn(process, 'cwd').mockReturnValue(path.join(root, 'frontend'));
@@ -96,7 +96,7 @@ describe('real catalog after the 2026-12-11 audit', () => {
     cwd.mockRestore();
     const cards = parseCryptoCards(new Date('2026-12-11T00:00:00Z'));
     const baseline: { id: string; score: number; rec: string; est: unknown }[] = JSON.parse(fs.readFileSync(path.join(root, 'tests', 'fixtures', 'card-baseline-7f06b22.json'), 'utf8'));
-    expect(new Set(cards.map((c) => c.id)).size).toBe(70);
+    expect(new Set(cards.map((c) => c.id)).size).toBe(75);
     const audited = new Set(['etherfi-cash', 'cryptospend', 'reap', 'gnosis-pay']);
     const scoringUpdates: Record<string, { score: number; rec: string; est?: unknown }> = {
       'bitget-wallet-card': { score: 74, rec: 'recommended' },
@@ -169,7 +169,7 @@ describe('real catalog after the 2026-12-11 audit', () => {
       'bybit-card': { score: 78, rec: 'recommended', est: { kind: 'uncomputable', reason: 'FX fee is TBD or not a plain rate' } },
       'plutus-card': { score: 63, rec: 'situational' },
     };
-    const bandMoves: Record<string, string> = { 'coinbase-card': 'situational', 'bitpay-card': 'avoid' };
+    const bandMoves: Record<string, string> = { 'coinbase-card': 'situational', 'bitpay-card': 'avoid', 'jupiter-card': 'situational', 'tria': 'situational', 'slash-platinum-card': 'avoid' };
     for (const old of baseline) {
       if (audited.has(old.id)) continue;
       const now = cards.find((c) => c.id === old.id)!;
