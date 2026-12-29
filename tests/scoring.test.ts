@@ -204,3 +204,10 @@ describe('assignRecommendationBands', () => {
     expect(recommendations[2]).not.toBe('avoid');
   });
 });
+
+describe('unknown activity status', () => {
+  it('keeps an unrecognised activity label in the pool instead of hard-failing it as inactive', () => {
+    const result = computeHardwareScore({ ...HARDWARE_CELLS, Activity: 'Unknown' });
+    expect(result.recommendation).not.toBe('avoid');
+  });
+});
