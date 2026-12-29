@@ -15,7 +15,7 @@ The DeFi rows are the largest lending protocols by amount borrowed in [DefiLlama
 | -------- | ---------- | ------ | ---------------- | ------------ | ------------ | ------ | -------------------- | -------------------- | ------- |
 | [**Aave**](https://aave.com/) | Not named * | DeFi pool | Ethereum, Base, OP Mainnet, Polygon, Avalanche and others | Listed assets, per market | USDC, GHO and other listed assets | Variable | ETH, Ethereum core market: 81% max, liquidation at 84% | Smart contract | AAVE |
 | [**Morpho**](https://morpho.org/) | Not named * | DeFi isolated markets | Ethereum, Base, Arbitrum, OP Mainnet, Unichain and others | One collateral asset per market | One loan asset per market | Variable ‡ | WBTC/USDC on Ethereum: liquidation at 86% | Smart contract | MORPHO |
-| [**Spark**](https://spark.finance/) | Not named * | DeFi pool | Ethereum | ETH, WBTC and other listed assets | Stablecoins supplied by Sky | Variable | ETH, SparkLend Ethereum: 85% max, liquidation at 86% | Smart contract | SPK |
+| [**Spark**](https://spark.finance/) | Not named * | DeFi pool | Ethereum | ETH, WBTC and other listed assets | Listed assets, including stablecoins (USDS, DAI, USDC) and WETH, WBTC and others | Variable | ETH, SparkLend Ethereum: 85% max, liquidation at 86% | Smart contract | SPK |
 | [**Jupiter Lend**](https://jup.ag/lend) | ❌ | DeFi pool | Solana | SOL, liquid staking tokens, JLP, tokenized stocks, Bitcoin | Stablecoins and other assets | Variable | Varies by market | Smart contract | JUP |
 | [**Maple**](https://maple.finance/) | ❌ (syrup terms bar US residents; institutional borrowing eligibility not stated) | Institutional lender † | Ethereum, Solana and others | Select digital assets per pool (Blue Chip Secured accepts BTC and ETH only) | The loan's fundsAsset, an ERC-20 token (typically a stablecoin such as USDC or USDT) | Fixed | Varies by loan | Qualified custody (Blue Chip Secured); High Yield Secured reinvests collateral | SYRUP |
 | [**Kamino**](https://kamino.com/) | ? | DeFi pool | Solana | Per market: SOL, wETH, tBTC, LSTs and stablecoins (SOL/BTC market); JLP; altcoins; RWA (Prime) | Reserve assets per market (e.g. USDC) | Variable, or fixed for a set term | Varies by market | Smart contract | KMNO |
@@ -109,6 +109,6 @@ Read December 5, 2026.
 - **Nexo:** [borrow](https://nexo.com/borrow).
 - **Strike:** [bitcoin-backed loans FAQ](https://strike.me/faq/what-are-bitcoin-backed-loans-wr/), [where loans are available](https://strike.me/faq/where-are-bitcoin-backed-loans-available).
 
-**Last Updated:** December 25, 2026
+**Last Updated:** December 29, 2026
 
 **Related:** See [Software Wallet Comparison](./SOFTWARE_WALLETS.md) for a wallet to use DeFi lending, and [Crypto On/Off-Ramp Comparison](./RAMPS.md) to turn a stablecoin loan into cash.
