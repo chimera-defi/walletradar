@@ -12,9 +12,9 @@ Prediction markets offer contracts on events. Manifold uses play money. Venues a
 
 | Venue | US access | Status | Type | Chain or region | Collateral | 24h Vol | 30d Vol | All-time Vol | Listed | Latest raise |
 | ------- | ----------- | -------- | ------ | ----------------------- | ------------ | ------------ | ------------ | ----------------- | -------------------- | -------------- |
-| [**Kalshi**](https://kalshi.com) | Unknown | Live | CFTC-regulated exchange | US; open to many other countries | USD | ~$724M | ~$20.2B | ~$138B | - | ~$1B Series G, ~$40B valuation (2026-10) |
+| [**Kalshi**](https://kalshi.com) | Yes; open to many other countries | Live | CFTC-regulated exchange | US; open to many other countries | USD | ~$724M | ~$20.2B | ~$138B | - | ~$1B Series G, ~$40B valuation (2026-10) |
 | [**Polymarket**](https://polymarket.com) | Barred on the international site; separate US venue | Live | On-chain order book | Polygon | pUSD (fee page says USDC) | ~$69.5M | ~$2.1B | ~$53.5B | 2021-10 | ~$600M (2026-03) |
-| [**Opinion**](https://opinion.trade) | Barred | Live | On-chain | BNB Chain | Unknown | ~$8.36K | ~$841K | ~$6.34B | 2025-10 | ~$20M Series A (2026-02) |
+| [**Opinion**](https://opinion.trade) | Barred | Live | On-chain | BNB Chain | USDT | ~$8.36K | ~$841K | ~$6.34B | 2025-10 | ~$20M Series A (2026-02) |
 | [**Limitless**](https://limitless.exchange) | Barred | Live | On-chain | Base | USDC | ~$3.58K | ~$234K | ~$1.47B | 2024-09 | ~$9M Seed (2025-10) |
 | [**Myriad**](https://myriad.markets) | Unknown | Live | On-chain book and AMM | BNB Chain; other EVM | USD1; some USDT | ~$241 | ~$12.9K | ~$235M | 2025-09 | - |
 | [**Azuro**](https://azuro.org) | Unknown | Paused | On-chain protocol | EVM chains | Unknown | $0 | $0 | ~$9.58M | 2022-07 | ~$3.5M Private (2024-04) |
