@@ -9,14 +9,14 @@ A perp DEX lets you trade perpetual futures from your own wallet, without a cent
 | Venue | US Users | Taker | Maker | Max Leverage (BTC) | Collateral | Chain | Model | Token | Airdrop | Open Interest | 24h Volume |
 | ------- | ---------- | ------- | ------- | -------------------- | ------------ | ------- | ------- | ------- | --------- | --------------- | ------------- |
 | [**Hyperliquid Core**](https://hyperliquid.xyz/) | ? | 0.045% | 0.015% | 40x | USDC | Own L1 | Order book | HYPE | Token live (airdrop done) | ~$6.39B | ~$4.68B |
-| [**tradeXYZ**](https://trade.xyz/) | ❌ | 0.09% † | 0.03% † | No BTC market | USDC | Hyperliquid (HIP-3, dex `xyz`) | Order book | ? | None stated | ~$4.57B | ~$2.23B |
-| [**Aster**](https://www.asterdex.com/en) | ❌ | 0.04% | 0% | ? | USDT, USD1 (single-asset); multi-asset mode | Aster Chain; BNB, Ethereum, Solana, Arbitrum | Hybrid | ASTER | Token live (staged airdrops) | ~$1.65B | ~$1.35B |
+| [**tradeXYZ**](https://trade.xyz/) | ❌ | 0.09% † | 0.03% † | No BTC market | USDC | Hyperliquid (HIP-3, dex `xyz`) | Order book | None | None stated | ~$4.57B | ~$2.23B |
+| [**Aster**](https://www.asterdex.com/en) | ❌ | 0.04% | 0% | 1001x | USDT, USD1 (single-asset); multi-asset mode | Aster Chain; BNB, Ethereum, Solana, Arbitrum | Hybrid | ASTER | Token live (staged airdrops) | ~$1.65B | ~$1.35B |
 | [**Variational**](https://variational.io/) | ❌ | 0% | 0% | 50x | USDC | Arbitrum | RFQ | VAR (announced) | Announced (TGE Q4 2026) | ~$1.24B | ~$2.73B |
 | [**Lighter**](https://lighter.xyz/) | ❌ | 0% ‡ | 0% ‡ | 50x | USDC | Ethereum ZK rollup | Order book | LIT | Token live (airdrop done) | ~$748M | ~$2.16B |
 | [**edgeX**](https://pro.edgex.exchange/en-US/home) | ? | 0.045% | 0.04% | 100x | USDC | Custody on Arc and Arbitrum (V2) | Order book | EDGE | Token live (airdrop done) | ~$332M | ~$600M |
 | [**GRVT**](https://grvt.io/) | ❌ | 0.045% | −0.0001% (rebate) | 50x | USDT | Deposits: Ethereum, Arbitrum, BNB Chain | Order book + RFQ | GRVT | Token live (airdrop Jul 2026) | ~$268M | ~$345M |
 | [**ApeX Omni**](https://www.apex.exchange/) | ❌ | 0.05% | 0.02% | 100x | USDT; USDC, ETH, WBTC as cross-collateral | zkLink X | Order book | APEX | Token live | ~$84M | ~$457M |
-| [**Vest Markets**](https://www.vestmarkets.com/) | ? | 0.01% | 0% | 50x | USDC | Deposits: Base, Arbitrum | Order book | ? | ? | N/A ‖ | N/A ‖ |
+| [**Vest Markets**](https://www.vestmarkets.com/) | ❌ | 0.01% | 0% | 50x | USDC | Deposits: Base, Arbitrum | Order book | None | ? | N/A ‖ | N/A ‖ |
 | [**Ondo Perps**](https://ondoperps.xyz/) | ❌ | 0.05% | 0.02% | 40x | USDC, tokenized stocks | Off-chain matching; deposits Ethereum, Arbitrum | Order book | None | Points live | ~$135M | ~$1.00B |
 | [**Pacifica**](https://pacifica.fi/) | ❌ | 0.04% | 0.015% | 50x | USDC | Solana | Order book | Points | Points live | ~$67M | ~$394M |
 | [**Extended**](https://extended.exchange/) | ❌ | 0.035% | 0% | 50x | USDC + other assets | Arc (moved from Starknet) | Order book + RFQ | XTEN | Token live (airdrop Nov 2026) | ~$72M | ~$87M |
