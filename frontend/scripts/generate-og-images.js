@@ -453,6 +453,13 @@ function generateDefaultImage() {
 function saveCanvas(canvas, filename) {
   const buffer = canvas.toBuffer('image/png');
   const filepath = path.join(OUTPUT_DIR, filename);
+  try {
+    if (fs.lstatSync(filepath).isSymbolicLink()) {
+      throw new Error(`Refusing to write through symlink: ${filepath}`);
+    }
+  } catch (err) {
+    if (err.code !== 'ENOENT') throw err;
+  }
   fs.writeFileSync(filepath, buffer);
   console.log(`✅ Generated: ${filepath}`);
 }
@@ -729,7 +736,9 @@ function generateHowItWorksImage() {
  */
 async function generateArticleImages() {
   const articleDir = path.join(OUTPUT_DIR, 'og', 'articles');
-  for (const file of fs.readdirSync(articleDir).filter((f) => f.endsWith('.svg')).sort()) {
+  for (const file of fs.readdirSync(articleDir, { withFileTypes: true })
+    .filter((entry) => entry.isFile() && entry.name.endsWith('.svg'))
+    .map((entry) => entry.name).sort()) {
     const canvas = createCanvas(WIDTH, HEIGHT);
     canvas.getContext('2d').drawImage(await loadImage(path.join(articleDir, file)), 0, 0, WIDTH, HEIGHT);
     saveCanvas(canvas, `og/articles/${file.replace(/\.svg$/, '.png')}`);
