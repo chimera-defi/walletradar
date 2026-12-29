@@ -10,7 +10,7 @@ Scope: flagged cells (TBD / ? / Unknown / Unverified / Verify / partial data) in
 | EtherFi Cash | virtual issuance $10 regions | already recorded (read 2026-12-27) | unchanged | https://help.ether.fi/en/articles/833743-why-is-there-a-10-fee-for-my-virtual-cash-card | 2026-12-29 |
 | Bybit Card | FX Fee | TBD | 1-7% by region (AU 2%, AR 7%, BR 1.5%, MX 2%, PE 1%, GE 3%, KZ 2% intl, on top of Visa/Mastercard rate). Score 79 -> 78: FX fee-friction score drops from 2 (TBD) to 1 (max 7% > 3%), one raw point per `computeCardScore` | https://www.bybit.com/en/help-center/article/Fees-and-Spending-Limits-Bybit-Card | 2026-12-29 |
 | Bybit Card | Cash Back | 2-10% | unchanged 2-10% by tier/VIP; crypto-funded only since 2026-10-05, monthly cashback caps $5-$600 equiv by tier | https://www.bybit.com/en/help-center/article/Introduction-to-Bybit-Card-Rewards | 2026-12-29 |
-| Kraken Card (Krak) | FX Fee US | US not stated | US 1% outside US/foreign currency (Visa rate) | https://support.krak.app/articles/krak-card-faqs | 2026-12-29 |
+| Kraken Card (Krak) | FX Fee US | US not stated | unverified: cited FAQ says no FX fees and passes on the Mastercard exchange rate with no markup; it does not mention a US 1% or Visa rate. Cell and score 76 left unchanged | https://support.krak.app/articles/krak-card-faqs | 2026-12-29 |
 | Plutus Card | Status | ⚠️ Verify | ✅ Active (issuer fees/plans pages live; free virtual card advertised) | https://www.plutus.it/fees , https://www.plutus.it/plans | 2026-12-29 |
 | Plutus Card | FX Fee | 2.5% | unchanged 2.5% non-domestic POS and ATM | https://www.plutus.it/fees | 2026-12-29 |
 | Plutus Card | Cash Back | 3-9% | unchanged 3% base, up to 9% by PLU stack level; rewards-eligible monthly spend £250/£500/£1,000 by plan | https://www.plutus.it/plans | 2026-12-29 |
@@ -35,6 +35,6 @@ Scope: flagged cells (TBD / ? / Unknown / Unverified / Verify / partial data) in
 
 ## Notes
 
-- `node scripts/sync_table_scores.js --write` recomputed scores if column values changed; Plutus Status Active may move its score.
+- `node scripts/sync_table_scores.js --write` recomputed scores if column values changed: Bybit 79 -> 78 (FX fee no longer TBD), Plutus 59 -> 63 (Status Active) and its rank band moved Reap from 🟡 to 🔴.
 - Not covered in this batch (time): remaining TBD cells in Amp Pay, RedotPay, Ledger CL, Meow, Solayer, KuCard, Kolo, Gate, Tangem, Square, Xplace, Gate US, Phantom, Orbi, MEXC list rows; 1inch, Plutus details annual-fee wording, Wirex details region wording re-check.
 - PASS claims above: each changed cell was read on the cited live page on 2026-12-29, except EtherFi's lower added fee and the EUR/CHF 0% (titles only, bodies unread; cell left conservative and score unchanged) and Coinbase's Rewards wording (reworded to keep score 64 given unchanged TBD cashback).

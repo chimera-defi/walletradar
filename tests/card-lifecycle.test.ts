@@ -164,11 +164,16 @@ describe('real catalog after the 2026-12-11 audit', () => {
       'kraken-card': { score: 76, rec: 'recommended', est: { kind: 'uncomputable', reason: 'FX fee is TBD or not a plain rate' } },
       'bitget-wallet-card': { score: 78, rec: 'recommended' },
     };
+    // Refresh 2026-12-29: Bybit FX fee recorded (score 78); Plutus status Active (score 63).
+    const factCheck1229: Record<string, { score: number; rec: string; est?: unknown }> = {
+      'bybit-card': { score: 78, rec: 'recommended', est: { kind: 'uncomputable', reason: 'FX fee is TBD or not a plain rate' } },
+      'plutus-card': { score: 63, rec: 'situational' },
+    };
     const bandMoves: Record<string, string> = { 'coinbase-card': 'situational', 'bitpay-card': 'avoid' };
     for (const old of baseline) {
       if (audited.has(old.id)) continue;
       const now = cards.find((c) => c.id === old.id)!;
-      const expected = factCheck1226[old.id] ?? factCheck1225[old.id] ?? factCheck1224[old.id] ?? scoringUpdates[old.id];
+      const expected = factCheck1229[old.id] ?? factCheck1226[old.id] ?? factCheck1225[old.id] ?? factCheck1224[old.id] ?? scoringUpdates[old.id];
       expect(now.score, old.id).toBe(expected?.score ?? old.score);
       // PR #267 pairs MetaMask's annual fee with its matching reward tier; new users now only get the free 1% virtual card.
       // Rows whose short cells omitted documented conditions are uncomputable.
