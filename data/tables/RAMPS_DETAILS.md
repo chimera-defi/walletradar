@@ -14,7 +14,7 @@
 | 2 | **BitPay** | 89 | Bitcoin focus | 🟢 |
 | 3 | **Stripe** | 88 | Trust | 🟢 |
 | 4 | **Ramp** | 87 | EU / Speed | 🟢 |
-| 5 | **Changelly** | 85 | Exchange | 🟢 |
+| 5 | **Changelly** | 86 | Exchange | 🟢 |
 <!-- GENERATED_RAMPS_SNAPSHOT_END -->
 
 **Data Sources:** Provider fee pages, developer docs, ESMA MiCA CASP register, company press releases. Where a page blocked the fetch (HTTP 403) or published no figure, the value is marked UNVERIFIED rather than guessed. Values marked "~" are approximate.
@@ -282,6 +282,7 @@ Why this model:
 
 ### Simplex
 - **Website:** [simplex.com](https://www.simplex.com/)
+- No fee minimum is published on the official site (read 2026-12-29)
 - High transaction limits
 - Strong card processing
 - Good widget integration
@@ -317,11 +318,11 @@ Why this model:
 - Good widget integration
 - Competitive fees
 - Strong EU payment methods
-- 170+ countries per guardarian.com, 1000+ coins, 20+ payment methods (2026-10-15); site says "zero extra costs" and gives no fee figure
+- 170+ countries per guardarian.com, 1000+ coins, 20+ payment methods (2026-12-29); site says "zero extra costs" and gives no minimum fee figure (daily minimum amount €15)
 
 ### CoinSwitch
 - **Website:** [coinswitch.co](https://coinswitch.co/)
-- India only: users must be Indian citizens resident in India (coinswitch.co terms, read 2026-12-24)
+- India only: users must be Indian citizens resident in India (coinswitch.co terms, read 2026-12-24); homepage says trading starts from ₹100 (read 2026-12-29), no fee schedule published
 - Good API integration
 - Local payment methods (UPI, etc.)
 - Medium fees
@@ -331,8 +332,8 @@ Why this model:
 - **Website:** [utorg.com](https://utorg.com/)
 - Multi-chain support
 - Good widget integration
-- Widget shows "Service fee 0%"; no other schedule published
-- 130+ countries per utorg.com (restricted residency list includes Germany, Netherlands, Austria, Japan, Singapore), 30+ local payment methods (2026-10-15)
+- Widget shows "Service fee 0%"; no other schedule published (utorg.com/about-utorg, 2026-12-29); backed by Dragonfly and TA Ventures
+- 130+ countries per utorg.com (restricted residency list includes Germany, Netherlands, Austria, Japan, Singapore), 30+ local payment methods (2026-12-29)
 - Balanced offering
 
 ### CoinGate
@@ -345,6 +346,7 @@ Why this model:
 
 ### BitPay
 - **Website:** [bitpay.com](https://bitpay.com/)
+- Merchant pricing: 2% + $0.25 under $500k/month, 1.5% + $0.25 to $1M, 1% + $0.25 above ([pricing](https://bitpay.com/pricing), read 2026-12-29); no consumer minimum fee published
 - Bitcoin-focused
 - Strong merchant tools
 - Good API
@@ -353,6 +355,7 @@ Why this model:
 
 ### Changelly
 - **Website:** [changelly.com](https://changelly.com/)
+- No end-user minimum fee is published on changelly.com/business (read 2026-12-29)
 - Exchange-focused
 - Good API integration
 - Medium fees
@@ -365,7 +368,7 @@ Why this model:
 - European focus
 - Good API
 - Medium fees
-- 170+ countries per coinify.com (2026-10-15); fee page not fetched
+- 170+ countries per coinify.com (2026-12-29); fee page publishes no figure and the site banner says services are temporarily unavailable
 - EU payment methods
 
 ### onesafe
@@ -390,6 +393,7 @@ Why this model:
 - Simple integration
 - High fees
 - ~190+ countries (buying), per coinmama.com 2026-10-15
+- Coinmama adds no fee of its own; third-party providers process purchases and show their fees before confirmation ([Coinmama fees](https://www.coinmama.com/fees), read 2026-12-29)
 - Basic widget
 - Best for simple on-ramp needs
 
@@ -432,7 +436,7 @@ No host match (not verified either way): Stripe, Changelly, Sardine, Guardarian,
 
 ---
 
-**Last Updated:** December 26, 2026
+**Last Updated:** December 29, 2026
 
 **Verification Notes:**
 - Sources are cited inline.
