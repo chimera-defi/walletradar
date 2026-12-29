@@ -196,8 +196,9 @@ function readContent(filename: string): string | null {
 
 /** Markdown body of a category's DETAILS doc, or null when the category has none. */
 export function getDetailsDocument(slug: string): string | null {
-  const filename = DETAILS_FILES[slug];
-  return filename ? readContent(filename) : null;
+  const filename = Object.hasOwn(DETAILS_FILES, slug) ? DETAILS_FILES[slug] : undefined;
+  if (typeof filename !== 'string' || !filename) return null;
+  return readContent(filename);
 }
 
 /** The glossary is served at /glossary/ only, so it is not part of DOCUMENT_CONFIG. */
