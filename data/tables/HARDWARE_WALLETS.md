@@ -9,15 +9,15 @@
 | [**ColdCard Mk5**](https://coldcard.com/mk5) | 85 | 🟢 | ✅ Active | ✅ Dual SE | ✅ Full | ✅ Full | OLED | ~$219 | USB-C/MicroSD/NFC | 2012 | 🟢 Self | [firmware](https://github.com/Coldcard/firmware) |
 | [**Keycard Shell**](https://keycard.tech/products/keycard-shell) | 84 | 🟢 | ✅ Active | ✅ SE | ✅ Full | ✅ Full | Color LCD + Keypad | ~€129 | QR/USB | 2017 | 🟢 Status | [keycard-shell](https://github.com/keycard-tech/keycard-shell) |
 | [**ColdCard Q**](https://coldcard.com/q) | 82 | 🟢 | ✅ Active | ✅ Dual SE | ✅ Full | ✅ Full | LCD | ~$319 | USB-C/QR/MicroSD/NFC | 2012 | 🟢 Self | [firmware](https://github.com/Coldcard/firmware) |
+| [**Trezor Safe 5**](https://trezor.io/) | 82 | 🟢 | ✅ Active | ✅ Optiga | ❌ | ✅ Full | Touch Color | ~$79 | USB-C | 2013 | 🟢 SatoshiLabs | [trezor-firmware](https://github.com/trezor/trezor-firmware) |
+| [**Trezor Safe 7**](https://trezor.io/) | 80 | 🟢 | ✅ Active | ✅ Tropic01 + Optiga | ❌ | ✅ Full | Touch Color | ~$179 | USB-C/BT | 2013 | 🟢 SatoshiLabs | [trezor-firmware](https://github.com/trezor/trezor-firmware) |
 | [**SafePal S1**](https://www.safepal.com/) | 79 | 🟢 | ⚠️ Slow | ✅ SE | ✅ Full | ⚠️ Partial | LCD | ~$50 | QR | 2018 | 🟢 Binance | [safepal-s1](https://github.com/SafePalWallet/safepal-s1) |
 | [**OneKey Pro**](https://onekey.so/) *(discontinued, remaining stock only; replaced by Pro 2)* | 78 | 🟢 | ⚠️ Slow | ✅ SE | ✅ Full | ✅ Full | Touch Color | ~$278 | USB-C/BT/QR | 2019 | 🟡 VC | [firmware-pro](https://github.com/OneKeyHQ/firmware-pro) |
-| [**Trezor Safe 5**](https://trezor.io/) | 78 | 🟢 | ✅ Active | ✅ Optiga | ❌ | ✅ Full | Touch Color | ~$129 | USB-C | 2013 | 🟢 SatoshiLabs | [trezor-firmware](https://github.com/trezor/trezor-firmware) |
-| [**Trezor Safe 7**](https://trezor.io/) | 78 | 🟢 | ✅ Active | ✅ Tropic01 + Optiga | ❌ | ✅ Full | Touch Color | ~$249 | USB-C/BT | 2013 | 🟢 SatoshiLabs | [trezor-firmware](https://github.com/trezor/trezor-firmware) |
-| [**Trezor Safe 3**](https://trezor.io/) | 77 | 🟢 | ✅ Active | ✅ Optiga | ❌ | ✅ Full | Mono OLED | ~$59 | USB-C | 2013 | 🟢 SatoshiLabs | [trezor-firmware](https://github.com/trezor/trezor-firmware) |
+| [**Trezor Safe 3**](https://trezor.io/) | 77 | 🟢 | ✅ Active | ✅ Optiga | ❌ | ✅ Full | Mono OLED | ~$39 | USB-C | 2013 | 🟢 SatoshiLabs | [trezor-firmware](https://github.com/trezor/trezor-firmware) |
 | ~~[**Foundation Passport (Core)**](https://foundation.xyz/blog/passport-is-now-passport-core)~~ | 76 | 🔴 | ❌ Inactive | ✅ ATECC | ✅ Full | ✅ Full | Color LCD | ~$199* | MicroSD/QR | 2020 | 🟡 VC | [passport2](https://github.com/Foundation-Devices/passport2) |
-| [**Blockstream Jade**](https://blockstream.com/jade/) | 74 | 🟢 | ✅ Active | ❌ None (virtual SE) | ✅ Full | ✅ Full | Color LCD | ~$67 | USB/BT/QR | 2014 | 🟡 VC | [Jade](https://github.com/Blockstream/Jade) |
+| [**Blockstream Jade**](https://blockstream.com/jade/) | 74 | 🟢 | ✅ Active | ❌ None (virtual SE) | ✅ Full | ✅ Full | Color LCD | ~$53 | USB/BT/QR | 2014 | 🟡 VC | [Jade](https://github.com/Blockstream/Jade) |
 | [**BitBox02**](https://bitbox.swiss/) | 73 | 🟢 | ✅ Active | ✅ ATECC | ❌ | ✅ Full | Touch Edge | ~$158 | USB-C | 2015 | 🟢 Self | [bitbox02-firmware](https://github.com/BitBoxSwiss/bitbox02-firmware) |
-| [**Blockstream Jade Plus**](https://store.blockstream.com/products/jade-plus) | 70 | 🟢 | ✅ Active | ❌ None (virtual SE) | ✅ Full | ✅ Full | Color LCD | ~$149 | USB/BT/QR | 2014 | 🟡 VC | [Jade](https://github.com/Blockstream/Jade) |
+| [**Blockstream Jade Plus**](https://store.blockstream.com/products/jade-plus) | 72 | 🟢 | ✅ Active | ❌ None (virtual SE) | ✅ Full | ✅ Full | Color LCD | ~$118 | USB/BT/QR | 2014 | 🟡 VC | [Jade](https://github.com/Blockstream/Jade) |
 | [**Cypherock X1 Standard**](https://www.cypherock.com/) | 70 | 🟢 | ✅ Active | ✅ ATECC + EAL6+ Cards | ❌ | ✅ Full | OLED | ~$179 | USB-C/NFC | 2019 | 🟡 VC | [x1_wallet_firmware](https://github.com/Cypherock/x1_wallet_firmware) |
 | [**ERA Wallet**](https://era-wallet.com/) | 70 | 🔴 | ❌ Inactive | ✅ ATECC | ✅ Full | ⚠️ Partial | E-Ink Touch | ~$226 | QR/NFC | 2022 | 🔴 DAO grant | [ERA-firmware-p](https://github.com/ERAWLT/ERA-firmware-p) |
 | [**Krux**](https://selfcustody.github.io/krux/) | 70 | 🟢 | ✅ Active | ❌ None | ✅ Full | ✅ Full | LCD | ~$30-100* | QR | 2021 | 🔴 Community | [krux](https://github.com/selfcustody/krux) |
@@ -28,11 +28,11 @@
 | [**Keycard**](https://keycard.tech/) | 65 | 🟡 | ✅ Active | ✅ CC | ❌ | ✅ Full | None | ~€29 | NFC | 2017 | 🟢 Status | [status-keycard](https://github.com/keycard-tech/status-keycard) |
 | [**NGRAVE ZERO**](https://www.ngrave.io/) | 65 | 🟡 | 🔒 Private | ✅ SE | ✅ Full | ⚠️ Partial | Touch Color | ~$398 | QR | 2018 | 🟡 VC | Private |
 | [**OneKey Pro 2**](https://onekey.so/products/onekey-pro-2/) | 63 | 🟡 | 🔒 Private | ✅ SE | ✅ Full | ⚠️ Partial | Touch Color | ~$299 | USB-C/BT/NFC/QR | 2019 | 🟡 VC | Private |
-| [**OneKey Classic 1S Pure**](https://onekey.so/) | 62 | 🔴 | ❌ Inactive | ✅ SE | ❌ | ✅ Full | Mono OLED | ~$79 | USB-C/BT | 2019 | 🟡 VC | [firmware](https://github.com/OneKeyHQ/firmware) |
+| [**OneKey Classic 1S**](https://onekey.so/) | 62 | 🔴 | ❌ Inactive | ✅ SE | ❌ | ✅ Full | Mono OLED | ~$79 | USB-C/BT | 2019 | 🟡 VC | [firmware](https://github.com/OneKeyHQ/firmware) |
+| [**OneKey Classic 1S Pure**](https://onekey.so/) | 62 | 🔴 | ❌ Inactive | ✅ SE | ❌ | ✅ Full | Mono OLED | ~$59 | USB-C/BT | 2019 | 🟡 VC | [firmware](https://github.com/OneKeyHQ/firmware) |
 | [**SafePal X1**](https://www.safepal.com/en/store) | 62 | 🟡 | ⚠️ Slow | ✅ SE | ❌ | ⚠️ Partial | LCD | ~$70 | BT | 2018 | 🟢 Binance | [safepal-x1](https://github.com/SafePalWallet/safepal-x1) |
-| [**OneKey Classic 1S**](https://onekey.so/) | 60 | 🔴 | ❌ Inactive | ✅ SE | ❌ | ✅ Full | Mono OLED | ~$99 | USB-C/BT | 2019 | 🟡 VC | [firmware](https://github.com/OneKeyHQ/firmware) |
+| [**Blockstream Jade Core**](https://blockstream.com/jade/) | 60 | 🟡 | ✅ Active | ❌ None (virtual SE) | ❌ | ✅ Full | Color LCD | ~$78 | USB/BT | 2014 | 🟡 VC | [Jade](https://github.com/Blockstream/Jade) |
 | [**Ledger Nano S+**](https://www.ledger.com/) | 59 | 🟡 | 🔒 Private | ✅ ST33K1M5 EAL6+ | ❌ | ⚠️ Partial | Mono OLED | ~$69 | USB | 2014 | 🟢 Ledger | Private |
-| [**Blockstream Jade Core**](https://blockstream.com/jade/) | 58 | 🟡 | ✅ Active | ❌ None (virtual SE) | ❌ | ✅ Full | Color LCD | ~$99 | USB/BT | 2014 | 🟡 VC | [Jade](https://github.com/Blockstream/Jade) |
 | [**KeepKey**](https://keepkey.com/) | 58 | 🟡 | ⚠️ Slow | ❌ None | ❌ | ✅ Full | OLED | ~$60 | USB | 2014 | 🟢 ShapeShift | [keepkey-firmware](https://github.com/keepkey/keepkey-firmware) |
 | [**Firefly**](https://firefly.city/) | 57 | 🔴 | ❌ Inactive | ❌ None | ✅ Full | ✅ Full | OLED | ~$5* | 2.4GHz Radio | 2017 | 🔴 Community | [wallet](https://github.com/firefly/wallet) |
 | [**Ledger Nano Gen5**](https://www.ledger.com/) | 56 | 🟡 | 🔒 Private | ✅ ST33K1M5 EAL6+ | ❌ | ⚠️ Partial | Mono E-Ink Touch | ~$179 | USB/BT/NFC | 2014 | 🟢 Ledger | Private |
@@ -54,8 +54,8 @@
 
 *\* DIY wallets: the price varies with the components bought. Self-assembly required.*
 *‡ Price remains unverified on 2026-12-29: ColdCard Mk4 is no longer sold (coldcard.com/mk4: "Mk4 is no longer sold", Mk5 replaces it) and the official page lists no price, so ~$160 is the previous value.*
-*Prices are USD from official stores on 2026-10-15. Cypherock X1 Standard, imKey Pro, Jade Core and OneKey Pro 2 were read on 2026-10-17. A cell shows € when the store sells in euros and no USD price could be confirmed: Keycard and BC Vault. Arculus ($99, getarculus.com) and Tangem (2-card set $59.90, tangem.com/en/pricing) were read on 2026-12-24. BitBox02 and Nova are $158 and $186 on shop.bitbox.swiss with a USD display (read 2026-12-29); the store sells in other currencies too. Bitkey is $250 on bitkey.world (read 2026-12-29). A euro price is scored by face value, like a USD amount. Passport Prime is $349 on foundation.xyz with a US ship-to country (read 2026-12-26); EU ship-to countries see a euro price that differs by country. Blockstream Jade is on sale at $67 (list $79). Jade Plus is $149 plastic, $169 metal.*
-*Cypherock X1 Standard $179 is the sale price (list $209, cypherock.com/shop). Keycard Shell €129 is the sale price (regular €149, keycard.tech). imKey Pro is $109.99 (shop.imkey.im). Jade Core is $99 on blockstream.com/jade and store.blockstream.com/products/blockstream-jade-core. The page lists USB-C, Bluetooth and a 1.9" LCD but no camera or air-gap feature, so Air-Gap reads ❌. OneKey Pro 2 ($299, onekey.so/products/onekey-pro-2/) was completed on 2026-12-29. The page lists 4 EAL6+ secure elements, Bluetooth, NFC, USB-C and Air-Gap, and says all software and firmware are open source. No public Pro 2 firmware repo was identified (safeOS 2 source is not public), so GitHub reads Private and Activity reads 🔒 Private (read 2026-12-29). The vendor spec table lists camera-based QR signing, so Air-Gap reads ✅ Full (vendor claim, not tested). Open Source reads ⚠️ Partial: the product page says all software and firmware are open source, but OneKey's [buying guide](https://onekey.so/blog/learn/hardware-wallet-buying-guide/) says the safeOS 2 source is not currently public (read 2026-12-24).*
+*Prices are USD from official stores on 2026-10-15. Cypherock X1 Standard, imKey Pro, Jade Core and OneKey Pro 2 were read on 2026-10-17. A cell shows € when the store sells in euros and no USD price could be confirmed: Keycard and BC Vault. Arculus ($99, getarculus.com) and Tangem (2-card set $59.90, tangem.com/en/pricing) were read on 2026-12-24. BitBox02 and Nova are $158 and $186 on shop.bitbox.swiss with a USD display (read 2026-12-29); the store sells in other currencies too. Bitkey is $250 on bitkey.world (read 2026-12-29). A euro price is scored by face value, like a USD amount. Passport Prime is $349 on foundation.xyz with a US ship-to country (read 2026-12-26); EU ship-to countries see a euro price that differs by country. Blockstream Jade is on sale at $52.93 (list $79, store.blockstream.com read 2026-12-29). Jade Plus plastic $117.71 / metal $133.51 on sale (list $149 / $169, read 2026-12-29).*
+*Cypherock X1 Standard $179 is the sale price (list $209, cypherock.com/shop). Keycard Shell €129 is the sale price (regular €149, keycard.tech). imKey Pro is $109.99 (shop.imkey.im). Jade Core is $78.21 on sale, list $99 (store.blockstream.com/products/blockstream-jade-core, read 2026-12-29). The page lists USB-C, Bluetooth and a 1.9" LCD but no camera or air-gap feature, so Air-Gap reads ❌. OneKey Pro 2 ($299, onekey.so/products/onekey-pro-2/) was completed on 2026-12-29. The page lists 4 EAL6+ secure elements, Bluetooth, NFC, USB-C and Air-Gap, and says all software and firmware are open source. No public Pro 2 firmware repo was identified (safeOS 2 source is not public), so GitHub reads Private and Activity reads 🔒 Private (read 2026-12-29). The vendor spec table lists camera-based QR signing, so Air-Gap reads ✅ Full (vendor claim, not tested). Open Source reads ⚠️ Partial: the product page says all software and firmware are open source, but OneKey's [buying guide](https://onekey.so/blog/learn/hardware-wallet-buying-guide/) says the safeOS 2 source is not currently public (read 2026-12-24).*
 *Coinkite's [about page](https://coldcard.com/about) says Coinkite was founded in 2012, and [seedsigner.com](https://seedsigner.com/) says a SeedSigner can be built "for less than $50" (both read 2026-12-24).*
 *Jade and Jade Plus use a "virtual secure element" (open-source blind oracle) instead of a physical chip, so the Secure Elem cell reads None.*
 *Activity follows the linked firmware repo (default-branch commits; the weekly refresh sets the Activity and Last Commit cells). OneKey Classic 1S rows link the `firmware` repo, so they read Inactive even though the device is still sold. Discontinued devices (Passport Core, Ledger Nano S) are set to Inactive. OneKey Pro is labelled discontinued ([OneKey help](https://help.onekey.so/en/articles/17673493-onekey-product-lineup-what-s-currently-available), read 2026-12-24) but its Activity still follows the repo. SafePal firmware is partly open and not refresh-tracked, so its Activity was set by hand from the last commits (2026-10-12).*
@@ -88,7 +88,7 @@
 - ⚠️ Uses Bluetooth, NFC and USB-C, so it is not air-gapped like the discontinued Passport Core
 - ⚠️ $349 for a US ship-to country; euro prices differ by country
 
-**Trezor Safe 7 / Safe 5 (78 / 78)**
+**Trezor Safe 7 / Safe 5 (80 / 82)**
 - ✅ Cleanest mainstream open-source USB workflow
 - ✅ Easy fit with software wallets used by EVM teams
 - ⚠️ Lower score because the methodology gives more weight to isolated signing
@@ -137,9 +137,9 @@
 
 ## Quick Summary
 
-> **TL;DR:** Use **Keystone 3 Pro** (92) for the top air-gapped multi-asset option. Use **ColdCard Mk5 / Q** (85 / 82) for Bitcoin-first security, and read the July 2026 seed-generation advisory first. Use **Keycard Shell** (84) or **Blockstream Jade** (74) for open QR-capable setups. Use **Trezor Safe 7 / 5 / 3** (78 / 78 / 77) for a USB-first open-source workflow with mainstream wallet integrations. The original Foundation Passport is discontinued.
+> **TL;DR:** Use **Keystone 3 Pro** (92) for the top air-gapped multi-asset option. Use **ColdCard Mk5 / Q** (85 / 82) for Bitcoin-first security, and read the July 2026 seed-generation advisory first. Use **Keycard Shell** (84) or **Blockstream Jade** (74) for open QR-capable setups. Use **Trezor Safe 7 / 5 / 3** (80 / 82 / 77) for a USB-first open-source workflow with mainstream wallet integrations. The original Foundation Passport is discontinued.
 
-**Last Updated:** December 27, 2026 | [Scoring Methodology](./HARDWARE_WALLETS_DETAILS.md#scoring-methodology) | [GitHub Activity Data](./HARDWARE_WALLETS_DETAILS.md#github-metrics-firmware-repositories) | [View Company Aggregates](./HARDWARE_WALLETS_DETAILS.md#company-aggregates-derived)
+**Last Updated:** December 29, 2026 | [Scoring Methodology](./HARDWARE_WALLETS_DETAILS.md#scoring-methodology) | [GitHub Activity Data](./HARDWARE_WALLETS_DETAILS.md#github-metrics-firmware-repositories) | [View Company Aggregates](./HARDWARE_WALLETS_DETAILS.md#company-aggregates-derived)
 
 **Related:** See [Software Wallet Comparison](./SOFTWARE_WALLETS.md) for EVM wallet recommendations and integration details.
 **Companies:** See [Hardware Wallet Companies](./HARDWARE_WALLETS_DETAILS.md#company-aggregates-derived) for aggregated scores and wallet counts by manufacturer.
@@ -152,7 +152,7 @@
 
 ### What is the best hardware wallet in 2026?
 
-**Keystone 3 Pro** (92) has the top overall score, but no one wallet wins for every use. It combines air-gapped signing, active firmware and wide multi-asset support. **ColdCard Mk5** (85) and **Q** (82) are Bitcoin-first options. The older **Mk4** (86) is no longer sold. Coinkite disclosed on 2026-07-30 that seeds made on older firmware were exposed by a weak random generator, so check the security notice above. **Keycard Shell** (84), **Trezor Safe 7** (78) and **Blockstream Jade** (74) are strong alternatives for different threat models.
+**Keystone 3 Pro** (92) has the top overall score, but no one wallet wins for every use. It combines air-gapped signing, active firmware and wide multi-asset support. **ColdCard Mk5** (85) and **Q** (82) are Bitcoin-first options. The older **Mk4** (86) is no longer sold. Coinkite disclosed on 2026-07-30 that seeds made on older firmware were exposed by a weak random generator, so check the security notice above. **Keycard Shell** (84), **Trezor Safe 7** (80) and **Blockstream Jade** (74) are strong alternatives for different threat models.
 
 ### Why should I choose Trezor over Ledger?
 
@@ -164,7 +164,7 @@ For isolated signing, the strongest options in this list are **Keystone 3 Pro**,
 
 ### What is the best budget hardware wallet?
 
-**Trezor Safe 3** (~$59) and **Blockstream Jade** (~$67, on sale from $79) are the best budget mainstream picks. For lower-cost DIY setups, **Krux**, **SeedSigner** and **Specter DIY** work. They have no secure element, which changes their physical security.
+**Trezor Safe 3** (~$39 on the 2026-12-29 holiday sale, list $59) and **Blockstream Jade** (~$53, on sale from $79) are the best budget mainstream picks. For lower-cost DIY setups, **Krux**, **SeedSigner** and **Specter DIY** work. They have no secure element, which changes their physical security.
 
 ### Do I need a Secure Element in my hardware wallet?
 

@@ -1,6 +1,6 @@
 ---
 title: "Trezor Safe 5 vs OneKey Pro 2: Which to Buy?"
-description: "Trezor Safe 5 (78) or OneKey Pro 2 (63)? Which to buy, with scores, price, connectivity and what is still unverified."
+description: "Trezor Safe 5 (82) or OneKey Pro 2 (63)? Which to buy, with scores, price, connectivity and what is still unverified."
 category: comparison
 lastUpdated: "2026-12-29"
 author: "Wallet Radar"
@@ -12,7 +12,7 @@ tags: ["comparison", "hardware-wallets", "trezor", "onekey"]
 
 ## Quick Answer
 
-**Buy the Trezor Safe 5 (78/100, ~$129) if you want the higher-scoring, better-documented choice.** Its firmware repo is public and active, and the table has full data for it. **Choose the OneKey Pro 2 (63/100, ~$299) only if you need Bluetooth or QR signing (or NFC backup to OneKey's SeedCard) and accept that some claims are still unverified.**
+**Buy the Trezor Safe 5 (82/100, ~$129) if you want the higher-scoring, better-documented choice.** Its firmware repo is public and active, and the table has full data for it. **Choose the OneKey Pro 2 (63/100, ~$299) only if you need Bluetooth or QR signing (or NFC backup to OneKey's SeedCard) and accept that some claims are still unverified.**
 
 Wallet Radar could not find a public firmware repository for the Pro 2, so the table lists GitHub as Private and Activity as 🔒 Private.
 
@@ -26,15 +26,15 @@ Promo pricing varies. This article uses the table prices as its reference; check
 
 | Wallet | Score | Price (table) | Recommendation |
 |--------|-------|---------------|----------------|
-| **Trezor Safe 5** | **78** | ~$129 | 🟢 |
+| **Trezor Safe 5** | **82** | ~$79 | 🟢 |
 | **OneKey Pro 2** | 63 | ~$299 | 🟡 |
 
 For context, from the same table:
 
 | Wallet | Score | Price (table) |
 |--------|-------|---------------|
-| Trezor Safe 7 | 78 | ~$249 |
-| Trezor Safe 3 | 77 | ~$59 |
+| Trezor Safe 7 | 80 | ~$179 |
+| Trezor Safe 3 | 77 | ~$39 |
 | OneKey Pro (original, discontinued) | 78 | ~$278 |
 
 Sources: `data/tables/HARDWARE_WALLETS.md` and the [hardware wallet table](/docs/hardware-wallets/).
@@ -66,7 +66,7 @@ Sources: `data/tables/HARDWARE_WALLETS.md`, `data/tables/HARDWARE_WALLETS_DETAIL
 
 ### 1) Firmware Transparency
 
-**Trezor Safe 5:** Public firmware repo, active development, and a ✅ for reproducible builds in the details table. It shares the highest Trezor score with the Safe 7 (78).
+**Trezor Safe 5:** Public firmware repo, active development, and a ✅ for reproducible builds in the details table. It shares the highest Trezor score with the Safe 7 (80).
 
 **OneKey Pro 2:** OneKey says "All software and firmware are open source, with independent audits by SlowMist and Keylabs." However, OneKey's [buying guide](https://onekey.so/blog/learn/hardware-wallet-buying-guide/) says the safeOS 2 source is not currently public (read 2026-12-24), and no Pro 2 firmware repo was found on github.com/OneKeyHQ. The `firmware-pro` repo is for the original Pro.
 

@@ -12,7 +12,7 @@ tags: ["hardware-wallet", "security", "cold-storage", "bitcoin"]
 
 ## Quick Answer
 
-**Keystone 3 Pro (92/100)** tops the Wallet Radar table. For Bitcoin-only buyers, the current ColdCard pick is the **Mk5 (85/100)**, which replaces the discontinued Mk4 (86/100). Keystone and ColdCard can sign offline via QR and MicroSD, respectively. **Trezor Safe 7 (78/100)** adds the Tropic01 + Optiga secure elements and fully open source firmware.
+**Keystone 3 Pro (92/100)** tops the Wallet Radar table. For Bitcoin-only buyers, the current ColdCard pick is the **Mk5 (85/100)**, which replaces the discontinued Mk4 (86/100). Keystone and ColdCard can sign offline via QR and MicroSD, respectively. **Trezor Safe 7 (80/100)** adds the Tropic01 + Optiga secure elements and fully open source firmware.
 
 **Security notice (2026-07-30):** ColdCard disclosed that Mk4/Mk5 firmware before 5.6.0 (Q before 1.5.0Q) used a software PRNG instead of the hardware TRNG during seed generation. Check your firmware version and seed origin ([Coinkite advisory](https://coinkite.com/historical-disclosures)). Updating does not repair a seed made on affected firmware: create a new seed on fixed firmware and move your funds to it. The Mk4 is no longer listed at the Coinkite store.
 
@@ -22,7 +22,7 @@ tags: ["hardware-wallet", "security", "cold-storage", "bitcoin"]
 |------|--------|-------|-----------|
 | 1 | **Keystone 3 Pro** | 92 | Air-gap, multi-chain, QR code signing |
 | 2 | **ColdCard Mk5** | 85 | Current Bitcoin-only buy, with air-gapped MicroSD signing (see July 2026 advisory) |
-| 3 | **Trezor Safe 7** | 78 | Tropic01 + Optiga secure elements, full open source |
+| 3 | **Trezor Safe 7** | 80 | Tropic01 + Optiga secure elements, full open source |
 
 ---
 
@@ -92,7 +92,7 @@ The feature breakdown below describes the older Mk4. For a new purchase, choose 
 
 ---
 
-## #3: Trezor Safe 7 (78/100) - Tropic01 + Optiga Secure Elements
+## #3: Trezor Safe 7 (80/100) - Tropic01 + Optiga Secure Elements
 
 ### Trezor Safe 7 security features
 
@@ -127,7 +127,7 @@ The feature breakdown below describes the older Mk4. For a new purchase, choose 
 
 ## Security Feature Comparison
 
-| Feature | Trezor Safe 7 (78) | ColdCard Mk5 (85) | Keystone 3 Pro (92) |
+| Feature | Trezor Safe 7 (80) | ColdCard Mk5 (85) | Keystone 3 Pro (92) |
 |---------|-------------------|-------------------|---------------------|
 | **Secure Element** | ✅ Tropic01 + Optiga | ✅ Dual SE | ✅ 3× SE (ATECC608B, DS28S60, MAX32520) |
 | **Open Source** | ✅ Fully | ✅ Fully | ✅ Fully |
@@ -135,7 +135,7 @@ The feature breakdown below describes the older Mk4. For a new purchase, choose 
 | **Multi-Chain** | ✅ Multi-asset | ❌ Bitcoin only | ✅ BTC, ETH, SOL, etc. |
 | **Display** | ✅ Touch Color | OLED | ✅ Touch Color |
 | **Active Development** | ✅ Very active | ✅ Active | ✅ Active |
-| **Price** | ~$249 | ~$219 | ~$149 |
+| **Price** | ~$179 | ~$219 | ~$149 |
 
 ---
 
@@ -176,7 +176,7 @@ No single wallet wins for every threat model. Keystone 3 Pro leads the table at 
 
 ### What is the most secure hardware wallet?
 
-Keystone 3 Pro (92/100) leads the Wallet Radar table. For a new Bitcoin-only device, choose the ColdCard Mk5 (85/100). The older Mk4 (86/100) is no longer sold. Trezor Safe 7 scores 78/100. Keystone has air-gap security with multi-chain support. ColdCard is Bitcoin-only and air-gapped (create your seed on firmware 5.6.0 or later). Trezor Safe 7 has the Tropic01 + Optiga secure elements.
+Keystone 3 Pro (92/100) leads the Wallet Radar table. For a new Bitcoin-only device, choose the ColdCard Mk5 (85/100). The older Mk4 (86/100) is no longer sold. Trezor Safe 7 scores 80/100. Keystone has air-gap security with multi-chain support. ColdCard is Bitcoin-only and air-gapped (create your seed on firmware 5.6.0 or later). Trezor Safe 7 has the Tropic01 + Optiga secure elements.
 
 ### Do I need air-gap for maximum security?
 
@@ -225,7 +225,7 @@ DIY wallets (SeedSigner, Krux) lack Secure Elements, making them vulnerable to p
 | Future-Proof Security | Primary: Trezor Safe 7 (post-quantum boot and updates). Backup: Trezor Safe 5 (same ecosystem). Seed storage: steel plates. |
 | Enterprise/High Net Worth | Multi-sig: 2-of-3 or 3-of-5. Wallets: Trezor Safe 7 + ColdCard Mk5 (85) + Keystone 3 Pro. Storage: geographic distribution + fireproof safes. |
 
-The Safe 5 scores 78, the same as the Safe 7. For how it compares with OneKey's newest device, see [Trezor Safe 5 vs OneKey Pro 2](/articles/trezor-safe-5-vs-onekey-pro-2/).
+The Safe 5 scores 82, the same as the Safe 7. For how it compares with OneKey's newest device, see [Trezor Safe 5 vs OneKey Pro 2](/articles/trezor-safe-5-vs-onekey-pro-2/).
 
 ---
 
@@ -233,7 +233,7 @@ The Safe 5 scores 78, the same as the Safe 7. For how it compares with OneKey's 
 
 | Pick | Score | Why |
 |------|-------|-----|
-| Secure elements and connectivity: Trezor Safe 7 | 78/100 | Tropic01 + Optiga secure elements; USB-C and Bluetooth; active development; best for long-term security |
+| Secure elements and connectivity: Trezor Safe 7 | 80/100 | Tropic01 + Optiga secure elements; USB-C and Bluetooth; active development; best for long-term security |
 | Current Bitcoin-only pick: ColdCard Mk5 | 85/100 | Full air-gap isolation; paranoid security features; Bitcoin-focused simplicity |
 | Most Secure (Multi-chain): Keystone 3 Pro | 92/100 | Air-gap QR code signing; triple Secure Element; large verification display |
 

@@ -1,6 +1,6 @@
 ---
 title: "Trezor vs Ledger: Which Hardware Wallet is Safer in 2026?"
-description: "Compare Trezor Safe 7 (78) vs Ledger models (51-59). Security model, transparency, and recovery risks based on Wallet Radar scores."
+description: "Compare Trezor Safe 7 (80) vs Ledger models (51-59). Security model, transparency, and recovery risks based on Wallet Radar scores."
 category: comparison
 lastUpdated: "2026-12-24"
 author: "Wallet Radar"
@@ -12,7 +12,7 @@ tags: ["comparison", "hardware-wallets", "security"]
 
 ## Quick Answer
 
-**Trezor Safe 7 (78/100)** is the safer choice for most users. **Ledger models score 51–59** (Nano S+ 59, Gen5 56, Flex 54, Nano X 53, Stax 51). Partial firmware openness affects the score. Ledger Recover is a separate trust concern, not a scoring penalty. If you must use Ledger, use a passphrase and keep firmware updated.
+**Trezor Safe 7 (80/100)** is the safer choice for most users. **Ledger models score 51–59** (Nano S+ 59, Gen5 56, Flex 54, Nano X 53, Stax 51). Partial firmware openness affects the score. Ledger Recover is a separate trust concern, not a scoring penalty. If you must use Ledger, use a passphrase and keep firmware updated.
 
 The Trezor Safe 5 has the same 78 score at a lower table price (~$129 vs ~$249). See [Trezor Safe 5 vs OneKey Pro 2](/articles/trezor-safe-5-vs-onekey-pro-2/).
 
@@ -22,7 +22,7 @@ The Trezor Safe 5 has the same 78 score at a lower table price (~$129 vs ~$249).
 
 | Wallet | Score | Notes |
 |--------|-------|------|
-| **Trezor Safe 7** | **78** | Open-source firmware, Tropic01 + Optiga secure elements |
+| **Trezor Safe 7** | **80** | Open-source firmware, Tropic01 + Optiga secure elements |
 | **Ledger Nano S+** | 59 | Partly open-source firmware |
 | **Ledger Nano X** | 53 | Partly open-source firmware |
 | **Ledger Stax** | 51 | Partly open-source firmware |
