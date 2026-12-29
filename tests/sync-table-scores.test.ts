@@ -202,3 +202,16 @@ it('reports a clean run when articles already match the tables', () => {
   expect(run.stdout).toContain('article:rabby-vs-metamask.md: clean');
   expect(run.stdout).not.toContain('drift');
 });
+
+it('syncs a table fee that starts with "Up to" instead of truncating it to the first word', () => {
+  const { root, script, spawnSync } = copySyncRepo();
+  const asOf = ['--as-of', '2026-12-18T00:00:00Z'];
+  changeTableCell(root, 'CRYPTO_CARDS.md', '**Meow Card**', 'FX Fee', 'Up to 2.5% (1.5% on non-USD payments + 1% purchase fee)');
+  const write = spawnSync(process.execPath, [script, '--write', ...asOf], { encoding: 'utf8' });
+  expect(write.status).toBe(0);
+  const article = fs.readFileSync(path.join(root, 'articles', 'best-crypto-card.md'), 'utf8');
+  const row = article.split('\n').find((line) => line.startsWith('|') && line.includes('**Meow Card**'));
+  expect(row).toBeTruthy();
+  const cells = row!.split('|').map((cell) => cell.trim());
+  expect(cells[5]).toBe('Up to 2.5%');
+});
