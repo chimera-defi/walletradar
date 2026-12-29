@@ -5,16 +5,16 @@
 > **TL;DR:** The generated snapshot below mirrors the main table's order and scores. Use it for the latest rankings. The sections after it explain fee structures, geographic coverage and integration tradeoffs.
 
 <!-- GENERATED_RAMPS_SNAPSHOT_START -->
-> **Current generated snapshot:** CoinGate (93, Low fees, 🟢), BitPay (89, Bitcoin focus, 🟢), Stripe (88, Trust, 🟢), and Ramp (87, EU / Speed, 🟢). Regenerated from [RAMPS.md](./RAMPS.md) by `scripts/sync_table_scores.js` using methodology `2026-04-visible-columns-v3`.
+> **Current generated snapshot:** CoinGate (93, Low fees, 🟢), Stripe (88, Trust, 🟢), Ramp (87, EU / Speed, 🟢), and BitPay (86, Bitcoin focus, 🟢). Regenerated from [RAMPS.md](./RAMPS.md) by `scripts/sync_table_scores.js` using methodology `2026-04-visible-columns-v3`.
 
 ### Current Top Rows (generated)
 | Rank | Provider | Score | Best For | Rec |
 | ---- | -------- | ----- | -------- | --- |
 | 1 | **CoinGate** | 93 | Low fees | 🟢 |
-| 2 | **BitPay** | 89 | Bitcoin focus | 🟢 |
-| 3 | **Stripe** | 88 | Trust | 🟢 |
-| 4 | **Ramp** | 87 | EU / Speed | 🟢 |
-| 5 | **Changelly** | 85 | Exchange | 🟢 |
+| 2 | **Stripe** | 88 | Trust | 🟢 |
+| 3 | **Ramp** | 87 | EU / Speed | 🟢 |
+| 4 | **BitPay** | 86 | Bitcoin focus | 🟢 |
+| 5 | **Changelly** | 86 | Exchange | 🟢 |
 <!-- GENERATED_RAMPS_SNAPSHOT_END -->
 
 **Data Sources:** Provider fee pages, developer docs, ESMA MiCA CASP register, company press releases. Where a page blocked the fetch (HTTP 403) or published no figure, the value is marked UNVERIFIED rather than guessed. Values marked "~" are approximate.
@@ -30,11 +30,11 @@ Fees are the biggest friction point for users. They typically consist of three p
 
 | Provider | Est. Processing Fee | Est. Spread | Min. Fee | Notes |
 |----------|---------------------|-------------|----------|-------|
-| **Ramp** | Up to 1.40% (manual bank transfer), up to 2.40% (easy bank transfer), up to 3.9% (card in USD/EUR/GBP), up to 5.45% (card in other currencies), up to 2.90% (Pix) | UNVERIFIED | €2.49 | Source: rampnetwork.com/pricing-policy, 2026-10-15. Percentages are maximums; pricing varies by asset, currency and country |
-| **Transak** | Varies by method | UNVERIFIED | €1 SEPA on-ramp; €3 SEPA off-ramp; €3.49 EUR card off-ramp; €5.99 non-EUR card off-ramp | Minimum fees, not minimum amounts: "Where the calculated percentage-based fee is lower than the applicable minimum fee, the minimum fee will apply instead." Quoted rows: SEPA on-ramp "0.99% of transaction amount, minimum 1 EUR"; SEPA off-ramp "0.6% of transaction amount, minimum 3 EUR"; EUR card off-ramp "0.99% of transaction amount, minimum 3.49 EUR"; non-EUR card off-ramp "4.99% of transaction amount, minimum 5.99 EUR". [Transak fee schedule](https://support.transak.com/en/articles/7845942-how-does-transak-calculate-prices-and-fees) (page dated 2026-10-22), read 2026-12-05. Use the quote endpoint for live fees. |
-| **MoonPay** | Up to 4.5% (card) | UNVERIFIED | Up to $3.99 direct, up to $4.50 for partner referrals | Source: moonpay.com/legal/pricing_disclosure, 2026-10-15. Non-USD orders add 0.25% to 10% to the minimum. Virtual accounts typically about 1%. Cash App Pay 2.9% + $0.30 |
+| **Ramp** | Up to 1.40% (manual bank transfer), up to 2.40% (easy bank transfer), up to 3.9% (card in USD/EUR/GBP), up to 5.45% (card in other currencies), up to 2.90% (Pix) | Not disclosed (pricing policy lists processing and network fees only) | €2.49 | Source: rampnetwork.com/pricing-policy, 2026-12-29. Percentages are maximums; pricing varies by asset, currency and country |
+| **Transak** | Apple Pay / Google Pay 3.5% (EUR) or 5.5% (non-EUR), min €1; card 3.5% (EUR) or 5.5% (non-EUR) + €1; SEPA 0.99%, min €1; off-ramp card 0.99% (EUR, min €3.49) or 4.99% (non-EUR, min €5.99), SEPA 0.6%, min €3 | 0% to 2.5% | €1 SEPA on-ramp; €3 SEPA off-ramp; €3.49 EUR card off-ramp; €5.99 non-EUR card off-ramp | Minimum fees, not minimum amounts: "Where the calculated percentage-based fee is lower than the applicable minimum fee, the minimum fee will apply instead." Spread "0% to 2.5%, depending on how volatile the currency is at the time". [Transak fee schedule](https://support.transak.com/en/articles/7845942-how-does-transak-calculate-prices-and-fees), read 2026-12-29. Use the quote endpoint for live fees. |
+| **MoonPay** | Up to 4.5% (card) | Not disclosed (pricing disclosure says asset price includes any applicable spread) | Up to $3.99 direct, up to $4.50 for partner referrals | Source: moonpay.com/legal/pricing_disclosure, 2026-12-29. Non-USD orders add 0.25% to 10% to the minimum. Virtual accounts typically about 1%. Cash App Pay 2.9% + $0.30 |
 | **Stripe** | Custom | Custom | Custom | Usage-based pricing for businesses. Stripe docs (2026-10-15) publish no fee figures; hosted onramp is in public preview and needs an application |
-| **Coinbase Pay (Onramp)** | 2.5% debit card, 1% ACH, plus spread | UNVERIFIED | n/a (not a fee; Apple Pay / Google Pay minimum purchase about $5) | Source: docs.cdp.coinbase.com FAQ, 2026-12-24. Free for developers. Guest checkout in the hosted widget deprecated 2026-06-30 |
+| **Coinbase Pay (Onramp)** | 2.5% debit card, 1% ACH, plus spread | Not disclosed (FAQ says a spread is included in the price) | n/a (not a fee; Apple Pay / Google Pay minimum purchase about $5) | Source: docs.cdp.coinbase.com FAQ, 2026-12-29. Free for developers. Guest checkout in the hosted widget deprecated 2026-06-30 |
 | **CoinGate** (merchant) | 1% payment processing | n/a | Crypto payouts €0.50 + 0.5% | Source: coingate.com/pricing, 2026-10-15 |
 | **BitPay** (merchant) | 2% + $0.25 under $500k/month; 1.5% + $0.25 to $1M; 1% + $0.25 above | n/a | n/a | Source: bitpay.com/pricing, 2026-10-15 |
 
@@ -237,6 +237,8 @@ Why this model:
 
 ### Transak
 - **Website:** [transak.com](https://transak.com/)
+- Production countries API lists 25 allowed countries (read 2026-12-29); transak.com/pricing states 52+ countries
+- Fee schedule: SEPA on-ramp 0.99% (min €1), card 3.5% + €1 EUR or 5.5% + €1 non-EUR, spread 0% to 2.5% ([fee schedule](https://support.transak.com/en/articles/7845942-how-does-transak-calculate-prices-and-fees), read 2026-12-29)
 - Best for developers seeking React SDK
 - Wide chain and token support
 - Good documentation
@@ -245,6 +247,7 @@ Why this model:
 ### MoonPay
 - **Website:** [moonpay.com](https://www.moonpay.com/)
 - Broad coverage: 170 countries allow buying and 101 allow selling ([MoonPay countries API](https://api.moonpay.com/v3/countries), read 2026-12-25)
+- Pricing disclosure says the asset price shown includes any applicable spread, without a percentage ([pricing disclosure](https://www.moonpay.com/legal/pricing_disclosure), read 2026-12-29)
 - Highest conversion rates
 - High fees but reliable
 - Good widget integration
@@ -253,6 +256,7 @@ Why this model:
 - **Website:** [docs.cdp.coinbase.com/onramp](https://docs.cdp.coinbase.com/onramp/introduction/welcome)
 - Now branded Coinbase Onramp (developer docs: docs.cdp.coinbase.com/onramp). Available in all countries Coinbase operates in except Japan; debit cards in the US plus 90+ countries, credit cards in 90 countries excluding the US, ACH US only
 - Guest checkout (debit card, Apple Pay) via the hosted widget was deprecated on 2026-06-30
+- FAQ says Coinbase Onramp includes a spread in the price for buys, without a percentage ([FAQ](https://docs.cdp.coinbase.com/onramp/additional-resources/faq), read 2026-12-29)
 - Close integration with the Coinbase ecosystem
 - Strong Base L2 support
 - Excellent SDK and documentation
@@ -261,6 +265,7 @@ Why this model:
 
 ### Ramp
 - **Website:** [rampnetwork.com](https://rampnetwork.com/)
+- Pricing policy lists processing and network fees only and gives no spread figure ([pricing policy](https://rampnetwork.com/pricing-policy), read 2026-12-29)
 - Lowest fees for bank transfers
 - Strong EU/SEPA support
 - Focus on L2 chains
@@ -282,6 +287,7 @@ Why this model:
 
 ### Simplex
 - **Website:** [simplex.com](https://www.simplex.com/)
+- No fee minimum is published on the official site (read 2026-12-29)
 - High transaction limits
 - Strong card processing
 - Good widget integration
@@ -317,11 +323,11 @@ Why this model:
 - Good widget integration
 - Competitive fees
 - Strong EU payment methods
-- 170+ countries per guardarian.com, 1000+ coins, 20+ payment methods (2026-10-15); site says "zero extra costs" and gives no fee figure
+- 170+ countries per guardarian.com, 1000+ coins, 20+ payment methods (2026-12-29); site says "zero extra costs" and gives no minimum fee figure (daily minimum amount €15)
 
 ### CoinSwitch
 - **Website:** [coinswitch.co](https://coinswitch.co/)
-- India only: users must be Indian citizens resident in India (coinswitch.co terms, read 2026-12-24)
+- India only: users must be Indian citizens resident in India (coinswitch.co terms, read 2026-12-24); homepage says trading starts from ₹100 (read 2026-12-29), no fee schedule published
 - Good API integration
 - Local payment methods (UPI, etc.)
 - Medium fees
@@ -331,8 +337,8 @@ Why this model:
 - **Website:** [utorg.com](https://utorg.com/)
 - Multi-chain support
 - Good widget integration
-- Widget shows "Service fee 0%"; no other schedule published
-- 130+ countries per utorg.com (restricted residency list includes Germany, Netherlands, Austria, Japan, Singapore), 30+ local payment methods (2026-10-15)
+- Widget shows "Service fee 0%"; no other schedule published (utorg.com/about-utorg, 2026-12-29); backed by Dragonfly and TA Ventures
+- 130+ countries per utorg.com (restricted residency list includes Germany, Netherlands, Austria, Japan, Singapore), 30+ local payment methods (2026-12-29)
 - Balanced offering
 
 ### CoinGate
@@ -345,6 +351,7 @@ Why this model:
 
 ### BitPay
 - **Website:** [bitpay.com](https://bitpay.com/)
+- Merchant pricing: 2% + $0.25 under $500k/month, 1.5% + $0.25 to $1M, 1% + $0.25 above ([pricing](https://bitpay.com/pricing), read 2026-12-29); no consumer minimum fee published
 - Bitcoin-focused
 - Strong merchant tools
 - Good API
@@ -353,6 +360,7 @@ Why this model:
 
 ### Changelly
 - **Website:** [changelly.com](https://changelly.com/)
+- No end-user minimum fee is published on changelly.com/business (read 2026-12-29)
 - Exchange-focused
 - Good API integration
 - Medium fees
@@ -361,15 +369,16 @@ Why this model:
 
 ### Coinify
 - **Website:** [coinify.com](https://www.coinify.com/)
-- **Status:** ⚠️ The site says services are temporarily unavailable (read 2026-12-05).
+- **Status:** ⚠️ The site says services are temporarily unavailable (read 2026-12-29).
 - European focus
 - Good API
 - Medium fees
-- 170+ countries per coinify.com (2026-10-15); fee page not fetched
+- 170+ countries per coinify.com (2026-12-29); fee page publishes no figure and the site banner says services are temporarily unavailable
 - EU payment methods
 
 ### onesafe
 - **Website:** [onesafe.io](https://onesafe.io/)
+- No public funding disclosure on the official site (read 2026-12-29), so Funding stays 🔴 Unknown
 - Enterprise-focused
 - 0.15% for fiat deposits and withdrawals, plus 0.25% on FX deposits; USDC is free on paid plans ([onesafe pricing](https://onesafe.io/pricing), read 2026-12-25).
 - Select global coverage
@@ -390,6 +399,7 @@ Why this model:
 - Simple integration
 - High fees
 - ~190+ countries (buying), per coinmama.com 2026-10-15
+- Coinmama adds no fee of its own; third-party providers process purchases and show their fees before confirmation ([Coinmama fees](https://www.coinmama.com/fees), read 2026-12-29)
 - Basic widget
 - Best for simple on-ramp needs
 
@@ -432,7 +442,7 @@ No host match (not verified either way): Stripe, Changelly, Sardine, Guardarian,
 
 ---
 
-**Last Updated:** December 26, 2026
+**Last Updated:** December 29, 2026
 
 **Verification Notes:**
 - Sources are cited inline.
