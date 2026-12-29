@@ -4,7 +4,7 @@ Sources below were read December 10, 2026. Unknown means the value is not verifi
 
 ## Kalshi
 
-CFTC oversight is stated by Kalshi. State-level availability is Unknown. Fees apply to expected earnings; makers pay on some markets. Fee coefficients are in Kalshi's [fee schedule](https://kalshi.com/docs/kalshi-fee-schedule.pdf). Resolution follows contract terms and settlement sources. Custody and open source status are Unknown. REST, WebSocket and FIX APIs are available.
+CFTC oversight is stated by Kalshi. State-level availability is Unknown. Fees apply to expected earnings; makers pay on some markets. Fee coefficients are in Kalshi's [fee schedule](https://kalshi.com/docs/kalshi-fee-schedule.pdf). Resolution follows contract terms and settlement sources. Balances sit in a centralized Kalshi account (USD); Kalshi Klear, its CFTC-regulated clearinghouse, clears trades. The exchange platform is proprietary; Kalshi's public GitHub organisation publishes API starter code and analysis tools, not exchange source. REST, WebSocket and FIX APIs are available.
 
 Sources: [fees](https://help.kalshi.com/en/articles/13823805-fees), [rounding](https://docs.kalshi.com/getting_started/fee_rounding.md), [series](https://api.elections.kalshi.com/trade-api/v2/series?limit=2), [API](https://docs.kalshi.com/welcome), [trading from outside the US](https://help.kalshi.com/en/articles/14026044-can-i-trade-on-kalshi-from-outside-the-united-states) (read 2026-12-24).
 
@@ -16,7 +16,7 @@ Sources: [contracts](https://docs.polymarket.com/resources/contracts.md), [fees]
 
 ## Opinion
 
-Taker fees range from 0% to 1%, with a $5 minimum order and $0.25 minimum fee. Most markets resolve through Opinion AI, with the method listed per market. Custody and open source status are Unknown. REST and WebSocket APIs and SDKs are available.
+Taker fees range from 0% to 1%, with a $5 minimum order and $0.25 minimum fee. Most markets resolve through Opinion AI, with the method listed per market. Trades settle on-chain from a connected Web3 wallet; the docs do not state an operator custody role. The docs link no source repository and no official GitHub organisation is stated. REST and WebSocket APIs and SDKs are available.
 
 Sources: [API](https://docs.opinion.trade/developer-guide/opinion-open-api/overview), [fees](https://docs.opinion.trade/trade-on-opinion.trade/fees), [terms](https://docs.opinion.trade/legal/terms-of-use), [resolution](https://docs.opinion.trade/trade-on-opinion.trade/resolution).
 
