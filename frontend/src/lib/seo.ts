@@ -374,6 +374,12 @@ interface WalletSchemaData {
   secureElement?: boolean;
   secureElementType?: string;
   connectivity?: string[];
+  /** Activity column: only a sold-and-active product may claim InStock. */
+  active?: 'active' | 'slow' | 'inactive' | 'private';
+  /** Price cell carries the unverified marker, so no real offer exists. */
+  priceUnverified?: boolean;
+  /** Product is marked discontinued/not sold in the table, so it is not in stock. */
+  discontinued?: boolean;
 }
 
 function parsePriceRange(priceText?: string) {
@@ -431,6 +437,21 @@ export function generateWalletProductSchema(
 
   if (type === 'hardware') {
     const priceRange = parsePriceRange(wallet.priceText);
+    if (wallet.priceUnverified) {
+      // No verified price in the table data: no real offer, so not a Product.
+      return {
+        ...baseSchema,
+        '@type': 'Thing',
+      };
+    }
+    if (!priceRange && wallet.price == null && wallet.priceEur == null) {
+      // No real price anywhere in the table data: no offer, so not a Product.
+      return {
+        ...baseSchema,
+        '@type': 'Thing',
+      };
+    }
+    const inStock = !wallet.discontinued && wallet.active !== 'inactive';
     return {
       ...baseSchema,
       '@type': 'Product',
@@ -445,12 +466,12 @@ export function generateWalletProductSchema(
       offers: priceRange ? {
         '@type': 'AggregateOffer',
         ...priceRange,
-        availability: 'https://schema.org/InStock',
+        availability: inStock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
       } : {
         '@type': 'Offer',
         price: (wallet.price ?? wallet.priceEur)?.toString() || undefined,
         priceCurrency: wallet.price === undefined && wallet.priceEur !== undefined ? 'EUR' : 'USD',
-        availability: 'https://schema.org/InStock',
+        availability: inStock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
       },
       additionalProperty: [
         ...(wallet.secureElement ? [{

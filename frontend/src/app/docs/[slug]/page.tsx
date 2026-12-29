@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { getAllDocuments, getDocumentBySlug, getDocumentSlugs, extractTableOfContents, getDetailsDocument } from '@/lib/markdown';
 import { calculateReadingTime, formatReadingTime, optimizeMetaDescription, generateKeywords, getOgImagePath, markdownToPlainText, extractFAQsFromMarkdown, generateFAQSchema, generateBreadcrumbSchema, generateArticleSchema, serializeJsonLd } from '@/lib/seo';
 import { EnhancedMarkdownRenderer } from '@/components/EnhancedMarkdownRenderer';
+import { getDiscontinuedNames } from '@/lib/related-wallets';
 import { TableOfContents } from '@/components/TableOfContents';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { SocialShare } from '@/components/SocialShare';
@@ -182,21 +183,50 @@ export default async function DocumentPage({ params: paramsPromise }: PageProps)
   // Use only primary-table data rows for both the items and their count.
   const itemType = comparisonItemTypes[document.slug];
   const comparisonRows = itemType ? parseMarkdownTable(document.content).slice(1) : [];
+  const tableHeader = itemType ? parseMarkdownTable(document.content)[0] ?? [] : [];
+  const priceColumn = tableHeader.indexOf('Price');
+  const activityColumn = tableHeader.indexOf('Activity');
+  const itemOffer = (row: string[]): object | undefined => {
+    if (itemType !== 'Product' || priceColumn === -1) return undefined;
+    const nameCell = row[0] ?? '';
+    const boldName = (nameCell.match(/\*\*([^*]+)\*\*/)?.[1] ?? nameCell ?? '').trim().toLowerCase();
+    const discontinuedNames = getDiscontinuedNames('hardware');
+    if (nameCell.includes('~~')) return undefined; // discontinued row: no current offer
+    if (discontinuedNames?.has(boldName)) return undefined; // discontinued row: no current offer
+    const priceCell = (row[priceColumn] ?? '').replace(/[~*]/g, '').trim();
+    if (!priceCell || priceCell.includes('‡')) return undefined;
+    const usd = /^\$(\d+(?:\.\d+)?)$/.exec(priceCell);
+    const eur = /^€(\d+(?:\.\d+)?)$/.exec(priceCell);
+    if (!usd && !eur) return undefined;
+    const currency = usd ? 'USD' : 'EUR';
+    const price = usd ? usd[1] : eur?.[1];
+    if (!price) return undefined;
+    const offer: Record<string, unknown> = { '@type': 'Offer', price, priceCurrency: currency };
+    const activity = activityColumn === -1 ? '' : row[activityColumn] ?? '';
+    if (activity.includes('❌')) offer.availability = 'https://schema.org/OutOfStock';
+    else if (activity.includes('✅') || activity.includes('⚠️')) offer.availability = 'https://schema.org/InStock';
+    return offer as object;
+  };
   const itemListSchema = itemType ? {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
     name: document.title,
     description: enhancedDescription,
     numberOfItems: comparisonRows.length,
-    itemListElement: comparisonRows.map(([nameCell], index) => ({
-      '@type': 'ListItem',
-      position: index + 1,
-      item: {
-        '@type': itemType,
-        name: markdownToPlainText(nameCell?.match(/\*\*([^*]+)\*\*/)?.[1] ?? nameCell ?? ''),
-        description: `Featured in ${document.title}`,
-      },
-    })),
+    itemListElement: comparisonRows.map((row, index) => {
+      const [nameCell] = row;
+      const offers = itemOffer(row);
+      return {
+        '@type': 'ListItem',
+        position: index + 1,
+        item: {
+          '@type': itemType === 'Product' ? (offers ? itemType : 'Thing') : itemType,
+          name: markdownToPlainText(nameCell?.match(/\*\*([^*]+)\*\*/)?.[1] ?? nameCell ?? ''),
+          description: `Featured in ${document.title}`,
+          ...(offers ? { offers } : {}),
+        },
+      };
+    }),
   } : null;
 
   return (

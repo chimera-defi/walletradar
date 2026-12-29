@@ -1,4 +1,5 @@
 [
+  { "from": "/docs/hardware-wallet-comparison-table/", "to": "/docs/hardware-wallets/", "reason": "Old table route renamed to /docs/hardware-wallets/ in the wallet table URL rename." },
   { "from": "/docs/software-wallets-details/", "to": "/docs/software-wallets/#details", "reason": "DETAILS folded into the category page." },
   { "from": "/docs/hardware-wallets-details/", "to": "/docs/hardware-wallets/#details", "reason": "DETAILS folded into the category page." },
   { "from": "/docs/crypto-cards-details/", "to": "/docs/crypto-cards/#details", "reason": "DETAILS folded into the category page." },
