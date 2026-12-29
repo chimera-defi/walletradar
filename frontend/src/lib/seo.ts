@@ -216,8 +216,9 @@ export function generateWalletKeywords(
 export function markdownToPlainText(content: string): string {
   return content
     .replace(/```[\s\S]*?```/g, '')
+    // Drop HTML tags but keep code spans, where <address> is text.
+    .replace(/(`[^`]+`)|<[a-zA-Z!\/][^<>]*>/g, (_, code) => code ?? '')
     .replace(/`([^`]+)`/g, '$1')
-    .replace(/<[a-zA-Z!\/][^<>]*>/g, '')
     .replace(/!\[([^\]]*)\]\([^\)]+\)/g, '')
     .replace(/\[([^\]]*)\]\([^\)]+\)/g, '$1')
     .replace(/^#{1,6}\s+(.+)$/gm, '$1')

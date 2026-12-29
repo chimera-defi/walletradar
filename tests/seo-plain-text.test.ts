@@ -31,6 +31,13 @@ describe('markdownToPlainText', () => {
   });
 });
 
+describe('markdownToPlainText HTML', () => {
+  it('strips tags but keeps placeholders inside code spans', () => {
+    const md = '<img src="/chains/eth.svg"> URI `bitcoin:<address>?amount=<value>` <b>now</b>';
+    expect(markdownToPlainText(md)).toBe('URI bitcoin:<address>?amount=<value> now');
+  });
+});
+
 describe('generateKeywords', () => {
   it('adds category and detected topic keywords, deduplicated and capped', () => {
     const kws = generateKeywords('Crypto Loans', 'comparison', 'Borrow against bitcoin with a DeFi lending protocol.');
