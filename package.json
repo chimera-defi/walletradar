@@ -5,6 +5,7 @@
     "test:utils": "vitest run tests/"
   },
   "devDependencies": {
+    "jsdom": "^26",
     "vitest": "^4.1.11"
   }
 }

@@ -157,7 +157,8 @@ export function SiteSearch() {
 
   useEffect(() => {
     if (resultsRef.current && results.length > 0) {
-      const selectedElement = resultsRef.current.children[selectedIndex] as HTMLElement;
+      const buttons = resultsRef.current.querySelectorAll('button');
+      const selectedElement = buttons[selectedIndex] as HTMLElement | undefined;
       if (selectedElement) {
         selectedElement.scrollIntoView({ block: 'nearest' });
       }
