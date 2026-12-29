@@ -56,7 +56,7 @@ The method is defined in the [contributing guide](https://github.com/chimera-def
 - When a cell is missing or marked TBD, the code uses a default value for it.
 
 <details>
-<summary><b>Worked example: Rabby scores 86, recomputed by the script</b></summary>
+<summary><b>Worked example: Rabby scores 89, recomputed by the script</b></summary>
 
 ### One wallet, recomputed by the script
 

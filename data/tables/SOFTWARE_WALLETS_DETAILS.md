@@ -5,16 +5,16 @@
 > The snapshot below mirrors the main comparison table's order and scores; use the main table for current values.
 
 <!-- GENERATED_SOFTWARE_SNAPSHOT_START -->
-> **Current generated snapshot:** Ambire (88, Smart wallet, 🟢), MetaMask (87, Compatibility, 🟢), Rabby (86, Development, 🟢), and Trust (82, Multi-chain, 🟢). Regenerated from [SOFTWARE_WALLETS.md](./SOFTWARE_WALLETS.md) by `scripts/sync_table_scores.js` using methodology `2026-04-visible-columns-v3`.
+> **Current generated snapshot:** Rabby (89, Development, 🟢), MetaMask (87, Compatibility, 🟢), Trust (82, Multi-chain, 🟢), and Ambire (78, Smart wallet, 🟢). Regenerated from [SOFTWARE_WALLETS.md](./SOFTWARE_WALLETS.md) by `scripts/sync_table_scores.js` using methodology `2026-04-visible-columns-v3`.
 
 ### Current Top Rows (generated)
 | Rank | Wallet | Score | Best For | Rec |
 | ---- | ------ | ----- | -------- | --- |
-| 1 | **Ambire** | 88 | Smart wallet | 🟢 |
+| 1 | **Rabby** | 89 | Development | 🟢 |
 | 2 | **MetaMask** | 87 | Compatibility | 🟢 |
-| 3 | **Rabby** | 86 | Development | 🟢 |
-| 4 | **Trust** | 82 | Multi-chain | 🟢 |
-| 5 | **Brave** | 77 | Brave users | 🟢 |
+| 3 | **Trust** | 82 | Multi-chain | 🟢 |
+| 4 | **Ambire** | 78 | Smart wallet | 🟢 |
+| 5 | **Brave** | 76 | Brave users | 🟢 |
 <!-- GENERATED_SOFTWARE_SNAPSHOT_END -->
 
 **Data Sources:** GitHub REST API (stars, issues, last commit; refreshed weekly), [WalletBeat](https://walletbeat.fyi)

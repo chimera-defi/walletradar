@@ -1,6 +1,6 @@
 ---
 title: "Best Ethereum Wallet in 2026: Self-Custody Picks"
-description: "Wallet Radar picks for self-custody Ethereum wallets: Rabby (86), Trust (82), Rainbow (69), and MetaMask (87) for compatibility."
+description: "Wallet Radar picks for self-custody Ethereum wallets: Rabby (89), Trust (82), Rainbow (69), and MetaMask (87) for compatibility."
 category: comparison
 lastUpdated: "2026-12-26"
 author: "Wallet Radar"
@@ -11,10 +11,10 @@ tags: ["guide", "ethereum", "wallets", "defi", "nft", "multi-chain"]
 
 ## Quick Answer
 
-- **Best for developers:** **Rabby (86)** ([rabby.io](https://rabby.io/))
+- **Best for developers:** **Rabby (89)** ([rabby.io](https://rabby.io/))
 - **Best multi-chain stability:** **Trust (82)** ([trustwallet.com](https://trustwallet.com/))
 - **NFT and Ethereum focus:** **Rainbow (69)** ([software wallet table](/docs/software-wallets/))
-- **Highest software table score:** **Ambire (88)** ([Ambire](https://www.ambire.com/))
+- **Highest software table score:** **Ambire (78)** ([Ambire](https://www.ambire.com/))
 - **Compatibility:** **MetaMask (87)** ([metamask.com](https://metamask.com/))
 
 Source: [software wallet table](https://github.com/chimera-defi/walletradar/blob/main/data/tables/SOFTWARE_WALLETS.md) ([site view](/docs/software-wallets/))
@@ -25,8 +25,8 @@ Source: [software wallet table](https://github.com/chimera-defi/walletradar/blob
 
 | Wallet | Score | Best For |
 |--------|-------|----------|
-| **Ambire** | 88 | Smart wallet |
-| **Rabby** | **86** | Development + safety |
+| **Ambire** | 78 | Smart wallet |
+| **Rabby** | **89** | Development + safety |
 | **Trust** | 82 | Multi-chain stability |
 | **Rainbow** | 69 | Ethereum/NFT UX |
 | **MetaMask** | 87 | Compatibility |
