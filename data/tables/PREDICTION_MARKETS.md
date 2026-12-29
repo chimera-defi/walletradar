@@ -17,7 +17,7 @@ Prediction markets offer contracts on events. Manifold uses play money. Venues a
 | [**Opinion**](https://opinion.trade) | Barred | Live | On-chain | BNB Chain | USDT | ~$8.36K | ~$841K | ~$6.34B | 2025-10 | ~$20M Series A (2026-02) |
 | [**Limitless**](https://limitless.exchange) | Barred | Live | On-chain | Base | USDC | ~$3.58K | ~$234K | ~$1.47B | 2024-09 | ~$9M Seed (2025-10) |
 | [**Myriad**](https://myriad.markets) | Unknown | Live | On-chain book and AMM | BNB Chain; other EVM | USD1; some USDT | ~$241 | ~$12.9K | ~$235M | 2025-09 | - |
-| [**Azuro**](https://azuro.org) | Unknown | Paused | On-chain protocol | EVM chains | Unknown | $0 | $0 | ~$9.58M | 2022-07 | ~$3.5M Private (2024-04) |
+| [**Azuro**](https://azuro.org) | Barred | Paused | On-chain protocol | EVM chains | USDT; WETH; WXDAI (chain-dependent) | $0 | $0 | ~$9.58M | 2022-07 | ~$3.5M Private (2024-04) |
 | [**Manifold**](https://manifold.markets) | Unknown | Live | Play-money | - | Mana (no cash value) | - | - | - | - | - |
 | [**PredictIt**](https://www.predictit.org) | Unknown | Live | US exchange | US | USD | - | - | - | - | - |
 
