@@ -1,4 +1,5 @@
 import { brand } from './brand';
+import { getDiscontinuedNames } from './related-wallets';
 
 /** Prevent JSON-LD content from closing its enclosing HTML script element. */
 export function serializeJsonLd(schema: object): string {
@@ -449,7 +450,11 @@ export function generateWalletProductSchema(
         '@type': 'Thing',
       };
     }
-    const inStock = wallet.active !== 'inactive';
+    const discontinuedNames = getDiscontinuedNames('hardware');
+    const discontinued = discontinuedNames
+      ? discontinuedNames.has((wallet.name ?? '').trim().toLowerCase())
+      : false;
+    const inStock = !discontinued && wallet.active !== 'inactive';
     return {
       ...baseSchema,
       '@type': 'Product',

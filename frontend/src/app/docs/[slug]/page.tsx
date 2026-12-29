@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { getAllDocuments, getDocumentBySlug, getDocumentSlugs, extractTableOfContents, getDetailsDocument } from '@/lib/markdown';
 import { calculateReadingTime, formatReadingTime, optimizeMetaDescription, generateKeywords, getOgImagePath, markdownToPlainText, extractFAQsFromMarkdown, generateFAQSchema, generateBreadcrumbSchema, generateArticleSchema, serializeJsonLd } from '@/lib/seo';
 import { EnhancedMarkdownRenderer } from '@/components/EnhancedMarkdownRenderer';
+import { getDiscontinuedNames } from '@/lib/related-wallets';
 import { TableOfContents } from '@/components/TableOfContents';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { SocialShare } from '@/components/SocialShare';
@@ -188,7 +189,10 @@ export default async function DocumentPage({ params: paramsPromise }: PageProps)
   const itemOffer = (row: string[]): object | undefined => {
     if (itemType !== 'Product' || priceColumn === -1) return undefined;
     const nameCell = row[0] ?? '';
+    const boldName = (nameCell.match(/\*\*([^*]+)\*\*/)?.[1] ?? nameCell ?? '').trim().toLowerCase();
+    const discontinuedNames = getDiscontinuedNames('hardware');
     if (nameCell.includes('~~')) return undefined; // discontinued row: no current offer
+    if (discontinuedNames?.has(boldName)) return undefined; // discontinued row: no current offer
     const priceCell = (row[priceColumn] ?? '').replace(/[~*]/g, '').trim();
     if (!priceCell || priceCell.includes('‡')) return undefined;
     const usd = /^\$(\d+(?:\.\d+)?)$/.exec(priceCell);

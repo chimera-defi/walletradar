@@ -12,6 +12,7 @@ import { ScoreBreakdownBar, getScoreBreakdownShortLabel } from '@/components/Sco
 import { aboutBrandLabel, brand, withBrand } from '@/lib/brand';
 import { serializeJsonLd } from '@/lib/seo';
 import { getWalletDetailHref } from '@/lib/wallet-links';
+import { getDiscontinuedNames, isInactiveOrDiscontinued } from '@/lib/related-wallets';
 import type { WalletData } from '@/types/wallets';
 
 const baseUrl = brand.baseUrl;
@@ -230,7 +231,8 @@ export default function HomePage() {
       price: price.toString(),
       priceCurrency: topHardware.price === undefined && topHardware.priceEur !== undefined ? 'EUR' : 'USD',
     };
-    if (topHardware.active === 'inactive') offer.availability = 'https://schema.org/OutOfStock';
+    const unavailable = isInactiveOrDiscontinued(topHardware, getDiscontinuedNames('hardware'));
+    if (unavailable) offer.availability = 'https://schema.org/OutOfStock';
     else if (topHardware.active === 'active' || topHardware.active === 'slow') offer.availability = 'https://schema.org/InStock';
     return offer as object;
   })();
