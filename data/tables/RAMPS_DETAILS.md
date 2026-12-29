@@ -30,11 +30,11 @@ Fees are the biggest friction point for users. They typically consist of three p
 
 | Provider | Est. Processing Fee | Est. Spread | Min. Fee | Notes |
 |----------|---------------------|-------------|----------|-------|
-| **Ramp** | Up to 1.40% (manual bank transfer), up to 2.40% (easy bank transfer), up to 3.9% (card in USD/EUR/GBP), up to 5.45% (card in other currencies), up to 2.90% (Pix) | UNVERIFIED | €2.49 | Source: rampnetwork.com/pricing-policy, 2026-10-15. Percentages are maximums; pricing varies by asset, currency and country |
-| **Transak** | Varies by method | UNVERIFIED | €1 SEPA on-ramp; €3 SEPA off-ramp; €3.49 EUR card off-ramp; €5.99 non-EUR card off-ramp | Minimum fees, not minimum amounts: "Where the calculated percentage-based fee is lower than the applicable minimum fee, the minimum fee will apply instead." Quoted rows: SEPA on-ramp "0.99% of transaction amount, minimum 1 EUR"; SEPA off-ramp "0.6% of transaction amount, minimum 3 EUR"; EUR card off-ramp "0.99% of transaction amount, minimum 3.49 EUR"; non-EUR card off-ramp "4.99% of transaction amount, minimum 5.99 EUR". [Transak fee schedule](https://support.transak.com/en/articles/7845942-how-does-transak-calculate-prices-and-fees) (page dated 2026-10-22), read 2026-12-05. Use the quote endpoint for live fees. |
-| **MoonPay** | Up to 4.5% (card) | UNVERIFIED | Up to $3.99 direct, up to $4.50 for partner referrals | Source: moonpay.com/legal/pricing_disclosure, 2026-10-15. Non-USD orders add 0.25% to 10% to the minimum. Virtual accounts typically about 1%. Cash App Pay 2.9% + $0.30 |
+| **Ramp** | Up to 1.40% (manual bank transfer), up to 2.40% (easy bank transfer), up to 3.9% (card in USD/EUR/GBP), up to 5.45% (card in other currencies), up to 2.90% (Pix) | Not disclosed (pricing policy lists processing and network fees only) | €2.49 | Source: rampnetwork.com/pricing-policy, 2026-12-29. Percentages are maximums; pricing varies by asset, currency and country |
+| **Transak** | Apple Pay / Google Pay 3.5% (EUR) or 5.5% (non-EUR), min €1; card 3.5% (EUR) or 5.5% (non-EUR) + €1; SEPA 0.99%, min €1; off-ramp card 0.99% (EUR, min €3.49) or 4.99% (non-EUR, min €5.99), SEPA 0.6%, min €3 | 0% to 2.5% | €1 SEPA on-ramp; €3 SEPA off-ramp; €3.49 EUR card off-ramp; €5.99 non-EUR card off-ramp | Minimum fees, not minimum amounts: "Where the calculated percentage-based fee is lower than the applicable minimum fee, the minimum fee will apply instead." Spread "0% to 2.5%, depending on how volatile the currency is at the time". [Transak fee schedule](https://support.transak.com/en/articles/7845942-how-does-transak-calculate-prices-and-fees), read 2026-12-29. Use the quote endpoint for live fees. |
+| **MoonPay** | Up to 4.5% (card) | Not disclosed (pricing disclosure says asset price includes any applicable spread) | Up to $3.99 direct, up to $4.50 for partner referrals | Source: moonpay.com/legal/pricing_disclosure, 2026-12-29. Non-USD orders add 0.25% to 10% to the minimum. Virtual accounts typically about 1%. Cash App Pay 2.9% + $0.30 |
 | **Stripe** | Custom | Custom | Custom | Usage-based pricing for businesses. Stripe docs (2026-10-15) publish no fee figures; hosted onramp is in public preview and needs an application |
-| **Coinbase Pay (Onramp)** | 2.5% debit card, 1% ACH, plus spread | UNVERIFIED | n/a (not a fee; Apple Pay / Google Pay minimum purchase about $5) | Source: docs.cdp.coinbase.com FAQ, 2026-12-24. Free for developers. Guest checkout in the hosted widget deprecated 2026-06-30 |
+| **Coinbase Pay (Onramp)** | 2.5% debit card, 1% ACH, plus spread | Not disclosed (FAQ says a spread is included in the price) | n/a (not a fee; Apple Pay / Google Pay minimum purchase about $5) | Source: docs.cdp.coinbase.com FAQ, 2026-12-29. Free for developers. Guest checkout in the hosted widget deprecated 2026-06-30 |
 | **CoinGate** (merchant) | 1% payment processing | n/a | Crypto payouts €0.50 + 0.5% | Source: coingate.com/pricing, 2026-10-15 |
 | **BitPay** (merchant) | 2% + $0.25 under $500k/month; 1.5% + $0.25 to $1M; 1% + $0.25 above | n/a | n/a | Source: bitpay.com/pricing, 2026-10-15 |
 
@@ -237,6 +237,8 @@ Why this model:
 
 ### Transak
 - **Website:** [transak.com](https://transak.com/)
+- Production countries API lists 25 allowed countries (read 2026-12-29); transak.com/pricing states 52+ countries
+- Fee schedule: SEPA on-ramp 0.99% (min €1), card 3.5% + €1 EUR or 5.5% + €1 non-EUR, spread 0% to 2.5% ([fee schedule](https://support.transak.com/en/articles/7845942-how-does-transak-calculate-prices-and-fees), read 2026-12-29)
 - Best for developers seeking React SDK
 - Wide chain and token support
 - Good documentation
@@ -245,6 +247,7 @@ Why this model:
 ### MoonPay
 - **Website:** [moonpay.com](https://www.moonpay.com/)
 - Broad coverage: 170 countries allow buying and 101 allow selling ([MoonPay countries API](https://api.moonpay.com/v3/countries), read 2026-12-25)
+- Pricing disclosure says the asset price shown includes any applicable spread, without a percentage ([pricing disclosure](https://www.moonpay.com/legal/pricing_disclosure), read 2026-12-29)
 - Highest conversion rates
 - High fees but reliable
 - Good widget integration
@@ -253,6 +256,7 @@ Why this model:
 - **Website:** [docs.cdp.coinbase.com/onramp](https://docs.cdp.coinbase.com/onramp/introduction/welcome)
 - Now branded Coinbase Onramp (developer docs: docs.cdp.coinbase.com/onramp). Available in all countries Coinbase operates in except Japan; debit cards in the US plus 90+ countries, credit cards in 90 countries excluding the US, ACH US only
 - Guest checkout (debit card, Apple Pay) via the hosted widget was deprecated on 2026-06-30
+- FAQ says Coinbase Onramp includes a spread in the price for buys, without a percentage ([FAQ](https://docs.cdp.coinbase.com/onramp/additional-resources/faq), read 2026-12-29)
 - Close integration with the Coinbase ecosystem
 - Strong Base L2 support
 - Excellent SDK and documentation
@@ -261,6 +265,7 @@ Why this model:
 
 ### Ramp
 - **Website:** [rampnetwork.com](https://rampnetwork.com/)
+- Pricing policy lists processing and network fees only and gives no spread figure ([pricing policy](https://rampnetwork.com/pricing-policy), read 2026-12-29)
 - Lowest fees for bank transfers
 - Strong EU/SEPA support
 - Focus on L2 chains
@@ -364,7 +369,7 @@ Why this model:
 
 ### Coinify
 - **Website:** [coinify.com](https://www.coinify.com/)
-- **Status:** ⚠️ The site says services are temporarily unavailable (read 2026-12-05).
+- **Status:** ⚠️ The site says services are temporarily unavailable (read 2026-12-29).
 - European focus
 - Good API
 - Medium fees
@@ -373,6 +378,7 @@ Why this model:
 
 ### onesafe
 - **Website:** [onesafe.io](https://onesafe.io/)
+- No public funding disclosure on the official site (read 2026-12-29), so Funding stays 🔴 Unknown
 - Enterprise-focused
 - 0.15% for fiat deposits and withdrawals, plus 0.25% on FX deposits; USDC is free on paid plans ([onesafe pricing](https://onesafe.io/pricing), read 2026-12-25).
 - Select global coverage

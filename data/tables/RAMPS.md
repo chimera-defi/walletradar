@@ -17,11 +17,11 @@
 | [**Ramp**](https://rampnetwork.com/) | 87 | 🟢 | EU / Speed | ~150+ Countries | Low/Medium | ~€2.49 | Good (SDK) | Both | ✅ | ✅ | ✅ | 2017 | 🟡 VC |
 | [**Changelly**](https://changelly.com/) | 86 | 🟢 | Exchange | Global | Medium | Not published | Good (API) | Both | ✅ | ✅ | ✅ | 2015 | 🟢 Revenue |
 | [**Guardarian**](https://guardarian.com/) | 86 | 🟢 | EU focus | ~170+ Countries | Low/Medium | Not published (zero extra costs) | Good (Widget) | Both | ✅ | ✅ | ✅ | 2017 | 🟡 VC |
-| [**Transak**](https://transak.com/) | 85 | 🟢 | Developers | ~64 Countries (sources conflict) ‡ | Medium (Spread + Fee) | From €1 (SEPA on-ramp; varies by method) | Excellent (React SDK) | Both | ✅ | ✅ | ✅ | 2020 | 🟡 VC |
 | [**Coinbase Pay**](https://docs.cdp.coinbase.com/onramp/introduction/welcome) | 84 | 🟢 | Coinbase users | ~90+ Countries | Medium | Not published | Excellent (SDK) | Both | ✅ | ✅ | ✅ | 2012 | 🟢 Coinbase |
 | [**Simplex**](https://www.simplex.com/) | 84 | 🟢 | High limits | ~190+ Countries | Medium/High | Not published | Good (Widget) | Both | ✅ | ✅ | ✅ | 2014 | 🟢 Nuvei |
 | [**Alchemy Pay**](https://ramp.alchemypay.org/#/index) | 82 | 🟢 | Global pay rails | ~170+ Countries | Variable | Custom | Advanced (Plugin/API) | Both | ✅ | ✅ | ✅ | 2018 | 🟡 VC |
 | [**Banxa**](https://banxa.com/) | 81 | 🟢 | Local Pay | Global | Variable | Custom | Good | Both | ✅ | ✅ | ✅ | 2014 | 🟢 OSL Group |
+| [**Transak**](https://transak.com/) | 81 | 🟢 | Developers | ~25 Countries (API; site claims 52+) | Medium (Spread + Fee) | From €1 (SEPA on-ramp; varies by method) | Excellent (React SDK) | Both | ✅ | ✅ | ✅ | 2020 | 🟡 VC |
 | [**Mercuryo**](https://mercuryo.io/) | 80 | 🟡 | B2B | ~150+ Countries | Medium | Custom | Good | Both | ✅ | ✅ | ✅ | 2018 | 🟡 VC |
 | [**MoonPay**](https://www.moonpay.com/) | 79 | 🟡 | Coverage | ~170 Countries | High (Spread + Fee) | ~$3.99 | Great (Widget) | Both | ✅ | ✅ | ✅ | 2019 | 🟡 VC |
 | [**Utorg**](https://utorg.com/) | 79 | 🟡 | Multi-chain | ~130+ Countries | Medium | 0% service fee | Good (Widget) | Both | ✅ | ✅ | ✅ | 2020 | 🟡 VC |
@@ -121,7 +121,7 @@
 
 ## Quick Summary
 
-**Last Updated:** December 26, 2026 | [Scoring Methodology](./RAMPS_DETAILS.md#scoring-methodology) | [Integration Guides](./RAMPS_DETAILS.md#integration-guides)
+**Last Updated:** December 29, 2026 | [Scoring Methodology](./RAMPS_DETAILS.md#scoring-methodology) | [Integration Guides](./RAMPS_DETAILS.md#integration-guides)
 
 **Related:** See [Software Wallet Comparison](./SOFTWARE_WALLETS.md), [Hardware Wallet Comparison](./HARDWARE_WALLETS.md), and [Crypto Credit Card Comparison](./CRYPTO_CARDS.md) for wallet recommendations.
 
