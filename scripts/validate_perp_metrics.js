@@ -359,13 +359,23 @@ function realCalendarDay(s) {
 }
 function main(argv) {
   const known = new Set(['--json', '--now']);
+  let sawNow = false;
+  let rawNow = null;
   for (let i = 0; i < argv.length; i += 1) {
     if (!known.has(argv[i])) {
       console.error(`Unknown argument: ${argv[i]}`);
       console.error('Usage: validate_perp_metrics.js [--now ISO] [--json]');
       return 2;
     }
-    if (argv[i] === '--now') i += 1;
+    if (argv[i] === '--now') {
+      if (sawNow) {
+        console.error('Duplicate argument: --now');
+        return 2;
+      }
+      sawNow = true;
+      rawNow = argv[i + 1];
+      i += 1;
+    }
   }
   const root = path.join(__dirname, '..', 'data', 'tables');
   let data;
@@ -387,10 +397,8 @@ function main(argv) {
     console.error('perp_metrics.json has malformed venue entries (each needs venue and namespace)');
     return 1;
   }
-  const ni = argv.indexOf('--now');
   let now;
-  if (ni >= 0) {
-    const rawNow = argv[ni + 1];
+  if (sawNow) {
     // span() covers a date-only --now as that whole UTC day and requires a zone on full timestamps
     // (zone-less Date.parse would read host-local time), so the clock is the same on every machine.
     const at = rawNow && !rawNow.startsWith('--') ? span(rawNow) : null;
