@@ -45,6 +45,7 @@
   "enkrypt.com": { "vendor": "Enkrypt", "link": null },
   "era-wallet.com": { "vendor": "ERA Wallet", "link": null },
   "ether.fi": { "vendor": "ether.fi", "link": null },
+  "exactly.app": { "vendor": "Exa", "link": null },
   "exodus.com": { "vendor": "Exodus", "link": null },
   "extended.exchange": { "vendor": "Extended", "link": null },
   "figure.com": { "vendor": "Figure", "link": null },
@@ -75,6 +76,7 @@
   "help.1inch.com": { "vendor": "1inch", "link": null },
   "hi.com": { "vendor": "Hi", "link": null },
   "hibachi.xyz": { "vendor": "Hibachi", "link": null },
+  "hyperbeat.org": { "vendor": "Hyperbeat", "link": null },
   "hyperliquid.xyz": { "vendor": "Hyperliquid", "link": null },
   "imkey.im": { "vendor": "imKey", "link": null },
   "jup.ag": { "vendor": "Jupiter", "link": null },
@@ -196,6 +198,7 @@
   "wigwam.app": { "vendor": "Wigwam", "link": null },
   "wirex.one": { "vendor": "Wirex", "link": null },
   "x.place": { "vendor": "Xplace", "link": null },
+  "xapobank.com": { "vendor": "Xapo", "link": null },
   "yodl.me": { "vendor": "YODL Pay", "link": null },
   "zerion.io": { "vendor": "Zerion", "link": null }
 }

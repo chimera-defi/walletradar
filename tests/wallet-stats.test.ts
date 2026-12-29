@@ -40,7 +40,7 @@ describe('getWalletStats', () => {
     }).toEqual({
       softwareWallets: 34,
       hardwareWallets: 44,
-      cryptoCards: 70,
+      cryptoCards: 75,
       ramps: 22,
     });
   });
