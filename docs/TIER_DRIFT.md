@@ -4,7 +4,7 @@ Recommendation tiers (`Rec`: 🟢 recommended, 🟡 situational, ⚪ not for dev
 
 ## Software Wallets
 
-Source: `data/tables/SOFTWARE_WALLETS.md`. Snapshots: 2026-11-01 (e6cad5d), 2026-12-01 (7c4535e), 2026-12-29 (b77295d).
+Source: `data/tables/SOFTWARE_WALLETS.md`. Snapshots: 2026-11-01 (e6cad5d), 2026-12-01 (7c4535e), 2026-12-29 (43b9457).
 
 ### 2026-11-01 → 2026-12-01
 
@@ -25,7 +25,7 @@ Source: `data/tables/SOFTWARE_WALLETS.md`. Snapshots: 2026-11-01 (e6cad5d), 2026
 
 ## Hardware Wallets
 
-Source: `data/tables/HARDWARE_WALLETS.md`. Snapshots: 2026-11-01 (e6cad5d), 2026-12-01 (7c4535e), 2026-12-29 (b77295d).
+Source: `data/tables/HARDWARE_WALLETS.md`. Snapshots: 2026-11-01 (e6cad5d), 2026-12-01 (7c4535e), 2026-12-29 (8b438e7).
 
 ### 2026-11-01 → 2026-12-01
 
@@ -49,7 +49,7 @@ Source: `data/tables/HARDWARE_WALLETS.md`. Snapshots: 2026-11-01 (e6cad5d), 2026
 
 ## Crypto Cards
 
-Source: `data/tables/CRYPTO_CARDS.md`. Snapshots: 2026-11-01 (d315f80), 2026-12-29 (b77295d).
+Source: `data/tables/CRYPTO_CARDS.md`. Snapshots: 2026-11-01 (d315f80), 2026-12-29 (53f9c8e).
 
 ### 2026-11-01 → 2026-12-29
 
@@ -85,7 +85,7 @@ Source: `data/tables/CRYPTO_CARDS.md`. Snapshots: 2026-11-01 (d315f80), 2026-12-
 
 ## Ramps
 
-Source: `data/tables/RAMPS.md`. Snapshots: 2026-11-01 (07c9072), 2026-12-29 (b77295d).
+Source: `data/tables/RAMPS.md`. Snapshots: 2026-11-01 (07c9072), 2026-12-29 (37b4dd7).
 
 ### 2026-11-01 → 2026-12-29
 
@@ -104,7 +104,7 @@ Source: `data/tables/RAMPS.md`. Snapshots: 2026-11-01 (07c9072), 2026-12-29 (b77
 
 ## QR Payments
 
-Source: `data/tables/QR_PAYMENTS.md`. Snapshots: 2026-11-01 (07c9072), 2026-12-29 (b77295d).
+Source: `data/tables/QR_PAYMENTS.md`. Snapshots: 2026-11-01 (07c9072), 2026-12-29 (d241d53).
 
 ### 2026-11-01 → 2026-12-29
 

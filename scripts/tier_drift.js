@@ -92,9 +92,9 @@ function git(root, args) {
   });
 }
 
-function readAt(root, file, beforeIso, latest) {
+function readAt(root, file, beforeIso) {
   const rel = path.posix.join('data', 'tables', file);
-  const args = latest ? ['rev-parse', 'HEAD'] : ['rev-list', '-1', '--before', beforeIso, 'HEAD', '--', rel];
+  const args = ['rev-list', '-1', '--before', beforeIso, 'HEAD', '--', rel];
   let sha = '';
   try {
     sha = git(root, args).trim();
@@ -116,18 +116,15 @@ function buildSnapshots(root, file, asOf, months) {
   const candidates = monthStarts(asOf, months).map((date) => ({
     label: isoDate(date),
     before: `${isoDate(date)}T00:00:00Z`,
-    latest: false,
   }));
   if (candidates.length === 0 || candidates[candidates.length - 1].label !== latestLabel) {
     const next = new Date(asOf.getTime() + 86400000);
-    candidates.push({ label: latestLabel, before: `${isoDate(next)}T00:00:00Z`, latest: true });
-  } else {
-    candidates[candidates.length - 1].latest = true;
+    candidates.push({ label: latestLabel, before: `${isoDate(next)}T00:00:00Z` });
   }
 
   const snapshots = [];
   for (const candidate of candidates) {
-    const read = readAt(root, file, candidate.before, candidate.latest);
+    const read = readAt(root, file, candidate.before);
     if (!read) continue;
     if (snapshots.length > 0 && snapshots[snapshots.length - 1].sha === read.sha) continue;
     snapshots.push({
