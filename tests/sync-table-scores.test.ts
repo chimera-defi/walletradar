@@ -215,3 +215,41 @@ it('syncs a table fee that starts with "Up to" instead of truncating it to the f
   const cells = row!.split('|').map((cell) => cell.trim());
   expect(cells[5]).toBe('Up to 2.5%');
 });
+
+it('syncs a whole multi-word fee value instead of only its first word', () => {
+  const { root, script, spawnSync } = copySyncRepo();
+  const asOf = ['--as-of', '2026-12-18T00:00:00Z'];
+  changeTableCell(root, 'CRYPTO_CARDS.md', '**Reap**', 'FX Fee', 'Not published');
+  const write = spawnSync(process.execPath, [script, '--write', ...asOf], { encoding: 'utf8' });
+  expect(write.status).toBe(0);
+  const article = fs.readFileSync(path.join(root, 'articles', 'best-crypto-card.md'), 'utf8');
+  const row = article.split('\n').find((line) => line.startsWith('|') && line.includes('**Reap**'));
+  expect(row).toBeTruthy();
+  const cells = row!.split('|').map((cell) => cell.trim());
+  expect(cells[5]).toBe('Not published');
+  const clean = spawnSync(process.execPath, [script, ...asOf], { encoding: 'utf8' });
+  expect(clean.status).toBe(0);
+  expect(clean.stdout).not.toContain('drift');
+});
+
+it('replaces mixed multi-word fee values whole without leftovers or truncation', () => {
+  const { root, script, spawnSync } = copySyncRepo();
+  const asOf = ['--as-of', '2026-12-18T00:00:00Z'];
+  const articlePath = path.join(root, 'articles', 'best-crypto-card.md');
+  const original = fs.readFileSync(articlePath, 'utf8');
+  const withIssuer = original.replace(
+    '| **Reap** | 60 | Hong Kong, Mexico | TBD | 2% | TBD |',
+    '| **Reap** | 60 | Hong Kong, Mexico | TBD | 2% per issuer | TBD |',
+  );
+  expect(withIssuer).not.toBe(original);
+  fs.writeFileSync(articlePath, withIssuer);
+  changeTableCell(root, 'CRYPTO_CARDS.md', '**Reap**', 'FX Fee', 'See terms');
+  changeTableCell(root, 'CRYPTO_CARDS.md', '**Meow Card**', 'FX Fee', 'TBD or 0%');
+  const write = spawnSync(process.execPath, [script, '--write', ...asOf], { encoding: 'utf8' });
+  expect(write.status).toBe(0);
+  const article = fs.readFileSync(articlePath, 'utf8');
+  const reap = article.split('\n').find((line) => line.startsWith('|') && line.includes('**Reap**'));
+  const meow = article.split('\n').find((line) => line.startsWith('|') && line.includes('**Meow Card**'));
+  expect(reap!.split('|').map((cell) => cell.trim())[5]).toBe('See terms');
+  expect(meow!.split('|').map((cell) => cell.trim())[5]).toBe('TBD or 0%');
+});

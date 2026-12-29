@@ -106,7 +106,10 @@ function validateMetric(rec, key, now, { previous } = {}) {
   else if ((now - at[1]) / 3600000 > T.staleHours) fail('STALE', `observed ${m.observed_at}, older than ${T.staleHours}h`);
   else if (at[0] > now) warn(`observed_at "${m.observed_at}" is ahead of the clock; not verifiable yet`);
 
-  if (m.value > 0 && rec.market_count === 0 && !rec.aggregate_only) {
+  const tracked = rec.market_count;
+  const zeroMarkets = tracked === 0
+    || (tracked !== null && (!Number.isInteger(tracked) || tracked < 0));
+  if (m.value > 0 && zeroMarkets && !rec.aggregate_only) {
     if (confirmed) warn('0 tracked markets, but a fresh, timestamp-matched independent source agrees within 25%');
     else fail('UNCONFIRMED', 'value > 0 with 0 tracked markets and no documented aggregate-only source');
   }
