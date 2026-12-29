@@ -122,9 +122,11 @@ else
     echo "Attempting HTML scrape fallback for stars/issues (best effort)." >&2
 fi
 
-# get_release REPO: print "<tag-or-name>|<date YYYY-MM-DD>" for the latest
-# release; if /releases/latest is 404 (no GitHub Releases, e.g. trezor-firmware)
-# fall back to the newest tag (and its commit date). Prints "?|?" on failure.
+# get_release REPO: print the latest release tag and its date (YYYY-MM-DD) on
+# separate lines; if /releases/latest is 404 (no GitHub Releases, e.g.
+# trezor-firmware) fall back to the newest tag (and its commit date). Prints two
+# question marks on failure. Tags may contain "|", so the fields cannot share a
+# delimiter that a ref allows.
 get_release() {
     local repo="$1" raw body code kind tag date q
     raw=$(gh_curl_status "https://api.github.com/repos/$repo/releases/latest" 2>/dev/null || true)
@@ -139,13 +141,13 @@ get_release() {
             echo "Error: GitHub API request failed for $repo." >&2
             exit 1
         fi
-        echo "?|?"
+        printf '?\n?\n'
         return
     fi
     if [ "$code" = "200" ] || { [ -z "$code" ] && [ "$kind" = "ok" ]; }; then
         tag=$(echo "$body" | jq -r '.tag_name // .name // empty' 2>/dev/null || true)
         date=$(echo "$body" | jq -r '(.published_at // .created_at // empty) | .[0:10]' 2>/dev/null || true)
-        echo "${tag:-?}|${date:-?}"
+        printf '%s\n%s\n' "${tag:-?}" "${date:-?}"
         return
     fi
     if [ "$code" = "404" ] || { [ -z "$code" ] && [ "$kind" = "missing" ]; }; then
@@ -153,7 +155,7 @@ get_release() {
         # the fallback when the list is complete (fewer than 100 tags, one page)
         # and every version-looking tag shares one prefix; otherwise (e.g.
         # trezor-firmware: 100+ tags, core/ and secmon/ prefixes) a "highest tag"
-        # would be wrong, so report unknown ("?|?") instead of a misleading tag.
+        # would be wrong, so report unknown (two "?") instead of a misleading tag.
         raw=$(gh_curl_status "https://api.github.com/repos/$repo/tags?per_page=100" 2>/dev/null || true)
         kind=$(github_response_kind "$raw")
         body=$(github_response_body "$raw")
@@ -162,7 +164,7 @@ get_release() {
                 echo "Error: GitHub API request failed for $repo." >&2
                 exit 1
             fi
-            echo "?|?"
+            printf '?\n?\n'
             return
         fi
         tag=""
@@ -194,11 +196,11 @@ get_release() {
                     date=$(printf '%s' "$q" | jq -r '(.commit.committer.date // empty) | .[0:10]' 2>/dev/null || true)
                 fi
             fi
-            echo "${tag}|${date:-?}"
+            printf '%s\n%s\n' "$tag" "${date:-?}"
             return
         fi
     fi
-    echo "?|?"
+    printf '?\n?\n'
 }
 
 # Parse arguments
@@ -245,7 +247,7 @@ for i in "${!REPOS[@]}"; do
     WALLET="${WALLET_NAMES[$i]}"
     
     # Get repository stats (stars/issues/licence/archived/pushed_at)
-    LICENSE="?"; ARCHIVED="?"; PUSHED_AT="?"; RELEASE="?|?"
+    LICENSE="?"; ARCHIVED="?"; PUSHED_AT="?"; RELEASE=$'?\n?'
     API_OK=true
     REPO_URL="https://api.github.com/repos/$REPO"
     REPO_RESPONSE=$(gh_curl_status "$REPO_URL" 2>/dev/null || true)
@@ -288,8 +290,8 @@ for i in "${!REPOS[@]}"; do
         if [ -z "$PUSHED_AT" ]; then PUSHED_AT="?"; fi
         RELEASE=$(get_release "$REPO")
     fi
-    RELEASE_TAG="${RELEASE%%|*}"
-    RELEASE_DATE="${RELEASE##*|}"
+    RELEASE_TAG="${RELEASE%%$'\n'*}"
+    RELEASE_DATE="${RELEASE#*$'\n'}"
 
     # Get the default branch commits
     LAST_COMMIT=$(get_last_commit "$REPO")

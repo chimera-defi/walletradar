@@ -141,6 +141,41 @@ process.stdout.write(body);
     expect(parsed.wallets[0].injected).toBeUndefined();
   });
 
+  it('keeps a pipe in an upstream release tag instead of splitting it', () => {
+    const bin = fixtureBin('wr-refresh-pipe-');
+    const tag = 'v1|beta';
+    const responses = {
+      release: JSON.stringify({ tag_name: tag, published_at: '2026-12-16T00:00:00Z' }),
+      commits: JSON.stringify([{ commit: { committer: { date: '2026-12-16T00:00:00Z' } } }]),
+      repo: JSON.stringify({
+        stargazers_count: 123,
+        open_issues_count: 4,
+        license: { spdx_id: 'MIT' },
+        archived: false,
+        pushed_at: '2026-12-16T00:00:00Z',
+      }),
+    };
+    writeExecutable(path.join(bin, 'curl'), `#!/usr/bin/env node
+const url = process.argv.find((arg) => arg.startsWith('http')) || '';
+let body = '';
+if (url.includes('/releases/latest')) body = ${JSON.stringify(responses.release)};
+else if (url.includes('/commits?per_page=1')) body = ${JSON.stringify(responses.commits)};
+else if (url.includes('api.github.com/repos/')) body = ${JSON.stringify(responses.repo)};
+if (process.argv.some((arg) => arg.includes('%{http_code}'))) body += '\\n200';
+process.stdout.write(body);
+`);
+
+    const result = spawnSync('bash', [softwareScript, '--json'], {
+      encoding: 'utf8',
+      env: { ...process.env, PATH: `${bin}:${process.env.PATH}`, GITHUB_TOKEN: 'test', REPO_FILTER: 'RabbyHub/Rabby' },
+    });
+
+    expect(result.status, result.stderr).toBe(0);
+    const parsed = JSON.parse(result.stdout);
+    expect(parsed.wallets[0].lastRelease).toBe(tag);
+    expect(parsed.wallets[0].lastReleaseDate).toBe('2026-12-16');
+  });
+
   it('does not send the GitHub token to an API-supplied commit URL', () => {
     const bin = fixtureBin('wr-refresh-url-');
     const trace = path.join(path.dirname(bin), 'requests.log');
