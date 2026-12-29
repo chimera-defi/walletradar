@@ -155,17 +155,17 @@ export default function HomePage() {
   const articles = getAllArticles().slice(0, 3);
   const guideDocs = documents.filter(d => d.category === 'guide' || d.category === 'research').slice(0, 3);
   const { software, hardware, cards, ramps } = getAllWalletData();
-  const topSoftware = software[0]!;
-  const topHardware = hardware[0]!;
-  const topCard = cards[0]!;
-  const topRamp = ramps[0]!;
+  const topSoftware = software[0];
+  const topHardware = hardware[0];
+  const topCard = cards[0];
+  const topRamp = ramps[0];
   const allTracked = [...software, ...hardware, ...cards, ...ramps];
   const recommendedCount = allTracked.filter((wallet) => wallet.recommendation === 'recommended').length;
-  const methodologyVersion = topSoftware.methodologyVersion;
+  const methodologyVersion = topSoftware?.methodologyVersion ?? topHardware?.methodologyVersion ?? topCard?.methodologyVersion ?? topRamp?.methodologyVersion ?? 'Unknown';
   // Short label for the stats badge, e.g. '2026-04-visible-columns-v3' -> 'v3'.
   const scoreEngineVersion = /-(v\d+)$/.exec(methodologyVersion)?.[1] ?? methodologyVersion;
   const topPickCards = [
-    {
+    topSoftware && {
       category: 'Software' as const,
       name: topSoftware.name,
       score: topSoftware.score,
@@ -178,7 +178,7 @@ export default function HomePage() {
       scoreColor: 'text-indigo-700 dark:text-indigo-300',
       breakdown: topSoftware.scoreBreakdown,
     },
-    {
+    topHardware && {
       category: 'Hardware' as const,
       name: topHardware.name,
       score: topHardware.score,
@@ -191,7 +191,7 @@ export default function HomePage() {
       scoreColor: 'text-amber-700 dark:text-amber-300',
       breakdown: topHardware.scoreBreakdown,
     },
-    {
+    topCard && {
       category: 'Cards' as const,
       name: topCard.name,
       score: topCard.score,
@@ -204,7 +204,7 @@ export default function HomePage() {
       scoreColor: 'text-emerald-700 dark:text-emerald-300',
       breakdown: topCard.scoreBreakdown,
     },
-    {
+    topRamp && {
       category: 'Ramps' as const,
       name: topRamp.name,
       score: topRamp.score,
@@ -217,7 +217,7 @@ export default function HomePage() {
       scoreColor: 'text-violet-700 dark:text-violet-300',
       breakdown: topRamp.scoreBreakdown,
     },
-  ];
+  ].filter((pick): pick is Exclude<typeof pick, undefined> => Boolean(pick));
 
   // ItemList schema for Top Picks
   const topPicksSchema = {
