@@ -2,7 +2,7 @@
 
 Scope: every product in `data/tables/CRYPTO_CARDS.md` not marked verified 2026-12-29 in `docs/verification/freshness-1229.md` (54 products). Official issuer pages/docs were read on 2026-12-29 (curl, or headless Chromium where marked for JS pages). No edits to `freshness-1229.md` or `CHANGELOG.md`. After score-table edits `node scripts/sync_table_scores.js --write` was run (Bun is not installed on this host; the same script was run with Node, as in `refresh-1229-cards.md`).
 
-Note: running `sync_table_scores.js --write` also reconciled pre-existing score drift from commit `896beb9` (rows whose cells had already been changed without a sync: Avici, Payy, Amp Pay, Lava, Ready, Fuse, RedotPay, COCA, Ledger CL, Jupiter, Tria); `tests/card-lifecycle.test.ts` expectations were updated to the synced scores.
+Note: running `sync_table_scores.js --write` also reconciled pre-existing score drift from commit `896beb9` (rows whose cells had already been changed without a sync: Oobit, KuCard, Avici, Payy, Amp Pay, Lava, Ready, Fuse, RedotPay, COCA, Ledger CL, Jupiter, Tria); `tests/card-lifecycle.test.ts` expectations were updated to the synced scores.
 
 ## Status
 
@@ -67,7 +67,8 @@ Note: running `sync_table_scores.js --write` also reconciled pre-existing score 
 
 | Product | Field | Old | New / unchanged / blocked | Source URL | Date checked |
 |---|---|---|---|---|---|
-| Ethena Pay | Status / Region / Cash Back / FX Fee / Annual Fee | Status=✅; Region=🌍 ~50 countries; Cash Back=4-5%; FX Fee=~1%; Annual Fee=$0 | unchanged — pricing page states ~1.0% FX pass-through and no cross-border fee; Best For US 3%+3% caveat remains documented in Details (US card terms). | https://pay.ethena.fi/ , https://pay.ethena.fi/pricing | 2026-12-29 |
+| Ethena Pay | Region | 🌍 Global | 🌍 ~50 countries | https://pay.ethena.fi/ | 2026-12-29 |
+| Ethena Pay | Status / Region / Cash Back / FX Fee / Annual Fee | Status=✅; Region=🌍 Global; Cash Back=4-5%; FX Fee=~1%; Annual Fee=$0 | updated — region changed to ~50 countries per pay.ethena.fi; pricing page states ~1.0% FX pass-through and no cross-border fee; Best For US 3%+3% caveat remains documented in Details (US card terms). | https://pay.ethena.fi/ , https://pay.ethena.fi/pricing | 2026-12-29 |
 | Bleap | Status / Region / Cash Back / FX Fee / Annual Fee | Status=✅; Region=🇪🇺 EEA, MX, BR, CO; Cash Back=Up to 20% (1% base); FX Fee=0%; Annual Fee=$0 | unchanged — main page confirms up to 20% cashback, EEA + Mexico/Brazil expansion; CO cell not re-confirmed; help article lists EEA/CH card eligibility. | https://bleap.finance , https://help.bleap.finance/en/articles/11088792-am-i-eligible-for-card | 2026-12-29 |
 | Gemini Card | Status / Region / Cash Back / FX Fee / Annual Fee | Status=✅; Region=🇺🇸 US; Cash Back=Up to 4% (1% base); FX Fee=0%; Annual Fee=$0 | unchanged | https://www.gemini.com/credit-card | 2026-12-29 |
 | Bitget Wallet Card | Status / Region / Cash Back / FX Fee / Annual Fee | Status=✅; Region=50+ countries (EEA/UK, LatAm, APAC, Africa, South Asia); Cash Back=2-3%; FX Fee=0-1.7%; Annual Fee=$0 ($0.1 activation within 72h of KYC, $10 after) | unchanged | https://web3.bitget.com/card | 2026-12-29 |
