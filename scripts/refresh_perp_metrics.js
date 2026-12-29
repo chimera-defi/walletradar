@@ -234,6 +234,8 @@ function formatJson(out) {
 }
 
 function patchMarkdown(md, data, board, day, fetchedAt, now) {
+  // A zero board total would write $0.00 totals beside stale shares: refuse before any write.
+  if (!(board?.open_interest > 0)) throw new Error('PerpDexList board open interest is not positive; nothing written');
   const withTable = patchTable(md, data, now);
   return patchProse(withTable, data, board, day, fetchedAt);
 }
