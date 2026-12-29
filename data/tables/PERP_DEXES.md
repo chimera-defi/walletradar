@@ -1,6 +1,6 @@
 # Crypto Perp List: Perp DEX Comparison
 
-A perp DEX lets you trade perpetual futures from your own wallet, without a centralised exchange holding your funds. **Hyperliquid has the most open interest**: about $6.39B of the $17.17B across the 47 venues [PerpDexList](https://perpdexlist.com/) tracked on December 28, 2026. **Lighter, Variational and Paradex (Retail)** charge 0% on regular orders on their standard accounts. **Ondo Perps and tradeXYZ** list stock and index perps.
+A perp DEX lets you trade perpetual futures from your own wallet, without a centralised exchange holding your funds. **Hyperliquid has the most open interest**: about $6.39B of the $17.17B across the 47 venues [PerpDexList](https://perpdexlist.com/) tracked on December 28, 2026. **Lighter, Variational and Paradex (Retail)** charge 0% on regular orders on their standard accounts. **tradeXYZ, Ondo Perps, Pacifica, GRVT, Nado, Phoenix, Extended, Gains Network and Veranta** list stock and index perps.
 
 > **Credit:** The venue list, the open-interest and 24h volume figures (December 28, 2026) come from [PerpDexList](https://perpdexlist.com/exchanges). It tracks volume, open interest, funding and execution cost across 47 perpetual venues. Fees, chains, leverage and access rules were read from each venue's own docs on December 5, 2026 (links under [Sources](#sources)).
 
@@ -11,14 +11,14 @@ A perp DEX lets you trade perpetual futures from your own wallet, without a cent
 | [**Hyperliquid Core**](https://hyperliquid.xyz/) | ? | 0.045% | 0.015% | 40x | USDC | Own L1 | Order book | HYPE | Token live (airdrop done) | ~$6.39B | ~$4.68B |
 | [**tradeXYZ**](https://trade.xyz/) | ❌ | 0.09% † | 0.03% † | No BTC market | USDC | Hyperliquid (HIP-3, dex `xyz`) | Order book | None | None stated | ~$4.57B | ~$2.23B |
 | [**Aster**](https://www.asterdex.com/en) | ❌ | 0.04% | 0% | 1001x | USDT, USD1 (single-asset); multi-asset mode | Aster Chain; BNB, Ethereum, Solana, Arbitrum | Hybrid | ASTER | Token live (staged airdrops) | ~$1.65B | ~$1.35B |
-| [**Variational**](https://variational.io/) | ❌ | 0% | 0% | 50x | USDC | Arbitrum | RFQ | VAR (announced) | Announced (TGE Q4 2026) | ~$1.24B | ~$2.73B |
+| [**Variational**](https://variational.io/) | ❌ | 0% | 0% | 50x | USDC | Arbitrum | RFQ | VAR (announced) | Announced (TGE Jan 20 2027 on Arc) | ~$1.24B | ~$2.73B |
 | [**Lighter**](https://lighter.xyz/) | ❌ | 0% ‡ | 0% ‡ | 50x | USDC | Ethereum ZK rollup | Order book | LIT | Token live (airdrop done) | ~$748M | ~$2.16B |
 | [**edgeX**](https://pro.edgex.exchange/en-US/home) | ? | 0.045% | 0.04% | 100x | USDC | Custody on Arc and Arbitrum (V2) | Order book | EDGE | Token live (airdrop done) | ~$332M | ~$600M |
-| [**GRVT**](https://grvt.io/) | ❌ | 0.045% | −0.0001% (rebate) | 50x | USDT | Deposits: Ethereum, Arbitrum, BNB Chain | Order book + RFQ | GRVT | Token live (airdrop Jul 2026) | ~$268M | ~$345M |
-| [**ApeX Omni**](https://www.apex.exchange/) | ❌ | 0.05% | 0.02% | 100x | USDT; USDC, ETH, WBTC as cross-collateral | zkLink X | Order book | APEX | Token live | ~$84M | ~$457M |
+| [**GRVT**](https://grvt.io/) | ❌ | 0.045% | −0.0001% (rebate) | 50x | USDT | Grvt private L2 (ZKsync) | Order book + RFQ | GRVT | Token live (airdrop Jul 2026) | ~$268M | ~$345M |
+| [**ApeX Omni**](https://www.apex.exchange/) | ❌ | 0.05% | 0.02% | 100x | USDT; USDC, ETH, WBTC, WETH, cmETH, mETH, cbBTC, USDe as cross-collateral | zkLink X | Order book | APEX | Token live | ~$84M | ~$457M |
 | [**Vest Markets**](https://www.vestmarkets.com/) | ❌ | 0.01% | 0% | 50x | USDC | Deposits: Base, Arbitrum | Order book | None | Points ended | N/A ‖ | N/A ‖ |
-| [**Ondo Perps**](https://ondoperps.xyz/) | ❌ | 0.05% | 0.02% | 40x | USDC, tokenized stocks | Off-chain matching; deposits Ethereum, Arbitrum | Order book | None | Points live | ~$135M | ~$1.00B |
-| [**Pacifica**](https://pacifica.fi/) | ❌ | 0.04% | 0.015% | 50x | USDC | Solana | Order book | Points | Points live | ~$67M | ~$394M |
+| [**Ondo Perps**](https://ondoperps.xyz/) | ❌ | 0.05% | 0.02% | 40x | USDC, tokenized stocks | Off-chain matching; deposits Ethereum, Arbitrum | Order book | None | Rewards live (USDC weekly; no token announced) | ~$135M | ~$1.00B |
+| [**Pacifica**](https://pacifica.fi/) | ❌ | 0.04% | 0.015% | 50x | USDC | Solana | Order book + RFQ | Points | Points live | ~$67M | ~$394M |
 | [**Extended**](https://extended.exchange/) | ❌ | 0.035% | 0% | 50x | USDC + other assets | Arc (moved from Starknet) | Order book + RFQ | XTEN | Token live (airdrop Nov 2026) | ~$72M | ~$87M |
 | [**Veranta**](https://www.veranta.xyz/) (formerly Avantis) | ❌ | 0.045% § | 0.01% § | 50x (Upside Perps 1000x) § | USDC | Base | Pool | AVNT | Token live (airdrop done) | ~$41M | ~$315M |
 | [**Nado**](https://nado.xyz/) | ❌ (view only) | 0.035% | 0.01% | 50x | USDT0 + other assets | Ink | Order book + vault | Points | Points ended | ~$48M | ~$189M |
@@ -26,7 +26,7 @@ A perp DEX lets you trade perpetual futures from your own wallet, without a cent
 | [**GMX**](https://gmx.io/) | ❌ | 0.04–0.06% | 0.04–0.06% | Up to 100x | Multi-asset | Arbitrum, Avalanche, MegaETH, Solana | Pool | GMX | Token live | ~$30M | ~$38M |
 | [**dYdX**](https://www.dydx.xyz/) | ❌ | 0.05% | 0.01% | 50x | USDC | Cosmos appchain | Order book | DYDX | Token live | ~$44M | ~$11M |
 | [**Paradex**](https://paradex.trade/) | ❌ | 0% (Retail) | 0% (Retail) | 50x | USDC | Starknet appchain | Order book + RFQ | DIME | Token live (airdrop Mar 2026) | ~$20M | ~$7.20M |
-| [**Gains Network**](https://gains.trade/) (gTrade) | ❌ | 0.035% + spread | 0.035% + spread | 200x | USDC + other assets | Arbitrum, Base, Polygon, MegaETH | Pool | GAINS | Token live | ~$2.42M | ~$17M |
+| [**Gains Network**](https://gains.trade/) (gTrade) | ❌ | 0.035% + spread | 0.035% + spread | 1000x (high-leverage step; market ceiling 200x) | USDC + other assets | Arbitrum, Base, Polygon, MegaETH | Pool | GAINS | Token live | ~$2.42M | ~$17M |
 | [**Hibachi**](https://hibachi.xyz/) | ❌ | 0.045% | 0% | ? ¶ | USDT, USDC | Deposits: Arbitrum, Base, Arc | Order book | Points | Points live | ~$379K | N/A |
 
 ### Legend
@@ -57,7 +57,7 @@ A perp DEX lets you trade perpetual futures from your own wallet, without a cent
 
 - **Deepest liquidity:** Hyperliquid, with about 37% of the open interest PerpDexList tracks. tradeXYZ, second at ~$4.57B, runs on Hyperliquid too.
 - **Lowest fees:** Variational (0% on both sides), Lighter (0% on regular orders on the standard account) and Paradex (0% for Retail). Among venues that charge fees, Vest Markets lists the lowest standard taker fee at 0.01%. tradeXYZ markets in growth mode charge 0.009%.
-- **Stocks and indices:** tradeXYZ and Ondo Perps.
+- **Stocks and indices:** tradeXYZ, Ondo Perps, Pacifica, GRVT, Nado, Phoenix, Extended, Gains Network and Veranta.
 - **On Solana:** Pacifica, Phoenix and GMX. **On Base:** Veranta, and Gains Network among others. **On Arbitrum:** Variational, GMX, Gains Network.
 - **Pool-based (no order book):** GMX, Gains Network and Veranta trade against a vault at an oracle price, so there is no order book spread. Fees are charged on open and close, and Gains Network adds a spread to its fee.
 - **US users:** 16 of the 20 bar US persons in their terms, and none of the rest confirmed US access on the pages we read.
@@ -76,7 +76,7 @@ Perpetual futures use leverage. A position is closed automatically (liquidated) 
 
 ### Which perp DEXes list stock or index perps?
 
-**tradeXYZ** and **Ondo Perps** list stock and index perps. tradeXYZ lists stocks, indices and commodities, not BTC.
+**tradeXYZ, Ondo Perps, Pacifica, GRVT, Nado, Phoenix, Extended, Gains Network and Veranta** list stock or index perps. tradeXYZ lists stocks, indices and commodities, not BTC.
 
 ### Which perp DEXes run on Solana?
 
@@ -88,11 +88,11 @@ Perpetual futures use leverage. A position is closed automatically (liquidated) 
 
 ### Which perp DEXes have a live points programme?
 
-**Ondo Perps**, **Pacifica** and **Hibachi** have points live, with no token announced. Points programmes do not guarantee a token.
+**Pacifica** and **Hibachi** have points live, with no token announced. **Ondo Perps** pays weekly USDC rewards with no token announced. Points programmes do not guarantee a token.
 
 ## Sources
 
-Read December 5, 2026 (fees, leverage, access), December 6, 2026 (airdrop), December 25, 2026 (re-check of Aster, edgeX, tradeXYZ, ApeX and Vest) and December 28, 2026 (open interest, 24h volume). Open interest and 24h volume: [PerpDexList exchange board](https://perpdexlist.com/exchanges) and each venue page there.
+Read December 5, 2026 (fees, leverage, access), December 6, 2026 (airdrop), December 25, 2026 (re-check of Aster, edgeX, tradeXYZ, ApeX and Vest), December 28, 2026 (open interest, 24h volume) and December 29, 2026 (re-check of the remaining venues, see docs/verification/recheck-1229-perp.md). Open interest and 24h volume: [PerpDexList exchange board](https://perpdexlist.com/exchanges) and each venue page there.
 
 - **Hyperliquid:** [fees](https://hyperliquid.gitbook.io/hyperliquid-docs/trading/fees), [referrals](https://hyperliquid.gitbook.io/hyperliquid-docs/referrals); leverage from the public info API (`meta`). **Airdrop:** [docs](https://hyperliquid.gitbook.io/hyperliquid-docs) (HYPE live; genesis distribution done).
 - **tradeXYZ:** [fees](https://docs.trade.xyz/perpetuals/mechanics/fees), [terms](https://trade.xyz/terms) (read 2026-12-24), [deposits](https://docs.trade.xyz/getting-started/funding-your-wallet/deposits.md) (USDC; read 2026-12-25); markets from the Hyperliquid info API (`meta`, dex `xyz`). **Airdrop:** [AirdropAlert review, Oct 15, 2026](https://airdropalert.com/blogs/trade-xyz-review/) (no token or points programme announced).
@@ -103,7 +103,7 @@ Read December 5, 2026 (fees, leverage, access), December 6, 2026 (airdrop), Dece
 - **GRVT:** [fee model](https://help.grvt.io/en/articles/9614699-how-does-grvt-s-fee-model-work), [restricted jurisdictions](https://help.grvt.io/en/articles/9711621-restricted-jurisdictions), [margin requirements](https://help.grvt.io/en/articles/10255049-what-are-the-margin-requirements-on-grvt.md) (read 2026-12-24). **Airdrop:** [KuCoin News](https://www.kucoin.com/news/flash/grvt-announces-tge-details-grvt-airdrop-claims-open-on-july-30) (claims opened Jul 30, 2026).
 - **ApeX Omni:** leverage and collateral from the [symbols API](https://omni.apex.exchange/api/v3/symbols); [fees](https://apex-pro.gitbook.io/apex-pro/apex-omni/trading-and-funding-fees.md), [chain](https://apex-pro.gitbook.io/apex-pro/what-is-apex-omni.md) (read 2026-12-24), [terms of use](https://apex-pro.gitbook.io/apex-pro/about/terms-of-use.md) (bars US persons; read 2026-12-25). **Airdrop:** [AirdropAlert](https://airdropalert.com/airdrops/apex-dex/) (APEX live; no 2026 programme found).
 - **Vest Markets:** [docs](https://docs.vestmarkets.com/), [leverage](https://docs.vestmarkets.com/trading/cross-margin-and-leverage.md) (read 2026-12-24), [order types](https://docs.vestmarkets.com/trading/order-types.md) (order book; read 2026-12-25). **Airdrop:** [points page](https://next.vestmarkets.com/points) says accrual is paused and rewards for points earned on the previous platform will be distributed later; no token is announced.
-- **Ondo Perps:** [fees](https://docs.ondoperps.xyz/fees), [leverage](https://docs.ondoperps.xyz/leverage). **Airdrop:** [AirdropAlert](https://airdropalert.com/airdrops/ondo-perps/), [Perp DEX List](https://perpdexlist.xyz/) (points; no token conversion announced).
+- **Ondo Perps:** [fees](https://docs.ondoperps.xyz/fees), [leverage](https://docs.ondoperps.xyz/leverage). **Airdrop:** [rewards program](https://docs.ondoperps.xyz/usdc-rewards-program.md) (weekly USDC rewards; no token announced).
 - **Pacifica:** [trading fees](https://docs.pacifica.fi/trading-on-pacifica/trading-fees). **Airdrop:** [points programme](https://docs.pacifica.fi/programs/points-program) (no token announced).
 - **Extended:** [fees and rebates](https://docs.extended.exchange/extended-resources/trading/trading-fees-and-rebates). **Airdrop:** [airdrop distribution](https://docs.extended.exchange/extended-resources/xten/airdrop-distribution) (final snapshot Nov 6, 2026; terms must be accepted by 23:59 UTC Dec 31, 2026; unaccepted allocation goes to the Ecosystem Fund; read 2026-12-25). **US access:** [terms](https://docs.extended.exchange/legal/terms-of-use/interface-terms-of-use.md) (read 2026-12-24).
 - **Veranta:** [terms](https://veranta.xyz/docs/tos) (read 2026-12-24), [maker and taker fees](https://docs.veranta.xyz/trading/fees/maker-and-taker), [leverage schedule](https://docs.veranta.xyz/trading/market-hours/leverage-schedule) and [Upside Perps assets and leverage](https://docs.veranta.xyz/trading/upside-perps/assets-leverage) (read 2026-12-26). **Airdrop:** [XP Season 3 (ended)](https://docs.veranta.xyz/rewards/veranta-xp-ended/season-3-ended).
@@ -117,6 +117,6 @@ Read December 5, 2026 (fees, leverage, access), December 6, 2026 (airdrop), Dece
 
 Thanks to [PerpDexList](https://perpdexlist.com/) for the venue list and live market data. For points and airdrop programs, see [Perp DEX List](https://perpdexlist.xyz/).
 
-**Last Updated:** December 28, 2026
+**Last Updated:** December 29, 2026
 
 **Related:** See [Crypto On/Off-Ramp Comparison](./RAMPS.md) and [Software Wallet Comparison](./SOFTWARE_WALLETS.md) for funding a wallet before you trade.
