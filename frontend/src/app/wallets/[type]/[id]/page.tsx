@@ -187,6 +187,8 @@ function getStructuredData(type: WalletType, wallet: WalletData, pageUrl: string
       price: hardware.price ?? undefined,
       priceEur: hardware.priceEur ?? undefined,
       priceText: hardware.priceText,
+      active: hardware.active,
+      priceUnverified: typeof hardware.priceText === 'string' && hardware.priceText.includes('‡'),
       openSource: hardware.openSource,
       secureElement: hardware.secureElement,
       secureElementType: hardware.secureElementType ?? undefined,
