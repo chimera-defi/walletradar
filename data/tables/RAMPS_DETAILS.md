@@ -51,7 +51,7 @@ Fees are the biggest friction point for users. They typically consist of three p
     *   *Supported by:* Sardine, Stripe, MoonPay (Enterprise), Transak (Enterprise).
 
 ### 2. KYC & Compliance
-*   **Merchant of Record (MoR)** varies by provider, so check who handles chargebacks, fraud and KYC. Coinmama and CoinGate's consumer buy/sell pass orders to third-party providers (coinmama.com/fees, coingate.com, 2026-12-24)
+*   **Merchant of Record (MoR)** varies by provider, so check who handles chargebacks, fraud and KYC. Coinmama and CoinGate's consumer buy/sell pass orders to third-party providers (coinmama.com/fees, coingate.com, 2026-12-29)
 *   **KYC tiers vary by provider:** Ramp, for example, asks for an identification document on all purchases and proof of address above $5,000 or €5,000 (rampnetwork.com/pricing-policy, 2026-12-24)
 *   **Friction:** **Sardine** and **Stripe** are noted for better fraud detection, which reduces false declines. False declines are a major issue with crypto purchases.
 
@@ -305,7 +305,7 @@ Why this model:
 
 ### Banxa
 - **Website:** [banxa.com](https://banxa.com/)
-- Taken private by OSL Group (863.HK); arrangement effective 2026-01-02 at C$1.55 per share (Banxa press release via Newsfile). Banxa is now a wholly owned OSL subsidiary
+- Taken private by OSL Group (863.HK); arrangement effective 2026-01-02 at C$1.55 per share (Banxa press release via Newsfile, read 2026-12-29). Banxa is now a wholly owned OSL subsidiary
 - Local payment methods
 - Good global coverage
 - Variable fees
