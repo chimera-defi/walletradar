@@ -50,6 +50,7 @@ async function get(url) {
   const res = await fetch(url, {
     headers: { Accept: 'text/markdown', 'User-Agent': 'WalletRadar/1.0 (+https://walletradar.org)' },
     signal: AbortSignal.timeout(30_000),
+    redirect: 'manual',
   });
   if (!res.ok) throw new Error(`${res.status} ${url}`);
   if (!res.body?.getReader) {
