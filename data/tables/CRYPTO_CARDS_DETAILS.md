@@ -14,7 +14,7 @@
 | 2 | **Wirex Card** | 86 | Wirex One card; tiered USD cashback | 🟢 |
 | 3 | **OKX Card** | 84 | OKX Pay EU users; higher rates need VIP tiers and USDG-funded spend | 🟢 |
 | 4 | **Bleap** | 83 | MPC self-custodial wallet, Mastercard (custody labelled CeFi: issuing bank and card funding path not stated); rates above 1% apply to listed categories only | 🟢 |
-| 5 | **Hyperbeat Pay** | 82 | Self-custodial HyperEVM wallet; Visa; Cash Mode (debit) or Credit Mode against crypto collateral | 🟢 |
+| 5 | **Oobit** | 83 | Apple/Google Pay crypto spend; top 10% rate needs OOB, with spend caps | 🟢 |
 <!-- GENERATED_CARDS_SNAPSHOT_END -->
 
 **Last Updated:** 2026-12-29. Custody: KAST, 1inch, Jupiter, CryptoSpend/Wayex, CoinJar, Spendly, Bitget Wallet Card, Nummus Wallet Card, SafePal Card and Xapo Bank Card are CeFi/card-platform; OKX Card and Coinbase One Card are Exch (OKX Pay holds the balance; Coinbase One rewards and assets on Coinbase).
