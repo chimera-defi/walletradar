@@ -17,7 +17,7 @@ Fees matter for merchant adoption.
 | **Flexa** | 1% | Low | Guaranteed | No chargebacks. [Flexa Payments](https://flexa.co/payments), read 2026-12-29 |
 | **NOWPayments** | 1% starting fee with loyalty discounts (nowpayments.io, 2026-12-29). Third-party reviews cite 0.5%; not published on the official page | Low | Crypto or Fiat | Non-custodial option |
 | **Coinbase Commerce** | 1% UNVERIFIED (third-party only) | Low | Fiat or Crypto | Legacy service, transition deadline passed |
-| **BitPay** | 2% + 25¢ under $500k/month; 1.5% + 25¢ to $1M; 1% + 25¢ above (bitpay.com/pricing, 2026-10-15) | Low | Fiat (daily) or Crypto | Higher rates for high-risk industries |
+| **BitPay** | 2% + 25¢ under $500k/month; 1.5% + 25¢ to $1M; 1% + 25¢ above (bitpay.com/pricing, 2026-12-29) | Low | Fiat (daily) or Crypto | Higher rates for high-risk industries |
 | **CoinGate** | 1% | Low | Fiat or Crypto | EU compliant; 1% transaction fee ([coingate.com/pricing](https://coingate.com/pricing), 2026-12-29) |
 | **YODL Pay** | None ("no Yodl payment fee") | FX spread plus gas | Local Fiat via licensed local partner | yodl.me, 2026-10-15; Yodl does not custody or settle |
 | **Binance Pay** | Merchant transaction fee (MDR) is variable and set in the individual Merchant Agreement; mini-program merchants 1% (+1,000 USD monthly minimum below 90,000 USD in the previous quarter); payouts 0.80% capped at USD 5 ([Binance Pay PDS](https://bin.bnbstatic.com/static/cms/cg08ou2ak0tn7mcplvfg/file/eaef6fc1cdc12e57ab07d42942de96950f911fffd5ee40c5ecb64c7f4f536794.pdf), effective 2026-04-24, read 2026-12-29; the [fees FAQ](https://www.binance.com/en/support/faq/binance-pay-fees-6ff1944867e54b9a9576bce3109c7f7a) returned HTTP 202 with an empty body) | Variable | Crypto | Binance ecosystem only |
@@ -235,7 +235,7 @@ The scoring system evaluates QR payment providers across multiple dimensions:
 ### NOWPayments
 - **Website:** [nowpayments.io](https://nowpayments.io/)
 - 300+ cryptocurrencies supported
-- 1% starting fee (nowpayments.io pricing page, 2026-10-15)
+- 1% starting fee (nowpayments.io pricing page, 2026-12-29)
 - Non-custodial option available
 - No KYC required for basic usage
 - Plugins for major e-commerce platforms
