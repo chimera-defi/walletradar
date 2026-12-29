@@ -102,10 +102,6 @@ node scripts/verify-crypto-cards.js gnosis-pay   # one card
 node scripts/verify-crypto-cards.js all
 ```
 
-### `setup-git-hooks.sh`
-
-Sets `core.hooksPath` to `.githooks`, which enforces the commit format and blocks direct pushes to `main`.
-
 ### `verify-ramps.py` (Ramps)
 
 Verifies ramp provider URLs from `data/tables/RAMPS.md` using a direct fetch plus

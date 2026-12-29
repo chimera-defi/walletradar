@@ -1,17 +1,16 @@
 <!--
-Required: fill this template completely.
-This repository enforces attribution and testing sections via CI.
+The usual PR shape.
 -->
 
-**Agent:** <!-- REQUIRED: actual model used (e.g., GPT-5.5, GPT-5.4, Claude Sonnet 4.6) -->
+**Agent:** <!-- actual model used (e.g., GPT-5.5, GPT-5.4, Claude Sonnet 4.6) -->
 
-**Co-authored-by:** <!-- REQUIRED: Chimera <chimera_defi@protonmail.com> -->
+**Co-authored-by:** <!-- Chimera <chimera_defi@protonmail.com> -->
 
 ## Summary
 <!-- Brief description of what was changed -->
 
 ## Original Request
-<!-- REQUIRED: include the user request/prompt that this PR addresses -->
+<!-- include the user request/prompt that this PR addresses -->
 > [Paste original request here]
 
 ## Changes Made

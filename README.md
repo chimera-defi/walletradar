@@ -6,8 +6,6 @@
 
 **Independent research on wallets, cards, ramps, QR payments, perp DEXes, crypto loans, token launchpads and prediction markets, for developers**
 
-[![Commit Message Check](https://github.com/chimera-defi/walletradar/actions/workflows/commit-message-check.yml/badge.svg)](https://github.com/chimera-defi/walletradar/actions/workflows/commit-message-check.yml)
-[![PR Attribution Check](https://github.com/chimera-defi/walletradar/actions/workflows/pr-attribution-check.yml/badge.svg)](https://github.com/chimera-defi/walletradar/actions/workflows/pr-attribution-check.yml)
 [![License](https://img.shields.io/badge/License-BUSL--1.1-lightgrey.svg)](./LICENSE)
 [![Website](https://img.shields.io/badge/Website-walletradar.org-blue)](https://walletradar.org)
 
@@ -90,7 +88,6 @@ Use Node.js 22 and Bun 1.3+. The static preview also needs Python 3.
 ```bash
 git clone https://github.com/chimera-defi/walletradar.git
 cd walletradar
-./scripts/setup-git-hooks.sh   # commit format check; blocks pushes to main
 cd frontend
 bun install
 bun run dev        # http://localhost:3000

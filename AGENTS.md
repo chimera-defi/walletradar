@@ -28,8 +28,7 @@ Static Next.js site (`frontend/`) generated from the markdown comparison tables 
 - Use `next/image`, not `<img>`. OG images are 1200x630. Social networks skip SVG, so page metadata points at PNGs: `og-image.png` unless `getOgImagePath` in `seo.ts` maps the slug; `bun run generate-og` (`frontend/scripts/generate-og-images.js`) writes the six table PNGs (software wallets, hardware wallets, crypto cards, ramps, QR payments, prediction markets), explore, the how-it-works article PNG and a PNG for each `public/og/articles/*.svg` (`--only=articles` for just those), and the default PNG only when missing or with `--force`; commit what it changes, and `frontend-ci.yml` fails if a listed PNG is missing.
 - Renaming a data file or route: update `markdown.ts`, `wallet-data.ts`, `seo.ts`, sitemap, nav/footer, OG script, then `rg` for the old name.
 
-## Git and attribution (enforced by CI)
-- Branch + PR only; never push to `main`. One task per PR.
-- Commit header `type(scope): subject` and trailer `Co-authored-by: Chimera <chimera_defi@protonmail.com>`.
-- PR body follows `.github/pull_request_template.md`: `**Agent:** <actual model>`, `**Co-authored-by:** Chimera <chimera_defi@protonmail.com>`, and the Summary / Original Request / Changes Made / Testing & Verification sections.
-- External contributors (PRs from forks) are exempt from the commit-message and PR-attribution checks; Build & Lint and Vitest still apply. Maintainer fix-up commits pushed to a fork branch follow the agent rules anyway.
+## Git and attribution
+- One task per PR; land it with a merge commit.
+- Record the model in commits and PRs so work can be traced to it: a `Co-Authored-By:` trailer naming the model, plus `Co-authored-by: Chimera <chimera_defi@protonmail.com>`. `.github/pull_request_template.md` is the usual PR shape.
+- No guards or made-up rules (operator, 29 Dec 2026: "No guards. No made up rules."): add no hook, gate, approval step or limiting line he did not ask for.

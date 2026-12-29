@@ -2,15 +2,12 @@
 
 Keep the tables accurate and sourced. Tables are the source of truth.
 
-Agents and maintainers: the commit, attribution and PR rules live in [AGENTS.md](./AGENTS.md) ("Git and attribution").
-
 ## Outside contributors
 
-Fixing a row, adding a product or correcting a source? You can open a PR from a fork without following our agent rules:
+Fixing a row, adding a product or correcting a source? You can open a PR from a fork.
 
-- No agent commit format and no `Co-authored-by` trailer.
-- No agent PR template. Any clear description works (see [Pull Request Description](#pull-request-description)).
-- Fork PRs skip the **Check Commit Messages** and **Check PR Attribution** jobs; **Build & Lint** and **Vitest** still run. A maintainer approves the workflow runs before they start.
+- Any clear description works (see [Pull Request Description](#pull-request-description)).
+- **Build & Lint** and **Vitest** run on your PR; a maintainer approves the workflow runs before they start.
 - Maintainers may push fix-up commits to your branch (a score re-sync, for example). Keep "Allow edits by maintainers" on.
 - Vendors submitting their own product: say so in the PR. Every claim is checked against primary sources, and there is no pay-to-rank (see [Trust and transparency](./README.md#trust-and-transparency)).
 
@@ -396,7 +393,7 @@ When a wallet publishes a new audit: update the `Audits` column in the main tabl
 
 ## Pull Request Description
 
-Agents and maintainers: follow [.github/pull_request_template.md](./.github/pull_request_template.md). It requires **Agent** (actual model), **Co-authored-by**, **Summary**, **Original Request**, **Changes Made** and **Testing & Verification**. For non-fork PRs, CI (`.github/workflows/pr-attribution-check.yml`) fails if any are missing. The rules are in [AGENTS.md](./AGENTS.md).
+Agents and maintainers usually follow [.github/pull_request_template.md](./.github/pull_request_template.md).
 
 Outside contributors: the template is optional. Any clear description works. For a new or changed row, include:
 

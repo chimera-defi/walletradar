@@ -60,7 +60,6 @@ const PY_CASES: Record<string, Run> = {
 };
 
 const SH_CASES: Record<string, Run> = {
-  'setup-git-hooks.sh': { cmd: 'bash', args: ['-n', 'scripts/setup-git-hooks.sh'] },
 };
 
 const FAKE_CURL = `#!/bin/sh
