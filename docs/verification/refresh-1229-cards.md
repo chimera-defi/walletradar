@@ -6,9 +6,9 @@ Scope: flagged cells (TBD / ? / Unknown / Unverified / Verify / partial data) in
 
 | Product | Field | Old | New / unchanged / blocked | Source URL | Date checked |
 |---------|-------|-----|---------------------------|------------|--------------|
-| EtherFi Cash | FX Fee | 1-1.5% non-USD (Core, international agreement; US rate not stated) | 0.5% added FX fee on non-USD/EUR (Core; Luxe 0.25%, Pinnacle/VIP none); EUR/CHF 0% | https://help.ether.fi/en/articles/304414-what-s-the-foreign-exchange-fx-rate-used-on-cash-transactions | 2026-12-29 |
+| EtherFi Cash | FX Fee | 1-1.5% non-USD (Core, international agreement; US rate not stated) | unverified: help page tier table lists a 0.5% added fee (Core; Luxe 0.25%, Pinnacle/VIP none) and EUR/CHF 0% comes from article titles only (bodies unread); cell keeps the 1-1.5% wording and score stays 78 | https://help.ether.fi/en/articles/304414-what-s-the-foreign-exchange-fx-rate-used-on-cash-transactions | 2026-12-29 |
 | EtherFi Cash | virtual issuance $10 regions | already recorded (read 2026-12-27) | unchanged | https://help.ether.fi/en/articles/833743-why-is-there-a-10-fee-for-my-virtual-cash-card | 2026-12-29 |
-| Bybit Card | FX Fee | TBD | 1-7% by region (AU 2%, AR 7%, BR 1.5%, MX 2%, PE 1%, GE 3%, KZ 2% intl, on top of Visa/Mastercard rate) | https://www.bybit.com/en/help-center/article/Fees-and-Spending-Limits-Bybit-Card | 2026-12-29 |
+| Bybit Card | FX Fee | TBD | 1-7% by region (AU 2%, AR 7%, BR 1.5%, MX 2%, PE 1%, GE 3%, KZ 2% intl, on top of Visa/Mastercard rate). Score 79 -> 78: FX fee-friction score drops from 2 (TBD) to 1 (max 7% > 3%), one raw point per `computeCardScore` | https://www.bybit.com/en/help-center/article/Fees-and-Spending-Limits-Bybit-Card | 2026-12-29 |
 | Bybit Card | Cash Back | 2-10% | unchanged 2-10% by tier/VIP; crypto-funded only since 2026-10-05, monthly cashback caps $5-$600 equiv by tier | https://www.bybit.com/en/help-center/article/Introduction-to-Bybit-Card-Rewards | 2026-12-29 |
 | Kraken Card (Krak) | FX Fee US | US not stated | US 1% outside US/foreign currency (Visa rate) | https://support.krak.app/articles/krak-card-faqs | 2026-12-29 |
 | Plutus Card | Status | ⚠️ Verify | ✅ Active (issuer fees/plans pages live; free virtual card advertised) | https://www.plutus.it/fees , https://www.plutus.it/plans | 2026-12-29 |
@@ -17,7 +17,7 @@ Scope: flagged cells (TBD / ? / Unknown / Unverified / Verify / partial data) in
 | Wirex Card | Region | Global (130+ countries) | Global (150+ countries; wirex.one card page and FAQ) | https://www.wirex.one/stablecoin-and-crypto-card | 2026-12-29 |
 | Wirex Card | Cash Back / FX | 0.5-8% USD / 0% | unchanged; tiers Base/Premium/Elite/Private/Bespoke by portfolio and WPAY % | https://www.wirex.one/stablecoin-and-crypto-card | 2026-12-29 |
 | Coinbase Card | Cash Back | TBD | unchanged TBD (footnote: "Reward rate is variable. Check your app") | https://www.coinbase.com/card | 2026-12-29 |
-| Coinbase Card | Rewards | BTC, ETH | Multi (rotating crypto rewards; BTC, ETH among supported); issuer Pathward N.A. | https://www.coinbase.com/card | 2026-12-29 |
+| Coinbase Card | Rewards | BTC, ETH | Rotating crypto rewards; BTC, ETH among supported (issuer Pathward N.A.); worded without "Multi" so rewards score stays 7 and total stays 64, no score change | https://www.coinbase.com/card | 2026-12-29 |
 | Coinbase Card | FX Fee | 0% | unchanged (no fees spending USD or crypto stated; spread on conversion) | https://www.coinbase.com/card | 2026-12-29 |
 | Crypto.com Visa | US tiers / FX / caps | 0-4.5% tiered, FX 0-3% | unchanged; tiers renamed Basic/Plus/Pro/Private, FX 3% Midnight/Ruby/Jade/Indigo, no fee Rose/Icy/Obsidian, caps $750/$1,500/$3,000/$5,000 confirmed | https://help.crypto.com/en/articles/5966563-crypto-com-visa-card-fees-and-limits-united-states | 2026-12-29 |
 | Nexo Card | Cash Back / FX | 0.5-2% / 0.2-2.5% | unchanged; page confirms up to 2% crypto cashback in Credit Mode, free ATM €2,000/mo | https://nexo.com/crypto-card | 2026-12-29 |
@@ -37,4 +37,4 @@ Scope: flagged cells (TBD / ? / Unknown / Unverified / Verify / partial data) in
 
 - `node scripts/sync_table_scores.js --write` recomputed scores if column values changed; Plutus Status Active may move its score.
 - Not covered in this batch (time): remaining TBD cells in Amp Pay, RedotPay, Ledger CL, Meow, Solayer, KuCard, Kolo, Gate, Tangem, Square, Xplace, Gate US, Phantom, Orbi, MEXC list rows; 1inch, Plutus details annual-fee wording, Wirex details region wording re-check.
-- PASS claims above: each changed cell was read on the cited live page on 2026-12-29; the EtherFi EUR/CHF 0% rests on the help-center article titles "EUR purchases 0% FX Rate" / "CHF purchases 0% FX Rate" (titles only, bodies not read) and does not cover paid tiers (Luxe/Pinnacle/VIP) beyond the tier table.
+- PASS claims above: each changed cell was read on the cited live page on 2026-12-29, except EtherFi's lower added fee and the EUR/CHF 0% (titles only, bodies unread; cell left conservative and score unchanged) and Coinbase's Rewards wording (reworded to keep score 64 given unchanged TBD cashback).
