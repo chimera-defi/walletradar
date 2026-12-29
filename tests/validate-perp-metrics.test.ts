@@ -179,6 +179,8 @@ describe('validate_perp_metrics', () => {
     expect(() => v.validateNamespaces([ok, bare])).not.toThrow();
     expect(v.validateNamespaces([ok, bare])).toEqual(['FAIL Bare: missing namespace']);
     expect(v.validateNamespaces([rec({ venue: 'P', namespace: { platform: '', namespace: '', parent: null } })]).join()).toMatch(/P: missing namespace platform/);
+    expect(v.validateNamespaces([rec({ venue: 'N', namespace: { platform: 'n', parent: null } })])).toEqual(['FAIL N: missing namespace id']);
+    expect(v.validateNamespaces([rec({ venue: 'M', namespace: { platform: 'm', namespace: 123, parent: null } })]).join()).toMatch(/M: missing namespace id/);
   });
   it('a null or nameless venue record is reported instead of crashing validateAll or checkTable', () => {
     const data = { venues: [rec(), null, { ...rec(), venue: '' }], aggregates: [{ name: 'all', key: 'open_interest', total: 72e6, venues: ['X'] }] } as any;

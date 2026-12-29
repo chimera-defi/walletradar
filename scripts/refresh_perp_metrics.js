@@ -52,7 +52,11 @@ async function get(url) {
     signal: AbortSignal.timeout(30_000),
   });
   if (!res.ok) throw new Error(`${res.status} ${url}`);
-  if (!res.body?.getReader) return res.text();
+  if (!res.body?.getReader) {
+    const text = await res.text();
+    if (Buffer.byteLength(text) > MAX_RESPONSE_BYTES) throw new Error(`response exceeds ${MAX_RESPONSE_BYTES} bytes: ${url}`);
+    return text;
+  }
   const reader = res.body.getReader();
   const chunks = [];
   let total = 0;
@@ -441,7 +445,7 @@ if (require.main === module) {
   });
 }
 module.exports = {
-  parseUsd, parseBoard, parseVenuePage, shortUsd, longDate, shortDate, formatJson,
+  get, parseUsd, parseBoard, parseVenuePage, shortUsd, longDate, shortDate, formatJson,
   patchTable, patchProse, patchMarkdown, cellFor, VENUES, COLS,
   patchHyperliquidArticle, patchNewCategoriesArticle, patchArticles,
 };

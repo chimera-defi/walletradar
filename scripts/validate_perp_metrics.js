@@ -180,6 +180,10 @@ function validateNamespaces(venues) {
     }
     const { platform, namespace, parent } = v.namespace;
     if (!platform || typeof platform !== 'string') issues.push(`FAIL ${v.venue || '<unknown>'}: missing namespace platform`);
+    if (typeof namespace !== 'string') {
+      issues.push(`FAIL ${v.venue || '<unknown>'}: missing namespace id`);
+      continue;
+    }
     const id = `${platform}/${namespace}`;
     if (seen.has(id)) issues.push(`FAIL duplicate namespace ${id} (${v.venue})`);
     seen.add(id);
