@@ -198,10 +198,11 @@ function aggregate(venues, key) {
   for (const v of venues) {
     if (!v || !v.namespace || typeof v.namespace !== 'object') throw new Error(`${(v && v.venue) || '<unknown>'}: missing namespace`);
   }
-  const byPlatform = new Map(venues.filter((v) => !v.namespace.parent).map((v) => [v.namespace.platform, v]));
+  const parents = venues.filter((v) => !v.namespace.parent);
   for (const v of venues) {
-    const p = v.namespace.parent && byPlatform.get(v.namespace.parent);
-    if (p && p.scope !== 'core') throw new Error(`${v.venue} is inside ${p.venue} (scope "${p.scope}"): parent+child would double count`);
+    if (!v.namespace.parent) continue;
+    const inside = parents.filter((p) => p.namespace.platform === v.namespace.parent && p.scope !== 'core');
+    if (inside.length) throw new Error(`${v.venue} is inside ${inside.map((p) => p.venue).join(', ')} (scope "${inside[0].scope}"): parent+child would double count`);
   }
   return venues.reduce((s, v) => {
     const metric = v[key];
