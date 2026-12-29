@@ -218,10 +218,12 @@ def normalise_host(url: str) -> str:
 
 def decode_casp_csv(raw: bytes) -> str:
     """ESMA CSV has a UTF-8 BOM; fall back to latin-1 if not valid UTF-8."""
+    if raw.startswith(b"\xef\xbb\xbf"):
+        raw = raw[3:]
     try:
-        return raw.decode("utf-8-sig")
+        return raw.decode("utf-8")
     except UnicodeDecodeError:
-        return raw.decode("latin-1").lstrip("\ufeff")
+        return raw.decode("latin-1")
 
 
 def _parse_date(value: str) -> date | None:
