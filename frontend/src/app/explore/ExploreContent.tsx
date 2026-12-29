@@ -346,7 +346,7 @@ export function ExploreContent({
       if (tab === activeTab) activeSearch = canonicalFilters.search;
     }
 
-    if (showComparison && TABS.some((tab) => selectedByTab[tab].length > 0)) params.set('compare', '1');
+    if (showComparison && selectedByTab[activeTab].length > 0) params.set('compare', '1');
     if (activeSearch) params.set('search', activeSearch);
 
     const nextQuery = params.toString();
