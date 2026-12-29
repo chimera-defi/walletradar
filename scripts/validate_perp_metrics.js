@@ -114,7 +114,7 @@ function validateMetric(rec, key, now, { previous } = {}) {
     else fail('UNCONFIRMED', 'value > 0 with 0 tracked markets and no documented aggregate-only source');
   }
   const oiSpan = rec.open_interest ? span(rec.open_interest.observed_at) : null;
-  const oiUsable = !oiSpan || (oiSpan[0] <= now && now - oiSpan[0] <= T.staleHours * 3600000);
+  const oiUsable = !oiSpan || (oiSpan[0] <= now && now - oiSpan[1] <= T.staleHours * 3600000);
   if (key === 'volume_24h' && turnoverAllowed(rec) && oiUsable) { // skewed timestamps: no ratio check; date-only is still a valid comparison
     const r = m.value / rec.open_interest.value;
     if (r > T.ratioFail && !confirmed) fail('UNCONFIRMED', `volume/OI ${r.toFixed(0)}x > ${T.ratioFail}x without independent confirmation`);
