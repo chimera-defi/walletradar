@@ -42,7 +42,7 @@ Scope: every cell in `data/tables/HARDWARE_WALLETS.md` and `data/tables/HARDWARE
 
 ## Notes
 
-- `node scripts/sync_table_scores.js --write` recomputed OneKey Pro 2 from 60 to 63 (Activity Private scores 3) and BitBox02 Nova from 71 to 69 (price band). The sync also regenerated the derived article `articles/trezor-safe-5-vs-onekey-pro-2.md`; that generated edit is included to keep values consistent.
+- `node scripts/sync_table_scores.js --write` recomputed OneKey Pro 2 from 60 to 63 (Activity Private scores 3), Firefly from 55 to 57 (Funding Community scores as sustainable), and BitBox02 Nova from 71 to 69 (price band). The sync also regenerated the derived article `articles/trezor-safe-5-vs-onekey-pro-2.md`; that generated edit is included to keep values consistent.
 - BitBox USD prices came from the page's `priceLocalCurrency` JSON (`$158.00` and `$186.00`); the schema.org offer itself is EUR.
 - ColdCard Mk4 remains the only ‡ cell and the footnote now records the 2026-12-29 re-check.
 - `tests/wallet-filtering.test.ts` was updated because Bitkey moved from a euro row to a USD row ($250) and BitBox02 moved from $152 to $158; the old expectations failed after the data change.
