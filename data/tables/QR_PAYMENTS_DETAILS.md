@@ -4,7 +4,7 @@
 
 **Data Sources:** Developer Documentation, Fee Schedules, Integration Guides (re-checked 2026-12-29).
 
-**Verification Status:** Items that could not be confirmed from a primary page are marked UNVERIFIED. Scores are older estimates and were not recomputed. Values marked with "~" are approximate; check them on official provider websites before integration.
+**Verification Status:** Items that could not be confirmed from a primary page are marked UNVERIFIED or recorded as blocked in [the 2026-12-29 refresh log](./refresh-1229-qr.md). Scores are older estimates and were not recomputed. Values marked with "~" are approximate; check them on official provider websites before integration.
 
 ---
 

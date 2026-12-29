@@ -27,7 +27,7 @@
 | **Type** | In-Store (physical POS), Both (in-store + online) |
 | **QR Support** | ✅ Native QR code generation and scanning |
 | **Merchant Fiat** | ✅ Merchants receive local fiat currency | ⚠️ Crypto only |
-| **Status** | ✅ Active | ⚠️ Verify (e.g. Coinbase Commerce: legacy data, [March 31, 2026 transition deadline](https://help.coinbase.com/en/transitioning-from-coinbase-commerce-to-coinbase-business) passed) | 🔄 Launching soon |
+| **Status** | ✅ Active | ⚠️ Legacy (e.g. Coinbase Commerce: legacy service, [March 31, 2026 transition deadline](https://help.coinbase.com/en/transitioning-from-coinbase-commerce-to-coinbase-business) passed) | 🔄 Launching soon |
 | **Key Regions** | ✅ Confirmed supported | ⚠️ Limited/partial | 🔄 Coming soon | ❌ Not available |
 | **Fee Model** | Transaction fee percentage (Low/Medium/Variable) |
 | **Dev UX** | Developer experience rating (Excellent/Great/Good) |
@@ -80,7 +80,7 @@
 
 ---
 
-> ⚠️ **Data Accuracy Note:** Scores are estimates and were not recomputed. Binance Pay regional columns and ordinary checkout fee, and Alchemy Pay figures, remain UNVERIFIED. Check provider pages before integration.
+> ⚠️ **Data Accuracy Note:** Scores are estimates and were not recomputed. Binance Pay regional columns were not re-checked in this refresh; its merchant checkout MDR is set in the Merchant Agreement. Alchemy Pay merchant fees are configured per merchant (docs example 3%). Check provider pages before integration.
 
 ---
 
