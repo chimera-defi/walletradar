@@ -24,7 +24,7 @@
 ---
 ## Quick Recommendations
 
-Scores below are the generated scores from [SOFTWARE_WALLETS.md](./SOFTWARE_WALLETS.md). Best for development: **Rabby** (86). Most stable: **Brave** (~2 releases/month). Compatibility testing: **MetaMask** (87, ~5 releases/month, test last). See the [full comparison table](./SOFTWARE_WALLETS.md#complete-wallet-comparison).
+Scores below are the generated scores from [SOFTWARE_WALLETS.md](./SOFTWARE_WALLETS.md). Best for development: **Rabby** (89). Most stable: **Brave** (~2 releases/month). Compatibility testing: **MetaMask** (87, ~5 releases/month, test last). See the [full comparison table](./SOFTWARE_WALLETS.md#complete-wallet-comparison).
 
 **Jump to:** [Comparison Table](./SOFTWARE_WALLETS.md#complete-wallet-comparison) | [Scoring Methodology](../../CONTRIBUTING.md#score-sync-workflow) | [Features Matrix](#wallet-features-matrix) | [EIP Support](#eip-support-matrix) | [Developer Experience](#developer-experience-benchmarks)
 
@@ -32,19 +32,19 @@ Scores below are the generated scores from [SOFTWARE_WALLETS.md](./SOFTWARE_WALL
 
 | Wallet | Score | Rel/Mo | Rec | Best For |
 |--------|-------|--------|-----|----------|
-| **Rabby** | 86 | ~4 | 🟢 | Development: tx simulation catches bugs before mainnet |
+| **Rabby** | 89 | ~4 | 🟢 | Development: tx simulation catches bugs before mainnet |
 | **MetaMask** | 87 | ~5 | 🟢 | Compatibility testing: widest support, highest churn |
-| **Brave** | 77 | ~2 | 🟢 | Stability: built into the browser |
+| **Brave** | 76 | ~2 | 🟢 | Stability: built into the browser |
 | **Trust** | 82 | ~3 | 🟢 | Multi-chain production use |
 | **Coinbase** | 67 | ? | 🔴 | Account abstraction (EIP-4337); not a pick for new work, marked inactive |
 | **Rainbow** | 69 | ~4 | 🟡 | NFT and Ethereum use |
-| **Ambire** | 88 | ~2 | 🟢 | Smart wallet: EIP-7702 + 4337 |
+| **Ambire** | 78 | ~20 | 🟢 | Smart wallet: EIP-7702 + 4337 |
 
 ### Good wallets that miss the core criteria
 
 - **Safe** (75): treasury and DAO multisig. Mobile and web apps, no browser extension.
-- **Ledger Live** (67): for hardware wallet users.
-- **Enkrypt** (56): multi-chain testing, extension only.
+- **Ledger Live** (65): for hardware wallet users.
+- **Enkrypt** (53): multi-chain testing, extension only.
 
 ### Avoid (inactive or abandoned)
 

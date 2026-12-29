@@ -136,7 +136,7 @@ it('catches article drift and reports affected claims without rewriting them', (
   changeTableCell(root, 'SOFTWARE_WALLETS.md', '**Rabby**', 'Tx Sim', '❌');
   const article = path.join(root, 'articles', 'rabby-vs-metamask.md');
   const before = fs.readFileSync(article, 'utf8');
-  const verdictLine = before.split('\n').find((line) => line.includes('Verdict: MetaMask is the overall winner'));
+  const verdictLine = before.split('\n').find((line) => line.includes('Verdict: Rabby is the higher-scoring wallet'));
   expect(verdictLine).toBeTruthy();
 
   const drift = spawnSync(process.execPath, [script, ...asOf], { encoding: 'utf8' });

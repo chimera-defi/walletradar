@@ -53,7 +53,7 @@
 
 ## Pros & Cons (Top Picks)
 
-**Rabby (86)**
+**Rabby (89)**
 - ✅ Transaction simulation + scam detection
 - ✅ Full marks on developer safety/control
 - ⚠️ EVM-focused
@@ -166,7 +166,7 @@
 
 ## Quick Summary
 
-> **TL;DR:** Use **Rabby** (86) as the default EVM development wallet. Use **MetaMask** (87) for compatibility coverage, **Safe** (75) for treasury, multi-sig and AA flows, and **Trust** (82) for the broadest chain reach. Only wallets with ✅ in the "Core" column cover both mobile and browser-extension testing.
+> **TL;DR:** Use **Rabby** (89) as the default EVM development wallet. Use **MetaMask** (87) for compatibility coverage, **Safe** (75) for treasury, multi-sig and AA flows, and **Trust** (82) for the broadest chain reach. Only wallets with ✅ in the "Core" column cover both mobile and browser-extension testing.
 
 **Data Sources:** weekly GitHub/API refreshes, [WalletBeat](https://walletbeat.fyi), official wallet docs, and the generated table sync script.
 
@@ -180,11 +180,11 @@
 
 ### What is the best software wallet for developers?
 
-**Rabby Wallet** (86/100) is our all-round developer pick, although **Ambire** (88) and **MetaMask** (87) score higher in this table. It covers mobile and extension, and it has transaction simulation, scam detection, hardware-wallet support and a steady release cadence. It is the best default daily wallet for EVM teams.
+**Rabby Wallet** (89/100) is our top-scoring all-round developer pick, ahead of **MetaMask** (87). It covers mobile and extension, and it has transaction simulation, scam detection, hardware-wallet support and a steady release cadence. It is the best default daily wallet for EVM teams.
 
 ### Is Rabby Wallet better than MetaMask?
 
-On the table score, no: MetaMask is at **87** and Rabby at **86**, and both have built-in transaction simulation and scam alerts. Rabby remains our pick for daily development for its lower release churn (~4 vs ~5 a month) and pre-signing focus. Use MetaMask for compatibility testing, because no other wallet matches its install base and ecosystem support.
+On the table score, yes: Rabby is at **89** and MetaMask at **87**, and both have built-in transaction simulation and scam alerts. Rabby remains our pick for daily development for its lower release churn (~4 vs ~5 a month) and pre-signing focus. Use MetaMask for compatibility testing, because no other wallet matches its install base and ecosystem support.
 
 ### What wallets have transaction simulation?
 
@@ -200,7 +200,7 @@ Yes, if you want realistic end-user QA. The `Core` column shows which wallets co
 
 ### How does MetaMask score against Rabby?
 
-**MetaMask** (87) scores one point above **Rabby** (86). It gains on ecosystem and audits, and gives points back for higher release churn and a source-available licence.
+**Rabby** (89) scores two points above **MetaMask** (87). MetaMask gains on ecosystem, and gives points back for higher release churn and a source-available licence.
 
 ### What is the most actively developed software wallet?
 
