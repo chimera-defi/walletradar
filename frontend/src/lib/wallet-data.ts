@@ -407,6 +407,7 @@ export function parseSoftwareWallets(): SoftwareWallet[] {
       bestFor: row['Best For']?.replace(/[~*]/g, '').trim() || '',
       recommendation: scoreInfo.recommendation,
       type: 'software' as const,
+      tableCells: row,
     };
     return { item: wallet, scoreInfo };
   });
@@ -538,6 +539,7 @@ export function parseCryptoCards(asOf: Date = process.env.CARD_AS_OF ? new Date(
       bestFor: row['Best For']?.replace(/~~/g, '').trim() || '',
       recommendation: scoreInfo.recommendation as 'recommended' | 'situational' | 'avoid',
       type: 'card' as const,
+      tableCells: row,
     };
     if (prepared.lifecycle) {
       card.applicationStatus = prepared.lifecycle.closedSignup ? 'closed' : 'open';

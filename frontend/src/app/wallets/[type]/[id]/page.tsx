@@ -186,48 +186,246 @@ const cardStatusLabels: Record<CryptoCard['status'], string> = {
   inactive: 'Inactive',
 };
 
+const cardTypeLabels: Record<CryptoCard['cardType'], string> = {
+  credit: 'Credit',
+  debit: 'Debit',
+  prepaid: 'Prepaid',
+  business: 'Business',
+};
+
+const businessLabels: Record<CryptoCard['businessSupport'], string> = {
+  yes: 'Yes',
+  no: 'No',
+  verify: 'Verify',
+};
+
+const ensLabels: Record<SoftwareWallet['ensNaming'], string> = {
+  full: 'Full',
+  basic: 'Basic',
+  import: 'Import only',
+  none: 'None',
+};
+
+const scamLabels: Record<SoftwareWallet['scamAlerts'], string> = {
+  full: 'Full',
+  partial: 'Partial',
+  none: 'None',
+};
+
+const activeLabels: Record<SoftwareWallet['active'], string> = {
+  active: 'Active',
+  slow: 'Slow',
+  inactive: 'Inactive',
+  private: 'Private',
+};
+
+const cellSymbols = /[✅⚠️❌❓🐛🌐🔐📋🏦🔄🔒🟢🟡🔴\uFE0F]/gu;
+
+function cellText(cell: string): string {
+  return cell
+    .replace(/<img[^>]*\btitle="([^"]*)"[^>]*>/g, '$1')
+    .replace(/<[^>]*>/g, '')
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/~~/g, '')
+    .replace(/\*\*/g, '')
+    .replace(cellSymbols, '')
+    .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, '')
+    .replace(/[‡*†§⁂]/g, '')
+    .trim();
+}
+
+function isTbd(text: string): boolean {
+  return /^tbd$/i.test(text);
+}
+
+function statusFact(
+  cell: string | undefined,
+  labels: { yes: string; partial: string; no: string },
+  fallback: string,
+): string {
+  if (!cell) return fallback;
+  const text = cellText(cell);
+  if (isTbd(text)) return 'TBD';
+  if (cell.includes('✅')) return labels.yes;
+  if (cell.includes('⚠')) return labels.partial;
+  if (cell.includes('❌')) return labels.no;
+  return text || fallback;
+}
+
+function chainsFact(cell: string | undefined, software: SoftwareWallet): string {
+  if (cell) {
+    const titles = Array.from(cell.matchAll(/<img[^>]*\btitle="([^"]+)"[^>]*>/g), match => match[1]);
+    if (titles.length > 0) {
+      const extra = /\+/.test(cell.replace(/<img[^>]*>/g, '')) ? ['other chains'] : [];
+      return [...titles, ...extra].join(', ');
+    }
+    const text = cellText(cell);
+    if (text) return text;
+  }
+  const chains = chainLabels.filter(([key]) => software.chains[key]).map(([, label]) => label);
+  return chains.join(', ') || 'Unknown';
+}
+
+function licenseFact(cell: string | undefined, software: SoftwareWallet): string {
+  if (cell) {
+    const text = cellText(cell);
+    if (isTbd(text)) return 'TBD';
+    const detail = text === 'Prop' ? 'Proprietary' : text;
+    const status = cell.includes('✅') ? 'Open' : cell.includes('⚠') ? 'Partial' : cell.includes('❌') ? 'Closed' : '';
+    if (detail && status && detail.toLowerCase() !== status.toLowerCase()) return `${detail} (${status})`;
+    return detail || status || 'Unknown';
+  }
+  const status = software.license === 'open' ? 'Open' : software.license === 'partial' ? 'Partial' : 'Closed';
+  return software.licenseType === 'Unknown' ? status : `${software.licenseType} (${status})`;
+}
+
+function apiFact(cell: string | undefined, software: SoftwareWallet): string {
+  if (cell) {
+    const text = cellText(cell);
+    if (isTbd(text)) return 'TBD';
+    const status = cell.includes('✅')
+      ? 'Open / self-hostable'
+      : cell.includes('🌐')
+        ? 'Public'
+        : cell.includes('⚠')
+          ? 'Partial'
+          : cell.includes('❌')
+            ? 'Closed'
+            : '';
+    if (text && text.toLowerCase() !== 'none' && status && text.toLowerCase() !== status.toLowerCase()) {
+      return `${status} (${text})`;
+    }
+    return status || text || 'Unknown';
+  }
+  return apiLabels[software.apiOpenness];
+}
+
+function auditFact(cell: string | undefined, software: SoftwareWallet): string {
+  if (cell) {
+    const text = cellText(cell);
+    if (isTbd(text)) return 'TBD';
+    if (cell.includes('✅')) return text ? `Recent (${text})` : 'Recent audit';
+    if (cell.includes('🐛')) return text ? `Bug bounty (${text})` : 'Bug bounty';
+    if (cell.includes('⚠')) return text ? `Old / issues (${text})` : 'Old audit';
+    if (cell.includes('❓')) {
+      if (!text || /^none$/i.test(text)) return 'None found';
+      return `None / private (${text})`;
+    }
+    return text || auditLabels[software.audits];
+  }
+  return auditLabels[software.audits];
+}
+
+function ensFact(cell: string | undefined, software: SoftwareWallet): string {
+  if (cell) {
+    const text = cellText(cell);
+    if (isTbd(text)) return 'TBD';
+    if (cell.includes('❌') && (!text || text.toLowerCase() === 'none')) return 'None';
+    return text || ensLabels[software.ensNaming];
+  }
+  return ensLabels[software.ensNaming];
+}
+
+function fundingFact(cell: string | undefined, software: SoftwareWallet): string {
+  if (cell) {
+    const text = cellText(cell);
+    if (isTbd(text)) return 'TBD';
+    const status = cell.includes('🟢')
+      ? 'Sustainable'
+      : cell.includes('🟡')
+        ? 'VC'
+        : cell.includes('🔴')
+          ? 'Risky / unknown'
+          : '';
+    if (!text) return status || software.fundingSource;
+    if (status && !status.toLowerCase().includes(text.toLowerCase())) return `${status} (${text})`;
+    return status || text;
+  }
+  const status = software.funding === 'sustainable' ? 'Sustainable' : software.funding === 'vc' ? 'VC' : 'Risky / unknown';
+  return status.toLowerCase().includes(software.fundingSource.toLowerCase()) ? status : `${status} (${software.fundingSource})`;
+}
+
+function activityFact(cell: string | undefined, software: SoftwareWallet): string {
+  if (cell) {
+    const text = cellText(cell);
+    if (isTbd(text)) return 'TBD';
+    if (cell.includes('✅')) return 'Active';
+    if (cell.includes('⚠')) return 'Slow';
+    if (cell.includes('🔒')) return 'Private';
+    if (cell.includes('❌')) return 'Inactive';
+    return text || activeLabels[software.active];
+  }
+  return activeLabels[software.active];
+}
+
+function custodyFact(cell: string | undefined, card: CryptoCard): string {
+  if (cell) {
+    const text = cellText(cell);
+    if (isTbd(text)) return 'TBD';
+    if (cell.includes('🔐')) return 'Self-custody';
+    if (cell.includes('📋')) return 'CeFi / prepaid platform';
+    if (cell.includes('🏦') || /exch/i.test(text)) return 'Exchange account';
+    if (text) return text;
+  }
+  return custodyLabels[card.custody];
+}
+
+function cardStatusFact(cell: string | undefined, card: CryptoCard): string {
+  if (cell) {
+    const text = cellText(cell);
+    if (/discontinued/i.test(text)) return text;
+    if (cell.includes('✅')) return 'Active';
+    if (cell.includes('🔄')) return 'Launching';
+    if (cell.includes('⚠')) return 'Verify';
+    if (cell.includes('❌')) return text && text.toLowerCase() !== 'inactive' ? text : 'Inactive';
+    if (text) return text;
+  }
+  return cardStatusLabels[card.status];
+}
+
 function getWalletTableFacts(type: WalletType, wallet: WalletData): Array<{ label: string; value: string }> {
   if (type === 'software') {
     const software = wallet as SoftwareWallet;
-    const chains = chainLabels.filter(([key]) => software.chains[key]).map(([, label]) => label);
-    const chainFallback = software.chains.raw && !/<[^>]*>/.test(software.chains.raw)
-      ? software.chains.raw
-      : 'Unknown';
+    const cells = software.tableCells ?? {};
     const devices = [
       software.devices.mobile ? 'Mobile' : null,
       software.devices.browser ? 'Browser extension' : null,
       software.devices.desktop ? 'Desktop' : null,
       software.devices.web ? 'Web' : null,
     ].filter((value): value is string => value !== null);
+    const accountCell = cells['Account'] ? cellText(cells['Account']) : '';
+    const releasesCell = cells['Rel/Mo'] ? cellText(cells['Rel/Mo']) : '';
     return [
-      { label: 'Chains', value: chains.join(', ') || chainFallback },
+      { label: 'Chains', value: chainsFact(cells['Chains'], software) },
       { label: 'Devices', value: devices.join(', ') || 'Unknown' },
-      { label: 'License', value: software.licenseType === 'Unknown' ? 'Unknown' : `${software.licenseType} (${software.license})` },
-      { label: 'API / backend', value: apiLabels[software.apiOpenness] },
-      { label: 'Audits', value: auditLabels[software.audits] },
-      { label: 'Transaction simulation', value: software.txSimulation ? 'Yes' : 'No' },
-      { label: 'Scam alerts', value: software.scamAlerts === 'none' ? 'None' : software.scamAlerts },
-      { label: 'Account types', value: software.accountTypes.join(', ') },
-      { label: 'ENS / naming', value: software.ensNaming },
-      { label: 'Hardware wallet support', value: software.hardwareSupport ? 'Yes' : 'No' },
-      { label: 'Releases per month', value: software.releasesPerMonth === null ? 'Unknown' : `~${software.releasesPerMonth}` },
-      { label: 'Testnets', value: software.testnets ? 'Yes' : 'No' },
-      { label: 'Funding', value: software.fundingSource },
-      { label: 'Activity', value: software.active },
+      { label: 'License', value: licenseFact(cells['License'], software) },
+      { label: 'API / backend', value: apiFact(cells['API'], software) },
+      { label: 'Audits', value: auditFact(cells['Audits'], software) },
+      { label: 'Transaction simulation', value: statusFact(cells['Tx Sim'], { yes: 'Yes', partial: 'Partial / plugin', no: 'No' }, software.txSimulation ? 'Yes' : 'No') },
+      { label: 'Scam alerts', value: statusFact(cells['Scam'], { yes: 'Full', partial: 'Partial', no: 'None' }, scamLabels[software.scamAlerts]) },
+      { label: 'Account types', value: isTbd(accountCell) ? 'TBD' : software.accountTypes.join(', ') },
+      { label: 'ENS / naming', value: ensFact(cells['ENS/Naming'], software) },
+      { label: 'Hardware wallet support', value: statusFact(cells['HW'], { yes: 'Yes', partial: 'Limited', no: 'No' }, software.hardwareSupport ? 'Yes' : 'No') },
+      { label: 'Releases per month', value: releasesCell || (software.releasesPerMonth === null ? 'Unknown' : `~${software.releasesPerMonth}`) },
+      { label: 'Testnets', value: statusFact(cells['Testnets'], { yes: 'Yes', partial: 'Partial', no: 'No' }, software.testnets ? 'Yes' : 'No') },
+      { label: 'Funding', value: fundingFact(cells['Funding'], software) },
+      { label: 'Activity', value: activityFact(cells['Active'], software) },
     ];
   }
   if (type === 'cards') {
     const card = wallet as CryptoCard;
+    const cells = card.tableCells ?? {};
+    const typeCell = cells['Type'] ? cellText(cells['Type']) : '';
     return [
-      { label: 'Card type', value: card.cardType },
-      { label: 'Custody', value: custodyLabels[card.custody] },
+      { label: 'Card type', value: typeCell || cardTypeLabels[card.cardType] },
+      { label: 'Custody', value: custodyFact(cells['Custody'], card) },
       { label: 'Cashback', value: card.cashBack },
       { label: 'Rewards', value: card.rewards },
       { label: 'Annual fee', value: card.annualFee },
       { label: 'FX fee', value: card.fxFee },
       { label: 'Region', value: card.region },
-      { label: 'Business support', value: card.businessSupport },
-      { label: 'Status', value: cardStatusLabels[card.status] },
+      { label: 'Business support', value: statusFact(cells['Biz'], { yes: 'Yes', partial: 'Verify', no: 'No' }, businessLabels[card.businessSupport]) },
+      { label: 'Status', value: cardStatusFact(cells['Status'], card) },
     ];
   }
   return [];

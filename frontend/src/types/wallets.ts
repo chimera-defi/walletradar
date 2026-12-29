@@ -94,6 +94,7 @@ export interface SoftwareWallet {
   bestFor: string;
   recommendation: 'recommended' | 'situational' | 'avoid' | 'not-for-dev';
   type: 'software';
+  tableCells?: Record<string, string>;
 }
 
 export interface HardwareWallet {
@@ -176,6 +177,7 @@ export interface CryptoCard {
   bestFor: string;
   recommendation: 'recommended' | 'situational' | 'avoid';
   type: 'card';
+  tableCells?: Record<string, string>;
 }
 
 export interface Ramp {
