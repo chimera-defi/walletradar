@@ -12,27 +12,27 @@
 | Provider | Score | Rec | Best For | Coverage | Fee Model | Min Fee | Dev UX | Type | On-Ramp | Off-Ramp | Status | Founded | Funding |
 | -------- | ----- | --- | -------- | -------- | --------- | ------- | ------ | ---- | ------- | -------- | ------ | ------- | ------- |
 | [**CoinGate**](https://coingate.com/) | 93 | 🟢 | Low fees | Global | Low | €0.50 + 0.5% (crypto payouts) | Good (API) | Both | ✅ | ✅ | ✅ | 2014 | 🟢 Self |
-| [**BitPay**](https://bitpay.com/) | 89 | 🟢 | Bitcoin focus | Global | Medium | ~$1.00 ‡ | Good (API) | Both | ✅ | ✅ | ✅ | 2011 | 🟢 Revenue |
 | [**Stripe**](https://docs.stripe.com/stablecoins) | 88 | 🟢 | Trust | Global | Usage Based | Custom | Excellent (SDK) | Both | ✅ | ✅ | ✅ | 2010 | 🟢 PublicCo |
 | [**Ramp**](https://rampnetwork.com/) | 87 | 🟢 | EU / Speed | ~150+ Countries | Low/Medium | ~€2.49 | Good (SDK) | Both | ✅ | ✅ | ✅ | 2017 | 🟡 VC |
-| [**Changelly**](https://changelly.com/) | 85 | 🟢 | Exchange | Global | Medium | ~$5.00 ‡ | Good (API) | Both | ✅ | ✅ | ✅ | 2015 | 🟢 Revenue |
-| [**Guardarian**](https://guardarian.com/) | 85 | 🟢 | EU focus | ~170+ Countries | Low/Medium | ~€5.00 ‡ | Good (Widget) | Both | ✅ | ✅ | ✅ | 2017 | 🟡 VC |
-| [**Transak**](https://transak.com/) | 85 | 🟢 | Developers | ~64 Countries (sources conflict) ‡ | Medium (Spread + Fee) | From €1 (SEPA on-ramp; varies by method) | Excellent (React SDK) | Both | ✅ | ✅ | ✅ | 2020 | 🟡 VC |
+| [**BitPay**](https://bitpay.com/) | 86 | 🟢 | Bitcoin focus | Global | Medium | Not published | Good (API) | Both | ✅ | ✅ | ✅ | 2011 | 🟢 Revenue |
+| [**Changelly**](https://changelly.com/) | 86 | 🟢 | Exchange | Global | Medium | Not published | Good (API) | Both | ✅ | ✅ | ✅ | 2015 | 🟢 Revenue |
+| [**Guardarian**](https://guardarian.com/) | 86 | 🟢 | EU focus | ~170+ Countries | Low/Medium | Not published (zero extra costs) | Good (Widget) | Both | ✅ | ✅ | ✅ | 2017 | 🟡 VC |
 | [**Coinbase Pay**](https://docs.cdp.coinbase.com/onramp/introduction/welcome) | 84 | 🟢 | Coinbase users | ~90+ Countries | Medium | Not published | Excellent (SDK) | Both | ✅ | ✅ | ✅ | 2012 | 🟢 Coinbase |
+| [**Simplex**](https://www.simplex.com/) | 84 | 🟢 | High limits | ~190+ Countries | Medium/High | Not published | Good (Widget) | Both | ✅ | ✅ | ✅ | 2014 | 🟢 Nuvei |
 | [**Alchemy Pay**](https://ramp.alchemypay.org/#/index) | 82 | 🟢 | Global pay rails | ~170+ Countries | Variable | Custom | Advanced (Plugin/API) | Both | ✅ | ✅ | ✅ | 2018 | 🟡 VC |
 | [**Banxa**](https://banxa.com/) | 81 | 🟢 | Local Pay | Global | Variable | Custom | Good | Both | ✅ | ✅ | ✅ | 2014 | 🟢 OSL Group |
-| [**Simplex**](https://www.simplex.com/) | 81 | 🟢 | High limits | ~190+ Countries | Medium/High | ~$10.00 ‡ | Good (Widget) | Both | ✅ | ✅ | ✅ | 2014 | 🟢 Nuvei |
+| [**Transak**](https://transak.com/) | 81 | 🟢 | Developers | ~25 Countries (API; site claims 52+) | Medium (Spread + Fee) | From €1 (SEPA on-ramp; varies by method) | Excellent (React SDK) | Both | ✅ | ✅ | ✅ | 2020 | 🟡 VC |
 | [**Mercuryo**](https://mercuryo.io/) | 80 | 🟡 | B2B | ~150+ Countries | Medium | Custom | Good | Both | ✅ | ✅ | ✅ | 2018 | 🟡 VC |
 | [**MoonPay**](https://www.moonpay.com/) | 79 | 🟡 | Coverage | ~170 Countries | High (Spread + Fee) | ~$3.99 | Great (Widget) | Both | ✅ | ✅ | ✅ | 2019 | 🟡 VC |
-| [**Utorg**](https://utorg.com/) | 78 | 🟡 | Multi-chain | ~130+ Countries | Medium | ~$5.00 ‡ | Good (Widget) | Both | ✅ | ✅ | ✅ | 2020 | 🔴 Unknown |
-| [**Coinify**](https://www.coinify.com/) | 77 | 🟡 | EU | ~170+ Countries | Medium | ~€5.00 ‡ | Good (API) | Both | ✅ | ✅ | ⚠️ | 2014 | 🟢 Revenue |
+| [**Utorg**](https://utorg.com/) | 79 | 🟡 | Multi-chain | ~130+ Countries | Medium | 0% service fee | Good (Widget) | Both | ✅ | ✅ | ✅ | 2020 | 🟡 VC |
+| [**Coinify**](https://www.coinify.com/) | 78 | 🟡 | EU | ~170+ Countries | Medium | Not published (service temporarily unavailable) | Good (API) | Both | ✅ | ✅ | ⚠️ | 2014 | 🟢 Revenue |
 | [**Sardine**](https://www.sardine.ai/) | 75 | 🟡 | US / Fraud | US + ~80 Countries | Variable (Risk based) | Custom | Advanced (API/SDK) | Both | ✅ | ✅ | ✅ | 2020 | 🟡 VC |
 | [**Modern Treasury**](https://www.moderntreasury.com/) | 73 | 🔴 | Enterprise | US + Select | Usage Based | Custom | Excellent (API) | Both | ✅ | ✅ | ✅ | 2018 | 🟡 VC |
 | [**Robinhood Connect**](https://robinhood.com/us/en/on-ramp/) | 73 | 🟡 | US dapps | US (ex-NY) | Low (0.0-1.5%) | None stated | Good (Widget) | Both | ✅ | ✅ | ✅ | 2013 | 🟢 PublicCo |
 | [**Reap**](https://reap.global/) | 72 | 🔴 | Business off-ramp | Global | Variable | Custom | Good (API) | Off-Ramp | ⚠️ MX only (SPEI → USDC) | ✅ | ✅ | 2018 | 🟡 VC |
-| [**CoinSwitch**](https://coinswitch.co/) | 67 | 🔴 | India | India only | Medium | ~₹100 ‡ | Good (API) | Both | ✅ | ✅ | ✅ | 2017 | 🟡 VC |
+| [**Coinmama**](https://www.coinmama.com/) | 67 | 🔴 | Simple on-ramp | ~190+ Countries | High | Third-party provider fees; Coinmama adds none | Basic (Widget) | On-Ramp | ✅ | ⚠️ Europe (SEPA banks only) | ✅ | 2013 | 🟢 Revenue |
+| [**CoinSwitch**](https://coinswitch.co/) | 67 | 🔴 | India | India only | Medium | ~₹100 minimum entry (fees not published) | Good (API) | Both | ✅ | ✅ | ✅ | 2017 | 🟡 VC |
 | [**onesafe**](https://onesafe.io/) | 66 | 🔴 | Enterprise | Select Global | 0.15% (fiat deposits/withdrawals); +0.25% on FX deposits | Custom | Good (API) | Both | ✅ | ✅ | ✅ | 2022 | 🔴 Unknown |
-| [**Coinmama**](https://www.coinmama.com/) | 62 | 🔴 | Simple on-ramp | ~190+ Countries | High | ~$30.00 ‡ | Basic (Widget) | On-Ramp | ✅ | ⚠️ Europe (SEPA banks only) | ✅ | 2013 | 🟢 Revenue |
 
 > **‡ UNVERIFIED:** the cell was not confirmed from a primary source on 2026-10-15. It still feeds the generated score.
 
@@ -121,7 +121,7 @@
 
 ## Quick Summary
 
-**Last Updated:** December 26, 2026 | [Scoring Methodology](./RAMPS_DETAILS.md#scoring-methodology) | [Integration Guides](./RAMPS_DETAILS.md#integration-guides)
+**Last Updated:** December 29, 2026 | [Scoring Methodology](./RAMPS_DETAILS.md#scoring-methodology) | [Integration Guides](./RAMPS_DETAILS.md#integration-guides)
 
 **Related:** See [Software Wallet Comparison](./SOFTWARE_WALLETS.md), [Hardware Wallet Comparison](./HARDWARE_WALLETS.md), and [Crypto Credit Card Comparison](./CRYPTO_CARDS.md) for wallet recommendations.
 
