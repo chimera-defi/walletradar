@@ -28,15 +28,15 @@ Sources: [docs](https://docs.limitless.exchange/), [fees](https://docs.limitless
 
 ## Myriad
 
-The order book matches off-chain and settles on-chain. AMM buy fees range from 0% to 2% by market; order book taker fees vary with price. Myriad says funds remain in the user's wallet or a smart contract. Resolution and open source status are Unknown; an API is available.
+The order book matches off-chain and settles on-chain. AMM buy fees range from 0% to 2% by market; order book taker fees vary with price. Myriad says funds remain in the user's wallet or a smart contract. Resolution is managed by the Myriad team based on each market's Rules. Official docs link no source repository or licence; an API is available.
 
 Sources: [order book](https://docs.myriad.markets/trading/order-book), [AMM](https://docs.myriad.markets/trading/amm), [builders](https://docs.myriad.markets/builders), [docs](https://docs.myriad.markets).
 
 ## Azuro
 
-Protocol services are in an operational pause as of December 10, 2026. Resolution uses AzuroDAO and data providers; subgraphs provide API access. Collateral, fees and custody are Unknown. Public repositories exist; their licences are Unknown.
+Protocol services are in an operational pause as of December 10, 2026. Resolution uses AzuroDAO and data providers; subgraphs provide API access. Collateral is chain-dependent (USDT, WETH, WXDAI per deployment addresses). Azuro publishes no flat bettor fee schedule; protocol revenue is split 70% apps, 20% LP, 10% data providers. The DAO terms state it has no possession, custody or control over user funds. Azuro calls the protocol open source; public repositories carry mixed licences (GPL-3.0, GPL-2.0, MIT) and many have no licence file.
 
-Sources: [docs](https://gem.azuro.org/), [repositories](https://github.com/azuro-protocol).
+Sources: [docs](https://gem.azuro.org/), [repositories](https://github.com/azuro-protocol), [terms](https://gem.azuro.org/terms-of-use), [deployment addresses](https://gem.azuro.org/hub/blockchains/deployment-addresses), [general FAQ](https://gem.azuro.org/knowledge-hub/faqs/general).
 
 ## Manifold
 

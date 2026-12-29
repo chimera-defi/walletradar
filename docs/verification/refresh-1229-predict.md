@@ -13,3 +13,11 @@ Scope: every cell in `data/tables/PREDICTION_MARKETS.md` and `data/tables/PREDIC
 | Opinion | Collateral (table) | Unknown | USDT | https://openapi.opinion.trade/openapi/quoteToken?page=1&limit=20 | 2026-12-29 |
 | Opinion | Custody (details) | Unknown | Trades settle on-chain from a connected Web3 wallet; docs do not state an operator custody role | https://docs.opinion.trade/legal/terms-of-use | 2026-12-29 |
 | Opinion | Open source status (details) | Unknown | unchanged: docs link no source repository and state no official GitHub organisation | https://docs.opinion.trade/llms.txt | 2026-12-29 |
+| Myriad | US access (table) | Unknown | blocked: JS-only Notion terms page did not render in headless Chromium (timeout); kept Unknown | https://help.myriad.markets/myriad-terms-of-use | 2026-12-29 |
+| Myriad | Resolution (details) | Unknown | Managed by the Myriad team based on each market's Rules | https://docs.myriad.markets/trading | 2026-12-29 |
+| Myriad | Open source status (details) | Unknown | Official docs link no source repository or licence | https://docs.myriad.markets/trading and https://docs.myriad.markets/builders/contract-addresses | 2026-12-29 |
+| Azuro | US access (table) | Unknown | Barred (United States listed as restricted) | https://gem.azuro.org/terms-of-use | 2026-12-29 |
+| Azuro | Collateral (table and details) | Unknown | USDT; WETH; WXDAI (chain-dependent, per deployment addresses) | https://gem.azuro.org/hub/blockchains/deployment-addresses | 2026-12-29 |
+| Azuro | Fees (details) | Unknown | No flat bettor fee schedule published; protocol revenue split 70% apps, 20% LP, 10% data providers | https://gem.azuro.org/knowledge-hub/faqs/contracts | 2026-12-29 |
+| Azuro | Custody (details) | Unknown | Non-custodial; DAO terms state no possession, custody or control over user funds | https://gem.azuro.org/terms-of-use and https://gem.azuro.org/knowledge-hub/how-to-use-azuro | 2026-12-29 |
+| Azuro | Licences (details) | Unknown | Azuro calls the protocol open source; public repos are mixed (GPL-3.0, GPL-2.0, MIT) and many have no licence file | https://api.github.com/orgs/azuro-protocol/repos?per_page=100 | 2026-12-29 |
