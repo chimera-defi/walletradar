@@ -217,6 +217,7 @@ export function markdownToPlainText(content: string): string {
   return content
     .replace(/```[\s\S]*?```/g, '')
     .replace(/`([^`]+)`/g, '$1')
+    .replace(/<[a-zA-Z!\/][^<>]*>/g, '')
     .replace(/!\[([^\]]*)\]\([^\)]+\)/g, '')
     .replace(/\[([^\]]*)\]\([^\)]+\)/g, '$1')
     .replace(/^#{1,6}\s+(.+)$/gm, '$1')
