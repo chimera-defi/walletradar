@@ -134,7 +134,7 @@ Frequent updates can indicate instability in a software wallet. Hardware wallet 
 | **Air-Gapped** | Keystone 3 Pro | 92 | ColdCard Q (82) | SafePal S1 (~$50) |
 | **Best Value** | Trezor Safe 3 | 77 | Blockstream Jade (74) | SafePal S1 (~$50) |
 | **Beginners** | Trezor Safe 5 | 78 | BitBox02 (73, ~$152) | Blockstream Jade (~$67) |
-| **DIY/Self-Build** | SeedSigner | 70 | Specter DIY (68) | Krux (~$30-100, UNVERIFIED) |
+| **DIY/Self-Build** | SeedSigner | 70 | Specter DIY (68) | Krux (~$30-100, DIY parts cost varies) |
 
 ### DIY Signing Devices
 
@@ -198,7 +198,7 @@ Secure element, firmware openness, reproducible builds and anti-tamper features 
 | **KeepKey** | ❌ MCU only | ❌ | ✅ | ❌ | ✅ | ❌ | ❌ | ❌ |
 | **Arculus** | ✅ SE (CC EAL6+) | ❌ NFC | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ |
 | **BC Vault** | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ | ⚠️ |
-| **ERA Wallet** | ✅ ATECC608C | ✅ QR | ⚠️ | ❌ | ✅ | Unknown | Unknown | Unknown |
+| **ERA Wallet** | ✅ ATECC608C | ✅ QR | ⚠️ | ❌ | ✅ | ✅ | ❌ | ✅ |
 
 **Security Feature Definitions:**
 - **Secure Element:** Dedicated security chip to protect private keys (vs general-purpose MCU)
@@ -330,8 +330,8 @@ Derived from [HARDWARE_WALLETS.md](./HARDWARE_WALLETS.md) by `scripts/sync_table
 | **Coldcard** | 84.3 | 3 | ColdCard Mk4, ColdCard Mk5, ColdCard Q |
 | **Trezor** | 77.7 | 3 | Trezor Safe 5, Trezor Safe 7, Trezor Safe 3 |
 | **Keycard** | 74.5 | 2 | Keycard Shell, Keycard |
-| **BitBox** | 72.0 | 2 | BitBox02, BitBox02 Nova |
 | **Foundation** | 72.0 | 2 | Foundation Passport (Core), Foundation Passport Prime |
+| **BitBox** | 71.0 | 2 | BitBox02, BitBox02 Nova |
 | **SafePal** | 70.5 | 2 | SafePal S1, SafePal X1 |
 | **Cypherock** | 70.0 | 1 | Cypherock X1 Standard |
 | **ERA** | 70.0 | 1 | ERA Wallet |
@@ -339,10 +339,10 @@ Derived from [HARDWARE_WALLETS.md](./HARDWARE_WALLETS.md) by `scripts/sync_table
 | **SeedSigner** | 70.0 | 1 | SeedSigner |
 | **Specter** | 68.0 | 1 | Specter DIY |
 | **Blockstream** | 67.3 | 3 | Blockstream Jade, Blockstream Jade Plus, Blockstream Jade Core |
+| **OneKey** | 65.8 | 4 | OneKey Pro, OneKey Pro 2, OneKey Classic 1S Pure, OneKey Classic 1S |
 | **NGRAVE** | 65.0 | 1 | NGRAVE ZERO |
-| **OneKey** | 65.0 | 4 | OneKey Pro, OneKey Classic 1S Pure, OneKey Classic 1S, OneKey Pro 2 |
 | **KeepKey** | 58.0 | 1 | KeepKey |
-| **Firefly** | 55.0 | 1 | Firefly |
+| **Firefly** | 57.0 | 1 | Firefly |
 | **Ledger** | 54.5 | 6 | Ledger Nano S+, Ledger Nano Gen5, Ledger Flex, Ledger Nano S, Ledger Nano X, Ledger Stax |
 | **Bitkey** | 53.0 | 1 | Bitkey |
 | **imKey** | 53.0 | 1 | imKey Pro |

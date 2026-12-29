@@ -218,12 +218,13 @@ describe('numeric filters on catalog rows', () => {
     try {
       const { parseHardwareWallets } = await import('../frontend/src/lib/wallet-data');
       const wallets = parseHardwareWallets();
-      const rows = wallets.filter(w => ['BC Vault', 'Bitkey'].includes(w.name));
-      expect(rows.map(w => w.name)).toEqual(expect.arrayContaining(['BC Vault', 'Bitkey']));
-      expect(rows.map(w => w.price)).toEqual([null, null]);
+      const rows = wallets.filter(w => w.name === 'BC Vault');
+      expect(rows.map(w => w.name)).toEqual(['BC Vault']);
+      expect(rows.map(w => w.price)).toEqual([null]);
       for (const w of rows) expect(w.priceText).toBe(`€${w.priceEur}`);
-      // BitBox02 has a confirmed USD price (shop.bitbox.swiss, 2026-12-27), so it is a USD row.
-      expect(wallets.find(w => w.name === 'BitBox02')).toMatchObject({ price: 152, priceText: '$152', priceEur: null });
+      // Bitkey and BitBox02 have confirmed USD prices, so they are USD rows.
+      expect(wallets.find(w => w.name === 'Bitkey')).toMatchObject({ price: 250, priceText: '$250', priceEur: null });
+      expect(wallets.find(w => w.name === 'BitBox02')).toMatchObject({ price: 158, priceText: '$158', priceEur: null });
       expect(wallets.filter(w => w.price !== null && w.priceEur != null)).toEqual([]);
       expect(rows.every(w => w.priceText.includes('€'))).toBe(true);
       expect(filterHardwareWallets(rows, {})).toEqual(rows);

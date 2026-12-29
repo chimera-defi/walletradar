@@ -1,6 +1,6 @@
 ---
 title: "Trezor Safe 5 vs OneKey Pro 2: Which to Buy?"
-description: "Trezor Safe 5 (78) or OneKey Pro 2 (60, partial data)? Which to buy, with scores, price, connectivity and what is still unverified."
+description: "Trezor Safe 5 (78) or OneKey Pro 2 (63, partial data)? Which to buy, with scores, price, connectivity and what is still unverified."
 category: comparison
 lastUpdated: "2026-12-24"
 author: "Wallet Radar"
@@ -12,7 +12,7 @@ tags: ["comparison", "hardware-wallets", "trezor", "onekey"]
 
 ## Quick Answer
 
-**Buy the Trezor Safe 5 (78/100, ~$129) if you want the higher-scoring, better-documented choice.** Its firmware repo is public and active, and the table has full data for it. **Choose the OneKey Pro 2 (60/100, ~$299) only if you need Bluetooth or QR signing (or NFC backup to OneKey's SeedCard) and accept that some claims are still unverified.**
+**Buy the Trezor Safe 5 (78/100, ~$129) if you want the higher-scoring, better-documented choice.** Its firmware repo is public and active, and the table has full data for it. **Choose the OneKey Pro 2 (63/100, ~$299) only if you need Bluetooth or QR signing (or NFC backup to OneKey's SeedCard) and accept that some claims are still unverified.**
 
 The Pro 2 row is marked partial data: Wallet Radar could not find a public firmware repository for the Pro 2, so GitHub and Activity are TBD.
 
@@ -27,7 +27,7 @@ Promo pricing varies. This article uses the table prices as its reference; check
 | Wallet | Score | Price (table) | Recommendation |
 |--------|-------|---------------|----------------|
 | **Trezor Safe 5** | **78** | ~$129 | 🟢 |
-| **OneKey Pro 2** *(partial data)* | 60 | ~$299 | 🟡 |
+| **OneKey Pro 2** *(partial data)* | 63 | ~$299 | 🟡 |
 
 For context, from the same table:
 
@@ -98,7 +98,7 @@ More chips is not proof of more security. Without the model and a public design,
 
 ## What the Pro 2 Score Does and Does Not Mean
 
-The Pro 2 scores 60 and is flagged 🟡 in the table. That does not mean the device is unsafe. The score is a weighted feature score, and the row is marked partial data:
+The Pro 2 scores 63 and is flagged 🟡 in the table. That does not mean the device is unsafe. The score is a weighted feature score, and the row is marked partial data:
 
 - No public Pro 2 firmware repo was found, so Activity and code signals could not be scored.
 - The Pro 2 has no row in the security features table in `HARDWARE_WALLETS_DETAILS.md`. Reproducible builds, multisig and duress PIN are not stated for it.
