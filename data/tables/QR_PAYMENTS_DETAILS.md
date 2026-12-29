@@ -1,8 +1,8 @@
 # QR Payment Crypto Providers - Full Documentation
 
-> **TL;DR:** **Flexa** leads for retail POS, with guaranteed settlement; **NOWPayments** has the widest stated asset support. **NOWPayments** offers payments from 1% (0.5% on some third-party reports, UNVERIFIED) with 300+ cryptos. **Coinbase Commerce** is listed for historical comparison. Coinbase set a [March 31, 2026 transition deadline](https://help.coinbase.com/en/transitioning-from-coinbase-commerce-to-coinbase-business) for merchants to keep accepting payments. **YODL Pay** enables QR payments in emerging markets where merchants receive local fiat.
+> **TL;DR:** **Flexa** leads for retail POS, with guaranteed settlement; **NOWPayments** has the widest stated asset support. **NOWPayments** offers payments from 1% (0.5% appears only in third-party reports, not on its official pages) with 300+ cryptos. **Coinbase Commerce** is listed for historical comparison. Coinbase set a [March 31, 2026 transition deadline](https://help.coinbase.com/en/transitioning-from-coinbase-commerce-to-coinbase-business) for merchants to keep accepting payments. **YODL Pay** enables QR payments in emerging markets where merchants receive local fiat.
 
-**Data Sources:** Developer Documentation, Fee Schedules, Integration Guides (re-checked 2026-10-15).
+**Data Sources:** Developer Documentation, Fee Schedules, Integration Guides (re-checked 2026-12-29).
 
 **Verification Status:** Items that could not be confirmed from a primary page are marked UNVERIFIED. Scores are older estimates and were not recomputed. Values marked with "~" are approximate; check them on official provider websites before integration.
 
@@ -14,15 +14,15 @@ Fees matter for merchant adoption.
 
 | Provider | Est. Processing Fee | Spread | Settlement | Notes |
 |----------|---------------------|--------|------------|-------|
-| **Flexa** | 1% | Low | Guaranteed | No chargebacks. [Flexa Payments](https://flexa.co/payments), read 2026-12-05 |
-| **NOWPayments** | 1% starting fee, "even smaller" at higher volume (nowpayments.io, 2026-10-15). Third-party reviews cite 0.5% for same-coin payments; not on the official pages fetched | Low | Crypto or Fiat | Non-custodial option |
+| **Flexa** | 1% | Low | Guaranteed | No chargebacks. [Flexa Payments](https://flexa.co/payments), read 2026-12-29 |
+| **NOWPayments** | 1% starting fee with loyalty discounts (nowpayments.io, 2026-12-29). Third-party reviews cite 0.5%; not published on the official page | Low | Crypto or Fiat | Non-custodial option |
 | **Coinbase Commerce** | 1% UNVERIFIED (third-party only) | Low | Fiat or Crypto | Legacy service, transition deadline passed |
 | **BitPay** | 2% + 25¢ under $500k/month; 1.5% + 25¢ to $1M; 1% + 25¢ above (bitpay.com/pricing, 2026-10-15) | Low | Fiat (daily) or Crypto | Higher rates for high-risk industries |
-| **CoinGate** | 1% | Low | Fiat or Crypto | EU compliant. Verify on coingate.com |
+| **CoinGate** | 1% | Low | Fiat or Crypto | EU compliant; 1% transaction fee ([coingate.com/pricing](https://coingate.com/pricing), 2026-12-29) |
 | **YODL Pay** | None ("no Yodl payment fee") | FX spread plus gas | Local Fiat via licensed local partner | yodl.me, 2026-10-15; Yodl does not custody or settle |
-| **Binance Pay** | Mini Program merchants 1%, plus a 1,000 USD minimum monthly fee below 90,000 USD in the previous quarter; ordinary checkout fee not published ([Binance Pay fees FAQ](https://www.binance.com/en/support/faq/binance-pay-fees-6ff1944867e54b9a9576bce3109c7f7a), updated 2026-12-04, read 2026-12-24) | Variable | Crypto | Binance ecosystem only |
-| **Alchemy Pay** | Variable | Variable | Fiat | ACH token rewards. Verify on alchemypay.org |
-| **Noncer** (unscored) | [1% per paid mainnet checkout](https://noncer.io/accept-usdt-payments), billed monthly | Unknown | Crypto to merchant wallet | Testnet checkouts are free. The separate PDF invoice tool requires manual reconciliation. |
+| **Binance Pay** | Merchant transaction fee (MDR) is variable and set in the individual Merchant Agreement; mini-program merchants 1% (+1,000 USD monthly minimum below 90,000 USD in the previous quarter); payouts 0.80% capped at USD 5 ([Binance Pay PDS](https://bin.bnbstatic.com/static/cms/cg08ou2ak0tn7mcplvfg/file/eaef6fc1cdc12e57ab07d42942de96950f911fffd5ee40c5ecb64c7f4f536794.pdf), effective 2026-04-24, read 2026-12-29; the [fees FAQ](https://www.binance.com/en/support/faq/binance-pay-fees-6ff1944867e54b9a9576bce3109c7f7a) returned HTTP 202 with an empty body) | Variable | Crypto | Binance ecosystem only |
+| **Alchemy Pay** | Variable (configured per merchant; docs example 3%) ([API integration](https://alchemypay.readme.io/docs/api-integration-3), 2026-12-29) | Variable | Fiat | ACH token rewards |
+| **Noncer** (unscored) | [1% per paid mainnet checkout](https://noncer.io/accept-usdt-payments), billed monthly | None listed (USDT amount at market rate when customer picks) | Crypto to merchant wallet | Testnet checkouts are free. The separate PDF invoice tool requires manual reconciliation. |
 
 *Noncer was submitted by someone who works for Noncer ([#449](https://github.com/chimera-defi/walletradar/pull/449)) and is not scored. Claims checked against the linked noncer.io pages on 2026-12-26; no payment was made.*
 
@@ -113,7 +113,7 @@ Fees matter for merchant adoption.
     * 👉 **YODL Pay**. Local QR code scanning, merchants receive local currency, no bank account needed.
 
 * **...zero fees for Binance ecosystem:**
-    * 👉 **Binance Pay**. P2P transfers without gas fees, 100+ cryptos for merchant payments. Mini Program merchants pay 1% (monthly minimum can apply); ordinary checkout fee not published.
+    * 👉 **Binance Pay**. P2P transfers without gas fees, 100+ cryptos for merchant payments. Mini Program merchants pay 1% (monthly minimum can apply); the merchant checkout MDR is set in the Merchant Agreement.
 
 * **...hybrid fiat and crypto payments:**
     * 👉 **Alchemy Pay**. Bridges fiat and crypto, ACH token rewards, listed for APAC, Thailand, the EU, the US and Canada.
@@ -275,7 +275,7 @@ The scoring system evaluates QR payment providers across multiple dimensions:
 
 ### Binance Pay
 - **Website:** [pay.binance.com](https://pay.binance.com/)
-- No gas fees on peer-to-peer transfers; Mini Program merchants pay 1%; the ordinary checkout fee is not published
+- No gas fees on peer-to-peer transfers; Mini Program merchants pay 1%; the ordinary merchant checkout MDR is variable and set in the Merchant Agreement (payouts 0.80% capped at USD 5)
 - 100+ cryptocurrencies for merchant payments, 400+ for P2P
 - Binance ecosystem integration
 - QR code and customized checkout
@@ -322,7 +322,7 @@ The scoring system evaluates QR payment providers across multiple dimensions:
 ## Sources
 
 - BitPay: fees and daily fiat settlement ([pricing](https://bitpay.com/pricing/)).
-- Binance Pay: merchant fee not published ([API docs](https://developers.binance.com/docs/binance-pay/introduction)).
+- Binance Pay: [fees FAQ](https://www.binance.com/en/support/faq/binance-pay-fees-6ff1944867e54b9a9576bce3109c7f7a) (HTTP 202 empty body on 2026-12-29); [Product Disclosure Statement](https://bin.bnbstatic.com/static/cms/cg08ou2ak0tn7mcplvfg/file/eaef6fc1cdc12e57ab07d42942de96950f911fffd5ee40c5ecb64c7f4f536794.pdf) (merchant MDR variable per agreement; payouts 0.80% capped at USD 5).
 
 ---
 
@@ -335,4 +335,4 @@ The scoring system evaluates QR payment providers across multiple dimensions:
 
 ---
 
-**Last Updated:** December 26, 2026
+**Last Updated:** December 29, 2026

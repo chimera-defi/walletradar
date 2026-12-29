@@ -1,0 +1,16 @@
+# QR payments refresh 2026-12-29
+
+Scope: every cell in `data/tables/QR_PAYMENTS.md` and `data/tables/QR_PAYMENTS_DETAILS.md` marked ‡, TBD, ?, Unknown, Unverified, Verify or "partial data", plus the Binance Pay merchant fee and Flexa fee named in the brief. Sources were read live on 2026-12-29, one request at a time. Pages returning HTTP 202 with an empty body, HTTP 403, or HTTP 502 were stopped and recorded as blocked.
+
+## Cells
+
+| Product | Field | Old | New / unchanged / blocked | Source URL | Date checked |
+|---------|-------|-----|---------------------------|------------|--------------|
+| Flexa | Fee Model (table) and Fee Structure (details) | Low (1%) / 1% read 2026-12-05 | unchanged: "Accepting digital assets with Flexa costs just 1% per payment"; date refreshed to 2026-12-29 | https://flexa.co/payments | 2026-12-29 |
+| Binance Pay | Fee Model (table) | Zero (P2P); Mini Program merchants 1%; checkout fee not published | Zero (P2P); Mini Program merchants 1%; merchant checkout MDR variable per Merchant Agreement | https://bin.bnbstatic.com/static/cms/cg08ou2ak0tn7mcplvfg/file/eaef6fc1cdc12e57ab07d42942de96950f911fffd5ee40c5ecb64c7f4f536794.pdf | 2026-12-29 |
+| Binance Pay | Fee Structure (details) | Mini Program 1% + 1,000 USD minimum below 90,000 USD/quarter; ordinary checkout fee not published | Merchant transaction fee (MDR) variable, set in individual Merchant Agreement; Mini Program 1% (+1,000 USD monthly minimum below 90,000 USD/quarter); payouts 0.80% capped at USD 5. The fees FAQ URL returned HTTP 202 with an empty body; the official PDS (effective 2026-04-24) was read. Recommendation/source notes updated to match. | https://bin.bnbstatic.com/static/cms/cg08ou2ak0tn7mcplvfg/file/eaef6fc1cdc12e57ab07d42942de96950f911fffd5ee40c5ecb64c7f4f536794.pdf | 2026-12-29 |
+| Alchemy Pay | Fee Model (table) | Variable (UNVERIFIED) | Variable (configured per merchant; 3% docs example) | https://alchemypay.readme.io/docs/api-integration-3 | 2026-12-29 |
+| Alchemy Pay | Fee Structure (details) | Variable; "Verify on alchemypay.org" | Variable (configured per merchant; docs example 3%); "Verify" note removed | https://alchemypay.readme.io/docs/api-integration-3 | 2026-12-29 |
+| NOWPayments | TL;DR 0.5% claim | 0.5% on some third-party reports, UNVERIFIED | 0.5% appears only in third-party reports, not on its official pages; official page states 1% starting fee with loyalty discounts | https://nowpayments.io/ | 2026-12-29 |
+| Coinbase Commerce | Fee Model (table) | Low (1%, UNVERIFIED) | blocked: help.coinbase.com returned HTTP 403 and commerce.coinbase.com returned HTTP 502; docs migration overview (200) publishes no 1% figure; unchanged | https://help.coinbase.com/en/transitioning-from-coinbase-commerce-to-coinbase-business ; https://commerce.coinbase.com/ ; https://docs.cdp.coinbase.com/coinbase-business/checkout-apis/migrate-from-commerce/overview | 2026-12-29 |
+| Coinbase Commerce | Fee Structure (details) | 1% UNVERIFIED (third-party only) | blocked: help.coinbase.com returned HTTP 403 and commerce.coinbase.com returned HTTP 502; unchanged | https://help.coinbase.com/en/transitioning-from-coinbase-commerce-to-coinbase-business ; https://commerce.coinbase.com/ | 2026-12-29 |

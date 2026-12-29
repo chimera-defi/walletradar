@@ -10,8 +10,8 @@
 | [**BitPay**](https://bitpay.com/) | 82 🟢 | Bitcoin Focus | US ✅ CA ✅ EU ✅ UK ✅ APAC ✅ | Medium (2% + 25¢, tiered) | 25¢ | Good (API) | ✅ | Both | ✅ | ✅ |
 | [**CoinGate**](https://coingate.com/) | 80 🟢 | EU Merchants | EU ✅ UK ✅ US ✅ CA ✅ APAC ⚠️ | Low (1%) | None | Good (API) | ✅ | Both | ✅ | ✅ |
 | [**YODL Pay**](https://yodl.me/) | 78 🟢 | Emerging Markets | BR ✅ AR ✅ BO ✅ CO ✅ PE ✅ PH ✅ VN ✅ TH ✅ ID ✅ IN 🔄 | None (FX spread only) | None | Good (SDK) | ✅ | In-Store | ✅ | ✅ |
-| [**Binance Pay**](https://pay.binance.com/) | 77 🟢 | Binance Users | EU ✅ UK ✅ APAC ✅ TH ✅ US ❌ CA ❌ | Zero (P2P); Mini Program merchants 1%; checkout fee not published | None | Good (API) | ⚠️ | Both | ✅ | ✅ |
-| [**Alchemy Pay**](https://alchemypay.org/) | 75 🟢 | Hybrid Fiat+Crypto | APAC ✅ TH ✅ EU ✅ US ✅ CA ✅ | Variable (UNVERIFIED) | Custom | Good (SDK) | ✅ | Both | ✅ | ✅ |
+| [**Binance Pay**](https://pay.binance.com/) | 77 🟢 | Binance Users | EU ✅ UK ✅ APAC ✅ TH ✅ US ❌ CA ❌ | Zero (P2P); Mini Program merchants 1%; merchant checkout MDR variable per Merchant Agreement | None | Good (API) | ⚠️ | Both | ✅ | ✅ |
+| [**Alchemy Pay**](https://alchemypay.org/) | 75 🟢 | Hybrid Fiat+Crypto | APAC ✅ TH ✅ EU ✅ US ✅ CA ✅ | Variable (configured per merchant; 3% docs example) | Custom | Good (SDK) | ✅ | Both | ✅ | ✅ |
 
 ### Legend
 
@@ -92,7 +92,7 @@
 
 > **TL;DR:** Use **Flexa** (88) for retail in-store payments with guaranteed settlement. Use **NOWPayments** (85) for wide crypto support (300+ coins, from 1%), **BitPay** (82) for Bitcoin-focused merchants and **CoinGate** (80) for EU compliance. **Coinbase Commerce** (83) is a historical score. Coinbase set March 31, 2026 as the deadline to switch providers or move to Coinbase Business. **YODL Pay** (78) supports payments in Argentina, Bolivia, Brazil, Colombia, Indonesia, Peru, the Philippines, Thailand and Vietnam, **Binance Pay** (77) suits Binance users, and **Alchemy Pay** (75) suits hybrid fiat and crypto setups.
 
-**Last Updated:** December 26, 2026 | [Scoring Methodology](./QR_PAYMENTS_DETAILS.md#scoring-methodology) | [Integration Guides](./QR_PAYMENTS_DETAILS.md#integration-guides)
+**Last Updated:** December 29, 2026 | [Scoring Methodology](./QR_PAYMENTS_DETAILS.md#scoring-methodology) | [Integration Guides](./QR_PAYMENTS_DETAILS.md#integration-guides)
 
 **Related:** See [Crypto On/Off-Ramp Comparison](./RAMPS.md), [Crypto Credit Card Comparison](./CRYPTO_CARDS.md), and [Software Wallet Comparison](./SOFTWARE_WALLETS.md) for related recommendations.
 
