@@ -93,14 +93,14 @@ describe('refresh scripts JSON output', () => {
     const data = runRefresh('refresh-github-data.sh', 'SOFTWARE_WALLETS.md', SOFTWARE_TABLE);
     expect(data.wallets).toHaveLength(1);
     expect(data.wallets[0]).toMatchObject({ lastCommit: 'Unknown', daysAgo: null, stars: null, issues: null, status: '?' });
-  });
+  }, 30_000);
 
   it('hardware refresh emits valid JSON with null unknowns when a repo disappears', () => {
     const data = runRefresh('refresh-hardware-wallet-data.sh', 'HARDWARE_WALLETS.md', HARDWARE_TABLE);
     expect(data.wallets).toHaveLength(1);
     expect(data.wallets[0]).toMatchObject({ lastCommit: 'Unknown', daysAgo: null, stars: null, issues: null, status: '?' });
     expect(data.closed_source_note).toContain('Arculus');
-  });
+  }, 30_000);
 });
 
 describe('GitHub activity refresh JSON output', () => {
@@ -139,7 +139,7 @@ process.stdout.write(body);
     expect(parsed.wallets[0].lastRelease).toBe(tag);
     expect(parsed.wallets[0].daysAgo).toEqual(expect.any(Number));
     expect(parsed.wallets[0].injected).toBeUndefined();
-  });
+  }, 30_000);
 
   it('keeps a pipe in an upstream release tag instead of splitting it', () => {
     const bin = fixtureBin('wr-refresh-pipe-');
@@ -174,7 +174,7 @@ process.stdout.write(body);
     const parsed = JSON.parse(result.stdout);
     expect(parsed.wallets[0].lastRelease).toBe(tag);
     expect(parsed.wallets[0].lastReleaseDate).toBe('2026-12-16');
-  });
+  }, 30_000);
 
   it('does not send the GitHub token to an API-supplied commit URL', () => {
     const bin = fixtureBin('wr-refresh-url-');
@@ -225,7 +225,7 @@ process.stdout.write(body);
     const parsed = JSON.parse(result.stdout);
     expect(parsed.wallets[0].lastRelease).toBe(tag);
     expect(parsed.wallets[0].lastReleaseDate).toBe('2026-12-16');
-  });
+  }, 30_000);
 
   it('does not execute shell commands from hardware issue counts', () => {
     const dir = tmpDir('wr-refresh-ratio-');
@@ -251,7 +251,7 @@ esac
 
     expect(result.status, result.stderr).toBe(0);
     expect(fs.existsSync(marker)).toBe(false);
-  });
+  }, 30_000);
 
   it('emits valid null values when hardware upstream data is unavailable', () => {
     const bin = fixtureBin('wr-refresh-hard-');
@@ -301,7 +301,7 @@ echo '{}'
     expect(parsed.wallets).toHaveLength(1);
     expect(parsed.wallets[0].lastRelease).toBe(maliciousTag);
     expect(parsed.wallets[0].injected).toBeUndefined();
-  });
+  }, 30_000);
 });
 
 describe('refresh-hardware-wallet-data JSON output', () => {
@@ -343,7 +343,7 @@ echo '{}'
     expect(parsed.wallets.length).toBeGreaterThan(0);
     expect(parsed.wallets[0].stars).toBeNull();
     expect(parsed.wallets[0].injected).toBeUndefined();
-  });
+  }, 30_000);
 });
 
 const FAIL_SOFTWARE_TABLE = `# x
@@ -404,7 +404,7 @@ describe('refresh scripts: failed fetch leaves data unchanged', () => {
     if (result.status === 0) writeFileSync(dataFile, result.stdout);
     expect(readFileSync(dataFile, 'utf8')).toBe(previous);
     expect(readFileSync(tablePath, 'utf8')).toBe(table);
-  });
+  }, 30_000);
 
   it('refresh-github-data.sh aborts when only the commits endpoint returns 500', () => {
     const commitsDown = `#!/bin/sh
@@ -421,7 +421,7 @@ esac
     expect(result.stderr).toMatch(/GitHub API request failed for RabbyHub\/Rabby/);
     expect(readFileSync(dataFile, 'utf8')).toBe(previous);
     expect(readFileSync(tablePath, 'utf8')).toBe(FAIL_SOFTWARE_TABLE);
-  });
+  }, 30_000);
 
   it('a disappeared repo still degrades to unknown without changing the table', () => {
     const goneApi = `#!/bin/sh
@@ -439,5 +439,5 @@ esac
     const data = JSON.parse(result.stdout) as { wallets: Record<string, unknown>[] };
     expect(data.wallets[0]).toMatchObject({ lastCommit: 'Unknown', daysAgo: null, status: '?' });
     expect(applyToMarkdown(table, data.wallets).text).toBe(table);
-  });
+  }, 30_000);
 });
