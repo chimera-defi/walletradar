@@ -29,6 +29,9 @@ describe('refresh_perp_metrics: article prose', () => {
     expect(r.patchNewCategoriesArticle(categories, next, next.board, '2026-12-27')).toContain(
       "most open interest (the total value of open positions): ~$6.31B on December 27, 2026, per [PerpDexList]",
     );
+    expect(
+      r.patchProse('> **Credit:** The venue list, the open-interest and 24h volume figures (December 26, 2026) come from [PerpDexList]', data, data.board, '2026-12-27', data.fetched_at),
+    ).toContain('the open-interest and 24h volume figures (December 27, 2026) come from [PerpDexList]');
 
     expect(() => r.patchHyperliquidArticle(hyperliquid.replace('**Open interest**', '**OI**'), data, data.board, data.as_of))
       .toThrow(/perp article pattern not found/);

@@ -185,8 +185,8 @@ function patchProse(md, data, board, day, fetchedAt) {
   }
 
   out = out.replace(
-    /open-interest figures \([^)]*\) and the 24h volume figures \([^)]*\)/,
-    `open-interest and 24h volume figures (${date})`,
+    /(the open-interest and 24h volume figures \()[^)]*(\))/,
+    `$1${date}$2`,
   );
   out = out.replace(/across \d+ perpetual venues/, `across ${venueCount} perpetual venues`);
   out = out.replace(/^(\| \*\*Open Interest\*\* \| Total open positions on )[A-Z][a-z]+ \d{1,2}, \d{4}(, from )/m, `$1${date}$2`);
