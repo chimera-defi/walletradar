@@ -45,6 +45,10 @@ Nothing goes live on its own. The page code already shows "Discontinued — with
 
 Local check: `bun scripts/sync_table_scores.js --write --as-of 2026-12-20T23:59:00Z`, then `bunx vitest run tests/` and `SMOKE_AS_OF=2026-12-20T23:59:00Z bun run test` in `frontend/`.
 
+### `tier_drift.js` (Tier drift)
+
+Reads the scored tables at month boundaries from git history (default: last 2 months), diffs the `Rec` tier (or the emoji in `Score` for QR payments) and writes [docs/TIER_DRIFT.md](../docs/TIER_DRIFT.md) with every product that changed tier, including added or removed rows. `--dry-run` prints the report; `--months N`, `--as-of YYYY-MM-DD`, `--root DIR` and `--out FILE` override the defaults.
+
 ### `check_external_links.js` (External links)
 
 Fetches every external URL in the root `*.md`, `articles/`, `docs/`, `docs/site/`, `data/tables/` and `data/*.json` and classes each as ok, moved (final base domain differs, often a rebrand), blocked (401/403/429/999/5xx, not proof of breakage) or broken (404/410/DNS/timeout). Report only unless `--strict`. The monthly workflow `.github/workflows/external-links.yml` uploads the TSV as an artifact.
