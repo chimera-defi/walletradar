@@ -57,7 +57,7 @@ Source: `data/tables/HARDWARE_WALLETS.md`
 ## Pros & Cons
 
 **Trezor Safe 7**
-- ✅ Ties the Safe 5 as the highest-scoring multi-chain Trezor model
+- ✅ Multi-chain Trezor pick after the Safe 5 (82)
 - ✅ Multi-asset support
 - ⚠️ Not Bitcoin-only
 

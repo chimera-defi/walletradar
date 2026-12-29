@@ -111,7 +111,7 @@ The feature breakdown below describes the older Mk4. For a new purchase, choose 
 - **Tamper-resistant hardware:** the secure element protects private keys and detects physical tampering. A lab laser attack on the Tropic01 chip was disclosed on June 3, 2026. Firmware cannot fix it; Trezor says funds, PIN and backups are not exposed and no action is needed ([Trezor blog](https://trezor.io/blog/news/Trezor-response-TROPIC01-chip-disclosure-no-impact-to-your-funds)).
 - **Active security updates:** regular firmware updates, fast response to discovered vulnerabilities, and 13 years of security research (Trezor founded 2013).
 
-**Price:** ~$249
+**Price:** ~$179
 **Best For:** Long-term storage, multi-chain holdings
 
 **Limitations:**
@@ -225,7 +225,7 @@ DIY wallets (SeedSigner, Krux) lack Secure Elements, making them vulnerable to p
 | Future-Proof Security | Primary: Trezor Safe 7 (post-quantum boot and updates). Backup: Trezor Safe 5 (same ecosystem). Seed storage: steel plates. |
 | Enterprise/High Net Worth | Multi-sig: 2-of-3 or 3-of-5. Wallets: Trezor Safe 7 + ColdCard Mk5 (85) + Keystone 3 Pro. Storage: geographic distribution + fireproof safes. |
 
-The Safe 5 scores 82, the same as the Safe 7. For how it compares with OneKey's newest device, see [Trezor Safe 5 vs OneKey Pro 2](/articles/trezor-safe-5-vs-onekey-pro-2/).
+The Safe 5 scores 82, ahead of the Safe 7 (80). For how it compares with OneKey's newest device, see [Trezor Safe 5 vs OneKey Pro 2](/articles/trezor-safe-5-vs-onekey-pro-2/).
 
 ---
 

@@ -14,7 +14,7 @@ tags: ["comparison", "hardware-wallets", "security"]
 
 **Trezor Safe 7 (80/100)** is the safer choice for most users. **Ledger models score 51–59** (Nano S+ 59, Gen5 56, Flex 54, Nano X 53, Stax 51). Partial firmware openness affects the score. Ledger Recover is a separate trust concern, not a scoring penalty. If you must use Ledger, use a passphrase and keep firmware updated.
 
-The Trezor Safe 5 has the same 78 score at a lower table price (~$129 vs ~$249). See [Trezor Safe 5 vs OneKey Pro 2](/articles/trezor-safe-5-vs-onekey-pro-2/).
+The Trezor Safe 5 scores higher (82 vs 80) at a lower table price (~$79 vs ~$179). See [Trezor Safe 5 vs OneKey Pro 2](/articles/trezor-safe-5-vs-onekey-pro-2/).
 
 ---
 
@@ -76,9 +76,9 @@ Source: `data/tables/HARDWARE_WALLETS.md`
 
 ## Trezor vs Tangem
 
-Tangem is a card-shaped wallet that signs over NFC with a phone. In the [hardware table](/docs/hardware-wallets/) it scores **46**, against **77-78** for the Trezor Safe 3, 5 and 7.
+Tangem is a card-shaped wallet that signs over NFC with a phone. In the [hardware table](/docs/hardware-wallets/) it scores **46**, against **77-82** for the Trezor Safe 3, 5 and 7.
 
-- **Price:** Tangem ~$60 (2-card set); Trezor Safe 3 ~$59.
+- **Price:** Tangem ~$60 (2-card set); Trezor Safe 3 ~$39.
 - **Screen:** Tangem has none, so you confirm transactions on the phone. Every Trezor shows them on the device.
 - **Code:** Tangem's GitHub is private and its open-source status is partial. Trezor's firmware is public.
 - **Both** use a secure element. In July 2026, [Ledger Donjon](https://donjon.ledger.com/blog/bypassing-tangem-card-security-with-laser-attack/) showed a laser attack that resets the password on a Tangem card. It needs the card itself and lab equipment, affects all cards in circulation and cannot be patched.
