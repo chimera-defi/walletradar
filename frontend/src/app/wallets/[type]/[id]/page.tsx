@@ -148,6 +148,88 @@ function getWalletHighlights(type: WalletType, wallet: WalletData): string[] {
   ];
 }
 
+const chainLabels: Array<[keyof SoftwareWallet['chains'], string]> = [
+  ['evm', 'EVM'],
+  ['bitcoin', 'Bitcoin'],
+  ['solana', 'Solana'],
+  ['move', 'Move'],
+  ['cosmos', 'Cosmos'],
+  ['polkadot', 'Polkadot'],
+  ['starknet', 'Starknet'],
+  ['other', 'Other'],
+];
+
+const auditLabels: Record<SoftwareWallet['audits'], string> = {
+  recent: 'Recent audit',
+  old: 'Old audit',
+  bounty: 'Bug bounty',
+  none: 'None found',
+};
+
+const apiLabels: Record<SoftwareWallet['apiOpenness'], string> = {
+  open: 'Open / self-hostable',
+  public: 'Public',
+  partial: 'Partial',
+  closed: 'Closed',
+};
+
+const custodyLabels: Record<CryptoCard['custody'], string> = {
+  self: 'Self-custody',
+  exchange: 'Exchange account',
+  cefi: 'CeFi / prepaid platform',
+};
+
+const cardStatusLabels: Record<CryptoCard['status'], string> = {
+  active: 'Active',
+  verify: 'Verify',
+  launching: 'Launching',
+  inactive: 'Inactive',
+};
+
+function getWalletTableFacts(type: WalletType, wallet: WalletData): Array<{ label: string; value: string }> {
+  if (type === 'software') {
+    const software = wallet as SoftwareWallet;
+    const chains = chainLabels.filter(([key]) => software.chains[key]).map(([, label]) => label);
+    const devices = [
+      software.devices.mobile ? 'Mobile' : null,
+      software.devices.browser ? 'Browser extension' : null,
+      software.devices.desktop ? 'Desktop' : null,
+      software.devices.web ? 'Web' : null,
+    ].filter((value): value is string => value !== null);
+    return [
+      { label: 'Chains', value: chains.join(', ') || 'Unknown' },
+      { label: 'Devices', value: devices.join(', ') || 'Unknown' },
+      { label: 'License', value: software.licenseType === 'Unknown' ? 'Unknown' : `${software.licenseType} (${software.license})` },
+      { label: 'API / backend', value: apiLabels[software.apiOpenness] },
+      { label: 'Audits', value: auditLabels[software.audits] },
+      { label: 'Transaction simulation', value: software.txSimulation ? 'Yes' : 'No' },
+      { label: 'Scam alerts', value: software.scamAlerts === 'none' ? 'None' : software.scamAlerts },
+      { label: 'Account types', value: software.accountTypes.join(', ') },
+      { label: 'ENS / naming', value: software.ensNaming },
+      { label: 'Hardware wallet support', value: software.hardwareSupport ? 'Yes' : 'No' },
+      { label: 'Releases per month', value: software.releasesPerMonth === null ? 'Unknown' : `~${software.releasesPerMonth}` },
+      { label: 'Testnets', value: software.testnets ? 'Yes' : 'No' },
+      { label: 'Funding', value: software.fundingSource },
+      { label: 'Activity', value: software.active },
+    ];
+  }
+  if (type === 'cards') {
+    const card = wallet as CryptoCard;
+    return [
+      { label: 'Card type', value: card.cardType },
+      { label: 'Custody', value: custodyLabels[card.custody] },
+      { label: 'Cashback', value: card.cashBack },
+      { label: 'Rewards', value: card.rewards },
+      { label: 'Annual fee', value: card.annualFee },
+      { label: 'FX fee', value: card.fxFee },
+      { label: 'Region', value: card.region },
+      { label: 'Business support', value: card.businessSupport },
+      { label: 'Status', value: cardStatusLabels[card.status] },
+    ];
+  }
+  return [];
+}
+
 function getStructuredData(type: WalletType, wallet: WalletData, pageUrl: string) {
   const schemaData = {
     name: wallet.name,
@@ -282,6 +364,7 @@ export default async function WalletDetailPage({ params: paramsPromise }: { para
   const pageUrl = `${brand.baseUrl}/wallets/${params.type}/${params.id}/`;
   const description = optimizeMetaDescription(getWalletDescription(params.type, wallet));
   const highlights = getWalletHighlights(params.type, wallet);
+  const tableFacts = getWalletTableFacts(params.type, wallet);
   const relatedWallets = getRelatedWallets(params.type, wallet, getWalletsByType(params.type));
   const alternatives = isProductUnavailable(wallet)
     ? getActiveAlternatives(params.type, getWalletsByType(params.type), wallet.id)
@@ -363,6 +446,23 @@ export default async function WalletDetailPage({ params: paramsPromise }: { para
               ))}
             </ul>
           </div>
+
+          {tableFacts.length > 0 && (
+            <div className="rounded-xl border border-border p-4 sm:p-6 mb-6">
+              <h2 className="text-xl font-semibold mb-2">Comparison table data</h2>
+              <p className="text-sm text-muted-foreground mb-4">
+                Values from the {typeLabels[params.type].toLowerCase()} comparison table. See the full table for source links and notes.
+              </p>
+              <dl className="grid grid-cols-1 gap-x-6 gap-y-3 text-sm sm:grid-cols-2">
+                {tableFacts.map(fact => (
+                  <div key={fact.label} className="flex flex-col gap-0.5">
+                    <dt className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{fact.label}</dt>
+                    <dd className="text-foreground">{fact.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          )}
 
           {wallet.scoreBreakdown.length > 0 && (
             <div className="rounded-xl border border-border p-4 sm:p-6 mb-6">
