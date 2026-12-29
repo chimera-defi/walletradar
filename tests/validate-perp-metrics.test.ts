@@ -192,6 +192,9 @@ describe('validate_perp_metrics', () => {
     for (const data of [null, {}, { venues: null }, { venues: 'X' }] as any[]) {
       expect(() => v.validateAll(data, NOW)).not.toThrow();
       expect(v.validateAll(data, NOW).namespaceIssues.join()).toMatch(/FAIL venues must be an array/);
+      const table = '| Name | Open Interest | 24h Volume |\n|---|---|---|\n| X | ~$72M | ~$100M |';
+      expect(() => v.checkTable(table, data, [])).not.toThrow();
+      expect(v.checkTable(table, data, []).join()).toMatch(/malformed venue data/);
     }
   });
   it('checks aggregates without crashing when a malformed venue record precedes the constituent', () => {

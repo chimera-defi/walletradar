@@ -298,6 +298,7 @@ function validateAll(data, now, history = {}) {
 
 /** The published table must show N/A exactly where the validator fails, and the recorded value (within 10%) elsewhere. */
 function checkTable(markdown, data, results) {
+  if (!data || typeof data !== 'object' || !Array.isArray(data.venues) || !Array.isArray(results)) return ['malformed venue data'];
   const lines = markdown.split('\n');
   const h = lines.findIndex((l, i) => l.startsWith('|') && /^\|[\s:|-]+\|$/.test((lines[i + 1] || '').trim()));
   if (h < 0) return ['no comparison table'];
