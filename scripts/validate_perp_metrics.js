@@ -74,7 +74,7 @@ function independentComparator(m, ind, now) {
   if (!at) problems.push(`observed_at "${ind.observed_at}" is not a date`);
   else if ((now - at[1]) / 3600000 > T.staleHours) problems.push(`observation is older than ${T.staleHours}h`);
   else if (at[0] - now > T.clockMs) problems.push('observation is future-dated');
-  if (!ind.timestamp_matched) problems.push('timestamp is not matched');
+  if (ind.timestamp_matched !== true) problems.push('timestamp is not matched');
   else if ([span(m.observed_at), at].some((interval) => interval && interval[0] !== interval[1])) problems.push('date-only timestamp cannot establish an intraday match');
   else if (skewMinutes(m.observed_at, ind.observed_at) > T.skewMinutes) problems.push(`timestamps skew more than ${T.skewMinutes}m`);
   return problems.length ? { eligible: false, reason: problems.join('; ') } : { eligible: true, value: ind.value, source: ind.source };
@@ -109,7 +109,7 @@ function validateMetric(rec, key, now, { previous } = {}) {
   const tracked = rec.market_count;
   const zeroMarkets = tracked === 0
     || (tracked !== null && (!Number.isInteger(tracked) || tracked < 0));
-  if (m.value > 0 && zeroMarkets && !rec.aggregate_only) {
+  if (m.value > 0 && zeroMarkets && rec.aggregate_only !== true) {
     if (confirmed) warn('0 tracked markets, but a fresh, timestamp-matched independent source agrees within 25%');
     else fail('UNCONFIRMED', 'value > 0 with 0 tracked markets and no documented aggregate-only source');
   }
@@ -135,9 +135,9 @@ function validateMetric(rec, key, now, { previous } = {}) {
         || !finiteNonNegative(previous.value)
         || (previous.window != null && previous.window !== m.window)) {
       warn('ignored history: expected a non-negative value for the prior UTC day and the same window');
-    } else if (previous.value > 0) {
-      const j = m.value / previous.value;
-      if ((j > T.jump || j < 1 / T.jump) && !confirmed) fail('UNCONFIRMED', `${j.toFixed(1)}x jump since ${previous.observed_at}, quarantined`);
+    } else if (previous.value >= 0) {
+      const j = previous.value === 0 ? (m.value === 0 ? 1 : Infinity) : m.value / previous.value;
+      if ((j > T.jump || j < 1 / T.jump) && !confirmed) fail('UNCONFIRMED', `${j === Infinity ? 'infinite' : j.toFixed(1)}x jump since ${previous.observed_at}, quarantined`);
     }
   }
   if (state === 'ESTIMATED' && confirmed && !issues.length) state = 'VERIFIED';

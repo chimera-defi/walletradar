@@ -310,6 +310,14 @@ describe('validate_perp_metrics', () => {
     expect(d.state).toBe('ESTIMATED');
     expect(d.issues.join()).toMatch(/WARN diverges 100%/);
   });
+  it('requires strict booleans for aggregate_only and timestamp_matched flags', () => {
+    const zeroMarkets = rec({ market_count: 0, aggregate_only: 'false' });
+    expect(v.validateMetric(zeroMarkets, 'open_interest', NOW).state).toBe('UNCONFIRMED');
+    const independent = { volume_24h: { value: 95e6, observed_at: '2026-12-06T05:50:00Z', source: 'i', timestamp_matched: 'false' } };
+    const r = v.validateMetric(rec({ independent }), 'volume_24h', NOW);
+    expect(r.state).toBe('ESTIMATED');
+    expect(r.issues.join()).toMatch(/timestamp is not matched/);
+  });
   it('rejects negative amounts and unofficial N/A cells in the published table', () => {
     const data = { venues: [rec({ venue: 'Vest', market_count: 0, aggregate_only: true, volume_24h: vol(8.15e9) })] };
     const { results } = v.validateAll(data, NOW);
