@@ -40,12 +40,12 @@ Sources: [docs](https://gem.azuro.org/), [repositories](https://github.com/azuro
 
 ## Manifold
 
-Mana is play money with no cash conversion. Users create questions; creators resolve them and moderators can overturn a resolution. The FAQ describes a market creation fee, while trading fees are Unknown. Custody is not applicable. The code is MIT licensed and an API is available.
+Mana is play money with no cash conversion. Users create questions; creators resolve them and moderators can overturn a resolution. The FAQ describes a creation fee that seeds market liquidity; it lists no trading fee. Custody is not applicable. The code is MIT licensed and an API is available.
 
 Sources: [FAQ](https://docs.manifold.markets/faq), [code](https://github.com/manifoldmarkets/manifold), [API](https://api.manifold.markets/v0/markets?limit=1).
 
 ## PredictIt
 
-Current regulatory status, fees, custody and open source status are Unknown. The CFTC's industry filings list a designated contract market application from PredictIT Exchange DCM, Inc. as Pending, dated October 5, 2026 (read December 24, 2026). The public API supplies market data. Political and event contracts are listed; resolution details are Unknown.
+PredictIt is not regulated by the CFTC or another regulator; it operates under a CFTC Division of Market Oversight no-action letter for political markets, while the CFTC's industry filings list a designated contract market application from PredictIT Exchange DCM, Inc. as Pending, dated October 5, 2026 (read 2026-12-24). Fees are 10% of profit on winning trades, 3% on credit-card deposits, and none on standard withdrawals. Aristotle International acts as clearing house and holds funds on trust in a clearing account with a separate user ledger. The software is proprietary: the terms grant no right to copy, reproduce or reverse compile it. Provider PMRC judges outcomes under each market's Rules; the Rules override the terms, and the Provider resolves ties and ambiguities. The public API supplies market data. Political and event contracts are listed.
 
-Sources: [market data API](https://www.predictit.org/api/marketdata/all/), [terms](https://www.predictit.org/terms-and-conditions), [CFTC filings](https://www.cftc.gov/IndustryOversight/IndustryFilings/TradingOrganizations) (read 2026-12-24).
+Sources: [market data API](https://www.predictit.org/api/marketdata/all/), [terms](https://www.predictit.org/terms-and-conditions), [FAQ](https://www.predictit.org/api/about/faqs), [CFTC filings](https://www.cftc.gov/IndustryOversight/IndustryFilings/TradingOrganizations) (read 2026-12-24).
