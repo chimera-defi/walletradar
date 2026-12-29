@@ -19,7 +19,7 @@ The DeFi rows are the largest lending protocols by amount borrowed in [DefiLlama
 | [**Jupiter Lend**](https://jup.ag/lend) | ❌ | DeFi pool | Solana | SOL, liquid staking tokens, JLP, tokenized stocks, Bitcoin | Stablecoins and other assets | Variable | Varies by market | Smart contract | JUP |
 | [**Maple**](https://maple.finance/) | ❌ (syrup terms bar US residents; institutional borrowing eligibility not stated) | Institutional lender † | Ethereum, Solana and others | Select digital assets per pool (Blue Chip Secured accepts BTC and ETH only) | The loan's fundsAsset, an ERC-20 token (typically a stablecoin such as USDC or USDT) | Fixed | Varies by loan | Qualified custody (Blue Chip Secured); High Yield Secured reinvests collateral | SYRUP |
 | [**Kamino**](https://kamino.com/) | ? | DeFi pool | Solana | Per market: SOL, wETH, tBTC, LSTs and stablecoins (SOL/BTC market); JLP; altcoins; RWA (Prime) | Reserve assets per market (e.g. USDC) | Variable, or fixed for a set term | Varies by market | Smart contract | KMNO |
-| [**Fluid**](https://fluid.io/) | ? | DeFi pool | Ethereum, Arbitrum, Base, Polygon, Sui | One collateral asset per vault (BTC, ETH, USD-pegged and others) | One debt asset per vault (2-token vaults such as ETH/USDC) | ? | Varies by market | Smart contract | ? |
+| [**Fluid**](https://fluid.io/) | Not named * | DeFi pool | Ethereum, Arbitrum, Base, Polygon, Sui | One collateral asset per vault (BTC, ETH, USD-pegged and others) | One debt asset per vault (2-token vaults such as ETH/USDC) | Variable | Varies by market | Smart contract | FLUID |
 | [**Compound**](https://www.compound.xyz/) | Not named * | DeFi pool | Ethereum, Base, Arbitrum, OP Mainnet, Polygon and 5 more | Listed crypto assets, per market | One base asset per market (USDC on the first Ethereum market) | Variable | Institutional market: 81–87% max, liquidation at 86–93% | Smart contract | COMP |
 | [**Binance Loans**](https://www.binance.com/en/loan) | ? | Exchange loan | Binance | ? | ? | Flexible (floating) or fixed term | ? | ? | BNB |
 | [**Coinbase**](https://www.coinbase.com/loans) | ✅ (all 50 states; fewer options in New York) | Exchange loan, runs on Morpho (Base) § | US (all 50 states) | BTC (held as cbBTC), ETH, SOL and others (New York: BTC, ETH, SOL) | USDC | Variable, or fixed for a set term (fixed not yet in New York) | BTC market: liquidation at 86% | Morpho smart contract | None |
@@ -41,7 +41,7 @@ The DeFi rows are the largest lending protocols by amount borrowed in [DefiLlama
 | **?** | Not stated on the official pages we could read on December 5, 2026 |
 
 **Notes:**
-- \* Aave's, Morpho's and Compound's terms bar sanctioned jurisdictions (Compound's interface is for business or professional users); Spark's bar any place where using it is illegal or prohibited. None names the US. Check the app's own notices for where you live.
+- \* Aave's, Morpho's, Compound's and Fluid's terms bar sanctioned jurisdictions (Compound's interface is for business or professional users); Spark's bar any place where using it is illegal or prohibited. None names the US. Check the app's own notices for where you live.
 - † Maple makes fixed-rate, overcollateralised loans to vetted institutional borrowers. Individuals use it to lend (supply), not to borrow.
 - ‡ Morpho markets use a variable rate. Morpho Midnight markets offer fixed-rate lending and borrowing.
 - § Coinbase converts your BTC to cbBTC and posts it to a Morpho market on Base. Read 2026-12-25, Coinbase's own [loans page](https://www.coinbase.com/loans) and [loan help](https://help.coinbase.com/en/coinbase/trading-and-funding/loan/loan-intro) confirm the cbBTC conversion into a Morpho smart contract on Base, USDC as the loan asset and liquidation once the loan reaches 86% of the collateral's market value; New York customers can borrow variable-rate loans only, against BTC, ETH and SOL, while fixed-rate loans and other collateral are not yet available there. State coverage and collateral elsewhere remain from [The Block](https://www.theblock.co/news/business/2026-11-17-coinbase-borrow-new-york-morpho-442842) (2026-11-17) and the fixed-rate option from [Morpho](https://morpho.org/blog/coinbase-launches-fixed-rate-crypto-backed-loans-powered-by-morpho-midnight), read 2026-12-24.
@@ -95,7 +95,7 @@ Read December 5, 2026.
 - **Selection:** [DefiLlama lending category](https://defillama.com/protocols/lending) (ranked by amount borrowed; no DefiLlama figures are reproduced here); Google search suggestions (US, English).
 - **Aave:** [V3 overview](https://aave.com/docs/aave-v3/overview), [deployed addresses](https://aave.com/docs/resources/addresses), [terms](https://aave.com/terms-of-service); ETH market settings from the Aave V3 Ethereum data provider contract ([address book](https://github.com/bgd-labs/aave-address-book)).
 - **Compound:** [docs](https://docs.compound.xyz/) (markets and chains).
-- **Fluid:** [docs](https://docs.fluid.io/).
+- **Fluid:** [docs](https://docs.fluid.io/), [guides](https://fluid.guides.instadapp.io/), [terms](https://fluid.io/terms), [governance](https://gov.fluid.io/).
 - **Jupiter Lend:** [docs](https://developers.jup.ag/docs/lend), [terms](https://developers.jup.ag/docs/legal/terms-of-service).
 - **Kamino:** [docs](https://docs.kamino.com/).
 - **Maple:** [docs](https://docs.maple.finance/) (loans and chains).

@@ -12,3 +12,11 @@ Scope: every cell in `data/tables/PERP_DEXES.md`, `data/tables/LENDING.md` and `
 | edgeX | US Users | ? | blocked: terms page is JS-only and headless Firefox timed out (rc=124); terms bundle not readable via HTTP | https://pro.edgex.exchange/en-US/userterms | 2026-12-29 |
 | Vest Markets | US Users | ? | ❌ (terms bar citizens and residents of the United States) | https://next.vestmarkets.com/terms-of-service | 2026-12-29 |
 | Vest Markets | Token | ? | None (no token mentioned on official site or docs; points page says rewards distributed later, no token) | https://next.vestmarkets.com/terms-of-service | 2026-12-29 |
+| Vest Markets | Airdrop | ? | Points ended (official points page: accrual paused; rewards for points earned on previous platform distributed later; no token) | https://next.vestmarkets.com/points | 2026-12-29 |
+| GMX | US Users | ? | ❌ (terms: "You are not a U.S. Person"; no U.S. Person may enter into Perpetual Contracts using the Interface) | https://gmx.io/terms-and-conditions | 2026-12-29 |
+| Hibachi | Max Leverage (BTC) | ? ¶ | blocked: market-data API `GET /market/exchange-info` returned HTTP 502 and V2 endpoint 404; docs only give 7x–20x crypto range, no BTC-specific max | https://data-api.hibachi.xyz/market/exchange-info | 2026-12-29 |
+| Morpho | Rate | Variable ‡ | unchanged: Morpho Blue markets are variable-rate; Midnight offers fixed-rate markets (note ‡ stands) | https://docs.morpho.org/learn/concepts/market | 2026-12-29 |
+| Kamino | US Users | ? | blocked: Cloudflare challenge / HTTP 403 on terms page | https://kamino.com/terms | 2026-12-29 |
+| Fluid | US Users | ? | Not named * (terms bar sanctioned jurisdictions, do not name the US; added to note *) | https://fluid.io/terms | 2026-12-29 |
+| Fluid | Rate | ? | Variable (borrow rate adjusts with utilization/kinks and wstETH lending rate) | https://fluid.guides.instadapp.io/vault-protocol/miscellaneous/eth-borrow-rate-management.md | 2026-12-29 |
+| Fluid | Token | ? | FLUID ($FLUID shown in official governance proposals) | https://gov.fluid.io/ | 2026-12-29 |
