@@ -190,6 +190,9 @@ function getWalletTableFacts(type: WalletType, wallet: WalletData): Array<{ labe
   if (type === 'software') {
     const software = wallet as SoftwareWallet;
     const chains = chainLabels.filter(([key]) => software.chains[key]).map(([, label]) => label);
+    const chainFallback = software.chains.raw && !/<[^>]*>/.test(software.chains.raw)
+      ? software.chains.raw
+      : 'Unknown';
     const devices = [
       software.devices.mobile ? 'Mobile' : null,
       software.devices.browser ? 'Browser extension' : null,
@@ -197,7 +200,7 @@ function getWalletTableFacts(type: WalletType, wallet: WalletData): Array<{ labe
       software.devices.web ? 'Web' : null,
     ].filter((value): value is string => value !== null);
     return [
-      { label: 'Chains', value: chains.join(', ') || 'Unknown' },
+      { label: 'Chains', value: chains.join(', ') || chainFallback },
       { label: 'Devices', value: devices.join(', ') || 'Unknown' },
       { label: 'License', value: software.licenseType === 'Unknown' ? 'Unknown' : `${software.licenseType} (${software.license})` },
       { label: 'API / backend', value: apiLabels[software.apiOpenness] },
