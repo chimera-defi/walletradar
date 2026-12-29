@@ -667,9 +667,14 @@ function syncPriceCell(current, sourceValue) {
   return `${prefix}${nextInner}${suffix}`;
 }
 
+// Leading fee value: everything before a trailing parenthetical note, kept whole so
+// mixed multi-word values like "Not published", "2% per issuer" or "TBD or 0%"
+// are never truncated or left half-replaced.
+const FEE_TOKEN_RE = /^[^(]*?(?=\s*(?:[†‡§⁂∆]\s*)*(?:\(|$))/;
+
 function primaryFeeToken(value) {
   const cleaned = stripFootnotes(value).replace(/^\*\*|\*\*$/g, '').trim();
-  const match = cleaned.match(/^(?:(?:up to|from)\s+)?(?:~?\s*[$€£]?\s*\d[\d.,]*(?:\s*[-–]\s*~?\s*[$€£]?\s*\d[\d.,]*)*(?:\s*%|\s*\/mo)?|TBD|Free|None|[A-Za-z]+)/i);
+  const match = cleaned.match(FEE_TOKEN_RE);
   return match ? match[0].replace(/\s+/g, ' ').trim() : null;
 }
 
@@ -677,7 +682,7 @@ function syncFeeCell(current, sourceValue) {
   const expected = primaryFeeToken(sourceValue);
   if (!expected) return null;
   const { prefix, inner, suffix } = splitOuterBold(current);
-  const match = inner.match(/^(?:(?:up to|from)\s+)?(?:~?\s*[$€£]?\s*\d[\d.,]*(?:\s*[-–]\s*~?\s*[$€£]?\s*\d[\d.,]*)*(?:\s*%|\s*\/mo)?|TBD|Free|None|[A-Za-z]+)/i);
+  const match = inner.match(FEE_TOKEN_RE);
   if (!match) return `${prefix}${expected}${suffix}`;
   const currentToken = match[0].replace(/\s+/g, ' ').trim();
   if (currentToken === expected) return current;
