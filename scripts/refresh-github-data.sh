@@ -171,7 +171,7 @@ get_release() {
         if [ "$(echo "$body" | jq -r 'if type=="array" then length else 100 end' 2>/dev/null)" -lt 100 ] 2>/dev/null; then
             local vtags
             vtags=$(echo "$body" | jq -r '.[].name' 2>/dev/null | grep -E '(^|/)v?[0-9]+(\.[0-9]+)+$' || true)
-            if [ "$(echo "$vtags" | sed -n 's#[^/]*$##p' | sort -u | grep -c .)" -le 1 ] 2>/dev/null; then
+            if [ "$(echo "$vtags" | sed -n 's#[^/]*$##p' | sort -u | grep -c '')" -le 1 ] 2>/dev/null; then
                 tag=$(echo "$vtags" \
                     | awk '{ n=$0; sub(/^.*\//, "", n); sub(/^v/, "", n); print n "\t" $0 }' \
                     | sort -t$'\t' -k1,1V | tail -1 | cut -f2)
