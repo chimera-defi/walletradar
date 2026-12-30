@@ -164,6 +164,7 @@ if (cspProblems.length) {
 for (const loc of locs.filter((l) => /^\/compare\/[^/]+\/$/.test(new URL(l).pathname))) {
   const page = pageFor(loc);
   if (!page) { siteProblems.push(`${loc}: page path escapes out/`); continue; }
+  if (!fs.existsSync(page)) continue;
   const html = fs.readFileSync(page, 'utf8');
   const images = [...html.matchAll(/<meta\s+property="og:image"\s+content="([^"]+)"/gi)];
   if (!images.length) { siteProblems.push(`${loc}: missing og:image`); continue; }

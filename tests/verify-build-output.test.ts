@@ -82,4 +82,20 @@ describe('verify-build-output path handling', () => {
     expect(result.status, result.stderr).toBe(0);
     expect(result.stdout).toMatch(/Build output OK/);
   });
+
+  it('reports a missing compare sitemap page cleanly', () => {
+    const { frontend } = buildOut({ from: '/old/', to: '/victim/' });
+    const sitemap = path.join(frontend, 'out', 'sitemap.xml');
+    const xml = fs.readFileSync(sitemap, 'utf8').replace(
+      '</urlset>',
+      '<url><loc>https://walletradar.org/compare/a-vs-b/</loc></url></urlset>',
+    );
+    fs.writeFileSync(sitemap, xml);
+
+    const result = run(frontend);
+
+    expect(result.status).not.toBe(0);
+    expect(result.stderr).toMatch(/<loc> has no built page: https:\/\/walletradar.org\/compare\/a-vs-b\//);
+    expect(result.stderr).not.toMatch(/ENOENT/);
+  });
 });
