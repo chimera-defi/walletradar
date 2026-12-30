@@ -151,7 +151,7 @@
 
 ## Quick Summary
 
-> **🔐 Self-Custody Spend-Path Cards:** EtherFi Cash, Tria*, MetaMask Card, ThorWallet*, Payy*, Avici Money, Plasma One, Ethena Pay (beta; collateral can be liquidated), Tuyo, Solflare, Ready Card, Solayer Pay, Solid, Rizon, Peanut, Fuse Wallet Card, Oobit, Hyperbeat Pay, Exa Card and Amp Pay Black Card. *Official card terms not fully retrievable; each card's issuer, key-holder and source are in the detailed reviews. OKX Card is Exch (OKX Pay holds the balance); 1inch Card is CeFi (prepaid Mastercard, Monavate/Baanx).
+> **🔐 Self-Custody Spend-Path Cards:** EtherFi Cash, Tria*, MetaMask Card, ThorWallet*, Payy*, Avici Money, Plasma One, Ethena Pay (beta; collateral can be liquidated), Tuyo, Solflare Card, Ready Card, Solayer Pay, Solid, Rizon, Peanut, Fuse Wallet Card, Oobit, Hyperbeat Pay, Exa Card and Amp Pay Black Card. ~~Kontigo~~ and ~~Gnosis Pay~~ are discontinued (see table). *Official card terms not fully retrievable; each card's issuer, key-holder and source are in the detailed reviews. OKX Card is Exch (OKX Pay holds the balance); 1inch Card is CeFi (prepaid Mastercard, Monavate/Baanx).
 
 **Last Updated:** December 29, 2026 | [Scoring Methodology](./CRYPTO_CARDS_DETAILS.md#scoring-methodology) | [Custody Model Taxonomy](./CRYPTO_CARDS_DETAILS.md#custody-model-taxonomy) | [Card Categories](./CRYPTO_CARDS_DETAILS.md#card-categories)
 
