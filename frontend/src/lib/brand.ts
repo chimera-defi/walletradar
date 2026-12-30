@@ -35,6 +35,12 @@ function normalizeBaseUrl(url: string): string {
   return withProtocol.replace(/\/+$/, '');
 }
 
+/** Only an http(s) absolute URL may reach link sinks; anything else falls back to the preset. */
+function safeLinkUrl(value: string | undefined, fallback: string): string {
+  const trimmed = (value || '').trim();
+  return /^https?:\/\//i.test(trimmed) ? trimmed : fallback;
+}
+
 function getPreset(): BrandPreset {
   const presetId = (process.env.NEXT_PUBLIC_BRAND_PROFILE || DEFAULT_PRESET).toLowerCase();
   return BRAND_PRESETS[presetId] || BRAND_PRESETS[DEFAULT_PRESET];
@@ -60,9 +66,9 @@ function resolveBrand(): BrandProfile {
       `${displayName} - Developer-Focused Crypto Wallet Research`,
     defaultDescription:
       process.env.NEXT_PUBLIC_DEFAULT_DESCRIPTION || preset.defaultDescription,
-    githubUrl: process.env.NEXT_PUBLIC_GITHUB_URL || preset.githubUrl,
-    issuesUrl: process.env.NEXT_PUBLIC_ISSUES_URL || preset.issuesUrl,
-    twitterUrl: process.env.NEXT_PUBLIC_TWITTER_URL || preset.twitterUrl,
+    githubUrl: safeLinkUrl(process.env.NEXT_PUBLIC_GITHUB_URL, preset.githubUrl),
+    issuesUrl: safeLinkUrl(process.env.NEXT_PUBLIC_ISSUES_URL, preset.issuesUrl),
+    twitterUrl: safeLinkUrl(process.env.NEXT_PUBLIC_TWITTER_URL, preset.twitterUrl),
     twitterHandle: process.env.NEXT_PUBLIC_TWITTER_HANDLE || preset.twitterHandle,
     contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || preset.contactEmail,
     utmSource: process.env.NEXT_PUBLIC_UTM_SOURCE || preset.utmSource,
@@ -87,6 +93,7 @@ export function appendUtm(url: string, medium = 'comparison'): string {
 
   try {
     const parsed = new URL(url);
+    if (!['http:', 'https:'].includes(parsed.protocol)) return '#';
     if (!parsed.searchParams.get('utm_source')) {
       parsed.searchParams.set('utm_source', brand.utmSource);
     }
