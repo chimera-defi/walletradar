@@ -1037,7 +1037,7 @@ Kast is a stablecoin banking platform. Its Visa debit cards let users spend USDT
 
 **Custody Model:** 📋 CeFi / partner custody. June 2026 recheck moved this from self-custody. The reason: official KAST terms say user-transferred virtual assets are sold to KAST and then managed by a custodian for KAST, not held for the user.
 
-**Score: 61**
+**Score: 63**
 
 ---
 
@@ -1270,7 +1270,7 @@ Fuse Pay is a virtual Visa prepaid card built into the Fuse Solana smart wallet.
 
 **Custody Model:** 🔐 Self-custody (2-of-3 multisig)
 
-**Score: 69**
+**Score: 73**
 
 ---
 

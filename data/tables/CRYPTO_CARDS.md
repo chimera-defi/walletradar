@@ -3,7 +3,7 @@
 **Top score: Ethena Pay (86, beta; collateral can be liquidated) and Wirex Card (86). Next: OKX Card (84), then Bleap (83).**
 
 - **Self-custody:** also EtherFi Cash (78), Solflare Card (77) and MetaMask Card (74, US signups paused).
-- **Custodial, if you accept it:** Gemini Card (79), Crypto.com Visa (69), Kast (61).
+- **Custodial, if you accept it:** Gemini Card (79), Crypto.com Visa (69), Kast (63).
 - EtherFi Core rewards are paid in ETHFI. Regional limits apply.
 
 ## Complete Card Comparison
