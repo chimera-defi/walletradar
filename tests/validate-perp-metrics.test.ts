@@ -312,8 +312,15 @@ describe('validate_perp_metrics', () => {
     expect(r.issues).toEqual([]);
     const disagree = { ...independent, open_interest: { ...independent.open_interest, value: 1 } };
     const d = v.validateMetric(rec({ open_interest: oi(0), independent: disagree }), 'open_interest', NOW);
-    expect(d.state).toBe('ESTIMATED');
-    expect(d.issues.join()).toMatch(/WARN diverges 100%/);
+    expect(d.state).toBe('CONFLICTING');
+    expect(d.issues.join()).toMatch(/FAIL diverges Infinity% from i/);
+  });
+  it('fails a zero primary against a nonzero independent, not just a warning', () => {
+    const ind = (value: number) => ({ volume_24h: { value, observed_at: '2026-12-06T05:50:00Z', source: 'i', timestamp_matched: true } });
+    const r = v.validateMetric(rec({ volume_24h: vol(0), independent: ind(5) }), 'volume_24h', NOW);
+    expect(r.state).toBe('CONFLICTING');
+    expect(r.issues.join()).toMatch(/FAIL diverges Infinity% from i/);
+    expect(v.validateMetric(rec({ volume_24h: vol(0.5), independent: ind(5) }), 'volume_24h', NOW).state).toBe('CONFLICTING');
   });
   it('requires strict booleans for aggregate_only and timestamp_matched flags', () => {
     const zeroMarkets = rec({ market_count: 0, aggregate_only: 'false' });

@@ -56,8 +56,8 @@ function skewMinutes(a, b) {
 }
 const rel = (v, ref) => (ref === 0 ? (v === 0 ? 0 : Infinity) : Math.abs(v - ref) / ref);
 /** Cross-source divergence relative to the smaller value, so an under-claim diverges like an over-claim.
- * A zero primary against a nonzero independent stays at 100% (percent below the independent value). */
-const divergence = (v, ref) => (v === 0 ? (ref === 0 ? 0 : 1) : Math.abs(v - ref) / Math.min(v, ref));
+ * A zero on either side against a nonzero other side is infinite divergence. */
+const divergence = (v, ref) => (Math.min(v, ref) === 0 ? (v === ref ? 0 : Infinity) : Math.abs(v - ref) / Math.min(v, ref));
 const finiteNonNegative = (v) => typeof v === 'number' && Number.isFinite(v) && v >= 0;
 const text = (s) => typeof s === 'string' && s.trim().length > 0;
 
