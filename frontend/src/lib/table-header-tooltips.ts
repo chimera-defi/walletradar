@@ -5,6 +5,7 @@ import {
   cryptoCardTooltips,
   rampTooltips,
   commonTooltips,
+  withoutInherited,
 } from './tooltip-content';
 
 // Header to tooltip mapping for markdown tables
@@ -32,7 +33,7 @@ export function normalizeHeaderKey(header: string): string {
   return header.toLowerCase().trim().replace(/[\s/_-]+/g, '');
 }
 
-const HEADER_TOOLTIP_MAP: Record<TableType, Record<string, string>> = {
+const HEADER_TOOLTIP_MAP: Record<TableType, Record<string, string>> = withoutInherited({
   software: {
     wallet: softwareWalletTooltips.headers.wallet,
     name: softwareWalletTooltips.headers.wallet,
@@ -116,9 +117,9 @@ const HEADER_TOOLTIP_MAP: Record<TableType, Record<string, string>> = {
     links: rampTooltips.headers.links,
     status: rampTooltips.headers.status,
   },
-};
+});
 
-const HEADER_LINK_MAP: Record<TableType, Record<string, string>> = {
+const HEADER_LINK_MAP: Record<TableType, Record<string, string>> = withoutInherited({
   software: {
     score: TABLE_METHOD_LINKS.software,
     rec: TABLE_METHOD_LINKS.software,
@@ -176,7 +177,7 @@ const HEADER_LINK_MAP: Record<TableType, Record<string, string>> = {
     founded: TABLE_METHOD_LINKS.ramps,
     funding: TABLE_METHOD_LINKS.ramps,
   },
-};
+});
 
 export function getHeaderTooltip(header: string, tableType: TableType | null): string | null {
   const key = normalizeHeaderKey(header);
