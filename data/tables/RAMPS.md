@@ -1,8 +1,8 @@
 # Crypto On/Off-Ramp Comparison (Crypto-Only)
 
 > **Pick by need**
-> - **Top score, buy and sell:** CoinGate (93), then BitPay (89).
-> - **Enterprise trust:** Stripe (88).
+> - **Top score, buy and sell:** CoinGate (93), then Ramp (87).
+> - **Enterprise trust:** Stripe (81).
 > - **EU and L2-heavy consumer apps:** Ramp (87).
 > - **Users already on Coinbase:** Coinbase Pay (84).
 > - **US fraud controls over widest coverage:** Sardine (75).
@@ -12,7 +12,6 @@
 | Provider | Score | Rec | Best For | Coverage | Fee Model | Min Fee | Dev UX | Type | On-Ramp | Off-Ramp | Status | Founded | Funding |
 | -------- | ----- | --- | -------- | -------- | --------- | ------- | ------ | ---- | ------- | -------- | ------ | ------- | ------- |
 | [**CoinGate**](https://coingate.com/) | 93 | 🟢 | Low fees | Global | Low | €0.50 + 0.5% (crypto payouts) | Good (API) | Both | ✅ | ✅ | ✅ | 2014 | 🟢 Self |
-| [**Stripe**](https://docs.stripe.com/stablecoins) | 88 | 🟢 | Trust | Global | Usage Based | Custom | Excellent (SDK) | Both | ✅ | ✅ | ✅ | 2010 | 🟢 PublicCo |
 | [**Ramp**](https://rampnetwork.com/) | 87 | 🟢 | EU / Speed | ~150+ Countries | Low/Medium | ~€2.49 | Good (SDK) | Both | ✅ | ✅ | ✅ | 2017 | 🟡 VC |
 | [**BitPay**](https://bitpay.com/) | 86 | 🟢 | Bitcoin focus | Global | Medium | Not published | Good (API) | Both | ✅ | ✅ | ✅ | 2011 | 🟢 Revenue |
 | [**Changelly**](https://changelly.com/) | 86 | 🟢 | Exchange | Global | Medium | Not published | Good (API) | Both | ✅ | ✅ | ✅ | 2015 | 🟢 Revenue |
@@ -21,6 +20,7 @@
 | [**Simplex**](https://www.simplex.com/) | 84 | 🟢 | High limits | ~190+ Countries | Medium/High | Not published | Good (Widget) | Both | ✅ | ✅ | ✅ | 2014 | 🟢 Nuvei |
 | [**Alchemy Pay**](https://ramp.alchemypay.org/#/index) | 82 | 🟢 | Global pay rails | ~170+ Countries | Variable | Custom | Advanced (Plugin/API) | Both | ✅ | ✅ | ✅ | 2018 | 🟡 VC |
 | [**Banxa**](https://banxa.com/) | 81 | 🟢 | Local Pay | Global | Variable | Custom | Good | Both | ✅ | ✅ | ✅ | 2014 | 🟢 OSL Group |
+| [**Stripe**](https://docs.stripe.com/stablecoins) | 81 | 🟢 | Trust | Global | Usage Based | Custom | Excellent (SDK) | On-Ramp | ✅ | ❌ | ✅ | 2010 | 🟢 PublicCo |
 | [**Transak**](https://transak.com/) | 81 | 🟢 | Developers | ~25 Countries (API; site claims 52+) | Medium (Spread + Fee) | From €1 (SEPA on-ramp; varies by method) | Excellent (React SDK) | Both | ✅ | ✅ | ✅ | 2020 | 🟡 VC |
 | [**Mercuryo**](https://mercuryo.io/) | 80 | 🟡 | B2B | ~150+ Countries | Medium | Custom | Good | Both | ✅ | ✅ | ✅ | 2018 | 🟡 VC |
 | [**MoonPay**](https://www.moonpay.com/) | 79 | 🟡 | Coverage | ~170 Countries | High (Spread + Fee) | ~$3.99 | Great (Widget) | Both | ✅ | ✅ | ✅ | 2019 | 🟡 VC |
@@ -29,7 +29,7 @@
 | [**Sardine**](https://www.sardine.ai/) | 75 | 🟡 | US / Fraud | US + ~80 Countries | Variable (Risk based) | Custom | Advanced (API/SDK) | Both | ✅ | ✅ | ✅ | 2020 | 🟡 VC |
 | [**Modern Treasury**](https://www.moderntreasury.com/) | 73 | 🔴 | Enterprise | US + Select | Usage Based | Custom | Excellent (API) | Both | ✅ | ✅ | ✅ | 2018 | 🟡 VC |
 | [**Robinhood Connect**](https://robinhood.com/us/en/on-ramp/) | 73 | 🟡 | US dapps | US (ex-NY) | Low (0.0-1.5%) | None stated | Good (Widget) | Both | ✅ | ✅ | ✅ | 2013 | 🟢 PublicCo |
-| [**Reap**](https://reap.global/) | 72 | 🔴 | Business off-ramp | Global | Variable | Custom | Good (API) | Off-Ramp | ⚠️ MX only (SPEI → USDC) | ✅ | ✅ | 2018 | 🟡 VC |
+| [**Reap**](https://reap.global/) | 72 | 🔴 | Business off-ramp | Global | Variable | Custom | Good (API) | Off-Ramp | ⚠️ Mexico (SPEI → USDC); virtual IBAN in other markets | ✅ | ✅ | 2018 | 🟡 VC |
 | [**Coinmama**](https://www.coinmama.com/) | 67 | 🔴 | Simple on-ramp | ~190+ Countries | High | Third-party provider fees; Coinmama adds none | Basic (Widget) | On-Ramp | ✅ | ⚠️ Europe (SEPA banks only) | ✅ | 2013 | 🟢 Revenue |
 | [**CoinSwitch**](https://coinswitch.co/) | 67 | 🔴 | India | India only | Medium | ~₹100 minimum entry (fees not published) | Good (API) | Both | ✅ | ✅ | ✅ | 2017 | 🟡 VC |
 | [**onesafe**](https://onesafe.io/) | 66 | 🔴 | Enterprise | Select Global | 0.15% (fiat deposits/withdrawals); +0.25% on FX deposits | Custom | Good (API) | Both | ✅ | ✅ | ✅ | 2022 | 🔴 Unknown |
@@ -133,11 +133,11 @@
 
 ### What is the best crypto on-ramp for developers?
 
-**CoinGate** (93) tops the table, and **Stripe** (88) is the highest-scoring developer-facing ramp. **Coinbase Pay** (84) is strongest when users already have Coinbase accounts. For a neutral developer stack, **Ramp**, **Stripe**, **Transak** and **Sardine** are the better integration targets. The best fit depends on your user base.
+**CoinGate** (93) tops the table, followed by **Ramp** (87); **Stripe** (81) remains developer-focused but its docs list no fiat off-ramp. **Coinbase Pay** (84) is strongest when users already have Coinbase accounts. For a neutral developer stack, **Ramp**, **Stripe**, **Transak** and **Sardine** are the better integration targets. The best fit depends on your user base.
 
 ### What is the difference between on-ramp and off-ramp?
 
-**On-ramp** means fiat to crypto. **Off-ramp** means crypto back to fiat. Most products in the top half of this table support both directions. **Coinmama** offers selling only through European SEPA banks. **Reap** offers on-ramp only in Mexico, through SPEI to USDC.
+**On-ramp** means fiat to crypto. **Off-ramp** means crypto back to fiat. Most products in the top half of this table support both directions. **Coinmama** offers selling only through European SEPA banks. **Reap** offers on-ramp in Mexico through SPEI to USDC, and virtual IBANs in other markets.
 
 ### Which crypto ramp has the lowest fees?
 

@@ -45,7 +45,7 @@ A hardware wallet is a **cold wallet**: its keys never leave the device. It sign
 **Hardware (cold storage):**
 - **Keystone 3 Pro** (92)
 - **ColdCard Mk5** (85), the current Bitcoin-only model to buy. The Mk4 (86) is no longer sold.
-- **Trezor Safe 7** (78)
+- **Trezor Safe 7** (80)
 
 **Software (daily use):**
 - **Rabby** (89): dev + safety features  

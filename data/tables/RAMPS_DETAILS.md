@@ -5,16 +5,16 @@
 > **TL;DR:** The generated snapshot below mirrors the main table's order and scores. Use it for the latest rankings. The sections after it explain fee structures, geographic coverage and integration tradeoffs.
 
 <!-- GENERATED_RAMPS_SNAPSHOT_START -->
-> **Current generated snapshot:** CoinGate (93, Low fees, 🟢), Stripe (88, Trust, 🟢), Ramp (87, EU / Speed, 🟢), and BitPay (86, Bitcoin focus, 🟢). Regenerated from [RAMPS.md](./RAMPS.md) by `scripts/sync_table_scores.js` using methodology `2026-04-visible-columns-v3`.
+> **Current generated snapshot:** CoinGate (93, Low fees, 🟢), Ramp (87, EU / Speed, 🟢), BitPay (86, Bitcoin focus, 🟢), and Changelly (86, Exchange, 🟢). Regenerated from [RAMPS.md](./RAMPS.md) by `scripts/sync_table_scores.js` using methodology `2026-04-visible-columns-v3`.
 
 ### Current Top Rows (generated)
 | Rank | Provider | Score | Best For | Rec |
 | ---- | -------- | ----- | -------- | --- |
 | 1 | **CoinGate** | 93 | Low fees | 🟢 |
-| 2 | **Stripe** | 88 | Trust | 🟢 |
-| 3 | **Ramp** | 87 | EU / Speed | 🟢 |
-| 4 | **BitPay** | 86 | Bitcoin focus | 🟢 |
-| 5 | **Changelly** | 86 | Exchange | 🟢 |
+| 2 | **Ramp** | 87 | EU / Speed | 🟢 |
+| 3 | **BitPay** | 86 | Bitcoin focus | 🟢 |
+| 4 | **Changelly** | 86 | Exchange | 🟢 |
+| 5 | **Guardarian** | 86 | EU focus | 🟢 |
 <!-- GENERATED_RAMPS_SNAPSHOT_END -->
 
 **Data Sources:** Provider fee pages, developer docs, ESMA MiCA CASP register, company press releases. Where a page blocked the fetch (HTTP 403) or published no figure, the value is marked UNVERIFIED rather than guessed. Values marked "~" are approximate.
@@ -33,9 +33,9 @@ Fees are the biggest friction point for users. They typically consist of three p
 | **Ramp** | Up to 1.40% (manual bank transfer), up to 2.40% (easy bank transfer), up to 3.9% (card in USD/EUR/GBP), up to 5.45% (card in other currencies), up to 2.90% (Pix) | Not disclosed (pricing policy lists processing and network fees only) | €2.49 | Source: rampnetwork.com/pricing-policy, 2026-12-29. Percentages are maximums; pricing varies by asset, currency and country |
 | **Transak** | Apple Pay / Google Pay 3.5% (EUR) or 5.5% (non-EUR), min €1; card 3.5% (EUR) or 5.5% (non-EUR) + €1; SEPA 0.99%, min €1; off-ramp card 0.99% (EUR, min €3.49) or 4.99% (non-EUR, min €5.99), SEPA 0.6%, min €3 | 0% to 2.5% | €1 SEPA on-ramp; €3 SEPA off-ramp; €3.49 EUR card off-ramp; €5.99 non-EUR card off-ramp | Minimum fees, not minimum amounts: "Where the calculated percentage-based fee is lower than the applicable minimum fee, the minimum fee will apply instead." Spread "0% to 2.5%, depending on how volatile the currency is at the time". [Transak fee schedule](https://support.transak.com/en/articles/7845942-how-does-transak-calculate-prices-and-fees), read 2026-12-29. Use the quote endpoint for live fees. |
 | **MoonPay** | Up to 4.5% (card) | Not disclosed (pricing disclosure says asset price includes any applicable spread) | Up to $3.99 direct, up to $4.50 for partner referrals | Source: moonpay.com/legal/pricing_disclosure, 2026-12-29. Non-USD orders add 0.25% to 10% to the minimum. Virtual accounts typically about 1%. Cash App Pay 2.9% + $0.30 |
-| **Stripe** | Custom | Custom | Custom | Usage-based pricing for businesses. Stripe docs (2026-10-15) publish no fee figures; hosted onramp is in public preview and needs an application |
+| **Stripe** | Custom | Custom | Custom | Usage-based pricing for businesses. Stripe docs (2026-12-29) publish no fee figures; hosted onramp is in public preview and needs an application |
 | **Coinbase Pay (Onramp)** | 2.5% debit card, 1% ACH, plus spread | Not disclosed (FAQ says a spread is included in the price) | n/a (not a fee; Apple Pay / Google Pay minimum purchase about $5) | Source: docs.cdp.coinbase.com FAQ, 2026-12-29. Free for developers. Guest checkout in the hosted widget deprecated 2026-06-30 |
-| **CoinGate** (merchant) | 1% payment processing | n/a | Crypto payouts €0.50 + 0.5% | Source: coingate.com/pricing, 2026-10-15 |
+| **CoinGate** (merchant) | 1% payment processing | n/a | Crypto payouts €0.50 + 0.5% | Source: [coingate.com/pricing](https://coingate.com/pricing), 2026-12-29 |
 | **BitPay** (merchant) | 2% + $0.25 under $500k/month; 1.5% + $0.25 to $1M; 1% + $0.25 above | n/a | n/a | Source: bitpay.com/pricing, 2026-10-15 |
 
 > **Note:** "Zero Fee" promotions often hide costs in the **Spread**. Always check the final "Amount Received" vs. Spot Price.
@@ -280,6 +280,7 @@ Why this model:
 
 ### Stripe
 - **Website:** [docs.stripe.com/stablecoins](https://docs.stripe.com/stablecoins)
+- Fiat-to-crypto onramp only: docs list wallet/stablecoin payouts and an onramp, but no fiat off-ramp product ([onramp docs](https://docs.stripe.com/crypto/onramp), [stablecoins](https://docs.stripe.com/stablecoins), read 2026-12-29)
 - Mainstream brand recognition
 - Excellent developer experience
 - Conservative asset list
@@ -313,7 +314,7 @@ Why this model:
 ### Mercuryo
 - **Website:** [mercuryo.io](https://mercuryo.io/)
 - B2B focused
-- 150+ countries per [mercuryo.io/on-ramp](https://mercuryo.io/on-ramp) (read 2026-12-26)
+- 150+ countries, 70+ cryptocurrencies, 10+ payment methods per [mercuryo.io](https://mercuryo.io/) and [mercuryo.io/on-ramp](https://mercuryo.io/on-ramp) (read 2026-12-29)
 - Medium fees
 - Good for enterprise
 
@@ -387,7 +388,7 @@ Why this model:
 
 ### Reap
 - **Website:** [reap.global](https://reap.global/)
-- **Partial on-ramp:** Mexico only, deposit pesos via SPEI to receive USDC ([Reap On-Ramp](https://reap.global/products/on-ramp), read 2026-12-05).
+- **Partial on-ramp:** deposit pesos via SPEI in Mexico to receive USDC; the page says "a CLABE in Mexico, or a virtual IBAN in other markets" ([Reap On-Ramp](https://reap.global/products/on-ramp), read 2026-12-29).
 - Business-focused
 - Global coverage
 - Variable fees
@@ -395,7 +396,7 @@ Why this model:
 
 ### Coinmama
 - **Website:** [coinmama.com](https://www.coinmama.com/)
-- **Partial off-ramp:** Selling is available only through European banks that support SEPA bank transfers ([Coinmama Sell](https://www.coinmama.com/sell), read 2026-12-05).
+- **Partial off-ramp:** Selling is available only through European banks that support SEPA bank transfers ([Coinmama Sell](https://www.coinmama.com/sell), read 2026-12-29).
 - Simple integration
 - High fees
 - ~190+ countries (buying), per coinmama.com 2026-10-15

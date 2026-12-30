@@ -77,3 +77,19 @@ Read 2026-12-24:
 - Changelly widget and Fiat API: [Changelly business](https://changelly.com/business)
 
 ---
+
+---
+
+## Re-check 2026-12-29 (ramps lane)
+
+Started from the oldest read dates and covered 8 providers. All links read 2026-12-29.
+
+- **CoinGate:** [coingate.com/pricing](https://coingate.com/pricing) shows 1% Standard transaction fee, 180+ countries, crypto payouts 0.50 EUR + 0.5% (converted 0.50 EUR + 1.5%). Cells unchanged; fee-table source date refreshed.
+- **Stripe:** [docs.stripe.com/crypto/onramp](https://docs.stripe.com/crypto/onramp) covers only fiat-to-crypto purchases (public preview, application needed); [docs.stripe.com/stablecoins](https://docs.stripe.com/stablecoins) lists stablecoin payouts, cards, Treasury and accepting stablecoins, but no fiat off-ramp product. Fixed the table row from `Both` / Off-Ramp ✅ to `On-Ramp` / Off-Ramp ❌ (also removed the stale `BitPay (89)` and `Stripe (88)` intro/FAQ lines and article score prose). Score resynced 88 -> 81.
+- **Sardine:** [supported geos](https://docs.payments.sardine.ai/coverage/supported_geos) says on-ramp and off-ramp across 80+ countries, US except NY and AK. Cells unchanged.
+- **Alchemy Pay:** [ramp.alchemypay.org](https://ramp.alchemypay.org/) still serves only a JavaScript shell with no readable content. Cells unchanged.
+- **Mercuryo:** [mercuryo.io](https://mercuryo.io/) shows 150+ countries, 70+ cryptocurrencies, 10+ payment methods. Cells unchanged; note date refreshed.
+- **Banxa:** [banxa.com](https://banxa.com/) counters render as 0 in text and pricing is "flexible and customized"; MiCA authorisation by AFM stated in footer. Cells unchanged.
+- **Modern Treasury:** [pricing](https://www.moderntreasury.com/pricing) confirms usage-based pricing across rails including stablecoins; FAQ says on/off-ramp has a fiat rail fee plus a conversion fee, no figures. Cells unchanged.
+- **Reap:** [on-ramp](https://reap.global/products/on-ramp) says each user gets "a CLABE in Mexico, or a virtual IBAN in other markets", so `MX only` was stale; table On-Ramp cell and FAQ/details note now state Mexico SPEI plus virtual IBAN in other markets. [off-ramp](https://reap.global/products/off-ramp) and [pricing](https://reap.global/resources/info/pricing) give no country list or ramp fee figures; coverage/fee cells unchanged.
+- Also re-read Coinmama [sell](https://www.coinmama.com/sell): selling still limited to European SEPA banks; note date refreshed, cell unchanged.
