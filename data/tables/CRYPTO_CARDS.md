@@ -139,7 +139,7 @@
 | 🌍 | Global (200+ countries) |
 | **\*** | Not available in US |
 
-**🇺🇸 US-Available Cards:** Ledger CL (per Ledger page), Coinbase, Rizon, Peanut, Ethena Pay (31 states), Avici (31 states), Oobit, Ready (community cards), Fold, Gemini, Uphold, Kraken (Krak US card, 2026-08-18), Crypto.com, Wirex, Revolut, Hi Card, EtherFi (select states), Wayex (USD) (per issuer), Slash Platinum, Meow Card, Tuyo, Fuse Wallet Card, Jupiter Card (31 states), Phantom Cash Card (not New York), Gate US Card, Plasma One, Tangem Pay (some states excluded)
+**🇺🇸 US-Available Cards:** Ledger CL (per Ledger page), Coinbase, Coinbase One, Rizon, Peanut, Ethena Pay (31 states), Avici (31 states), Oobit, Ready (community cards), Fold, Gemini, Uphold, Kraken (Krak US card, 2026-08-18), Crypto.com, Wirex, Revolut, Hi Card, EtherFi (select states), Wayex (USD) (per issuer), Slash Platinum, Meow Card, Tuyo, Fuse Wallet Card, Jupiter Card (31 states), Phantom Cash Card (not New York), Gate US Card, Plasma One, Hyperbeat Pay (most US states), Exa Card (30 states), Tangem Pay (some states excluded)
 
 > ⚠️ **Data Accuracy Note:** Rates, fees, and availability change frequently. Always verify on official card websites before applying.
 
