@@ -9,7 +9,7 @@
 | [**Coinbase Commerce**](https://docs.cdp.coinbase.com/coinbase-business/checkout-apis/migrate-from-commerce/overview) | 83 🟢 | Brand Trust | US ✅ CA ✅ EU ✅ UK ✅ TH ✅ APAC ✅ | Low (1%, UNVERIFIED) | None | Great (SDK) | ✅ | Both | ✅ | ⚠️ |
 | [**BitPay**](https://bitpay.com/) | 82 🟢 | Bitcoin Focus | US ✅ CA ✅ EU ✅ UK ✅ APAC ✅ | Medium (2% + 25¢, tiered) | 25¢ | Good (API) | ✅ | Both | ✅ | ✅ |
 | [**CoinGate**](https://coingate.com/) | 80 🟢 | EU Merchants | EU ✅ UK ✅ US ✅ CA ✅ APAC ⚠️ | Low (1%) | None | Good (API) | ✅ | Both | ✅ | ✅ |
-| [**YODL Pay**](https://yodl.me/) | 78 🟢 | Emerging Markets | BR ✅ AR ✅ BO ✅ CO ✅ PE ✅ PH ✅ VN ✅ TH ✅ ID ✅ IN 🔄 | None (FX spread only) | None | Good (SDK) | ✅ | In-Store | ✅ | ✅ |
+| [**YODL Pay**](https://yodl.me/) | 78 🟢 | Emerging Markets | BR ✅ AR ✅ BO ✅ CO ✅ PE ✅ PH ✅ VN ✅ TH ✅ ID ✅ IN 🔄 | All-in fee routed per payment (processor fee + min fee + FX quote; Yodl protocol fee 0.10% waived) | Varies by processor | Good (SDK) | ✅ | In-Store | ✅ | ✅ |
 | [**Binance Pay**](https://pay.binance.com/) | 77 🟢 | Binance Users | EU ✅ UK ✅ APAC ✅ TH ✅ US ❌ CA ❌ | Zero (P2P); Mini Program merchants 1%; merchant checkout MDR variable per Merchant Agreement | None | Good (API) | ⚠️ | Both | ✅ | ✅ |
 | [**Alchemy Pay**](https://alchemypay.org/) | 75 🟢 | Hybrid Fiat+Crypto | APAC ✅ TH ✅ EU ✅ US ✅ CA ✅ | Variable (configured per merchant; 3% docs example) | Custom | Good (SDK) | ✅ | Both | ✅ | ✅ |
 
@@ -72,7 +72,7 @@
 - **Flexa:** 99+ digital assets (flexa.co, 2026-10-17); docs list 112 payment currencies across 19 network labels (docs.flexa.co/payments/currencies)
 - **NOWPayments:** 300+ cryptocurrencies (nowpayments.io, 2026-10-15)
 - **Coinbase Commerce:** Major cryptos (BTC, ETH, USDC, etc.)
-- **BitPay:** BTC, BCH, ETH, DOGE, LTC, XRP plus stablecoins and tokens (bitpay.com/pricing)
+- **BitPay:** BTC, BCH, ETH, DOGE, LTC, XRP, SOL plus stablecoins and tokens incl. USDC, USDT, PYUSD, WBTC (bitpay.com/pricing; bitpay.com/legal/crypto-assets-supported read 2026-12-29)
 - **CoinGate:** 10+ crypto assets accepted per coingate.com home page (2026-10-15)
 - **YODL Pay:** USDT and major stablecoins (expanding)
 - **Binance Pay:** 100+ cryptocurrencies for merchant payments, 400+ for peer-to-peer (pay.binance.com, 2026-10-15)

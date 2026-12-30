@@ -259,14 +259,14 @@ Per product per table: verified 2026-12-29 (cells rechecked from primary pages o
 
 | Product | 2026-12-29 | Blocked reason |
 |---|---|---|
-| pump.fun | blocked | no cell rechecked 2026-12-29; outside the refresh scope (no flagged cell). Last table recheck: see Last Updated line in LAUNCHPADS.md |
-| Flap | blocked | no cell rechecked 2026-12-29; outside the refresh scope (no flagged cell). Last table recheck: see Last Updated line in LAUNCHPADS.md |
+| pump.fun | verified (cells rechecked 2026-12-29, see recheck-1229-launchpads.md) | |
+| Flap | verified (cells rechecked 2026-12-29, see recheck-1229-launchpads.md) | |
 | Montra | verified (cells rechecked 2026-12-29, see refresh-1229-defi.md) | |
-| Pons | blocked | no cell rechecked 2026-12-29; outside the refresh scope (no flagged cell). Last table recheck: see Last Updated line in LAUNCHPADS.md |
-| Raydium LaunchLab | blocked | no cell rechecked 2026-12-29; outside the refresh scope (no flagged cell). Last table recheck: see Last Updated line in LAUNCHPADS.md |
-| StonkFun | blocked | no cell rechecked 2026-12-29; outside the refresh scope (no flagged cell). Last table recheck: see Last Updated line in LAUNCHPADS.md |
-| Meteora DBC | blocked | no cell rechecked 2026-12-29; outside the refresh scope (no flagged cell). Last table recheck: see Last Updated line in LAUNCHPADS.md |
-| clanker | blocked | no cell rechecked 2026-12-29; outside the refresh scope (no flagged cell). Last table recheck: see Last Updated line in LAUNCHPADS.md |
+| Pons | verified (cells rechecked 2026-12-29, see recheck-1229-launchpads.md) | |
+| Raydium LaunchLab | verified (cells rechecked 2026-12-29, see recheck-1229-launchpads.md) | |
+| StonkFun | verified (cells rechecked 2026-12-29, see recheck-1229-launchpads.md) | |
+| Meteora DBC | verified (cells rechecked 2026-12-29, see recheck-1229-launchpads.md) | |
+| clanker | verified (cells rechecked 2026-12-29, see recheck-1229-launchpads.md) | |
 
 ## Prediction markets
 

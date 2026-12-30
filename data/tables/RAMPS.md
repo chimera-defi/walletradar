@@ -18,7 +18,7 @@
 | [**Guardarian**](https://guardarian.com/) | 86 | 🟢 | EU focus | ~170+ Countries | Low/Medium | Not published (zero extra costs) | Good (Widget) | Both | ✅ | ✅ | ✅ | 2017 | 🟡 VC |
 | [**Coinbase Pay**](https://docs.cdp.coinbase.com/onramp/introduction/welcome) | 84 | 🟢 | Coinbase users | ~90+ Countries | Medium | Not published | Excellent (SDK) | Both | ✅ | ✅ | ✅ | 2012 | 🟢 Coinbase |
 | [**Simplex**](https://www.simplex.com/) | 84 | 🟢 | High limits | ~190+ Countries | Medium/High | Not published | Good (Widget) | Both | ✅ | ✅ | ✅ | 2014 | 🟢 Nuvei |
-| [**Alchemy Pay**](https://ramp.alchemypay.org/#/index) | 82 | 🟢 | Global pay rails | ~170+ Countries | Variable | Custom | Advanced (Plugin/API) | Both | ✅ | ✅ | ✅ | 2018 | 🟡 VC |
+| [**Alchemy Pay**](https://ramp.alchemypay.org/#/index) | 82 | 🟢 | Global pay rails | ~170+ Countries | Variable | Custom | Advanced (Plugin/API) | Both | ✅ | ✅ | ✅ | 2017 | 🟡 VC |
 | [**Banxa**](https://banxa.com/) | 81 | 🟢 | Local Pay | Global | Variable | Custom | Good | Both | ✅ | ✅ | ✅ | 2014 | 🟢 OSL Group |
 | [**Stripe**](https://docs.stripe.com/stablecoins) | 81 | 🟢 | Trust | Global | Usage Based | Custom | Excellent (SDK) | On-Ramp | ✅ | ❌ | ✅ | 2010 | 🟢 PublicCo |
 | [**Transak**](https://transak.com/) | 81 | 🟢 | Developers | ~25 Countries (API; site claims 52+) | Medium (Spread + Fee) | From €1 (SEPA on-ramp; varies by method) | Excellent (React SDK) | Both | ✅ | ✅ | ✅ | 2020 | 🟡 VC |
@@ -26,7 +26,7 @@
 | [**MoonPay**](https://www.moonpay.com/) | 79 | 🟡 | Coverage | ~170 Countries | High (Spread + Fee) | ~$3.99 | Great (Widget) | Both | ✅ | ✅ | ✅ | 2019 | 🟡 VC |
 | [**Utorg**](https://utorg.com/) | 79 | 🟡 | Multi-chain | ~130+ Countries | Medium | 0% service fee | Good (Widget) | Both | ✅ | ✅ | ✅ | 2020 | 🟡 VC |
 | [**Coinify**](https://www.coinify.com/) | 78 | 🟡 | EU | ~170+ Countries | Medium | Not published (service temporarily unavailable) | Good (API) | Both | ✅ | ✅ | ⚠️ | 2014 | 🟢 Revenue |
-| [**Sardine**](https://www.sardine.ai/) | 75 | 🟡 | US / Fraud | US + ~80 Countries | Variable (Risk based) | Custom | Advanced (API/SDK) | Both | ✅ | ✅ | ✅ | 2020 | 🟡 VC |
+| [**Sardine**](https://www.sardine.ai/) | 75 | 🟡 | US / Fraud | US + 80+ Countries (excl. NY, AK) | Variable (Risk based) | Custom | Advanced (API/SDK) | Both | ✅ | ✅ | ✅ | 2020 | 🟡 VC |
 | [**Modern Treasury**](https://www.moderntreasury.com/) | 73 | 🔴 | Enterprise | US + Select | Usage Based | Custom | Excellent (API) | Both | ✅ | ✅ | ✅ | 2018 | 🟡 VC |
 | [**Robinhood Connect**](https://robinhood.com/us/en/on-ramp/) | 73 | 🟡 | US dapps | US (ex-NY) | Low (0.0-1.5%) | None stated | Good (Widget) | Both | ✅ | ✅ | ✅ | 2013 | 🟢 PublicCo |
 | [**Reap**](https://reap.global/) | 72 | 🔴 | Business off-ramp | Global | Variable | Custom | Good (API) | Off-Ramp | ⚠️ Mexico (SPEI → USDC); virtual IBAN in other markets | ✅ | ✅ | 2018 | 🟡 VC |
@@ -36,7 +36,7 @@
 
 > **‡ UNVERIFIED:** the cell was not confirmed from a primary source on 2026-10-15. It still feeds the generated score.
 
-> **Robinhood Connect:** selling needs a Robinhood investing account; proceeds land there ([robinhood.com support](https://robinhood.com/us/en/support/articles/robinhood-connect/), read 2026-12-24).
+> **Robinhood Connect:** selling needs a Robinhood investing account; proceeds land there ([robinhood.com support](https://robinhood.com/us/en/support/articles/robinhood-connect/), read 2026-12-29).
 
 > **Scoring:** `Score` and `Rec` come only from the columns above, with no manual adjustments (methodology `2026-04-visible-columns-v3`).
 
@@ -96,7 +96,7 @@
 - **API (Custom UI):** Build your own UI, provider handles logic (Sardine, Stripe, MoonPay Enterprise, Transak Enterprise)
 
 **KYC & Compliance:**
-- **Merchant of Record (MoR)** varies by provider, so check who handles chargebacks, fraud and KYC. Coinmama and CoinGate's consumer buy/sell pass orders to third-party providers ([coinmama.com/fees](https://www.coinmama.com/fees), [coingate.com](https://coingate.com/), 2026-12-24)
+- **Merchant of Record (MoR)** varies by provider, so check who handles chargebacks, fraud and KYC. Coinmama and CoinGate's consumer buy/sell pass orders to third-party providers ([coinmama.com/fees](https://www.coinmama.com/fees), [coingate.com](https://coingate.com/), 2026-12-29)
 - **KYC tiers vary by provider:** Ramp, for example, asks for an identification document on all purchases and proof of address above $5,000 or €5,000 ([rampnetwork.com/pricing-policy](https://rampnetwork.com/pricing-policy), 2026-12-24)
 - **Sardine** and **Stripe** are noted for better fraud detection (fewer false declines)
 

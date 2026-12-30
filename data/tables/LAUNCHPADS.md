@@ -17,10 +17,10 @@ We started from the 12 largest protocols by fees earned over 30 days in [DefiLla
 | [**Flap**](https://flap.sh/board) | Not stated | BNB Chain, Robinhood Chain, Base, X Layer, Monad, Morph | Bonding curve, or straight to a pool | Not stated | 1% on the curve (2.5% on Morph); tax tokens add up to 0.3% | An optional tax the creator sets: 1%, 3%, 5% or 10% | When 80% of supply is sold; PancakeSwap on BNB Chain | Not stated |
 | [**Montra**](https://montramarkets.xyz/) | Not stated | Elysium (reached from HyperEVM) | Own pool from the first block | A launch fee in HYPE, when set, shown before you sign | 1%, 2%, 3%, 5% or 10% per trade, chosen by the creator; Montra takes 0.4% | On the 2% tier, 1.6% per trade below the LP line, 1.3% past it ‡ | None that moves liquidity; a graduation line at 16.8× the opening price, changing no fee | MONTRA |
 | [**Pons**](https://ponsfamily.com/launchpad) | Not named ¶ | Robinhood Chain | Own pool from the first block (v3) § | A launch fee, shown on the form | 1% per trade at launch; with a creator tax, 20% at most; buys in the first three seconds after launch pay an extra snipe tax, 99% at most, falling to zero | 70% of the 1% fee (59.5% with buyback), plus any creator tax | None in v3 | PONS |
-| [**Raydium LaunchLab**](https://raydium.io/launchpad/) | Not stated | Solana | Bonding curve | ~0.0154 SOL to fund accounts (docs example), plus the network fee; no Raydium creation fee in that example | Set per launch site (docs example: 1% each way) | A share set per launch site (20% of the fee in the docs example) | Moves to Raydium CPMM; at 85 SOL raised in JustSendit mode | RAY |
+| [**Raydium LaunchLab**](https://raydium.io/launchpad/) | Not stated | Solana | Bonding curve | ~0.0154 SOL to fund accounts (docs example), plus the network fee; no Raydium creation fee in that example | Set per launch site (GlobalConfig/Platform settings; SOL docs example: 1.05% total, split 0.25% protocol / 0.75% platform / 0.05% creator) | A share set per launch site (SOL docs example: 0.05% of the curve fee) | Moves to Raydium CPMM; at 85 SOL raised in JustSendit mode | RAY |
 | [**StonkFun**](https://stonkfun.xyz/) | Not stated | Solana | Bonding curve, built on Raydium LaunchLab | A launch fee, amount not stated | 1% on the standard curve; 1.30% or 2.25% on launches that pay holders from the trading fee | 0.5% of each trade on a standard launch, sent to your wallet; none on holder-reward launches | Moves to Raydium CPMM | STONK |
-| [**Meteora DBC**](https://www.meteora.ag/) | Not stated | Solana | Bonding curve that partner sites configure † | Optional pool fee, 0.001-100 SOL, set by the partner | Set by the partner, 0.25% minimum; Meteora takes 20% of it | A share the partner sets | Moves to Meteora DAMM v2 at a set amount raised | Not stated |
-| [**clanker**](https://www.clanker.world/) | Not stated | Base, BNB Chain, Monad, Robinhood Chain, X Layer, Arc, Elysium | Own pool from the first block (v5) | Not stated | Buy and sell tax set by the creator, 1-10% each * | The tax, minus clanker's cut * | None | Not stated |
+| [**Meteora DBC**](https://www.meteora.ag/) | Not stated | Solana | Bonding curve that partner sites configure † | Optional pool fee, 0.001-100 SOL, set by the partner | Set by the partner, 0.25% minimum; Meteora takes 20% of it | A share the partner sets | Moves to Meteora DAMM v2 at a set amount raised | MET |
+| [**clanker**](https://www.clanker.world/) | Not stated | Base, BNB Chain, Monad, Robinhood Chain, X Layer, Arc, Elysium, Ink | Own pool from the first block (v5) | No launch fee in v5 (nativeLaunchFee() is 0) | Buy and sell tax set by the creator, 1-10% each * | The tax, minus clanker's cut * | None | Not stated |
 
 ### Legend
 
@@ -49,7 +49,7 @@ We started from the 12 largest protocols by fees earned over 30 days in [DefiLla
 - **Robinhood Chain:** clanker, Flap, Pons.
 - **BNB Chain, Monad and X Layer:** clanker, Flap.
 - **Elysium:** clanker, Montra.
-- **Base:** clanker, Flap. **Arc:** clanker. **Morph:** Flap.
+- **Base:** clanker, Flap. **Arc:** clanker. **Ink:** clanker. **Morph:** Flap.
 
 Launching needs a self-custody wallet on that chain (see the [software wallet comparison](/docs/software-wallets/)). The launch steps are in each launchpad's own guide: [Raydium LaunchLab](https://docs.raydium.io/user-flows/creating-a-launchlab-token), [Montra](https://montramarkets.xyz/docs/launching), [Meteora DBC](https://docs.meteora.ag/core-products/dbc/launch-configurations), and the docs linked under Sources for the rest.
 
@@ -85,6 +85,8 @@ Read December 5, 2026.
 
 **Fact check 2026-12-24** (read that day): [Montra fees](https://montramarkets.xyz/docs/fees); [Raydium token creation](https://docs.raydium.io/user-flows/creating-a-launchlab-token); [StonkFun developers](https://stonkfun.xyz/developers).
 
+**Fact check 2026-12-29** (read that day): [clanker v5 contracts](https://docs.clanker.world/references/core-contracts/v5); [clanker introduction](https://docs.clanker.world/); [clanker deployments](https://docs.clanker.world/references/deployed-contracts); [Meteora DBC migration](https://docs.meteora.ag/core-products/dbc/migration-and-liquidity); [Meteora DBC launch configuration](https://docs.meteora.ag/core-products/dbc/launch-configurations); [Flap protocol economics](https://docs.flap.sh/en/flap/v2/developers/protocol-economics); [Pons v3 fees](https://docs.ponsfamily.com/v3/fees); [Pons terms](https://ponsfamily.com/terms); [pump.fun fees](https://pump.fun/docs/fees); [pump.fun terms](https://pump.fun/docs/terms-and-conditions); [Raydium creation](https://docs.raydium.io/user-flows/creating-a-launchlab-token); [Raydium fee comparison](https://docs.raydium.io/reference/fee-comparison.md); [Raydium LaunchLab overview](https://docs.raydium.io/products/launchlab/overview.md); [StonkFun launch](https://stonkfun.xyz/launch); [StonkFun developers](https://stonkfun.xyz/developers).
+
 **Fact check 2026-12-25** (read that day): [Flap deployed contracts](https://docs.flap.sh/en/flap/v2/developers/deployed-contract-addresses); [Montra trading](https://montramarkets.xyz/docs/trading); [Pons v3 snipe tax](https://pons-labs-llc.mintlify.app/v3/opening-window.md); [pump.fun fees](https://pump.fun/docs/fees); [pump.fun terms](https://pump.fun/docs/terms-and-conditions); [pump.fun Packs Terms](https://pump.fun/docs/packs-terms).
 
 - **Selection:** [DefiLlama Launchpad category](https://defillama.com/protocols/launchpad) (ranked by 30-day fees; no DefiLlama figures are reproduced here).
@@ -97,6 +99,6 @@ Read December 5, 2026.
 - **Raydium LaunchLab:** [what is Raydium](https://docs.raydium.io/introduction/what-is-raydium) (Solana), [overview](https://docs.raydium.io/user-flows/launchlab-overview), [creating a token](https://docs.raydium.io/user-flows/creating-a-launchlab-token), [bonding curve](https://docs.raydium.io/products/launchlab/bonding-curve).
 - **StonkFun:** [developers](https://stonkfun.xyz/developers), [revenue](https://stonkfun.xyz/revenue).
 
-**Last Updated:** December 25, 2026
+**Last Updated:** December 29, 2026
 
 **Related:** See [Software Wallet Comparison](./SOFTWARE_WALLETS.md) for a wallet to launch from, and [Perp DEX Comparison](./PERP_DEXES.md) for trading venues.
