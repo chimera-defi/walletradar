@@ -50,6 +50,10 @@ export function Tooltip({
     setIsClickOpen(false);
   }, []);
 
+  // Set while refocusing the trigger after Escape so that focus does not
+  // reopen the tooltip the Escape handler just closed.
+  const refocusSuppress = useRef(false);
+
   // Track mount state for SSR
   useEffect(() => {
     setIsMounted(true);
@@ -180,7 +184,13 @@ export function Tooltip({
         onClick={handleClick}
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
-        onFocus={() => setIsVisible(true)}
+        onFocus={() => {
+          if (refocusSuppress.current) {
+            refocusSuppress.current = false;
+            return;
+          }
+          setIsVisible(true);
+        }}
         onBlur={(event) => {
           if (isClickOpen) return;
           const nextTarget = event.relatedTarget as Node | null;
@@ -222,7 +232,10 @@ export function Tooltip({
               if (event.key !== 'Escape') return;
               event.preventDefault();
               close();
-              triggerRef.current?.focus();
+              if (document.activeElement !== triggerRef.current) {
+                refocusSuppress.current = true;
+                triggerRef.current?.focus();
+              }
             }}
             onMouseLeave={(event) => {
               if (isClickOpen) return;
