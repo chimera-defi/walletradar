@@ -9,7 +9,7 @@
 | [**Coinbase Commerce**](https://docs.cdp.coinbase.com/coinbase-business/checkout-apis/migrate-from-commerce/overview) | 83 🟢 | Brand Trust | US ✅ CA ✅ EU ✅ UK ✅ TH ✅ APAC ✅ | Low (1%, UNVERIFIED) | None | Great (SDK) | ✅ | Both | ✅ | ⚠️ |
 | [**BitPay**](https://bitpay.com/) | 82 🟢 | Bitcoin Focus | US ✅ CA ✅ EU ✅ UK ✅ APAC ✅ | Medium (2% + 25¢, tiered) | 25¢ | Good (API) | ✅ | Both | ✅ | ✅ |
 | [**CoinGate**](https://coingate.com/) | 80 🟢 | EU Merchants | EU ✅ UK ✅ US ✅ CA ✅ APAC ⚠️ | Low (1%) | None | Good (API) | ✅ | Both | ✅ | ✅ |
-| [**YODL Pay**](https://yodl.me/) | 78 🟢 | Emerging Markets | BR ✅ AR ✅ BO ✅ CO ✅ PE ✅ PH ✅ VN ✅ TH ✅ ID ✅ IN 🔄 | All-in fee routed per payment (processor fee + min fee + FX quote; Yodl protocol fee 0.10% waived) | None | Good (SDK) | ✅ | In-Store | ✅ | ✅ |
+| [**YODL Pay**](https://yodl.me/) | 78 🟢 | Emerging Markets | BR ✅ AR ✅ BO ✅ CO ✅ PE ✅ PH ✅ VN ✅ TH ✅ ID ✅ IN 🔄 | All-in fee routed per payment (processor fee + min fee + FX quote; Yodl protocol fee 0.10% waived) | Varies by processor | Good (SDK) | ✅ | In-Store | ✅ | ✅ |
 | [**Binance Pay**](https://pay.binance.com/) | 77 🟢 | Binance Users | EU ✅ UK ✅ APAC ✅ TH ✅ US ❌ CA ❌ | Zero (P2P); Mini Program merchants 1%; merchant checkout MDR variable per Merchant Agreement | None | Good (API) | ⚠️ | Both | ✅ | ✅ |
 | [**Alchemy Pay**](https://alchemypay.org/) | 75 🟢 | Hybrid Fiat+Crypto | APAC ✅ TH ✅ EU ✅ US ✅ CA ✅ | Variable (configured per merchant; 3% docs example) | Custom | Good (SDK) | ✅ | Both | ✅ | ✅ |
 
