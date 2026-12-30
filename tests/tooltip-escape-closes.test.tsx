@@ -59,4 +59,20 @@ describe('Tooltip Escape', () => {
     await act(async () => { await sleep(20); });
     expect(tooltip()).toBeTruthy();
   });
+
+  it('opens on the next genuine focus if the Escape refocus does not fire a focus event', async () => {
+    const trigger = await mountTrigger();
+    await act(async () => { trigger.dispatchEvent(new MouseEvent('mouseover', { bubbles: true })); });
+    await act(async () => { await sleep(80); });
+    const originalFocus = trigger.focus.bind(trigger);
+    trigger.focus = () => {};
+    await act(async () => { tooltip()!.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); });
+    await act(async () => { await sleep(20); });
+    expect(tooltip()).toBeNull();
+    trigger.focus = originalFocus;
+    (document.activeElement as HTMLElement | null)?.blur();
+    await act(async () => { trigger.focus(); });
+    await act(async () => { await sleep(20); });
+    expect(tooltip()).toBeTruthy();
+  });
 });
