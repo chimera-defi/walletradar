@@ -169,6 +169,11 @@ describe('resolveMarkdownLink', () => {
       expect(result).toEqual({ kind: 'internal', href: '/logo.png' });
     });
 
+    it('keeps a hash fragment on frontend/public/ paths', () => {
+      const result = resolveMarkdownLink('frontend/public/manual.pdf#page=2');
+      expect(result).toEqual({ kind: 'internal', href: '/manual.pdf#page=2' });
+    });
+
     it('appends a hash fragment to an internal doc link', () => {
       const result = resolveMarkdownLink('data/tables/RAMPS.md#section');
       expect(result).toEqual({ kind: 'internal', href: '/docs/ramps#section' });
