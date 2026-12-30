@@ -78,12 +78,12 @@ for (const e of entries) {
     continue;
   }
   if (e.from.includes('#') || e.from.includes('?')) { errors.push(`${tag}: "from" must not contain # or ?`); continue; }
-  if (seen.has(e.from)) { errors.push(`${tag}: duplicate "from" ${e.from}`); continue; }
-  seen.add(e.from);
-  const toPath = e.to.split('#')[0].split('?')[0];
-  if (toPath === e.from) { errors.push(`${tag}: "to" equals "from"`); continue; }
   const fromFile = pagePath(e.from);
   if (!fromFile) { errors.push(`${tag}: "from" ${e.from} resolves outside out/`); continue; }
+  if (seen.has(fromFile)) { errors.push(`${tag}: duplicate "from" ${e.from}`); continue; }
+  seen.add(fromFile);
+  const toPath = e.to.split('#')[0].split('?')[0];
+  if (toPath === e.from) { errors.push(`${tag}: "to" equals "from"`); continue; }
   if (fs.existsSync(fromFile) && !fs.readFileSync(fromFile, 'utf8').includes('data-redirect-stub')) { errors.push(`${tag}: "from" ${e.from} is a real page in out/`); continue; }
   const targetFile = pagePath(toPath);
   if (!targetFile || !fs.existsSync(targetFile)) { errors.push(`${tag}: target ${toPath} does not exist in out/`); continue; }
