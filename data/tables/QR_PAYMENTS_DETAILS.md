@@ -235,7 +235,7 @@ The scoring system evaluates QR payment providers across multiple dimensions:
 ### NOWPayments
 - **Website:** [nowpayments.io](https://nowpayments.io/)
 - 300+ cryptocurrencies supported
-- 1% starting fee (nowpayments.io pricing page, 2026-10-15)
+- 1% starting fee (nowpayments.io pricing page, 2026-12-29)
 - Non-custodial option available
 - No KYC required for basic usage
 - Plugins for major e-commerce platforms

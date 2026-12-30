@@ -55,3 +55,12 @@ Read 2026-12-26:
 ## Re-check 2026-12-25
 
 No table value changed. Holiday sale prices were not applied. Prices confirmed on vendor pages: [ColdCard Mk5](https://coldcard.com/mk5) $219, [ColdCard Q](https://coldcard.com/q) $319, [SafePal S1 and X1](https://www.safepal.com/en/store), [OneKey](https://onekey.so/products/onekey-pro/) list prices, [Ledger](https://shop.ledger.com/products/ledger-nano-s-plus) Nano S+, Nano X, Gen5, Flex and Stax, [KeepKey](https://keepkey.com/store) $59.95, [imKey Pro](https://shop.imkey.im/) $109.99, [ERA Wallet](https://era-wallet.com/products) $226, [Tangem](https://tangem.com/en/pricing/) $59.90, [Arculus](https://www.getarculus.com/products/arculus-cold-storage-wallet.html) $99, [Bitkey](https://bitkey.world/) €230.
+
+## Fact check 2026-12-29 (price and availability cells)
+
+Read 2026-12-29. Scope: 4 hardware products (BitBox02, Bitkey, Keystone 3 Pro, Trezor Safe 5) plus the previously refreshed BitBox02/Bitkey details rows; no scored cell changed.
+
+- **BitBox02:** official store shows $158.00 USD and InStock ([product page](https://shop.bitbox.swiss/en/products/bitbox02-80/), read 2026-12-29). The details quick table still said ~$152; changed to ~$158 to match the main table and footnote.
+- **Bitkey:** official site shows "Buy — $250" ([bitkey.world](https://bitkey.world/), read 2026-12-29). The details price note still said ~€230; changed to ~$250 to match the main table and footnote.
+- **Keystone 3 Pro:** official store shows $149.00 (sale from $199.00) and InStock; main table ~$149 unchanged ([product page](https://shop.keyst.one/products/keystone-3-pro), read 2026-12-29).
+- **Trezor Safe 5:** official page schema.org shows USD 129 list with a current $79 sale price and InStock; main table ~$79 matches the current sale price ([product page](https://trezor.io/trezor-safe-5), read 2026-12-29).
