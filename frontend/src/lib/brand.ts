@@ -107,5 +107,5 @@ export function appendUtm(url: string, medium = 'comparison'): string {
 }
 
 export function brandFaqText(text: string): string {
-  return text.replace(/Wallet Radar/g, brand.displayName);
+  return text.replace(/Wallet Radar/g, () => brand.displayName);
 }
