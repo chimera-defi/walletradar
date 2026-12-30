@@ -47,27 +47,27 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/docs/qr-payments" className="text-muted-foreground hover:text-foreground">
+                <Link href="/docs/qr-payments" className="text-muted-foreground hover:text-sky-400 transition-colors">
                   QR Payments
                 </Link>
               </li>
               <li>
-                <Link href="/docs/perp-dexes" className="text-muted-foreground hover:text-foreground">
+                <Link href="/docs/perp-dexes" className="text-muted-foreground hover:text-sky-400 transition-colors">
                   Perp DEXes
                 </Link>
               </li>
               <li>
-                <Link href="/docs/lending" className="text-muted-foreground hover:text-foreground">
+                <Link href="/docs/lending" className="text-muted-foreground hover:text-sky-400 transition-colors">
                   Lending
                 </Link>
               </li>
               <li>
-                <Link href="/docs/prediction-markets" className="text-muted-foreground hover:text-foreground">
+                <Link href="/docs/prediction-markets" className="text-muted-foreground hover:text-sky-400 transition-colors">
                   Prediction Markets
                 </Link>
               </li>
               <li>
-                <Link href="/docs/launchpads" className="text-muted-foreground hover:text-foreground">
+                <Link href="/docs/launchpads" className="text-muted-foreground hover:text-sky-400 transition-colors">
                   Launchpads
                 </Link>
               </li>
