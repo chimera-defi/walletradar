@@ -220,6 +220,12 @@ describe('resolveFilterState', () => {
     const serialized = serializeFilterState({ ...initialFilterState, region: ['US'] });
     expect(resolveFilterState('cards', serialized, 'software', '').region).toEqual(['US']);
   });
+
+  it('treats an empty or all-default filter param as absent so the shared search still applies', () => {
+    expect(resolveFilterState('cards', '{}', 'cards', 'visa').search).toBe('visa');
+    expect(resolveFilterState('cards', '{"zzz":1}', 'cards', 'visa').search).toBe('visa');
+    expect(resolveFilterState('cards', '{"recommendation":["bogus"]}', 'cards', 'visa').search).toBe('visa');
+  });
 });
 
 describe('US cards preset link', () => {
