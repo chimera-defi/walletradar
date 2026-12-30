@@ -145,7 +145,7 @@ function patchTable(md, venues, day) {
   lines[start] = `| ${nextHeader.join(' | ')} |`;
   if (missing.length) {
     const sep = lines[start + 1];
-    if (sep !== undefined && isSeparatorLine(sep) && splitRow(sep).length === oldHeader.length) {
+    if (sep !== undefined && isSeparatorLine(sep) && sep.includes('-') && splitRow(sep).length === oldHeader.length) {
       lines[start + 1] = `${sep.trimEnd()}${missing.map((name) => '-'.repeat(name.length + 2)).join('|')}|`;
     }
   }
