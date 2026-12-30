@@ -73,6 +73,14 @@ function getBuildCommand() {
   return 'npm run build';
 }
 
+function escapeXml(value) {
+  return String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+}
+
+function escapeJson(value) {
+  return JSON.stringify(String(value)).slice(1, -1);
+}
+
 function patchStaticAssets(outDir, profile) {
   const host = new URL(profile.baseUrl).host;
   const replacements = [
@@ -91,8 +99,11 @@ function patchStaticAssets(outDir, profile) {
     const fullPath = path.join(outDir, relativePath);
     if (!fs.existsSync(fullPath)) continue;
 
+    const escape = relativePath.endsWith('.xml') ? escapeXml : relativePath.endsWith('.json') ? escapeJson : (v) => v;
+    const escaped = replacements.map(([from, to]) => [from, escape(to)]);
+
     const raw = fs.readFileSync(fullPath, 'utf8');
-    const next = replaceAll(raw, replacements);
+    const next = replaceAll(raw, escaped);
     fs.writeFileSync(fullPath, next, 'utf8');
   }
 }

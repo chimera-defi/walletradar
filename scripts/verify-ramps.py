@@ -16,7 +16,7 @@ import socket
 import sys
 import time
 from datetime import date, datetime
-from urllib.parse import urlparse
+from urllib.parse import urlparse, urlsplit, urlunsplit
 from dataclasses import dataclass, asdict
 from pathlib import Path
 from urllib.request import (
@@ -81,6 +81,20 @@ def is_ip_literal(host: str) -> bool:
         return True
     except ValueError:
         return False
+
+
+def redact_url(url: str) -> str:
+    """Drop userinfo so credentials in a table URL never reach fetch, the proxy or the artifact."""
+    parts = urlsplit(url)
+    if not parts.username and not parts.password:
+        return url
+    host = parts.hostname or ""
+    if ":" in host:
+        host = f"[{host}]"
+    netloc = host
+    if parts.port is not None:
+        netloc = f"{netloc}:{parts.port}"
+    return urlunsplit((parts.scheme, netloc, parts.path, parts.query, parts.fragment))
 
 
 def is_local_hostname(host: str) -> bool:
@@ -326,7 +340,7 @@ def parse_ramps_table(md_text: str) -> list[tuple[str, str]]:
             url_match = re.search(r"\((https?://[^)]+)\)", provider_cell)
             if not url_match:
                 continue
-            url = url_match.group(1)
+            url = redact_url(url_match.group(1))
             rows.append((name, url))
     return rows
 
@@ -387,8 +401,21 @@ def main() -> int:
                 notes.append("head_ok_only")
             else:
                 direct_err = head_err or direct_err
-        proxy_url = f"https://r.jina.ai/http://{url.replace('https://', '').replace('http://', '')}"
-        proxy_ok, proxy_len, proxy_err, proxy_text = fetch_url(proxy_url)
+        inner = urlsplit(url)
+        inner_host = inner.hostname or ""
+        inner_unsafe = (
+            inner.scheme not in ("http", "https")
+            or is_local_hostname(inner_host)
+            or (is_ip_literal(inner_host) and not is_public_ip(inner_host))
+            or inner.username
+            or inner.password
+        )
+        if inner_unsafe:
+            proxy_ok, proxy_len, proxy_err, proxy_text = False, 0, "skipped: inner URL is not a public http(s) host", ""
+            notes.append("proxy_skipped")
+        else:
+            proxy_url = f"https://r.jina.ai/http://{url.replace('https://', '').replace('http://', '')}"
+            proxy_ok, proxy_len, proxy_err, proxy_text = fetch_url(proxy_url)
         notes.extend(detect_notes(proxy_text, allow_not_found=False))
         results.append(
             CheckResult(
@@ -415,6 +442,7 @@ def main() -> int:
     out_txt = ARTIFACTS / "ramps-url-checks.txt"
 
     out_json.write_text(json.dumps([asdict(r) for r in results], indent=2))
+    out_json.chmod(0o600)
 
     lines = ["RAMPS URL Verification", "=" * 28, ""]
     for r in results:
@@ -423,6 +451,7 @@ def main() -> int:
         notes = ", ".join(r.notes) if r.notes else "-"
         lines.append(f"- {r.name}: direct={status} proxy={proxy} notes={notes} mica={r.mica_status}")
     out_txt.write_text("\n".join(lines) + "\n")
+    out_txt.chmod(0o600)
 
     print(out_json)
     print(out_txt)
