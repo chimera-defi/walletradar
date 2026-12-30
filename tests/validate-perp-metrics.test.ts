@@ -33,6 +33,11 @@ describe('validate_perp_metrics', () => {
     expect(v.validateMetric(rec({ independent: ind(30e6, true) }), 'volume_24h', NOW).state).toBe('CONFLICTING');
     expect(v.validateMetric(rec({ independent: ind(95e6, true) }), 'volume_24h', NOW).state).toBe('VERIFIED');
   });
+  it('fails >100% divergence when the independent value is far above the primary too', () => {
+    const ind = (value: number) => ({ volume_24h: { value, observed_at: '2026-12-06T05:50:00Z', source: 'i', timestamp_matched: true } });
+    expect(v.validateMetric(rec({ independent: ind(400e6) }), 'volume_24h', NOW).state).toBe('CONFLICTING');
+    expect(v.validateMetric(rec({ independent: ind(7.2e9) }), 'volume_24h', NOW).issues.join()).toMatch(/FAIL diverges \d+% from i/);
+  });
   it('requires time precision to confirm or contradict an intraday quote', () => {
     const state = (primary: string, other: string, value = 95e6) => v.validateMetric(rec({
       volume_24h: vol(100e6, primary),

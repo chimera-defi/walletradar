@@ -16,7 +16,7 @@ const { parseTable, stripMarkdown } = require('../frontend/src/lib/table-parse.j
 const T = {
   staleHours: 24, skewMinutes: 60, jump: 5,
   ratioWarn: 20, ratioFail: 50, // 24h volume / open interest
-  divWarn: 0.25, divFail: 1.0, // cross-source, relative to the independent value
+  divWarn: 0.25, divFail: 1.0, // cross-source, relative to the smaller value
   clockMs: 5 * 60000, // tolerated clock skew for observations dated after now
   sumWarn: 0.05, sumFail: 0.2, // aggregate vs sum of constituents
 };
@@ -55,6 +55,9 @@ function skewMinutes(a, b) {
   return gapMs / 60000;
 }
 const rel = (v, ref) => (ref === 0 ? (v === 0 ? 0 : Infinity) : Math.abs(v - ref) / ref);
+/** Cross-source divergence relative to the smaller value, so an under-claim diverges like an over-claim.
+ * A zero primary against a nonzero independent stays at 100% (percent below the independent value). */
+const divergence = (v, ref) => (v === 0 ? (ref === 0 ? 0 : 1) : Math.abs(v - ref) / Math.min(v, ref));
 const finiteNonNegative = (v) => typeof v === 'number' && Number.isFinite(v) && v >= 0;
 const text = (s) => typeof s === 'string' && s.trim().length > 0;
 
@@ -107,7 +110,7 @@ function validateMetric(rec, key, now, { previous } = {}) {
   const ind = rec.independent && rec.independent[key];
   // One eligible independent comparator gates both confirmation and hard divergence.
   const comparator = independentComparator(m, ind, now);
-  const confirmed = !!(comparator && comparator.eligible && rel(m.value, comparator.value) <= T.divWarn);
+  const confirmed = !!(comparator && comparator.eligible && divergence(m.value, comparator.value) <= T.divWarn);
   const at = span(m.observed_at);
   if (!at) fail('UNCONFIRMED', `observed_at "${m.observed_at}" is not a date`);
   else if (at[0] - now > T.clockMs) fail('UNCONFIRMED', `observed_at "${m.observed_at}" is in the future`);
@@ -133,7 +136,7 @@ function validateMetric(rec, key, now, { previous } = {}) {
       if (!finiteNonNegative(ind.value)) warn('independent value is missing or not a finite non-negative number');
       else warn(`independent comparator ignored: ${comparator.reason}`);
     } else {
-      const d = rel(m.value, comparator.value);
+      const d = divergence(m.value, comparator.value);
       if (d > T.divFail) fail('CONFLICTING', `diverges ${(d * 100).toFixed(0)}% from ${comparator.source}`);
       else if (d > T.divWarn) warn(`diverges ${(d * 100).toFixed(0)}% from ${comparator.source}`);
     }
