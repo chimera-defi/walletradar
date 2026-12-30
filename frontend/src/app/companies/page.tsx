@@ -4,6 +4,7 @@ import { ArrowRight, Shield } from 'lucide-react';
 import { getHardwareWalletCompanies } from '@/lib/wallet-data';
 import { brand, withBrand } from '@/lib/brand';
 import { generateBreadcrumbSchema, generateItemListSchema, serializeJsonLd } from '@/lib/seo';
+import { Breadcrumbs } from '@/components/Breadcrumbs';
 
 export const metadata: Metadata = {
   title: 'Hardware Wallet Companies',
@@ -54,6 +55,7 @@ export default function CompaniesPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(itemListSchema) }}
       />
+      <Breadcrumbs items={[{ label: 'Hardware Wallet Companies', href: '/companies' }]} />
       <div className="mb-8">
         <h1 className="text-3xl font-bold mb-2">Hardware Wallet Companies</h1>
         <p className="text-muted-foreground">
