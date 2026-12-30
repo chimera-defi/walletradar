@@ -293,7 +293,7 @@ No 2026 vulnerability reports were found for OneKey or Jade; this is an absence 
 - BitBox02 Nova: Bluetooth ([firmware changelog](https://github.com/BitBoxSwiss/bitbox02-firmware/blob/master/CHANGELOG.md)); Optiga Trust M secure element (secondary source: [getbitcoin.guide](https://getbitcoin.guide/articles/bitbox02-review/)).
 - Specter DIY: STM32F469I-DISCO board ([shopping list](https://github.com/cryptoadvance/specter-diy/blob/master/docs/shopping.md)).
 - Ledger Nano S: end of life June 2022 ([Ledger policy](https://shop.ledger.com/pages/ledger-os-and-device-apps-policy)).
-- Prices: Arculus $99 ([product page](https://www.getarculus.com/products/arculus-cold-storage-wallet.html)); Tangem 2-card set $59.90 ([pricing](https://tangem.com/en/pricing/)); Bitkey ~€230 ([site](https://bitkey.world/)); ERA Wallet $226 ([products](https://era-wallet.com/products)); KeepKey ~$60 ([store](https://keepkey.com/store)); imKey Pro $109.99 ([shop](https://shop.imkey.im/)); SafePal S1 and X1 ([store](https://www.safepal.com/en/store)); Ledger Nano S+, Nano X, Gen5, Flex and Stax ([Ledger shop](https://shop.ledger.com/products/ledger-nano-s-plus)).
+- Prices: Arculus $99 ([product page](https://www.getarculus.com/products/arculus-cold-storage-wallet.html)); Tangem 2-card set $59.90 ([pricing](https://tangem.com/en/pricing/)); Bitkey ~$250 ([site](https://bitkey.world/)); ERA Wallet $226 ([products](https://era-wallet.com/products)); KeepKey ~$60 ([store](https://keepkey.com/store)); imKey Pro $109.99 ([shop](https://shop.imkey.im/)); SafePal S1 and X1 ([store](https://www.safepal.com/en/store)); Ledger Nano S+, Nano X, Gen5, Flex and Stax ([Ledger shop](https://shop.ledger.com/products/ledger-nano-s-plus)).
 
 ---
 
