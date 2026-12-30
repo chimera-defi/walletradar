@@ -96,6 +96,16 @@ describe('build-redirects path handling', () => {
     expect(fs.existsSync(path.join(frontend, 'out', 'amplify-redirects.json'))).toBe(false);
   });
 
+  it('refuses duplicate from paths that resolve to the same stub', () => {
+    const { result, frontend } = runRedirects([
+      { from: '/old/', to: '/victim/' },
+      { from: '/old//', to: '/evil.example/' },
+    ]);
+    expect(result.status).not.toBe(0);
+    expect(result.stderr).toMatch(/duplicate "from"/);
+    expect(fs.existsSync(path.join(frontend, 'out', 'old', 'index.html'))).toBe(false);
+  });
+
   it('still builds a normal stub and Amplify rule', () => {
     const { result, frontend } = runRedirects([{ from: '/old/', to: '/victim/#details' }]);
     expect(result.status).toBe(0);
