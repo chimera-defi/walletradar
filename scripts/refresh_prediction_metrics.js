@@ -9,7 +9,7 @@
  */
 const fs = require('node:fs');
 const path = require('node:path');
-const { splitRow } = require('../frontend/src/lib/table-parse.js');
+const { splitRow, isSeparatorLine } = require('../frontend/src/lib/table-parse.js');
 
 const ROOT = path.join(__dirname, '..');
 const MD = path.join(ROOT, 'data/tables/PREDICTION_MARKETS.md');
@@ -144,7 +144,10 @@ function patchTable(md, venues, day) {
   const nextHeader = [...oldHeader, ...missing];
   lines[start] = `| ${nextHeader.join(' | ')} |`;
   if (missing.length) {
-    lines[start + 1] = `${lines[start + 1].trimEnd()}${missing.map((name) => '-'.repeat(name.length + 2)).join('|')}|`;
+    const sep = lines[start + 1];
+    if (sep !== undefined && isSeparatorLine(sep) && splitRow(sep).length === oldHeader.length) {
+      lines[start + 1] = `${sep.trimEnd()}${missing.map((name) => '-'.repeat(name.length + 2)).join('|')}|`;
+    }
   }
 
   const updatedRows = [];
