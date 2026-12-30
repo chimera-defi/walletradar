@@ -184,10 +184,33 @@ export function parseFilterState(value: string | null): FilterState | null {
       }
     });
 
-    return normalizeFilterState(next as unknown as FilterState);
+    const normalized = normalizeFilterState(next as unknown as FilterState);
+    return carriesAnyFilter(normalized) ? normalized : null;
   } catch {
     return null;
   }
+}
+
+function carriesAnyFilter(state: FilterState): boolean {
+  const base = initialFilterState;
+  const keys = Object.keys(base) as (keyof FilterState)[];
+  for (const key of keys) {
+    const a = state[key];
+    const b = base[key];
+    if (Array.isArray(b) || Array.isArray(a)) {
+      if (
+        !Array.isArray(a) ||
+        !Array.isArray(b) ||
+        a.length !== b.length ||
+        a.some((item, index) => item !== b[index])
+      ) {
+        return true;
+      }
+      continue;
+    }
+    if (a !== b) return true;
+  }
+  return false;
 }
 
 export function serializeSortState(sort: SortState, tab: ExploreTab) {
