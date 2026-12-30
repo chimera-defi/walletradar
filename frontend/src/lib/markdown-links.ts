@@ -111,7 +111,7 @@ export function resolveMarkdownLink(href: string, anchors?: Map<string, string>)
     // The prefix can hide protocol-relative syntax (frontend/public//host); judge the rewritten path.
     const rewrittenOffsite = offsiteUrl(rewritten);
     if (rewrittenOffsite) return { kind: 'external', href: rewrittenOffsite };
-    return { kind: 'internal', href: rewritten };
+    return { kind: 'internal', href: `${rewritten}${suffix}` };
   }
 
   const articleMatch = pathPart.match(/^articles\/([^/]+)\.md$/i);
