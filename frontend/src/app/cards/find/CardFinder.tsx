@@ -104,6 +104,10 @@ export function CardFinder({ cards }: { cards: CryptoCard[] }) {
                 Math.max(CARD_FINDER_LIMITS.monthlySpend.min, Number(nextText) || 0),
               );
               writeQuery({ region, monthlySpend: nextSpend, foreignSharePct });
+              const rawSpend = Number(nextText);
+              if (Number.isFinite(rawSpend) && (rawSpend < CARD_FINDER_LIMITS.monthlySpend.min || rawSpend > CARD_FINDER_LIMITS.monthlySpend.max)) {
+                setSpendText(String(nextSpend));
+              }
             }}
             className="w-40 rounded-md border border-border bg-background px-3 py-2 text-foreground"
           />
@@ -124,6 +128,10 @@ export function CardFinder({ cards }: { cards: CryptoCard[] }) {
                 Math.max(CARD_FINDER_LIMITS.foreignSharePct.min, Number(nextText) || 0),
               );
               writeQuery({ region, monthlySpend, foreignSharePct: nextForeign });
+              const rawForeign = Number(nextText);
+              if (Number.isFinite(rawForeign) && (rawForeign < CARD_FINDER_LIMITS.foreignSharePct.min || rawForeign > CARD_FINDER_LIMITS.foreignSharePct.max)) {
+                setForeignText(String(nextForeign));
+              }
             }}
             className="w-40 rounded-md border border-border bg-background px-3 py-2 text-foreground"
           />
