@@ -2,8 +2,10 @@ import { getCardPairs } from './card-comparisons';
 import { getAllWalletData } from './wallet-data';
 import { getAllDocuments, getGlossaryDocument } from './markdown';
 import { getAllArticles } from './articles';
-import { brandFaqText } from './brand';
+import { brand } from './brand';
 import type { SearchItem } from './search-data';
+
+const brandedFaq = (text: string): string => text.replace(/Wallet Radar/g, () => brand.displayName);
 
 // FAQ data for search (duplicated from FAQ component to avoid client/server issues)
 const faqItems = [
@@ -43,13 +45,13 @@ const faqItems = [
     category: 'security',
   },
   {
-    question: brandFaqText('What is Wallet Radar?'),
-    answer: brandFaqText('Wallet Radar compares crypto wallets for developers. Scores use GitHub activity, security audits and developer experience metrics.'),
+    question: brandedFaq('What is Wallet Radar?'),
+    answer: brandedFaq('Wallet Radar compares crypto wallets for developers. Scores use GitHub activity, security audits and developer experience metrics.'),
     category: 'comparison',
   },
   {
-    question: brandFaqText('Why does Wallet Radar say "Educational Research & Data Only"?'),
-    answer: brandFaqText('Wallet Radar is a research site, not a broker or wallet provider. It does not run login pages, wallet connections or transaction signing. The data comes from public sources. Verify it yourself.'),
+    question: brandedFaq('Why does Wallet Radar say "Educational Research & Data Only"?'),
+    answer: brandedFaq('Wallet Radar is a research site, not a broker or wallet provider. It does not run login pages, wallet connections or transaction signing. The data comes from public sources. Verify it yourself.'),
     category: 'comparison',
   },
   {
