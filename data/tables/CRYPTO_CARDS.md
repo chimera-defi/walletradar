@@ -173,7 +173,7 @@ The `Custody` column marks self-custody cards 🔐 Self. Each card's issuer, key
 
 ### What is the best crypto card for the US?
 
-For eligible US users, **EtherFi Cash** is an option subject to state limits. **Wayex (USD)** lists the US as eligible; it is separate from the Australian Wayex program. If you accept custody on a centralized platform, **Fold**, **Gemini** and **Coinbase Card** are options. Choose by whether you want Bitcoin rewards, credit-building or exchange convenience.
+For eligible US users, **Ethena Pay** (86, 31 states) and **Wirex Card** (86) lead the US-available cards; **EtherFi Cash** is an option subject to state limits. **Wayex (USD)** lists the US as eligible; it is separate from the Australian Wayex program. If you accept custody on a centralized platform, **Fold**, **Gemini**, **Coinbase One** and **Coinbase Card** are options. Choose by whether you want Bitcoin rewards, credit-building or exchange convenience.
 
 ### What is the best crypto card for business/corporate use?
 
