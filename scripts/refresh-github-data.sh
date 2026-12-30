@@ -90,12 +90,22 @@ for row in "${TABLE_REPO_ROWS[@]}"; do
     REPOS+=("$repo")
 done
 
+SAFE_REPOS=(); SAFE_NAMES=()
+for i in "${!REPOS[@]}"; do
+    if repo_safe "${REPOS[$i]}"; then
+        SAFE_REPOS+=("${REPOS[$i]}"); SAFE_NAMES+=("${WALLET_NAMES[$i]}")
+    else
+        echo "Warning: skipping unsafe repository ${REPOS[$i]}" >&2
+    fi
+done
+REPOS=("${SAFE_REPOS[@]}"); WALLET_NAMES=("${SAFE_NAMES[@]}")
+
 # Optional: REPO_FILTER="owner/a,owner/b" restricts the run to those repos (dry runs).
 if [ -n "${REPO_FILTER:-}" ]; then
     FILTERED_REPOS=(); FILTERED_NAMES=()
     for i in "${!REPOS[@]}"; do
         case ",$REPO_FILTER," in
-            *",${REPOS[$i]},"*) FILTERED_REPOS+=("${REPOS[$i]}"); FILTERED_NAMES+=("${WALLET_NAMES[$i]}") ;;
+            *","${REPOS[$i]}","*) FILTERED_REPOS+=("${REPOS[$i]}"); FILTERED_NAMES+=("${WALLET_NAMES[$i]}") ;;
         esac
     done
     REPOS=("${FILTERED_REPOS[@]}"); WALLET_NAMES=("${FILTERED_NAMES[@]}")
