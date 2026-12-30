@@ -35,6 +35,12 @@ describe('shouldSkip', () => {
     expect(shouldSkip('http://[fec0::1]/x')).toBe(true);
     expect(shouldSkip('https://rabby.io')).toBe(false);
   });
+
+  it('skips local-use NAT64 and ORCHIDv2 IPv6 hosts', () => {
+    expect(shouldSkip('http://[64:ff9b:1::a00:1]/x')).toBe(true);
+    expect(shouldSkip('http://[2001:20::1]/x')).toBe(true);
+    expect(shouldSkip('https://rabby.io')).toBe(false);
+  });
 });
 
 describe('classify', () => {

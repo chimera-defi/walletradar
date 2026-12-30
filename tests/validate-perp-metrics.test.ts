@@ -33,6 +33,11 @@ describe('validate_perp_metrics', () => {
     expect(v.validateMetric(rec({ independent: ind(30e6, true) }), 'volume_24h', NOW).state).toBe('CONFLICTING');
     expect(v.validateMetric(rec({ independent: ind(95e6, true) }), 'volume_24h', NOW).state).toBe('VERIFIED');
   });
+  it('fails >100% divergence when the independent value is far above the primary too', () => {
+    const ind = (value: number) => ({ volume_24h: { value, observed_at: '2026-12-06T05:50:00Z', source: 'i', timestamp_matched: true } });
+    expect(v.validateMetric(rec({ independent: ind(400e6) }), 'volume_24h', NOW).state).toBe('CONFLICTING');
+    expect(v.validateMetric(rec({ independent: ind(7.2e9) }), 'volume_24h', NOW).issues.join()).toMatch(/FAIL diverges \d+% from i/);
+  });
   it('requires time precision to confirm or contradict an intraday quote', () => {
     const state = (primary: string, other: string, value = 95e6) => v.validateMetric(rec({
       volume_24h: vol(100e6, primary),
@@ -307,8 +312,15 @@ describe('validate_perp_metrics', () => {
     expect(r.issues).toEqual([]);
     const disagree = { ...independent, open_interest: { ...independent.open_interest, value: 1 } };
     const d = v.validateMetric(rec({ open_interest: oi(0), independent: disagree }), 'open_interest', NOW);
-    expect(d.state).toBe('ESTIMATED');
-    expect(d.issues.join()).toMatch(/WARN diverges 100%/);
+    expect(d.state).toBe('CONFLICTING');
+    expect(d.issues.join()).toMatch(/FAIL diverges Infinity% from i/);
+  });
+  it('fails a zero primary against a nonzero independent, not just a warning', () => {
+    const ind = (value: number) => ({ volume_24h: { value, observed_at: '2026-12-06T05:50:00Z', source: 'i', timestamp_matched: true } });
+    const r = v.validateMetric(rec({ volume_24h: vol(0), independent: ind(5) }), 'volume_24h', NOW);
+    expect(r.state).toBe('CONFLICTING');
+    expect(r.issues.join()).toMatch(/FAIL diverges Infinity% from i/);
+    expect(v.validateMetric(rec({ volume_24h: vol(0.5), independent: ind(5) }), 'volume_24h', NOW).state).toBe('CONFLICTING');
   });
   it('requires strict booleans for aggregate_only and timestamp_matched flags', () => {
     const zeroMarkets = rec({ market_count: 0, aggregate_only: 'false' });
