@@ -14,7 +14,7 @@
 | 2 | **Wirex Card** | 86 | Wirex One card; tiered USD cashback | 🟢 |
 | 3 | **OKX Card** | 84 | OKX Pay EU users; higher rates need VIP tiers and USDG-funded spend | 🟢 |
 | 4 | **Bleap** | 83 | MPC self-custodial wallet, Mastercard (custody labelled CeFi: issuing bank and card funding path not stated); rates above 1% apply to listed categories only | 🟢 |
-| 5 | **Hyperbeat Pay** | 82 | Self-custodial HyperEVM wallet; Visa; Cash Mode (debit) or Credit Mode against crypto collateral | 🟢 |
+| 5 | **Oobit** | 83 | Apple/Google Pay crypto spend; top 10% rate needs OOB, with spend caps | 🟢 |
 <!-- GENERATED_CARDS_SNAPSHOT_END -->
 
 **Last Updated:** 2026-12-29. Custody: KAST, 1inch, Jupiter, CryptoSpend/Wayex, CoinJar, Spendly, Bitget Wallet Card, Nummus Wallet Card, SafePal Card and Xapo Bank Card are CeFi/card-platform; OKX Card and Coinbase One Card are Exch (OKX Pay holds the balance; Coinbase One rewards and assets on Coinbase).
@@ -844,7 +844,7 @@ Eligible EUR users can migrate to Rebind. Picnic is the Brazil migration route, 
 **Status:** ⚠️ Active; US signups temporarily paused (UK remains available)
 
 **Overview:**
-The MetaMask Card is a self-custodial Mastercard debit card developed by MetaMask in partnership with Baanx and Mastercard. Users spend cryptocurrency directly from their MetaMask wallet, without pre-loading funds or using custodial wallets.
+The MetaMask Card is a self-custodial Mastercard debit card developed by MetaMask. Users spend cryptocurrency directly from their MetaMask wallet, without pre-loading funds or using custodial wallets (provider Crypto Life, issuer Monavate per the card FAQ).
 
 **Business Support:** ❌ Personal only
 
@@ -854,7 +854,7 @@ The MetaMask Card is a self-custodial Mastercard debit card developed by MetaMas
 - **Apple Pay & Google Pay support:** Contactless payments
 - **Virtual card:** free; Metal card closed to new orders (existing cards work until they expire)
 - **Global acceptance:** 150M+ Mastercard merchants worldwide
-- **Multiple stablecoins:** mUSD, amUSD, wETH, EURe, GBPe, USDC, aUSDC, aBasUSDC, USDT
+- **Multiple tokens:** mUSD, wETH, EURe, GBPe, USDC, USDT (card page, read 2026-12-29)
 
 **Rewards Structure:**
 - 1% mUSD back on virtual card purchases, auto-deposited as mUSD to your Money Account
@@ -868,7 +868,7 @@ The MetaMask Card is a self-custodial Mastercard debit card developed by MetaMas
 **Requirements:**
 - MetaMask wallet
 - KYC verification
-- Available regions: most of the EU/EEA, UK, Switzerland, Canada, select LATAM, Japan, New Zealand, Thailand, Vietnam, Bahrain and Oman; US signups temporarily paused
+- Available regions: Andorra, Argentina, Austria, Belgium, Brazil, Bulgaria, Canada, Chile, Colombia, Costa Rica, Croatia, Cyprus, Denmark, Dominican Republic, El Salvador, Finland, France, Germany, Gibraltar, Greece, Guatemala, Guernsey, Hungary, Iceland, Ireland, Isle of Man, Italy, Japan, Jersey, Liechtenstein, Luxembourg, Malta, Mexico, Monaco, Netherlands, New Zealand, Norway, Panama, Poland, Portugal, Romania, Slovakia, Slovenia, Spain, Sweden, Switzerland, Thailand, United Kingdom, Uruguay, Vietnam; US signups temporarily closed (card page FAQ, read 2026-12-29)
 
 **Best For:**
 - MetaMask users wanting self-custodial spending
@@ -1014,7 +1014,7 @@ Kast is a stablecoin banking platform. Its Visa debit cards let users spend USDT
 
 **Fees:**
 - Annual Fee: $0 (Standard) to $10,000/year (Private)
-- Foreign Transaction Fee: 0.5-1.75% on non-USD transactions (can vary) ([KAST fees](https://www.kast.xyz/blog/learn/what-are-zero-fees-in-crypto-every-kast-fee-explained), read 2026-12-29)
+- Foreign Transaction Fee: 2% (on non-USD transactions)
 - Standard Physical Card: Free (pay shipping $40)
 - ATM Withdrawal: $3 + 2% (USD), additional 2% FX fee (non-USD)
 - Small transaction fee: $0.25 per transaction under $20
@@ -1045,7 +1045,7 @@ Kast is a stablecoin banking platform. Its Visa debit cards let users spend USDT
 
 **Website:** [thorwallet.org/cards](https://thorwallet.org/cards)
 
-**Status:** ✅ Active (Basic; Premium coming soon). Available to residents of 175+ countries; exclusions include Bulgaria, China, India, Kenya, Nigeria, Russia and Vietnam ([ThorWallet](https://thorwallet.org/cards), read 2026-12-24).
+**Status:** ✅ Active (Basic; Premium coming soon). Available to residents of 175+ countries; exclusions include Bulgaria, China, India, Kenya, Nigeria, Russia and Vietnam ([ThorWallet](https://thorwallet.org/cards), read 2026-12-29).
 
 **Overview:**
 ThorWallet offers Mastercard debit cards that spend directly from your non-custodial DeFi wallet, with Swiss IBAN access. The [Basic virtual card](https://thorwallet.org/cards) has no top-up fee for USDC on Ethereum.
@@ -1099,17 +1099,17 @@ ThorWallet offers Mastercard debit cards that spend directly from your non-custo
 
 ### Amp Pay Black Card
 
-**Website:** [getamppay.com/amp-black-card](https://www.getamppay.com/amp-black-card) (read 2026-12-25)
+**Website:** [getamppay.com/amp-black-card](https://www.getamppay.com/amp-black-card) (read 2026-12-29)
 
 **Status:** ✅ Offered (virtual card free, physical card available)
 
 **Overview:**
-Amp Pay is a self-custodial Solana wallet with a Visa card.
+Amp Pay is a self-custodial Solana wallet with a Visa secured credit card (US terms: credit card account, set credit limit; issuer Third National).
 
 **Business Support:** ❌ Personal only
 
 **Rewards Structure:**
-- Cashback: TBD; the product page says "up to 4% cash back" but has no current rate table
+- Cashback: up to 4% on qualifying spend per the card page Card Details table (read 2026-12-29); no current rate table beyond expired promotions
 - The only rate terms read are the expired [March 2026 promotion](https://www.getamppay.com/card-promotion-tos): premium physical card required, 4% on the first $250, then 1%
 
 **Fees:**
@@ -1130,7 +1130,7 @@ Amp Pay is a self-custodial Solana wallet with a Visa card.
 
 **Website:** [payy.network](https://payy.network) or [docs.payy.network](https://docs.payy.network)
 
-**Status:** ⚠️ Verify (launched August 2025 by Polybase Labs)
+**Status:** ✅ Active (virtual card issued instantly after identity verification; card classification secured credit card, docs.payy.network, read 2026-12-29)
 
 **Overview:**
 Payy Card is the first non-custodial, privacy-preserving stablecoin Visa card. Built by a former Apple engineer, it uses zero-knowledge proofs so that spending does not reveal transaction data on public blockchains.
@@ -1145,12 +1145,12 @@ Payy Card is the first non-custodial, privacy-preserving stablecoin Visa card. B
 - **Non-custodial architecture:** You control your USDC
 
 **Rewards Structure:**
-- No cashback currently
+- No cashback or card rewards currently (Payy Rewards app points have no monetary value)
 - Focus on privacy rather than rewards
 
 **Fees:**
 - Annual Fee: $0
-- Foreign Transaction Fee: 0%
+- Foreign Transaction Fee: 0% (Payy charges no fees; Visa/bank FX applies on non-USD purchases, docs read 2026-12-29)
 - Standard Visa fees may apply
 
 **Requirements:**
@@ -1178,10 +1178,10 @@ Payy Card is the first non-custodial, privacy-preserving stablecoin Visa card. B
 
 **Website:** [tuyo.com/card](https://tuyo.com/card)
 
-**Status:** ✅ Active (41 countries, 1.5% instant cashback)
+**Status:** ✅ Active (1.5% instant cashback; dollar-balance Visa card, read 2026-12-29)
 
 **Overview:**
-Tuyo Card is a self-custodial Visa prepaid card for spending USDC on the Base blockchain. It pays 1.5% cashback, credited instantly.
+Tuyo Card is a self-custodial Visa prepaid card that spends your eligible dollar balance. It pays 1.5% cashback, credited instantly.
 
 **Business Support:** ❌ Personal only
 
@@ -1189,18 +1189,18 @@ Tuyo Card is a self-custodial Visa prepaid card for spending USDC on the Base bl
 - **Self-custodial:** Full control of USDC on Base
 - **Visa prepaid card:** Virtual available now, physical coming soon
 - **Apple Pay & Google Pay support:** Mobile wallet integration
-- **41 countries:** US, Spain, EU, LATAM (NOT Australia or the UK)
+- **41 countries:** US, Spain, EU, LATAM (NOT Australia or the UK; UK excluded per site footer, read 2026-12-29)
 - **Cashback:** 1.5% on every eligible purchase
 
 **Rewards Structure:**
-- 1.5% cashback on every eligible purchase, credited instantly (refunds and declined payments do not earn; euro purchases earn 1.5% of the dollars charged) ([Tuyo](https://tuyo.com/card), read 2026-12-27)
+- 1.5% cashback on every eligible purchase, credited instantly (refunds and declined payments do not earn; euro purchases earn 1.5% of the dollars charged) ([Tuyo](https://tuyo.com/card), read 2026-12-29)
 
 **Fees:**
 - Issuance Fee: $0
 - Monthly / yearly Fee: $0
 - USD transactions within the US: 0% fee
-- FX and purchases outside the US: 1% FX (non-USD) + 1% outside the US, up to 2% total ([Tuyo](https://tuyo.com/card), read 2026-12-27).
-- Daily spending limit: up to $50,000/day to start, rising to $100,000 then $200,000 as spending grows ([Tuyo](https://tuyo.com/card), read 2026-12-27).
+- FX and purchases outside the US: 1% FX (non-USD) + 1% outside the US, up to 2% total ([Tuyo](https://tuyo.com/card), read 2026-12-29).
+- Daily spending limit: up to $50,000/day to start, rising to $100,000 then $200,000 as spending grows ([Tuyo](https://tuyo.com/card), read 2026-12-29).
 
 **Requirements:**
 - Tuyo account
@@ -1228,7 +1228,7 @@ Tuyo Card is a self-custodial Visa prepaid card for spending USDC on the Base bl
 
 **Website:** [fusewallet.com](https://fusewallet.com)
 
-**Status:** ✅ Active (virtual Visa prepaid; available in the US excluding NY and AK plus 17 listed countries; issuer support page read 2026-12-29)
+**Status:** ✅ Active (Lead Bank prepaid Visa, Bridge program manager; cardholder agreement read 2026-12-29)
 
 **Overview:**
 Fuse Pay is a virtual Visa prepaid card built into the Fuse Solana smart wallet. It spends stablecoins directly from your wallet. It partners with Bridge for payment processing.
@@ -1253,7 +1253,7 @@ Fuse Pay is a virtual Visa prepaid card built into the Fuse Solana smart wallet.
 
 **Requirements:**
 - Fuse wallet (iOS)
-- Residency in a supported country. Fuse says it is available in over 18 countries ([Fuse Wallet](https://fusewallet.com/), read 2026-12-05).
+- Residency in a supported country. Fuse lists 18 countries on its card support page: US (excl. NY, AK), Argentina, Bolivia, Brazil, Colombia, Costa Rica, Dominican Republic, Ecuador, El Salvador, Ghana, Guatemala, Honduras, Mexico, Panama, Nigeria, Paraguay, Peru, Uruguay ([Fuse Card support page](https://fusewallet.com/support/fuse-visa-card), read 2026-12-29).
 - KYC verification
 - Stablecoin holdings
 
@@ -1270,7 +1270,7 @@ Fuse Pay is a virtual Visa prepaid card built into the Fuse Solana smart wallet.
 
 **Custody Model:** 🔐 Self-custody (2-of-3 multisig)
 
-**Score: 73**
+**Score: 66**
 
 ---
 
@@ -1431,13 +1431,13 @@ Kontigo was a USDC-focused neobank that offered stablecoin cards with Bitcoin ca
 **Overview:**
 Mastercard debit card on an MPC wallet. Issuer entity: Bleap SIA (Latvia), MiCA CASP licence No. 27-55/2026/14 from Latvijas Banka; parent Bleap Ltd (UK). The page does not name the card-issuing bank.
 
-**Rewards (USDC):** 20% on streaming, gaming and AI subscriptions; 3% on rides and food delivery; 2% at restaurants and supermarkets; 1% on everything else.
+**Rewards (USDC):** 20% on streaming, gaming and AI subscriptions; 3% on rides and food delivery; 1% at restaurants and supermarkets; 1% on everything else (per-category monthly spend limits; withdrawal needs €200 of everyday card spend in the last 30 days).
 
-**Fees:** card issuance free; no monthly or annual fee; no markup on crypto-to-fiat conversion; no FX fee on non-EUR payments; ATM free up to EUR 400 per month.
+**Fees:** card issuance free; no monthly or annual fee; no markup on crypto-to-fiat conversion; 0% FX fees and no foreign transaction fees on payments in any currency; ATM free up to EUR 400 across 3 withdrawals every 30 days with the physical card.
 
 **Custody Model:** Page says wallets are self-custodial MPC ("No single party, including Bleap, ever holds your complete key"). The table labels the spend path 📋 CeFi because the page does not say funds stay user-controlled until authorization, and the issuing bank is not named.
 
-**Unverified:** spending limits, business support, card-issuing bank.
+**Unverified:** business support, card-issuing bank. Card limits stated on the card page FAQ: €10,000 per payment, €15,000 per day, €30,000 every 30 days.
 
 ---
 
@@ -1488,7 +1488,7 @@ Fees: the card page states no transaction or FX fees, with a 0.1% market-rate co
 **Website:** [oobit.com/crypto-card](https://www.oobit.com/crypto-card); [Fees](https://www.oobit.com/fees); [5X Reward Terms](https://www.oobit.com/legal/5x-reward-terms) (last updated 2026-10-19, read 2026-12-27)
 
 Oobit is a Visa card, usable with Apple Pay and Google Pay, funded from a connected wallet or stablecoin balance; the 5X Reward Terms set the rates and caps: stablecoin rewards are 5% of eligible transactions paid in USDT or USDC, capped at a maximum spend of USD 200; token rewards are 10% on eligible transactions paid with OOB tokens, capped at a maximum spend of USD 1,000. ATM withdrawals and transfers are not eligible; points are a separate programme (1,000 points = USD 1).
-Fees: no fee to get the card and no monthly card fee. Card payments carry a 1% fee; the card is denominated in USD and payments in other currencies may incur a 0-1.5% conversion fee; ATM withdrawals carry a 2.5% fee ([Fees](https://www.oobit.com/fees), read 2026-12-27). Swap crypto 1.10%. Custody is not stated on the issuer card/fees pages, so the table labels CeFi.
+Fees: no fee to get the card and no monthly card fee. Card payments carry a 1% fee (card terms: $0.25 or 1%, whichever is higher, per transaction); the card is denominated in USD and payments in other currencies incur a 0-1.5% foreign exchange fee (card terms Important Disclosures); ATM withdrawals carry a 2.5% fee ([Fees](https://www.oobit.com/fees), read 2026-12-27; [Card Terms](https://www.oobit.com/legal/card-terms), read 2026-12-29). Swap crypto 1.10%. Custody: the card page says you can pay directly from your connected wallet with funds staying in crypto until you pay and no preloading, or send stablecoins to an Oobit balance; the card terms name Third National as Issuer creditor funding payments against your crypto, so the row labels the spend path 🔐 Self with the prefund-balance option noted.
 
 ---
 
@@ -1520,9 +1520,9 @@ Fetched 2026-12-22. Kolo is a crypto-funded card from Hardline Holding Limited (
 
 ### Solid
 
-**Website:** [solid.xyz](https://www.solid.xyz); [What is the Solid Card](https://support.solid.xyz/articles/what-is-the-solid-card) (updated 2026-11-30)
+**Website:** [solid.xyz](https://www.solid.xyz); [What is the Solid Card](https://support.solid.xyz/articles/what-is-the-solid-card) (updated 2026-12-29)
 
-Fetched 2026-12-22. Free virtual Visa issued by Wirex, spending the Solid Wallet from a non-custodial smart account; available in 69 countries including the UK, every EU member state, and countries across Latin America, Africa, Asia, the Middle East and Australia. Cash is the default debit-like spend mode; Credit mode is live and borrows against Earn collateral; Smart is coming soon. Tiers: Core 3% back (first $250/mo, free); Prime 4% (first $2,000/mo, $299/yr or 250K FUSE locked / $15,000 in Earn); Ultra 5% (first $4,000/mo, $1,199/yr or 1M FUSE / $75,000 in Earn); 1% applies above each band with no monthly cap, and Prime/Ultra add category boosts up to 10%/20%. Cashback is held 14 days and paid into Earn as FUSE (default), soUSD/soEURC or BTC. No issuance or monthly fee; non-USD purchases from the dollar balance cost 2% (Core), 0.75% (Prime), 0% (Ultra); USD purchases and euro-balance euro purchases are free. Business support is not stated on the fetched card page (**⚠️**).
+Rechecked 2026-12-29. Free virtual Visa issued by Wirex, spending the Solid Wallet from a non-custodial smart account; available in 69 countries including the UK, every EU member state, and countries across Latin America, Africa, Asia, the Middle East and Australia. Cash is the default debit-like spend mode; Credit mode is live and borrows against Earn collateral; Smart is coming soon. Tiers: Core 3% back (first $250/mo, free); Prime 4% (first $2,000/mo, $299/yr or 250K FUSE locked / $15,000 in Earn); Ultra 5% (first $4,000/mo, $1,199/yr or 1M FUSE / $75,000 in Earn); 1% applies above each band with no monthly cap, and Prime/Ultra add category boosts up to 10%/20%. Cashback is held 14 days and paid into Earn as FUSE (default, no fee), or USD/EUR as soUSD/soEURC or BTC as WBTC at 90% (help centre read 2026-12-29). No issuance or monthly fee; non-USD purchases from the dollar balance cost 2% (Core), 0.75% (Prime), 0% (Ultra); USD purchases and euro-balance euro purchases are free. Business support is not stated on the fetched card page (**⚠️**).
 
 ### Pulsar Money
 

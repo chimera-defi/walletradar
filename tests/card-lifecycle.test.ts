@@ -160,7 +160,7 @@ describe('real catalog after the 2026-12-11 audit', () => {
     };
     // Fact check 2026-12-26: Avici and Kraken FX cells and Bitget status/region corrected from issuer pages.
     const factCheck1226: Record<string, { score: number; rec: string; est?: unknown }> = {
-      'avici-money': { score: 76, rec: 'recommended', est: { kind: 'uncomputable', reason: 'FX fee is TBD or not a plain rate' } },
+      'avici-money': { score: 64, rec: 'situational', est: { kind: 'uncomputable', reason: 'FX fee is TBD or not a plain rate' } },
       'kraken-card': { score: 76, rec: 'recommended', est: { kind: 'uncomputable', reason: 'FX fee is TBD or not a plain rate' } },
       'bitget-wallet-card': { score: 78, rec: 'recommended' },
     };
@@ -168,11 +168,20 @@ describe('real catalog after the 2026-12-11 audit', () => {
     const factCheck1229: Record<string, { score: number; rec: string; est?: unknown }> = {
       'bybit-card': { score: 78, rec: 'recommended', est: { kind: 'uncomputable', reason: 'FX fee is TBD or not a plain rate' } },
       'plutus-card': { score: 63, rec: 'situational' },
-      'kast': { score: 63, rec: 'situational' },
-      'fuse-wallet-card': { score: 73, rec: 'recommended' },
-      'jupiter-card': { score: 71, rec: 'recommended' },
+      'oobit': { score: 83, rec: 'recommended', est: { kind: 'uncomputable', reason: 'FX fee is TBD or not a plain rate' } },
+      'kucard': { score: 74, rec: 'recommended', est: { kind: 'uncomputable', reason: 'FX fee is TBD or not a plain rate' } },
+      'payy': { score: 70, rec: 'recommended', est: { kind: 'range', best: 0, conservative: 0, minRateUnstated: false, oneOffExcluded: false } },
+      'amp-pay-black-card': { score: 81, rec: 'recommended', est: { kind: 'uncomputable', reason: 'FX fee is TBD or not a plain rate' } },
+      'lava-card': { score: 81, rec: 'recommended', est: { kind: 'uncomputable', reason: 'Base rate differs for US and non-US users' } },
+      'ready-card': { score: 71, rec: 'recommended', est: { kind: 'range', best: 0, conservative: 0, minRateUnstated: false, oneOffExcluded: false } },
+      'fuse-wallet-card': { score: 66, rec: 'situational', est: { kind: 'range', best: 0, conservative: 0, minRateUnstated: false, oneOffExcluded: false } },
+      'redotpay': { score: 71, rec: 'recommended', est: { kind: 'range', best: 331, conservative: -29, minRateUnstated: true, oneOffExcluded: true } },
+      'coca': { score: 72, rec: 'recommended', est: { kind: 'uncomputable', reason: 'Cashback caps or tier requirements are incomplete' } },
+      'ledger-cl-card': { score: 74, rec: 'recommended', est: { kind: 'uncomputable', reason: 'FX fee is TBD or not a plain rate' } },
+      'jupiter-card': { score: 76, rec: 'recommended', est: { kind: 'uncomputable', reason: 'Cashback caps or tier requirements are incomplete' } },
+      'tria': { score: 63, rec: 'situational', est: { kind: 'uncomputable', reason: 'Annual fee is TBD or not in USD' } },
     };
-    const bandMoves: Record<string, string> = { 'coinbase-card': 'situational', 'bitpay-card': 'avoid', 'tria': 'situational', 'slash-platinum-card': 'avoid', 'coca': 'situational' };
+    const bandMoves: Record<string, string> = { 'coinbase-card': 'situational', 'bitpay-card': 'avoid', 'tria': 'situational', 'slash-platinum-card': 'avoid' };
     for (const old of baseline) {
       if (audited.has(old.id)) continue;
       const now = cards.find((c) => c.id === old.id)!;
