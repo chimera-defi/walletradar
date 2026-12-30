@@ -18,11 +18,12 @@ HARDWARE_TABLE = BASE_DIR / "data" / "tables" / "HARDWARE_WALLETS.md"
 FEED_FILE = BASE_DIR / "frontend" / "public" / "merchant-center.xml"
 PUBLIC_DIR = BASE_DIR / "frontend" / "public"
 SITE_HOST = "walletradar.org"
-# Merchant Center accepts any ISO currency. The Bitkey feed price is the EUR one; bitkey.world
-# shows 230 EUR to EU visitors and 250 USD to US visitors (2026-12-30).
-ALLOWED_CURRENCIES = ("USD", "EUR")
 
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+# Merchant Center accepts any ISO currency. The Bitkey feed price is the EUR one; bitkey.world
+# shows 230 EUR to EU visitors and 250 USD to US visitors (2026-12-30).
+PRICE_RE = re.compile(r"^\d+(?:\.\d+)? (?:USD|EUR)$")
+AVAILABILITY_VALUES = ("in stock", "out of stock", "preorder", "backorder")
 
 
 def parse_hardware_wallet_names() -> set[str]:
@@ -68,7 +69,7 @@ def validate_pricing(pricing: dict[str, dict[str, str]] | object, names: set[str
         price = entry.get("price", "")
         source = entry.get("source", "")
         checked = entry.get("last_checked", "")
-        if not isinstance(price, str) or not price.endswith(ALLOWED_CURRENCIES):
+        if not isinstance(price, str) or not PRICE_RE.match(price):
             errors.append(f"pricing: {name} price not USD/EUR: {price}")
         if not isinstance(source, str) or not source:
             errors.append(f"pricing: {name} missing source")
@@ -77,6 +78,19 @@ def validate_pricing(pricing: dict[str, dict[str, str]] | object, names: set[str
         if name not in names:
             errors.append(f"pricing: {name} not found in hardware table")
     return errors
+
+
+def link_problem(url: str) -> str | None:
+    """Return why a link is invalid for Merchant Center, or None when it is an https URL on the site."""
+    if not isinstance(url, str) or not url:
+        return "is missing"
+    try:
+        parts = urlsplit(url)
+    except ValueError:
+        return "is not a valid URL"
+    if parts.scheme != "https" or parts.netloc != SITE_HOST:
+        return f"not on https://{SITE_HOST}/"
+    return None
 
 
 def image_error(url: str, public_dir: Path = PUBLIC_DIR) -> str | None:
@@ -124,10 +138,17 @@ def validate_feed(pricing: dict[str, dict[str, str]] | object) -> list[str]:
         product_type = item.findtext("g:product_type", default="", namespaces=ns)
         title = item.findtext("g:title", default="", namespaces=ns)
         titles.append(title)
-        if not price.endswith(ALLOWED_CURRENCIES):
+        availability = item.findtext("g:availability", default="", namespaces=ns)
+        link = item.findtext("g:link", default="", namespaces=ns)
+        if not PRICE_RE.match(price):
             errors.append(f"feed: {title} price not USD/EUR: {price}")
         if product_type != "Hardware Wallet":
             errors.append(f"feed: {title} unexpected product_type: {product_type}")
+        if availability not in AVAILABILITY_VALUES:
+            errors.append(f"feed: {title} unexpected availability: {availability!r}")
+        link_error = link_problem(link)
+        if link_error:
+            errors.append(f"feed: {title} link {link_error}: {link}")
         if title not in pricing_map:
             errors.append(f"feed: {title} missing pricing entry")
         image = item.findtext("g:image_link", default="", namespaces=ns)
