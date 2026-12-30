@@ -137,7 +137,7 @@ function FAQAccordion({ item, isOpen, onToggle }: { item: FAQItem; isOpen: boole
 
 export function FAQ() {
   const [searchQuery, setSearchQuery] = useState('');
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const [openQuestion, setOpenQuestion] = useState<string | null>(faqData[0].question);
   const [activeCategory, setActiveCategory] = useState<FAQItem['category'] | 'all'>('all');
 
   const filteredFAQs = useMemo(() => {
@@ -199,12 +199,12 @@ export function FAQ() {
       {/* FAQ List */}
       <div className="glass-card">
         {filteredFAQs.length > 0 ? (
-          filteredFAQs.map((item, index) => (
+          filteredFAQs.map((item) => (
             <FAQAccordion
-              key={index}
+              key={item.question}
               item={item}
-              isOpen={openIndex === index}
-              onToggle={() => setOpenIndex(openIndex === index ? null : index)}
+              isOpen={openQuestion === item.question}
+              onToggle={() => setOpenQuestion(openQuestion === item.question ? null : item.question)}
             />
           ))
         ) : (
