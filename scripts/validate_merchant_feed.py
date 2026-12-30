@@ -191,7 +191,8 @@ def main() -> None:
     if errors:
         print("Merchant feed validation failed:")
         for error in errors:
-            print(f"- {error}")
+            flat = error.replace("\r", "").replace("\n", "\\n")
+            print(f"- {flat}")
         sys.exit(1)
     print("Merchant feed validation passed")
 
