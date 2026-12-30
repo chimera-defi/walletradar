@@ -104,7 +104,7 @@ describe('real catalog after the 2026-12-11 audit', () => {
       'mexc-global-card': { score: 72, rec: 'recommended', est: { kind: 'uncomputable', reason: 'Cashback is TBD or not a plain rate' } },
       'redotpay': { score: 69, rec: 'recommended' },
       'plutus-card': { score: 68, rec: 'recommended' },
-      'kast': { score: 61, rec: 'situational' },
+      'kast': { score: 63, rec: 'situational' },
       'revolut-crypto': { score: 61, rec: 'situational' },
       'slash-platinum-card': { score: 60, rec: 'situational' },
       'uphold-card': { score: 63, rec: 'recommended' },

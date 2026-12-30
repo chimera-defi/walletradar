@@ -1014,7 +1014,7 @@ Kast is a stablecoin banking platform. Its Visa debit cards let users spend USDT
 
 **Fees:**
 - Annual Fee: $0 (Standard) to $10,000/year (Private)
-- Foreign Transaction Fee: 2% (on non-USD transactions)
+- Foreign Transaction Fee: 0.5-1.75% non-USD (can vary)
 - Standard Physical Card: Free (pay shipping $40)
 - ATM Withdrawal: $3 + 2% (USD), additional 2% FX fee (non-USD)
 - Small transaction fee: $0.25 per transaction under $20
