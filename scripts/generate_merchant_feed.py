@@ -27,6 +27,7 @@ TABLE_FILES = {
 PRICING_FILE = BASE_DIR / "data" / "merchant_pricing.json"
 # Keep in sync with validate_merchant_feed.py: Merchant Center accepts the currencies we verify.
 SUPPORTED_CURRENCIES = ("USD", "EUR")
+PRICE_RE = re.compile(r"^\d+(?:\.\d+)? (" + "|".join(SUPPORTED_CURRENCIES) + r")$")
 
 
 def slugify(value: str) -> str:
@@ -103,7 +104,7 @@ def build_item(row: Dict[str, str], pricing: Dict[str, Dict[str, Any]]) -> Dict[
     if not isinstance(price_entry, dict):
         return None
     price_value = price_entry.get("price", "")
-    if not isinstance(price_value, str) or not price_value.endswith(SUPPORTED_CURRENCIES):
+    if not isinstance(price_value, str) or not PRICE_RE.match(price_value):
         return None
     slug = slugify(name)
     # Page ids spell "+" as "plus" (card-lifecycle.js); g:id keeps the old slug.

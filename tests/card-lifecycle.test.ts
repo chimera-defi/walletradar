@@ -68,6 +68,12 @@ describe('card lifecycle clock', () => {
     const ids = new Set(table.filter((l) => l.startsWith('| ')).map((l) => require('../frontend/src/lib/card-lifecycle.js').slug(require('../frontend/src/lib/card-lifecycle.js').nameOf(rowByHeader(header, splitRow(l)).Card))));
     for (const id of [...Object.keys(data.lifecycle), ...Object.keys(data.estimateBlocks)]) expect(ids.has(id), id).toBe(true);
   });
+  it('rejects an alias whose target only exists on the prototype chain', () => {
+    const d = JSON.parse(JSON.stringify(data));
+    d.aliases = { cryptospend: 'toString' };
+    expect(() => validateLifecycle(d)).toThrow(/alias/);
+    expect(resolveLifecycle('constructor', AFTER, data)).toBeNull();
+  });
   it('a closed 99-point card is never green and never shifts the pool', () => {
     const open = (score: number) => ({ score, signals: { status: 'active' } });
     const pool = [10, 40, 60, 70, 80].map(open);

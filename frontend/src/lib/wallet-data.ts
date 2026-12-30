@@ -549,7 +549,8 @@ export function parseCryptoCards(asOf: Date = process.env.CARD_AS_OF ? new Date(
       card.noticeUrl = prepared.lifecycle.noticeUrl ?? undefined;
       card.windDownEndsAt = prepared.lifecycle.windDownEndsAt ?? undefined;
     }
-    const block = lifecycleData.estimateBlocks?.[card.id];
+    const blocks = lifecycleData.estimateBlocks || {};
+    const block = Object.hasOwn(blocks, card.id) ? blocks[card.id] : undefined;
     if (block) card.estimateBlock = block;
     return { item: card, scoreInfo };
   });
