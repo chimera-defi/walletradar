@@ -1,4 +1,5 @@
 import { getCardPairs } from './card-comparisons';
+import { getHardwarePairs } from './hardware-comparisons';
 import { getAllWalletData } from './wallet-data';
 import { getAllDocuments, getGlossaryDocument } from './markdown';
 import { getAllArticles } from './articles';
@@ -96,6 +97,9 @@ function generateSearchData(): SearchItem[] {
     ['/cards/find', 'Crypto Card Finder', 'Rank crypto cards by estimated yearly value for your region, spend and foreign-currency share.'],
     ...getCardPairs().map(({ a, b, slug }) => [
       `/compare/${slug}`, `${a.name} vs ${b.name}`, 'Compare crypto card scores, fees, rewards and availability.',
+    ]),
+    ...getHardwarePairs().map(({ a, b, slug }) => [
+      `/compare/${slug}`, `${a.name} vs ${b.name}`, 'Compare hardware wallet scores, security, open source, price and connectivity.',
     ]),
   ];
 
