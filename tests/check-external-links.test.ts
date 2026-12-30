@@ -134,6 +134,14 @@ describe('check retries and exit codes', () => {
     expect(n).toBe(1);
   });
 
+  it('classes a redirect loop as broken, not ok', async () => {
+    const resp = (status: number, location: string) => ({ status, url: '', headers: { get: (name: string) => (name === 'location' ? location : null) }, body: { cancel: async () => {} } });
+    const fetchImpl = async () => resp(302, 'https://a.io/loop');
+    const r = await check('https://a.io/loop', false, { sleep: async () => {}, delayMs: 1, fetchImpl });
+    expect(r.status).toBe(0);
+    expect(classify('https://a.io/loop', r.status, r.finalUrl)).toBe('broken');
+  });
+
   it('exits 2 when --tsv has no path', () => {
     const { execFileSync } = require('node:child_process') as typeof import('node:child_process');
     let error: any;
