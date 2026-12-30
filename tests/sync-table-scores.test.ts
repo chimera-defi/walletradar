@@ -168,7 +168,7 @@ it('flags stale prose prices while --write syncs price cells', () => {
   expect(write.status).toBe(0);
   expect(write.stdout).toContain('review article:trezor-vs-ledger.md line 17:');
   const article = fs.readFileSync(path.join(root, 'articles', 'trezor-vs-ledger.md'), 'utf8');
-  expect(article).toContain('lower table price (~$129 vs ~$249)');
+  expect(article).toContain('lower table price (~$79 vs ~$179)');
   const hardware = fs.readFileSync(path.join(root, 'articles', 'most-secure-hardware-wallet.md'), 'utf8');
   expect(hardware).toContain('| **Price** | ~$999 | ~$219 | ~$149 |');
 });

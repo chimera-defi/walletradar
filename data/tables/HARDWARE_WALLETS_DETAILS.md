@@ -121,7 +121,7 @@ Frequent updates can indicate instability in a software wallet. Hardware wallet 
 
 ## Quick Recommendations
 
-**Quick Answers (current scores from the main table):** Highest score? **Keystone 3 Pro** (92) at ~$149. Bitcoin-only? **ColdCard Mk5** (85) at ~$219 or **Mk4** (86, replaced by the Mk5 per coldcard.com/mk4 and no longer sold), after reading the July 2026 advisory below. Best value? **Trezor Safe 3** (77) at ~$59. Budget QR-capable option? **Blockstream Jade** (74) at ~$67. See [full comparison table](./HARDWARE_WALLETS.md#complete-hardware-wallet-comparison) for all hardware wallets.
+**Quick Answers (current scores from the main table):** Highest score? **Keystone 3 Pro** (92) at ~$149. Bitcoin-only? **ColdCard Mk5** (85) at ~$219 or **Mk4** (86, replaced by the Mk5 per coldcard.com/mk4 and no longer sold), after reading the July 2026 advisory below. Best value? **Trezor Safe 3** (77) at ~$39 (holiday sale, list $59). Budget QR-capable option? **Blockstream Jade** (74) at ~$53 (sale, list $79). See [full comparison table](./HARDWARE_WALLETS.md#complete-hardware-wallet-comparison) for all hardware wallets.
 
 **Jump to:** [Comparison Table](./HARDWARE_WALLETS.md#complete-hardware-wallet-comparison) | [Scoring Methodology](#scoring-methodology) | [Security Deep Dive](#security-deep-dive) | [Why Look Beyond Ledger?](#why-look-beyond-ledger)
 
@@ -129,11 +129,11 @@ Frequent updates can indicate instability in a software wallet. Hardware wallet 
 
 | Use Case | Top Pick | Score | Runner-Up | Budget Option |
 |----------|----------|-------|-----------|---------------|
-| **Highest Score** | Keystone 3 Pro | 92 | ColdCard Mk5 (85) | Trezor Safe 3 (~$59) |
-| **Bitcoin Only** | ColdCard Mk5 | 85 | Blockstream Jade Plus (70) | Blockstream Jade (~$67) |
+| **Highest Score** | Keystone 3 Pro | 92 | ColdCard Mk5 (85) | Trezor Safe 3 (~$39 sale, list $59) |
+| **Bitcoin Only** | ColdCard Mk5 | 85 | Blockstream Jade Plus (72) | Blockstream Jade (~$53 sale, list $79) |
 | **Air-Gapped** | Keystone 3 Pro | 92 | ColdCard Q (82) | SafePal S1 (~$50) |
 | **Best Value** | Trezor Safe 3 | 77 | Blockstream Jade (74) | SafePal S1 (~$50) |
-| **Beginners** | Trezor Safe 5 | 78 | BitBox02 (73, ~$152) | Blockstream Jade (~$67) |
+| **Beginners** | Trezor Safe 5 | 82 | BitBox02 (73, ~$158) | Blockstream Jade (~$53 sale, list $79) |
 | **DIY/Self-Build** | SeedSigner | 70 | Specter DIY (68) | Krux (~$30-100, DIY parts cost varies) |
 
 ### DIY Signing Devices
@@ -274,7 +274,7 @@ No 2026 vulnerability reports were found for OneKey or Jade; this is an absence 
 
 | From | To | Why |
 |------|-----|-----|
-| Nano S/S+ | Trezor Safe 3 | Lower price (~$59 vs ~$69 for the S+), fully open source |
+| Nano S/S+ | Trezor Safe 3 | Lower price (~$39 sale, list $59 vs ~$69 for the S+), fully open source |
 | Nano X | Trezor Safe 5 or Keystone 3 Pro | Better transparency or air-gapped |
 | BTC holdings | ColdCard Mk5 or Q | Bitcoin-only focus. Generate the seed on firmware 5.6.0 or later (Q: 1.5.0Q or later) |
 
@@ -328,7 +328,7 @@ Derived from [HARDWARE_WALLETS.md](./HARDWARE_WALLETS.md) by `scripts/sync_table
 |---------|------------------|--------------|---------|
 | **Keystone** | 92.0 | 1 | Keystone 3 Pro |
 | **Coldcard** | 84.3 | 3 | ColdCard Mk4, ColdCard Mk5, ColdCard Q |
-| **Trezor** | 77.7 | 3 | Trezor Safe 5, Trezor Safe 7, Trezor Safe 3 |
+| **Trezor** | 79.7 | 3 | Trezor Safe 5, Trezor Safe 7, Trezor Safe 3 |
 | **Keycard** | 74.5 | 2 | Keycard Shell, Keycard |
 | **Foundation** | 72.0 | 2 | Foundation Passport (Core), Foundation Passport Prime |
 | **BitBox** | 71.0 | 2 | BitBox02, BitBox02 Nova |
@@ -337,9 +337,9 @@ Derived from [HARDWARE_WALLETS.md](./HARDWARE_WALLETS.md) by `scripts/sync_table
 | **ERA** | 70.0 | 1 | ERA Wallet |
 | **Krux** | 70.0 | 1 | Krux |
 | **SeedSigner** | 70.0 | 1 | SeedSigner |
+| **Blockstream** | 68.7 | 3 | Blockstream Jade, Blockstream Jade Plus, Blockstream Jade Core |
 | **Specter** | 68.0 | 1 | Specter DIY |
-| **Blockstream** | 67.3 | 3 | Blockstream Jade, Blockstream Jade Plus, Blockstream Jade Core |
-| **OneKey** | 65.8 | 4 | OneKey Pro, OneKey Pro 2, OneKey Classic 1S Pure, OneKey Classic 1S |
+| **OneKey** | 66.3 | 4 | OneKey Pro, OneKey Pro 2, OneKey Classic 1S, OneKey Classic 1S Pure |
 | **NGRAVE** | 65.0 | 1 | NGRAVE ZERO |
 | **KeepKey** | 58.0 | 1 | KeepKey |
 | **Firefly** | 57.0 | 1 | Firefly |
