@@ -244,6 +244,7 @@ function listFiles() {
 async function fetchRedirectChain(url, fetchImpl, signal) {
   let current = url;
   let followed = 0;
+  const seen = new Set([url]);
   for (;;) {
     const res = await fetchImpl(current, { redirect: 'manual', signal, headers: { 'user-agent': UA } });
     const location = typeof res.headers?.get === 'function' ? res.headers.get('location') : null;
@@ -255,7 +256,10 @@ async function fetchRedirectChain(url, fetchImpl, signal) {
     } catch {
       return { status: res.status, finalUrl: res.url || current };
     }
-    if (followed >= MAX_REDIRECTS || !/^https?:\/\//i.test(next)) return { status: res.status, finalUrl: next };
+    if (followed >= MAX_REDIRECTS || !/^https?:\/\//i.test(next) || seen.has(next)) {
+      return { status: 0, finalUrl: current };
+    }
+    seen.add(next);
     followed += 1;
     current = next;
   }
