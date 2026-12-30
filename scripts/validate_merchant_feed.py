@@ -18,7 +18,8 @@ HARDWARE_TABLE = BASE_DIR / "data" / "tables" / "HARDWARE_WALLETS.md"
 FEED_FILE = BASE_DIR / "frontend" / "public" / "merchant-center.xml"
 PUBLIC_DIR = BASE_DIR / "frontend" / "public"
 SITE_HOST = "walletradar.org"
-# Merchant Center accepts any ISO currency; Bitkey is only sold in EUR (bitkey.world, 2026-10-17).
+# Merchant Center accepts any ISO currency. The Bitkey feed price is the EUR one; bitkey.world
+# shows 230 EUR to EU visitors and 250 USD to US visitors (2026-12-30).
 ALLOWED_CURRENCIES = ("USD", "EUR")
 
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")

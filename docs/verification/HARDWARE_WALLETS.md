@@ -64,3 +64,5 @@ Read 2026-12-29. Scope: 4 hardware products (BitBox02, Bitkey, Keystone 3 Pro, T
 - **Bitkey:** official site shows "Buy — $250" ([bitkey.world](https://bitkey.world/), read 2026-12-29). The details price note still said ~€230; changed to ~$250 to match the main table and footnote.
 - **Keystone 3 Pro:** official store shows $149.00 (sale from $199.00) and InStock; main table ~$149 unchanged ([product page](https://shop.keyst.one/products/keystone-3-pro), read 2026-12-29).
 - **Trezor Safe 5:** official page schema.org shows USD 129 list with a current $79 sale price and InStock; main table ~$79 matches the current sale price ([product page](https://trezor.io/trezor-safe-5), read 2026-12-29).
+
+**2026-12-30, Bitkey price by market:** [bitkey.world](https://bitkey.world/) shows "Buy — $250" with the store country set to US and "Buy — €230" with it set to DE or FR. The table keeps the US price; the merchant feed keeps 230 EUR with the checked date refreshed.
