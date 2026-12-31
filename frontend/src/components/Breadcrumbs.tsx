@@ -11,6 +11,8 @@ interface BreadcrumbsProps {
 }
 
 export function Breadcrumbs({ items }: BreadcrumbsProps) {
+  const crumbs = items.filter((item) => item.href !== '/');
+
   return (
     <nav aria-label="Breadcrumb" className="mb-6">
       <ol className="flex items-center gap-2 text-sm text-muted-foreground">
@@ -24,10 +26,10 @@ export function Breadcrumbs({ items }: BreadcrumbsProps) {
             <span className="sr-only">Home</span>
           </Link>
         </li>
-        {items.map((item, index) => (
+        {crumbs.map((item, index) => (
           <li key={item.href} className="flex items-center gap-2">
             <ChevronRight className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
-            {index === items.length - 1 ? (
+            {index === crumbs.length - 1 ? (
               <span className="text-foreground font-medium" aria-current="page">
                 {item.label}
               </span>
