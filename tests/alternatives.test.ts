@@ -1,6 +1,16 @@
-import { describe, expect, it } from 'vitest';
+import path from 'node:path';
+import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { getActiveAlternatives, isProductActive, isProductUnavailable } from '../frontend/src/lib/alternatives';
 import type { WalletData } from '../frontend/src/types/wallets';
+
+type WalletDataModule = typeof import('../frontend/src/lib/wallet-data');
+let wd: WalletDataModule;
+
+beforeAll(async () => {
+  const spy = vi.spyOn(process, 'cwd').mockReturnValue(path.resolve(__dirname, '../frontend'));
+  wd = await import('../frontend/src/lib/wallet-data');
+  spy.mockRestore();
+});
 
 function product(overrides: Partial<WalletData> & Record<string, unknown>): WalletData {
   const base = 'status' in overrides
@@ -50,6 +60,16 @@ describe('active alternatives', () => {
       product({ id: 'gone', active: 'inactive' }),
     ];
     expect(getActiveAlternatives('software', wallets, 'current')).toEqual([]);
+  });
+
+  it('excludes discontinued raw-table products such as ColdCard Mk4', () => {
+    const hardware = wd.parseHardwareWallets();
+    const ledgerS = hardware.find(wallet => wallet.id === 'ledger-nano-s');
+    expect(ledgerS).toBeTruthy();
+    const ids = getActiveAlternatives('hardware', hardware, ledgerS!.id).map(wallet => wallet.id);
+    expect(ids).not.toContain('coldcard-mk4');
+    expect(ids).not.toContain('onekey-pro');
+    expect(ids.length).toBeGreaterThan(0);
   });
 
   it('sorts ties by name for deterministic output', () => {
