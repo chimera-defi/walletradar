@@ -56,6 +56,26 @@ describe('verify-ramps MiCA CASP check', () => {
   });
 });
 
+const PY_NETS = `
+import importlib.util, json, sys
+spec = importlib.util.spec_from_file_location("vr", sys.argv[1])
+vr = importlib.util.module_from_spec(spec); sys.modules["vr"] = vr; spec.loader.exec_module(vr)
+blocked = ["2001:20::1", "2001:10::1", "64:ff9b:1::a00:1", "fec0::1", "fc00::1", "fe80::1", "2002::1"]
+allowed = ["2606:4700::1", "1.1.1.1"]
+print(json.dumps({h: vr.is_public_ip(h) for h in blocked + allowed}))
+`;
+
+describe('verify-ramps public network guard', () => {
+  it('blocks special-purpose IPv6 ranges like the link audit does', () => {
+    const out = JSON.parse(execFileSync('python3', ['-I', '-c', PY_NETS, script], { encoding: 'utf8' }));
+    for (const host of ['2001:20::1', '2001:10::1', '64:ff9b:1::a00:1', 'fec0::1', 'fc00::1', 'fe80::1', '2002::1']) {
+      expect(out[host], host).toBe(false);
+    }
+    expect(out['2606:4700::1']).toBe(true);
+    expect(out['1.1.1.1']).toBe(true);
+  });
+});
+
 const PY_LIMIT = `
 import importlib.util, json, socket, sys, threading
 from http.server import BaseHTTPRequestHandler, HTTPServer

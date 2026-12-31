@@ -58,9 +58,21 @@ MAX_CASP_BYTES = 32 * 1024 * 1024
 LOCAL_HOST_SUFFIXES = (".local", ".lan", ".home", ".internal", ".intranet", ".corp")
 BLOCKED_V4_NETS = (ipaddress.ip_network("192.88.99.0/24"),)
 BLOCKED_V6_NETS = (
-    ipaddress.ip_network("::/96"),
-    ipaddress.ip_network("64:ff9b::/96"),
-    ipaddress.ip_network("::ffff:0:0/96"),
+    ipaddress.ip_network("::/96"),            # IPv4-compatible (deprecated)
+    ipaddress.ip_network("64:ff9b::/96"),     # well-known NAT64
+    ipaddress.ip_network("64:ff9b:1::/48"),   # local-use NAT64
+    ipaddress.ip_network("100::/64"),         # discard-only
+    ipaddress.ip_network("2001::/32"),        # Teredo
+    ipaddress.ip_network("2001:2::/48"),      # benchmarking
+    ipaddress.ip_network("2001:10::/28"),     # ORCHIDv1
+    ipaddress.ip_network("2001:20::/28"),     # ORCHIDv2
+    ipaddress.ip_network("2001:db8::/32"),    # documentation
+    ipaddress.ip_network("2002::/16"),        # 6to4
+    ipaddress.ip_network("fc00::/7"),         # unique local
+    ipaddress.ip_network("fe80::/10"),        # link-local
+    ipaddress.ip_network("fec0::/10"),        # site-local (deprecated)
+    ipaddress.ip_network("ff00::/8"),         # multicast
+    ipaddress.ip_network("::ffff:0:0/96"),    # IPv4-mapped
 )
 
 
