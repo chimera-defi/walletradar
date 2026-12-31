@@ -112,6 +112,7 @@ describe('card finder', () => {
   it('falls back to defaults for missing or invalid finder params', () => {
     expect(parseCardFinderParams('')).toEqual(DEFAULT_CARD_FINDER_INPUT);
     expect(parseCardFinderParams('region=XX&spend=abc&foreign=-5')).toEqual(DEFAULT_CARD_FINDER_INPUT);
+    expect(parseCardFinderParams('spend=0x10&foreign=0b101')).toEqual(DEFAULT_CARD_FINDER_INPUT);
     expect(parseCardFinderParams('region=US&spend=-1&foreign=101')).toEqual(DEFAULT_CARD_FINDER_INPUT);
     expect(parseCardFinderParams('region=EU&spend=0&foreign=100')).toEqual({
       region: 'EU', monthlySpend: 0, foreignSharePct: 100,
