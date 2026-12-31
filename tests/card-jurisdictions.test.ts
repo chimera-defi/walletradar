@@ -21,6 +21,9 @@ describe('US Available cards preset', () => {
     expect(us).not.toContain('MetaMask Card');
     expect(us).not.toContain('BitPay Card');
     expect(us).toContain('Lava Card');
+    expect(us).toContain('Coinbase One Card');
+    expect(us).toContain('Hyperbeat Pay');
+    expect(cards.find(c => c.name === 'Exa Card')?.usAvailability).toBe('supported');
     expect(cards.find(c => c.name === 'Ethena Pay')?.usAvailability).toBe('supported');
     expect(cards.find(c => c.name === 'MetaMask Card')?.usAvailability).toBe('paused');
     expect(cards.find(c => c.name === 'EtherFi Cash')?.region).toContain('US personal state limits');
