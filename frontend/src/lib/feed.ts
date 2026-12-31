@@ -1,9 +1,17 @@
 import { brand } from './brand';
 import type { Article } from './articles';
 
+function asText(value: unknown): string {
+  return typeof value === 'string' ? value : '';
+}
+
+function asStrings(value: unknown): string[] {
+  return Array.isArray(value) ? value.filter((item): item is string => typeof item === 'string') : [];
+}
+
 function stripInvalidXmlChars(value: string): string {
   let output = '';
-  for (const char of value) {
+  for (const char of asText(value)) {
     const codePoint = char.codePointAt(0) ?? 0;
     if (
       codePoint === 0x9 ||
@@ -57,7 +65,7 @@ function parseArticleDate(value: string): Date | null {
 }
 
 function articleUrl(slug: string): string {
-  return `${brand.baseUrl}/articles/${encodeURIComponent(slug)}/`;
+  return `${brand.baseUrl}/articles/${encodeURIComponent(asText(slug))}/`;
 }
 
 export function buildArticlesFeed(articles: Article[]): string {
@@ -89,20 +97,20 @@ export function buildArticlesFeed(articles: Article[]): string {
     const url = articleUrl(article.slug);
     lines.push(
       '    <item>',
-      `      <title>${escapeXml(article.title)}</title>`,
+      `      <title>${escapeXml(asText(article.title))}</title>`,
       `      <link>${escapeXml(url)}</link>`,
       `      <guid isPermaLink="true">${escapeXml(url)}</guid>`,
-      `      <description>${escapeXml(article.description)}</description>`
+      `      <description>${escapeXml(asText(article.description))}</description>`
     );
 
     if (article.hasExplicitLastUpdated) {
-      const published = parseArticleDate(article.lastUpdated);
+      const published = parseArticleDate(asText(article.lastUpdated));
       if (published) {
         lines.push(`      <pubDate>${published.toUTCString()}</pubDate>`);
       }
     }
 
-    const categories = Array.from(new Set([article.category, ...(article.tags || [])].filter(Boolean)));
+    const categories = Array.from(new Set([asText(article.category), ...asStrings(article.tags)].filter(Boolean)));
     for (const category of categories) {
       lines.push(`      <category>${escapeXml(category)}</category>`);
     }
