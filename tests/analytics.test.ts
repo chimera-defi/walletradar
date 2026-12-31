@@ -24,5 +24,14 @@ test('countClick queues the event when gtag is not loaded yet', () => {
 
   countClick('ledger.com', 'detail');
 
-  expect(dataLayer).toEqual([['event', 'product_click', { link_domain: 'ledger.com', link_place: 'detail' }]]);
+  // gtag.js only drains pre-load queue entries pushed as an `arguments`
+  // object; a plain Array entry is silently dropped (verified against the
+  // real gtag.js), so the queued entry must not be an Array.
+  expect(dataLayer).toHaveLength(1);
+  expect(Array.isArray(dataLayer[0])).toBe(false);
+  expect(Array.from(dataLayer[0] as ArrayLike<unknown>)).toEqual([
+    'event',
+    'product_click',
+    { link_domain: 'ledger.com', link_place: 'detail' },
+  ]);
 });
