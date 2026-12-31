@@ -35,11 +35,10 @@ export function ThemeProvider({ children, defaultTheme = 'dark' }: ThemeProvider
       setThemeState(savedTheme);
       document.documentElement.classList.toggle('dark', savedTheme === 'dark');
     } else {
-      // Default to dark mode
-      setThemeState('dark');
-      document.documentElement.classList.add('dark');
+      setThemeState(defaultTheme);
+      document.documentElement.classList.toggle('dark', defaultTheme === 'dark');
     }
-  }, []);
+  }, [defaultTheme]);
 
   const setTheme = (newTheme: Theme) => {
     setThemeState(newTheme);
