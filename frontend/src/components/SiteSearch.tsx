@@ -163,7 +163,7 @@ export function SiteSearch() {
         selectedElement.scrollIntoView({ block: 'nearest' });
       }
     }
-  }, [selectedIndex, results.length]);
+  }, [selectedIndex, results]);
 
   const navigateToResult = useCallback(
     (item: SearchItem) => {
