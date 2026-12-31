@@ -160,6 +160,15 @@ describe('currency and comma parsing in fee cells', () => {
     expect(feesScore('$0 (€9.99 issuance)')).toBe(feesScore('$0'));
     expect(feesScore('$0 ($10 activation)')).toBe(feesScore('$0'));
   });
+
+  it('annualizes each retained fee clause with its own billing period', () => {
+    expect(feesScore('$20/yr (CA$1/mo)')).toBe(18);
+  });
+
+  it('keeps thousands separators in foreign recurring fee clauses', () => {
+    expect(feesScore('$0 (CA$1,200/yr)')).toBe(9);
+    expect(feesScore('$0 (¥1,200/yr)')).toBe(9);
+  });
 });
 
 describe('assignRecommendationBands', () => {

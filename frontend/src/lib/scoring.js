@@ -691,11 +691,17 @@ function foreignIn(s) {
 
 const oneOffClue = /one-off|issuance|activation|setup|\bkyc\b/i;
 
+const feeClauseSplit = /(?:,(?!\d{3}(?!\d))|[;+]|\bor\b)/i;
+
+function parseDigits(s) {
+  return Array.from(String(s).replace(/,/g, '').matchAll(/(\d+(?:\.\d+)?)/g)).map((m) => parseFloat(m[1]));
+}
+
 function recurringForeignClauses(note) {
-  return note.split(/[;,+]|\bor\b/i).map((c) => c.trim()).filter(Boolean).filter((c) => {
+  return note.split(feeClauseSplit).map((c) => c.trim()).filter(Boolean).filter((c) => {
     if (oneOffClue.test(c)) return false;
     if (!foreignIn(c)) return false;
-    const digits = Array.from(c.matchAll(/(\d+(?:\.\d+)?)/g)).map((m) => parseFloat(m[1]));
+    const digits = parseDigits(c);
     return digits.length > 0 && digits.some((d) => d !== 0);
   });
 }
@@ -703,17 +709,13 @@ function recurringForeignClauses(note) {
 function parseAnnualFeeScore(cell) {
   const text = String(cell || '').trim().toLowerCase();
   if (!text || text.includes('tbd')) return 3;
-  const main = text.replace(/\((.*?)\)/g, (all, note) => {
-      const kept = recurringForeignClauses(note);
-      return kept.length ? '(' + kept.join('; ') + ')' : ' ';
-    })
+  const main = stripParentheticals(text)
     .replace(/([$£€])(\s*[\d.,]+\s*-\s*)(?=\d)/g, '$1$2$1');
-  const amounts = main.split(/\bor\b|;|\+|,\s/).flatMap((part) =>
+  const amounts = main.split(feeClauseSplit).flatMap((part) =>
     extractCurrencyAmounts(part).map((n) => (/\/\s*mo\b/.test(part) ? n * 12 : n)));
   for (const note of Array.from(text.matchAll(/\((.*?)\)/g)).map((m) => m[1])) {
     for (const clause of recurringForeignClauses(note)) {
-      if (/[$£€]/.test(clause)) continue;
-      const digits = Array.from(clause.matchAll(/(\d+(?:\.\d+)?)/g)).map((m) => parseFloat(m[1]));
+      const digits = parseDigits(clause);
       if (!digits.length) continue;
       const mult = /\/\s*mo\b/.test(clause) ? 12 : 1;
       amounts.push(Math.max(...digits) * mult);
