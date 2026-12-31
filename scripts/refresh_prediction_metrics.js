@@ -9,7 +9,7 @@
  */
 const fs = require('node:fs');
 const path = require('node:path');
-const { splitRow } = require('../frontend/src/lib/table-parse.js');
+const { splitRow, isSeparatorLine } = require('../frontend/src/lib/table-parse.js');
 
 const ROOT = path.join(__dirname, '..');
 const MD = path.join(ROOT, 'data/tables/PREDICTION_MARKETS.md');
@@ -75,6 +75,12 @@ const month = (sec) => {
     return '-';
   }
 };
+
+function safeDay(value) {
+  const day = String(value ?? '').slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) throw new Error(`invalid as_of day: ${String(value)}`);
+  return day;
+}
 
 /** Venues whose all-time volume fell by more than DROP_THRESHOLD against the previous snapshot. */
 function volumeDrops(venues, previousVenues) {
@@ -144,7 +150,10 @@ function patchTable(md, venues, day) {
   const nextHeader = [...oldHeader, ...missing];
   lines[start] = `| ${nextHeader.join(' | ')} |`;
   if (missing.length) {
-    lines[start + 1] = `${lines[start + 1].trimEnd()}${missing.map((name) => '-'.repeat(name.length + 2)).join('|')}|`;
+    const sep = lines[start + 1];
+    if (sep !== undefined && isSeparatorLine(sep) && sep.includes('-') && splitRow(sep).length === oldHeader.length) {
+      lines[start + 1] = `${sep.trimEnd()}${missing.map((name) => '-'.repeat(name.length + 2)).join('|')}|`;
+    }
   }
 
   const updatedRows = [];
@@ -177,7 +186,8 @@ function patchTable(md, venues, day) {
   let row = 0;
   for (let i = start + 2; i < end; i++) if (ROW_RE.test(lines[i])) lines[i] = rows[row++].line;
 
-  const note = `> **Metrics:** Vol is trading volume and Listed is the month DefiLlama first listed the venue. Both, and the latest raise, come from [DefiLlama](https://defillama.com/protocols/prediction%20market) as of ${day}. A dash means the value is not available from DefiLlama for that venue. Volume is DefiLlama's figure and may differ from the venue's own.`;
+  const safe = safeDay(day);
+  const note = `> **Metrics:** Vol is trading volume and Listed is the month DefiLlama first listed the venue. Both, and the latest raise, come from [DefiLlama](https://defillama.com/protocols/prediction%20market) as of ${safe}. A dash means the value is not available from DefiLlama for that venue. Volume is DefiLlama's figure and may differ from the venue's own.`;
   const out = lines.join('\n');
   return /^> \*\*Metrics:\*\*/m.test(out)
     ? out.replace(/^> \*\*Metrics:\*\*.*$/m, note)
@@ -231,7 +241,7 @@ async function main() {
     out.venues[name] = await fetchVenue(slug);
   }
   for (const drop of volumeDrops(out.venues, previousVenues)) console.log(volumeWarning(drop));
-  const md = patchTable(fs.readFileSync(MD, 'utf8'), out.venues, out.as_of.slice(0, 10));
+  const md = patchTable(fs.readFileSync(MD, 'utf8'), out.venues, safeDay(out.as_of));
   if (process.argv.includes('--dry')) {
     console.log(md);
     return;

@@ -68,29 +68,45 @@ export const BUDGET_OPTIONS: PickerOption<HardwareBudget>[] = [
   { value: 'any', label: 'Any price' },
 ];
 
+function hasOption<T extends string>(options: PickerOption<T>[], value: unknown): value is T {
+  return typeof value === 'string' && options.some((option) => option.value === value);
+}
+
 export function isPickerComplete(answers: PickerAnswers): boolean {
-  if (answers.kind === 'software') return Boolean(answers.platform && answers.softwarePriority);
-  if (answers.kind === 'hardware') return Boolean(answers.connectivity && answers.hardwarePriority && answers.budget);
+  if (answers.kind === 'software') {
+    return hasOption(PLATFORM_OPTIONS, answers.platform) && hasOption(SOFTWARE_PRIORITY_OPTIONS, answers.softwarePriority);
+  }
+  if (answers.kind === 'hardware') {
+    return hasOption(CONNECTIVITY_OPTIONS, answers.connectivity)
+      && hasOption(HARDWARE_PRIORITY_OPTIONS, answers.hardwarePriority)
+      && hasOption(BUDGET_OPTIONS, answers.budget);
+  }
   return false;
 }
 
 function partialFilters(answers: PickerAnswers): Partial<FilterState> | null {
   if (answers.kind === 'software') {
     const filters: Partial<FilterState> = {};
-    if (answers.platform) filters.platforms = [answers.platform];
-    if (answers.softwarePriority === 'open') filters.license = ['open'];
-    if (answers.softwarePriority === 'simulation') filters.features = ['txSimulation'];
-    if (answers.softwarePriority === 'smart-accounts') filters.accountTypes = ['EIP-4337', 'EIP-7702'];
+    if (hasOption(PLATFORM_OPTIONS, answers.platform)) filters.platforms = [answers.platform];
+    if (hasOption(SOFTWARE_PRIORITY_OPTIONS, answers.softwarePriority)) {
+      if (answers.softwarePriority === 'open') filters.license = ['open'];
+      if (answers.softwarePriority === 'simulation') filters.features = ['txSimulation'];
+      if (answers.softwarePriority === 'smart-accounts') filters.accountTypes = ['EIP-4337', 'EIP-7702'];
+    }
     return filters;
   }
   if (answers.kind === 'hardware') {
     const filters: Partial<FilterState> = {};
-    if (answers.connectivity) filters.connectivity = [answers.connectivity];
-    if (answers.hardwarePriority === 'open') filters.openSource = ['open'];
-    if (answers.hardwarePriority === 'airgap') filters.airGap = true;
-    if (answers.hardwarePriority === 'secure') filters.secureElement = true;
-    if (answers.budget === 'under-100') Object.assign(filters, { priceMin: 0, priceMax: 99 });
-    if (answers.budget === '100-200') Object.assign(filters, { priceMin: 100, priceMax: 200 });
+    if (hasOption(CONNECTIVITY_OPTIONS, answers.connectivity)) filters.connectivity = [answers.connectivity];
+    if (hasOption(HARDWARE_PRIORITY_OPTIONS, answers.hardwarePriority)) {
+      if (answers.hardwarePriority === 'open') filters.openSource = ['open'];
+      if (answers.hardwarePriority === 'airgap') filters.airGap = true;
+      if (answers.hardwarePriority === 'secure') filters.secureElement = true;
+    }
+    if (hasOption(BUDGET_OPTIONS, answers.budget)) {
+      if (answers.budget === 'under-100') Object.assign(filters, { priceMin: 0, priceMax: 99 });
+      if (answers.budget === '100-200') Object.assign(filters, { priceMin: 100, priceMax: 200 });
+    }
     return filters;
   }
   return null;

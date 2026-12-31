@@ -1,6 +1,18 @@
 # Shared helpers for the GitHub activity refresh scripts (sourced, not executed).
 # Requires SCRIPT_DIR to point at scripts/ so the caller resolves paths itself.
 
+# repo_safe REPO: success when REPO cannot redirect the fetch to another host or smuggled path segments.
+repo_safe() {
+    case "${1:-}" in
+        "") return 1 ;;
+    esac
+    case "$1" in
+        *[!A-Za-z0-9_.\-/]*) return 1 ;;
+        *..*) return 1 ;;
+        *) return 0 ;;
+    esac
+}
+
 # gh_token_safe TOKEN: success when TOKEN cannot break out of the quoted curl config header.
 gh_token_safe() {
     case "${1:-}" in
@@ -100,16 +112,25 @@ get_status_emoji() {
 }
 
 normalize_count() {
-    local raw="$1"
+    local raw="$1" int frac multiplier denominator numerator i
     raw="${raw//,/}"
-    if [[ "$raw" =~ ^([0-9]+(\.[0-9]+)?)([kKmM])$ ]]; then
-        local num="${BASH_REMATCH[1]}"
-        local suffix="${BASH_REMATCH[3]}"
-        if [[ "$suffix" =~ [kK] ]]; then
-            awk "BEGIN {printf \"%d\", $num*1000}"
+    if [[ "$raw" =~ ^([0-9]+)(\.([0-9]+))?([kKmM])$ ]]; then
+        int="${BASH_REMATCH[1]}"
+        frac="${BASH_REMATCH[3]:-}"
+        case "${BASH_REMATCH[4]}" in
+            k|K) multiplier=1000 ;;
+            *) multiplier=1000000 ;;
+        esac
+        denominator=1
+        for ((i = 0; i < ${#frac}; i++)); do
+            denominator=$((denominator * 10))
+        done
+        if [ -n "$frac" ]; then
+            numerator=$((10#$int * denominator + 10#$frac))
         else
-            awk "BEGIN {printf \"%d\", $num*1000000}"
+            numerator=$((10#$int * denominator))
         fi
+        echo $((numerator * multiplier / denominator))
     else
         echo "$raw"
     fi

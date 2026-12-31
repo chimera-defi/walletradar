@@ -49,7 +49,7 @@ function getExplicitLastUpdated(value: unknown): string | null {
   return null;
 }
 
-function isSafeArticleSlug(slug: string): boolean {
+export function isSafeArticleSlug(slug: string): boolean {
   if (typeof slug !== 'string' || !slug || slug === '.' || slug === '..') return false;
   if (slug.includes('\0') || slug.includes('/') || slug.includes('\\')) return false;
   return path.basename(slug) === slug;
@@ -87,17 +87,27 @@ export function getArticleBySlug(slug: string): Article | null {
     const { data, content } = matter(fileContents);
     const explicitLastUpdated = getExplicitLastUpdated(data.lastUpdated);
 
+    const asText = (value: unknown): string => (typeof value === 'string' ? value : '');
+    const asStrings = (value: unknown): string[] =>
+      Array.isArray(value) && value.every((item): item is string => typeof item === 'string')
+        ? value
+        : [];
+    const asCategory = (value: unknown): Article['category'] =>
+      typeof value === 'string' && ['comparison', 'guide', 'tutorial', 'news'].includes(value)
+        ? (value as Article['category'])
+        : 'guide';
+
     const article: Article = {
-      slug,
-      title: data.title || 'Untitled',
-      description: data.description || '',
-      content,
-      category: data.category || 'guide',
-      lastUpdated: explicitLastUpdated || new Date().toISOString().split('T')[0],
+      slug: asText(slug),
+      title: asText(data.title) || 'Untitled',
+      description: asText(data.description),
+      content: asText(content),
+      category: asCategory(data.category),
+      lastUpdated: asText(explicitLastUpdated) || new Date().toISOString().split('T')[0],
       hasExplicitLastUpdated: explicitLastUpdated !== null,
-      author: data.author || brand.displayName,
-      wallets: data.wallets || [],
-      tags: data.tags || [],
+      author: asText(data.author) || brand.displayName,
+      wallets: asStrings(data.wallets),
+      tags: asStrings(data.tags),
     };
     articleCache.set(slug, article);
     return article;

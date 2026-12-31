@@ -11,6 +11,8 @@ describe('table date', () => {
     expect(normalizeTableDate(undefined)).toBeUndefined();
     expect(normalizeTableDate('')).toBeUndefined();
     expect(normalizeTableDate('not a date')).toBeUndefined();
+    expect(normalizeTableDate('2026-02-30')).toBeUndefined();
+    expect(normalizeTableDate('February 30, 2026')).toBeUndefined();
   });
 
   it('reads the date from the matching table document', () => {

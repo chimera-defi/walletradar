@@ -41,6 +41,14 @@ describe('isExternalLink', () => {
       expect(isExternalLink(href), href).toBe(false);
     }
   });
+
+  it('checks the parsed protocol, not a raw http prefix', () => {
+    expect(isExternalLink('httpfoo://example.com')).toBe(false);
+    expect(isExternalLink('HTTP://example.com/path')).toBe(true);
+    expect(addReferrerTracking('HTTP://example.com/path')).toBe(
+      'http://example.com/path?utm_source=walletradar&utm_medium=comparison',
+    );
+  });
 });
 
 describe('getExternalLinkTitle', () => {

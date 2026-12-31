@@ -55,7 +55,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
     return {
       url: `${baseUrl}/articles/${article.slug}/`,
-      lastModified: normalizeTableDate(article.lastUpdated),
+      lastModified: article.hasExplicitLastUpdated ? normalizeTableDate(article.lastUpdated) : undefined,
       changeFrequency: 'monthly' as const,
       priority,
     };

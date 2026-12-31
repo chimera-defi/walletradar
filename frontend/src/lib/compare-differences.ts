@@ -17,18 +17,32 @@ function isElementLike(value: unknown): value is ElementLike {
     && '$$typeof' in value && 'type' in value && 'props' in value;
 }
 
+function isRenderedChild(value: unknown): boolean {
+  return value !== null && value !== undefined && typeof value !== 'boolean';
+}
+
+function hasRenderedChildren(children: unknown): boolean {
+  if (Array.isArray(children)) return children.some(isRenderedChild);
+  return isRenderedChild(children);
+}
+
+function childrenDisplayKey(children: unknown): string {
+  if (Array.isArray(children)) {
+    return children.filter(isRenderedChild).map(displayValueKey).join('|');
+  }
+  return displayValueKey(children);
+}
+
 function elementKey(element: ElementLike): string {
   const props = element.props;
-  if (props.children !== undefined) {
-    const childrenKey = Array.isArray(props.children)
-      ? props.children.map(displayValueKey).join('|')
-      : displayValueKey(props.children);
+  if (props.children !== undefined && hasRenderedChildren(props.children)) {
+    const childrenKey = childrenDisplayKey(props.children);
     const title = props.title !== undefined ? `|t:${displayValueKey(props.title)}` : '';
     const href = props.href !== undefined ? `|h:${displayValueKey(props.href)}` : '';
     return `e:${childrenKey}${title}${href}`;
   }
   const entries = Object.keys(props)
-    .filter(key => !IGNORED_PROPS.has(key))
+    .filter(key => !IGNORED_PROPS.has(key) && !(key === 'children' && !hasRenderedChildren(props.children)))
     .sort()
     .map(key => `${key}=${displayValueKey(props[key])}`);
   const typeName = typeof element.type === 'function' ? element.type.name : String(element.type);

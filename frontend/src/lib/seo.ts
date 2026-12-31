@@ -23,7 +23,7 @@ export function getOgImagePath(slug: string): string {
     'best-crypto-onramp': '/og/articles/best-crypto-onramp.png',
     'how-wallet-radar-works': '/og/articles/how-wallet-radar-works.png',
   };
-  return imageMap[slug] || '/og-image.png';
+  return Object.hasOwn(imageMap, slug) ? imageMap[slug] : '/og-image.png';
 }
 
 /** Social sharing URLs for the given page. */
@@ -181,7 +181,7 @@ export function generateKeywords(
   
   const allKeywords = [
     ...baseKeywords,
-    ...(categoryKeywords[category] || []),
+    ...(Object.hasOwn(categoryKeywords, category) ? categoryKeywords[category] : []),
     ...contentKeywords,
   ];
 

@@ -53,7 +53,8 @@ describe('QUICK_PRESETS', () => {
       const { parseRamps } = await import('../frontend/src/lib/wallet-data');
       const preset = QUICK_PRESETS.ramps.find((p) => p.id === 'us-focus')!;
       const result = filterRamps(parseRamps(), preset.filters);
-      expect(result.map((ramp) => ramp.name)).toEqual(expect.arrayContaining(['Sardine', 'Modern Treasury']));
+      const names = result.map((ramp) => ramp.name);
+      expect(names).toEqual(expect.arrayContaining(['Sardine', 'Modern Treasury', 'Robinhood Connect']));
       for (const ramp of result) {
         const text = [ramp.name, ramp.bestFor, ramp.coverage, ramp.feeModel, ramp.fundingSource].join(' ');
         expect(text, ramp.name).toMatch(/(^|[^a-z])us([^a-z]|$)/i);

@@ -38,24 +38,37 @@ export function searchItems(items: SearchItem[], query: string): SearchItem[] {
       relevance += 30;
     }
 
-    // Word-by-word matching
+    // Word-by-word matching. The index stores singular text ("wallet",
+    // "card"), so a plural query word also tries its singular form.
+    const title = item.title.toLowerCase();
+    const description = item.description.toLowerCase();
+    const content = item.content.toLowerCase();
     queryWords.forEach((word) => {
       if (word.length < 2) return;
+      const singular = word.slice(0, -1);
+      const pluralWord =
+        word.length > 3 &&
+        word.endsWith('s') &&
+        !word.endsWith('ss') &&
+        !['us', 'is', 'os', 'as', 'es', 'ies'].some((e) => word.endsWith(e)) &&
+        singular.length >= 4;
+      const variants = pluralWord ? [word, singular] : [word];
+      const inText = (text: string) => variants.some((v) => text.includes(v));
 
       // Title word match
-      if (item.title.toLowerCase().includes(word)) {
+      if (inText(title)) {
         relevance += 20;
       }
       // Description match
-      if (item.description.toLowerCase().includes(word)) {
+      if (inText(description)) {
         relevance += 10;
       }
       // Content match
-      if (item.content.toLowerCase().includes(word)) {
+      if (inText(content)) {
         relevance += 5;
       }
       // Tag match
-      if (item.tags?.some((tag) => tag.toLowerCase().includes(word))) {
+      if (item.tags?.some((tag) => inText(tag.toLowerCase()))) {
         relevance += 8;
       }
     });

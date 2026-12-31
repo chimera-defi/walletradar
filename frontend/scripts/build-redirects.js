@@ -13,10 +13,26 @@ const baseUrl = (process.env.NEXT_PUBLIC_BASE_URL || 'https://walletradar.org').
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const outRoot = path.resolve(out);
+const realOutRoot = fs.realpathSync(outRoot);
 const pagePath = (p) => {
   if (typeof p !== 'string') return null;
-  const target = path.resolve(outRoot, p.replace(/^\/+|\/+$/g, ''), 'index.html');
-  return target.startsWith(outRoot + path.sep) ? target : null;
+  const stripped = p.replace(/^\/+|\/+$/g, '');
+  const target = path.resolve(outRoot, stripped, 'index.html');
+  if (!target.startsWith(outRoot + path.sep)) return null;
+  // Reject symlinked path components that resolve outside out/ (path.resolve is lexical only).
+  let cursor = outRoot;
+  for (const segment of [...stripped.split('/').filter(Boolean), 'index.html']) {
+    cursor = path.join(cursor, segment);
+    let real;
+    try {
+      real = fs.realpathSync(cursor);
+    } catch (err) {
+      if (err.code !== 'ENOENT') return null;
+      break;
+    }
+    if (!real.startsWith(realOutRoot + path.sep)) return null;
+  }
+  return target;
 };
 function safeRedirectPath(value) {
   if (typeof value !== 'string' || !value.startsWith('/') || value.startsWith('//')) return false;
@@ -78,12 +94,12 @@ for (const e of entries) {
     continue;
   }
   if (e.from.includes('#') || e.from.includes('?')) { errors.push(`${tag}: "from" must not contain # or ?`); continue; }
-  if (seen.has(e.from)) { errors.push(`${tag}: duplicate "from" ${e.from}`); continue; }
-  seen.add(e.from);
-  const toPath = e.to.split('#')[0].split('?')[0];
-  if (toPath === e.from) { errors.push(`${tag}: "to" equals "from"`); continue; }
   const fromFile = pagePath(e.from);
   if (!fromFile) { errors.push(`${tag}: "from" ${e.from} resolves outside out/`); continue; }
+  if (seen.has(fromFile)) { errors.push(`${tag}: duplicate "from" ${e.from}`); continue; }
+  seen.add(fromFile);
+  const toPath = e.to.split('#')[0].split('?')[0];
+  if (toPath === e.from) { errors.push(`${tag}: "to" equals "from"`); continue; }
   if (fs.existsSync(fromFile) && !fs.readFileSync(fromFile, 'utf8').includes('data-redirect-stub')) { errors.push(`${tag}: "from" ${e.from} is a real page in out/`); continue; }
   const targetFile = pagePath(toPath);
   if (!targetFile || !fs.existsSync(targetFile)) { errors.push(`${tag}: target ${toPath} does not exist in out/`); continue; }

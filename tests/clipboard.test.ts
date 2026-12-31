@@ -71,6 +71,16 @@ describe('copyTextToClipboard', () => {
     expect(getRemoved()).toBe(1);
   });
 
+  it('restores focus to the previously focused element after fallback copy', async () => {
+    vi.stubGlobal('navigator', {});
+    const trigger = { focus: vi.fn() };
+    const { getRemoved } = stubClipboard(true);
+    (globalThis as unknown as { document: { activeElement: unknown } }).document.activeElement = trigger;
+    await expect(copyTextToClipboard('hello')).resolves.toBe(true);
+    expect(getRemoved()).toBe(1);
+    expect(trigger.focus).toHaveBeenCalledTimes(1);
+  });
+
   it('returns false and cleans up when every copy path fails', async () => {
     vi.stubGlobal('navigator', {});
     const { getRemoved } = stubClipboard(false);

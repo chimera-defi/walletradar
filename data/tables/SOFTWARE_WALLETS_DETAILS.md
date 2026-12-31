@@ -5,16 +5,16 @@
 > The snapshot below mirrors the main comparison table's order and scores; use the main table for current values.
 
 <!-- GENERATED_SOFTWARE_SNAPSHOT_START -->
-> **Current generated snapshot:** Ambire (88, Smart wallet, 🟢), MetaMask (87, Compatibility, 🟢), Rabby (86, Development, 🟢), and Trust (82, Multi-chain, 🟢). Regenerated from [SOFTWARE_WALLETS.md](./SOFTWARE_WALLETS.md) by `scripts/sync_table_scores.js` using methodology `2026-04-visible-columns-v3`.
+> **Current generated snapshot:** Rabby (89, Development, 🟢), MetaMask (87, Compatibility, 🟢), Trust (82, Multi-chain, 🟢), and Ambire (78, Smart wallet, 🟢). Regenerated from [SOFTWARE_WALLETS.md](./SOFTWARE_WALLETS.md) by `scripts/sync_table_scores.js` using methodology `2026-04-visible-columns-v3`.
 
 ### Current Top Rows (generated)
 | Rank | Wallet | Score | Best For | Rec |
 | ---- | ------ | ----- | -------- | --- |
-| 1 | **Ambire** | 88 | Smart wallet | 🟢 |
+| 1 | **Rabby** | 89 | Development | 🟢 |
 | 2 | **MetaMask** | 87 | Compatibility | 🟢 |
-| 3 | **Rabby** | 86 | Development | 🟢 |
-| 4 | **Trust** | 82 | Multi-chain | 🟢 |
-| 5 | **Brave** | 77 | Brave users | 🟢 |
+| 3 | **Trust** | 82 | Multi-chain | 🟢 |
+| 4 | **Ambire** | 78 | Smart wallet | 🟢 |
+| 5 | **Brave** | 76 | Brave users | 🟢 |
 <!-- GENERATED_SOFTWARE_SNAPSHOT_END -->
 
 **Data Sources:** GitHub REST API (stars, issues, last commit; refreshed weekly), [WalletBeat](https://walletbeat.fyi)
@@ -24,7 +24,7 @@
 ---
 ## Quick Recommendations
 
-Scores below are the generated scores from [SOFTWARE_WALLETS.md](./SOFTWARE_WALLETS.md). Best for development: **Rabby** (86). Most stable: **Brave** (~2 releases/month). Compatibility testing: **MetaMask** (87, ~5 releases/month, test last). See the [full comparison table](./SOFTWARE_WALLETS.md#complete-wallet-comparison).
+Scores below are the generated scores from [SOFTWARE_WALLETS.md](./SOFTWARE_WALLETS.md). Best for development: **Rabby** (89). Most stable: **Brave** (~2 releases/month). Compatibility testing: **MetaMask** (87, ~5 releases/month, test last). See the [full comparison table](./SOFTWARE_WALLETS.md#complete-wallet-comparison).
 
 **Jump to:** [Comparison Table](./SOFTWARE_WALLETS.md#complete-wallet-comparison) | [Scoring Methodology](../../CONTRIBUTING.md#score-sync-workflow) | [Features Matrix](#wallet-features-matrix) | [EIP Support](#eip-support-matrix) | [Developer Experience](#developer-experience-benchmarks)
 
@@ -32,19 +32,19 @@ Scores below are the generated scores from [SOFTWARE_WALLETS.md](./SOFTWARE_WALL
 
 | Wallet | Score | Rel/Mo | Rec | Best For |
 |--------|-------|--------|-----|----------|
-| **Rabby** | 86 | ~4 | 🟢 | Development: tx simulation catches bugs before mainnet |
+| **Rabby** | 89 | ~4 | 🟢 | Development: tx simulation catches bugs before mainnet |
 | **MetaMask** | 87 | ~5 | 🟢 | Compatibility testing: widest support, highest churn |
-| **Brave** | 77 | ~2 | 🟢 | Stability: built into the browser |
+| **Brave** | 76 | ~2 | 🟢 | Stability: built into the browser |
 | **Trust** | 82 | ~3 | 🟢 | Multi-chain production use |
 | **Coinbase** | 67 | ? | 🔴 | Account abstraction (EIP-4337); not a pick for new work, marked inactive |
 | **Rainbow** | 69 | ~4 | 🟡 | NFT and Ethereum use |
-| **Ambire** | 88 | ~2 | 🟢 | Smart wallet: EIP-7702 + 4337 |
+| **Ambire** | 78 | ~20 | 🟢 | Smart wallet: EIP-7702 + 4337 |
 
 ### Good wallets that miss the core criteria
 
 - **Safe** (75): treasury and DAO multisig. Mobile and web apps, no browser extension.
-- **Ledger Live** (67): for hardware wallet users.
-- **Enkrypt** (56): multi-chain testing, extension only.
+- **Ledger Live** (65): for hardware wallet users.
+- **Enkrypt** (53): multi-chain testing, extension only.
 
 ### Avoid (inactive or abandoned)
 

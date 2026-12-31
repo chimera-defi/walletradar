@@ -14,6 +14,8 @@ describe('buildCompareLinkHref', () => {
   it('returns null for unsupported types', () => {
     expect(buildCompareLinkHref('qr-payments', ['x'])).toBeNull();
     expect(buildCompareLinkHref('perp-dexes', ['x'])).toBeNull();
+    expect(buildCompareLinkHref('toString', ['x'])).toBeNull();
+    expect(buildCompareLinkHref('constructor', ['x'])).toBeNull();
   });
 
   it('respects the maximum selection count and deduplicates', () => {

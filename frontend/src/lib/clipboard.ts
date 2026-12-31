@@ -1,5 +1,6 @@
 export async function copyTextToClipboard(text: string): Promise<boolean> {
   let fallbackInput: HTMLTextAreaElement | null = null;
+  let previousFocus: HTMLElement | null = null;
 
   try {
     if (navigator.clipboard?.writeText) {
@@ -11,6 +12,7 @@ export async function copyTextToClipboard(text: string): Promise<boolean> {
       }
     }
 
+    previousFocus = document.activeElement as HTMLElement | null;
     fallbackInput = document.createElement('textarea');
     fallbackInput.value = text;
     fallbackInput.style.position = 'fixed';
@@ -24,6 +26,9 @@ export async function copyTextToClipboard(text: string): Promise<boolean> {
   } finally {
     if (fallbackInput?.parentNode) {
       fallbackInput.parentNode.removeChild(fallbackInput);
+    }
+    if (previousFocus && typeof previousFocus.focus === 'function') {
+      previousFocus.focus();
     }
   }
 }

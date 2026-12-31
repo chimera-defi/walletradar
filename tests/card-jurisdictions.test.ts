@@ -20,7 +20,7 @@ describe('US Available cards preset', () => {
     expect(us).toContain('Ethena Pay');
     expect(us).not.toContain('MetaMask Card');
     expect(us).not.toContain('BitPay Card');
-    expect(us).not.toContain('Lava Card');
+    expect(us).toContain('Lava Card');
     expect(cards.find(c => c.name === 'Ethena Pay')?.usAvailability).toBe('supported');
     expect(cards.find(c => c.name === 'MetaMask Card')?.usAvailability).toBe('paused');
     expect(cards.find(c => c.name === 'EtherFi Cash')?.region).toContain('US personal state limits');

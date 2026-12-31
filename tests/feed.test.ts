@@ -92,6 +92,23 @@ describe('buildArticlesFeed', () => {
     expect(blocks[2]).not.toContain('<pubDate>');
     expect(buildArticlesFeed([article({ hasExplicitLastUpdated: false })])).not.toContain('<lastBuildDate>');
   });
+
+  it('does not crash or split strings into single-char categories on malformed fields', () => {
+    const xml = buildArticlesFeed([
+      article({
+        title: 123 as unknown as string,
+        description: null as unknown as string,
+        category: 5 as unknown as Article['category'],
+        tags: 'wallet,security' as unknown as string[],
+      }),
+      article({ tags: [123, 'wallets'] as unknown as string[] }),
+    ]);
+
+    expect(xml.match(/<item>/g)).toHaveLength(2);
+    expect(xml).not.toContain('<category>w</category>');
+    expect(xml.match(/<category>wallets<\/category>/g)).toHaveLength(1);
+    expect(escapeXml(123 as unknown as string)).toBe('');
+  });
 });
 
 describe('article dates', () => {

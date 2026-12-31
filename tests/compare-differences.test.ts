@@ -45,6 +45,13 @@ describe('hasRowDifferences', () => {
     expect(hasRowDifferences([el({ labels: ['a', 'b'] }), el({ labels: ['a'] })])).toBe(true);
   });
 
+  it('treats non-rendering children as equivalent', () => {
+    const el = (props: Record<string, unknown>) => ({ $$typeof: Symbol.for('react.element'), type: 'span', props });
+    expect(hasRowDifferences([el({}), el({ children: null })])).toBe(false);
+    expect(hasRowDifferences([el({ children: false }), el({ children: [null, false] })])).toBe(false);
+    expect(hasRowDifferences([el({ children: 0 }), el({})])).toBe(true);
+  });
+
   it('normalizes whitespace and empty placeholders', () => {
     expect(displayValueKey(' Ledger ')).toBe('s:Ledger');
     expect(hasRowDifferences(['', null, undefined, '-'])).toBe(false);

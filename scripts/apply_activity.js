@@ -148,9 +148,18 @@ if (require.main === module) {
         outputs.push({ doc, file, text, changed });
       }
     }
-    for (const { doc, file, text, changed } of outputs) {
-      console.log(`${doc}: ${changed} row(s) ${write ? 'updated' : 'would change'}`);
-      if (write && changed) fs.writeFileSync(file, text);
+    const pending = outputs.filter((o) => write && o.changed);
+    const originals = new Map(pending.map((o) => [o.file, fs.readFileSync(o.file, 'utf8')]));
+    try {
+      for (const { doc, file, text, changed } of outputs) {
+        console.log(`${doc}: ${changed} row(s) ${write ? 'updated' : 'would change'}`);
+        if (write && changed) fs.writeFileSync(file, text);
+      }
+    } catch (error) {
+      for (const [file, original] of originals) {
+        try { fs.writeFileSync(file, original); } catch {}
+      }
+      throw error;
     }
   } catch (error) {
     console.error(error.message);

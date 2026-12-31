@@ -10,7 +10,7 @@ const SELECT_PARAM_KEYS: Record<ExploreTab, string> = {
 };
 
 function isExploreTab(type: string): type is ExploreTab {
-  return type in SELECT_PARAM_KEYS;
+  return Object.hasOwn(SELECT_PARAM_KEYS, type);
 }
 
 export function buildCompareLinkHref(type: string, selectedIds: string[]): string | null {

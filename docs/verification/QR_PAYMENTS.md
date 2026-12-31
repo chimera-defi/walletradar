@@ -63,3 +63,16 @@ CoinGate's settlement time was "Same day"; its pricing page lists weekly automat
 
 - **Coinbase Commerce:** A Coinbase help-centre search result reported that the portal would close after 2026-03-31 and that the replacement, Coinbase Business, was open to US or Singapore businesses only. The official pages were not readable. See the [December re-check](#re-check-2026-12-05).
 - **Not re-checked (no primary figure found):** Binance Pay merchant fee and regions (pay.binance.com and the merchant fee FAQ returned an empty page to headless Chromium on 2026-10-17; Binance's own post lists seven LATAM and Asia QR countries for tourist payments: Argentina, Bolivia, Brazil, Colombia, Peru, Philippines, Vietnam); Alchemy Pay QR fees and rewards. (CoinGate settlement time was checked 2026-12-25, see the fact check above.)
+
+## Fact check 2026-12-29 (oldest read dates)
+
+Read 2026-12-29. Scope: all 8 QR providers. No main table cell changed; updated stale read dates in the details fee notes.
+
+- **BitPay:** [pricing](https://bitpay.com/pricing/) still lists 2% + 25¢ under $500k/month, 1.5% + 25¢ to $1M, 1% + 25¢ at $1M+, daily fiat settlements. Details fee date updated from 2026-10-15 to 2026-12-29.
+- **NOWPayments:** [pricing](https://nowpayments.io/pricing) lists 1% service fee; home page states 1% starting fee with loyalty discounts. Details fee date updated from 2026-10-15 to 2026-12-29.
+- **Flexa:** [Flexa Payments](https://flexa.co/payments) lists 1% per payment and instant settlement; no change.
+- **CoinGate:** [pricing](https://coingate.com/pricing) lists 1% per transaction, weekly settlements on Standard; no change.
+- **YODL Pay:** [yodl.me](https://yodl.me/) lists Argentina, Bolivia, Brazil, Colombia, Indonesia, Peru, Philippines, Thailand and Vietnam, with India and Switzerland coming soon, and "no Yodl fee"; no change.
+- **Binance Pay:** pay.binance.com and the fees FAQ returned HTTP 202 with an empty body; cells unchanged.
+- **Alchemy Pay:** [API integration docs](https://alchemypay.readme.io/docs/api-integration-3) show the 3% merchant-fee example; no change.
+- **Coinbase Commerce:** commerce.coinbase.com returned HTTP 502; the [migration overview](https://docs.cdp.coinbase.com/coinbase-business/checkout-apis/migrate-from-commerce/overview) loaded without a closure date; cells unchanged.

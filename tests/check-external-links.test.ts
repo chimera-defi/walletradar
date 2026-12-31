@@ -35,6 +35,12 @@ describe('shouldSkip', () => {
     expect(shouldSkip('http://[fec0::1]/x')).toBe(true);
     expect(shouldSkip('https://rabby.io')).toBe(false);
   });
+
+  it('skips local-use NAT64 and ORCHIDv2 IPv6 hosts', () => {
+    expect(shouldSkip('http://[64:ff9b:1::a00:1]/x')).toBe(true);
+    expect(shouldSkip('http://[2001:20::1]/x')).toBe(true);
+    expect(shouldSkip('https://rabby.io')).toBe(false);
+  });
 });
 
 describe('classify', () => {
@@ -126,6 +132,14 @@ describe('check retries and exit codes', () => {
     });
     expect(r.status).toBe(404);
     expect(n).toBe(1);
+  });
+
+  it('classes a redirect loop as broken, not ok', async () => {
+    const resp = (status: number, location: string) => ({ status, url: '', headers: { get: (name: string) => (name === 'location' ? location : null) }, body: { cancel: async () => {} } });
+    const fetchImpl = async () => resp(302, 'https://a.io/loop');
+    const r = await check('https://a.io/loop', false, { sleep: async () => {}, delayMs: 1, fetchImpl });
+    expect(r.status).toBe(0);
+    expect(classify('https://a.io/loop', r.status, r.finalUrl)).toBe('broken');
   });
 
   it('exits 2 when --tsv has no path', () => {
