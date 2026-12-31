@@ -73,7 +73,7 @@ export function buildArticlesFeed(articles: Article[]): string {
   const feedUrl = `${brand.baseUrl}/feed.xml`;
   const explicitDates = articles
     .filter((article) => article.hasExplicitLastUpdated)
-    .map((article) => parseArticleDate(article.lastUpdated))
+    .map((article) => parseArticleDate(asText(article.lastUpdated)))
     .filter((date): date is Date => date !== null)
     .map((date) => date.getTime());
   const lastBuildDate = explicitDates.length > 0 ? new Date(Math.max(...explicitDates)) : null;
