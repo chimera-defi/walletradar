@@ -32,10 +32,18 @@ export function OutboundLink({ href, trackLabel, children, ...props }: OutboundL
   }, [href, trackLabel, safeHref]);
 
   if (!safeHref) {
-    return <span className={props.className}>{children}</span>;
+    const { target: _dropTarget, rel: _dropRel, ...spanProps } = props;
+    return <span {...spanProps}>{children}</span>;
   }
 
-  const rel = props.target === '_blank' && !props.rel ? 'noopener noreferrer' : props.rel;
+  const newTab = typeof props.target === 'string' && props.target.toLowerCase() === '_blank';
+  let rel = props.rel;
+  if (newTab) {
+    const tokens = String(rel ?? '').split(/\s+/).filter(Boolean);
+    if (!tokens.includes('noopener')) tokens.push('noopener');
+    if (!tokens.includes('noreferrer')) tokens.push('noreferrer');
+    rel = tokens.join(' ');
+  }
   return (
     <a ref={ref} href={href} {...props} rel={rel}>
       {children}
