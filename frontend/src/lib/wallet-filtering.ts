@@ -288,18 +288,28 @@ export function filterCryptoCards(
   });
 }
 
+function matchesSearchTerm(haystack: string, needle: string): boolean {
+  const n = needle.trim();
+  if (!n) return true;
+  // Short alphabetic tokens (e.g. "US") need word boundaries so they don't
+  // match inside words like "focus" or "business".
+  if (/^[a-z]{1,4}$/i.test(n)) {
+    return new RegExp(`(^|[^a-z])${n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}([^a-z]|$)`, 'i').test(haystack);
+  }
+  return haystack.toLowerCase().includes(n.toLowerCase());
+}
+
 export function filterRamps(ramps: Ramp[], filters: FilterOptions): Ramp[] {
   return ramps.filter(ramp => {
     // Search filter
     if (filters.search) {
-      const searchLower = filters.search.toLowerCase();
       const matchesSearch =
-        ramp.name.toLowerCase().includes(searchLower) ||
-        ramp.bestFor.toLowerCase().includes(searchLower) ||
-        ramp.coverage.toLowerCase().includes(searchLower) ||
-        ramp.feeModel.toLowerCase().includes(searchLower) ||
-        ramp.fundingSource.toLowerCase().includes(searchLower) ||
-        (ramp.foundedYear !== null && String(ramp.foundedYear).includes(searchLower));
+        matchesSearchTerm(ramp.name, filters.search) ||
+        matchesSearchTerm(ramp.bestFor, filters.search) ||
+        matchesSearchTerm(ramp.coverage, filters.search) ||
+        matchesSearchTerm(ramp.feeModel, filters.search) ||
+        matchesSearchTerm(ramp.fundingSource, filters.search) ||
+        (ramp.foundedYear !== null && String(ramp.foundedYear).includes(filters.search.trim()));
       if (!matchesSearch) return false;
     }
 
