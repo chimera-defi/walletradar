@@ -2,7 +2,7 @@
 
 import { Mail, Link2, Check } from 'lucide-react';
 import { Twitter, Facebook, Linkedin } from './BrandIcons';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { getSocialShareUrls } from '@/lib/seo';
 import { trackShare, trackCopyLink } from '@/lib/analytics';
 import { copyTextToClipboard } from '@/lib/clipboard';
@@ -21,17 +21,23 @@ interface SocialShareProps {
  */
 export function SocialShare({ url, title, description, className = '', size = 'default' }: SocialShareProps) {
   const [copied, setCopied] = useState(false);
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const shareUrls = getSocialShareUrls(url, title, description);
 
+  useEffect(() => () => {
+    if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+  }, []);
+
   const handleCopyLink = async () => {
-    const copied = await copyTextToClipboard(url);
-    if (!copied) {
+    const didCopy = await copyTextToClipboard(url);
+    if (!didCopy) {
       console.error('Failed to copy');
       return;
     }
     trackCopyLink(url);
     setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    copyTimerRef.current = setTimeout(() => setCopied(false), 2000);
   };
 
   const handleShare = (platform: keyof typeof shareUrls) => {
