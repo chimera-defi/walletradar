@@ -661,7 +661,7 @@ function parseRegionScore(cell) {
 }
 
 function effectiveCashbackRate(cell) {
-  const text = String(cell || '').toLowerCase();
+  const text = stripParentheticals(String(cell || '')).toLowerCase();
   const percentages = extractPercentages(text);
   if (!percentages.length) return 0;
   const max = Math.max(...percentages);
