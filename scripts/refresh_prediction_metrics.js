@@ -61,6 +61,7 @@ function usd(n) {
   const a = Math.abs(n);
   const f = (v, s) => `~$${Number(v.toFixed(v >= 100 ? 0 : v >= 10 ? 1 : 2))}${s}`;
   // Switch unit at 999.5 of the unit below, so a value that rounds to 1000 reads ~$1M, not ~$1000K.
+  if (a >= 999.5e9) return f(n / 1e12, 'T');
   if (a >= 999.5e6) return f(n / 1e9, 'B');
   if (a >= 999.5e3) return f(n / 1e6, 'M');
   if (a >= 999.5) return f(n / 1e3, 'K');

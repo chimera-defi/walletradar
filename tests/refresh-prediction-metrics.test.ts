@@ -39,6 +39,9 @@ describe('refresh_prediction_metrics: formatting', () => {
     expect(r.usd(999_700)).toBe('~$1M');
     expect(r.usd(999.7e6)).toBe('~$1B');
     expect(r.usd(999.4e6)).toBe('~$999M');
+    expect(r.usd(999.7e9)).toBe('~$1T');
+    expect(r.usd(1e12)).toBe('~$1T');
+    expect(r.usd(999.4e9)).toBe('~$999B');
   });
 
   it('raiseText shows the latest dated raise, or a dash when it has no amount', () => {
