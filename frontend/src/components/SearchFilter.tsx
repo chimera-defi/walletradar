@@ -31,12 +31,12 @@ export function SearchFilter({ documents, onFilter, className }: SearchFilterPro
     }
 
     // Filter by search query
-    if (query.trim()) {
-      const lowerQuery = query.toLowerCase();
-      filtered = filtered.filter(doc => 
-        doc.title.toLowerCase().includes(lowerQuery) ||
-        doc.description.toLowerCase().includes(lowerQuery) ||
-        doc.content.toLowerCase().includes(lowerQuery)
+    const normalizedQuery = query.trim().toLowerCase();
+    if (normalizedQuery) {
+      filtered = filtered.filter(doc =>
+        doc.title.toLowerCase().includes(normalizedQuery) ||
+        doc.description.toLowerCase().includes(normalizedQuery) ||
+        doc.content.toLowerCase().includes(normalizedQuery)
       );
     }
 
