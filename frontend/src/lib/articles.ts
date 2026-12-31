@@ -52,6 +52,7 @@ function getExplicitLastUpdated(value: unknown): string | null {
 export function isSafeArticleSlug(slug: string): boolean {
   if (typeof slug !== 'string' || !slug || slug === '.' || slug === '..') return false;
   if (slug.includes('\0') || slug.includes('/') || slug.includes('\\')) return false;
+  if (/^(?:\.|%2e){1,2}$/i.test(slug)) return false;
   return path.basename(slug) === slug;
 }
 
