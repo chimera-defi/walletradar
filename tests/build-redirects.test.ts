@@ -12,7 +12,7 @@ afterEach(() => {
   for (const root of tmpDirs.splice(0)) fs.rmSync(root, { recursive: true, force: true });
 });
 
-function runRedirects(entries: unknown[]) {
+function runRedirects(entries: unknown[], setup?: (frontend: string) => void) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'redirects-'));
   tmpDirs.push(root);
   const frontend = path.join(root, 'frontend');
@@ -24,6 +24,7 @@ function runRedirects(entries: unknown[]) {
   fs.writeFileSync(path.join(frontend, 'out', 'victim', 'index.html'), '<title>Victim</title>');
   fs.writeFileSync(path.join(frontend, 'out', 'evil.example', 'index.html'), '<title>Evil</title>');
   fs.writeFileSync(path.join(frontend, 'redirects', 'test.json'), JSON.stringify(entries));
+  if (setup) setup(frontend);
   const script = path.join(frontend, 'scripts', 'build-redirects.js');
   fs.copyFileSync(scriptSource, script);
   const result = spawnSync(process.execPath, [script], { cwd: frontend, encoding: 'utf8' });
@@ -112,5 +113,18 @@ describe('build-redirects path handling', () => {
     const html = fs.readFileSync(path.join(frontend, 'out', 'old', 'index.html'), 'utf8');
     expect(html).toContain('data-redirect-stub');
     expect(html).toContain('location.replace("/victim/#details")');
+  });
+
+  it('refuses a redirect through a symlinked directory escaping out/', () => {
+    const escape = fs.mkdtempSync(path.join(os.tmpdir(), 'redirect-escape-'));
+    tmpDirs.push(escape);
+    const { result, frontend } = runRedirects([{ from: '/old/', to: '/victim/' }], (f) => {
+      fs.symlinkSync(escape, path.join(f, 'out', 'old'));
+    });
+    expect(result.status).not.toBe(0);
+    expect(result.stderr).toMatch(/resolves outside out\//);
+    expect(fs.existsSync(path.join(escape, 'index.html'))).toBe(false);
+    expect(fs.existsSync(path.join(frontend, 'out', 'old', 'index.html'))).toBe(false);
+    expect(fs.existsSync(path.join(frontend, 'out', 'amplify-redirects.json'))).toBe(false);
   });
 });
