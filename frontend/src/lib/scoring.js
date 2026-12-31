@@ -492,8 +492,9 @@ function parseHardwareDisplayScore(cell) {
 }
 
 function parseHardwarePriceScore(cell) {
+  const normalized = String(cell || '').replace(/,/g, '');
   const amounts = Array.from(
-    String(cell || '').matchAll(/[$€]\s*(\d+(?:\.\d+)?)(?:\s*-\s*(?:[$€]\s*)?(\d+(?:\.\d+)?))?/g)
+    normalized.matchAll(/[$€]\s*(\d+(?:\.\d+)?)(?:\s*-\s*(?:[$€]\s*)?(\d+(?:\.\d+)?))?/g)
   ).flatMap((match) => [match[1], match[2]].filter(Boolean).map((value) => parseFloat(value)));
   if (!amounts.length) return { score: 4, note: 'Price not clear from table.' };
   const average = amounts.reduce((sum, value) => sum + value, 0) / amounts.length;
