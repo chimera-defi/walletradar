@@ -64,6 +64,13 @@ it('ignores entries whose status is not an own emoji key', () => {
   }
 });
 
+it('updates repo-linked tables whose first column is not Wallet', () => {
+  const doc = '| Repository | Last Commit | Status |\n|---|---|---|\n| [x](https://github.com/RabbyHub/Rabby) | Dec 18, 2026 | ✅ Active |';
+  const { text, changed } = applyToMarkdown(doc, entries);
+  expect(changed).toBe(1);
+  expect(text.split('\n')[2]).toBe('| [x](https://github.com/RabbyHub/Rabby) | Nov 5, 2026 | ✅ Active |');
+});
+
 it('joins by bold name in a metrics table without repo links', () => {
   const doc = '| Wallet | Last Commit | Stars | Issues | Ratio |\n|---|---|---|---|---|\n| **Rabby** | Oct 15, 2026 | 1,914 | 140 | 7.3% |\n| **Phantom** | Private | - | - | - |';
   const { text } = applyToMarkdown(doc, entries);
