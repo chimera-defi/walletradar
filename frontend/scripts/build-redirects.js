@@ -13,7 +13,7 @@ const baseUrl = (process.env.NEXT_PUBLIC_BASE_URL || 'https://walletradar.org').
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const outRoot = path.resolve(out);
-const realOutRoot = fs.realpathSync(outRoot);
+let realOutRoot;
 const pagePath = (p) => {
   if (typeof p !== 'string') return null;
   const stripped = p.replace(/^\/+|\/+$/g, '');
@@ -53,6 +53,7 @@ if (!fs.existsSync(out)) {
   console.error('build-redirects: out/ not found; run next build first');
   process.exit(1);
 }
+realOutRoot = fs.realpathSync(outRoot);
 
 const entries = [];
 const files = fs.existsSync(redirectsDir) ? fs.readdirSync(redirectsDir).filter((f) => f.endsWith('.json')).sort() : [];
