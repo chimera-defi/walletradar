@@ -43,7 +43,11 @@ export function Navigation() {
       <nav aria-label="Main" className="container mx-auto px-4">
         <div className="flex h-16 items-center justify-between">
           {/* Logo */}
-          <Link href="/" className="flex shrink-0 items-center space-x-2 min-h-11">
+          <Link
+            href="/"
+            onClick={() => setMobileMenuOpen(false)}
+            className="flex shrink-0 items-center space-x-2 min-h-11"
+          >
             <Wallet className="h-6 w-6 text-sky-600 dark:text-sky-400" />
             <span className="font-bold text-lg sm:text-xl text-foreground">{brand.displayName}</span>
           </Link>
@@ -54,6 +58,7 @@ export function Navigation() {
               <Link
                 key={item.href}
                 href={item.href}
+                onClick={() => setMobileMenuOpen(false)}
                 aria-current={isActive(pathname, item.href) ? 'page' : undefined}
                 className={cn(
                   !['/', '/explore', '/articles', '/docs'].includes(item.href) && 'hidden 2xl:block',
@@ -79,7 +84,7 @@ export function Navigation() {
               href={appendUtm(brand.twitterUrl)}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => trackOutboundLink(brand.twitterUrl, 'Twitter')}
+              onClick={() => { trackOutboundLink(brand.twitterUrl, 'Twitter'); setMobileMenuOpen(false); }}
               className="hidden sm:block text-muted-foreground hover:text-foreground transition-colors p-2"
               aria-label="Twitter"
             >
@@ -89,7 +94,7 @@ export function Navigation() {
               href={appendUtm(brand.githubUrl)}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => trackOutboundLink(brand.githubUrl, 'GitHub')}
+              onClick={() => { trackOutboundLink(brand.githubUrl, 'GitHub'); setMobileMenuOpen(false); }}
               className="hidden sm:block text-muted-foreground hover:text-foreground transition-colors p-2"
               aria-label="GitHub"
             >
@@ -138,7 +143,7 @@ export function Navigation() {
                   href={appendUtm(brand.twitterUrl)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={() => trackOutboundLink(brand.twitterUrl, 'Twitter')}
+                  onClick={() => { trackOutboundLink(brand.twitterUrl, 'Twitter'); setMobileMenuOpen(false); }}
                   className="inline-flex h-11 w-11 items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
                   aria-label="Twitter"
                 >
@@ -148,7 +153,7 @@ export function Navigation() {
                   href={appendUtm(brand.githubUrl)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={() => trackOutboundLink(brand.githubUrl, 'GitHub')}
+                  onClick={() => { trackOutboundLink(brand.githubUrl, 'GitHub'); setMobileMenuOpen(false); }}
                   className="inline-flex h-11 w-11 items-center justify-center text-muted-foreground hover:text-foreground transition-colors"
                   aria-label="GitHub"
                 >
