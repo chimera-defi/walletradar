@@ -51,4 +51,25 @@ describe('rehypeCollapsible', () => {
       children: [{ value: 'Keep' }],
     });
   });
+
+  it('does not pass a stale parent after a non-absorbing section closes', () => {
+    const tree: Root = {
+      type: 'root',
+      children: [h(2, 'Keep'), h(3, 'Sub'), p('tail')],
+    };
+    const collapse = (level: number, _text: string, parent: string) =>
+      level === 2 && _text === 'Keep' ? true : level === 3 && parent === 'Keep';
+    rehypeCollapsible({ collapse, absorbs: () => false })(tree);
+
+    expect(tree.children.map(node => (node.type === 'element' ? node.tagName : node.type))).toEqual([
+      'details',
+      'h3',
+      'p',
+    ]);
+    const details = tree.children[0];
+    if (details.type !== 'element') throw new Error('expected details');
+    const body = details.children[1];
+    if (body.type !== 'element') throw new Error('expected body');
+    expect(body.children).toEqual([]);
+  });
 });
