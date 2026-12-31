@@ -39,4 +39,21 @@ describe('DeFiLlama response handling', () => {
     expect(sent).toBeLessThan(totalBytes);
     expect(sent).toBeLessThan(12 * 1024 * 1024);
   });
+
+  it('skips invalid chain records instead of failing the whole batch', async () => {
+    const body = JSON.stringify([
+      { name: 12345, tvl: 1000 },
+      { name: 'ethereum', tvl: 500_000_000_000 },
+      { name: 'bsc', tvl: 'not a number' },
+      { tvl: 100 },
+      { name: 'ethereum', tvl: Infinity },
+    ]);
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(body, { status: 200 })));
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+
+    const stats = await getChainStats();
+
+    expect(stats.evmChains).toBe(1);
+    expect(stats.topChains.map(c => c.name)).toContain('ethereum');
+  });
 });
