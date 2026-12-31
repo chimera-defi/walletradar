@@ -35,3 +35,12 @@ describe('ExplorePage chain stats', () => {
     expect(text).not.toContain('undefined');
   });
 });
+
+describe('ExplorePage metadata', () => {
+  it('points the OG image at the explore-specific PNG', async () => {
+    const { metadata } = await import('../frontend/src/app/explore/page');
+    const images = metadata.openGraph.images as Array<{ url: string }>;
+    expect(images[0].url).toContain('/og-explore.png');
+    expect(images[0].url).not.toContain('/og-image.png');
+  });
+});
