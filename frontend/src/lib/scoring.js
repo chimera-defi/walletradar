@@ -515,7 +515,7 @@ function parseHardwareConnectivityScore(cell) {
   const hasNfc = text.includes('NFC');
   const hasWifi = text.includes('WiFi');
 
-  if ((hasQr || hasMicroSd) && !hasUsb && !hasBluetooth && !hasWifi) {
+  if ((hasQr || hasMicroSd) && !hasUsb && !hasBluetooth && !hasWifi && !hasNfc) {
     return { score: 10, note: 'Offline-first connectivity.' };
   }
   if (hasQr || hasMicroSd) {

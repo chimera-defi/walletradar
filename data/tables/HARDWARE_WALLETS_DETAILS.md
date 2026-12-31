@@ -334,10 +334,10 @@ Derived from [HARDWARE_WALLETS.md](./HARDWARE_WALLETS.md) by `scripts/sync_table
 | **BitBox** | 71.0 | 2 | BitBox02, BitBox02 Nova |
 | **SafePal** | 70.5 | 2 | SafePal S1, SafePal X1 |
 | **Cypherock** | 70.0 | 1 | Cypherock X1 Standard |
-| **ERA** | 70.0 | 1 | ERA Wallet |
 | **Krux** | 70.0 | 1 | Krux |
 | **SeedSigner** | 70.0 | 1 | SeedSigner |
 | **Blockstream** | 68.7 | 3 | Blockstream Jade, Blockstream Jade Plus, Blockstream Jade Core |
+| **ERA** | 68.0 | 1 | ERA Wallet |
 | **Specter** | 68.0 | 1 | Specter DIY |
 | **OneKey** | 66.3 | 4 | OneKey Pro, OneKey Pro 2, OneKey Classic 1S, OneKey Classic 1S Pure |
 | **NGRAVE** | 65.0 | 1 | NGRAVE ZERO |

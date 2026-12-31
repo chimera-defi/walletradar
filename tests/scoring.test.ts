@@ -138,6 +138,14 @@ describe('computeHardwareScore price parsing', () => {
   });
 });
 
+describe('computeHardwareScore connectivity parsing', () => {
+  it('treats NFC as an additional connection, not an offline-only QR wallet', () => {
+    const score = (conn: string) => computeHardwareScore({ ...HARDWARE_CELLS, Conn: conn }).score;
+    expect(score('QR/NFC')).toBe(score('QR/USB'));
+    expect(score('QR/NFC')).toBeLessThan(score('QR'));
+  });
+});
+
 describe('currency and comma parsing in fee cells', () => {
   const feesScore = (annualFee: string) => {
     const result = computeCardScore({ ...CARD_ACTIVE, 'Annual Fee': annualFee });
