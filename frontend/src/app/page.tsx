@@ -229,7 +229,7 @@ export default function HomePage() {
     const offer: Record<string, unknown> = {
       '@type': 'Offer',
       price: price.toString(),
-      priceCurrency: topHardware.price === undefined && topHardware.priceEur !== undefined ? 'EUR' : 'USD',
+      priceCurrency: topHardware.price == null && topHardware.priceEur != null ? 'EUR' : 'USD',
     };
     const unavailable = isInactiveOrDiscontinued(topHardware, getDiscontinuedNames('hardware'));
     if (unavailable) offer.availability = 'https://schema.org/OutOfStock';
