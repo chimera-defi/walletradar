@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 
 vi.mock('@/lib/markdown', () => ({
   getAllDocuments: () => [],
@@ -18,6 +18,16 @@ vi.mock('@/lib/articles', () => ({
       hasExplicitLastUpdated: false,
       author: 'x',
     },
+    {
+      slug: 'dated-article',
+      title: 'Dated',
+      description: 'x',
+      content: 'x',
+      category: 'guide',
+      lastUpdated: '2026-01-15',
+      hasExplicitLastUpdated: true,
+      author: 'x',
+    },
   ],
 }));
 vi.mock('@/lib/card-comparisons', () => ({ getCardPairs: () => [] }));
@@ -30,10 +40,12 @@ vi.mock('@/lib/table-date', () => ({
 
 describe('sitemap', () => {
   it('omits lastModified for articles without an explicit lastUpdated', async () => {
-    const { default: sitemap } = await import('./frontend/src/app/sitemap');
+    const { default: sitemap } = await import('../frontend/src/app/sitemap');
     const entries = sitemap();
     const article = entries.find((e: any) => e.url.includes('/articles/no-date-article/'));
     expect(article).toBeTruthy();
     expect(article.lastModified).toBeUndefined();
+    const dated = entries.find((e: any) => e.url.includes('/articles/dated-article/'));
+    expect(dated?.lastModified).toBe('2026-01-15');
   });
 });
