@@ -73,4 +73,41 @@ describe('card finder inputs', () => {
     expect(foreign.value).toBe('20.5');
     expect(hoisted.params.get('foreign')).toBe('20.5');
   });
+
+  it('snaps typed values that overflow to Infinity to the clamped ones', async () => {
+    host = document.createElement('div');
+    document.body.appendChild(host);
+    root = createRoot(host);
+    await act(async () => { root!.render(React.createElement(CardFinder, { cards: [card({})] })); });
+
+    // A browser number field keeps valid float syntax whose Number() overflows
+    // (e.g. typing 1e999); jsdom sanitizes it to "", so stub the value getter
+    // for the dispatch, then drop the stub so the re-render reads the real value.
+    const typeOverflow = async (el: HTMLInputElement, value: string) => {
+      let stored = value;
+      const prototypeSetter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value')!.set!;
+      Object.defineProperty(el, 'value', {
+        configurable: true,
+        get: () => stored,
+        set: (next: string) => { stored = next; prototypeSetter.call(el, next); },
+      });
+      await act(async () => { el.dispatchEvent(new Event('input', { bubbles: true })); });
+      delete (el as unknown as Record<string, unknown>).value;
+      await act(async () => { root!.render(React.createElement(CardFinder, { cards: [card({})] })); });
+    };
+
+    const inputs = () => Array.from(document.querySelectorAll('input[type="number"]')) as HTMLInputElement[];
+
+    await typeOverflow(inputs()[0], '1e999');
+    expect(inputs()[0].value).toBe('1000000');
+    expect(hoisted.params.get('spend')).toBe('1000000');
+
+    await typeOverflow(inputs()[0], '-1e999');
+    expect(inputs()[0].value).toBe('0');
+    expect(hoisted.params.get('spend')).toBe('0');
+
+    await typeOverflow(inputs()[1], '1e999');
+    expect(inputs()[1].value).toBe('100');
+    expect(hoisted.params.get('foreign')).toBe('100');
+  });
 });
