@@ -179,6 +179,11 @@ describe('resolveMarkdownLink', () => {
       expect(result).toEqual({ kind: 'internal', href: '/docs/ramps#section' });
     });
 
+    it('keeps everything after the first # in a fragment', () => {
+      const result = resolveMarkdownLink('data/tables/RAMPS.md#section#sub');
+      expect(result).toEqual({ kind: 'internal', href: '/docs/ramps#section#sub' });
+    });
+
     it('strips relative path prefixes (../) before resolving', () => {
       const result = resolveMarkdownLink('../data/tables/HARDWARE_WALLETS.md');
       expect(result).toEqual({ kind: 'internal', href: '/docs/hardware-wallets' });
