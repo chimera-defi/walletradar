@@ -132,6 +132,10 @@ describe('computeHardwareScore price parsing', () => {
   it('scores a EUR price above the neutral unknown-price value', () => {
     expect(computeHardwareScore(row('~€29')).score).toBeGreaterThan(computeHardwareScore(row('TBD')).score);
   });
+
+  it('reads thousands separators in hardware prices instead of the leading digits', () => {
+    expect(computeHardwareScore(row('$1,299')).score).toBe(computeHardwareScore(row('$1299')).score);
+  });
 });
 
 describe('currency and comma parsing in fee cells', () => {
