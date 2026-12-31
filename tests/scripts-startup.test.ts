@@ -174,4 +174,32 @@ describe('scripts entrypoints start without crashing', () => {
       fs.rmSync(dir, { recursive: true, force: true });
     }
   });
+
+  it('verify-crypto-cards.js keeps the Chromium sandbox enabled', () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'startup-cards-'));
+    try {
+      fs.mkdirSync(path.join(dir, 'playwright'), { recursive: true });
+      const capture = path.join(dir, 'args.json');
+      fs.writeFileSync(
+        path.join(dir, 'playwright', 'index.js'),
+        `const fs = require('fs');
+module.exports = { chromium: { launch: async (opts) => {
+  fs.writeFileSync(${JSON.stringify(capture)}, JSON.stringify(opts));
+  return { close: async () => {} };
+} } };
+`
+      );
+      run({
+        cmd: 'node',
+        args: ['scripts/verify-crypto-cards.js', 'unknown-card'],
+        env: { NODE_PATH: dir },
+      });
+      const opts = JSON.parse(fs.readFileSync(capture, 'utf8'));
+      const args: string[] = opts.args || [];
+      expect(args).not.toContain('--no-sandbox');
+      expect(args).not.toContain('--disable-setuid-sandbox');
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
 });
