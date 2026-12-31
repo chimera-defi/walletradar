@@ -63,10 +63,6 @@ function main(argv) {
       return 2;
     }
     if (arg === '--strict') {
-      if (strict) {
-        console.error('Duplicate argument: --strict');
-        return 2;
-      }
       strict = true;
       continue;
     }
