@@ -69,6 +69,15 @@ describe('wallet picker answer-to-filter mapping', () => {
     expect(isPickerComplete({ kind: 'software', platform: 'mobile', softwarePriority: 'open' })).toBe(true);
     expect(isPickerComplete({ kind: 'hardware', connectivity: 'USB-C', hardwarePriority: 'open' })).toBe(false);
   });
+
+  it('rejects invalid answer values', () => {
+    const badSoftware = { kind: 'software', platform: '<img>', softwarePriority: 'open' } as any;
+    const badHardware = { kind: 'hardware', connectivity: 'USB-C', hardwarePriority: 'open', budget: 'nope' } as any;
+    expect(isPickerComplete(badSoftware)).toBe(false);
+    expect(answersToFilters(badSoftware)).toBeNull();
+    expect(isPickerComplete(badHardware)).toBe(false);
+    expect(answersToFilters(badHardware)).toBeNull();
+  });
 });
 
 import { filterHardwareWallets, filterSoftwareWallets } from '../frontend/src/lib/wallet-filtering';
