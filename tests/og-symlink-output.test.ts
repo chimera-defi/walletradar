@@ -43,4 +43,15 @@ describe('assertSafeOutputPath', () => {
       fs.rmSync(root, { recursive: true, force: true });
     }
   });
+
+  it('rejects a symlinked parent directory that resolves inside the output directory', () => {
+    const { root, outDir } = fixture();
+    try {
+      const dirLink = path.join(outDir, 'linked-inside');
+      fs.symlinkSync(path.join(outDir, 'og'), dirLink);
+      expect(() => assertSafeOutputPath(path.join(dirLink, 'x.png'), outDir)).toThrow(/symlink/i);
+    } finally {
+      fs.rmSync(root, { recursive: true, force: true });
+    }
+  });
 });
