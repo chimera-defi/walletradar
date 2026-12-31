@@ -689,20 +689,29 @@ function foreignIn(s) {
     /\b(?:eur|gbp|cad|aud|chf|jpy|inr|nzd|hkd|sgd|mxn|brl)\b/i.test(s);
 }
 
-const oneOffClue = /one-off|issuance|activation|setup|\bkyc\b/i;
+const oneOffClue = /one[- ]off|one[- ]time|issuance|activation|setup|\bkyc\b/i;
 
 const feeClauseSplit = /(?:,(?!\d{3}(?!\d))|[;+]|\bor\b)/i;
 
-function parseDigits(s) {
-  return Array.from(String(s).replace(/,/g, '').matchAll(/(\d+(?:\.\d+)?)/g)).map((m) => parseFloat(m[1]));
+function parseForeignAmounts(s) {
+  const toNumber = (value) => parseFloat(String(value).replace(/,/g, ''));
+  const amounts = [];
+  const prefix = /(?:[£€¥₹₩₽]|\b(?:au|ca|nz|nt|mx|hk|a|c|s|r)\$|\b(?:eur|gbp|cad|aud|chf|jpy|inr|nzd|hkd|sgd|mxn|brl)\b)\s*(\d[\d,]*(?:\.\d+)?)(?:\s*[-–]\s*(\d[\d,]*(?:\.\d+)?))?/gi;
+  for (const match of String(s).matchAll(prefix)) {
+    amounts.push(toNumber(match[1]));
+    if (match[2]) amounts.push(toNumber(match[2]));
+  }
+  const suffix = /(\d[\d,]*(?:\.\d+)?)\s*(?:eur|gbp|cad|aud|chf|jpy|inr|nzd|hkd|sgd|mxn|brl)\b/gi;
+  for (const match of String(s).matchAll(suffix)) amounts.push(toNumber(match[1]));
+  return amounts;
 }
 
 function recurringForeignClauses(note) {
   return note.split(feeClauseSplit).map((c) => c.trim()).filter(Boolean).filter((c) => {
     if (oneOffClue.test(c)) return false;
     if (!foreignIn(c)) return false;
-    const digits = parseDigits(c);
-    return digits.length > 0 && digits.some((d) => d !== 0);
+    const amounts = parseForeignAmounts(c);
+    return amounts.length > 0 && amounts.some((d) => d !== 0);
   });
 }
 
@@ -715,10 +724,10 @@ function parseAnnualFeeScore(cell) {
     extractCurrencyAmounts(part).map((n) => (/\/\s*mo\b/.test(part) ? n * 12 : n)));
   for (const note of Array.from(text.matchAll(/\((.*?)\)/g)).map((m) => m[1])) {
     for (const clause of recurringForeignClauses(note)) {
-      const digits = parseDigits(clause);
-      if (!digits.length) continue;
+      const values = parseForeignAmounts(clause);
+      if (!values.length) continue;
       const mult = /\/\s*mo\b/.test(clause) ? 12 : 1;
-      amounts.push(Math.max(...digits) * mult);
+      amounts.push(Math.max(...values) * mult);
     }
   }
   if (!amounts.length) return 8;
