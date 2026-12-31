@@ -105,7 +105,7 @@ export function CardFinder({ cards }: { cards: CryptoCard[] }) {
               );
               writeQuery({ region, monthlySpend: nextSpend, foreignSharePct });
               const rawSpend = Number(nextText);
-              if (Number.isFinite(rawSpend) && (rawSpend < CARD_FINDER_LIMITS.monthlySpend.min || rawSpend > CARD_FINDER_LIMITS.monthlySpend.max)) {
+              if (rawSpend < CARD_FINDER_LIMITS.monthlySpend.min || rawSpend > CARD_FINDER_LIMITS.monthlySpend.max) {
                 setSpendText(String(nextSpend));
               }
             }}
@@ -129,7 +129,7 @@ export function CardFinder({ cards }: { cards: CryptoCard[] }) {
               );
               writeQuery({ region, monthlySpend, foreignSharePct: nextForeign });
               const rawForeign = Number(nextText);
-              if (Number.isFinite(rawForeign) && (rawForeign < CARD_FINDER_LIMITS.foreignSharePct.min || rawForeign > CARD_FINDER_LIMITS.foreignSharePct.max)) {
+              if (rawForeign < CARD_FINDER_LIMITS.foreignSharePct.min || rawForeign > CARD_FINDER_LIMITS.foreignSharePct.max) {
                 setForeignText(String(nextForeign));
               }
             }}
