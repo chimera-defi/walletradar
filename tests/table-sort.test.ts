@@ -30,6 +30,13 @@ describe('cellNumber', () => {
     expect(cellNumber('$-5M')).toBe(-5e6);
   });
 
+  it('uses an earlier percentage over a later dollar amount', () => {
+    expect(cellNumber('1.7% + $0.10 (1.02% with Emerald)')).toBeCloseTo(1.7);
+    expect(cellNumber('1% (min $0.4)')).toBe(1);
+    const fees = ['1.5% + 1% cross-border', '1.7% + $0.10 (1.02% with Emerald)', '1% (min $0.4)'];
+    expect([...fees].sort((a, b) => compareTableCells(a, b, 'asc'))).toEqual(['1% (min $0.4)', '1.5% + 1% cross-border', '1.7% + $0.10 (1.02% with Emerald)']);
+  });
+
   it('handles signed percentages, ranges and non-numeric cells', () => {
     expect(cellNumber('−0.0001% (rebate)')).toBeCloseTo(-0.0001);
     expect(cellNumber('2-3%')).toBe(2);
