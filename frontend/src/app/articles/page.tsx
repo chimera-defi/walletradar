@@ -90,7 +90,7 @@ export default function ArticlesPage() {
     { label: 'Home', href: '/' },
     { label: 'Articles', href: '/articles' },
   ], brand.baseUrl);
-  const itemListSchema = generateItemListSchema('Articles', articles.map((a) => ({ name: a.title, href: `/articles/${a.slug}` })), brand.baseUrl);
+  const itemListSchema = generateItemListSchema('Articles', sections.flatMap((s) => s.list).map((a) => ({ name: a.title, href: `/articles/${a.slug}` })), brand.baseUrl);
 
   return (
     <div className="container mx-auto px-4 py-8 max-w-7xl">
