@@ -31,15 +31,30 @@ if (!sitemap.includes('<loc>')) {
 
 // Sitemap integrity: unique <loc>s, every HTML <loc> is a built page, no redirect stub is listed.
 const pageFor = (u) => {
-  const p = new URL(u).pathname.replace(/^\/+|\/+$/g, '');
+  let parsed;
+  try {
+    parsed = new URL(u);
+  } catch {
+    return null;
+  }
+  const p = parsed.pathname.replace(/^\/+|\/+$/g, '');
   return resolveInOut(path.join(p, 'index.html'));
 };
 const locs = [...sitemap.matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => m[1].trim());
+const locUrl = (l) => {
+  try {
+    return new URL(l);
+  } catch {
+    return null;
+  }
+};
 const siteProblems = [];
 const dupes = locs.filter((l, i) => locs.indexOf(l) !== i);
 if (dupes.length) siteProblems.push('duplicate <loc>: ' + [...new Set(dupes)].join(', '));
 for (const l of locs) {
-  if (/\.(xml|txt)$/.test(new URL(l).pathname)) continue; // non-HTML entries (merchant feed, llms.txt)
+  const u = locUrl(l);
+  if (!u) { siteProblems.push(`invalid <loc>: ${l}`); continue; }
+  if (/\.(xml|txt)$/.test(u.pathname)) continue; // non-HTML entries (merchant feed, llms.txt)
   const f = pageFor(l);
   if (!f || !fs.existsSync(f)) { siteProblems.push(`<loc> has no built page: ${l}`); continue; }
   if (fs.readFileSync(f, 'utf8').includes('data-redirect-stub')) siteProblems.push(`<loc> is a redirect stub: ${l}`);
@@ -64,7 +79,12 @@ const decodeEntities = (value) => value
   .replace(/&lt;/g, '<')
   .replace(/&gt;/g, '>')
   .replace(/&amp;/g, '&');
-const origin = new URL(locs[0]).origin;
+const firstLoc = locs.map(locUrl).find(Boolean);
+if (!firstLoc) {
+  console.error('sitemap.xml has no usable <loc> entries');
+  process.exit(1);
+}
+const origin = firstLoc.origin;
 const metadataProblems = [];
 const titles = new Map();
 const canonicals = new Map();
@@ -141,7 +161,7 @@ if (metaCspMatch && fs.existsSync(customHttpPath)) {
   }
 }
 // Every non-stub, indexable built page must be listed in the sitemap.
-const sitemapPaths = new Set(locs.map((loc) => new URL(loc).pathname));
+const sitemapPaths = new Set(locs.map((loc) => locUrl(loc)?.pathname).filter(Boolean));
 for (const { rel } of pageHtml) {
   if (rel === '404.html' || rel.startsWith('404/') || rel.startsWith('_not-found/')) continue;
   const pathname = ('/' + rel).replace(/index\.html$/, '');
@@ -161,7 +181,7 @@ if (cspProblems.length) {
 }
 
 // Every canonical comparison image must point to an exported image file.
-for (const loc of locs.filter((l) => /^\/compare\/[^/]+\/$/.test(new URL(l).pathname))) {
+for (const loc of locs.filter((l) => { const u = locUrl(l); return u && /^\/compare\/[^/]+\/$/.test(u.pathname); })) {
   const page = pageFor(loc);
   if (!page) { siteProblems.push(`${loc}: page path escapes out/`); continue; }
   if (!fs.existsSync(page)) continue;
@@ -182,10 +202,22 @@ for (const loc of locs.filter((l) => /^\/compare\/[^/]+\/$/.test(new URL(l).path
 // Redirects: every entry has a stub that points at an existing page; amplify-redirects.json parses.
 const redirectsDir = path.join(__dirname, '..', 'redirects');
 const entries = fs.existsSync(redirectsDir)
-  ? fs.readdirSync(redirectsDir).filter((f) => f.endsWith('.json')).flatMap((f) => JSON.parse(fs.readFileSync(path.join(redirectsDir, f), 'utf8')))
+  ? fs.readdirSync(redirectsDir).filter((f) => f.endsWith('.json')).flatMap((f) => {
+    let list;
+    try {
+      list = JSON.parse(fs.readFileSync(path.join(redirectsDir, f), 'utf8'));
+    } catch (e) {
+      siteProblems.push(`${f}: invalid JSON (${e.message})`);
+      return [];
+    }
+    if (!Array.isArray(list)) { siteProblems.push(`${f}: expected an array`); return []; }
+    return list;
+  })
   : [];
 for (const loc of locs) {
-  const match = new URL(loc).pathname.match(/^\/compare\/([^/]+)-vs-([^/]+)\/$/);
+  const u = locUrl(loc);
+  if (!u) continue;
+  const match = u.pathname.match(/^\/compare\/([^/]+)-vs-([^/]+)\/$/);
   if (match) entries.push({ from: `/compare/${match[2]}-vs-${match[1]}/`, to: `/compare/${match[1]}-vs-${match[2]}/` });
 }
 for (const e of entries) {
