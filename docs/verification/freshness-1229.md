@@ -1,61 +1,61 @@
 # Freshness log 2026-12-29
 
-Per product per table: verified 2026-12-29 (cells rechecked from primary pages or APIs in the 2026-12-29 refresh passes, or in the 2026-12-29/30 recheck passes in `recheck-1229-*.md` for products the refresh passes did not verify) or blocked with the real error recorded in those logs. GitHub issue 20. Blocked cells that need a signed-in or real browser are listed at the end as URL | field | result file. Counts below are re-derived from the product tables in this file.
+Per product per table: verified 2026-12-29 (cells rechecked from primary pages or APIs in the 2026-12-29 refresh passes, or in the 2026-12-29/30 recheck passes in `recheck-1229-*.md` or the 2026-12-31 headless-browser retry in `recheck-1231-blocked.md` for products the refresh passes did not verify) or blocked with the real error recorded in those logs. GitHub issue 20. Blocked cells that need a signed-in or real browser are listed at the end as URL | field | result file. Counts below are re-derived from the product tables in this file.
 
 ## Counts (re-derived from the tables below)
 
 | Category | Products | Verified | Blocked |
 |---|---|---|---|
-| Software wallets | 34 | 19 | 15 |
-| Hardware wallets | 44 | 39 | 5 |
-| Crypto cards | 75 | 65 | 10 |
+| Software wallets | 34 | 23 | 11 |
+| Hardware wallets | 44 | 42 | 2 |
+| Crypto cards | 75 | 66 | 9 |
 | On/off-ramps | 22 | 22 | 0 |
 | QR payments | 9 | 9 | 0 |
 | Perp DEXes | 20 | 20 | 0 |
 | Lending | 15 | 15 | 0 |
 | Launchpads | 8 | 8 | 0 |
-| Prediction markets | 8 | 7 | 1 |
-| Total | 235 | 204 | 31 |
+| Prediction markets | 8 | 8 | 0 |
+| Total | 235 | 213 | 22 |
 
-Notes: QR payments includes Noncer, a details-only unscored product verified in `recheck-1229-qr.md` (absent from the scored QR table). YODL Pay counts as verified; its Switzerland regions cell is blocked (conflicting official pages) and is listed under blocked cells below. Polymarket was in neither a refresh scope cell nor a recheck pass, so it stays blocked as not rechecked 2026-12-29.
+Notes: QR payments includes Noncer, a details-only unscored product verified in `recheck-1229-qr.md` (absent from the scored QR table). YODL Pay counts as verified; its Switzerland regions cell is blocked (conflicting official pages) and is listed under blocked cells below. The 2026-12-31 headless-browser retry verified 9 previously blocked products (Rabby, Ambire, Enkrypt, Kohaku, KeepKey, Ledger Nano Gen5, Ledger Stax, MEXC Global Card, Polymarket), moving the total to 213/235; the remaining 22 blocked products are recorded in `recheck-1231-blocked.md`.
 
 ## Software wallets
 
 | Product | 2026-12-29 | Blocked reason |
 |---|---|---|
-| Ambire | blocked | https://www.ambire.com/security HTTP 404 — Audits year unverified this pass; homepage silent on Funding investors, API, Testnets (see recheck-1229-software.md) |
+| Ambire | verified (homepage and audits repo rechecked 2026-12-31 with headless Chromium, see recheck-1231-blocked.md) — Audits 2025 confirmed in ambire-common audits repo; Funding/API/Testnets not stated on rendered homepage, flagged | |
 | MetaMask | verified (cells rechecked 2026-12-29, see recheck-1229-software.md) — ENS subdomains not separately evidenced, flagged | |
-| Rabby | blocked | https://rabby.io/ returns "You need to enable JavaScript to run this app." (JS-only empty content) — homepage-derived cells (Devices, Best For copy, TxSim/Scam/HW/ENS/Funding) unverified this pass (see recheck-1229-software.md) |
+| Rabby | verified (homepage rechecked 2026-12-31 with headless Chromium, see recheck-1231-blocked.md) — Devices/TxSim/Funding DeBank confirmed on rendered homepage; Scam/ENS/HW not separately evidenced, flagged | |
 | Trust | verified (cells rechecked 2026-12-29, see recheck-1229-software.md) — repo archived read-only 2026-12-21; Active reflects last commit 2026-12-14 per existing note | |
 | Brave | verified (cells rechecked 2026-12-29, see recheck-1229-software.md) — Bitcoin row not shown on wallet page, flagged; Scam/ENS silent on page | |
 | Safe | verified (cells rechecked 2026-12-29, see refresh-1229-software.md) | |
 | Rainbow | verified (cells rechecked 2026-12-29, see recheck-1229-software.md) — Scam/ENS/HW/API/Audits not re-evidenced on fetched pages, flagged; Solana in flight watch item | |
 | Coinbase | verified (cells rechecked 2026-12-29, see refresh-1229-software.md) | |
-| Ledger Live | blocked | https://ledger.com/security audit list not rendered (JS), /security/audits 404; https://www.ledger.com/supported-crypto-assets JS-only — chains Move/Cosmos extra unverifiable statically (see recheck-1229-software.md) |
-| Phantom | blocked | https://github.com/phantom/audit-reports linked from security page returns HTTP 404 publicly — Audits firms/years unverifiable; Funding total not stated on official about page (see recheck-1229-software.md) |
+| Ledger Live | blocked | 2026-12-31 headless retry: /security redirects to homepage, /security/audits still 404, supported-crypto-assets renders only the first paginated page so Move/Cosmos extra still unverified (see recheck-1231-blocked.md) |
+| Phantom | blocked | 2026-12-31 headless retry: security page renders but github.com/phantom/audit-reports still 404; about page lists Series A/C rounds but no funding total (see recheck-1231-blocked.md) |
 | Bitget Wallet | verified (cells rechecked 2026-12-29, see refresh-1229-software.md) | |
-| OKX | blocked | https://web3.okx.com/en/wallet/features HTTP 404, feature/security pages JS-only — License/API/Audits/TxSim/Scam/ENS/HW/Funding cells not recheckable statically (see recheck-1229-software.md) |
-| Zerion | blocked | audit firms public (Cure53, SlowMist, Zokyo, Secfault) but dates/reports not public on https://zerion.io/security — Audits year unverifiable; TxSim vs security-page preview claim left unchanged to stay consistent with FAQ line 191 (see recheck-1229-software.md) |
+| OKX | blocked | 2026-12-31 headless retry: /wallet renders 122+ networks but /wallet/features and /wallet/security still 404; License/API/Audits/TxSim/Scam/ENS/HW/Funding not recheckable (see recheck-1231-blocked.md) |
+| Zerion | blocked | 2026-12-31 headless retry: /security renders "four independent firms" with no names, dates or report links — Audits year still unverifiable (see recheck-1231-blocked.md) |
 | Uniswap | verified (cells rechecked 2026-12-29, see refresh-1229-software.md) | |
 | PillarX | verified (cells rechecked 2026-12-29, see refresh-1229-software.md) | |
-| Sequence | blocked | https://docs.sequence.xyz/security HTTP 404 — Audits cell unverifiable this pass (see recheck-1229-software.md) |
+| Sequence | blocked | 2026-12-31 headless retry: https://docs.sequence.xyz/security still HTTP 404 — Audits cell unverifiable (see recheck-1231-blocked.md) |
 | Zeus | verified (cells rechecked 2026-12-29, see refresh-1229-software.md) | |
-| MEW | blocked | https://www.myetherwallet.com/ HTTP 403 Cloudflare — homepage-sourced cells unverifiable statically (see recheck-1229-software.md) |
-| Enkrypt | blocked | https://www.enkrypt.com/ returned only frontmatter (JS-only) — homepage cells (BestFor/RPC/API/Audits/TxSim/Account/Scam/ENS) unverifiable statically (see recheck-1229-software.md) |
+| MEW | blocked | 2026-12-31 headless retry: myetherwallet.com redirects to /blocked (anti-bot), homepage cells still unverifiable (see recheck-1231-blocked.md) |
+| Enkrypt | verified (homepage rechecked 2026-12-31 with headless Chromium, see recheck-1231-blocked.md) — chains/hardware/MEW confirmed on rendered homepage; RPC/API/Audits/TxSim/Account/Scam/ENS not re-evidenced, flagged | |
 | Status | verified (cells rechecked 2026-12-29, see recheck-1229-software.md) — extension is beta Portfolio Wallet product, Core marked partial on that basis | |
 | Mt Pelerin (Bridge Wallet) | verified (cells rechecked 2026-12-29, see refresh-1229-software.md) | |
 | Taho | verified (cells rechecked 2026-12-29, see recheck-1229-software.md) | |
 | imToken | verified (cells rechecked 2026-12-29, see recheck-1229-software.md) — License/API/Audits 2018/TxSim/Account/Testnets not re-fetched this pass, flagged | |
-| Kohaku | blocked | Account cell 7702+4337: 4337 confirmed (Pimlico paymaster env) but 7702 not visible in repo README this pass — unverified (see recheck-1229-software.md) |
+| Kohaku | verified (Account 7702+4337 confirmed 2026-12-31: Pimlico 4337 env in README and EIP-7702 authorization code in repo, see recheck-1231-blocked.md) | |
 | Gem Wallet | verified (cells rechecked 2026-12-29, see refresh-1229-software.md) | |
-| Wigwam | blocked | https://wigwam.app/ HTTP 403 — homepage cells unverifiable; repo cells rechecked (see recheck-1229-software.md) |
+| Wigwam | blocked | 2026-12-31 headless retry: wigwam.app Cloudflare challenge HTTP 403 — homepage cells still unverifiable (see recheck-1231-blocked.md) |
 | NuFi | verified (cells rechecked 2026-12-29, see refresh-1229-software.md) | |
 | Frame | verified (cells rechecked 2026-12-29, see recheck-1229-software.md) | |
-| 1inch | blocked | audit logos (SlowMist + Cure53) on https://1inch.com/wallet/ carry no dates or report links — Audits unverifiable; store-page cells need signed-in/JS (see recheck-1229-software.md) |
-| Argent | blocked | EVM chain icon not confirmed on https://www.ready.co/ready-x (Starknet wallet; no EVM chains listed) — Chains cell partially unverifiable; Funding silent on homepage (see recheck-1229-software.md) |
+| 1inch | blocked | 2026-12-31 headless retry: /wallet renders but SlowMist/Cure53 audit logos still carry no dates or report links (see recheck-1231-blocked.md) |
+| Argent | blocked | 2026-12-31 headless retry: ready.co/ready-x renders as Starknet-only with no EVM chains or funding named (see recheck-1231-blocked.md) |
 | Exodus | verified (cells rechecked 2026-12-29, see recheck-1229-software.md) — XRP/assets detail behind /assets not fetched, flagged | |
-| Daimo | blocked | current company funding not published on https://daimo.com/ (repo funding.json shows Optimism RetroPGF grant) — Funding left unchanged, unverifiable (see recheck-1229-software.md) |
-| Block | blocked | blockwallet.io and www.blockwallet.io unreachable (transport error, not HTTP) — homepage cells unverifiable; repo cells rechecked (see recheck-1229-software.md) |
+| Daimo | blocked | 2026-12-31 headless retry: daimo.com renders as B2B stablecoin ramp page with no funding disclosure (see recheck-1231-blocked.md) |
+| Block | blocked | 2026-12-31 headless retry: blockwallet.io DNS ERR_NAME_NOT_RESOLVED — homepage cells still unverifiable (see recheck-1231-blocked.md) |
 | Ownbit | verified (cells rechecked 2026-12-29, see refresh-1229-software.md) | |
 
 ## Hardware wallets
@@ -72,7 +72,7 @@ Notes: QR payments includes Noncer, a details-only unscored product verified in 
 | Trezor Safe 5 | verified (cells rechecked 2026-12-29, see recheck-1229-hardware.md) | |
 | Trezor Safe 7 | verified (cells rechecked 2026-12-29, see recheck-1229-hardware.md) | |
 | Trezor Safe 3 | verified (cells rechecked 2026-12-29, see recheck-1229-hardware.md) | |
-| Foundation Passport (Core) | blocked | discontinued row: foundation.xyz sells Passport Prime only; the Core blog page (foundation.xyz/blog/passport-is-now-passport-core) states no price, so Price cannot be rechecked; struck row kept (see recheck-1229-hardware.md) |
+| Foundation Passport (Core) | blocked | 2026-12-31 headless retry: Core blog page renders but states no price; struck discontinued row kept (see recheck-1231-blocked.md) |
 | Blockstream Jade | verified (cells rechecked 2026-12-29, see recheck-1229-hardware.md) | |
 | BitBox02 | verified (cells rechecked 2026-12-29, see refresh-1229-hardware.md) | |
 | Blockstream Jade Plus | verified (cells rechecked 2026-12-29, see recheck-1229-hardware.md) | |
@@ -91,20 +91,20 @@ Notes: QR payments includes Noncer, a details-only unscored product verified in 
 | OneKey Classic 1S | verified (cells rechecked 2026-12-29, see recheck-1229-hardware.md) | |
 | Ledger Nano S+ | verified (cells rechecked 2026-12-29, see refresh-1229-hardware.md) | |
 | Blockstream Jade Core | verified (cells rechecked 2026-12-29, see recheck-1229-hardware.md) | |
-| KeepKey | blocked | keepkey.com serves a Next.js error shell (HTTP 200 empty __next_error__ page) and shop.keepkey.com is unreachable on 2026-12-29; Price, Display OLED, Funding ShapeShift not recheckable (see recheck-1229-hardware.md) |
+| KeepKey | verified (homepage/about rechecked 2026-12-31 with headless Chromium, see recheck-1231-blocked.md) — $59.95 price, OLED display and ShapeShift history confirmed | |
 | Firefly | verified (cells rechecked 2026-12-29, see refresh-1229-hardware.md) | |
-| Ledger Nano Gen5 | blocked | price unchanged; www.ledger.com/ledger-nano-gen5 returns 404 so Secure Element EAL6+ not restated on an official page 2026-12-29 (see recheck-1229-hardware.md) |
+| Ledger Nano Gen5 | verified (shop page rechecked 2026-12-31 with headless Chromium, see recheck-1231-blocked.md) — $179, ST33K1M5 EAL6+, mono E-Ink touch and USB/BT/NFC confirmed | |
 | Ledger Flex | verified (cells rechecked 2026-12-29, see recheck-1229-hardware.md) | |
 | Ledger Nano S | verified (cells rechecked 2026-12-29, see refresh-1229-hardware.md) | |
 | Bitkey | verified (cells rechecked 2026-12-29, see refresh-1229-hardware.md) | |
 | imKey Pro | verified (cells rechecked 2026-12-29, see refresh-1229-hardware.md) | |
 | Ledger Nano X | verified (cells rechecked 2026-12-29, see recheck-1229-hardware.md) | |
-| Ledger Stax | blocked | price unchanged; ledger.com/ledger-stax redirects to an academy topic page with no secure-element spec, so EAL6+ not restated 2026-12-29 (see recheck-1229-hardware.md) |
+| Ledger Stax | verified (shop page rechecked 2026-12-31 with headless Chromium, see recheck-1231-blocked.md) — $399, ST33K1M5 EAL6+, E-Ink touch and USB/BT/NFC confirmed | |
 | Ellipal Titan 2.0 | verified (cells rechecked 2026-12-29, see refresh-1229-hardware.md) | |
 | SecuX V20 | verified (cells rechecked 2026-12-29, see refresh-1229-hardware.md) | |
 | Tangem Wallet | verified (cells rechecked 2026-12-29, see recheck-1229-hardware.md) | |
 | GridPlus Lattice1 | verified (cells rechecked 2026-12-29, see refresh-1229-hardware.md) | |
-| Arculus | blocked | getarculus.com serves JS-rendered pages with no price in the HTML (buy page empty); Price not recheckable 2026-12-29 (see recheck-1229-hardware.md) |
+| Arculus | blocked | 2026-12-31 headless retry: getarculus.com Cloudflare challenge HTTP 403 — Price still unverifiable (see recheck-1231-blocked.md) |
 | BC Vault | verified (cells rechecked 2026-12-29, see refresh-1229-hardware.md) | |
 
 ## Crypto cards
@@ -121,7 +121,7 @@ Notes: QR payments includes Noncer, a details-only unscored product verified in 
 | Bitget Wallet Card | verified (cells rechecked 2026-12-29, see recheck-1229-cards.md) | |
 | Bybit Card | verified (cells rechecked 2026-12-29, see refresh-1229-cards.md) | |
 | EtherFi Cash | verified (cells rechecked 2026-12-29, see refresh-1229-cards.md) | |
-| Solflare Card | blocked | HTTP 520 from solflare.com/card; headless Chromium also returned "Too many requests." (see recheck-1229-cards.md) |
+| Solflare Card | blocked | 2026-12-31 headless retry: solflare.com/card still HTTP 520 (see recheck-1231-blocked.md) |
 | Avici Money | verified (cells rechecked 2026-12-29, see recheck-1229-cards.md) | |
 | Kraken Card | verified (cells rechecked 2026-12-29, see refresh-1229-cards.md) | |
 | MetaMask Card | verified (cells rechecked 2026-12-29, see recheck-1229-cards.md) | |
@@ -139,7 +139,7 @@ Notes: QR payments includes Noncer, a details-only unscored product verified in 
 | Solid | verified (cells rechecked 2026-12-29, see recheck-1229-cards.md) | |
 | Crypto.com Visa | verified (cells rechecked 2026-12-29, see refresh-1229-cards.md) | |
 | Fuse Wallet Card | verified (cells rechecked 2026-12-29, see recheck-1229-cards.md) | |
-| RedotPay | blocked | HTTP 403 from redotpay.com (see recheck-1229-cards.md) |
+| RedotPay | blocked | 2026-12-31 headless retry: redotpay.com HTTP 502 (see recheck-1231-blocked.md) |
 | COCA | verified (cells rechecked 2026-12-29, see recheck-1229-cards.md) | |
 | Exa Card | verified (issuer pages read 2026-12-29, see docs/verification/cards-additions-1229.md) | |
 | Ledger CL Card | verified (cells rechecked 2026-12-29, see recheck-1229-cards.md) | |
@@ -155,7 +155,7 @@ Notes: QR payments includes Noncer, a details-only unscored product verified in 
 | Shakepay Card | verified (cells rechecked 2026-12-29, see recheck-1229-cards.md) | |
 | Swissborg Card | verified (cells rechecked 2026-12-29, see recheck-1229-cards.md) | |
 | Uphold Card | verified (cells rechecked 2026-12-29, see refresh-1229-cards.md) | |
-| Hi Card | blocked | hi.com is a JS shell with no card content; help.hi.com/en/ rendered empty in headless Chromium (see recheck-1229-cards.md) |
+| Hi Card | blocked | 2026-12-31 headless retry: hi.com renders as bank app shell with no card content; help.hi.com/en/ lists categories without a Card product (see recheck-1231-blocked.md) |
 | Plasma One | verified (cells rechecked 2026-12-29, see recheck-1229-cards.md) | |
 | Pulsar Money | verified (cells rechecked 2026-12-29, see recheck-1229-cards.md) | |
 | Kast | verified (cells rechecked 2026-12-29, see recheck-1229-cards.md) | |
@@ -171,17 +171,17 @@ Notes: QR payments includes Noncer, a details-only unscored product verified in 
 | CoinJar Card | verified (cells rechecked 2026-12-29, see recheck-1229-cards.md) | |
 | Square Credit Card (Bitcoin rewards) | verified (cells rechecked 2026-12-29, see recheck-1229-cards.md) | |
 | Xplace Platinum | verified (cells rechecked 2026-12-29, see recheck-1229-cards.md) | |
-| Gate Card (Visa, intl) | blocked | HTTP 403 Access Denied (Akamai) at https://www.gate.com/card (see recheck-1229-cards.md) |
-| Pionex Card | blocked | HTTP 503 "no healthy upstream" at https://www.pionex.com/blog/pionex-card-review/ (see recheck-1229-cards.md) |
+| Gate Card (Visa, intl) | blocked | 2026-12-31 headless retry: gate.com/card still HTTP 403 Access Denied (Akamai) (see recheck-1231-blocked.md) |
+| Pionex Card | blocked | 2026-12-31 headless retry: pionex.com blog HTTP 503 (see recheck-1231-blocked.md) |
 | Tangem Pay | verified (cells rechecked 2026-12-29, see recheck-1229-cards.md) | |
-| Gate US Card | blocked | HTTP 403 Access Denied (Akamai) at https://www.gate.com/en-us/card (see recheck-1229-cards.md) |
-| Kontigo | blocked | official homepage still markets Kontigo Card/Kontigo Credit, contradicting prior Jan 2026 discontinuation; no current terms/fees found to confirm status (see recheck-1229-cards.md) |
+| Gate US Card | blocked | 2026-12-31 headless retry: gate.com/en-us/card still HTTP 403 Access Denied (Akamai) (see recheck-1231-blocked.md) |
+| Kontigo | blocked | 2026-12-31 headless retry: homepage and FAQ render and market Kontigo Card but still show no current terms/fees to resolve status conflict (see recheck-1231-blocked.md) |
 | Deblock | verified (cells rechecked 2026-12-29, see recheck-1229-cards.md) | |
 | Nummus Wallet Card | verified (cells rechecked 2026-12-29, see recheck-1229-cards.md) | |
 | Phantom Cash Card | verified (cells rechecked 2026-12-29, see recheck-1229-cards.md) | |
-| Orbi Card | blocked | HTTP 403 Forbidden at https://orbi.mx (see recheck-1229-cards.md) |
-| MEXC Global Card | blocked | HTTP 403 Access Denied (Akamai) at https://www.mexc.com/buy-crypto/mexc-card (see recheck-1229-cards.md) |
-| Spendly | blocked | CloudFront 403 / anti-bot JS redirect; no Spendly product page served at https://www.usespendly.com (see recheck-1229-cards.md) |
+| Orbi Card | blocked | 2026-12-31 headless retry: orbi.mx still HTTP 403 Forbidden (see recheck-1231-blocked.md) |
+| MEXC Global Card | verified (official card and support fee pages rechecked 2026-12-31 with headless Chromium, see recheck-1231-blocked.md) — support article confirms 1% transaction fee, 0% FX markup, $0 annual and $0 virtual issuance; discontinued status kept from official notice | |
+| Spendly | blocked | 2026-12-31 headless retry: usespendly.com serves a "This domain is for sale" placeholder, no product page (see recheck-1231-blocked.md) |
 | 1inch Card | verified (cells rechecked 2026-12-29, see recheck-1229-cards.md) | |
 | BitPay Card | verified (cells rechecked 2026-12-29, see refresh-1229-cards.md) | |
 | Gnosis Pay | verified (cells rechecked 2026-12-29, see recheck-1229-cards.md) | |
@@ -291,7 +291,7 @@ Notes: QR payments includes Noncer, a details-only unscored product verified in 
 | Product | 2026-12-29 | Blocked reason |
 |---|---|---|
 | Kalshi | verified (cells rechecked 2026-12-29, see refresh-1229-predict.md) | |
-| Polymarket | blocked | no cell rechecked 2026-12-29; outside the refresh scope (no flagged cell). Last table recheck: see Last Updated line in PREDICTION_MARKETS.md |
+| Polymarket | verified (cells rechecked 2026-12-31 with headless Chromium, see recheck-1231-blocked.md) — site footer confirms separate CFTC-regulated US venue; help/docs/fees pages confirm Polygon, on-chain CLOB, USDC/pUSD; DefiLlama volume cells unchanged | |
 | Opinion | verified (cells rechecked 2026-12-29, see refresh-1229-predict.md) | |
 | Limitless | verified (cells rechecked 2026-12-29, see refresh-1229-predict.md) | |
 | Myriad | verified (cells rechecked 2026-12-29, see refresh-1229-predict.md) | |
