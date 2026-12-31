@@ -877,7 +877,7 @@ function generateCardsFindImage() {
 
 async function main() {
   if (process.argv.includes('--only=how-wallet-radar-works')) {
-    const articleDir = path.join(OUTPUT_DIR, 'og', 'articles');
+    const articleDir = assertSafeOutputPath(path.join(OUTPUT_DIR, 'og', 'articles'), OUTPUT_DIR);
     fs.mkdirSync(articleDir, { recursive: true });
     saveCanvas(generateHowItWorksImage(), 'og/articles/how-wallet-radar-works.png');
     return;

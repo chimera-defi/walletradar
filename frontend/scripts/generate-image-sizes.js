@@ -27,6 +27,7 @@ if (fs.existsSync(base)) {
       buf.length < 33 ||
       buf.toString('latin1', buf.length - 8, buf.length - 4) !== 'IEND' ||
       !buf.subarray(0, 8).equals(PNG_SIGNATURE) ||
+      buf.readUInt32BE(8) !== 13 ||
       buf.toString('latin1', 12, 16) !== 'IHDR' ||
       !buf.readUInt32BE(16) ||
       !buf.readUInt32BE(20)

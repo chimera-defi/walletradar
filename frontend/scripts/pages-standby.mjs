@@ -2,8 +2,9 @@
 // Adds CNAME and .nojekyll, and copies the Amplify CSP (customHttp.yml) into each page as a meta tag.
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 
-const out = new URL('../out', import.meta.url).pathname
+const out = fileURLToPath(new URL('../out', import.meta.url))
 const yml = readFileSync(new URL('../../customHttp.yml', import.meta.url), 'utf8')
 const cspRaw = yml.match(/key: 'Content-Security-Policy'\s+value: "((?:[^"\\]|\\.)*)"/)?.[1]
 if (!cspRaw) throw new Error('CSP not found in customHttp.yml')

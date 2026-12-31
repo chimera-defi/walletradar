@@ -344,6 +344,34 @@ echo '{}'
     expect(parsed.wallets[0].stars).toBeNull();
     expect(parsed.wallets[0].injected).toBeUndefined();
   }, 30_000);
+
+  it('normalizes abbreviated fallback counts exactly', () => {
+    const bin = fixtureBin('wr-refresh-count-');
+    const dir = path.dirname(bin);
+    fs.mkdirSync(path.join(dir, 'scripts', 'lib'), { recursive: true });
+    fs.mkdirSync(path.join(dir, 'data', 'tables'), { recursive: true });
+    fs.copyFileSync(hardwareScript, path.join(dir, 'scripts', 'refresh-hardware-wallet-data.sh'));
+    fs.copyFileSync(path.resolve(__dirname, '../scripts/lib/github-refresh.sh'), path.join(dir, 'scripts', 'lib', 'github-refresh.sh'));
+    fs.writeFileSync(path.join(dir, 'data', 'tables', 'HARDWARE_WALLETS.md'), HARDWARE_TABLE);
+    writeExecutable(path.join(bin, 'curl'), `#!/bin/sh
+for a in "$@"; do
+  case "$a" in
+    *HEAD.atom*) printf '<updated>2026-12-16T00:00:00Z</updated>'; exit 0 ;;
+    *r.jina.ai/*issues*) printf 'Open 8.03k'; exit 0 ;;
+    *r.jina.ai/*) printf 'Star 2.01k'; exit 0 ;;
+    *api.github.com/repos/*) printf '{"message":"API rate limit exceeded"}\n429'; exit 0 ;;
+  esac
+done
+printf '{}\n200'
+`);
+    const result = spawnSync('bash', [path.join(dir, 'scripts', 'refresh-hardware-wallet-data.sh'), '--json'], {
+      encoding: 'utf8',
+      env: { ...process.env, PATH: `${bin}:${process.env.PATH}`, GITHUB_TOKEN: '', GH_TOKEN: '' },
+    });
+    expect(result.status, result.stderr).toBe(0);
+    const parsed = JSON.parse(result.stdout);
+    expect(parsed.wallets[0]).toMatchObject({ stars: 2010, issues: 8030 });
+  }, 30_000);
 });
 
 const FAIL_SOFTWARE_TABLE = `# x

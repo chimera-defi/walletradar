@@ -14,7 +14,16 @@ afterEach(() => {
 
 describe('generate-image-sizes validation', () => {
   it('rejects a non-PNG or truncated .png without writing sizes', () => {
-    for (const content of [Buffer.from('not a png file but longer than 24 bytes'), Buffer.from([0x89, 0x50, 0x4e, 0x47]), Buffer.from('89504e470d0a1a0a0000000d49484452' + '00'.repeat(17), 'hex'), Buffer.from('89504e470d0a1a0a0000000d494844520000000100000001', 'hex'), Buffer.from('89504e470d0a1a0a0000000d49484452000000010000000108060000001f15c489', 'hex')]) {
+    const badIhdrLen = Buffer.alloc(45);
+    badIhdrLen.subarray(0, 8).set([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+    badIhdrLen.writeUInt32BE(999, 8);
+    badIhdrLen.write('IHDR', 12, 'latin1');
+    badIhdrLen.writeUInt32BE(10, 16);
+    badIhdrLen.writeUInt32BE(20, 20);
+    badIhdrLen.writeUInt32BE(0, badIhdrLen.length - 12);
+    badIhdrLen.write('IEND', badIhdrLen.length - 8, 'latin1');
+    badIhdrLen.writeUInt32BE(0, badIhdrLen.length - 4);
+    for (const content of [Buffer.from('not a png file but longer than 24 bytes'), Buffer.from([0x89, 0x50, 0x4e, 0x47]), Buffer.from('89504e470d0a1a0a0000000d49484452' + '00'.repeat(17), 'hex'), Buffer.from('89504e470d0a1a0a0000000d494844520000000100000001', 'hex'), Buffer.from('89504e470d0a1a0a0000000d49484452000000010000000108060000001f15c489', 'hex'), badIhdrLen]) {
       const root = fs.mkdtempSync(path.join(os.tmpdir(), 'wr-sizes-'));
       tmpDirs.push(root);
       const frontend = path.join(root, 'frontend');

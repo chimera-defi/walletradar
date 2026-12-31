@@ -33,7 +33,13 @@ export function addReferrerTracking(href: string, source: string = 'walletradar'
  * Check if a URL is external (http/https)
  */
 export function isExternalLink(href?: string): boolean {
-  return !!href && href.startsWith('http');
+  if (!href) return false;
+  try {
+    const { protocol } = new URL(href);
+    return protocol === 'http:' || protocol === 'https:';
+  } catch {
+    return false;
+  }
 }
 
 /**

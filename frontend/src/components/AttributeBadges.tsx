@@ -83,6 +83,15 @@ function resolve(view: AttributeView): { text: string; tone: Tone; known: boolea
   return entry ? { text: entry[0], tone: entry[1], known: true } : { text: NOT_EVALUATED, tone: 'neutral', known: false };
 }
 
+function safeHref(url: string): string | undefined {
+  try {
+    const parsed = new URL(url);
+    return parsed.protocol === 'https:' || parsed.protocol === 'http:' ? url : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 const toneClass: Record<Tone, string> = {
   good: 'border-green-600/40 bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300',
   neutral: 'border-border text-muted-foreground',
@@ -122,22 +131,29 @@ export function AttributeList({ views }: { views: AttributeView[] }) {
             <dd className="mt-1 text-sm font-medium">
               <span className={cn('rounded border px-1.5 py-0.5 text-xs', toneClass[r.tone])}>{r.text}</span>
             </dd>
-            {r.known && v.attr && (
-              <dd className="mt-1 text-xs text-muted-foreground">
-                <a href={v.attr.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
-                  Source
-                </a>
-                {v.attr.evidenceUrl && (
-                  <>
-                    {' · '}
-                    <a href={v.attr.evidenceUrl} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
-                      Program page
+            {r.known && v.attr && (() => {
+              const sourceHref = safeHref(v.attr.sourceUrl);
+              const evidenceHref = v.attr.evidenceUrl ? safeHref(v.attr.evidenceUrl) : undefined;
+              return (
+                <dd className="mt-1 text-xs text-muted-foreground">
+                  {sourceHref && (
+                    <a href={sourceHref} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+                      Source
                     </a>
-                  </>
-                )}
-                {` · retrieved ${v.attr.retrieved}`}
-              </dd>
-            )}
+                  )}
+                  {evidenceHref && (
+                    <>
+                      {sourceHref ? ' · ' : ''}
+                      <a href={evidenceHref} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+                        Program page
+                      </a>
+                    </>
+                  )}
+                  {(sourceHref || evidenceHref) ? ' · ' : ''}
+                  {`retrieved ${v.attr.retrieved}`}
+                </dd>
+              );
+            })()}
           </div>
         );
       })}

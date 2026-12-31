@@ -192,6 +192,8 @@ def main() -> None:
         print("Merchant feed validation failed:")
         for error in errors:
             flat = error.replace("\r", "").replace("\n", "\\n")
+            flat = re.sub(r"\x1b(?:\[[0-9;:?]*[ -/]*[@-~]|\][^\x07\x1b]*(?:\x07|\x1b\\)|.)", "", flat)
+            flat = re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]", "", flat)
             print(f"- {flat}")
         sys.exit(1)
     print("Merchant feed validation passed")

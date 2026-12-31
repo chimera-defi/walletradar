@@ -39,10 +39,28 @@ function JsonLd({ schema }: { schema: object }) {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(schema) }} />;
 }
 
+const SECTION_LABELS: Record<string, string> = {
+  comparison: 'Comparisons',
+  guide: 'Guides',
+  tutorial: 'Tutorials',
+  news: 'News',
+};
+
 export default function ArticlesPage() {
   const articles = getAllArticles();
-  const comparisonArticles = articles.filter(a => a.category === 'comparison');
-  const guideArticles = articles.filter(a => a.category === 'guide');
+  const sections = Object.entries(
+    articles.reduce<Record<string, typeof articles>>((acc, article) => {
+      (acc[article.category] ??= []).push(article);
+      return acc;
+    }, {})
+  )
+    .sort(([a], [b]) => {
+      const order = Object.keys(SECTION_LABELS);
+      const ai = order.indexOf(a);
+      const bi = order.indexOf(b);
+      return (ai === -1 ? order.length : ai) - (bi === -1 ? order.length : bi);
+    })
+    .map(([category, list]) => ({ title: SECTION_LABELS[category] ?? `${category.charAt(0).toUpperCase()}${category.slice(1)}`, list }));
 
   const renderArticleSection = (title: string, list: typeof articles, className = '') => (
     <section className={className}>
@@ -72,7 +90,7 @@ export default function ArticlesPage() {
     { label: 'Home', href: '/' },
     { label: 'Articles', href: '/articles' },
   ], brand.baseUrl);
-  const itemListSchema = generateItemListSchema('Articles', [...comparisonArticles, ...guideArticles].map((a) => ({ name: a.title, href: `/articles/${a.slug}` })), brand.baseUrl);
+  const itemListSchema = generateItemListSchema('Articles', sections.flatMap((s) => s.list).map((a) => ({ name: a.title, href: `/articles/${a.slug}` })), brand.baseUrl);
 
   return (
     <div className="container mx-auto px-4 py-8 max-w-7xl">
@@ -93,9 +111,11 @@ export default function ArticlesPage() {
         </p>
       </div>
 
-      {comparisonArticles.length > 0 && renderArticleSection('Comparisons', comparisonArticles, 'mb-16')}
-
-      {guideArticles.length > 0 && renderArticleSection('Guides', guideArticles)}
+      {sections.map((section, index) => (
+        <div key={section.title}>
+          {renderArticleSection(section.title, section.list, index < sections.length - 1 ? 'mb-16' : '')}
+        </div>
+      ))}
 
       {articles.length === 0 && (
         <div className="text-center py-12">

@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import { ArrowRight, Calendar, Clock, Tag } from 'lucide-react';
+import type { ReactNode } from 'react';
 import { calculateReadingTime, formatReadingTime, formatArticleDate } from '@/lib/seo';
+import { isSafeArticleSlug } from '@/lib/articles';
 
 interface ArticleCardProps {
   slug: string;
@@ -11,6 +13,21 @@ interface ArticleCardProps {
   content?: string;
   wallets?: string[];
   variant?: 'compact' | 'full';
+}
+
+function CardFrame({
+  children,
+  className,
+  href,
+}: {
+  children: ReactNode;
+  className: string;
+  href?: string;
+}) {
+  if (!href) {
+    return <div className={className}>{children}</div>;
+  }
+  return <Link href={href} className={className}>{children}</Link>;
 }
 
 export function ArticleCard({
@@ -24,13 +41,11 @@ export function ArticleCard({
   variant = 'full',
 }: ArticleCardProps) {
   const readingTime = content ? calculateReadingTime(content) : null;
+  const href = isSafeArticleSlug(slug) ? `/articles/${slug}` : undefined;
 
   if (variant === 'compact') {
     return (
-      <Link
-        href={`/articles/${slug}`}
-        className="group glass-card-hover p-5"
-      >
+      <CardFrame className="group glass-card-hover p-5" href={href}>
         <span className="text-xs font-medium text-sky-700 dark:text-sky-400 uppercase tracking-wide mb-2 block">
           {category}
         </span>
@@ -39,15 +54,12 @@ export function ArticleCard({
         </h3>
         <p className="text-sm text-muted-foreground line-clamp-2 mb-3">{description}</p>
         <span className="text-xs text-muted-foreground">{formatArticleDate(lastUpdated)}</span>
-      </Link>
+      </CardFrame>
     );
   }
 
   return (
-    <Link
-      href={`/articles/${slug}`}
-      className="group glass-card-hover p-6"
-    >
+    <CardFrame className="group glass-card-hover p-6" href={href}>
       {/* Category Badge */}
       <div className="flex items-center justify-between mb-3">
         <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-700 dark:text-sky-400 font-medium text-xs capitalize">
@@ -90,6 +102,6 @@ export function ArticleCard({
         Read Article
         <ArrowRight className="h-4 w-4" />
       </div>
-    </Link>
+    </CardFrame>
   );
 }

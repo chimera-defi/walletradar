@@ -112,16 +112,25 @@ get_status_emoji() {
 }
 
 normalize_count() {
-    local raw="$1"
+    local raw="$1" int frac multiplier denominator numerator i
     raw="${raw//,/}"
-    if [[ "$raw" =~ ^([0-9]+(\.[0-9]+)?)([kKmM])$ ]]; then
-        local num="${BASH_REMATCH[1]}"
-        local suffix="${BASH_REMATCH[3]}"
-        if [[ "$suffix" =~ [kK] ]]; then
-            awk "BEGIN {printf \"%d\", $num*1000}"
+    if [[ "$raw" =~ ^([0-9]+)(\.([0-9]+))?([kKmM])$ ]]; then
+        int="${BASH_REMATCH[1]}"
+        frac="${BASH_REMATCH[3]:-}"
+        case "${BASH_REMATCH[4]}" in
+            k|K) multiplier=1000 ;;
+            *) multiplier=1000000 ;;
+        esac
+        denominator=1
+        for ((i = 0; i < ${#frac}; i++)); do
+            denominator=$((denominator * 10))
+        done
+        if [ -n "$frac" ]; then
+            numerator=$((10#$int * denominator + 10#$frac))
         else
-            awk "BEGIN {printf \"%d\", $num*1000000}"
+            numerator=$((10#$int * denominator))
         fi
+        echo $((numerator * multiplier / denominator))
     else
         echo "$raw"
     fi

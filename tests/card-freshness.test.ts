@@ -25,6 +25,9 @@ describe('cardFreshness', () => {
     expect(isValidVerificationDate('2020-01-01')).toBe(true);
     expect(isValidVerificationDate('2026-02-30')).toBe(false);
   });
+  it('treats an invalid now as unknown instead of fresh', () => {
+    expect(cardFreshness('2026-08-18', new Date('invalid'))).toEqual({ state: 'unknown', days: null });
+  });
 });
 
 const card = (o: Partial<CryptoCard>): CryptoCard => ({
