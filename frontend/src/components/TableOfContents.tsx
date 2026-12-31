@@ -52,7 +52,7 @@ export function TableOfContents({ items }: TableOfContentsProps) {
           className={cn(
             'toc-link',
             `level-${item.level}`,
-            activeId === item.id && 'text-sky-700 dark:text-sky-400 font-medium'
+            activeId === item.id && 'text-primary! font-medium'
           )}
         >
           {item.title}
