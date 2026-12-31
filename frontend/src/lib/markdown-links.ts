@@ -100,7 +100,10 @@ export function resolveMarkdownLink(href: string, anchors?: Map<string, string>)
     return { kind: 'hash', href: `#${anchors?.get(anchorKey(frag)) ?? frag}` };
   }
 
-  const [pathPartRaw, hash] = href.split('#');
+  // The fragment is everything after the first '#', so '#a#b' keeps '#b' instead of dropping it.
+  const hashIndex = href.indexOf('#');
+  const pathPartRaw = hashIndex === -1 ? href : href.slice(0, hashIndex);
+  const hash = hashIndex === -1 ? '' : href.slice(hashIndex + 1);
   const suffix = hash ? `#${hash}` : '';
   const pathPart = pathPartRaw.replace(/^(\.\.?\/)+/, '');
 
