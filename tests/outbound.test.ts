@@ -21,6 +21,12 @@ test('a configured HTTPS link is used with sponsored rel', () => {
   });
 });
 
+test('a trailing-dot host matches the same affiliate entry', () => {
+  expect(resolveOutbound('https://www.trezor.io./model')).toEqual({
+    href: 'https://tracking.example/trezor', host: 'trezor.io', sponsored: true, rel: 'sponsored noopener',
+  });
+});
+
 test.each(['https://ledger.com/', '/trezor.io', 'not a URL'])('passes through %s without sponsorship', (href) => {
   expect(resolveOutbound(href)).toMatchObject({ href, sponsored: false, rel: 'noopener noreferrer' });
 });
