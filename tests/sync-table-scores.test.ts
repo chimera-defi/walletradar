@@ -253,3 +253,21 @@ it('replaces mixed multi-word fee values whole without leftovers or truncation',
   expect(reap!.split('|').map((cell) => cell.trim())[5]).toBe('See terms');
   expect(meow!.split('|').map((cell) => cell.trim())[5]).toBe('TBD or 0%');
 });
+
+it('replaces a parenthetical fee cell with the source fee instead of prepending to it', () => {
+  const { root, script, spawnSync } = copySyncRepo();
+  const asOf = ['--as-of', '2026-12-18T00:00:00Z'];
+  const articlePath = path.join(root, 'articles', 'best-crypto-card.md');
+  const original = fs.readFileSync(articlePath, 'utf8');
+  const withNote = original.replace(
+    '| **Reap** | 60 | Hong Kong, Mexico | TBD | 2% | TBD |',
+    '| **Reap** | 60 | Hong Kong, Mexico | TBD | (see terms) | TBD |',
+  );
+  expect(withNote).not.toBe(original);
+  fs.writeFileSync(articlePath, withNote);
+  const write = spawnSync(process.execPath, [script, '--write', ...asOf], { encoding: 'utf8' });
+  expect(write.status).toBe(0);
+  const article = fs.readFileSync(articlePath, 'utf8');
+  const reap = article.split('\n').find((line) => line.startsWith('|') && line.includes('**Reap**'));
+  expect(reap!.split('|').map((cell) => cell.trim())[5]).toBe('2%');
+});

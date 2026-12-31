@@ -675,7 +675,8 @@ const FEE_TOKEN_RE = /^[^(]*?(?=\s*(?:[†‡§⁂∆]\s*)*(?:\(|$))/;
 function primaryFeeToken(value) {
   const cleaned = stripFootnotes(value).replace(/^\*\*|\*\*$/g, '').trim();
   const match = cleaned.match(FEE_TOKEN_RE);
-  return match ? match[0].replace(/\s+/g, ' ').trim() : null;
+  const token = match ? stripFootnotes(match[0]).replace(/\s+/g, ' ').trim() : '';
+  return token || null;
 }
 
 function syncFeeCell(current, sourceValue) {
@@ -683,8 +684,8 @@ function syncFeeCell(current, sourceValue) {
   if (!expected) return null;
   const { prefix, inner, suffix } = splitOuterBold(current);
   const match = inner.match(FEE_TOKEN_RE);
-  if (!match) return `${prefix}${expected}${suffix}`;
-  const currentToken = match[0].replace(/\s+/g, ' ').trim();
+  const currentToken = match ? stripFootnotes(match[0]).replace(/\s+/g, ' ').trim() : '';
+  if (!currentToken) return `${prefix}${expected}${suffix}`;
   if (currentToken === expected) return current;
   const nextInner = `${expected}${inner.slice(match[0].length)}`;
   return `${prefix}${nextInner}${suffix}`;
