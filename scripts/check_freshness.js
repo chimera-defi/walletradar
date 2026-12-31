@@ -53,21 +53,42 @@ function classify(age) {
 
 function main(argv) {
   const allowed = new Set(['--strict', '--today']);
+  let strict = false;
+  let todayArg;
   for (let i = 0; i < argv.length; i += 1) {
-    if (!allowed.has(argv[i])) {
-      console.error(`Unknown argument: ${argv[i]}`);
+    const arg = argv[i];
+    if (!allowed.has(arg)) {
+      console.error(`Unknown argument: ${arg}`);
       console.error('Usage: check_freshness.js [--strict] [--today YYYY-MM-DD]');
       return 2;
     }
-    if (argv[i] === '--today') i += 1;
+    if (arg === '--strict') {
+      if (strict) {
+        console.error('Duplicate argument: --strict');
+        return 2;
+      }
+      strict = true;
+      continue;
+    }
+    if (arg === '--today') {
+      if (todayArg !== undefined) {
+        console.error('Duplicate argument: --today');
+        return 2;
+      }
+      const value = argv[i + 1];
+      if (value === undefined || allowed.has(value)) {
+        console.error(`Invalid --today value: ${value ?? '(missing)'} (expected YYYY-MM-DD)`);
+        return 2;
+      }
+      todayArg = value;
+      i += 1;
+    }
   }
-  const strict = argv.includes('--strict');
-  const ti = argv.indexOf('--today');
   let today = new Date();
-  if (ti >= 0) {
-    today = parseIsoDate(argv[ti + 1]);
+  if (todayArg !== undefined) {
+    today = parseIsoDate(todayArg);
     if (!today) {
-      console.error(`Invalid --today value: ${argv[ti + 1] ?? '(missing)'} (expected YYYY-MM-DD)`);
+      console.error(`Invalid --today value: ${todayArg} (expected YYYY-MM-DD)`);
       return 2;
     }
   }
