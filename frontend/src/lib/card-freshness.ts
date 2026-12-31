@@ -23,7 +23,7 @@ export function isValidVerificationDate(value: string | null | undefined): value
 /** Classify an ISO date (YYYY-MM-DD) against the UTC date of `now`. Missing, invalid or future dates are "unknown". */
 export function cardFreshness(lastVerified: string | null | undefined, now: Date = new Date()): CardFreshness {
   const t = parseVerificationDate(lastVerified);
-  if (t === null) return { state: 'unknown', days: null };
+  if (t === null || Number.isNaN(now.getTime())) return { state: 'unknown', days: null };
   const today = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
   if (t > today) return { state: 'unknown', days: null };
   const days = Math.floor((today - t) / MS_PER_DAY);
