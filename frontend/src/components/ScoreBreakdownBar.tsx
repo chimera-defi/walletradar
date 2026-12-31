@@ -68,7 +68,7 @@ export function ScoreBreakdownBar({
           const color = SEGMENT_COLORS[index % SEGMENT_COLORS.length]!;
           const segmentWidthPct = (entry.max / totalMax) * 100;
           const fillPct = clamp01(entry.score / entry.max) * 100;
-          const tooltip = `${entry.label}: ${entry.score}/${entry.max} (${Math.round(fillPct)}%)${entry.note ? `\n${entry.note}` : ''}`;
+          const tooltip = `${entry.label}: (${Math.round(fillPct)}%)${entry.note ? `\n${entry.note}` : ''}`;
 
           return (
             <div
