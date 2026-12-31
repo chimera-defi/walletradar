@@ -45,8 +45,14 @@ export function searchItems(items: SearchItem[], query: string): SearchItem[] {
     const content = item.content.toLowerCase();
     queryWords.forEach((word) => {
       if (word.length < 2) return;
-      const variants =
-        word.length > 3 && word.endsWith('s') && !word.endsWith('ss') ? [word, word.slice(0, -1)] : [word];
+      const singular = word.slice(0, -1);
+      const pluralWord =
+        word.length > 3 &&
+        word.endsWith('s') &&
+        !word.endsWith('ss') &&
+        !['us', 'is', 'os', 'as', 'es', 'ies'].some((e) => word.endsWith(e)) &&
+        singular.length >= 4;
+      const variants = pluralWord ? [word, singular] : [word];
       const inText = (text: string) => variants.some((v) => text.includes(v));
 
       // Title word match
