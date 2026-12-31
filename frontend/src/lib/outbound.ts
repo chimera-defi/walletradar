@@ -28,7 +28,7 @@ export function resolveOutbound(url: string) {
     const href = hasUnsafeUrl(url) ? '' : url;
     return { href, host: '', sponsored: false, rel: 'noopener noreferrer' };
   }
-  const host = parsed.hostname.replace(/^www\./, '');
+  const host = parsed.hostname.replace(/\.$/, '').replace(/^www\./, '');
   // A "host/path" entry covers one product page and wins over the whole-host entry.
   const page = host + (parsed?.pathname.replace(/\/$/, '') ?? '');
   const key = [page, host].find(k => Object.hasOwn(links, k));

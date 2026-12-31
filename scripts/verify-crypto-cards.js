@@ -384,8 +384,7 @@ async function main() {
   console.log('===================================\n');
 
   const browser = await chromium.launch({
-    headless: true,
-    args: ['--no-sandbox', '--disable-setuid-sandbox']
+    headless: true
   });
 
   try {

@@ -117,6 +117,16 @@ for row in "${TABLE_REPO_ROWS[@]}"; do
     REPOS+=("$repo")
 done
 
+SAFE_REPOS=(); SAFE_NAMES=()
+for i in "${!REPOS[@]}"; do
+    if repo_safe "${REPOS[$i]}"; then
+        SAFE_REPOS+=("${REPOS[$i]}"); SAFE_NAMES+=("${WALLET_NAMES[$i]}")
+    else
+        echo "Warning: skipping unsafe repository ${REPOS[$i]}" >&2
+    fi
+done
+REPOS=("${SAFE_REPOS[@]}"); WALLET_NAMES=("${SAFE_NAMES[@]}")
+
 if [ "${#REPOS[@]}" -eq 0 ]; then
     echo "Error: no hardware repositories found in $HARDWARE_TABLE" >&2
     exit 1

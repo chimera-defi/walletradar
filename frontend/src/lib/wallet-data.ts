@@ -22,6 +22,9 @@ const CONTENT_DIR = path.join(process.cwd(), '..');
 const TABLES_DIR = path.join(CONTENT_DIR, 'data', 'tables');
 const MERCHANT_PRICING_PATH = path.join(CONTENT_DIR, 'data', 'merchant_pricing.json');
 
+const ownValue = <T>(obj: Record<string, T> | null | undefined, key: string): T | undefined =>
+  obj && Object.hasOwn(obj, key) ? obj[key] : undefined;
+
 function loadMerchantPricing(): Record<string, { last_checked?: string }> {
   try {
     if (!fs.existsSync(MERCHANT_PRICING_PATH)) return {};
@@ -311,7 +314,7 @@ function toSourced(entry: RawAttributeEntry | undefined): SourcedAttribute | und
 }
 
 function walletAttributesFor(name: string): WalletAttributes | undefined {
-  const row = loadAttributes().software_wallets[name];
+  const row = ownValue(loadAttributes().software_wallets, name);
   if (!row) return undefined;
   return {
     bugBounty: toSourced(row.bug_bounty),
@@ -332,11 +335,11 @@ function cardLastVerified(name: string): string | null {
       // Missing file: every card renders as "not verified".
     }
   }
-  return cardVerificationCache?.[name]?.last_verified ?? null;
+  return ownValue(cardVerificationCache, name)?.last_verified ?? null;
 }
 
 function cardAttributesFor(name: string): CardAttributes | undefined {
-  const row = loadAttributes().crypto_cards[name];
+  const row = ownValue(loadAttributes().crypto_cards, name);
   if (!row) return undefined;
   return {
     cardNetwork: toSourced(row.card_network),
@@ -424,7 +427,7 @@ export function parseHardwareWallets(): HardwareWallet[] {
     const { name, url } = parseLinkedName(row['Wallet']);
 
     const price = parsePrice(row['Price'] || '');
-    const priceLastChecked = pricing[name]?.last_checked ?? null;
+    const priceLastChecked = ownValue(pricing, name)?.last_checked ?? null;
     const foundedYear = parseInt(row['Founded'] || '', 10);
     const funding = parseFunding(row['Funding'] || '');
     const scoreInfo = computeHardwareScore(row);
@@ -490,7 +493,7 @@ function loadCardJurisdictions(): CardJurisdictionsData {
 
 function usAvailabilityFor(id: string, name: string): JurisdictionStatus {
   const entries = loadCardJurisdictions().cards ?? {};
-  const status = (entries[id] ?? entries[name])?.US;
+  const status = (ownValue(entries, id) ?? ownValue(entries, name))?.US;
   return status === 'supported' || status === 'excluded' || status === 'paused' ? status : 'unknown';
 }
 
@@ -549,7 +552,8 @@ export function parseCryptoCards(asOf: Date = process.env.CARD_AS_OF ? new Date(
       card.noticeUrl = prepared.lifecycle.noticeUrl ?? undefined;
       card.windDownEndsAt = prepared.lifecycle.windDownEndsAt ?? undefined;
     }
-    const block = lifecycleData.estimateBlocks?.[card.id];
+    const blocks = lifecycleData.estimateBlocks || {};
+    const block = Object.hasOwn(blocks, card.id) ? blocks[card.id] : undefined;
     if (block) card.estimateBlock = block;
     return { item: card, scoreInfo };
   });
@@ -757,7 +761,7 @@ interface WalletCompany {
 
 export function getHardwareWalletCompanies(): WalletCompany[] {
   const wallets = parseHardwareWallets();
-  const companies: Record<string, HardwareWallet[]> = {};
+  const companies: Record<string, HardwareWallet[]> = Object.create(null);
 
   wallets.forEach(wallet => {
     let companyName = wallet.name.split(' ')[0];

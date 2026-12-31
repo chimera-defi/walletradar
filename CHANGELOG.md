@@ -8,6 +8,7 @@ Status changes, recommendation changes, data corrections and docs changes. Newes
 - **Five new crypto card rows** from issuer pages read 2026-12-29: SafePal Card (59), Exa Card (68), Coinbase One Card (79), Hyperbeat Pay (82) and Xapo Bank Card (73), each with a detailed review and custody row in `CRYPTO_CARDS_DETAILS.md`. Holyheld and Mercuryo were checked and not added: Holyheld publishes no current consumer card product page, and Mercuryo's `/card` redirects to a B2B branded-card platform.
 - **Card band pool grew 63 -> 68** with the additions; Jupiter Card and Tria move 🟢 -> 🟡, Slash Platinum Card 🟡 -> 🔴. README counts re-counted from the tables: 75 cards, 175 products.
 - **Freshness log 2026-12-29** per product per table in `docs/verification/freshness-1229.md`; cells that need a signed-in or real browser are listed there as URL | field | result file (GitHub issue 20).
+- **Launchpads recheck 2026-12-29.** Seven launchpads rechecked from official docs, sites and terms read that day (Montra was already verified in the defi pass); per-cell log in `docs/verification/recheck-1229-launchpads.md`. Stale cells fixed: Raydium LaunchLab Trading Fee and Creator Gets to the GlobalConfig/Platform setting with the SOL docs example (1.05% total split 0.25% protocol / 0.75% platform / 0.05% creator; creator 0.05% of the curve fee), clanker Chains adds Ink and Cost to Create is no launch fee in v5 (`nativeLaunchFee()` is 0), Meteora DBC Token is MET.
 
 ## 2026-12-26
 

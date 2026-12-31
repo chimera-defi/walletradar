@@ -91,6 +91,10 @@ describe('refresh_prediction_metrics: patchTable', () => {
     expect(twice.match(/\*\*Metrics:\*\*/g)).toHaveLength(1);
     expect(twice).toContain('as of 2026-12-19.');
   });
+
+  it('rejects an invalid as_of day instead of writing it into the note', () => {
+    expect(() => r.patchTable(TABLE, { Polymarket: polymarket }, 'not-a-date')).toThrow(/invalid as_of day/);
+  });
 });
 
 describe('refresh_prediction_metrics: fetchVenue (fetch stubbed, no network)', () => {

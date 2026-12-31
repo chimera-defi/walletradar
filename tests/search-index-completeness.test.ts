@@ -30,7 +30,8 @@ beforeAll(async () => {
   docSlugs = md.getDocumentSlugs();
   articleSlugs = new Set(articles.getAllArticles().map((a) => a.slug));
   const { getCardPairs } = await import('../frontend/src/lib/card-comparisons');
-  pageUrls = new Set(['/explore', '/find', '/companies', '/articles', '/docs', '/cards/find', ...getCardPairs().map(p => `/compare/${p.slug}`)]);
+  const { getHardwarePairs } = await import('../frontend/src/lib/hardware-comparisons');
+  pageUrls = new Set(['/explore', '/find', '/companies', '/articles', '/docs', '/cards/find', ...getCardPairs().map(p => `/compare/${p.slug}`), ...getHardwarePairs().map(p => `/compare/${p.slug}`)]);
   items = index.getSearchData();
   spy.mockRestore();
 });

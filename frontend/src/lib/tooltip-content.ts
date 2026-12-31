@@ -3,11 +3,21 @@
  * Content is derived from the legend sections of the markdown files.
  */
 
+export function withoutInherited<T>(value: T): T {
+  if (typeof value !== 'object' || value === null) return value;
+  if (Array.isArray(value)) return value.map(withoutInherited) as unknown as T;
+  const out = Object.create(null) as Record<string, unknown>;
+  for (const key of Object.keys(value as object)) {
+    out[key] = withoutInherited((value as Record<string, unknown>)[key]);
+  }
+  return out as unknown as T;
+}
+
 // ============================================================================
 // SOFTWARE WALLET TOOLTIPS
 // ============================================================================
 
-export const softwareWalletTooltips = {
+export const softwareWalletTooltips = withoutInherited({
   // Table headers
   headers: {
     compare: 'Select wallets to compare side-by-side',
@@ -55,13 +65,13 @@ export const softwareWalletTooltips = {
     hardwareSupport: 'Hardware wallet support: Connect Ledger, Trezor, etc.',
   },
 
-} as const;
+} as const);
 
 // ============================================================================
 // HARDWARE WALLET TOOLTIPS
 // ============================================================================
 
-export const hardwareWalletTooltips = {
+export const hardwareWalletTooltips = withoutInherited({
   headers: {
     wallet: 'Wallet name and price context',
     status: 'Recommendation status is percentile-based per table refresh: 🟢 top half, 🟡 middle quartile, 🔴 bottom quartile or inactive',
@@ -94,13 +104,13 @@ export const hardwareWalletTooltips = {
     closed: 'Closed source: Proprietary firmware',
   },
 
-} as const;
+} as const);
 
 // ============================================================================
 // CRYPTO CARD TOOLTIPS
 // ============================================================================
 
-export const cryptoCardTooltips = {
+export const cryptoCardTooltips = withoutInherited({
   headers: {
     card: 'Card name and quick context',
     cardType: 'Card type: Credit, Debit, Prepaid, or Business',
@@ -148,13 +158,13 @@ export const cryptoCardTooltips = {
     AU: 'Available in Australia',
     Global: 'Available globally (200+ countries)',
   },
-} as const;
+} as const);
 
 // ============================================================================
 // RAMP TOOLTIPS
 // ============================================================================
 
-export const rampTooltips = {
+export const rampTooltips = withoutInherited({
   headers: {
     provider: 'Provider name and quick context',
     status: 'Recommendation is percentile-based per table refresh: 🟢 top half, 🟡 middle quartile, 🔴 bottom quartile or inactive',
@@ -196,13 +206,13 @@ export const rampTooltips = {
     launching: 'Launching: Coming soon',
   },
 
-} as const;
+} as const);
 
 // ============================================================================
 // COMMON TOOLTIPS
 // ============================================================================
 
-export const commonTooltips = {
+export const commonTooltips = withoutInherited({
   score: 'Score (0-100): Auto-calculated from visible table columns. Rec bands are percentile-based: 🟢 top half, 🟡 middle quartile, 🔴 bottom quartile/inactive.',
 
   chains: {
@@ -215,4 +225,4 @@ export const commonTooltips = {
     starknet: 'Starknet: Starknet L2 (Cairo-based, not EVM)',
     other: 'Other chains: TON, XRP, Tron, Cardano, etc.',
   },
-} as const;
+} as const);

@@ -12,13 +12,13 @@ tags: ["ethereum", "developer-tools", "web3", "smart-contracts"]
 
 ## Quick Answer
 
-**Rabby Wallet (86/100)** is our pick for the best wallet for Ethereum developers in 2026. It offers transaction simulation, scam detection, stable releases (~4/month), and support for many EVM chains.
+**Rabby Wallet (89/100)** is our pick for the best wallet for Ethereum developers in 2026. It offers transaction simulation, scam detection, stable releases (~4/month), and support for many EVM chains.
 
 **Top 5 for Developers:**
 
 | Rank | Wallet | Score | Best for |
 |------|--------|-------|----------|
-| 1 | **Rabby** | 86 | Daily development |
+| 1 | **Rabby** | 89 | Daily development |
 | 2 | **Safe** | 75 | Multi-signature and team wallets |
 | 3 | **Rainbow** | 69 | Ethereum-only + mobile development |
 | 4 | **MetaMask** | 87 | Compatibility testing |
@@ -176,7 +176,7 @@ Trust is:
 
 | Wallet | Score | Transaction Simulation | Multi-Sig | Mobile | Chains | Best For |
 |--------|-------|------------------------|-----------|--------|--------|----------|
-| **Rabby** | 86 | ✅ Full | ❌ | ✅ | Many EVM | Daily development |
+| **Rabby** | 89 | ✅ Full | ❌ | ✅ | Many EVM | Daily development |
 | **Safe** | 75 | ✅ Full | ✅ | ✅ iOS/Android | EVM | Team/DAO treasuries |
 | **Rainbow** | 69 | ⚠️ Basic | ❌ | ✅ | Ethereum + L2s | Ethereum-only mobile |
 | **MetaMask** | 87 | ✅ Built-in | ❌ | ✅ | EVM and other chains | Compatibility testing |

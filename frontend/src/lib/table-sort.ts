@@ -13,12 +13,14 @@ const CURRENCY_USD: Record<string, number> = {
 export function cellNumber(cell: string): number {
   const text = cell.replace(/\u2212/g, '-');
   const money = text.match(/([+-]?)\s*([$€£₹¥])\s*([+-]?)\s*([\d,]*\.?\d+)\s*([KMB])?\b/i);
-  if (money) {
+  const number = text.match(/-?\d+(?:,\d{3})*(?:\.\d+)?/);
+  // The first amount in the cell wins, whichever kind it is: "$0 ($10 activation)" ranks by $0,
+  // while "1.7% + $0.10" ranks by 1.7, not by the later dollar component.
+  if (money && (number === null || (money.index ?? Infinity) <= (number.index ?? Infinity))) {
     const scale = money[5] ? { K: 1e3, M: 1e6, B: 1e9 }[money[5].toUpperCase() as 'K' | 'M' | 'B'] : 1;
     const n = parseFloat(money[4].replace(/,/g, '')) * scale * CURRENCY_USD[money[2]];
     return money[1] === '-' || money[3] === '-' ? -n : n;
   }
-  const number = text.match(/-?\d+(?:,\d{3})*(?:\.\d+)?/);
   return number ? parseFloat(number[0].replace(/,/g, '')) : NaN;
 }
 

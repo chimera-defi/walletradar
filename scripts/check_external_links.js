@@ -74,8 +74,8 @@ function ipv6Int(ip) {
 }
 
 const IPV6_BLOCKED = [
-  ['::', 96], ['::1', 128], ['64:ff9b::', 96], ['100::', 64], ['2001:2::', 48],
-  ['2001:10::', 28], ['2001:db8::', 32], ['2001::', 32], ['2002::', 16], ['fc00::', 7],
+  ['::', 96], ['::1', 128], ['64:ff9b::', 96], ['64:ff9b:1::', 48], ['100::', 64], ['2001:2::', 48],
+  ['2001:10::', 28], ['2001:20::', 28], ['2001:db8::', 32], ['2001::', 32], ['2002::', 16], ['fc00::', 7],
   ['fe80::', 10], ['fec0::', 10], ['ff00::', 8], ['::ffff:0:0', 96],
 ].map(([base, bits]) => [ipv6Int(base), 128n - BigInt(bits)]);
 
@@ -244,6 +244,7 @@ function listFiles() {
 async function fetchRedirectChain(url, fetchImpl, signal) {
   let current = url;
   let followed = 0;
+  const seen = new Set([url]);
   for (;;) {
     const res = await fetchImpl(current, { redirect: 'manual', signal, headers: { 'user-agent': UA } });
     const location = typeof res.headers?.get === 'function' ? res.headers.get('location') : null;
@@ -255,7 +256,10 @@ async function fetchRedirectChain(url, fetchImpl, signal) {
     } catch {
       return { status: res.status, finalUrl: res.url || current };
     }
-    if (followed >= MAX_REDIRECTS || !/^https?:\/\//i.test(next)) return { status: res.status, finalUrl: next };
+    if (followed >= MAX_REDIRECTS || !/^https?:\/\//i.test(next) || seen.has(next)) {
+      return { status: 0, finalUrl: current };
+    }
+    seen.add(next);
     followed += 1;
     current = next;
   }

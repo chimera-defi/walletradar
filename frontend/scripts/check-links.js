@@ -67,7 +67,11 @@ function idsFor(file) {
 }
 
 async function scanPage(page) {
-  const rel = '/' + path.relative(OUT, page).replace(/index\.html$/, '');
+  const relFile = '/' + path.relative(OUT, page).split(path.sep).join('/');
+  const isIndex = relFile.endsWith('/index.html');
+  const rel = isIndex ? relFile.slice(0, -'index.html'.length) : relFile;
+  // Browsers resolve relative refs against the page URL's directory, not the file itself.
+  const base = isIndex ? rel : path.posix.dirname(relFile);
   const html = await fsp.readFile(page, 'utf8');
   idCache.set(page, collectIds(html));
   const broken = [];
@@ -84,9 +88,9 @@ async function scanPage(page) {
     checked++;
     const [pathPart, hash] = ref.split('#');
     let target;
-    if (pathPart === '') target = page;
+    if (pathPart === '' || pathPart.startsWith('?')) target = page;
     else if (pathPart.startsWith('/')) target = resolveTarget(pathPart);
-    else target = resolveTarget(path.posix.join(rel, pathPart));
+    else target = resolveTarget(path.posix.join(base, pathPart));
     if (!target) {
       broken.push({ page: rel, ref, reason: 'missing target' });
       continue;

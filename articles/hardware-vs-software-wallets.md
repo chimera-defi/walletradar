@@ -48,7 +48,7 @@ A hardware wallet is a **cold wallet**: its keys never leave the device. It sign
 - **Trezor Safe 7** (80)
 
 **Software (daily use):**
-- **Rabby** (86): dev + safety features  
+- **Rabby** (89): dev + safety features  
 - **Trust** (82): multi-chain stability  
 - **Rainbow** (69): Ethereum/NFT UX
 

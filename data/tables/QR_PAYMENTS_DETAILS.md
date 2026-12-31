@@ -17,14 +17,14 @@ Fees matter for merchant adoption.
 | **Flexa** | 1% | Low | Guaranteed | No chargebacks. [Flexa Payments](https://flexa.co/payments), read 2026-12-29 |
 | **NOWPayments** | 1% starting fee with loyalty discounts (nowpayments.io, 2026-12-29). Third-party reviews cite 0.5%; not published on the official page | Low | Crypto or Fiat | Non-custodial option |
 | **Coinbase Commerce** | 1% UNVERIFIED (third-party only) | Low | Fiat or Crypto | Legacy service, transition deadline passed |
-| **BitPay** | 2% + 25¢ under $500k/month; 1.5% + 25¢ to $1M; 1% + 25¢ above (bitpay.com/pricing, 2026-10-15) | Low | Fiat (daily) or Crypto | Higher rates for high-risk industries |
+| **BitPay** | 2% + 25¢ under $500k/month; 1.5% + 25¢ to $1M; 1% + 25¢ above (bitpay.com/pricing, read 2026-12-29, unchanged) | Low | Fiat (daily) or Crypto | Higher rates for high-risk industries |
 | **CoinGate** | 1% | Low | Fiat or Crypto | EU compliant; 1% transaction fee ([coingate.com/pricing](https://coingate.com/pricing), 2026-12-29) |
-| **YODL Pay** | None ("no Yodl payment fee") | FX spread plus gas | Local Fiat via licensed local partner | yodl.me, 2026-10-15; Yodl does not custody or settle |
+| **YODL Pay** | No static fee table: all-in fee routed per payment (processor fee + minimum/fixed service fee + FX quote; Yodl protocol fee 0.10%, currently waived) | FX quote part of all-in; gas sponsored by Yodl except Ethereum (payer pays) and SOL | Local Fiat via licensed local partner | docs.yodl.me/pricing read 2026-12-29; Yodl does not custody payer funds; licensed local partners pay merchants |
 | **Binance Pay** | Merchant transaction fee (MDR) is variable and set in the individual Merchant Agreement; mini-program merchants 1% (+1,000 USD monthly minimum below 90,000 USD in the previous quarter); payouts 0.80% capped at USD 5 ([Binance Pay PDS](https://bin.bnbstatic.com/static/cms/cg08ou2ak0tn7mcplvfg/file/eaef6fc1cdc12e57ab07d42942de96950f911fffd5ee40c5ecb64c7f4f536794.pdf), effective 2026-04-24, read 2026-12-29; the [fees FAQ](https://www.binance.com/en/support/faq/binance-pay-fees-6ff1944867e54b9a9576bce3109c7f7a) returned HTTP 202 with an empty body) | Variable | Crypto | Binance ecosystem only |
 | **Alchemy Pay** | Variable (configured per merchant; docs example 3%) ([API integration](https://alchemypay.readme.io/docs/api-integration-3), 2026-12-29) | Variable | Fiat | ACH token rewards |
 | **Noncer** (unscored) | [1% per paid mainnet checkout](https://noncer.io/accept-usdt-payments), billed monthly | None listed (USDT amount at market rate when customer picks) | Crypto to merchant wallet | Testnet checkouts are free. The separate PDF invoice tool requires manual reconciliation. |
 
-*Noncer was submitted by someone who works for Noncer ([#449](https://github.com/chimera-defi/walletradar/pull/449)) and is not scored. Claims checked against the linked noncer.io pages on 2026-12-26; no payment was made.*
+*Noncer was submitted by someone who works for Noncer ([#449](https://github.com/chimera-defi/walletradar/pull/449)) and is not scored. Claims checked against the linked noncer.io pages on 2026-12-26 and re-checked 2026-12-29; no payment was made.*
 
 > **Key Insight:** CoinGate lists 1% and NOWPayments from 1%. BitPay is tiered from 1% to 2% plus 25¢. Flexa lists 1% per payment. Binance Pay settles in crypto only.
 
@@ -71,7 +71,7 @@ Fees matter for merchant adoption.
 - **Coinbase Commerce:** Legacy integration optimized for Coinbase Wallet
 - **BitPay:** BitPay Wallet optimized, supports all Bitcoin wallets
 - **CoinGate:** Universal wallet support
-- **YODL Pay:** MetaMask, Ledger, Coinbase Wallet, Trust Wallet
+- **YODL Pay:** any EIP-1193 wallet (MetaMask, Ledger, Coinbase Wallet, Trust Wallet) or Solana wallet (docs.yodl.me, read 2026-12-29)
 - **Binance Pay:** Binance App, Trust Wallet, other compatible
 - **Alchemy Pay:** Universal wallet support
 
@@ -82,7 +82,7 @@ Fees matter for merchant adoption.
 | **Flexa** | ✅ Guaranteed (per Flexa) | Instant | Fiat (USD, EUR, etc.) |
 | **NOWPayments** | ❌ | 10-60 min | Crypto or Fiat |
 | **Coinbase Commerce** | ✅ Crypto finality | Varies | Crypto or Fiat |
-| **BitPay** | ✅ Guaranteed | Daily (bitpay.com/pricing) | Crypto or Fiat |
+| **BitPay** | ✅ Guaranteed | Daily (bitpay.com/pricing, read 2026-12-29) | Crypto or Fiat |
 | **CoinGate** | ✅ | Weekly automatic on Standard; weekly or on request on Enterprise ([coingate.com/pricing](https://coingate.com/pricing), 2026-12-25) | Crypto or Fiat |
 | **YODL Pay** | ⚠️ | Instant | Local Fiat |
 | **Binance Pay** | ✅ Crypto finality | Instant | Crypto |
@@ -235,7 +235,7 @@ The scoring system evaluates QR payment providers across multiple dimensions:
 ### NOWPayments
 - **Website:** [nowpayments.io](https://nowpayments.io/)
 - 300+ cryptocurrencies supported
-- 1% starting fee (nowpayments.io pricing page, 2026-10-15)
+- 1% starting fee (nowpayments.io pricing page, 2026-12-29)
 - Non-custodial option available
 - No KYC required for basic usage
 - Plugins for major e-commerce platforms
@@ -267,7 +267,7 @@ The scoring system evaluates QR payment providers across multiple dimensions:
 ### YODL Pay
 - **Website:** [yodl.me](https://yodl.me/)
 - Designed for emerging markets
-- Live in Argentina, Bolivia, Brazil, Colombia, Indonesia, Peru, the Philippines, Thailand and Vietnam (Indonesia and Thailand need in-app verification first); India and Switzerland "coming soon" ([yodl.me](https://yodl.me/), 2026-12-24)
+- Live in Argentina, Bolivia, Brazil, Colombia, Indonesia, Peru, the Philippines, Thailand and Vietnam (Indonesia KYC required; Thailand asks verify in-app before the first payment) ([yodl.me](https://yodl.me/), read 2026-12-29); India "coming soon" per docs.yodl.me. Switzerland conflicts: consumer nav says "coming soon", SDK docs list it live (Swiss QR-bill, KYC required, read 2026-12-28) — logged unresolved
 - Scan local QR codes (Pix in Brazil, Mercado Pago, VietQR, QR Ph, Yape/Plin, etc.)
 - Pay with USDT/crypto, merchant receives local fiat
 - Works without bank accounts or ATMs

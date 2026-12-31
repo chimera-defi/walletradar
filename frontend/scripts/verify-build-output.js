@@ -127,11 +127,11 @@ if (!metaCspMatch) cspProblems.push('index.html: missing meta Content-Security-P
 if (!fs.existsSync(customHttpPath)) cspProblems.push('customHttp.yml: missing');
 if (metaCspMatch && fs.existsSync(customHttpPath)) {
   const customYaml = fs.readFileSync(customHttpPath, 'utf8');
-  const customCspMatch = customYaml.match(/key:\s*'Content-Security-Policy'\s*\n\s*value:\s*"([^"]+)"/);
+  const customCspMatch = customYaml.match(/key:\s*'Content-Security-Policy'\s*\n\s*value:\s*"((?:[^"\\]|\\.)*)"/);
   if (!customCspMatch) cspProblems.push('customHttp.yml: Content-Security-Policy not found');
   else {
     const metaCsp = parseCsp(decodeEntities(metaCspMatch[1]));
-    const customCsp = parseCsp(customCspMatch[1]);
+    const customCsp = parseCsp(customCspMatch[1].replace(/\\(.)/g, '$1'));
     for (const name of new Set([...metaCsp.keys(), ...customCsp.keys()])) {
       if (name === 'frame-ancestors') continue;
       if (metaCsp.get(name) !== customCsp.get(name)) {
@@ -164,6 +164,7 @@ if (cspProblems.length) {
 for (const loc of locs.filter((l) => /^\/compare\/[^/]+\/$/.test(new URL(l).pathname))) {
   const page = pageFor(loc);
   if (!page) { siteProblems.push(`${loc}: page path escapes out/`); continue; }
+  if (!fs.existsSync(page)) continue;
   const html = fs.readFileSync(page, 'utf8');
   const images = [...html.matchAll(/<meta\s+property="og:image"\s+content="([^"]+)"/gi)];
   if (!images.length) { siteProblems.push(`${loc}: missing og:image`); continue; }

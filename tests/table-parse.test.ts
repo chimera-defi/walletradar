@@ -11,3 +11,11 @@ it('splits, detects and parses the first table', () => {
   expect(t.parseTable(doc, start)).toEqual({ header: ['Name', 'Score'], rows: [['**A**', '90'], ['~~[B](x)~~', '80']] });
   expect(t.stripMarkdown('~~**[Bee](http://x)**~~ <br>  ok')).toBe('Bee ok');
 });
+
+it('rejects a duplicated column instead of resolving it first-wins in one helper and last-wins in another', () => {
+  const header = ['Wallet', 'Score', 'Score'];
+  expect(() => t.rowByHeader(header, ['A', '1', '99'])).toThrow('Duplicate column "Score"');
+  expect(() => t.columnIndex(header, 'Score')).toThrow('Duplicate column "Score"');
+  expect(t.columnIndex(['Wallet', 'Score'], 'Score')).toBe(1);
+  expect(t.rowByHeader(['Wallet', 'Score'], ['A', '90'])).toEqual({ Wallet: 'A', Score: '90' });
+});

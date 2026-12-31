@@ -18,16 +18,25 @@ function parseTable(lines, headerIndex) {
   return { header: splitRow(lines[headerIndex]), rows: body.filter((l) => !isSeparatorLine(l)).map(splitRow) };
 }
 
-/** Index of a named column in a table header; throws when the header has no such column. */
+/** Index of a named column in a table header; throws when the header has no such column, or more than one. */
 function columnIndex(header, name) {
   const index = header.findIndex((cell) => String(cell).trim() === name);
   if (index === -1) throw new Error(`Missing column "${name}" in table header: ${header.join(' | ')}`);
+  if (header.some((cell, i) => i > index && String(cell).trim() === name)) {
+    throw new Error(`Duplicate column "${name}" in table header: ${header.join(' | ')}`);
+  }
   return index;
 }
 
-/** Row cells as an object keyed by header name. */
+/** Row cells as an object keyed by header name; throws on a duplicated column name. */
 function rowByHeader(header, cells) {
-  return Object.fromEntries(header.map((name, index) => [String(name).trim(), cells[index] ?? '']));
+  const seen = new Set();
+  return Object.fromEntries(header.map((name, index) => {
+    const key = String(name).trim();
+    if (seen.has(key)) throw new Error(`Duplicate column "${key}" in table header: ${header.join(' | ')}`);
+    seen.add(key);
+    return [key, cells[index] ?? ''];
+  }));
 }
 
 /** Row object back to cells in the given header order. */

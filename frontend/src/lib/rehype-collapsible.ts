@@ -23,20 +23,20 @@ const element = (tagName: string, className: string, children: ElementContent[])
 export function rehypeCollapsible({ collapse, absorbs }: CollapsibleOptions) {
   return (tree: Root) => {
     const root: RootContent[] = [];
-    const open: { level: number; absorbs: boolean; children: ElementContent[] }[] = [];
-    let parent = '';
+    const open: { level: number; absorbs: boolean; text: string; children: ElementContent[] }[] = [];
     for (const node of tree.children) {
       const level = headingLevel(node);
       const text = level ? textOf(node).trim() : '';
       if (level) {
         while (open.length && (open[open.length - 1].level >= level || !open[open.length - 1].absorbs)) open.pop();
-        if (level <= 2) parent = level === 2 ? text : '';
       }
+      /** `parent` is the text of the nearest still-open enclosing H2, never a stale closed section. */
+      const parent = open.findLast(section => section.level === 2)?.text ?? '';
       const target: RootContent[] = open.length ? open[open.length - 1].children : root;
       if (level && collapse(level, text, parent)) {
         const body = element('div', 'md-section-body', []);
         target.push(element('details', 'md-section', [element('summary', 'md-section-summary', [node as Element]), body]));
-        open.push({ level, absorbs: absorbs(text), children: body.children });
+        open.push({ level, absorbs: absorbs(text), text, children: body.children });
       } else {
         target.push(node);
       }

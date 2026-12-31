@@ -48,7 +48,8 @@ function validateLifecycle(data) {
     }
   }
   for (const [from, to] of Object.entries(data.aliases || {})) {
-    if (data.estimateBlocks && !(to in data.estimateBlocks) && !(to in data.lifecycle)) {
+    const own = (obj, k) => Object.prototype.hasOwnProperty.call(obj, k);
+    if (!own(data.estimateBlocks || {}, to) && !own(data.lifecycle, to)) {
       throw new Error(`card-lifecycle.json: alias ${from} -> ${to} points at an id with no entry`);
     }
   }
@@ -57,7 +58,7 @@ function validateLifecycle(data) {
 
 /** { closedSignup, discontinued, label, note, noticeLabel, noticeUrl, windDownEndsAt, ... } or null when the card has no lifecycle entry. */
 function resolveLifecycle(id, asOf, data) {
-  const entry = data && data.lifecycle && data.lifecycle[id];
+  const entry = data && data.lifecycle && Object.prototype.hasOwnProperty.call(data.lifecycle, id) ? data.lifecycle[id] : null;
   if (!entry) return null;
   if (entry.windDownEndsAt !== undefined && !isRealIsoUtc(entry.windDownEndsAt)) {
     throw new Error(`card-lifecycle.json: ${id}: windDownEndsAt must be an ISO UTC time like 2026-12-20T23:59:00Z, got ${JSON.stringify(entry.windDownEndsAt)}`);
@@ -100,6 +101,6 @@ function prepareCardRow(row, asOf, data) {
 }
 
 /** Old ids that now resolve to another id (the Wayex split keeps cryptospend on the AU program). */
-const resolveAlias = (id, data) => (data && data.aliases && data.aliases[id]) || id;
+const resolveAlias = (id, data) => (data && data.aliases && Object.prototype.hasOwnProperty.call(data.aliases, id) ? data.aliases[id] : null) || id;
 
 module.exports = { resolveLifecycle, prepareCardRow, resolveAlias, validateLifecycle, slug, nameOf };

@@ -49,7 +49,7 @@ export default function GlossaryPage() {
     );
   }
 
-  const description = optimizeMetaDescription(doc.description || 'Definitions of key wallet and crypto terms.');
+  const description = optimizeMetaDescription(glossaryDescription);
 
   const breadcrumbSchema = generateBreadcrumbSchema([
     { label: 'Home', href: '/' },

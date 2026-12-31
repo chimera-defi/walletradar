@@ -27,7 +27,7 @@ function isFinderRegion(value: string | null): value is FinderRegion {
 function parseBoundedNumber(raw: string | null, min: number, max: number, fallback: number): number {
   if (raw === null) return fallback;
   const trimmed = raw.trim();
-  if (!trimmed) return fallback;
+  if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(trimmed)) return fallback;
   const value = Number(trimmed);
   if (!Number.isFinite(value) || value < min || value > max) return fallback;
   return value;

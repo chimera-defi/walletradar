@@ -11,6 +11,8 @@
 
 [Visit the website](https://walletradar.org) | [Compare products](https://walletradar.org/explore) | [Documentation](https://walletradar.org/docs)
 
+by ChimericLabs, https://chimericlabs.xyz/
+
 </div>
 
 ---

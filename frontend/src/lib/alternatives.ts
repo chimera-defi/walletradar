@@ -1,5 +1,6 @@
 import type { WalletData } from '@/types/wallets';
 import type { WalletType } from '@/lib/wallet-data';
+import { getDiscontinuedNames, isInactiveOrDiscontinued } from '@/lib/related-wallets';
 
 export function isProductUnavailable(wallet: WalletData): boolean {
   if ('applicationStatus' in wallet && wallet.applicationStatus === 'closed') return true;
@@ -27,8 +28,9 @@ export function getActiveAlternatives(
   currentId: string,
   limit = 3,
 ): WalletData[] {
+  const discontinuedNames = getDiscontinuedNames(type);
   return wallets
-    .filter(wallet => wallet.type === walletDataTypes[type] && wallet.id !== currentId && isProductActive(wallet))
+    .filter(wallet => wallet.type === walletDataTypes[type] && wallet.id !== currentId && isProductActive(wallet) && !isInactiveOrDiscontinued(wallet, discontinuedNames))
     .sort((a, b) => b.score - a.score || a.name.localeCompare(b.name))
     .slice(0, limit);
 }

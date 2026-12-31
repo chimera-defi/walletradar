@@ -119,5 +119,6 @@ describe('card finder', () => {
     expect(parseCardFinderParams('region=eu&spend=Infinity&foreign=20.5')).toEqual({
       region: 'US', monthlySpend: 1000, foreignSharePct: 20.5,
     });
+    expect(parseCardFinderParams('region=US&spend=0x10&foreign=0b101')).toEqual(DEFAULT_CARD_FINDER_INPUT);
   });
 });

@@ -56,11 +56,11 @@ The method is defined in the [contributing guide](https://github.com/chimera-def
 - When a cell is missing or marked TBD, the code uses a default value for it.
 
 <details>
-<summary><b>Worked example: Rabby scores 86, recomputed by the script</b></summary>
+<summary><b>Worked example: Rabby scores 89, recomputed by the script</b></summary>
 
 ### One wallet, recomputed by the script
 
-Rabby's row in `data/tables/SOFTWARE_WALLETS.md` reads, in the cells that matter: Core ✅, Rel/Mo ~4, RPC ✅, GitHub linked, Active ✅, Chains one EVM icon, Devices 📱🌐💻, Testnets ✅, License ✅ MIT, API 🌐 Public, Audits ⚠️, Funding 🟢, Tx Sim ✅, Scam ✅, Account EOA+Safe, ENS ✅ Basic, HW ✅.
+Rabby's row in `data/tables/SOFTWARE_WALLETS.md` reads, in the cells that matter: Core ✅, Rel/Mo ~4, RPC ✅, GitHub linked, Active ✅, Chains one EVM icon, Devices 📱🌐💻, Testnets ✅, License ✅ MIT, API 🌐 Public, Audits ✅ 2026, Funding 🟢, Tx Sim ✅, Scam ✅, Account EOA+Safe, ENS ✅ Basic, HW ✅.
 
 We ran the scoring function on that row from the repo root:
 
@@ -77,16 +77,16 @@ for (const b of info.breakdown) console.log(`${b.label}: ${b.score}/${b.max}`);
 Output:
 
 ```
-86 recommended
+89 recommended
 Core Readiness: 20/20
 Release Discipline: 13/15
 Developer Safety & Control: 24/24
 Ecosystem & Accounts: 7/15
 Transparency & Access: 13/14
-Maintenance & Assurance: 9/12
+Maintenance & Assurance: 12/12
 ```
 
-The 86 matches the Score cell in the table and the breakdown on Rabby's detail page. The table is read off `scoring.js` as of this date. If the code changes, the code is right and this table is not.
+The 89 matches the Score cell in the table and the breakdown on Rabby's detail page. The table is read off `scoring.js` as of this date. If the code changes, the code is right and this table is not.
 
 | Category | Points | Why |
 |---|---|---|
@@ -95,9 +95,9 @@ The 86 matches the Score cell in the table and the breakdown on Rabby's detail p
 | Developer Safety & Control | 24 | Tx simulation 10, custom RPC 4, scam alerts 4, testnets 4, hardware wallet support 2 |
 | Ecosystem & Accounts | 7 | One chain family 1, Safe support 3, Basic ENS 1, desktop app 2 |
 | Transparency & Access | 13 | Public repo 3, open licence 4, public API 3, sustainable funding 3 |
-| Maintenance & Assurance | 9 | Active 7, audit cell with ⚠️ scores as an old audit, 2 |
+| Maintenance & Assurance | 12 | Active 7, audit cell with ✅ 2026 counts as a recent audit, 5 |
 
-20 + 13 + 24 + 7 + 13 + 9 = 86. The weakest line is Ecosystem, 7 of 15, because the table lists one chain family for Rabby. A second chain family would move the chain line from 1 to 3. The score moves only when the visible data moves.
+20 + 13 + 24 + 7 + 13 + 12 = 89. The weakest line is Ecosystem, 7 of 15, because the table lists one chain family for Rabby. A second chain family would move the chain line from 1 to 3. The score moves only when the visible data moves.
 
 </details>
 
@@ -118,7 +118,7 @@ The coloured Rec mark (🟢 🟡 🔴 ⚪) is a rank band set per table each tim
 3. The remaining rows are sorted by score, lowest first. The bottom `floor(N × 0.25)` rows are 🔴, the next rows up to `floor(N × 0.5)` are 🟡, and the rest are 🟢. Rows with equal scores are ordered as they appear in the table.
 4. A "launching" product cannot be 🟢. It is capped at 🟡.
 
-The software table shows how much this matters. Of 34 wallets, 18 are ⚪ because they miss the developer gate. Only 9 are ranked: 2 🔴, 2 🟡, 5 🟢. With the inactive rows that makes 9 🔴 in all. Rabby is 🟢 because it is in the top 5 of 9, not because 86 crosses a line. Elsewhere: 44 hardware wallets give 19 🟢, 9 🟡, 16 🔴; 70 cards give 32 🟢, 16 🟡, 22 🔴; 22 ramps give 11, 6, 5.
+The software table shows how much this matters. Of 34 wallets, 18 are ⚪ because they miss the developer gate. Only 9 are ranked: 2 🔴, 2 🟡, 5 🟢. With the inactive rows that makes 9 🔴 in all. Rabby is 🟢 because it is in the top 5 of 9, not because 89 crosses a line. Elsewhere: 44 hardware wallets give 19 🟢, 9 🟡, 16 🔴; 70 cards give 32 🟢, 16 🟡, 22 🔴; 22 ramps give 11, 6, 5.
 
 ## How to read a comparison
 
@@ -177,9 +177,9 @@ Tab, view, search, sort, filters and the selected rows are all stored in the add
 
 Each row has a page, such as `/wallets/software/rabby/`. It shows the score, the category table (weight, points earned, completion) and the closest rows by score. Software wallet and card pages also show sourced attributes with source links.
 
-![Rabby's detail page in dark mode: score 86/100, the category breakdown bar and the points table.](/articles/how-wallet-radar-works/wallet-detail.png)
+![Rabby's detail page in dark mode: score 86/100 in an earlier capture, the category breakdown bar and the points table.](/articles/how-wallet-radar-works/wallet-detail.png)
 
-*A detail page. The points match the script output above.*
+*A detail page from an earlier capture (86); the current score and points match the script output above (89).*
 
 ### Cards and discontinued products
 

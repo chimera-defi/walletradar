@@ -37,7 +37,7 @@ describe('check_freshness edge cases', () => {
 
   it('exits 2 with an error on a missing or invalid --today instead of reporting fresh', () => {
     const { execFileSync } = require('node:child_process') as typeof import('node:child_process');
-    for (const args of [['--today', 'bogus'], ['--today', '2026-02-31'], ['--today']]) {
+    for (const args of [['--today', 'bogus'], ['--today', '2026-02-31'], ['--today'], ['--today', '--strict'], ['--today', '2026-01-01', '--today']]) {
       let error: any;
       try {
         execFileSync('node', ['scripts/check_freshness.js', ...args], { encoding: 'utf8', stdio: 'pipe' });
@@ -45,7 +45,7 @@ describe('check_freshness edge cases', () => {
         error = e;
       }
       expect(error?.status, args.join(' ')).toBe(2);
-      expect(String(error?.stderr)).toMatch(/Invalid --today/);
+      expect(String(error?.stderr)).toMatch(/Invalid --today|Duplicate argument/);
     }
   });
 });

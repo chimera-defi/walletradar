@@ -30,6 +30,7 @@ export function ProductLink({ href, place, markdownTracking = false, children, '
       }}
       onAuxClick={event => {
         onAuxClick?.(event);
+        if (markdownTracking && event.button === 1) trackOutboundLink(finalHref, typeof children === 'string' ? children : undefined);
         if (link.host && event.button === 1 && !event.defaultPrevented) void countClick(link.host, place);
       }}
     >

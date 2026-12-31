@@ -66,19 +66,19 @@
       "source_url": "https://help.crypto.com/en/articles/5966563-crypto-com-visa-card-fees-and-limits-united-states"
     },
     "Kast": {
-      "last_verified": "2026-10-15",
-      "source": "Recheck (2026-10-15) 'Checked and unchanged (primary page matched the table)'",
-      "source_url": "https://kast.xyz"
+      "last_verified": "2026-12-29",
+      "source": "kast.xyz home, rewards terms and fee blog (2026-12-29): Standard $0 / Premium $1,000/yr / Private $10,000/yr; 1.5/2/3% cashback; 170+ countries; non-USD card FX 0.5-1.75% (can vary)",
+      "source_url": "https://www.kast.xyz/en/blog/learn/what-are-zero-fees-in-crypto-every-kast-fee-explained"
     },
     "Bitpanda Card": {
-      "last_verified": "2026-10-15",
-      "source": "Recheck (2026-10-15) 'Checked and unchanged (primary page matched the table)'; row added 2026-10-10 from bitpanda.com/en/card",
+      "last_verified": "2026-12-29",
+      "source": "bitpanda.com/en/card (2026-12-29): $0 monthly/annual, 0% non-EUR FX (Visa mark-up applies), 1% cashback on crypto spend only, euro-area residents",
       "source_url": "https://www.bitpanda.com/en/card"
     },
     "Fuse Wallet Card": {
-      "last_verified": "2026-10-15",
-      "source": "Recheck (2026-10-15) table: fusewallet.com fetched (region); card terms not read",
-      "source_url": "https://fusewallet.com"
+      "last_verified": "2026-12-29",
+      "source": "fusewallet.com and support Fuse Card page (2026-12-29): virtual Visa prepaid active; US excl NY/AK plus 17 listed countries; no annual, top-up, transaction or FX fees; no cashback",
+      "source_url": "https://fusewallet.com/support/fuse-visa-card"
     },
     "1inch Card": {
       "last_verified": "2026-12-05",
@@ -91,32 +91,32 @@
       "source_url": "https://help.coca.xyz/support/solutions/articles/205000075586-coca-fees-and-limits"
     },
     "Tuyo": {
-      "last_verified": "2026-10-15",
-      "source": "Recheck (2026-10-15) table: tuyo.com/card fetched",
+      "last_verified": "2026-12-29",
+      "source": "tuyo.com/card (2026-12-29): 1.5% instant cashback, $0 annual, FX 1% non-USD + 1% outside US up to 2%; site not intended for UK; 41-country list not restated",
       "source_url": "https://tuyo.com/card"
     },
     "Meow Card": {
-      "last_verified": "2026-10-15",
-      "source": "Recheck (2026-10-15) 'Checked and unchanged (primary page matched the table)'",
-      "source_url": "https://www.meow.com/cards"
+      "last_verified": "2026-12-29",
+      "source": "meow.com/cards and card reward terms (2026-12-29): Global Cards active (Lead Bank, Stripe); 2.5% OpenAI/Anthropic and 1.5% other spend; FX not stated (non-USD purchases not rewards-eligible)",
+      "source_url": "https://www.meow.com/legal/card-reward-terms"
     },
     "Revolut Crypto": {
       "last_verified": null,
       "source": "Primary page returned 403 on 2026-10-15; no earlier dated primary check in the repo"
     },
     "Jupiter Card": {
-      "last_verified": "2026-10-15",
-      "source": "Recheck (2026-10-15) table: docs.jup.ag Jupiter Card docs fetched",
-      "source_url": "https://docs.jup.ag/user-docs/global/spend/jupiter-card"
+      "last_verified": "2026-12-29",
+      "source": "docs.jup.ag Jupiter Card and Fees & Limits (2026-12-29): virtual Visa active, physical phased; annual none, standard virtual free; 2% base cashback; FX 1% Rain / 1.8% DCS; issuers Rain/DCS",
+      "source_url": "https://docs.jup.ag/user-docs/global/spend/fees-and-limits.md"
     },
     "Nexo Card": {
-      "last_verified": "2026-10-15",
-      "source": "Recheck (2026-10-15) 'Checked and unchanged (primary page matched the table)'",
-      "source_url": "https://nexo.com/card"
+      "last_verified": "2026-12-29",
+      "source": "nexo.com/crypto-card (2026-12-29): up to 2% crypto cashback in Credit Mode; no monthly, annual or inactivity fees; EEA and UK residents; FX 0.2-2.5% not restated on main page",
+      "source_url": "https://nexo.com/crypto-card"
     },
     "ThorWallet": {
-      "last_verified": "2026-10-15",
-      "source": "Recheck (2026-10-15) 'Checked and unchanged (primary page matched the table)'",
+      "last_verified": "2026-12-29",
+      "source": "thorwallet.org/cards (2026-12-29): Basic active, Premium coming soon; 175+ countries incl US (exclusions incl Bulgaria, China, India, Kenya, Nigeria, Russia, Vietnam); Basic $5 one-off, Premium $124 one-off; FX 1.5%; 0.5% USDC cashback Premium",
       "source_url": "https://thorwallet.org/cards"
     },
     "Tria": {
@@ -153,13 +153,13 @@
       "source_url": "https://www.plutus.it/blog/plutus-q1-migration-faq"
     },
     "RedotPay": {
-      "last_verified": "2026-10-15",
-      "source": "Recheck (2026-10-15) 'Checked and unchanged (primary page matched the table)'",
-      "source_url": "https://redotpay.com"
+      "last_verified": "2026-12-29",
+      "source": "helpcenter.redotpay.com card help (2026-12-29): virtual $10 / physical $100 issuance; no monthly or annual fees; Pro 3% Apple/Google Pay cashback $18/mo cap; issuance restricted incl US and Singapore; FX fee schedule is an image, not re-read",
+      "source_url": "https://helpcenter.redotpay.com/en/articles/10339271-redotpay-card-fees-limits"
     },
     "Shakepay Card": {
-      "last_verified": "2026-10-15",
-      "source": "Recheck (2026-10-15) 'Checked and unchanged (primary page matched the table)'",
+      "last_verified": "2026-12-29",
+      "source": "shakepay.com/card and help center (2026-12-29): Canada all provinces; Visa prepaid; no annual or activation fees; bitcoin cashback Base 0.5% / Bright 1% / Blue 1.5%; FX Base 3% / Bright 1.5% / Blue 0%",
       "source_url": "https://shakepay.com/card"
     },
     "Slash Platinum Card": {

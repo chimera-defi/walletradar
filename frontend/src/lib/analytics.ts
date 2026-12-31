@@ -14,12 +14,17 @@ declare global {
 
 function safeGtag(...args: unknown[]): void {
   if (typeof window === 'undefined') return;
-  if (window.gtag) {
-    window.gtag(...args);
-  } else {
+  if (!window.gtag) {
+    // Install the standard gtag shim so queued calls are pushed as an
+    // `arguments` object. gtag.js drains those from the pre-load dataLayer
+    // queue but silently drops plain Array entries, so pushing `args`
+    // directly loses every event fired before gtag.js loads.
     window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push(args);
+    window.gtag = function () {
+      window.dataLayer?.push(arguments);
+    };
   }
+  window.gtag(...args);
 }
 
 /** Send page_view for client-side navigation (SPA). Uses config to trigger GA4 page_view. */

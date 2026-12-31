@@ -1,6 +1,11 @@
 import fs from 'node:fs';
+import { createRequire } from 'node:module';
 import path from 'node:path';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
+
+const frontendRequire = createRequire(new URL('../frontend/package.json', import.meta.url));
+const React = frontendRequire('react');
+const { renderToStaticMarkup } = frontendRequire('react-dom/server');
 
 type Mod = typeof import('../frontend/src/lib/wallet-data');
 let wd: Mod;
@@ -72,5 +77,12 @@ describe('hardware wallet companies', () => {
         expect(hrefs).toContain(`/wallets/hardware/${wallet.id}`);
       }
     }
+  });
+
+  it('renders the breadcrumb trail its BreadcrumbList schema describes', async () => {
+    const { default: CompaniesPage } = await import('../frontend/src/app/companies/page');
+    const html = renderToStaticMarkup(React.createElement(CompaniesPage));
+    expect(html).toContain('aria-label="Breadcrumb"');
+    expect(html).toMatch(/aria-current="page">Hardware Wallet Companies</);
   });
 });

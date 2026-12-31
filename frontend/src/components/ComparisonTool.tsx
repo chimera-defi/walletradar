@@ -8,6 +8,7 @@ import { cn, getScoreColorClasses } from '@/lib/utils';
 import { copyTextToClipboard } from '@/lib/clipboard';
 import { ScoreBreakdownBar, getScoreBreakdownShortLabel } from '@/components/ScoreBreakdownBar';
 import { CHAIN_ICONS } from '@/lib/chain-icons';
+import { commonTooltips } from '@/lib/tooltip-content';
 import { estimateEarnings, EARNINGS_CAVEAT, type EarningsEstimate } from '@/lib/card-economics';
 import { FreshnessBadge } from '@/components/FreshnessBadge';
 import { AffiliateDisclosure } from '@/components/AffiliateDisclosure';
@@ -31,7 +32,9 @@ function ChainSupportDisplay({ chains }: { chains: SupportedChains }) {
           />
         )
       )}
-      {chains.other && <span className="text-xs text-muted-foreground">+</span>}
+      {chains.other && (
+        <span className="text-xs text-muted-foreground" title={commonTooltips.chains.other}>Other</span>
+      )}
     </div>
   );
 }

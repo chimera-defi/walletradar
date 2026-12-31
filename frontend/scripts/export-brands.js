@@ -73,6 +73,22 @@ function getBuildCommand() {
   return 'npm run build';
 }
 
+function flattenLog(value) {
+  return String(value)
+    .replace(/\x1b\[[0-9;:?]*[ -/]*[@-~]/g, '')
+    .replace(/\r/g, '')
+    .replace(/\n/g, '\\n')
+    .replace(/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/g, '');
+}
+
+function escapeXml(value) {
+  return String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+}
+
+function escapeJson(value) {
+  return JSON.stringify(String(value)).slice(1, -1);
+}
+
 function patchStaticAssets(outDir, profile) {
   const host = new URL(profile.baseUrl).host;
   const replacements = [
@@ -91,8 +107,11 @@ function patchStaticAssets(outDir, profile) {
     const fullPath = path.join(outDir, relativePath);
     if (!fs.existsSync(fullPath)) continue;
 
+    const escape = relativePath.endsWith('.xml') ? escapeXml : relativePath.endsWith('.json') ? escapeJson : (v) => v;
+    const escaped = replacements.map(([from, to]) => [from, escape(to)]);
+
     const raw = fs.readFileSync(fullPath, 'utf8');
-    const next = replaceAll(raw, replacements);
+    const next = replaceAll(raw, escaped);
     fs.writeFileSync(fullPath, next, 'utf8');
   }
 }
@@ -115,7 +134,7 @@ function buildProfile(profile) {
   if (profile.twitterHandle) env.NEXT_PUBLIC_TWITTER_HANDLE = profile.twitterHandle;
   if (profile.contactEmail) env.NEXT_PUBLIC_CONTACT_EMAIL = profile.contactEmail;
 
-  console.log(`\n=== Building brand: ${profile.id} (${profile.displayName}) ===`);
+  console.log(`\n=== Building brand: ${profile.id} (${flattenLog(profile.displayName)}) ===`);
   execSync(getBuildCommand(), {
     cwd: APP_DIR,
     stdio: 'inherit',

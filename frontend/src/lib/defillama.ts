@@ -142,13 +142,25 @@ async function fetchChainsTVL(): Promise<ChainData[]> {
       throw new Error(`DeFiLlama API error: ${response.status}`);
     }
 
-    const data = await readJsonLimited(response) as ChainTVL[];
+    const data = await readJsonLimited(response) as unknown[];
     if (!Array.isArray(data)) {
       throw new Error('DeFiLlama API returned a non-array response');
     }
 
+    // Validate each chain record from the untrusted API before using it.
+    // One malformed row must not poison the whole batch.
+    const isValidChain = (chain: unknown): chain is ChainTVL =>
+      typeof chain === 'object' &&
+      chain !== null &&
+      !Array.isArray(chain) &&
+      typeof (chain as ChainTVL).name === 'string' &&
+      (chain as ChainTVL).name.length > 0 &&
+      typeof (chain as ChainTVL).tvl === 'number' &&
+      Number.isFinite((chain as ChainTVL).tvl);
+
     // Sort by TVL and add rank
     const sortedChains = data
+      .filter(isValidChain)
       .filter(chain => chain.tvl > 0)
       .sort((a, b) => b.tvl - a.tvl)
       .map((chain) => ({
