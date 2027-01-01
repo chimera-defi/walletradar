@@ -83,8 +83,14 @@ function assignRecommendationBands(kind, scoreInfos) {
     return a.index - b.index;
   });
 
-  const avoidCutoff = Math.floor(sortedEligible.length * rules.redPercentile);
-  const yellowCutoff = Math.floor(sortedEligible.length * rules.yellowPercentile);
+  // Equal scores share a band: a cutoff that falls inside a tie moves past it, into the lower band.
+  const pastTies = (cutoff) => {
+    let end = cutoff;
+    while (end > 0 && end < sortedEligible.length && sortedEligible[end].score === sortedEligible[end - 1].score) end += 1;
+    return end;
+  };
+  const avoidCutoff = pastTies(Math.floor(sortedEligible.length * rules.redPercentile));
+  const yellowCutoff = pastTies(Math.floor(sortedEligible.length * rules.yellowPercentile));
 
   sortedEligible.forEach((entry, rankIndex) => {
     let recommendation = 'recommended';
