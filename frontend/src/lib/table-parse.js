@@ -41,7 +41,10 @@ function rowByHeader(header, cells) {
 
 /** Row object back to cells in the given header order. */
 function cellsByHeader(header, row) {
-  return header.map((name) => row[String(name).trim()] ?? '');
+  return header.map((name) => {
+    const key = String(name).trim();
+    return Object.hasOwn(row, key) ? row[key] ?? '' : '';
+  });
 }
 
 /** Drop strike-through, bold, links (keep text), HTML tags and extra whitespace. */
