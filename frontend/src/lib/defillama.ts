@@ -61,16 +61,17 @@ async function readJsonLimited(response: Response): Promise<unknown> {
  * Format TVL as human-readable string
  */
 function formatTVL(tvl: number): string {
-  if (tvl >= 1e12) {
+  // Switch units before rounding would display 1000.00 of the smaller unit.
+  if (tvl >= 999.995e9) {
     return `$${(tvl / 1e12).toFixed(2)}T`;
   }
-  if (tvl >= 1e9) {
+  if (tvl >= 999.995e6) {
     return `$${(tvl / 1e9).toFixed(2)}B`;
   }
-  if (tvl >= 1e6) {
+  if (tvl >= 999.995e3) {
     return `$${(tvl / 1e6).toFixed(2)}M`;
   }
-  if (tvl >= 1e3) {
+  if (tvl >= 999.995) {
     return `$${(tvl / 1e3).toFixed(2)}K`;
   }
   return `$${tvl.toFixed(2)}`;

@@ -40,6 +40,15 @@ describe('DeFiLlama response handling', () => {
     expect(sent).toBeLessThan(12 * 1024 * 1024);
   });
 
+  it('promotes TVL to the next unit when rounding would read 1000 of the smaller unit', async () => {
+    const body = JSON.stringify([{ name: 'ethereum', tvl: 999_999_999 }]);
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(body, { status: 200 })));
+
+    const stats = await getChainStats();
+
+    expect(stats.topChains[0]?.tvl).toBe('$1.00B');
+  });
+
   it('skips invalid chain records instead of failing the whole batch', async () => {
     const body = JSON.stringify([
       { name: 12345, tvl: 1000 },
