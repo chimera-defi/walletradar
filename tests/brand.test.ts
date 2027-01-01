@@ -7,7 +7,7 @@
  * falls back to the default 'walletradar' preset (displayName: 'Wallet Radar')
  * for the whole file — assertions below use that concrete literal.
  */
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import {
   brand,
   withBrand,
@@ -37,6 +37,16 @@ describe('appendUtm', () => {
   it('leaves mailto: and unparseable URLs unchanged', () => {
     expect(appendUtm('mailto:test@example.com')).toBe('mailto:test@example.com');
     expect(appendUtm('not-a-url')).toBe('not-a-url');
+  });
+});
+
+describe('contactEmail', () => {
+  it('falls back to the preset when NEXT_PUBLIC_CONTACT_EMAIL can inject mailto recipients or headers', async () => {
+    vi.stubEnv('NEXT_PUBLIC_CONTACT_EMAIL', 'support@example.com?cc=attacker@evil.example');
+    vi.resetModules();
+    const loaded = await import('../frontend/src/lib/brand');
+    expect(loaded.brand.contactEmail).toBe('chimera_deFi@protonmail.com');
+    vi.unstubAllEnvs();
   });
 });
 
