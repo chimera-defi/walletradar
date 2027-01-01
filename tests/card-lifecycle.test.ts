@@ -45,6 +45,13 @@ describe('card lifecycle clock', () => {
     expect(computeCardScore(after.row)).toMatchObject({ score: 20, recommendation: 'avoid' });
     expect(prepareCardRow(after.row, AFTER, data).row).toEqual(after.row);
   });
+  it('resolves a non-bold linked card name instead of appending its URL', () => {
+    const linked = { ...plain, Card: '[Gnosis Pay](https://help.gnosispay.com/)' };
+    expect(prepareCardRow(linked, BEFORE, data).row.Status).toBe(data.lifecycle['gnosis-pay'].activeStatus);
+    const after = prepareCardRow(linked, AT, data);
+    expect(after.row.Card).toBe('~~[Gnosis Pay](https://help.gnosispay.com/)~~');
+    expect(after.row.Status).toBe(data.lifecycle['gnosis-pay'].discontinuedStatus);
+  });
   it('sync replay does not depend on the stored shape: a repeat pass is identical, only Gnosis differs between asOf values, and writing at the cutoff is then in sync', () => {
     const a = cardsAt(AT);
     const b = cardsAt(AT);

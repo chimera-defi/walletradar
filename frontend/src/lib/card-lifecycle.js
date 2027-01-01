@@ -14,8 +14,11 @@ const slug = (name) => String(name)
   .replace(/^-|-$/g, '');
 
 const nameOf = (cell) => {
-  const m = String(cell || '').match(/\*\*([^*]+)\*\*/);
-  return (m ? m[1] : String(cell || '').replace(/[*[\]()~]/g, '')).replace(/^~~|~~$/g, '').trim();
+  const text = String(cell || '').replace(/~~/g, '');
+  const link = text.match(/\[([^\]]+)\]\([^)]*\)/);
+  if (link) return link[1].replace(/\*\*/g, '').trim();
+  const m = text.match(/\*\*([^*]+)\*\*/);
+  return (m ? m[1] : text.replace(/[*[\]()~]/g, '')).trim();
 };
 
 const ISO_UTC = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/;
