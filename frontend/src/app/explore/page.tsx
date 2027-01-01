@@ -38,6 +38,8 @@ export const metadata: Metadata = {
     description: pageDescription,
     url: pageUrl,
     type: 'website',
+    locale: 'en_US',
+    siteName: brand.displayName,
     images: [
       {
         url: ogImageUrl,
