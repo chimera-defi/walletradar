@@ -13,6 +13,7 @@ import { estimateEarnings, EARNINGS_CAVEAT, type EarningsEstimate } from '@/lib/
 import { FreshnessBadge } from '@/components/FreshnessBadge';
 import { AffiliateDisclosure } from '@/components/AffiliateDisclosure';
 import { ProductLink } from '@/components/ProductLink';
+import { OutboundLink } from '@/components/OutboundLink';
 import { hasRowDifferences } from '@/lib/compare-differences';
 import type { CryptoCard, HardwareWallet, Ramp, ScoreBreakdownEntry, SoftwareWallet, SupportedChains, WalletData } from '@/types/wallets';
 
@@ -419,9 +420,9 @@ function ComparisonTableScaffold<T extends BaseItem>({
 
 function githubValue(item: { id: string; github: string | null }) {
   return item.github ? (
-    <a key={item.id} href={item.github} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline inline-flex items-center gap-1">
+    <OutboundLink key={item.id} href={item.github} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline inline-flex items-center gap-1">
       <Github className="h-4 w-4" />View
-    </a>
+    </OutboundLink>
   ) : 'Private';
 }
 
