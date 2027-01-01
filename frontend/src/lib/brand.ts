@@ -44,7 +44,7 @@ function safeLinkUrl(value: string | undefined, fallback: string): string {
 /** Accept only a bare address so the value cannot add mailto recipients or query headers. */
 function safeEmail(value: string | undefined, fallback: string): string {
   const trimmed = (value || '').trim();
-  return /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(trimmed) ? trimmed : fallback;
+  return /^[A-Za-z0-9._+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(trimmed) ? trimmed : fallback;
 }
 
 function getPreset(): BrandPreset {
