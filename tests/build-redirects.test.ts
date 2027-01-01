@@ -115,6 +115,34 @@ describe('build-redirects path handling', () => {
     expect(html).toContain('location.replace("/victim/#details")');
   });
 
+  it('refuses to write amplify-redirects.json through a symlink escaping out/', () => {
+    const escape = fs.mkdtempSync(path.join(os.tmpdir(), 'redirect-escape-'));
+    tmpDirs.push(escape);
+    const victim = path.join(escape, 'victim.json');
+    fs.writeFileSync(victim, 'ORIGINAL');
+    const { result, frontend } = runRedirects([{ from: '/old/', to: '/victim/' }], (f) => {
+      fs.symlinkSync(victim, path.join(f, 'out', 'amplify-redirects.json'));
+    });
+    expect(result.status).not.toBe(0);
+    expect(result.stderr).toMatch(/amplify-redirects\.json resolves outside out\//);
+    expect(fs.readFileSync(victim, 'utf8')).toBe('ORIGINAL');
+    expect(fs.existsSync(path.join(frontend, 'out', 'old', 'index.html'))).toBe(false);
+  });
+
+  it('refuses to write amplify-redirects.json through a dangling symlink in a symlinked directory escaping out/', () => {
+    const escape = fs.mkdtempSync(path.join(os.tmpdir(), 'redirect-escape-'));
+    tmpDirs.push(escape);
+    const victim = path.join(escape, 'victim.json');
+    const { result, frontend } = runRedirects([{ from: '/old/', to: '/victim/' }], (f) => {
+      fs.symlinkSync(escape, path.join(f, 'out', 'dirlink'));
+      fs.symlinkSync(path.join(f, 'out', 'dirlink', 'victim.json'), path.join(f, 'out', 'amplify-redirects.json'));
+    });
+    expect(result.status).not.toBe(0);
+    expect(result.stderr).toMatch(/amplify-redirects\.json resolves outside out\//);
+    expect(fs.existsSync(victim)).toBe(false);
+    expect(fs.existsSync(path.join(frontend, 'out', 'old', 'index.html'))).toBe(false);
+  });
+
   it('refuses a redirect through a symlinked directory escaping out/', () => {
     const escape = fs.mkdtempSync(path.join(os.tmpdir(), 'redirect-escape-'));
     tmpDirs.push(escape);

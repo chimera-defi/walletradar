@@ -132,6 +132,46 @@ for (const e of entries) {
   rules.push({ source: e.from, target: e.to, status: '301' });
 }
 
+function resolvePathWithSymlinks(target) {
+  let current = path.resolve(target);
+  for (let hops = 0; hops < 40; hops += 1) {
+    const root = path.parse(current).root;
+    const segments = current.slice(root.length).split(path.sep).filter(Boolean);
+    let prefix = root;
+    let redirected = false;
+    for (let i = 0; i < segments.length; i += 1) {
+      const next = path.join(prefix, segments[i]);
+      let stat;
+      try {
+        stat = fs.lstatSync(next);
+      } catch (err) {
+        if (err.code === 'ENOENT') return path.join(next, ...segments.slice(i + 1));
+        throw err;
+      }
+      if (stat.isSymbolicLink()) {
+        const linkTarget = fs.readlinkSync(next);
+        current = path.resolve(path.dirname(next), linkTarget, ...segments.slice(i + 1));
+        redirected = true;
+        break;
+      }
+      prefix = next;
+    }
+    if (!redirected) return current;
+  }
+  throw new Error('too many symbolic links');
+}
+
+const amplifyOut = path.join(out, 'amplify-redirects.json');
+let amplifyReal = null;
+try {
+  amplifyReal = resolvePathWithSymlinks(amplifyOut);
+} catch (err) {
+  errors.push(`amplify-redirects.json: cannot resolve (${err.message})`);
+}
+if (amplifyReal && !amplifyReal.startsWith(realOutRoot + path.sep)) {
+  errors.push('amplify-redirects.json resolves outside out/');
+}
+
 if (errors.length) {
   console.error('build-redirects failed:\n  ' + errors.join('\n  '));
   process.exit(1);

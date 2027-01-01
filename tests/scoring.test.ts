@@ -175,6 +175,15 @@ describe('currency and comma parsing in fee cells', () => {
   });
 });
 
+describe('cashback parsing', () => {
+  const rewardsScore = (cashBack: string) =>
+    computeCardScore({ ...CARD_ACTIVE, 'Cash Back': cashBack }).breakdown.find((entry: { key: string }) => entry.key === 'rewards').score;
+
+  it('ignores percentages in parenthetical notes that are not cashback rates', () => {
+    expect(rewardsScore('2% (qualifying spend up to 20% of avg USD balance)')).toBe(rewardsScore('2%'));
+  });
+});
+
 describe('assignRecommendationBands', () => {
   const eligible = { core: 'full', devControl: 24, activity: 'active' };
 
