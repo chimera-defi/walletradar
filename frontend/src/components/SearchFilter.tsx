@@ -16,6 +16,7 @@ const CATEGORY_OPTIONS = [
   { value: 'comparison', label: 'Comparisons' },
   { value: 'guide', label: 'Guides' },
   { value: 'research', label: 'Research' },
+  { value: 'other', label: 'Other' },
 ];
 
 export function SearchFilter({ documents, onFilter, className }: SearchFilterProps) {
