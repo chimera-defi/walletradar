@@ -36,4 +36,26 @@ describe('FAQ category filter', () => {
     expect(accordionButtons()).toHaveLength(2);
     expect(accordionButtons().filter((button) => button.getAttribute('aria-expanded') === 'true')).toHaveLength(0);
   });
+
+  it('hides a collapsed answer from assistive technology', async () => {
+    host = document.createElement('div');
+    document.body.appendChild(host);
+    root = createRoot(host);
+    await act(async () => { root!.render(React.createElement(FAQ)); });
+
+    const firstButton = document.querySelector('button[aria-expanded]') as HTMLButtonElement;
+    const firstPanel = firstButton.nextElementSibling as HTMLDivElement;
+
+    // First question opens by default, so its answer must stay exposed.
+    expect(firstButton.getAttribute('aria-expanded')).toBe('true');
+    expect(firstPanel.hasAttribute('aria-hidden')).toBe(false);
+
+    await act(async () => { firstButton.click(); });
+    expect(firstButton.getAttribute('aria-expanded')).toBe('false');
+    expect(firstPanel.getAttribute('aria-hidden')).toBe('true');
+
+    await act(async () => { firstButton.click(); });
+    expect(firstButton.getAttribute('aria-expanded')).toBe('true');
+    expect(firstPanel.hasAttribute('aria-hidden')).toBe(false);
+  });
 });
