@@ -19,11 +19,13 @@ export function TableOfContents({ items }: TableOfContentsProps) {
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveId(entry.target.id);
-          }
-        });
+        const visible = entries.filter((entry) => entry.isIntersecting);
+        if (visible.length === 0) return;
+        const above = visible.filter((entry) => entry.boundingClientRect.top <= 0);
+        const pick = above.length > 0
+          ? above.reduce((best, entry) => (entry.boundingClientRect.top > best.boundingClientRect.top ? entry : best))
+          : visible.reduce((best, entry) => (entry.boundingClientRect.top < best.boundingClientRect.top ? entry : best));
+        setActiveId(pick.target.id);
       },
       { rootMargin: '-100px 0px -80% 0px' }
     );
