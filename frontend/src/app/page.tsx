@@ -161,7 +161,13 @@ export default function HomePage() {
   const topCard = cards[0];
   const topRamp = ramps[0];
   const allTracked = [...software, ...hardware, ...cards, ...ramps];
-  const recommendedCount = allTracked.filter((wallet) => wallet.recommendation === 'recommended').length;
+  const availableTracked = [
+    ...software.filter((wallet) => !isInactiveOrDiscontinued(wallet, getDiscontinuedNames('software'))),
+    ...hardware.filter((wallet) => !isInactiveOrDiscontinued(wallet, getDiscontinuedNames('hardware'))),
+    ...cards.filter((wallet) => !isInactiveOrDiscontinued(wallet, getDiscontinuedNames('cards'))),
+    ...ramps.filter((wallet) => !isInactiveOrDiscontinued(wallet, getDiscontinuedNames('ramps'))),
+  ];
+  const recommendedCount = availableTracked.filter((wallet) => wallet.recommendation === 'recommended').length;
   const methodologyVersion = topSoftware?.methodologyVersion ?? topHardware?.methodologyVersion ?? topCard?.methodologyVersion ?? topRamp?.methodologyVersion ?? 'Unknown';
   // Short label for the stats badge, e.g. '2026-04-visible-columns-v3' -> 'v3'.
   const scoreEngineVersion = /-(v\d+)$/.exec(methodologyVersion)?.[1] ?? methodologyVersion;

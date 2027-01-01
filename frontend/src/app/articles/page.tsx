@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { getAllArticles } from '@/lib/articles';
+import { getAllArticles, isSafeArticleSlug } from '@/lib/articles';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { ArticleCard } from '@/components/ArticleCard';
 import { brand, withBrand } from '@/lib/brand';
@@ -46,8 +46,18 @@ const SECTION_LABELS: Record<string, string> = {
   news: 'News',
 };
 
+function safeArticleSlug(slug: string): boolean {
+  if (!isSafeArticleSlug(slug)) return false;
+  try {
+    const url = new URL(`/articles/${slug}`, brand.baseUrl);
+    return url.pathname.startsWith('/articles/') && url.pathname.length > '/articles/'.length && !url.search && !url.hash;
+  } catch {
+    return false;
+  }
+}
+
 export default function ArticlesPage() {
-  const articles = getAllArticles();
+  const articles = getAllArticles().filter((article) => safeArticleSlug(article.slug));
   const sections = Object.entries(
     articles.reduce<Record<string, typeof articles>>((acc, article) => {
       (acc[article.category] ??= []).push(article);

@@ -176,6 +176,41 @@ process.stdout.write(body);
     expect(parsed.wallets[0].lastReleaseDate).toBe('2026-12-16');
   }, 30_000);
 
+  it('escapes a pipe in an upstream release tag inside the Markdown table', () => {
+    const bin = fixtureBin('wr-refresh-md-pipe-');
+    const tag = 'v1|beta';
+    const responses = {
+      release: JSON.stringify({ tag_name: tag, published_at: '2026-12-16T00:00:00Z' }),
+      commits: JSON.stringify([{ commit: { committer: { date: '2026-12-16T00:00:00Z' } } }]),
+      repo: JSON.stringify({
+        stargazers_count: 123,
+        open_issues_count: 4,
+        license: { spdx_id: 'MIT' },
+        archived: false,
+        pushed_at: '2026-12-16T00:00:00Z',
+      }),
+    };
+    writeExecutable(path.join(bin, 'curl'), `#!/bin/sh
+for a in "$@"; do url="$a"; done
+case "$url" in
+  *releases/latest*) printf '%s\\n%s' '${responses.release}' '200' ;;
+  *commits*) printf '%s\\n%s' '${responses.commits}' '200' ;;
+  *api.github.com/repos/*) printf '%s\\n%s' '${responses.repo}' '200' ;;
+  *) printf '{}' ;;
+esac
+`);
+
+    const result = spawnSync('bash', [softwareScript, '--markdown'], {
+      encoding: 'utf8',
+      env: { ...process.env, PATH: `${bin}:${process.env.PATH}`, GITHUB_TOKEN: 'test', REPO_FILTER: 'RabbyHub/Rabby' },
+    });
+
+    expect(result.status, result.stderr).toBe(0);
+    const row = result.stdout.split('\n').find((line) => line.startsWith('| **Rabby** |'));
+    expect(row).toContain('v1\\|beta (2026-12-16)');
+    expect(row!.replace(/\\\|/g, '').split('|')).toHaveLength(13);
+  }, 30_000);
+
   it('does not send the GitHub token to an API-supplied commit URL', () => {
     const bin = fixtureBin('wr-refresh-url-');
     const trace = path.join(path.dirname(bin), 'requests.log');

@@ -213,6 +213,13 @@ get_release() {
     printf '?\n?\n'
 }
 
+# md_cell VALUE: escape a value for a single Markdown table cell.
+md_cell() {
+    local value="${1//$'\r'/ }"
+    value="${value//$'\n'/ }"
+    printf '%s' "${value//|/\\|}"
+}
+
 # Parse arguments
 OUTPUT_FORMAT="text"
 case "${1:-}" in
@@ -342,7 +349,10 @@ for i in "${!REPOS[@]}"; do
         FIRST=false
         echo -n "$(jq -cn --arg wallet "$WALLET" --arg repo "$REPO" --arg lastCommit "$LAST_COMMIT_DATE" --argjson daysAgo "$DAYS_AGO_JSON" --argjson stars "$STARS_JSON" --argjson issues "$ISSUES_JSON" --arg status "$STATUS_EMOJI" --arg license "$LICENSE" --arg archived "$ARCHIVED" --arg pushedAt "$PUSHED_AT" --arg lastRelease "$RELEASE_TAG" --arg lastReleaseDate "$RELEASE_DATE" '{wallet:$wallet, repo:$repo, lastCommit:$lastCommit, daysAgo:$daysAgo, stars:$stars, issues:$issues, status:$status, license:$license, archived:$archived, pushedAt:$pushedAt, lastRelease:$lastRelease, lastReleaseDate:$lastReleaseDate}')"
     elif [ "$OUTPUT_FORMAT" == "markdown" ]; then
-        echo "| **$WALLET** | [$REPO](https://github.com/$REPO) | $LAST_COMMIT_DATE | $DAYS_AGO | $STARS | $ISSUES | $STATUS | $LICENSE | $ARCHIVED | $PUSHED_AT | $RELEASE_TAG ($RELEASE_DATE) |"
+        printf '| **%s** | [%s](https://github.com/%s) | %s | %s | %s | %s | %s | %s | %s | %s | %s (%s) |\n' \
+            "$(md_cell "$WALLET")" "$REPO" "$REPO" "$(md_cell "$LAST_COMMIT_DATE")" "$DAYS_AGO" \
+            "$STARS" "$ISSUES" "$(md_cell "$STATUS")" "$(md_cell "$LICENSE")" "$(md_cell "$ARCHIVED")" \
+            "$(md_cell "$PUSHED_AT")" "$(md_cell "$RELEASE_TAG")" "$(md_cell "$RELEASE_DATE")"
     else
         printf "%-15s %-40s %-12s %4s days  %7s %7s  %s  [%s archived=%s pushed=%s release=%s %s]\n" "$WALLET" "$REPO" "$LAST_COMMIT_DATE" "$DAYS_AGO" "$STARS" "$ISSUES" "$STATUS" "$LICENSE" "$ARCHIVED" "$PUSHED_AT" "$RELEASE_TAG" "$RELEASE_DATE"
     fi

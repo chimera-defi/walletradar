@@ -29,6 +29,13 @@ describe('markdownToPlainText', () => {
     expect(text).not.toContain('|');
     expect(text).not.toContain('**');
   });
+
+  it('keeps underscores inside identifiers while still stripping underscore emphasis', () => {
+    const md = 'Set `swap_exact_tokens_for_tokens` and `utm_source=walletradar&utm_medium=comparison`, _italic_ and __bold__.';
+    expect(markdownToPlainText(md)).toBe(
+      'Set swap_exact_tokens_for_tokens and utm_source=walletradar&utm_medium=comparison, italic and bold.'
+    );
+  });
 });
 
 describe('markdownToPlainText HTML', () => {

@@ -41,6 +41,11 @@ describe('shouldSkip', () => {
     expect(shouldSkip('http://[2001:20::1]/x')).toBe(true);
     expect(shouldSkip('https://rabby.io')).toBe(false);
   });
+
+  it('skips IPv4-translated IPv6 hosts that embed a private address', () => {
+    expect(shouldSkip('http://[::ffff:0:127.0.0.1]/x')).toBe(true);
+    expect(shouldSkip('http://[::ffff:0:10.0.0.1]/x')).toBe(true);
+  });
 });
 
 describe('classify', () => {

@@ -122,6 +122,7 @@ function FAQAccordion({ item, isOpen, onToggle }: { item: FAQItem; isOpen: boole
         </span>
       </button>
       <div
+        aria-hidden={isOpen ? undefined : true}
         className={cn(
           'overflow-hidden transition-all duration-200',
           isOpen ? 'max-h-96 pb-4' : 'max-h-0'

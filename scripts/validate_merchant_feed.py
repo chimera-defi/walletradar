@@ -22,7 +22,7 @@ SITE_HOST = "walletradar.org"
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 # Merchant Center accepts any ISO currency. The Bitkey feed price is the EUR one; bitkey.world
 # shows 230 EUR to EU visitors and 250 USD to US visitors (2026-12-30).
-PRICE_RE = re.compile(r"^\d+(?:\.\d+)? (?:USD|EUR)$")
+PRICE_RE = re.compile(r"^\d+(?:\.\d+)? (?:USD|EUR)\Z")
 AVAILABILITY_VALUES = ("in stock", "out of stock", "preorder", "backorder")
 
 

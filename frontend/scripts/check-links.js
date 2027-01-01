@@ -16,11 +16,24 @@ const OUT_ROOT = path.resolve(OUT);
 
 function walk(dir, acc = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (entry.isSymbolicLink()) continue;
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) walk(full, acc);
     else if (entry.name.endsWith('.html')) acc.push(full);
   }
   return acc;
+}
+
+let realOutRoot;
+function isInsideOut(file) {
+  if (realOutRoot === undefined) realOutRoot = fs.realpathSync(OUT_ROOT);
+  let real;
+  try {
+    real = fs.realpathSync(file);
+  } catch {
+    return false;
+  }
+  return real.startsWith(realOutRoot + path.sep);
 }
 
 const targetCache = new Map();
@@ -43,7 +56,7 @@ function resolveTarget(urlPath) {
   for (const candidate of candidates) {
     if (candidate !== OUT_ROOT && !candidate.startsWith(OUT_ROOT + path.sep)) continue;
     try {
-      if (fs.statSync(candidate, { throwIfNoEntry: false })?.isFile()) {
+      if (fs.statSync(candidate, { throwIfNoEntry: false })?.isFile() && isInsideOut(candidate)) {
         target = candidate;
         break;
       }

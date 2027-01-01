@@ -28,6 +28,16 @@ vi.mock('@/lib/articles', () => ({
       hasExplicitLastUpdated: true,
       author: 'x',
     },
+    {
+      slug: 'unsafe#slug?x=1',
+      title: 'Unsafe',
+      description: 'x',
+      content: 'x',
+      category: 'guide',
+      lastUpdated: '2026-01-15',
+      hasExplicitLastUpdated: true,
+      author: 'x',
+    },
   ],
 }));
 vi.mock('@/lib/card-comparisons', () => ({ getCardPairs: () => [] }));
@@ -47,5 +57,12 @@ describe('sitemap', () => {
     expect(article.lastModified).toBeUndefined();
     const dated = entries.find((e: any) => e.url.includes('/articles/dated-article/'));
     expect(dated?.lastModified).toBe('2026-01-15');
+  });
+
+  it('percent-encodes article slugs in sitemap URLs', async () => {
+    const { default: sitemap } = await import('../frontend/src/app/sitemap');
+    const entries = sitemap();
+    const unsafe = entries.find((e: any) => e.url.includes('/articles/unsafe'));
+    expect(unsafe?.url).toBe('https://example.com/articles/unsafe%23slug%3Fx%3D1/');
   });
 });

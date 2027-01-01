@@ -66,6 +66,14 @@ describe('buildAnchorMap', () => {
     expect(map.size).toBe(1);
   });
 
+  it('matches github-slugger when a duplicate suffix collides with another heading slug', () => {
+    const md = '## Foo\n## Foo\n## Foo-1\n';
+    const map = buildAnchorMap(md);
+    expect(map.get('foo')).toBe('foo');
+    expect(map.get('foo1')).toBe('foo-1-1');
+    expect(resolveMarkdownLink('#Foo-1', map)).toEqual({ kind: 'hash', href: '#foo-1-1' });
+  });
+
   it('ignores headings inside fenced code blocks', () => {
     const md = '```\n# Not a heading\n```\n# Real Heading\n';
     const map = buildAnchorMap(md);
