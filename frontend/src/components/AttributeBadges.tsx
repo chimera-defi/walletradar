@@ -78,8 +78,12 @@ export function cardAttributeViews(a?: CardAttributes): AttributeView[] {
   ];
 }
 
+function ownValue<T>(record: Record<string, T>, key: string): T | undefined {
+  return Object.prototype.hasOwnProperty.call(record, key) ? record[key] : undefined;
+}
+
 function resolve(view: AttributeView): { text: string; tone: Tone; known: boolean } {
-  const entry = view.attr ? view.display[view.attr.value] : undefined;
+  const entry = view.attr ? ownValue(view.display, view.attr.value) : undefined;
   return entry ? { text: entry[0], tone: entry[1], known: true } : { text: NOT_EVALUATED, tone: 'neutral', known: false };
 }
 
@@ -111,7 +115,7 @@ export function AttributeChips({ views, className }: { views: AttributeView[]; c
             className={cn('rounded border px-1.5 py-0.5 text-xs font-normal', toneClass[r.tone])}
             title={`${v.label}: ${r.text} (source: ${v.attr?.sourceUrl}, retrieved ${v.attr?.retrieved})`}
           >
-            {CHIP_LABEL[v.key] ?? v.label}: {CHIP_VALUE[v.key]?.[v.attr?.value ?? ''] ?? r.text}
+            {ownValue(CHIP_LABEL, v.key) ?? v.label}: {ownValue(ownValue(CHIP_VALUE, v.key) ?? {}, v.attr?.value ?? '') ?? r.text}
           </span>
         );
       })}
