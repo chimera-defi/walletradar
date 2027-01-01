@@ -19,3 +19,9 @@ it('rejects a duplicated column instead of resolving it first-wins in one helper
   expect(t.columnIndex(['Wallet', 'Score'], 'Score')).toBe(1);
   expect(t.rowByHeader(['Wallet', 'Score'], ['A', '90'])).toEqual({ Wallet: 'A', Score: '90' });
 });
+
+it('reads only own row cells, not Object.prototype members', () => {
+  const row = t.rowByHeader(['Wallet'], ['A']);
+  expect(t.cellsByHeader(['Wallet', 'constructor', 'toString', '__proto__'], row)).toEqual(['A', '', '', '']);
+  expect(t.cellsByHeader(['__proto__'], t.rowByHeader(['__proto__'], ['own']))).toEqual(['own']);
+});
