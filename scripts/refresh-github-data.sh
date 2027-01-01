@@ -351,7 +351,7 @@ for i in "${!REPOS[@]}"; do
     elif [ "$OUTPUT_FORMAT" == "markdown" ]; then
         printf '| **%s** | [%s](https://github.com/%s) | %s | %s | %s | %s | %s | %s | %s | %s | %s (%s) |\n' \
             "$(md_cell "$WALLET")" "$REPO" "$REPO" "$(md_cell "$LAST_COMMIT_DATE")" "$DAYS_AGO" \
-            "$STARS" "$ISSUES" "$(md_cell "$STATUS")" "$(md_cell "$LICENSE")" "$(md_cell "$ARCHIVED")" \
+            "$(md_cell "$STARS")" "$(md_cell "$ISSUES")" "$(md_cell "$STATUS")" "$(md_cell "$LICENSE")" "$(md_cell "$ARCHIVED")" \
             "$(md_cell "$PUSHED_AT")" "$(md_cell "$RELEASE_TAG")" "$(md_cell "$RELEASE_DATE")"
     else
         printf "%-15s %-40s %-12s %4s days  %7s %7s  %s  [%s archived=%s pushed=%s release=%s %s]\n" "$WALLET" "$REPO" "$LAST_COMMIT_DATE" "$DAYS_AGO" "$STARS" "$ISSUES" "$STATUS" "$LICENSE" "$ARCHIVED" "$PUSHED_AT" "$RELEASE_TAG" "$RELEASE_DATE"
