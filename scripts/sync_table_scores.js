@@ -261,6 +261,7 @@ function syncMethodologyVersionMentions(content) {
   return String(content)
     .replace(/methodology version `[^`]+`/g, `methodology version \`${SCORING_METHODOLOGY_VERSION}\``)
     .replace(/using methodology `[^`]+`/g, `using methodology \`${SCORING_METHODOLOGY_VERSION}\``)
+    .replace(/methodology `[^`]+`/g, `methodology \`${SCORING_METHODOLOGY_VERSION}\``)
     .replace(
       /via `(?:wallets\/)?scripts\/sync_table_scores\.js` \(`[^`]+`\)/g,
       `via \`scripts/sync_table_scores.js\` (\`${SCORING_METHODOLOGY_VERSION}\`)`

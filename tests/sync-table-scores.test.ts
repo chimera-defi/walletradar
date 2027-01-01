@@ -6,7 +6,7 @@ import { afterEach, expect, it } from 'vitest';
 
 const require = createRequire(import.meta.url);
 const { processTable } = require('../scripts/sync_table_scores.js');
-const { recommendationEmoji } = require('../frontend/src/lib/scoring.js');
+const { SCORING_METHODOLOGY_VERSION, recommendationEmoji } = require('../frontend/src/lib/scoring.js');
 
 const tmpDirs: string[] = [];
 
@@ -252,6 +252,27 @@ it('replaces mixed multi-word fee values whole without leftovers or truncation',
   const meow = article.split('\n').find((line) => line.startsWith('|') && line.includes('**Meow Card**'));
   expect(reap!.split('|').map((cell) => cell.trim())[5]).toBe('See terms');
   expect(meow!.split('|').map((cell) => cell.trim())[5]).toBe('TBD or 0%');
+});
+
+it('syncs the methodology version in table scoring notes', () => {
+  const { root, script, spawnSync } = copySyncRepo();
+  const tables = ['SOFTWARE_WALLETS.md', 'HARDWARE_WALLETS.md', 'CRYPTO_CARDS.md', 'RAMPS.md'];
+  for (const name of tables) {
+    const file = path.join(root, 'data', 'tables', name);
+    const text = fs.readFileSync(file, 'utf8');
+    const stale = text.replace(/\(methodology `[^`]+`\)/g, '(methodology `1999-01-01`)');
+    expect(stale).not.toBe(text);
+    fs.writeFileSync(file, stale);
+  }
+  const write = spawnSync(process.execPath, [script, '--write'], { encoding: 'utf8' });
+  expect(write.status).toBe(0);
+  for (const name of tables) {
+    const text = fs.readFileSync(path.join(root, 'data', 'tables', name), 'utf8');
+    expect(text).toContain(`(methodology \`${SCORING_METHODOLOGY_VERSION}\`)`);
+  }
+  const check = spawnSync(process.execPath, [script], { encoding: 'utf8' });
+  expect(check.status).toBe(0);
+  expect(check.stdout).not.toContain('drift');
 });
 
 it('replaces a parenthetical fee cell with the source fee instead of prepending to it', () => {
