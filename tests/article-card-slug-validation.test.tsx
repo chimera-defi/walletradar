@@ -35,6 +35,19 @@ describe('ArticleCard slug validation', () => {
     );
     expect(unsafe).not.toContain('href="/articles/../x"');
     expect(unsafe).not.toMatch(/<a /);
+
+    for (const slug of ['..?', 'guide?draft=1', 'guide#top']) {
+      const html = renderToStaticMarkup(
+        React.createElement(ArticleCard, {
+          slug,
+          category: 'guide',
+          title: 'T',
+          description: 'D',
+          lastUpdated: '2026-01-01',
+        }),
+      );
+      expect(html, slug).not.toMatch(/<a /);
+    }
   });
 
   it('percent-encodes slug characters that could change the link target', async () => {
