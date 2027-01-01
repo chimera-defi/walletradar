@@ -25,8 +25,8 @@ const walk = (dir) => {
     else if (entry.name.endsWith('.html')) {
       const html = readFileSync(path, 'utf8')
       if (html.includes('http-equiv="Content-Security-Policy"')) continue
-      if (!/<head[^>]*>/.test(html)) throw new Error(`no <head> in ${path}`)
-      writeFileSync(path, html.replace(/<head[^>]*>/, (m) => m + meta))
+      if (!/<head(?=[\s>])[^>]*>/.test(html)) throw new Error(`no <head> in ${path}`)
+      writeFileSync(path, html.replace(/<head(?=[\s>])[^>]*>/, (m) => m + meta))
       count++
     }
   }
