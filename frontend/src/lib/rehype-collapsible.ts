@@ -24,22 +24,28 @@ export function rehypeCollapsible({ collapse, absorbs }: CollapsibleOptions) {
   return (tree: Root) => {
     const root: RootContent[] = [];
     const open: { level: number; absorbs: boolean; text: string; children: ElementContent[] }[] = [];
+    const outline: { level: number; text: string; collapsed: boolean }[] = [];
     for (const node of tree.children) {
       const level = headingLevel(node);
       const text = level ? textOf(node).trim() : '';
       if (level) {
         while (open.length && (open[open.length - 1].level >= level || !open[open.length - 1].absorbs)) open.pop();
+        while (outline.length && outline[outline.length - 1].level >= level) outline.pop();
       }
       /** `parent` is the text of the nearest still-open enclosing H2, never a stale closed section. */
-      const parent = open.findLast(section => section.level === 2)?.text ?? '';
+      const sectionParent = open.findLast(section => section.level === 2)?.text ?? '';
+      const outlineParent = outline.findLast(heading => heading.level === 2 && !heading.collapsed)?.text ?? '';
+      const parent = sectionParent || outlineParent;
       const target: RootContent[] = open.length ? open[open.length - 1].children : root;
-      if (level && collapse(level, text, parent)) {
+      const collapsedSection = level !== 0 && collapse(level, text, parent);
+      if (collapsedSection) {
         const body = element('div', 'md-section-body', []);
         target.push(element('details', 'md-section', [element('summary', 'md-section-summary', [node as Element]), body]));
         open.push({ level, absorbs: absorbs(text), text, children: body.children });
       } else {
         target.push(node);
       }
+      if (level) outline.push({ level, text, collapsed: collapsedSection });
     }
     tree.children = root;
   };
