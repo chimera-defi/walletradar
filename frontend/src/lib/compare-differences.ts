@@ -18,7 +18,8 @@ function isElementLike(value: unknown): value is ElementLike {
 }
 
 function isRenderedChild(value: unknown): boolean {
-  return value !== null && value !== undefined && typeof value !== 'boolean';
+  if (value === null || value === undefined || typeof value === 'boolean') return false;
+  return !(typeof value === 'string' && value.trim() === '');
 }
 
 function hasRenderedChildren(children: unknown): boolean {
