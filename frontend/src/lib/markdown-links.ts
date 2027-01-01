@@ -42,13 +42,13 @@ export function headingToId(text: string): string {
 /** Map normalised heading text to the heading id rehype-slug generates, so loosely written #anchors still resolve. */
 export function buildAnchorMap(markdown: string): Map<string, string> {
   const map = new Map<string, string>();
-  const counts = new Map<string, number>();
+  const used = new Set<string>();
   const body = markdown.replace(/^(```|~~~)[\s\S]*?^\1/gm, (block) => block.replace(/[^\n]/g, ' '));
   for (const match of body.matchAll(/^#{1,6}\s+(.+?)\s*#*\s*$/gm)) {
     const base = headingToId(match[1]);
-    const seen = counts.get(base) ?? 0;
-    counts.set(base, seen + 1);
-    const id = seen === 0 ? base : `${base}-${seen}`;
+    let id = base;
+    for (let suffix = 1; used.has(id); suffix++) id = `${base}-${suffix}`;
+    used.add(id);
     const key = anchorKey(base);
     if (key && !map.has(key)) map.set(key, id);
   }
