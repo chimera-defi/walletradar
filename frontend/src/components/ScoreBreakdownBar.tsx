@@ -40,7 +40,7 @@ function hexToRgba(hex: string, alpha: number) {
 }
 
 export function getScoreBreakdownShortLabel(label: string) {
-  return SHORT_LABEL_MAP[label] || label;
+  return Object.hasOwn(SHORT_LABEL_MAP, label) ? SHORT_LABEL_MAP[label]! : label;
 }
 
 interface ScoreBreakdownBarProps {
