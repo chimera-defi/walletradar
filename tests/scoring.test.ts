@@ -226,6 +226,15 @@ describe('assignRecommendationBands', () => {
     expect(ramp.recommendations[1]).toBe('recommended');
   });
 
+  it('gives tied scores the same band when a cutoff falls between them', () => {
+    const pool = [10, 20, 20, 30, 40, 40, 50, 60].map((score) => ({ score, signals: {} }));
+    expect(assignRecommendationBands('cards', pool).recommendations).toEqual([
+      'avoid', 'avoid', 'avoid', 'situational', 'recommended', 'recommended', 'recommended', 'recommended',
+    ]);
+    const tied = [10, 20, 30, 40, 40, 50].map((score) => ({ score, signals: {} }));
+    expect(assignRecommendationBands('cards', tied).recommendations.slice(3, 5)).toEqual(['recommended', 'recommended']);
+  });
+
   it('gives the bottom 25th percentile of eligible entries avoid', () => {
     const scoreInfos = Array.from({ length: 8 }, (_, i) => ({ score: (i + 1) * 10, signals: eligible }));
     const { recommendations } = assignRecommendationBands('software', scoreInfos);

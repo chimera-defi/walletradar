@@ -187,7 +187,7 @@ describe('real catalog after the 2026-12-11 audit', () => {
       'jupiter-card': { score: 76, rec: 'recommended', est: { kind: 'uncomputable', reason: 'Cashback caps or tier requirements are incomplete' } },
       'tria': { score: 63, rec: 'situational', est: { kind: 'uncomputable', reason: 'Annual fee is TBD or not in USD' } },
     };
-    const bandMoves: Record<string, string> = { 'coinbase-card': 'situational', 'bitpay-card': 'avoid', 'tria': 'situational', 'slash-platinum-card': 'avoid', 'fuse-wallet-card': 'recommended' };
+    const bandMoves: Record<string, string> = { 'coinbase-card': 'situational', 'bitpay-card': 'avoid', 'tria': 'situational', 'slash-platinum-card': 'avoid' };
     for (const old of baseline) {
       if (audited.has(old.id)) continue;
       const now = cards.find((c) => c.id === old.id)!;

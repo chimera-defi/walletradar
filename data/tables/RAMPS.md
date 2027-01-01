@@ -28,7 +28,7 @@
 | [**Coinify**](https://www.coinify.com/) | 78 | 🟡 | EU | ~170+ Countries | Medium | Not published (service temporarily unavailable) | Good (API) | Both | ✅ | ✅ | ⚠️ | 2014 | 🟢 Revenue |
 | [**Sardine**](https://www.sardine.ai/) | 75 | 🟡 | US / Fraud | US + 80+ Countries (excl. NY, AK) | Variable (Risk based) | Custom | Advanced (API/SDK) | Both | ✅ | ✅ | ✅ | 2020 | 🟡 VC |
 | [**Modern Treasury**](https://www.moderntreasury.com/) | 73 | 🔴 | Enterprise | US + Select | Usage Based | Custom | Excellent (API) | Both | ✅ | ✅ | ✅ | 2018 | 🟡 VC |
-| [**Robinhood Connect**](https://robinhood.com/us/en/on-ramp/) | 73 | 🟡 | US dapps | US (ex-NY) | Low (0.0-1.5%) | None stated | Good (Widget) | Both | ✅ | ✅ | ✅ | 2013 | 🟢 PublicCo |
+| [**Robinhood Connect**](https://robinhood.com/us/en/on-ramp/) | 73 | 🔴 | US dapps | US (ex-NY) | Low (0.0-1.5%) | None stated | Good (Widget) | Both | ✅ | ✅ | ✅ | 2013 | 🟢 PublicCo |
 | [**Reap**](https://reap.global/) | 72 | 🔴 | Business off-ramp | Global | Variable | Custom | Good (API) | Off-Ramp | ⚠️ Mexico (SPEI → USDC); virtual IBAN in other markets | ✅ | ✅ | 2018 | 🟡 VC |
 | [**Coinmama**](https://www.coinmama.com/) | 67 | 🔴 | Simple on-ramp | ~190+ Countries | High | Third-party provider fees; Coinmama adds none | Basic (Widget) | On-Ramp | ✅ | ⚠️ Europe (SEPA banks only) | ✅ | 2013 | 🟢 Revenue |
 | [**CoinSwitch**](https://coinswitch.co/) | 67 | 🔴 | India | India only | Medium | ~₹100 minimum entry (fees not published) | Good (API) | Both | ✅ | ✅ | ✅ | 2017 | 🟡 VC |

@@ -2,7 +2,7 @@
 title: "How Wallet Radar Works: Data, Scores and How to Read Them"
 description: "Where Wallet Radar data comes from, how the 0-100 scores are computed (with one wallet recomputed by the script), and how to read the tables, filters and compare view."
 category: guide
-lastUpdated: "2026-12-25"
+lastUpdated: "2027-01-01"
 author: "Wallet Radar"
 tags: ["methodology", "scoring", "data-sources", "guide"]
 ---
@@ -115,10 +115,10 @@ The coloured Rec mark (🟢 🟡 🔴 ⚪) is a rank band set per table each tim
 
 1. Inactive rows are 🔴 Avoid, whatever their score. So are cards permanently closed to new signups.
 2. For software wallets, a row that fails the developer gate (Core not full, or Developer Safety & Control of 10 or less) is ⚪ Not for dev.
-3. The remaining rows are sorted by score, lowest first. The bottom `floor(N × 0.25)` rows are 🔴, the next rows up to `floor(N × 0.5)` are 🟡, and the rest are 🟢. Rows with equal scores are ordered as they appear in the table.
+3. The remaining rows are sorted by score, lowest first. The bottom `floor(N × 0.25)` rows are 🔴, the next rows up to `floor(N × 0.5)` are 🟡, and the rest are 🟢. Rows with equal scores always share a band: a cutoff that falls inside a tie moves past it, so the tied rows take the lower band.
 4. A "launching" product cannot be 🟢. It is capped at 🟡.
 
-The software table shows how much this matters. Of 34 wallets, 18 are ⚪ because they miss the developer gate. Only 9 are ranked: 2 🔴, 2 🟡, 5 🟢. With the inactive rows that makes 9 🔴 in all. Rabby is 🟢 because it is in the top 5 of 9, not because 89 crosses a line. Elsewhere: 44 hardware wallets give 19 🟢, 9 🟡, 16 🔴; 70 cards give 32 🟢, 16 🟡, 22 🔴; 22 ramps give 11, 6, 5.
+The software table shows how much this matters. Of 34 wallets, 18 are ⚪ because they miss the developer gate. Only 10 are ranked: 2 🔴, 3 🟡, 5 🟢. With the inactive rows that makes 9 🔴 in all. Rabby is 🟢 because it is in the top 5 of 10, not because 89 crosses a line. Elsewhere: 44 hardware wallets give 19 🟢, 9 🟡, 16 🔴; 75 cards give 33 🟢, 18 🟡, 24 🔴; 22 ramps give 11, 5, 6.
 
 ## How to read a comparison
 

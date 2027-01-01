@@ -2,6 +2,10 @@
 
 Status changes, recommendation changes, data corrections and docs changes. Newest first within each section.
 
+## 2027-01-01
+
+- **Tied scores share a recommendation band.** A cutoff that falls inside a tie now moves past it. Fuse Wallet Card moves 🟢 -> 🟡 and Robinhood Connect 🟡 -> 🔴.
+
 ## 2026-12-29
 
 - **Table refreshes 2026-12-29.** Flagged cells re-fetched per table from primary pages or APIs, or blocked with the reason; per-cell logs in `docs/verification/refresh-1229-*.md` (software, hardware, cards, ramps, QR, defi, predict). Scores regenerated with `bun scripts/sync_table_scores.js --write`.
