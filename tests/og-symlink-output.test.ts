@@ -44,6 +44,16 @@ describe('assertSafeOutputPath', () => {
     }
   });
 
+  it('accepts a path whose parent directories do not exist yet', () => {
+    const { root, outDir } = fixture();
+    try {
+      expect(assertSafeOutputPath(path.join(outDir, 'og', 'new', 'ok.png'), outDir))
+        .toBe(path.join(outDir, 'og', 'new', 'ok.png'));
+    } finally {
+      fs.rmSync(root, { recursive: true, force: true });
+    }
+  });
+
   it('rejects a symlinked parent directory that resolves inside the output directory', () => {
     const { root, outDir } = fixture();
     try {

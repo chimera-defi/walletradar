@@ -32,4 +32,24 @@ describe('pages-standby', () => {
     expect(fs.existsSync(path.join(out, '.nojekyll'))).toBe(true);
     expect(fs.readFileSync(path.join(out, 'index.html'), 'utf8')).toContain('http-equiv="Content-Security-Policy"');
   });
+
+  it('does not mistake a <header> for a <head>', () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'pages-standby-'));
+    tmpDirs.push(root);
+    const frontend = path.join(root, 'frontend');
+    const scriptDir = path.join(frontend, 'scripts');
+    const out = path.join(frontend, 'out');
+    fs.mkdirSync(scriptDir, { recursive: true });
+    fs.mkdirSync(out, { recursive: true });
+    fs.copyFileSync(scriptSource, path.join(scriptDir, 'pages-standby.mjs'));
+    fs.copyFileSync(ymlSource, path.join(root, 'customHttp.yml'));
+    const html = '<html><body><header>h</header></body></html>';
+    fs.writeFileSync(path.join(out, 'index.html'), html);
+
+    const result = spawnSync(process.execPath, [path.join(scriptDir, 'pages-standby.mjs')], { encoding: 'utf8' });
+
+    expect(result.status).not.toBe(0);
+    expect(result.stderr).toContain('no <head>');
+    expect(fs.readFileSync(path.join(out, 'index.html'), 'utf8')).toBe(html);
+  });
 });
