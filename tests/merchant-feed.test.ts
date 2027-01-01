@@ -55,6 +55,11 @@ describe('merchant feed availability', () => {
     expect(xml).not.toContain('<g:title>Bitkey<');
   });
 
+  it('skips prices with a trailing newline', () => {
+    const xml = run({ Bitkey: { price: '230 EUR\n' } });
+    expect(xml).not.toContain('<g:title>Bitkey<');
+  });
+
   it('fails on a missing pricing file instead of writing an empty feed', () => {
     const dir = mkdtempSync(path.join(tmpdir(), 'feed-'));
     tmpDirs.push(dir);

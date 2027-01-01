@@ -27,7 +27,7 @@ TABLE_FILES = {
 PRICING_FILE = BASE_DIR / "data" / "merchant_pricing.json"
 # Keep in sync with validate_merchant_feed.py: Merchant Center accepts the currencies we verify.
 SUPPORTED_CURRENCIES = ("USD", "EUR")
-PRICE_RE = re.compile(r"^\d+(?:\.\d+)? (" + "|".join(SUPPORTED_CURRENCIES) + r")$")
+PRICE_RE = re.compile(r"^\d+(?:\.\d+)? (" + "|".join(SUPPORTED_CURRENCIES) + r")\Z")
 
 
 def slugify(value: str) -> str:
