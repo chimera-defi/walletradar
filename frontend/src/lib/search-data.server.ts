@@ -12,67 +12,67 @@ const brandedFaq = (text: string): string => text.replace(/Wallet Radar/g, () =>
 const faqItems = [
   {
     question: 'What is a crypto wallet?',
-    answer: 'A crypto wallet is software or hardware that stores your private keys and lets you send, receive, and manage cryptocurrencies.',
+    answer: 'A crypto wallet is software or hardware that stores your private keys. You use it to send, receive and manage cryptocurrencies. The coins stay on the blockchain. The wallet holds the keys that prove you own them.',
     category: 'basics',
   },
   {
     question: 'How do I connect my wallet to a dApp?',
-    answer: 'To connect your wallet to a decentralized application (dApp): open the dApp website, click "Connect Wallet", select your wallet from the list and approve the connection.',
+    answer: 'To connect your wallet to a decentralized application (dApp): 1) Open the dApp website. 2) Click "Connect Wallet". 3) Select your wallet from the list (e.g., MetaMask, Rabby). 4) Approve the connection in your wallet popup. 5) Review and confirm any permissions. Check that you are on the correct website before you connect.',
     category: 'basics',
   },
   {
     question: "What's the difference between a hot wallet and cold wallet?",
-    answer: 'Hot wallets are connected to the internet (browser extensions, mobile apps). Cold wallets (hardware wallets) store keys offline, which is safer for long-term storage.',
+    answer: 'A hot wallet is connected to the internet (a browser extension or mobile app) and is convenient for daily use. A cold wallet (hardware wallet) stores keys offline, which is safer for long-term storage. Keep small amounts in a hot wallet and larger holdings in a cold wallet.',
     category: 'basics',
   },
   {
     question: 'What is a seed phrase and why is it important?',
-    answer: 'A seed phrase (recovery phrase) is a 12-24 word sequence that restores your wallet if you lose access. Never share it with anyone.',
+    answer: 'A seed phrase (recovery phrase) is a 12-24 word sequence that restores your wallet if you lose access. It is the master key to all your funds. Never share it with anyone. Never enter it on any website. Store it offline in more than one secure place. Anyone with your seed phrase can steal all your assets.',
     category: 'security',
   },
   {
     question: 'How do I know if a wallet is secure?',
-    answer: 'Look for: open source code, third-party security audits, active development, a track record without major hacks and a good reputation among developers.',
+    answer: 'Look for: 1) open source code that can be audited, 2) third-party security audits, 3) active development and bug bounties, 4) a track record without major hacks, 5) a good reputation among developers. Our comparison tables score these factors for each wallet.',
     category: 'security',
   },
   {
     question: 'What is transaction simulation and why does it matter?',
-    answer: 'Transaction simulation shows what a transaction will do before you sign it: which tokens leave or enter your wallet.',
+    answer: 'Transaction simulation shows what a transaction will do before you sign it: which tokens leave or enter your wallet, the gas cost and potential risks. Wallets like Rabby include it to help you avoid scams and mistakes. It is especially useful with unfamiliar contracts.',
     category: 'security',
   },
   {
     question: 'What are the signs of a wallet scam?',
-    answer: 'Red flags: requests for your seed phrase, fake wallet apps, phishing sites, unsolicited DMs and "customer support" asking for private keys.',
+    answer: 'Red flags: 1) requests for your seed phrase, 2) fake wallet apps or extensions, 3) phishing sites that copy official wallets, 4) unsolicited DMs offering help, 5) "customer support" asking for private keys. Download wallets only from official sources. Never share your seed phrase.',
     category: 'security',
   },
   {
     question: brandedFaq('What is Wallet Radar?'),
-    answer: brandedFaq('Wallet Radar compares crypto wallets for developers. Scores use GitHub activity, security audits and developer experience metrics.'),
+    answer: brandedFaq('Wallet Radar compares crypto wallets, cards, ramps, QR payments, perp DEXes, prediction markets, lenders and token launchpads. Scores use GitHub activity, security audits, release frequency and developer experience metrics. All data is public and verifiable. A link that can earn us a commission is marked "paid link", and a paid placement is labelled "Sponsor".'),
     category: 'comparison',
   },
   {
     question: brandedFaq('Why does Wallet Radar say "Educational Research & Data Only"?'),
-    answer: brandedFaq('Wallet Radar is a research site, not a broker or wallet provider. It does not run login pages, wallet connections or transaction signing. The data comes from public sources. Verify it yourself.'),
+    answer: brandedFaq('Wallet Radar is a research site, not a broker or wallet provider. We do not run login pages, wallet connections or transaction signing. The data comes from public sources. Verify it yourself before you make a financial decision.'),
     category: 'comparison',
   },
   {
     question: 'How are wallet scores calculated?',
-    answer: 'A script computes each score from the columns shown in the comparison table. It uses published category weights for security, developer UX, activity, coverage, fees, custody and related inputs.',
+    answer: 'For software wallets, hardware wallets, cards and ramps, a script computes each score from the columns shown in the comparison table, with no hand-tuning afterwards. QR payment scores are older estimates. Each category has published weights for inputs such as custody, fees, platform coverage, activity, audits and developer UX. The result is a 0-100 score that anyone can reproduce.',
     category: 'comparison',
   },
   {
     question: "What's the best wallet for developers?",
-    answer: 'For EVM development, use Rabby as your daily wallet. Keep MetaMask for compatibility testing. For higher-assurance signing, pair your software wallet with a hardware wallet.',
+    answer: 'For EVM development, use Rabby as your daily wallet. It has transaction simulation, scam alerts and cross-platform coverage. Keep MetaMask for compatibility testing. For higher-assurance signing, pair your software wallet with a hardware wallet.',
     category: 'comparison',
   },
   {
     question: 'What is EIP-7702 and why does it matter?',
-    answer: 'EIP-7702 lets a regular account act like a smart contract wallet. That enables gas sponsorship, batched transactions and social recovery.',
+    answer: 'EIP-7702 lets a regular account (EOA) act like a smart contract wallet. That enables gas sponsorship, batched transactions and social recovery without moving to a new address.',
     category: 'technical',
   },
   {
     question: "What's the difference between EOA and smart contract wallets?",
-    answer: 'EOA wallets are controlled by a private key. Smart contract wallets are programmable. They can add multi-sig, spending limits and social recovery.',
+    answer: 'An EOA (Externally Owned Account) wallet is controlled by a private key: simple but limited. A smart contract wallet (like Safe) is programmable. It can add multi-sig, spending limits and social recovery. Account abstraction (ERC-4337) brings those features to more users.',
     category: 'technical',
   },
 ];

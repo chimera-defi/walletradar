@@ -94,6 +94,15 @@ describe('search index', () => {
     expect(dead.map((i) => `${i.id} -> ${i.url}`)).toEqual([]);
   });
 
+  it('indexes the current FAQ copy, including disclosures and account abstraction', () => {
+    const faqText = items.filter((i) => i.type === 'faq').map((i) => i.content).join('\n');
+    expect(faqText).toContain('paid link');
+    expect(faqText).toContain('sponsor');
+    expect(faqText).toContain('qr payment scores are older estimates');
+    expect(faqText).toContain('erc-4337');
+    expect(faqText).toContain('smart contract wallet (like safe)');
+  });
+
   it('rejects malformed, extra-segment and wrong-table urls', () => {
     const sample = (type: SearchItem['type'], url: string, category?: string): SearchItem => ({
       id: 'sample', title: '', description: '', content: '', type, category, url,
