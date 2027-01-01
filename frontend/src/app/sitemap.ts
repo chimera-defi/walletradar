@@ -8,6 +8,7 @@ import { brand } from '@/lib/brand';
 import { normalizeTableDate, tableDate } from '@/lib/table-date';
 
 const baseUrl = brand.baseUrl;
+const pathSegment = (value: string) => encodeURIComponent(value);
 
 export const dynamic = 'force-static';
 
@@ -54,7 +55,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const priority = article.category === 'comparison' ? 0.9 : 0.85;
 
     return {
-      url: `${baseUrl}/articles/${article.slug}/`,
+      url: `${baseUrl}/articles/${pathSegment(article.slug)}/`,
       lastModified: article.hasExplicitLastUpdated ? normalizeTableDate(article.lastUpdated) : undefined,
       changeFrequency: 'monthly' as const,
       priority,
@@ -70,7 +71,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       doc.category === 'comparison' ? 'weekly' : 'monthly';
 
     return {
-      url: `${baseUrl}/docs/${doc.slug}/`,
+      url: `${baseUrl}/docs/${pathSegment(doc.slug)}/`,
       lastModified: normalizeTableDate(doc.lastUpdated),
       changeFrequency,
       priority: isComparisonTable ? 0.9 : 0.7,
@@ -87,7 +88,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ['qr-payments', 'qr-payments', qrPayments, 0.6],
     ] as const
   ).flatMap(([type, slug, items, priority]) => items.map(wallet => ({
-    url: `${baseUrl}/wallets/${type}/${wallet.id}/`,
+    url: `${baseUrl}/wallets/${type}/${pathSegment(wallet.id)}/`,
     lastModified: tableDate(slug),
     changeFrequency: 'weekly' as const,
     priority,
@@ -98,8 +99,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...articleRoutes,
     ...documentRoutes,
     ...walletRoutes,
-    ...getCardPairs().map(({ slug }) => ({ url: `${baseUrl}/compare/${slug}/`, lastModified: tableDate('crypto-cards'), changeFrequency: 'weekly' as const, priority: 0.8 })),
-    ...getHardwarePairs().map(({ slug }) => ({ url: `${baseUrl}/compare/${slug}/`, lastModified: tableDate('hardware-wallets'), changeFrequency: 'weekly' as const, priority: 0.8 })),
+    ...getCardPairs().map(({ slug }) => ({ url: `${baseUrl}/compare/${pathSegment(slug)}/`, lastModified: tableDate('crypto-cards'), changeFrequency: 'weekly' as const, priority: 0.8 })),
+    ...getHardwarePairs().map(({ slug }) => ({ url: `${baseUrl}/compare/${pathSegment(slug)}/`, lastModified: tableDate('hardware-wallets'), changeFrequency: 'weekly' as const, priority: 0.8 })),
     { url: `${baseUrl}/cards/find/`, lastModified: tableDate('crypto-cards'), changeFrequency: 'weekly' as const, priority: 0.7 },
     { url: `${baseUrl}/find/`, changeFrequency: 'weekly' as const, priority: 0.8 },
   ];
