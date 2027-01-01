@@ -217,6 +217,7 @@ get_release() {
 md_cell() {
     local value="${1//$'\r'/ }"
     value="${value//$'\n'/ }"
+    value="${value//\\/\\\\}"
     printf '%s' "${value//|/\\|}"
 }
 
