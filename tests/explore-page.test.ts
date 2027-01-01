@@ -43,4 +43,11 @@ describe('ExplorePage metadata', () => {
     expect(images[0].url).toContain('/og-explore.png');
     expect(images[0].url).not.toContain('/og-image.png');
   });
+
+  it('keeps the site-wide Open Graph site name and locale', async () => {
+    const { metadata } = await import('../frontend/src/app/explore/page');
+    const { brand } = await import('../frontend/src/lib/brand');
+    expect(metadata.openGraph?.siteName).toBe(brand.displayName);
+    expect(metadata.openGraph?.locale).toBe('en_US');
+  });
 });
