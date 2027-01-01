@@ -29,8 +29,8 @@ export function ThemeProvider({ children, defaultTheme = 'dark' }: ThemeProvider
   const [theme, setThemeState] = useState<Theme>(defaultTheme);
 
   useEffect(() => {
-    // Check localStorage for saved theme preference
-    const savedTheme = localStorage.getItem('theme') as Theme | null;
+    const rawTheme = localStorage.getItem('theme');
+    const savedTheme: Theme | null = rawTheme === 'dark' || rawTheme === 'light' ? rawTheme : null;
     if (savedTheme) {
       setThemeState(savedTheme);
       document.documentElement.classList.toggle('dark', savedTheme === 'dark');
