@@ -460,12 +460,16 @@ function parseHardwareOpenSource(cell) {
 
 function parseSecureElementScore(cell) {
   const text = String(cell || '').toLowerCase();
-  if (text.includes('❌') || text.includes('none')) {
+  if (
+    !text.trim() ||
+    text.includes('❌') ||
+    includesAny(text, ['none', 'unknown', 'n/a', 'tbd', 'not documented', 'not present', 'not listed'])
+  ) {
     return { score: 4, note: 'No secure element listed.' };
   }
 
-  let score = 18;
-  let note = 'Secure element present.';
+  let score = 4;
+  let note = 'Secure element not listed.';
 
   if (includesAny(text, ['tropic01', 'tropic'])) {
     score = 24;
@@ -479,6 +483,9 @@ function parseSecureElementScore(cell) {
   } else if (includesAny(text, ['se', 'cc'])) {
     score = 18;
     note = 'Generic secure element listed.';
+  } else if (text.includes('✅')) {
+    score = 18;
+    note = 'Secure element present.';
   }
 
   return { score, note };

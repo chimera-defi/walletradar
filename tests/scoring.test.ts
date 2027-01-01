@@ -138,6 +138,17 @@ describe('computeHardwareScore price parsing', () => {
   });
 });
 
+describe('computeHardwareScore secure element parsing', () => {
+  it('does not score a missing or unknown secure element as present', () => {
+    const securityScore = (secureElem: string) =>
+      computeHardwareScore({ ...HARDWARE_CELLS, 'Secure Elem': secureElem })
+        .breakdown.find((entry: { key: string }) => entry.key === 'security').score;
+    expect(securityScore('')).toBe(securityScore('❌ None'));
+    expect(securityScore('Unknown')).toBe(securityScore('❌ None'));
+    expect(securityScore('')).toBeLessThan(securityScore('✅ SE'));
+  });
+});
+
 describe('computeHardwareScore connectivity parsing', () => {
   it('treats NFC as an additional connection, not an offline-only QR wallet', () => {
     const score = (conn: string) => computeHardwareScore({ ...HARDWARE_CELLS, Conn: conn }).score;
