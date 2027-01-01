@@ -102,14 +102,16 @@ function volumeWarning({ venue, old, new: now }) {
 }
 
 function plainRound(round) {
-  return typeof round === 'string' ? round.replace(/[^A-Za-z0-9 .&'+,:\/-]/g, '') : round;
+  if (typeof round !== 'string' && typeof round !== 'number') return '';
+  return String(round).replace(/[^A-Za-z0-9 .&'+,:\/-]/g, '');
 }
 
 function raiseText(raises) {
   const r = (raises || []).filter((x) => x.date).sort((a, b) => a.date - b.date).pop();
   if (!r || !r.amount) return '-';
   const val = r.valuation ? `, ${usd(Number(r.valuation) * 1e6)} valuation` : '';
-  return `${usd(r.amount * 1e6)}${r.round ? ` ${plainRound(r.round)}` : ''}${val} (${month(r.date)})`;
+  const round = plainRound(r.round);
+  return `${usd(r.amount * 1e6)}${round ? ` ${round}` : ''}${val} (${month(r.date)})`;
 }
 
 async function fetchVenue(slug) {

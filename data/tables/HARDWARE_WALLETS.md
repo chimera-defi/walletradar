@@ -19,10 +19,10 @@
 | [**BitBox02**](https://bitbox.swiss/) | 73 | 🟢 | ✅ Active | ✅ ATECC | ❌ | ✅ Full | Touch Edge | ~$158 | USB-C | 2015 | 🟢 Self | [bitbox02-firmware](https://github.com/BitBoxSwiss/bitbox02-firmware) |
 | [**Blockstream Jade Plus**](https://store.blockstream.com/products/jade-plus) | 72 | 🟢 | ✅ Active | ❌ None (virtual SE) | ✅ Full | ✅ Full | Color LCD | ~$118 | USB/BT/QR | 2014 | 🟡 VC | [Jade](https://github.com/Blockstream/Jade) |
 | [**Cypherock X1 Standard**](https://www.cypherock.com/) | 70 | 🟢 | ✅ Active | ✅ ATECC + EAL6+ Cards | ❌ | ✅ Full | OLED | ~$179 | USB-C/NFC | 2019 | 🟡 VC | [x1_wallet_firmware](https://github.com/Cypherock/x1_wallet_firmware) |
-| [**ERA Wallet**](https://era-wallet.com/) | 70 | 🔴 | ❌ Inactive | ✅ ATECC | ✅ Full | ⚠️ Partial | E-Ink Touch | ~$226 | QR/NFC | 2022 | 🔴 DAO grant | [ERA-firmware-p](https://github.com/ERAWLT/ERA-firmware-p) |
 | [**Krux**](https://selfcustody.github.io/krux/) | 70 | 🟢 | ✅ Active | ❌ None | ✅ Full | ✅ Full | LCD | ~$30-100* | QR | 2021 | 🔴 Community | [krux](https://github.com/selfcustody/krux) |
 | [**SeedSigner**](https://seedsigner.com/) | 70 | 🟢 | ✅ Active | ❌ None | ✅ Full | ✅ Full | LCD | ~$50 or less* | QR | 2020 | 🔴 Community | [seedsigner](https://github.com/SeedSigner/seedsigner) |
 | [**BitBox02 Nova**](https://bitbox.swiss/) | 69 | 🟢 | ✅ Active | ✅ Optiga Trust M | ❌ | ✅ Full | Touch Edge | ~$186 | USB-C/BT | 2015 | 🟢 Self | [bitbox02-firmware](https://github.com/BitBoxSwiss/bitbox02-firmware) |
+| [**ERA Wallet**](https://era-wallet.com/) | 68 | 🔴 | ❌ Inactive | ✅ ATECC | ✅ Full | ⚠️ Partial | E-Ink Touch | ~$226 | QR/NFC | 2022 | 🔴 DAO grant | [ERA-firmware-p](https://github.com/ERAWLT/ERA-firmware-p) |
 | [**Foundation Passport Prime**](https://foundation.xyz/products/passport-prime) | 68 | 🟢 | ⚠️ Slow | ✅ SE | ❌ | ✅ Full | Touch Color | ~$349 | BT/NFC/USB-C/QR | 2020 | 🟡 VC | [KeyOS](https://github.com/Foundation-Devices/KeyOS) |
 | [**Specter DIY**](https://specter.solutions/hardware/) | 68 | 🟢 | ✅ Active | ❌ None | ✅ Full | ✅ Full | LCD | ~$50-150* | QR | 2020 | 🔴 Community | [specter-diy](https://github.com/cryptoadvance/specter-diy) |
 | [**Keycard**](https://keycard.tech/) | 65 | 🟡 | ✅ Active | ✅ CC | ❌ | ✅ Full | None | ~€29 | NFC | 2017 | 🟢 Status | [status-keycard](https://github.com/keycard-tech/status-keycard) |
