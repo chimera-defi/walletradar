@@ -513,14 +513,17 @@ function escapeExcessTablePipes(content: string): string {
     const trimmed = line.trim();
     const isHeader = trimmed.startsWith('|') && i + 1 < lines.length && /^\|[\s:|-]+\|$/.test(lines[i + 1].trim());
     if (!isHeader) { out.push(line); continue; }
-    const headerCells = trimmed.split('|').slice(1, -1).length;
+    const headerParts = trimmed.split(/(?<!\\)\|/);
+    if (headerParts[0].trim() === '') headerParts.shift();
+    if (headerParts.length && headerParts[headerParts.length - 1].trim() === '' && trimmed.endsWith('|')) headerParts.pop();
+    const headerCells = headerParts.length;
     out.push(line);
     i++;
     out.push(lines[i]);
     i++;
     while (i < lines.length && lines[i].trim().startsWith('|')) {
       const row = lines[i];
-      const parts = row.split('|');
+      const parts = row.split(/(?<!\\)\|/);
       const wrapped = parts.length >= 2 && parts[0].trim() === '' && parts[parts.length - 1].trim() === '';
       const cells = wrapped ? parts.slice(1, -1) : [];
       if (wrapped && cells.length > headerCells) {
