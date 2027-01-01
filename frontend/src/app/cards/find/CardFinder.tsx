@@ -78,7 +78,7 @@ export function CardFinder({ cards }: { cards: CryptoCard[] }) {
           <select
             value={region}
             onChange={e => {
-              const nextRegion = e.target.value as FinderRegion;
+              const nextRegion = normalizeCardFinderInput({ region: e.target.value as FinderRegion }).region;
               setRegion(nextRegion);
               writeQuery({ region: nextRegion, monthlySpend, foreignSharePct });
             }}

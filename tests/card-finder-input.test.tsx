@@ -74,6 +74,29 @@ describe('card finder inputs', () => {
     expect(hoisted.params.get('foreign')).toBe('20.5');
   });
 
+  it('ignores a region value outside the allowed options', async () => {
+    host = document.createElement('div');
+    document.body.appendChild(host);
+    root = createRoot(host);
+    const euOnly = card({ id: 'eu-only', regionCodes: ['EU'], usAvailability: 'excluded' });
+    await act(async () => { root!.render(React.createElement(CardFinder, { cards: [euOnly] })); });
+
+    const select = document.querySelector('select') as HTMLSelectElement;
+    const bogus = document.createElement('option');
+    bogus.value = 'XX';
+    bogus.textContent = 'XX';
+    select.appendChild(bogus);
+    await act(async () => {
+      select.value = 'XX';
+      select.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+    await act(async () => { root!.render(React.createElement(CardFinder, { cards: [euOnly] })); });
+
+    expect(select.value).toBe('US');
+    expect(hoisted.params.get('region')).toBe('US');
+    expect(document.body.textContent).toContain('1 unavailable in this region');
+  });
+
   it('snaps typed values that overflow to Infinity to the clamped ones', async () => {
     host = document.createElement('div');
     document.body.appendChild(host);
