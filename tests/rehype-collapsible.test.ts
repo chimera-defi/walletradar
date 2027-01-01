@@ -72,4 +72,21 @@ describe('rehypeCollapsible', () => {
     if (body.type !== 'element') throw new Error('expected body');
     expect(body.children).toEqual([]);
   });
+
+  it('passes an uncollapsed enclosing H2 as parent', () => {
+    const tree: Root = {
+      type: 'root',
+      children: [h(2, 'Overview'), p('x'), h(3, 'Sub'), h(2, 'Next'), h(3, 'Sub2')],
+    };
+    const collapse = (level: number, _text: string, parent: string) => level === 3 && parent === 'Overview';
+    rehypeCollapsible({ collapse, absorbs: () => true })(tree);
+
+    expect(tree.children.map(node => (node.type === 'element' ? node.tagName : node.type))).toEqual([
+      'h2',
+      'p',
+      'details',
+      'h2',
+      'h3',
+    ]);
+  });
 });
