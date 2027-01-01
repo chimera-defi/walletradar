@@ -8,7 +8,8 @@ type Sponsor = { name: string; text: string; url: string };
 function parseHttpsUrl(url: string): URL | null {
   try {
     const parsed = new URL(url);
-    return parsed.protocol === 'https:' ? parsed : null;
+    if (parsed.protocol !== 'https:' || parsed.username || parsed.password) return null;
+    return parsed;
   } catch {
     return null;
   }
