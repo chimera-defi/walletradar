@@ -41,7 +41,7 @@ export function ArticleCard({
   variant = 'full',
 }: ArticleCardProps) {
   const readingTime = content ? calculateReadingTime(content) : null;
-  const href = isSafeArticleSlug(slug) ? `/articles/${slug}` : undefined;
+  const href = isSafeArticleSlug(slug) ? `/articles/${encodeURIComponent(slug)}` : undefined;
 
   if (variant === 'compact') {
     return (
