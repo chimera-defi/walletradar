@@ -107,7 +107,10 @@ export function SiteSearch() {
     const stored = localStorage.getItem('walletradar-recent-searches');
     if (stored) {
       try {
-        setRecentSearches(JSON.parse(stored).slice(0, 5));
+        const parsed = JSON.parse(stored);
+        if (Array.isArray(parsed)) {
+          setRecentSearches(parsed.filter((entry): entry is string => typeof entry === 'string').slice(0, 5));
+        }
       } catch {
         // Ignore parse errors
       }
