@@ -27,8 +27,15 @@ export function OutboundLink({ href, trackLabel, children, ...props }: OutboundL
     const el = ref.current;
     if (!el || !safeHref) return;
     const handler = () => trackOutboundLink(href, trackLabel);
+    const auxHandler = (event: MouseEvent) => {
+      if (event.button === 1) handler();
+    };
     el.addEventListener('click', handler);
-    return () => el.removeEventListener('click', handler);
+    el.addEventListener('auxclick', auxHandler);
+    return () => {
+      el.removeEventListener('click', handler);
+      el.removeEventListener('auxclick', auxHandler);
+    };
   }, [href, trackLabel, safeHref]);
 
   if (!safeHref) {
