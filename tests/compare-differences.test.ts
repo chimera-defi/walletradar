@@ -50,6 +50,8 @@ describe('hasRowDifferences', () => {
     expect(hasRowDifferences([el({}), el({ children: null })])).toBe(false);
     expect(hasRowDifferences([el({ children: false }), el({ children: [null, false] })])).toBe(false);
     expect(hasRowDifferences([el({ children: 0 }), el({})])).toBe(true);
+    expect(hasRowDifferences([el({ children: '' }), el({})])).toBe(false);
+    expect(hasRowDifferences([el({ children: [' ', false] }), el({ children: null })])).toBe(false);
   });
 
   it('normalizes whitespace and empty placeholders', () => {
