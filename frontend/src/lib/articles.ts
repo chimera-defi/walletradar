@@ -53,7 +53,14 @@ export function isSafeArticleSlug(slug: string): boolean {
   if (typeof slug !== 'string' || !slug || slug === '.' || slug === '..') return false;
   if (slug.includes('\0') || slug.includes('/') || slug.includes('\\')) return false;
   if (/^(?:\.|%2e){1,2}$/i.test(slug)) return false;
-  return path.basename(slug) === slug;
+  if (path.basename(slug) !== slug) return false;
+  try {
+    const expectedPath = `/articles/${slug}`;
+    const url = new URL(expectedPath, 'https://walletradar.org');
+    return url.pathname === expectedPath && !url.search && !url.hash;
+  } catch {
+    return false;
+  }
 }
 
 /**

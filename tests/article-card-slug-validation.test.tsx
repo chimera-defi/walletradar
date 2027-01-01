@@ -35,6 +35,19 @@ describe('ArticleCard slug validation', () => {
     );
     expect(unsafe).not.toContain('href="/articles/../x"');
     expect(unsafe).not.toMatch(/<a /);
+
+    for (const slug of ['..?', 'guide?draft=1', 'guide#top']) {
+      const html = renderToStaticMarkup(
+        React.createElement(ArticleCard, {
+          slug,
+          category: 'guide',
+          title: 'T',
+          description: 'D',
+          lastUpdated: '2026-01-01',
+        }),
+      );
+      expect(html, slug).not.toMatch(/<a /);
+    }
   });
 
   it('percent-encodes slug characters that could change the link target', async () => {
@@ -45,14 +58,14 @@ describe('ArticleCard slug validation', () => {
 
     const html = renderToStaticMarkup(
       React.createElement(ArticleCard, {
-        slug: '..%2f..%2fadmin?x=1#y',
+        slug: '..%2f..%2fadmin',
         category: 'guide',
         title: 'T',
         description: 'D',
         lastUpdated: '2026-01-01',
       }),
     );
-    expect(html).not.toContain('href="/articles/..%2f..%2fadmin?x=1#y"');
-    expect(html).toContain('href="/articles/..%252f..%252fadmin%3Fx%3D1%23y"');
+    expect(html).not.toContain('href="/articles/..%2f..%2fadmin"');
+    expect(html).toContain('href="/articles/..%252f..%252fadmin"');
   });
 });
