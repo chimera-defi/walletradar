@@ -29,8 +29,9 @@ export function getActiveAlternatives(
   limit = 3,
 ): WalletData[] {
   const discontinuedNames = getDiscontinuedNames(type);
+  const take = Number.isFinite(limit) && limit > 0 ? Math.floor(limit) : 0;
   return wallets
     .filter(wallet => wallet.type === walletDataTypes[type] && wallet.id !== currentId && isProductActive(wallet) && !isInactiveOrDiscontinued(wallet, discontinuedNames))
     .sort((a, b) => b.score - a.score || a.name.localeCompare(b.name))
-    .slice(0, limit);
+    .slice(0, take);
 }
