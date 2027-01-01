@@ -145,7 +145,7 @@ function parseMarkdownTable(tableContent: string): ParsedTable | null {
 
   const headerLine = lines[0];
   const headers = headerLine
-    .split('|')
+    .split(/(?<!\\)\|/)
     .map(cell => cell.trim())
     .filter(cell => cell.length > 0);
   const recColumnIndex = headers.findIndex((header) => {
@@ -167,7 +167,7 @@ function parseMarkdownTable(tableContent: string): ParsedTable | null {
     const line = lines[i];
     if (!line.includes('|')) continue;
 
-    const rawCells = line.split('|').slice(1, -1);
+    const rawCells = line.split(/(?<!\\)\|/).slice(1, -1);
     const cells = rawCells.map(cell => {
       return cell
         .replace(/\*\*([^*]+)\*\*/g, '$1')
@@ -494,6 +494,49 @@ function SearchableTable({ tableContent, title, productLinks, wideTables = false
   );
 }
 
+// A row with more cells than the header loses the excess: GFM drops them. Escape the
+// extra cell pipes so every cell's text stays in the DOM inside the last column.
+function escapeExcessTablePipes(content: string): string {
+  const lines = content.split('\n');
+  const out: string[] = [];
+  let fence = '';
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    const fenceMatch = line.match(/^\s*(```|~~~)/);
+    if (fenceMatch) {
+      if (!fence) fence = fenceMatch[1];
+      else if (fence === fenceMatch[1]) fence = '';
+      out.push(line);
+      continue;
+    }
+    if (fence) { out.push(line); continue; }
+    const trimmed = line.trim();
+    const isHeader = trimmed.startsWith('|') && i + 1 < lines.length && /^\|[\s:|-]+\|$/.test(lines[i + 1].trim());
+    if (!isHeader) { out.push(line); continue; }
+    const headerCells = trimmed.split('|').slice(1, -1).length;
+    out.push(line);
+    i++;
+    out.push(lines[i]);
+    i++;
+    while (i < lines.length && lines[i].trim().startsWith('|')) {
+      const row = lines[i];
+      const parts = row.split('|');
+      const wrapped = parts.length >= 2 && parts[0].trim() === '' && parts[parts.length - 1].trim() === '';
+      const cells = wrapped ? parts.slice(1, -1) : [];
+      if (wrapped && cells.length > headerCells) {
+        const kept = cells.slice(0, headerCells);
+        const excess = cells.slice(headerCells);
+        out.push('|' + kept.join('|') + excess.map(cell => '\\|' + cell).join('') + '|');
+      } else {
+        out.push(row);
+      }
+      i++;
+    }
+    i--;
+  }
+  return out.join('\n');
+}
+
 function extractMainTable(content: string, enableTableSearch: boolean, wideTables: boolean) {
   if (!enableTableSearch) {
     return { contentWithoutMainTable: content, mainTable: null, tableTitle: null };
@@ -769,11 +812,12 @@ export function EnhancedMarkdownRenderer({
     (processedContent.includes('Comparison') || processedContent.includes('Hardware Wallet')));
 
   const anchorMap = buildAnchorMap(content);
+  const escapedContent = escapeExcessTablePipes(processedContent);
 
   return (
     <AnchorMapContext.Provider value={anchorMap}>
       <MarkdownContent
-        content={processedContent}
+        content={escapedContent}
         className={className}
         enableTableSearch={isComparisonPage && !detailsPart}
         productLinks={showExpandableSections}
