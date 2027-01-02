@@ -145,6 +145,8 @@ describe('computeHardwareScore secure element parsing', () => {
         .breakdown.find((entry: { key: string }) => entry.key === 'security').score;
     expect(securityScore('')).toBe(securityScore('❌ None'));
     expect(securityScore('Unknown')).toBe(securityScore('❌ None'));
+    expect(securityScore('No secure element')).toBe(securityScore('❌ None'));
+    expect(securityScore('Not disclosed')).toBe(securityScore('❌ None'));
     expect(securityScore('')).toBeLessThan(securityScore('✅ SE'));
   });
 });

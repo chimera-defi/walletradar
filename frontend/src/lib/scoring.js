@@ -480,7 +480,7 @@ function parseSecureElementScore(cell) {
   } else if (includesAny(text, ['optiga', 'atecc', 'eal6', 'eal7'])) {
     score = 20;
     note = 'Named certified secure element listed.';
-  } else if (includesAny(text, ['se', 'cc'])) {
+  } else if (/\b(?:se|cc)\b/.test(text)) {
     score = 18;
     note = 'Generic secure element listed.';
   } else if (text.includes('✅')) {
