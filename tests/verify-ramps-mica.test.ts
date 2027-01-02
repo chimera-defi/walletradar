@@ -60,7 +60,7 @@ const PY_NETS = `
 import importlib.util, json, sys
 spec = importlib.util.spec_from_file_location("vr", sys.argv[1])
 vr = importlib.util.module_from_spec(spec); sys.modules["vr"] = vr; spec.loader.exec_module(vr)
-blocked = ["2001:20::1", "2001:10::1", "64:ff9b:1::a00:1", "fec0::1", "fc00::1", "fe80::1", "2002::1"]
+blocked = ["2001:20::1", "2001:10::1", "64:ff9b:1::a00:1", "fec0::1", "fc00::1", "fe80::1", "2002::1", "192.0.0.9", "192.31.196.1", "2001:3::1", "3fff::1", "5f00::1"]
 allowed = ["2606:4700::1", "1.1.1.1"]
 print(json.dumps({h: vr.is_public_ip(h) for h in blocked + allowed}))
 `;
@@ -68,7 +68,7 @@ print(json.dumps({h: vr.is_public_ip(h) for h in blocked + allowed}))
 describe('verify-ramps public network guard', () => {
   it('blocks special-purpose IPv6 ranges like the link audit does', () => {
     const out = JSON.parse(execFileSync('python3', ['-I', '-c', PY_NETS, script], { encoding: 'utf8' }));
-    for (const host of ['2001:20::1', '2001:10::1', '64:ff9b:1::a00:1', 'fec0::1', 'fc00::1', 'fe80::1', '2002::1']) {
+    for (const host of ['2001:20::1', '2001:10::1', '64:ff9b:1::a00:1', 'fec0::1', 'fc00::1', 'fe80::1', '2002::1', '192.0.0.9', '192.31.196.1', '2001:3::1', '3fff::1', '5f00::1']) {
       expect(out[host], host).toBe(false);
     }
     expect(out['2606:4700::1']).toBe(true);
@@ -175,7 +175,6 @@ describe('verify-ramps malformed URLs', () => {
   });
 });
 
-
 const PY_PARENT = `
 import importlib.util, json, sys
 from datetime import date
@@ -195,5 +194,40 @@ describe('verify-ramps parent-domain match', () => {
   it('prefers the most specific register host over a broader parent domain', () => {
     const out = JSON.parse(execFileSync('python3', ['-I', '-c', PY_PARENT, script], { encoding: 'utf8' }));
     expect(out).toEqual({ status: 'authorised', entity: 'Specific GmbH', match: 'parent_domain' });
+  });
+});
+
+const PY_DNS_GATE = `
+import contextlib, importlib.util, io, json, socket, sys, tempfile
+from pathlib import Path
+spec = importlib.util.spec_from_file_location("vr", sys.argv[1])
+vr = importlib.util.module_from_spec(spec); sys.modules["vr"] = vr; spec.loader.exec_module(vr)
+real_getaddrinfo = socket.getaddrinfo
+def fake_getaddrinfo(host, port, family=0, type_=0, proto=0, flags=0):
+    if host == "private.example":
+        return [(socket.AF_INET, socket.SOCK_STREAM, 6, "", ("10.1.2.3", port or 0))]
+    return real_getaddrinfo(host, port, family, type_, proto, flags)
+vr.socket.getaddrinfo = fake_getaddrinfo
+calls = []
+vr.fetch_url = lambda target, timeout=15: (calls.append(target) or (True, 2, None, "ok"))
+vr.load_casp_index = lambda: None
+vr.time.sleep = lambda _: None
+with tempfile.TemporaryDirectory() as tmp:
+    tmp_path = Path(tmp)
+    vr.RAMPS_MD = tmp_path / "RAMPS.md"
+    vr.RAMPS_MD.write_text("| Provider | URL |\\n| --- | --- |\\n| [**Priv**](https://private.example/) | x |\\n| [**Pub**](https://public.example/) | x |\\n")
+    vr.ARTIFACTS = tmp_path / "artifacts"
+    with contextlib.redirect_stdout(io.StringIO()):
+        vr.main()
+    results = json.loads((vr.ARTIFACTS / "ramps-url-checks.json").read_text())
+print(json.dumps({"calls": calls, "priv_notes": results[0]["notes"], "pub_calls": results[1]["proxy_ok"]}))
+`;
+
+describe('verify-ramps proxy host DNS gate', () => {
+  it('skips the proxy when the inner host resolves to a private address, keeps it for public hosts', () => {
+    const out = JSON.parse(execFileSync('python3', ['-I', '-c', PY_DNS_GATE, script], { encoding: 'utf8' }));
+    expect(out.calls.filter((c) => c.includes('private.example'))).toEqual(['https://private.example/']);
+    expect(out.priv_notes).toContain('proxy_skipped');
+    expect(out.pub_calls).toBe(true);
   });
 });
