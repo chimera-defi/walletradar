@@ -14,6 +14,8 @@ export const metadata: Metadata = {
     description: 'Aggregated scores and statistics for hardware wallet manufacturers. Compare companies based on average wallet security scores.',
     url: `${brand.baseUrl}/companies/`,
     type: 'website',
+    locale: 'en_US',
+    siteName: brand.displayName,
     images: [
       {
         url: `${brand.baseUrl}/og-image.png?${brand.ogImageVersion}`,
