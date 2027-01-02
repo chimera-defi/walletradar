@@ -135,7 +135,7 @@ def resolves_public_only(host: str) -> bool | None:
     """True when every resolved address is public, False when any is not, None when unresolvable."""
     try:
         infos = socket.getaddrinfo(host, 0, 0, socket.SOCK_STREAM)
-    except OSError:
+    except (OSError, UnicodeError):
         return None
     addrs = [info[4][0].split("%", 1)[0] for info in infos]
     if not addrs:
