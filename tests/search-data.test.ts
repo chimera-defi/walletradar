@@ -51,6 +51,18 @@ describe('searchItems', () => {
     expect(searchItems(items, 'ramps').map((i) => i.id)).toContain('ramp-moonpay');
   });
 
+  it('ignores malformed queries, items and non-string fields', () => {
+    const items = [
+      item({ id: 'bad', title: 1 as unknown as string, description: null as unknown as string, content: [] as unknown as string, tags: ['ok', 2 as unknown as string] }),
+      item({ id: 'good', title: 'Rabby', description: 'Wallet', content: 'rabby', tags: [42 as unknown as string] }),
+      null as unknown as SearchItem,
+    ];
+    expect(searchItems(items, undefined as unknown as string)).toEqual([]);
+    expect(searchItems(null as unknown as SearchItem[], 'rabby')).toEqual([]);
+    expect(searchItems(items, 'rabby').map((i) => i.id)).toEqual(['good']);
+    expect(searchItems([item({ id: 'tagonly', title: 'A', description: '', content: '', tags: [2 as unknown as string] })], '2')).toEqual([]);
+  });
+
   it('caps results at 20', () => {
     const items = Array.from({ length: 25 }, (_, i) => item({ id: String(i), title: `Wallet ${i}` }));
     expect(searchItems(items, 'wallet')).toHaveLength(20);
