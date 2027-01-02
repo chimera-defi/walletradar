@@ -3,7 +3,10 @@
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { createRequire } from 'node:module'
 
+const require = createRequire(import.meta.url)
+const { assertSafeOutputPath } = require('./safe-output-path.js')
 const out = fileURLToPath(new URL('../out', import.meta.url))
 const yml = readFileSync(new URL('../../customHttp.yml', import.meta.url), 'utf8')
 const cspRaw = yml.match(/key: 'Content-Security-Policy'\s+value: "((?:[^"\\]|\\.)*)"/)?.[1]
@@ -14,8 +17,9 @@ const policy = csp.split(';').map((d) => d.trim()).filter((d) => d && !d.startsW
 const escaped = policy.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 const meta = `<meta http-equiv="Content-Security-Policy" content="${escaped}"/>`
 
-writeFileSync(join(out, 'CNAME'), 'walletradar.org\n')
-writeFileSync(join(out, '.nojekyll'), '')
+const safeOut = (name) => assertSafeOutputPath(join(out, name), out)
+writeFileSync(safeOut('CNAME'), 'walletradar.org\n')
+writeFileSync(safeOut('.nojekyll'), '')
 
 let count = 0
 const walk = (dir) => {
@@ -23,10 +27,11 @@ const walk = (dir) => {
     const path = join(dir, entry.name)
     if (entry.isDirectory()) walk(path)
     else if (entry.name.endsWith('.html')) {
-      const html = readFileSync(path, 'utf8')
+      const safePath = assertSafeOutputPath(path, out)
+      const html = readFileSync(safePath, 'utf8')
       if (html.includes('http-equiv="Content-Security-Policy"')) continue
       if (!/<head(?=[\s>])[^>]*>/.test(html)) throw new Error(`no <head> in ${path}`)
-      writeFileSync(path, html.replace(/<head(?=[\s>])[^>]*>/, (m) => m + meta))
+      writeFileSync(safePath, html.replace(/<head(?=[\s>])[^>]*>/, (m) => m + meta))
       count++
     }
   }
