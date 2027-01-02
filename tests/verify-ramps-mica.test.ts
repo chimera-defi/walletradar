@@ -122,3 +122,36 @@ describe('verify-ramps response size limit', () => {
   });
 });
 
+const PY_PROXY = `
+import contextlib, importlib.util, io, json, sys, tempfile
+from pathlib import Path
+spec = importlib.util.spec_from_file_location("vr", sys.argv[1])
+vr = importlib.util.module_from_spec(spec); sys.modules["vr"] = vr; spec.loader.exec_module(vr)
+url = "https://example.com/redirect?next=https://target.example/path"
+calls = []
+def fake_fetch(target, timeout=15):
+    calls.append(target)
+    return True, 2, None, "ok"
+vr.fetch_url = fake_fetch
+vr.load_casp_index = lambda: None
+vr.time.sleep = lambda _: None
+with tempfile.TemporaryDirectory() as tmp:
+    tmp_path = Path(tmp)
+    vr.RAMPS_MD = tmp_path / "RAMPS.md"
+    vr.RAMPS_MD.write_text("| Provider | URL |\\n| --- | --- |\\n| [**Example**](" + url + ") | x |\\n")
+    vr.ARTIFACTS = tmp_path / "artifacts"
+    with contextlib.redirect_stdout(io.StringIO()):
+        vr.main()
+    results = json.loads((vr.ARTIFACTS / "ramps-url-checks.json").read_text())
+print(json.dumps({"calls": calls, "result_url": results[0]["url"]}))
+`;
+
+describe('verify-ramps proxy URL', () => {
+  it('strips only the outer scheme so embedded URLs in the query survive', () => {
+    const out = JSON.parse(execFileSync('python3', ['-I', '-c', PY_PROXY, script], { encoding: 'utf8' }));
+    const url = 'https://example.com/redirect?next=https://target.example/path';
+    expect(out.result_url).toBe(url);
+    expect(out.calls).toEqual([url, `https://r.jina.ai/http://example.com/redirect?next=https://target.example/path`]);
+  });
+});
+
