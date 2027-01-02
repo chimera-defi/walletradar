@@ -72,6 +72,15 @@ describe('active alternatives', () => {
     expect(ids.length).toBeGreaterThan(0);
   });
 
+  it('dispatches on the product type, not on stray fields', () => {
+    const card = product({ type: 'card', status: 'active', active: 'inactive' });
+    const software = product({ active: 'active', applicationStatus: 'closed' });
+    expect(isProductUnavailable(card)).toBe(false);
+    expect(isProductActive(card)).toBe(true);
+    expect(isProductUnavailable(software)).toBe(false);
+    expect(isProductActive(software)).toBe(true);
+  });
+
   it('sorts ties by name for deterministic output', () => {
     const wallets = [
       product({ id: 'z', name: 'Zeta', score: 80 }),
