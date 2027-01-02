@@ -26,7 +26,7 @@ const SHORT_LABEL_MAP: Record<string, string> = {
 };
 
 function clamp01(value: number) {
-  return Math.max(0, Math.min(1, value));
+  return Number.isNaN(value) ? 0 : Math.max(0, Math.min(1, value));
 }
 
 function hexToRgba(hex: string, alpha: number) {
@@ -56,7 +56,7 @@ export function ScoreBreakdownBar({
   barClassName,
   showLegend = false,
 }: ScoreBreakdownBarProps) {
-  const weightedBreakdown = breakdown.filter((entry) => entry.max > 0);
+  const weightedBreakdown = breakdown.filter((entry) => Number.isFinite(entry.max) && entry.max > 0);
   if (weightedBreakdown.length === 0) return null;
 
   const totalMax = weightedBreakdown.reduce((sum, entry) => sum + entry.max, 0);
@@ -94,7 +94,7 @@ export function ScoreBreakdownBar({
               <span
                 key={`legend-${entry.key}-${entry.label}-${index}`}
                 className="inline-flex items-center gap-1"
-                title={`${entry.label}: ${entry.score}/${entry.max}`}
+                title={`${entry.label}: ${Number.isFinite(entry.score) ? entry.score : entry.score > 0 ? entry.max : 0}/${entry.max}`}
               >
                 <span className="inline-block h-2 w-2 rounded-full" style={{ backgroundColor: color }} />
                 {getScoreBreakdownShortLabel(entry.label)}

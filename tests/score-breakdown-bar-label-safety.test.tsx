@@ -18,4 +18,20 @@ describe('ScoreBreakdownBar label lookup', () => {
     );
     expect(html).toContain('__proto__');
   });
+
+  it('renders a zero fill instead of NaN widths for non-finite values', () => {
+    const html = renderToStaticMarkup(
+      React.createElement(ScoreBreakdownBar, {
+        showLegend: true,
+        breakdown: [
+          { key: 'bad-score', label: 'Core Readiness', score: NaN, max: 2, note: '' },
+          { key: 'bad-max', label: 'Coverage', score: 1, max: Infinity, note: '' },
+        ],
+      })
+    );
+    expect(html).not.toContain('NaN');
+    expect(html).not.toContain('Infinity');
+    expect(html).toContain('width:0%');
+    expect(html).toContain('Core');
+  });
 });
