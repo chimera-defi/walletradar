@@ -28,21 +28,36 @@ function walk(dir) {
   );
 }
 
+function isValidPng(buf) {
+  if (
+    buf.length < 45 ||
+    !buf.subarray(0, 8).equals(PNG_SIGNATURE) ||
+    buf.readUInt32BE(8) !== 13 ||
+    buf.toString('latin1', 12, 16) !== 'IHDR' ||
+    crc32(buf.subarray(12, 29)) !== buf.readUInt32BE(29) ||
+    !buf.readUInt32BE(16) ||
+    !buf.readUInt32BE(20)
+  ) {
+    return false;
+  }
+  let off = 8;
+  let sawIdat = false;
+  while (off + 12 <= buf.length) {
+    const len = buf.readUInt32BE(off);
+    const type = buf.toString('latin1', off + 4, off + 8);
+    if (off + 12 + len > buf.length) return false;
+    if (type === 'IDAT') sawIdat = true;
+    if (type === 'IEND') return sawIdat && len === 0 && off + 12 === buf.length;
+    off += 12 + len;
+  }
+  return false;
+}
+
 const sizes = {};
 if (fs.existsSync(base)) {
   for (const file of walk(base).filter((f) => f.toLowerCase().endsWith('.png')).sort()) {
     const buf = fs.readFileSync(file);
-    if (
-      buf.length < 45 ||
-      buf.readUInt32BE(buf.length - 12) !== 0 ||
-      buf.toString('latin1', buf.length - 8, buf.length - 4) !== 'IEND' ||
-      !buf.subarray(0, 8).equals(PNG_SIGNATURE) ||
-      buf.readUInt32BE(8) !== 13 ||
-      buf.toString('latin1', 12, 16) !== 'IHDR' ||
-      crc32(buf.subarray(12, 29)) !== buf.readUInt32BE(29) ||
-      !buf.readUInt32BE(16) ||
-      !buf.readUInt32BE(20)
-    ) {
+    if (!isValidPng(buf)) {
       throw new Error(`Invalid PNG: ${file}`);
     }
     sizes['/' + path.relative(root, file).split(path.sep).join('/')] = {
