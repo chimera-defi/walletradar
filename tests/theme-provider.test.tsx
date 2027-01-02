@@ -45,4 +45,34 @@ describe('ThemeProvider defaultTheme', () => {
     expect(seen).toBe('dark');
     expect(document.documentElement.classList.contains('dark')).toBe(true);
   });
+
+  it('rejects a theme value outside dark or light without persisting it', async () => {
+    window.localStorage.clear();
+    host = document.createElement('div');
+    document.body.appendChild(host);
+    root = createRoot(host);
+    let theme = '';
+    let setTheme: ((theme: string) => void) | null = null;
+    const Probe = () => {
+      const ctx = useTheme();
+      theme = ctx.theme;
+      setTheme = ctx.setTheme as (theme: string) => void;
+      return null;
+    };
+    await act(async () => {
+      root!.render(React.createElement(ThemeProvider, { defaultTheme: 'dark', children: React.createElement(Probe) }));
+    });
+    await act(async () => {
+      setTheme!('blue');
+    });
+    expect(theme).toBe('dark');
+    expect(window.localStorage.getItem('theme')).toBeNull();
+    expect(document.documentElement.classList.contains('dark')).toBe(true);
+    await act(async () => {
+      setTheme!('light');
+    });
+    expect(theme).toBe('light');
+    expect(window.localStorage.getItem('theme')).toBe('light');
+    expect(document.documentElement.classList.contains('dark')).toBe(false);
+  });
 });

@@ -29,7 +29,12 @@ export function ThemeProvider({ children, defaultTheme = 'dark' }: ThemeProvider
   const [theme, setThemeState] = useState<Theme>(defaultTheme);
 
   useEffect(() => {
-    const rawTheme = localStorage.getItem('theme');
+    let rawTheme: string | null = null;
+    try {
+      rawTheme = localStorage.getItem('theme');
+    } catch {
+      rawTheme = null;
+    }
     const savedTheme: Theme | null = rawTheme === 'dark' || rawTheme === 'light' ? rawTheme : null;
     if (savedTheme) {
       setThemeState(savedTheme);
@@ -41,8 +46,12 @@ export function ThemeProvider({ children, defaultTheme = 'dark' }: ThemeProvider
   }, [defaultTheme]);
 
   const setTheme = (newTheme: Theme) => {
+    if (newTheme !== 'dark' && newTheme !== 'light') return;
     setThemeState(newTheme);
-    localStorage.setItem('theme', newTheme);
+    try {
+      localStorage.setItem('theme', newTheme);
+    } catch {
+    }
     document.documentElement.classList.toggle('dark', newTheme === 'dark');
   };
 
