@@ -76,3 +76,22 @@ it('keeps an excess cell after a cell ending in a literal backslash', () => {
   expect(html.match(/<td>/g)).toHaveLength(3);
   expect(html).toContain('<td>c\\| d</td>');
 });
+
+it('keeps the last cell of a table row that omits its closing pipe', () => {
+  const content = [
+    '## Complete XYZ Comparison',
+    '',
+    '| A | B | C |',
+    '| --- | --- | --- |',
+    '| a | b | c |',
+    '| d | e | f |',
+    '| g | h | i |',
+    '| j | k',
+  ].join('\n');
+  const html = renderToStaticMarkup(
+    React.createElement(EnhancedMarkdownRenderer, { content, showExpandableSections: false })
+  );
+  expect(html).toContain('searchable-table');
+  expect(html.match(/<td /g)).toHaveLength(11);
+  expect(html).toContain('>k<');
+});

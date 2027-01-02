@@ -156,14 +156,20 @@ function splitTablePipes(line: string): string[] {
   return parts;
 }
 
+// Drop the optional leading/trailing pipe; a row may omit either, as GFM allows.
+function splitRowCells(line: string): string[] {
+  const parts = splitTablePipes(line);
+  if (parts.length && parts[0].trim() === '') parts.shift();
+  if (parts.length && parts[parts.length - 1].trim() === '' && line.trimEnd().endsWith('|')) parts.pop();
+  return parts;
+}
+
 function parseMarkdownTable(tableContent: string): ParsedTable | null {
   const lines = tableContent.trim().split('\n').filter(line => line.trim());
   if (lines.length < 3) return null;
 
   const headerLine = lines[0];
-  const headers = splitTablePipes(headerLine)
-    .map(cell => cell.trim())
-    .filter(cell => cell.length > 0);
+  const headers = splitRowCells(headerLine).map(cell => cell.trim());
   const recColumnIndex = headers.findIndex((header) => {
     const key = normalizeHeaderKey(header);
     return key === 'rec' || key === 'recommendation';
@@ -183,7 +189,7 @@ function parseMarkdownTable(tableContent: string): ParsedTable | null {
     const line = lines[i];
     if (!line.includes('|')) continue;
 
-    const rawCells = splitTablePipes(line).slice(1, -1);
+    const rawCells = splitRowCells(line);
     const cells = rawCells.map(cell => {
       return cell
         .replace(/\*\*([^*]+)\*\*/g, '$1')
@@ -529,20 +535,15 @@ function escapeExcessTablePipes(content: string): string {
     const trimmed = line.trim();
     const isHeader = trimmed.startsWith('|') && i + 1 < lines.length && /^\|[\s:|-]+\|$/.test(lines[i + 1].trim());
     if (!isHeader) { out.push(line); continue; }
-    const headerParts = splitTablePipes(trimmed);
-    if (headerParts[0].trim() === '') headerParts.shift();
-    if (headerParts.length && headerParts[headerParts.length - 1].trim() === '' && trimmed.endsWith('|')) headerParts.pop();
-    const headerCells = headerParts.length;
+    const headerCells = splitRowCells(trimmed).length;
     out.push(line);
     i++;
     out.push(lines[i]);
     i++;
     while (i < lines.length && lines[i].trim().startsWith('|')) {
       const row = lines[i];
-      const parts = splitTablePipes(row);
-      const wrapped = parts.length >= 2 && parts[0].trim() === '' && parts[parts.length - 1].trim() === '';
-      const cells = wrapped ? parts.slice(1, -1) : [];
-      if (wrapped && cells.length > headerCells) {
+      const cells = splitRowCells(row);
+      if (cells.length > headerCells) {
         const kept = cells.slice(0, headerCells);
         const excess = cells.slice(headerCells);
         out.push('|' + kept.join('|') + excess.map(cell => '\\|' + cell).join('') + '|');
