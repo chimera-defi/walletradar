@@ -20,7 +20,7 @@ function walk(dir) {
 }
 
 const sizes = {};
-if (fs.existsSync(base)) {
+if (!fs.existsSync(base)) throw new Error(`Missing articles directory: ${base}`);
   for (const file of walk(base).filter((f) => f.toLowerCase().endsWith('.png')).sort()) {
     const buf = fs.readFileSync(file);
     if (
@@ -40,6 +40,5 @@ if (fs.existsSync(base)) {
       height: buf.readUInt32BE(20),
     };
   }
-}
 fs.writeFileSync(out, JSON.stringify(sizes, null, 2) + '\n');
 console.log(`wrote ${Object.keys(sizes).length} sizes to ${path.relative(process.cwd(), out)}`);
