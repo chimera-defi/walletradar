@@ -213,14 +213,6 @@ get_release() {
     printf '?\n?\n'
 }
 
-# md_cell VALUE: escape a value for a single Markdown table cell.
-md_cell() {
-    local value="${1//$'\r'/ }"
-    value="${value//$'\n'/ }"
-    value="${value//\\/\\\\}"
-    printf '%s' "${value//|/\\|}"
-}
-
 # Parse arguments
 OUTPUT_FORMAT="text"
 case "${1:-}" in
