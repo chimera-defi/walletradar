@@ -14,29 +14,15 @@ const out = path.join(__dirname, '..', 'src', 'lib', 'article-image-sizes.json')
 const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 
 function walk(dir) {
-  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
-    if (e.isDirectory()) return walk(path.join(dir, e.name));
-    if (e.isFile()) return [path.join(dir, e.name)];
-    return [];
-  });
+  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+    e.isDirectory() ? walk(path.join(dir, e.name)) : [path.join(dir, e.name)]
+  );
 }
 
 const sizes = {};
 if (fs.existsSync(base)) {
   for (const file of walk(base).filter((f) => f.endsWith('.png')).sort()) {
-    if (!fs.lstatSync(file).isFile()) throw new Error(`Invalid PNG: ${file}`);
-    let fd;
-    try {
-      fd = fs.openSync(file, fs.constants.O_RDONLY | fs.constants.O_NOFOLLOW | fs.constants.O_NONBLOCK);
-    } catch {
-      throw new Error(`Invalid PNG: ${file}`);
-    }
-    let buf;
-    try {
-      buf = fs.readFileSync(fd);
-    } finally {
-      fs.closeSync(fd);
-    }
+    const buf = fs.readFileSync(file);
     if (
       buf.length < 33 ||
       buf.toString('latin1', buf.length - 8, buf.length - 4) !== 'IEND' ||
