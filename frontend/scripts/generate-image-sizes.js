@@ -7,6 +7,7 @@
  */
 const fs = require('fs');
 const path = require('path');
+const zlib = require('zlib');
 
 const root = path.join(__dirname, '..', 'public');
 const base = path.join(root, 'articles');
@@ -30,6 +31,7 @@ if (fs.existsSync(base)) {
       !buf.subarray(0, 8).equals(PNG_SIGNATURE) ||
       buf.readUInt32BE(8) !== 13 ||
       buf.toString('latin1', 12, 16) !== 'IHDR' ||
+      zlib.crc32(buf.subarray(12, 29)) !== buf.readUInt32BE(29) ||
       !buf.readUInt32BE(16) ||
       !buf.readUInt32BE(20)
     ) {
