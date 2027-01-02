@@ -5,9 +5,23 @@ const path = require('path');
 
 const out = path.join(__dirname, '..', 'out');
 const outRoot = path.resolve(out);
+const outReal = (() => { try { return fs.realpathSync(outRoot); } catch { return outRoot; } })();
 const resolveInOut = (relativePath) => {
   const target = path.resolve(outRoot, String(relativePath).replace(/^\/+/, ''));
-  return target === outRoot || target.startsWith(outRoot + path.sep) ? target : null;
+  if (target !== outRoot && !target.startsWith(outRoot + path.sep)) return null;
+  if (!fs.existsSync(target)) return target;
+  try {
+    const real = fs.realpathSync(target);
+    return real === outReal || real.startsWith(outReal + path.sep) ? target : null;
+  } catch { return null; }
+};
+const realFile = (p) => {
+  try {
+    if (!fs.existsSync(p)) return false;
+    const real = fs.realpathSync(p);
+    if (real !== outReal && !real.startsWith(outReal + path.sep)) return false;
+    return fs.lstatSync(p).isFile();
+  } catch { return false; }
 };
 const required = [
   'index.html',
@@ -18,7 +32,7 @@ const required = [
   'wallets/hardware/bitbox02/index.html',
   'explore/index.html',
 ];
-const missing = required.filter((f) => !fs.existsSync(path.join(out, f)));
+const missing = required.filter((f) => !realFile(path.join(out, f)));
 if (missing.length) {
   console.error('Static export is missing:\n  ' + missing.join('\n  '));
   process.exit(1);
@@ -65,6 +79,7 @@ const htmlFiles = [];
 const collectHtml = (dir) => {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const file = path.join(dir, entry.name);
+    if (entry.isSymbolicLink()) continue;
     if (entry.isDirectory()) {
       if (entry.name !== '_next') collectHtml(file);
     } else if (entry.name.endsWith('.html')) {
@@ -230,7 +245,10 @@ for (const e of entries) {
   if (!fs.existsSync(target)) siteProblems.push(`redirect target missing for ${e.from} -> ${e.to}`);
 }
 try {
-  const rules = JSON.parse(fs.readFileSync(path.join(out, 'amplify-redirects.json'), 'utf8'));
+  const ampPath = path.join(out, 'amplify-redirects.json');
+  const ampReal = fs.realpathSync(ampPath);
+  if (ampReal !== outReal && !ampReal.startsWith(outReal + path.sep)) throw new Error('path escapes out/');
+  const rules = JSON.parse(fs.readFileSync(ampPath, 'utf8'));
   if (!Array.isArray(rules) || rules.length !== entries.length * 2) siteProblems.push(`amplify-redirects.json: expected ${entries.length * 2} rules`);
 } catch (e) {
   siteProblems.push('amplify-redirects.json missing or invalid: ' + e.message);
@@ -243,13 +261,18 @@ if (siteProblems.length) {
 // Content check: the first built page of each dynamic route must have a real title,
 // not the "Not Found" fallback (regression: sync `params` in Next 16 404'd every one).
 const title = (file) => {
+  try {
+    const real = fs.realpathSync(file);
+    if (real !== outReal && !real.startsWith(outReal + path.sep)) return '';
+    if (!fs.lstatSync(file).isFile()) return '';
+  } catch { return ''; }
   const m = fs.readFileSync(file, 'utf8').match(/<title>([^<]*)<\/title>/i);
   return m ? m[1].trim() : '';
 };
 const bad = [];
 for (const dir of ['wallets/software', 'wallets/hardware', 'wallets/cards', 'docs', 'articles']) {
   const base = path.join(out, dir);
-  const slug = fs.existsSync(base) && fs.readdirSync(base).sort().find((n) => fs.existsSync(path.join(base, n, 'index.html')));
+  const slug = fs.existsSync(base) && fs.readdirSync(base, { withFileTypes: true }).filter((e) => !e.isSymbolicLink()).map((e) => e.name).sort().find((n) => fs.existsSync(path.join(base, n, 'index.html')));
   if (!slug) { bad.push(`${dir}: no built pages`); continue; }
   const t = title(path.join(base, slug, 'index.html'));
   if (!t || /not found/i.test(t)) bad.push(`${dir}/${slug}: title "${t}"`);
