@@ -100,6 +100,22 @@ describe('card finder', () => {
     expect(bigger.ranked.some(x => smallValues.get(x.card.id) !== x.estimate.best)).toBe(true);
   });
 
+  it('normalizes non-finite, out-of-range and invalid inputs before ranking', () => {
+    const usCard = card({ id: 'us', cashBack: '2%' });
+    const euCard = card({ id: 'eu', regionCodes: ['EU'], usAvailability: 'excluded' });
+
+    const capped = findCards([usCard], { region: 'US', monthlySpend: 2_000_000, foreignSharePct: 0 });
+    expect(capped.ranked[0].estimate.best).toBe(240_000);
+
+    const nonFinite = findCards([usCard], { region: 'US', monthlySpend: Infinity, foreignSharePct: 0 });
+    expect(Number.isFinite(nonFinite.ranked[0].estimate.best)).toBe(true);
+    expect(nonFinite.ranked[0].estimate.best).toBe(240);
+
+    const invalidRegion = findCards([euCard], { region: 'XX' as FinderRegion, monthlySpend: 1000, foreignSharePct: 0 });
+    expect(invalidRegion.ranked).toEqual([]);
+    expect(invalidRegion.excludedCount).toBe(1);
+  });
+
   it('parses and serializes finder params as a round trip', () => {
     const input = { region: 'EU' as FinderRegion, monthlySpend: 2500, foreignSharePct: 35 };
     const query = serializeCardFinderParams(input);
