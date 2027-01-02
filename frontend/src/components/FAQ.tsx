@@ -124,11 +124,11 @@ function FAQAccordion({ item, isOpen, onToggle }: { item: FAQItem; isOpen: boole
       <div
         aria-hidden={isOpen ? undefined : true}
         className={cn(
-          'overflow-hidden transition-all duration-200',
-          isOpen ? 'max-h-96 pb-4' : 'max-h-0'
+          'grid transition-all duration-200',
+          isOpen ? 'grid-rows-[1fr] pb-4' : 'grid-rows-[0fr]'
         )}
       >
-        <p className="text-muted-foreground max-w-prose leading-relaxed pl-8">
+        <p className="overflow-hidden text-muted-foreground max-w-prose leading-relaxed pl-8">
           {item.answer}
         </p>
       </div>
