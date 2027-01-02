@@ -49,4 +49,35 @@ describe('TableOfContents active link', () => {
     act(() => { root.unmount(); });
     host.remove();
   });
+
+  it('moves to a still-visible heading when the active one leaves the band alone', () => {
+    const els: Element[] = [];
+    let cb: ((entries: unknown[]) => void) | null = null;
+    (globalThis as { IntersectionObserver: unknown }).IntersectionObserver = class {
+      constructor(c: (entries: unknown[]) => void) { cb = c; }
+      observe(el: Element) { els.push(el); }
+      disconnect() {}
+      unobserve() {}
+    };
+    document.body.innerHTML = '<h2 id="a">A</h2><h2 id="b">B</h2>';
+    const { host, root } = mount([
+      { id: 'a', title: 'A', level: 2 },
+      { id: 'b', title: 'B', level: 2 },
+    ]);
+    const active = () => [...host.querySelectorAll('a')].filter(l => l.className.includes('text-primary')).map(l => l.getAttribute('href'));
+    act(() => {
+      cb!([
+        { isIntersecting: true, target: els[0], boundingClientRect: { top: 0 } },
+        { isIntersecting: true, target: els[1], boundingClientRect: { top: 10 } },
+      ]);
+    });
+    expect(active()).toEqual(['#a']);
+    // Real observer: only the heading that changed state is delivered, so B (still in the band) is absent here.
+    act(() => {
+      cb!([{ isIntersecting: false, target: els[0], boundingClientRect: { top: -500 } }]);
+    });
+    expect(active()).toEqual(['#b']);
+    act(() => { root.unmount(); });
+    host.remove();
+  });
 });
