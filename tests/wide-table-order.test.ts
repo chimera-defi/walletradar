@@ -63,3 +63,16 @@ it('puts perp fee columns before chain and model', () => {
   expect(taker).toBeLessThan(model);
   expect(maker).toBeLessThan(model);
 });
+
+it('keeps an excess cell after a cell ending in a literal backslash', () => {
+  const content = [
+    '| A | B | C |',
+    '| --- | --- | --- |',
+    '| a | b | c\\\\| d |',
+  ].join('\n');
+  const html = renderToStaticMarkup(
+    React.createElement(EnhancedMarkdownRenderer, { content, showExpandableSections: false })
+  );
+  expect(html.match(/<td>/g)).toHaveLength(3);
+  expect(html).toContain('<td>c\\| d</td>');
+});

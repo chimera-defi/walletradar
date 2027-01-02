@@ -139,13 +139,29 @@ function parseRecommendationTone(cell: string): TableRow['scoreTone'] {
   return null;
 }
 
+// Split a table row on pipes that are not escaped by an odd number of backslashes.
+function splitTablePipes(line: string): string[] {
+  const parts: string[] = [];
+  let start = 0;
+  for (let i = 0; i < line.length; i++) {
+    if (line[i] !== '|') continue;
+    let backslashes = 0;
+    for (let j = i - 1; j >= 0 && line[j] === '\\'; j--) backslashes++;
+    if (backslashes % 2 === 0) {
+      parts.push(line.slice(start, i));
+      start = i + 1;
+    }
+  }
+  parts.push(line.slice(start));
+  return parts;
+}
+
 function parseMarkdownTable(tableContent: string): ParsedTable | null {
   const lines = tableContent.trim().split('\n').filter(line => line.trim());
   if (lines.length < 3) return null;
 
   const headerLine = lines[0];
-  const headers = headerLine
-    .split(/(?<!\\)\|/)
+  const headers = splitTablePipes(headerLine)
     .map(cell => cell.trim())
     .filter(cell => cell.length > 0);
   const recColumnIndex = headers.findIndex((header) => {
@@ -167,7 +183,7 @@ function parseMarkdownTable(tableContent: string): ParsedTable | null {
     const line = lines[i];
     if (!line.includes('|')) continue;
 
-    const rawCells = line.split(/(?<!\\)\|/).slice(1, -1);
+    const rawCells = splitTablePipes(line).slice(1, -1);
     const cells = rawCells.map(cell => {
       return cell
         .replace(/\*\*([^*]+)\*\*/g, '$1')
@@ -513,7 +529,7 @@ function escapeExcessTablePipes(content: string): string {
     const trimmed = line.trim();
     const isHeader = trimmed.startsWith('|') && i + 1 < lines.length && /^\|[\s:|-]+\|$/.test(lines[i + 1].trim());
     if (!isHeader) { out.push(line); continue; }
-    const headerParts = trimmed.split(/(?<!\\)\|/);
+    const headerParts = splitTablePipes(trimmed);
     if (headerParts[0].trim() === '') headerParts.shift();
     if (headerParts.length && headerParts[headerParts.length - 1].trim() === '' && trimmed.endsWith('|')) headerParts.pop();
     const headerCells = headerParts.length;
@@ -523,7 +539,7 @@ function escapeExcessTablePipes(content: string): string {
     i++;
     while (i < lines.length && lines[i].trim().startsWith('|')) {
       const row = lines[i];
-      const parts = row.split(/(?<!\\)\|/);
+      const parts = splitTablePipes(row);
       const wrapped = parts.length >= 2 && parts[0].trim() === '' && parts[parts.length - 1].trim() === '';
       const cells = wrapped ? parts.slice(1, -1) : [];
       if (wrapped && cells.length > headerCells) {
