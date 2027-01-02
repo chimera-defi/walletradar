@@ -39,7 +39,9 @@ function getDocumentDescription(document: { title: string; description?: string;
 
 function parseDate(dateStr?: string): string {
   if (!dateStr) return new Date().toISOString();
-  const date = new Date(dateStr);
+  const trimmed = dateStr.trim();
+  const hasZone = /(?:Z|[+-]\d{2}:?\d{2}|UTC|GMT)$/.test(trimmed);
+  const date = new Date(hasZone ? trimmed : `${trimmed} UTC`);
   return Number.isNaN(date.getTime()) ? new Date().toISOString() : date.toISOString();
 }
 
@@ -85,7 +87,7 @@ export async function generateMetadata({ params: paramsPromise }: PageProps): Pr
       description: enhancedDescription,
       url: pageUrl,
       type: 'article',
-      publishedTime: document.lastUpdated || undefined,
+      publishedTime: document.lastUpdated ? parseDate(document.lastUpdated) : undefined,
       authors: ['Chimera DeFi'],
       tags: document.category === 'comparison' ? ['crypto', 'wallet', 'comparison', 'DeFi'] : ['crypto', 'wallet', 'guide'],
       images: [
