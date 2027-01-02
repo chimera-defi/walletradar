@@ -96,16 +96,24 @@ def is_ip_literal(host: str) -> bool:
 
 
 def redact_url(url: str) -> str:
-    """Drop userinfo so credentials in a table URL never reach fetch, the proxy or the artifact."""
-    parts = urlsplit(url)
-    if not parts.username and not parts.password:
-        return url
-    host = parts.hostname or ""
+    """Drop userinfo so credentials in a table URL never reach fetch, the proxy or the artifact.
+
+    Returns an empty string for malformed URLs so callers skip them instead of crashing
+    or persisting a credential that could not be parsed out.
+    """
+    try:
+        parts = urlsplit(url)
+        if not parts.username and not parts.password:
+            return url
+        host = parts.hostname or ""
+        port = parts.port
+    except ValueError:
+        return ""
     if ":" in host:
         host = f"[{host}]"
     netloc = host
-    if parts.port is not None:
-        netloc = f"{netloc}:{parts.port}"
+    if port is not None:
+        netloc = f"{netloc}:{port}"
     return urlunsplit((parts.scheme, netloc, parts.path, parts.query, parts.fragment))
 
 
@@ -353,6 +361,8 @@ def parse_ramps_table(md_text: str) -> list[tuple[str, str]]:
             if not url_match:
                 continue
             url = redact_url(url_match.group(1))
+            if not url:
+                continue
             rows.append((name, url))
     return rows
 
