@@ -3,15 +3,27 @@ import type { WalletType } from '@/lib/wallet-data';
 import { getDiscontinuedNames, isInactiveOrDiscontinued } from '@/lib/related-wallets';
 
 export function isProductUnavailable(wallet: WalletData): boolean {
-  if ('applicationStatus' in wallet && wallet.applicationStatus === 'closed') return true;
-  if ('active' in wallet) return wallet.active === 'inactive';
-  return wallet.status === 'inactive';
+  switch (wallet.type) {
+    case 'software':
+    case 'hardware':
+      return wallet.active === 'inactive';
+    case 'card':
+      if (wallet.applicationStatus === 'closed') return true;
+      return wallet.status === 'inactive';
+    default:
+      return wallet.status === 'inactive';
+  }
 }
 
 export function isProductActive(wallet: WalletData): boolean {
   if (isProductUnavailable(wallet)) return false;
-  if ('active' in wallet) return wallet.active === 'active';
-  return wallet.status === 'active';
+  switch (wallet.type) {
+    case 'software':
+    case 'hardware':
+      return wallet.active === 'active';
+    default:
+      return wallet.status === 'active';
+  }
 }
 
 const walletDataTypes: Record<WalletType, WalletData['type']> = {
