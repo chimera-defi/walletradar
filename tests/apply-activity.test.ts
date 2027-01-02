@@ -142,6 +142,20 @@ it('validates every activity file before writing any table', () => {
   expect(fs.readFileSync(softwarePath, 'utf8')).toBe(drifted);
 });
 
+it('refuses to read or write a symlinked table', () => {
+  const tmp = cliFixture();
+  const softwarePath = path.join(tmp, 'data', 'tables', 'SOFTWARE_WALLETS.md');
+  const outside = path.join(tmp, 'outside.md');
+  const content = '| Wallet | Active | GitHub |\n|---|---|---|\n| **Rabby** | ❌ | [r](https://github.com/RabbyHub/Rabby) |';
+  fs.writeFileSync(outside, content);
+  fs.rmSync(softwarePath);
+  fs.symlinkSync(outside, softwarePath);
+  const result = spawnSync(process.execPath, [path.join(tmp, 'scripts', 'apply_activity.js'), '--write'], { cwd: tmp, encoding: 'utf8' });
+  expect(result.status).toBe(1);
+  expect(result.stderr).toMatch(/symbolic|not a regular file/i);
+  expect(fs.readFileSync(outside, 'utf8')).toBe(content);
+});
+
 it('reports malformed wallet entries without a stack trace', () => {
   const tmp = cliFixture();
   fs.writeFileSync(path.join(tmp, 'data', 'activity.json'), '{"wallets":[null]}\n');
