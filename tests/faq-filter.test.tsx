@@ -37,6 +37,19 @@ describe('FAQ category filter', () => {
     expect(accordionButtons().filter((button) => button.getAttribute('aria-expanded') === 'true')).toHaveLength(0);
   });
 
+  it('lets an open answer grow beyond a fixed height cap', async () => {
+    host = document.createElement('div');
+    document.body.appendChild(host);
+    root = createRoot(host);
+    await act(async () => { root!.render(React.createElement(FAQ)); });
+
+    const firstButton = document.querySelector('button[aria-expanded]') as HTMLButtonElement;
+    const firstPanel = firstButton.nextElementSibling as HTMLDivElement;
+
+    expect(firstPanel.className).toContain('grid-rows-[1fr]');
+    expect(firstPanel.className).not.toMatch(/\bmax-h-\d/);
+  });
+
   it('hides a collapsed answer from assistive technology', async () => {
     host = document.createElement('div');
     document.body.appendChild(host);
