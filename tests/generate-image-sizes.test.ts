@@ -31,6 +31,7 @@ describe('generate-image-sizes validation', () => {
       fs.mkdirSync(path.join(frontend, 'public', 'articles'), { recursive: true });
       fs.mkdirSync(path.join(frontend, 'src', 'lib'), { recursive: true });
       fs.copyFileSync(script, path.join(frontend, 'scripts', 'generate-image-sizes.js'));
+      fs.copyFileSync(path.resolve(__dirname, '../frontend/scripts/safe-output-path.js'), path.join(frontend, 'scripts', 'safe-output-path.js'));
       fs.writeFileSync(path.join(frontend, 'public', 'articles', 'bad.png'), content);
       const result = spawnSync(process.execPath, [path.join(frontend, 'scripts', 'generate-image-sizes.js')], {
         encoding: 'utf8',

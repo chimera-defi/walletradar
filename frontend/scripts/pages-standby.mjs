@@ -8,7 +8,9 @@ import { createRequire } from 'node:module'
 const require = createRequire(import.meta.url)
 const { assertSafeOutputPath } = require('./safe-output-path.js')
 const out = fileURLToPath(new URL('../out', import.meta.url))
-const yml = readFileSync(new URL('../../customHttp.yml', import.meta.url), 'utf8')
+const rootDir = fileURLToPath(new URL('../..', import.meta.url))
+const ymlPath = assertSafeOutputPath(fileURLToPath(new URL('../../customHttp.yml', import.meta.url)), rootDir)
+const yml = readFileSync(ymlPath, 'utf8')
 const cspRaw = yml.match(/key: 'Content-Security-Policy'\s+value: "((?:[^"\\]|\\.)*)"/)?.[1]
 if (!cspRaw) throw new Error('CSP not found in customHttp.yml')
 const csp = cspRaw.replace(/\\(.)/g, '$1')
