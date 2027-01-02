@@ -3,7 +3,7 @@
 import { useState, useMemo } from 'react';
 import { ChevronDown, Search, HelpCircle } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { aboutBrandLabel, appendUtm, brand, brandFaqText } from '@/lib/brand';
+import { appendUtm, brand, brandFaqText } from '@/lib/brand';
 import { generateFAQSchema, serializeJsonLd } from '@/lib/seo';
 
 interface FAQItem {
@@ -87,7 +87,7 @@ const faqData: FAQItem[] = [
 const categoryLabels: Record<FAQItem['category'], string> = {
   basics: 'Getting Started',
   security: 'Security',
-  comparison: aboutBrandLabel(),
+  comparison: 'Comparison',
   technical: 'Technical',
 };
 

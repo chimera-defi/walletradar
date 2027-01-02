@@ -37,6 +37,17 @@ describe('FAQ category filter', () => {
     expect(accordionButtons().filter((button) => button.getAttribute('aria-expanded') === 'true')).toHaveLength(0);
   });
 
+  it('labels the comparison category as Comparison', async () => {
+    host = document.createElement('div');
+    document.body.appendChild(host);
+    root = createRoot(host);
+    await act(async () => { root!.render(React.createElement(FAQ)); });
+
+    const labels = Array.from(document.querySelectorAll('button')).map((button) => button.textContent);
+    expect(labels).toContain('Comparison');
+    expect(labels).not.toContain('About Wallet Radar');
+  });
+
   it('lets an open answer grow beyond a fixed height cap', async () => {
     host = document.createElement('div');
     document.body.appendChild(host);
