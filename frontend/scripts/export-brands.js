@@ -61,7 +61,13 @@ function loadProfiles() {
 }
 
 function replaceAll(content, replacements) {
-  return replacements.reduce((next, [from, to]) => next.split(from).join(to), content);
+  const map = new Map(replacements);
+  const pattern = replacements
+    .map(([from]) => from)
+    .sort((a, b) => b.length - a.length)
+    .map((from) => from.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+    .join('|');
+  return content.replace(new RegExp(pattern, 'g'), (match) => map.get(match));
 }
 
 function getBuildCommand() {
