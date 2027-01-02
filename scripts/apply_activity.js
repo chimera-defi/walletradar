@@ -49,7 +49,21 @@ const num = (v) => {
   return Number.isSafeInteger(n) ? n : null;
 };
 
+function insideRepo(file) {
+  const lex = path.resolve(file);
+  if (lex !== ROOT && !lex.startsWith(ROOT + path.sep)) return; // outside the checkout: caller's own file
+  let resolved;
+  try {
+    resolved = fs.realpathSync(file);
+  } catch {
+    return; // missing: let openSync report it
+  }
+  const rootReal = fs.realpathSync(ROOT);
+  if (resolved !== rootReal && !resolved.startsWith(rootReal + path.sep)) throw new Error(`${file}: resolves outside the repo`);
+}
+
 function readRegularFile(file) {
+  insideRepo(file);
   const fd = fs.openSync(file, fs.constants.O_RDONLY | fs.constants.O_NOFOLLOW);
   try {
     if (!fs.fstatSync(fd).isFile()) throw new Error(`${file}: not a regular file`);
@@ -60,6 +74,7 @@ function readRegularFile(file) {
 }
 
 function writeRegularFile(file, text) {
+  insideRepo(file);
   const fd = fs.openSync(file, fs.constants.O_WRONLY | fs.constants.O_NOFOLLOW);
   try {
     if (!fs.fstatSync(fd).isFile()) throw new Error(`${file}: not a regular file`);
