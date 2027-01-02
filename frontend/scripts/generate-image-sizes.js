@@ -21,7 +21,7 @@ function walk(dir) {
 
 const sizes = {};
 if (fs.existsSync(base)) {
-  for (const file of walk(base).filter((f) => f.endsWith('.png')).sort()) {
+  for (const file of walk(base).filter((f) => f.toLowerCase().endsWith('.png')).sort()) {
     const buf = fs.readFileSync(file);
     if (
       buf.length < 45 ||
