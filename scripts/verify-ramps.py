@@ -56,18 +56,32 @@ ESMA_CASP_URL = "https://www.esma.europa.eu/sites/default/files/2024-12/CASPS.cs
 MAX_RESPONSE_BYTES = 10 * 1024 * 1024
 MAX_CASP_BYTES = 32 * 1024 * 1024
 LOCAL_HOST_SUFFIXES = (".local", ".lan", ".home", ".internal", ".intranet", ".corp")
-BLOCKED_V4_NETS = (ipaddress.ip_network("192.88.99.0/24"),)
+BLOCKED_V4_NETS = (
+    ipaddress.ip_network("192.88.99.0/24"),   # deprecated 6to4 relay anycast
+    ipaddress.ip_network("192.0.0.0/24"),      # IETF protocol assignments
+    ipaddress.ip_network("192.31.196.0/24"),  # AS112-v4
+    ipaddress.ip_network("192.52.193.0/24"),  # AMT
+    ipaddress.ip_network("192.175.48.0/24"),   # direct delegation AS112
+)
 BLOCKED_V6_NETS = (
     ipaddress.ip_network("::/96"),            # IPv4-compatible (deprecated)
     ipaddress.ip_network("64:ff9b::/96"),     # well-known NAT64
     ipaddress.ip_network("64:ff9b:1::/48"),   # local-use NAT64
     ipaddress.ip_network("100::/64"),         # discard-only
-    ipaddress.ip_network("2001::/32"),        # Teredo
+    ipaddress.ip_network("100:0:0:1::/64"),   # dummy IPv6 prefix
+    ipaddress.ip_network("2001::/23"),        # IETF protocol assignments + anycasts
     ipaddress.ip_network("2001:2::/48"),      # benchmarking
+    ipaddress.ip_network("2001:3::/32"),      # AMT
+    ipaddress.ip_network("2001:4:112::/48"),  # AS112-v6
     ipaddress.ip_network("2001:10::/28"),     # ORCHIDv1
     ipaddress.ip_network("2001:20::/28"),     # ORCHIDv2
+    ipaddress.ip_network("2001:30::/28"),     # drone Remote ID entity tags
     ipaddress.ip_network("2001:db8::/32"),    # documentation
     ipaddress.ip_network("2002::/16"),        # 6to4
+    ipaddress.ip_network("2620:4f:8000::/48"),# direct delegation AS112
+    ipaddress.ip_network("3ffe::/16"),        # 6bone (deprecated)
+    ipaddress.ip_network("3fff::/20"),        # documentation
+    ipaddress.ip_network("5f00::/16"),        # SRv6 SIDs
     ipaddress.ip_network("fc00::/7"),         # unique local
     ipaddress.ip_network("fe80::/10"),        # link-local
     ipaddress.ip_network("fec0::/10"),        # site-local (deprecated)
@@ -115,6 +129,18 @@ def redact_url(url: str) -> str:
     if port is not None:
         netloc = f"{netloc}:{port}"
     return urlunsplit((parts.scheme, netloc, parts.path, parts.query, parts.fragment))
+
+
+def resolves_public_only(host: str) -> bool | None:
+    """True when every resolved address is public, False when any is not, None when unresolvable."""
+    try:
+        infos = socket.getaddrinfo(host, 0, 0, socket.SOCK_STREAM)
+    except OSError:
+        return None
+    addrs = [info[4][0].split("%", 1)[0] for info in infos]
+    if not addrs:
+        return None
+    return all(is_public_ip(addr) for addr in addrs)
 
 
 def is_local_hostname(host: str) -> bool:
@@ -442,8 +468,13 @@ def main() -> int:
             proxy_ok, proxy_len, proxy_err, proxy_text = False, 0, "skipped: inner URL is not a public http(s) host", ""
             notes.append("proxy_skipped")
         else:
-            proxy_url = build_proxy_url(url)
-            proxy_ok, proxy_len, proxy_err, proxy_text = fetch_url(proxy_url)
+            resolved = resolves_public_only(inner_host) if inner_host else None
+            if resolved is False:
+                proxy_ok, proxy_len, proxy_err, proxy_text = False, 0, "skipped: inner host resolves to a non-public address", ""
+                notes.append("proxy_skipped")
+            else:
+                proxy_url = build_proxy_url(url)
+                proxy_ok, proxy_len, proxy_err, proxy_text = fetch_url(proxy_url)
         notes.extend(detect_notes(proxy_text, allow_not_found=False))
         results.append(
             CheckResult(
