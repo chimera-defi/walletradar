@@ -7,12 +7,20 @@
  */
 const fs = require('fs');
 const path = require('path');
-const zlib = require('zlib');
 
 const root = path.join(__dirname, '..', 'public');
 const base = path.join(root, 'articles');
 const out = path.join(__dirname, '..', 'src', 'lib', 'article-image-sizes.json');
 const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+
+function crc32(buf) {
+  let c = 0xffffffff;
+  for (let i = 0; i < buf.length; i++) {
+    c ^= buf[i];
+    for (let k = 0; k < 8; k++) c = (c >>> 1) ^ (0xedb88320 & -(c & 1));
+  }
+  return (c ^ 0xffffffff) >>> 0;
+}
 
 function walk(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
@@ -31,7 +39,7 @@ if (fs.existsSync(base)) {
       !buf.subarray(0, 8).equals(PNG_SIGNATURE) ||
       buf.readUInt32BE(8) !== 13 ||
       buf.toString('latin1', 12, 16) !== 'IHDR' ||
-      zlib.crc32(buf.subarray(12, 29)) !== buf.readUInt32BE(29) ||
+      crc32(buf.subarray(12, 29)) !== buf.readUInt32BE(29) ||
       !buf.readUInt32BE(16) ||
       !buf.readUInt32BE(20)
     ) {
