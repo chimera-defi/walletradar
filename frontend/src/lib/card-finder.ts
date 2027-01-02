@@ -104,13 +104,14 @@ export function isCardEligible(card: CryptoCard, region: FinderRegion): boolean 
 }
 
 export function findCards(cards: CryptoCard[], input: CardFinderInput): CardFinderResult {
+  const normalized = normalizeCardFinderInput(input);
   const ranked: RankedCard[] = [];
   const noEstimate: UnestimatedCard[] = [];
   let excludedCount = 0;
-  const estimateInput = { monthlySpend: input.monthlySpend, foreignSharePct: input.foreignSharePct };
+  const estimateInput = { monthlySpend: normalized.monthlySpend, foreignSharePct: normalized.foreignSharePct };
 
   for (const card of cards) {
-    if (!isCardEligible(card, input.region)) {
+    if (!isCardEligible(card, normalized.region)) {
       excludedCount += 1;
       continue;
     }
