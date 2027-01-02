@@ -55,6 +55,11 @@ describe('refresh_prediction_metrics: formatting', () => {
     expect(r.raiseText([{ date: 1600000000, amount: 4, round: ['<img src=x onerror=alert(1)>|'] }])).toBe('~$4M (2020-09)');
     expect(r.raiseText([{ date: 1600000000, amount: 4, round: 5 }])).toBe('~$4M 5 (2020-09)');
   });
+
+  it('skips null raise entries instead of crashing and dashes an all-null list', () => {
+    expect(r.raiseText([null, { date: 1600000000, amount: 4 }])).toBe('~$4M (2020-09)');
+    expect(r.raiseText([null])).toBe('-');
+  });
 });
 
 describe('refresh_prediction_metrics: volume anomaly warnings', () => {
