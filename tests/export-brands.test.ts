@@ -19,7 +19,7 @@ function run(profiles: unknown[]) {
   fs.writeFileSync(path.join(dir, 'victim', 'keep.txt'), 'keep');
   fs.writeFileSync(path.join(dir, 'package.json'), JSON.stringify({
     name: 'x',
-    scripts: { build: 'node -e "const fs=require(\'fs\');fs.mkdirSync(\'out\');fs.writeFileSync(\'out/index.html\',\'ok\')"' },
+    scripts: { build: 'node -e "const fs=require(\'fs\');fs.mkdirSync(\'out\');fs.writeFileSync(\'out/index.html\',\'ok\');fs.writeFileSync(\'out/llms.txt\',\'https://walletradar.org/docs/\')"' },
   }));
   fs.writeFileSync(path.join(dir, 'brand-exports.json'), JSON.stringify(profiles));
   const result = spawnSync(process.execPath, [script], {
@@ -42,5 +42,11 @@ describe('export-brands profile ids', () => {
     const { result, dir } = run([{ id: 'example', displayName: 'Example', baseUrl: 'https://example.com' }]);
     expect(result.status, result.stderr).toBe(0);
     expect(fs.existsSync(path.join(dir, 'out-brands', 'example', 'index.html'))).toBe(true);
+  });
+
+  it('patches the full base URL including its path', () => {
+    const { result, dir } = run([{ id: 'sub', displayName: 'Wallet Radar', baseUrl: 'https://example.com/sub' }]);
+    expect(result.status, result.stderr).toBe(0);
+    expect(fs.readFileSync(path.join(dir, 'out-brands', 'sub', 'llms.txt'), 'utf8')).toBe('https://example.com/sub/docs/');
   });
 });
