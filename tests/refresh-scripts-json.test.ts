@@ -448,6 +448,34 @@ echo '{}'
     expect(parsed.wallets[0].injected).toBeUndefined();
   }, 30_000);
 
+  it('escapes network-controlled star and issue counts inside the hardware Markdown table', () => {
+    const bin = fixtureBin('wr-refresh-hardware-md-');
+    const dir = path.dirname(bin);
+    fs.mkdirSync(path.join(dir, 'scripts', 'lib'), { recursive: true });
+    fs.mkdirSync(path.join(dir, 'data', 'tables'), { recursive: true });
+    fs.copyFileSync(hardwareScript, path.join(dir, 'scripts', 'refresh-hardware-wallet-data.sh'));
+    fs.copyFileSync(path.resolve(__dirname, '../scripts/lib/github-refresh.sh'), path.join(dir, 'scripts', 'lib', 'github-refresh.sh'));
+    fs.writeFileSync(path.join(dir, 'data', 'tables', 'HARDWARE_WALLETS.md'), HARDWARE_TABLE);
+    writeExecutable(path.join(bin, 'curl'), `#!/bin/sh
+for a in "$@"; do
+  case "$a" in
+    *HEAD.atom*) printf '<updated>2026-12-16T00:00:00Z</updated>' ;;
+    *api.github.com/repos/*) printf '%s\n200' '{"stargazers_count":"7|9\\n| **Injected** | x |","open_issues_count":"1\\n"}' ;;
+    *) printf '{}' ;;
+  esac
+done
+`);
+    const result = spawnSync('bash', [path.join(dir, 'scripts', 'refresh-hardware-wallet-data.sh'), '--markdown'], {
+      encoding: 'utf8',
+      env: { ...process.env, PATH: `${bin}:${process.env.PATH}`, GITHUB_TOKEN: '', GH_TOKEN: '' },
+    });
+    expect(result.status, result.stderr).toBe(0);
+    expect(result.stdout).not.toContain('\n| **Injected** |');
+    const rows = result.stdout.split('\n').filter((line) => line.startsWith('| **'));
+    expect(rows).toHaveLength(1);
+    expect(rows[0].replace(/\\\|/g, '').split('|')).toHaveLength(10);
+  }, 30_000);
+
   it('normalizes abbreviated fallback counts exactly', () => {
     const bin = fixtureBin('wr-refresh-count-');
     const dir = path.dirname(bin);

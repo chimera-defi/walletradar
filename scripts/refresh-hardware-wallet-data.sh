@@ -276,7 +276,9 @@ for i in "${!REPOS[@]}"; do
         FIRST=false
         echo -n "$(jq -cn --arg wallet "$WALLET" --arg repo "$REPO" --arg lastCommit "$LAST_COMMIT_DATE" --argjson daysAgo "$DAYS_AGO_JSON" --argjson stars "$STARS_JSON" --argjson issues "$ISSUES_JSON" --arg ratio "$RATIO" --arg status "$STATUS_EMOJI" '{wallet:$wallet, repo:$repo, lastCommit:$lastCommit, daysAgo:$daysAgo, stars:$stars, issues:$issues, ratio:$ratio, status:$status}')"
     elif [ "$OUTPUT_FORMAT" == "markdown" ]; then
-        echo "| **$WALLET** | [$REPO](https://github.com/$REPO) | $LAST_COMMIT_DATE | $DAYS_AGO | $STARS | $ISSUES | $RATIO | $STATUS |"
+        printf '| **%s** | [%s](https://github.com/%s) | %s | %s | %s | %s | %s | %s |\n' \
+            "$(md_cell "$WALLET")" "$(md_cell "$REPO")" "$(md_cell "$REPO")" "$(md_cell "$LAST_COMMIT_DATE")" "$(md_cell "$DAYS_AGO")" \
+            "$(md_cell "$STARS")" "$(md_cell "$ISSUES")" "$(md_cell "$RATIO")" "$(md_cell "$STATUS")"
     else
         printf "%-20s %-35s %-12s %6s %7s %7s %7s  %s\n" "$WALLET" "$REPO" "$LAST_COMMIT_DATE" "$DAYS_AGO" "$STARS" "$ISSUES" "$RATIO" "$STATUS"
     fi

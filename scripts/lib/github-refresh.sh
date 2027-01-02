@@ -87,6 +87,14 @@ github_response_kind() {
     esac
 }
 
+# md_cell VALUE: escape a value for a single Markdown table cell.
+md_cell() {
+    local value="${1//$'\r'/ }"
+    value="${value//$'\n'/ }"
+    value="${value//\\/\\\\}"
+    printf '%s' "${value//|/\\|}"
+}
+
 # Function to get activity status based on days since last commit
 get_status() {
     local days=$1
