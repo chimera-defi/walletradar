@@ -298,11 +298,10 @@ def mica_lookup(url: str, index: dict[str, list[dict]], today: date | None = Non
     if host in index:
         rows = index[host]
     else:
-        for chost, crows in index.items():
-            if host.endswith("." + chost):
-                rows = crows
-                match = "parent_domain"
-                break
+        matches = [chost for chost in index if host.endswith("." + chost)]
+        if matches:
+            rows = index[max(matches, key=len)]
+            match = "parent_domain"
     if not rows:
         return "no_host_match", None
     active = False

@@ -85,4 +85,11 @@ describe('hardware wallet companies', () => {
     expect(html).toContain('aria-label="Breadcrumb"');
     expect(html).toMatch(/aria-current="page">Hardware Wallet Companies</);
   });
+
+  it('keeps the site-wide Open Graph site name and locale', async () => {
+    const { metadata } = await import('../frontend/src/app/companies/page');
+    const { brand } = await import('../frontend/src/lib/brand');
+    expect(metadata.openGraph?.siteName).toBe(brand.displayName);
+    expect(metadata.openGraph?.locale).toBe('en_US');
+  });
 });

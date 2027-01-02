@@ -175,3 +175,25 @@ describe('verify-ramps malformed URLs', () => {
   });
 });
 
+
+const PY_PARENT = `
+import importlib.util, json, sys
+from datetime import date
+spec = importlib.util.spec_from_file_location("vr", sys.argv[1])
+vr = importlib.util.module_from_spec(spec); sys.modules["vr"] = vr; spec.loader.exec_module(vr)
+hdr = "ae_lei_name,ae_website,ac_authorisationEndDate\\n"
+rows = (
+  "Parent GmbH,https://example.com,02/02/2025\\n"
+  "Specific GmbH,https://pay.example.com,\\n"
+)
+idx = vr.parse_casp_csv(hdr + rows)
+status, detail = vr.mica_lookup("https://app.pay.example.com/", idx, date(2026, 10, 10))
+print(json.dumps({"status": status, "entity": detail["entity"], "match": detail["match"]}))
+`;
+
+describe('verify-ramps parent-domain match', () => {
+  it('prefers the most specific register host over a broader parent domain', () => {
+    const out = JSON.parse(execFileSync('python3', ['-I', '-c', PY_PARENT, script], { encoding: 'utf8' }));
+    expect(out).toEqual({ status: 'authorised', entity: 'Specific GmbH', match: 'parent_domain' });
+  });
+});
