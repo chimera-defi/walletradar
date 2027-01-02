@@ -254,12 +254,15 @@
 }
 
 /* Collapsible sections (native <details>) */
-.md-section {
-  @apply my-4;
-}
+@layer components {
+  /* Layered so callers' margin/padding/background utilities override the defaults. */
+  .md-section {
+    @apply my-4;
+  }
 
-.md-section-summary {
-  @apply flex items-center gap-3 min-h-11 py-2 px-3 cursor-pointer list-none rounded-lg border border-border bg-muted/50 hover:bg-muted text-primary scroll-mt-20;
+  .md-section-summary {
+    @apply flex items-center gap-3 min-h-11 py-2 px-3 cursor-pointer list-none rounded-lg border border-border bg-muted/50 hover:bg-muted text-primary scroll-mt-20;
+  }
 }
 
 .md-section-summary::-webkit-details-marker {
