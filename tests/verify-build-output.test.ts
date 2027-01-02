@@ -98,4 +98,17 @@ describe('verify-build-output path handling', () => {
     expect(result.stderr).toMatch(/<loc> has no built page: https:\/\/walletradar.org\/compare\/a-vs-b\//);
     expect(result.stderr).not.toMatch(/ENOENT/);
   });
+
+  it('ignores symlinks inside out/ instead of reading outside it', () => {
+    const { frontend, root } = buildOut({ from: '/old/', to: '/victim/' });
+    fs.writeFileSync(path.join(root, 'secret.html'), '<html><head><title>Secret</title><link rel="canonical" href="https://evil.example/secret/"/></head></html>');
+    fs.symlinkSync(path.join(root, 'secret.html'), path.join(frontend, 'out', 'evil.html'));
+    fs.symlinkSync(root, path.join(frontend, 'out', 'dirlink.html'));
+
+    const result = run(frontend);
+
+    expect(result.status, result.stderr).toBe(0);
+    expect(result.stdout).toMatch(/Build output OK/);
+    expect(result.stderr).not.toMatch(/evil\.example/);
+  });
 });
