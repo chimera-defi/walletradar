@@ -357,6 +357,12 @@ def parse_ramps_table(md_text: str) -> list[tuple[str, str]]:
     return rows
 
 
+def build_proxy_url(url: str) -> str:
+    """Build the r.jina.ai fallback URL, dropping only the outer scheme."""
+    target = re.sub(r"^https?://", "", url, count=1, flags=re.I)
+    return f"https://r.jina.ai/http://{target}"
+
+
 def fetch_url(url: str, timeout: int = 15) -> tuple[bool, int, str | None, str]:
     headers = {"User-Agent": "Mozilla/5.0"}
     try:
@@ -426,7 +432,7 @@ def main() -> int:
             proxy_ok, proxy_len, proxy_err, proxy_text = False, 0, "skipped: inner URL is not a public http(s) host", ""
             notes.append("proxy_skipped")
         else:
-            proxy_url = f"https://r.jina.ai/http://{url.replace('https://', '').replace('http://', '')}"
+            proxy_url = build_proxy_url(url)
             proxy_ok, proxy_len, proxy_err, proxy_text = fetch_url(proxy_url)
         notes.extend(detect_notes(proxy_text, allow_not_found=False))
         results.append(
