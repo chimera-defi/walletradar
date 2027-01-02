@@ -85,4 +85,27 @@ describe('generate-image-sizes validation', () => {
     expect(result.stderr).toMatch(/Invalid PNG/);
     expect(fs.existsSync(path.join(frontend, 'src', 'lib', 'article-image-sizes.json'))).toBe(false);
   });
+
+  it('rejects a PNG whose IHDR CRC does not match its header bytes', () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'wr-sizes-'));
+    tmpDirs.push(root);
+    const frontend = path.join(root, 'frontend');
+    fs.mkdirSync(path.join(frontend, 'scripts'), { recursive: true });
+    fs.mkdirSync(path.join(frontend, 'public', 'articles'), { recursive: true });
+    fs.mkdirSync(path.join(frontend, 'src', 'lib'), { recursive: true });
+    fs.copyFileSync(script, path.join(frontend, 'scripts', 'generate-image-sizes.js'));
+    fs.writeFileSync(
+      path.join(frontend, 'public', 'articles', 'badcrc.png'),
+      Buffer.from(
+        'iVBORw0KGgoAAAANSUhEUv//AAQAAAAECAYAAACp8Z5+AAAADElEQVR4nGNgoBAAAABBAAEWiOBiAAAAAElFTkSuQmCC',
+        'base64'
+      )
+    );
+    const result = spawnSync(process.execPath, [path.join(frontend, 'scripts', 'generate-image-sizes.js')], {
+      encoding: 'utf8',
+    });
+    expect(result.status).not.toBe(0);
+    expect(result.stderr).toMatch(/Invalid PNG/);
+    expect(fs.existsSync(path.join(frontend, 'src', 'lib', 'article-image-sizes.json'))).toBe(false);
+  });
 });
