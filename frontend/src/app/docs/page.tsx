@@ -21,6 +21,8 @@ export const metadata: Metadata = {
     description: 'Comparison tables, guides and the scoring method for crypto wallets, cards, ramps and related products.',
     url: `${brand.baseUrl}/docs/`,
     type: 'website',
+    locale: 'en_US',
+    siteName: brand.displayName,
     images: [
       {
         url: `${brand.baseUrl}/og-image.png?${brand.ogImageVersion}`,
