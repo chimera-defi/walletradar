@@ -7,10 +7,12 @@
  */
 const fs = require('fs');
 const path = require('path');
+const { assertSafeOutputPath } = require('./safe-output-path.js');
 
-const root = path.join(__dirname, '..', 'public');
-const base = path.join(root, 'articles');
-const out = path.join(__dirname, '..', 'src', 'lib', 'article-image-sizes.json');
+const frontendDir = path.join(__dirname, '..');
+const root = path.join(frontendDir, 'public');
+const base = assertSafeOutputPath(path.join(root, 'articles'), frontendDir);
+const out = assertSafeOutputPath(path.join(frontendDir, 'src', 'lib', 'article-image-sizes.json'), frontendDir);
 const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 
 function walk(dir) {
