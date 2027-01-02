@@ -49,11 +49,32 @@ const num = (v) => {
   return Number.isSafeInteger(n) ? n : null;
 };
 
+function readRegularFile(file) {
+  const fd = fs.openSync(file, fs.constants.O_RDONLY | fs.constants.O_NOFOLLOW);
+  try {
+    if (!fs.fstatSync(fd).isFile()) throw new Error(`${file}: not a regular file`);
+    return fs.readFileSync(fd, 'utf8');
+  } finally {
+    fs.closeSync(fd);
+  }
+}
+
+function writeRegularFile(file, text) {
+  const fd = fs.openSync(file, fs.constants.O_WRONLY | fs.constants.O_NOFOLLOW);
+  try {
+    if (!fs.fstatSync(fd).isFile()) throw new Error(`${file}: not a regular file`);
+    fs.ftruncateSync(fd, 0);
+    fs.writeFileSync(fd, text);
+  } finally {
+    fs.closeSync(fd);
+  }
+}
+
 function loadEntries(file) {
   const target = path.isAbsolute(file) ? file : path.join(ROOT, file);
   let data;
   try {
-    data = JSON.parse(fs.readFileSync(target, 'utf8'));
+    data = JSON.parse(readRegularFile(target));
   } catch (error) {
     // Two files are read in one run, so say which one is broken.
     throw new Error(`${file}: invalid JSON (${error.message})`);
@@ -143,20 +164,20 @@ if (require.main === module) {
       const entries = loadEntries(json);
       for (const doc of docs) {
         const file = path.join(ROOT, doc);
-        const { text, changed } = applyToMarkdown(fs.readFileSync(file, 'utf8'), entries);
+        const { text, changed } = applyToMarkdown(readRegularFile(file), entries);
         outputs.push({ doc, file, text, changed });
       }
     }
     const pending = outputs.filter((o) => write && o.changed);
-    const originals = new Map(pending.map((o) => [o.file, fs.readFileSync(o.file, 'utf8')]));
+    const originals = new Map(pending.map((o) => [o.file, readRegularFile(o.file)]));
     try {
       for (const { doc, file, text, changed } of outputs) {
         console.log(`${doc}: ${changed} row(s) ${write ? 'updated' : 'would change'}`);
-        if (write && changed) fs.writeFileSync(file, text);
+        if (write && changed) writeRegularFile(file, text);
       }
     } catch (error) {
       for (const [file, original] of originals) {
-        try { fs.writeFileSync(file, original); } catch {}
+        try { writeRegularFile(file, original); } catch {}
       }
       throw error;
     }
