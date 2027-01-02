@@ -12,37 +12,49 @@ export interface SearchItem {
   tags?: string[];
 }
 
+function asText(value: unknown): string {
+  return typeof value === 'string' ? value : '';
+}
+
+function asStrings(value: unknown): string[] {
+  return Array.isArray(value) ? value.filter((entry): entry is string => typeof entry === 'string') : [];
+}
+
 /**
  * Search function with relevance ranking
  */
 export function searchItems(items: SearchItem[], query: string): SearchItem[] {
-  if (!query.trim()) return [];
+  if (!Array.isArray(items)) return [];
+  const queryText = asText(query);
+  if (!queryText.trim()) return [];
 
-  const normalizedQuery = query.toLowerCase().trim();
+  const normalizedQuery = queryText.toLowerCase().trim();
   const queryWords = normalizedQuery.split(/\s+/);
 
   // Score each item
   const scored = items.map((item) => {
     let relevance = 0;
-
-    // Exact title match (highest priority)
-    if (item.title.toLowerCase() === normalizedQuery) {
-      relevance += 100;
-    }
-    // Title starts with query
-    else if (item.title.toLowerCase().startsWith(normalizedQuery)) {
-      relevance += 50;
-    }
-    // Title contains query
-    else if (item.title.toLowerCase().includes(normalizedQuery)) {
-      relevance += 30;
-    }
+    if (!item || typeof item !== 'object') return { item, relevance };
 
     // Word-by-word matching. The index stores singular text ("wallet",
     // "card"), so a plural query word also tries its singular form.
-    const title = item.title.toLowerCase();
-    const description = item.description.toLowerCase();
-    const content = item.content.toLowerCase();
+    const title = asText(item.title).toLowerCase();
+    const description = asText(item.description).toLowerCase();
+    const content = asText(item.content).toLowerCase();
+
+    // Exact title match (highest priority)
+    if (title === normalizedQuery) {
+      relevance += 100;
+    }
+    // Title starts with query
+    else if (title.startsWith(normalizedQuery)) {
+      relevance += 50;
+    }
+    // Title contains query
+    else if (title.includes(normalizedQuery)) {
+      relevance += 30;
+    }
+
     queryWords.forEach((word) => {
       if (word.length < 2) return;
       const singular = word.slice(0, -1);
@@ -68,7 +80,7 @@ export function searchItems(items: SearchItem[], query: string): SearchItem[] {
         relevance += 5;
       }
       // Tag match
-      if (item.tags?.some((tag) => inText(tag.toLowerCase()))) {
+      if (asStrings(item.tags).some((tag) => inText(tag.toLowerCase()))) {
         relevance += 8;
       }
     });
