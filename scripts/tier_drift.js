@@ -208,10 +208,15 @@ function main(argv) {
       const parsed = parseDate(argv[++i]);
       if (!parsed) { console.error(`Invalid --as-of value: ${argv[i] ?? '(missing)'} (expected YYYY-MM-DD)`); return 2; }
       opts.asOf = parsed;
-    } else if (arg === '--root') {
-      opts.root = path.resolve(argv[++i] ?? '');
-    } else if (arg === '--out') {
-      opts.out = path.resolve(argv[++i] ?? '');
+    } else if (arg === '--root' || arg === '--out') {
+      const value = argv[i + 1];
+      if (value === undefined || value === '' || value.startsWith('-')) {
+        console.error(`Missing value for ${arg}`);
+        return 2;
+      }
+      i += 1;
+      if (arg === '--root') opts.root = path.resolve(value);
+      else opts.out = path.resolve(value);
     } else {
       console.error(`Unknown argument: ${arg}`);
       console.error(usage());
