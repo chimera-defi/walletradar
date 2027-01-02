@@ -120,4 +120,26 @@ describe('tier drift', () => {
     expect(dry.status, dry.stderr).toBe(0);
     expect(dry.stdout).toContain('| One | 🟢 recommended | 🟡 situational |');
   });
+
+  it('rejects missing or flag-like --root/--out values instead of using cwd or writing a flag-named file', () => {
+    const { root, git } = makeRepo();
+    fs.writeFileSync(path.join(root, 'data', 'tables', 'RAMPS.md'), '| Provider | Score | Rec |\n| --- | --- | --- |\n| [**One**](https://one.example) | 80 | 🟢 |\n');
+    git(['add', '.'], '2026-10-20');
+    git(['commit', '-q', '-m', 'october'], '2026-10-20');
+
+    const swallowed = spawnSync(process.execPath, [script, '--root', root, '--as-of', '2026-12-20', '--out', '--dry-run'], { encoding: 'utf8', cwd: root });
+    expect(swallowed.status).toBe(2);
+    expect(swallowed.stderr).toMatch(/Missing value for --out/);
+    expect(fs.existsSync(path.join(root, '--dry-run'))).toBe(false);
+    expect(fs.existsSync(path.join(root, 'docs', 'TIER_DRIFT.md'))).toBe(false);
+
+    const missingOut = spawnSync(process.execPath, [script, '--root', root, '--as-of', '2026-12-20', '--out'], { encoding: 'utf8', cwd: root });
+    expect(missingOut.status).toBe(2);
+    expect(missingOut.stderr).toMatch(/Missing value for --out/);
+
+    const missingRoot = spawnSync(process.execPath, [script, '--root', '--dry-run'], { encoding: 'utf8', cwd: root });
+    expect(missingRoot.status).toBe(2);
+    expect(missingRoot.stderr).toMatch(/Missing value for --root/);
+    expect(fs.existsSync(path.join(root, 'docs', 'TIER_DRIFT.md'))).toBe(false);
+  });
 });
