@@ -41,6 +41,27 @@ describe('generate-image-sizes validation', () => {
     }
   });
 
+  it('includes a valid PNG whose extension is uppercase', () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'wr-sizes-'));
+    tmpDirs.push(root);
+    const frontend = path.join(root, 'frontend');
+    fs.mkdirSync(path.join(frontend, 'scripts'), { recursive: true });
+    fs.mkdirSync(path.join(frontend, 'public', 'articles'), { recursive: true });
+    fs.mkdirSync(path.join(frontend, 'src', 'lib'), { recursive: true });
+    fs.copyFileSync(script, path.join(frontend, 'scripts', 'generate-image-sizes.js'));
+    const png = Buffer.from(
+      'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==',
+      'base64'
+    );
+    fs.writeFileSync(path.join(frontend, 'public', 'articles', 'UPPER.PNG'), png);
+    const result = spawnSync(process.execPath, [path.join(frontend, 'scripts', 'generate-image-sizes.js')], {
+      encoding: 'utf8',
+    });
+    expect(result.status).toBe(0);
+    const manifest = JSON.parse(fs.readFileSync(path.join(frontend, 'src', 'lib', 'article-image-sizes.json'), 'utf8'));
+    expect(manifest).toEqual({ '/articles/UPPER.PNG': { width: 1, height: 1 } });
+  });
+
   it('rejects a 33-byte IHDR-only file whose padding spells IEND', () => {
     const root = fs.mkdtempSync(path.join(os.tmpdir(), 'wr-sizes-'));
     tmpDirs.push(root);

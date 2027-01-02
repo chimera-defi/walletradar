@@ -155,3 +155,23 @@ describe('verify-ramps proxy URL', () => {
   });
 });
 
+const PY_BAD_URLS = `
+import importlib.util, json, sys
+spec = importlib.util.spec_from_file_location("vr", sys.argv[1])
+vr = importlib.util.module_from_spec(spec); sys.modules["vr"] = vr; spec.loader.exec_module(vr)
+md = (
+    "| Provider | URL |\\n| --- | --- |\\n"
+    "| [**Bad**](https://[bad) | x |\\n"
+    "| [**Port**](https://user:pass@example.com:bad/) | x |\\n"
+    "| [**Ok**](https://example.com/) | x |\\n"
+)
+print(json.dumps(vr.parse_ramps_table(md)))
+`;
+
+describe('verify-ramps malformed URLs', () => {
+  it('skips malformed table URLs instead of crashing or keeping credentials', () => {
+    const out = JSON.parse(execFileSync('python3', ['-I', '-c', PY_BAD_URLS, script], { encoding: 'utf8' }));
+    expect(out).toEqual([['Ok', 'https://example.com/']]);
+  });
+});
+
