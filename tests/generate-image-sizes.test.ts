@@ -117,15 +117,10 @@ describe('generate-image-sizes validation', () => {
     fs.mkdirSync(path.join(frontend, 'public', 'articles'), { recursive: true });
     fs.mkdirSync(path.join(frontend, 'src', 'lib'), { recursive: true });
     fs.copyFileSync(script, path.join(frontend, 'scripts', 'generate-image-sizes.js'));
-    const noIdat = Buffer.alloc(45);
-    noIdat.set([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
-    noIdat.writeUInt32BE(13, 8);
-    noIdat.write('IHDR', 12, 'latin1');
-    noIdat.writeUInt32BE(10, 16);
-    noIdat.writeUInt32BE(20, 20);
-    noIdat.writeUInt32BE(0, noIdat.length - 12);
-    noIdat.write('IEND', noIdat.length - 8, 'latin1');
-    noIdat.writeUInt32BE(0, noIdat.length - 4);
+    const noIdat = Buffer.from(
+      '89504e470d0a1a0a0000000d49484452000000010000000108060000001f15c4890000000049454e44ae426082',
+      'hex'
+    );
     fs.writeFileSync(path.join(frontend, 'public', 'articles', 'no-idat.png'), noIdat);
     const result = spawnSync(process.execPath, [path.join(frontend, 'scripts', 'generate-image-sizes.js')], {
       encoding: 'utf8',
