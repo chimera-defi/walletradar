@@ -41,6 +41,7 @@ export function ThemeProvider({ children, defaultTheme = 'dark' }: ThemeProvider
   }, [defaultTheme]);
 
   const setTheme = (newTheme: Theme) => {
+    if (newTheme !== 'dark' && newTheme !== 'light') return;
     setThemeState(newTheme);
     localStorage.setItem('theme', newTheme);
     document.documentElement.classList.toggle('dark', newTheme === 'dark');
