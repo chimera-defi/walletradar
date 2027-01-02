@@ -23,6 +23,12 @@ describe('OutboundLink href validation', () => {
     expect(render(href)).not.toContain('<a');
   });
 
+  it('renders a span instead of throwing for a non-string href', () => {
+    for (const href of [undefined, null, 42]) {
+      expect(render(href as unknown as string)).toBe('<span>link</span>');
+    }
+  });
+
   it('keeps https, mailto and tel links and adds rel for new tabs', () => {
     expect(render('https://example.com', { target: '_blank' })).toContain('href="https://example.com"');
     expect(render('https://example.com', { target: '_blank' })).toContain('rel="noopener noreferrer"');

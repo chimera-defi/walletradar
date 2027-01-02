@@ -9,7 +9,8 @@ interface OutboundLinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElement
 }
 
 // Only web and contact schemes; compact first so whitespace/control bytes cannot hide a scheme.
-function isSafeHref(href: string): boolean {
+function isSafeHref(href: unknown): boolean {
+  if (typeof href !== 'string') return false;
   const compact = href.replace(/[\u0000-\u0020\u007f]+/g, '');
   if (/^[a-z][a-z0-9+.-]*:/i.test(compact)) return /^(?:https?|mailto|tel):/i.test(compact);
   return !/^[\/\\]{2}/.test(compact);
