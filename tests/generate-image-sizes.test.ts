@@ -40,4 +40,28 @@ describe('generate-image-sizes validation', () => {
       expect(fs.existsSync(path.join(frontend, 'src', 'lib', 'article-image-sizes.json'))).toBe(false);
     }
   });
+
+  it('rejects a 33-byte IHDR-only file whose padding spells IEND', () => {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'wr-sizes-'));
+    tmpDirs.push(root);
+    const frontend = path.join(root, 'frontend');
+    fs.mkdirSync(path.join(frontend, 'scripts'), { recursive: true });
+    fs.mkdirSync(path.join(frontend, 'public', 'articles'), { recursive: true });
+    fs.mkdirSync(path.join(frontend, 'src', 'lib'), { recursive: true });
+    fs.copyFileSync(script, path.join(frontend, 'scripts', 'generate-image-sizes.js'));
+    const truncated = Buffer.alloc(33);
+    truncated.set([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+    truncated.writeUInt32BE(13, 8);
+    truncated.write('IHDR', 12, 'latin1');
+    truncated.writeUInt32BE(10, 16);
+    truncated.writeUInt32BE(20, 20);
+    truncated.write('IEND', 25, 'latin1');
+    fs.writeFileSync(path.join(frontend, 'public', 'articles', 'truncated.png'), truncated);
+    const result = spawnSync(process.execPath, [path.join(frontend, 'scripts', 'generate-image-sizes.js')], {
+      encoding: 'utf8',
+    });
+    expect(result.status).not.toBe(0);
+    expect(result.stderr).toMatch(/Invalid PNG/);
+    expect(fs.existsSync(path.join(frontend, 'src', 'lib', 'article-image-sizes.json'))).toBe(false);
+  });
 });
