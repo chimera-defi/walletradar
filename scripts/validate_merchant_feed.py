@@ -80,10 +80,16 @@ def validate_pricing(pricing: dict[str, dict[str, str]] | object, names: set[str
     return errors
 
 
+def has_unsafe_url_chars(url: str) -> bool:
+    return any(ch.isspace() or ord(ch) < 0x20 or 0x7F <= ord(ch) <= 0x9F for ch in url)
+
+
 def link_problem(url: str) -> str | None:
     """Return why a link is invalid for Merchant Center, or None when it is an https URL on the site."""
     if not isinstance(url, str) or not url:
         return "is missing"
+    if has_unsafe_url_chars(url):
+        return "contains whitespace or control characters"
     try:
         parts = urlsplit(url)
     except ValueError:
@@ -97,6 +103,8 @@ def image_error(url: str, public_dir: Path = PUBLIC_DIR) -> str | None:
     """Return why an image_link is invalid, or None if it maps to a file inside public_dir."""
     if not isinstance(url, str):
         return "is not a URL string"
+    if has_unsafe_url_chars(url):
+        return "contains whitespace or control characters"
     try:
         parts = urlsplit(url)
     except ValueError:
