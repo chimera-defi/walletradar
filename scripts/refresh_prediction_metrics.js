@@ -107,7 +107,7 @@ function plainRound(round) {
 }
 
 function raiseText(raises) {
-  const r = (raises || []).filter((x) => x.date).sort((a, b) => a.date - b.date).pop();
+  const r = (raises || []).filter((x) => x !== null && x !== undefined && x.date).sort((a, b) => a.date - b.date).pop();
   if (!r || !r.amount) return '-';
   const val = r.valuation ? `, ${usd(Number(r.valuation) * 1e6)} valuation` : '';
   const round = plainRound(r.round);
@@ -128,7 +128,7 @@ async function fetchVenue(slug) {
     vol30d: v.total30d ?? null,
     volAll: v.totalAllTime ?? null,
     listedAt: p.listedAt ?? null,
-    raises: (p.raises || []).map(({ date, round, amount, valuation }) => ({ date, round, amount, valuation })),
+    raises: (p.raises || []).filter((x) => x !== null && x !== undefined).map(({ date, round, amount, valuation }) => ({ date, round, amount, valuation })),
   };
 }
 
