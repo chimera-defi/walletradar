@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from validate_merchant_feed import image_error, validate_pricing  # noqa: E402
+from validate_merchant_feed import image_error, link_problem, validate_pricing  # noqa: E402
 
 SITE = "https://walletradar.org"
 
@@ -28,6 +28,20 @@ class ImageLinkTest(unittest.TestCase):
 
     def test_malformed_url_returns_error_without_throwing(self):
         self.assertIsNotNone(image_error("https://[bad"))
+
+
+class LinkTest(unittest.TestCase):
+    def test_links_with_whitespace_or_control_characters_are_rejected(self):
+        for url in (
+            f"{SITE}/foo bar",
+            f"{SITE}/foo\tbar",
+            f"{SITE}/foo\nbar",
+            f"{SITE}/foo\x00bar",
+            f"{SITE}/foo\x7fbar",
+        ):
+            with self.subTest(url=url):
+                self.assertIsNotNone(link_problem(url))
+        self.assertIsNone(link_problem(f"{SITE}/wallets/hardware/trezor-safe-3/"))
 
 
 class MalformedInputTest(unittest.TestCase):
